@@ -1,0 +1,59 @@
+--- after/RUN-PACK.prepared.py
++++ before/RUN-PACK.prepared.py
+@@ -22,7 +22,6 @@
+ ev.mkdir();(ev/"ADMISSION.actual.json").write_bytes(ap.read_bytes())
+ def persist(name,j):
+  b=(json.dumps(j,indent=2,ensure_ascii=False)+"\n").encode()
+- disk_guard(len(b),terminal=name=="PHYSICAL-CLOSURE.json")
+  with (ev/name).open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
+  return hashlib.sha256(b).hexdigest()
+ def sshargv(role,remote):
+@@ -33,7 +32,6 @@
+  actual.update(ad["hosts"][role]);actual["role"]=role
+  remote=(Q/"PACK-ROOT-ENTRY.template.py").read_text().replace("AD=ROOT_FILL_FRESH_ADMISSION","AD="+repr(actual)).replace("FILES=ROOT_FILL_SMALL_FILES","FILES="+repr(small))
+  assert "ROOT_FILL_" not in remote
+- disk_guard(len(remote.encode()))
+  (ev/(role+"-REMOTE.actual.py")).write_text(remote)
+  err=(ev/(role+"-STDERR.log")).open("wb",buffering=0);handles.append(err)
+  assert active-time.time()>0
+@@ -46,12 +44,9 @@
+  return p
+ def allowance():
+  r=active-time.time();assert r>0,"Original 150-second active PACK window expired";return min(1,r)
+-def disk_guard(additional=0,terminal=False):
+- assert type(additional) is int and additional>=0
+- # Reserve closure metadata inside the original 2 MiB cap; never enlarge it.
+- limit=2*1024**2-(0 if terminal else 64*1024)
+- assert sum(p.stat().st_size for p in ev.iterdir() if p.is_file())+additional<=limit,"GCP projected metadata cap"
+- assert shutil.disk_usage(ev.parent).free>=96*1024**2+ad["peerAdditionalGCPBudgetBytes"]+additional
++def disk_guard():
++ assert sum(p.stat().st_size for p in ev.iterdir() if p.is_file())<=2*1024**2,"GCP metadata cap"
++ assert shutil.disk_usage(ev.parent).free>=96*1024**2+ad["peerAdditionalGCPBudgetBytes"]
+ def jsonlines(p):
+  found=[]
+  for b in p.read_bytes().splitlines():
+@@ -69,7 +64,7 @@
+   rd,_,_=select.select([] if receiver_eof else [receiver.stdout.fileno()],[],[],seconds)
+   if rd:
+    b=os.read(receiver.stdout.fileno(),65536)
+-   if b:disk_guard(len(b));out.write(b)
++   if b:out.write(b)
+    else:receiver_eof=True
+  assert receiver.returncode==0,("pack",receiver.returncode)
+  rows=jsonlines(ev/"pack-STDERR.log")
+@@ -115,7 +110,6 @@
+    try:cp.wait(timeout=max(.01,min(1,end-time.time())))
+    except subprocess.TimeoutExpired:pass
+   raise
+- disk_guard(len(a)+len(b))
+  (ev/(role+"-PHYSICAL-STDOUT.log")).write_bytes(a);(ev/(role+"-PHYSICAL-STDERR.log")).write_bytes(b)
+  assert cp.returncode==0,(role,cp.returncode,b[-300:])
+  j=json.loads(a);assert j["phase"]=="PHYSICAL_TERMINAL" and j["outcome"]=="FULL_PHYSICAL_RETURN"
+@@ -123,7 +117,6 @@
+   raw=base64.b64decode(item["base64"],validate=True)
+   assert len(raw)==item["bytes"] and hashlib.sha256(raw).hexdigest()==item["sha256"]
+   assert item["name"] in {"PACK-RESULT.mac-raw.json","PACK-PHYSICAL.mac-raw.json"}
+-  disk_guard(len(raw))
+   with (ev/item["name"]).open("xb") as f:f.write(raw);f.flush();os.fsync(f.fileno())
+  return {"role":role,"externalReadPID":cp.pid,"externalReadPGID":cp.pid,"externalReadNaturalExit":cp.returncode,"receipt":j}
+ futures={}

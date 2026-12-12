@@ -1,0 +1,639 @@
+--- new-pack/PACK-SUPERVISOR.py
++++ /dev/null
+@@ -1,175 +0,0 @@
+-"""NEW PACK supervisor, using the reviewed finite observer and owned-process closure mechanics."""
+-from pathlib import Path
+-import os,sys,json,time,datetime as dt,hashlib,stat,socket,subprocess,signal,fcntl,resource,shutil
+-from finite_observer import bounded_timeout,memory_observation,observe_groups
+-planpath,adpath=map(Path,sys.argv[1:3])
+-plan=json.loads(planpath.read_bytes());ad=json.loads(adpath.read_bytes());ctrl=planpath.parent
+-now=lambda:dt.datetime.now(dt.timezone.utc).isoformat()
+-sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+-end=dt.datetime.fromisoformat(ad['absoluteDeadlineUTC']).timestamp()
+-active=end-30
+-assert plan['schema']=='NotebookUnsignedArchivePackSupervisor.v1'
+-assert plan['owner']==ad['owner']=='/root/apple_notes_sync'
+-assert ad['rootAllocationConfirmed'] is True and ad['rootAdmissionReference']
+-assert ad['role']=='pack' and ad['planSHA256']==sha(planpath)
+-assert plan['controllerSHA256']==sha(__file__)
+-assert plan['observerSHA256']==sha(ctrl/'finite_observer.py')
+-assert plan['workerSHA256']==sha(ctrl/'PACK-UNSIGNED-ARCHIVE.py')
+-assert plan['workerPlanSHA256']==sha(ctrl/'PACK-PLAN.json')
+-assert os.getuid()==501 and os.environ.get('HOME')=='/Users/m1'
+-assert socket.gethostname()==plan['hostname']
+-assert dt.datetime.now(dt.timezone.utc)<=dt.datetime.fromisoformat(ad['startByUTC'])
+-assert 30<end-time.time()<=180 and plan['wholeSeconds']==180 and plan['workSeconds']==150
+-assert plan['ownNewDiskBytes']==134217728 and plan['ownRAMBytes']==268435456
+-packetroot=Path(plan['packetRoot']);locks=[];commands=[];proc=None;worker=None;workerraw=None
+-result={'outcome':'FAILED_OR_UNCERTAIN','sourceSHA':plan['sourceSHA'],'owner':plan['owner'],
+- 'startedAt':now(),'controllerPID':os.getpid(),'controllerPGID':os.getpgrp(),
+- 'commands':commands,'lockPaths':[],'workerDispatched':False,'automaticRetry':False,
+- 'appLaunches':0,'signingOrExport':False,'physicalClosureRequired':True}
+-def left(cap=3,closing=False):
+- n=min(cap,(end-20 if closing else active)-time.time())
+- assert n>0,'Original PACK supervisor deadline exhausted'
+- return n
+-def save(name,j):
+- b=(json.dumps(j,indent=2)+'\n').encode();assert len(b)<=2097152
+- with (ctrl/name).open('xb') as f:f.write(b);f.flush();os.fsync(f.fileno())
+- return hashlib.sha256(b).hexdigest()
+-def ordinary(p,directory=False):
+- p=Path(p)
+- for q in [p,*p.parents]:
+-  s=q.lstat();assert not stat.S_ISLNK(s.st_mode)
+-  if q!=p:assert stat.S_ISDIR(s.st_mode)
+- s=p.lstat();assert stat.S_ISDIR(s.st_mode) if directory else stat.S_ISREG(s.st_mode)
+- assert (s.st_uid,s.st_gid)==(501,20)
+- return s
+-def stop(p):
+- actions=[]
+- for sig,cap in [(signal.SIGTERM,3),(signal.SIGKILL,2)]:
+-  if p.poll() is not None:break
+-  try:os.killpg(p.pid,sig);actions.append(sig.name)
+-  except ProcessLookupError:pass
+-  try:p.wait(timeout=left(cap,True))
+-  except (subprocess.TimeoutExpired,AssertionError):pass
+- return {'pid':p.pid,'pgid':p.pid,'exit':p.poll(),'signals':actions}
+-def command(argv,cap=3):
+- timeout=left(cap)
+- p=subprocess.Popen(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
+- rec={'pid':p.pid,'pgid':p.pid,'tool':argv[0]};commands.append(rec)
+- try:o,e=p.communicate(timeout=timeout)
+- except BaseException:
+-  rec['termination']=stop(p);raise
+- rec['exit']=p.returncode
+- assert p.returncode==0 and len(o.encode())<=1048576 and len(e.encode())<=65536
+- return o
+-def allocated():
+- total=0
+- for base in (ctrl,packetroot):
+-  if not os.path.lexists(base):continue
+-  for p in [base,*base.rglob('*')]:
+-   left(1);total+=p.lstat().st_blocks*512
+- return total
+-def collect_worker():
+- global worker,workerraw
+- if proc is None:return
+- rp=packetroot/'RESULT.json'
+- if os.path.lexists(rp):
+-  ordinary(rp);assert rp.stat().st_size<=2097152
+-  workerraw=rp.read_bytes();w=json.loads(workerraw)
+-  assert w['controllerPID']==proc.pid and w['controllerPGID']==proc.pid
+-  worker=w;result['workerResultPath']=str(rp);result['workerResultSHA256']=hashlib.sha256(workerraw).hexdigest()
+- else:
+-  raw=(ctrl/'PACK-STDOUT.log').read_bytes()
+-  assert len(raw)<=1048576
+-  rows=[]
+-  for line in raw.splitlines():
+-   try:r=json.loads(line)
+-   except (UnicodeDecodeError,json.JSONDecodeError):continue
+-   if r.get('controllerPID')==proc.pid:rows.append(r)
+-  if len(rows)==1:worker=rows[0]
+- if worker is not None:result['worker']=worker
+-try:
+- assert command(['/bin/launchctl','managername']).strip()=='Aqua'
+- assert not os.path.lexists(packetroot) and not os.path.lexists(ctrl/'PACK-ADMISSION.json')
+- for key in ('peerAdditionalBudgetBytes','peerAdditionalRAMBytes','operatingDiskMarginBytes','operatingRAMMarginBytes'):
+-  assert type(ad[key]) is int and ad[key]>=0
+- assert ad['operatingDiskMarginBytes']>=plan['operatingDiskMarginBytes']
+- assert ad['operatingRAMMarginBytes']>=plan['operatingRAMMarginBytes']
+- assert isinstance(ad['joinedProducerPIDs'],list) and ad['currentPeerEvidenceReference']
+- fresh=memory_observation(deadline=time.monotonic()+left(6))
+- hw=int(command(['/usr/sbin/sysctl','-n','hw.memsize']))
+- disk=shutil.disk_usage(packetroot.parent).free
+- needdisk=ad['operatingDiskMarginBytes']+ad['peerAdditionalBudgetBytes']+plan['ownNewDiskBytes']
+- needram=ad['operatingRAMMarginBytes']+ad['peerAdditionalRAMBytes']+plan['ownRAMBytes']
+- assert fresh['available'] and fresh['pressure']==1 and disk>=needdisk
+- assert hw*fresh['freePercent']//100>=needram
+- rows=command(['/bin/ps','-axo','pid=,comm=']).splitlines()
+- names={'xcodebuild','swift-frontend','swiftc','clang','xctest'}
+- producers=[{'pid':int(x.split(None,1)[0]),'executable':x.split(None,1)[1]} for x in rows if len(x.split(None,1))==2 and Path(x.split(None,1)[1]).name in names]
+- assert all(x['pid'] in ad['joinedProducerPIDs'] for x in producers),('Unjoined producer',producers)
+- assert isinstance(plan['archiveLocks'],list) and len(plan['archiveLocks'])>=2
+- for path in plan['archiveLocks']:
+-  p=Path(path);ordinary(p)
+-  f=p.open('rb');fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);locks.append(f);result['lockPaths'].append(path)
+- lease=plan['finishedArchiveLease'];lp=Path(lease['path']);ordinary(lp)
+- assert sha(lp)==lease['sha256']
+- lj=json.loads(lp.read_bytes());assert lj['state']=='finished' and lj['exit_code']==0
+- assert lj['workspace']==plan['sourcePath'] and lj['job_key']==plan['archiveJobKey']
+- result['leasePath']=str(lp);result['leaseSHA256']=lease['sha256']
+- save('FRESH-ADMISSION.json',{'at':now(),'freeBytes':disk,'memory':fresh,'requiredDiskBytes':needdisk,'requiredRAMBytes':needram,'producers':producers,'lockPaths':result['lockPaths'],'finishedLeaseSHA256':lease['sha256'],'peerReference':ad['currentPeerEvidenceReference']})
+- worker_stop=min(active-8,time.time()+150)
+- assert worker_stop-time.time()>5
+- wa={'rootGranted':True,'owner':plan['owner'],'rootConversation':'conv-3ffe18bd91cf4ed6903e9176b701739a',
+- 'rootAdmissionReference':ad['rootAdmissionReference'],'planSHA256':plan['workerPlanSHA256'],
+- 'controllerSHA256':plan['workerSHA256'],'issuedAtUTC':ad['at'],'startByUTC':ad['startByUTC'],
+- 'latestWholeStopUTC':dt.datetime.fromtimestamp(worker_stop+30,dt.timezone.utc).isoformat(),
+- 'wholeSeconds':180,'workSeconds':150,'ownNewDiskBytes':134217728,'ownRAMBytes':268435456,
+- 'osDiskBytes':ad['operatingDiskMarginBytes'],'osRAMBytes':ad['operatingRAMMarginBytes'],
+- 'peerDiskBytes':ad['peerAdditionalBudgetBytes'],'peerRAMBytes':ad['peerAdditionalRAMBytes'],
+- 'noUnreconciledWriter':True}
+- save('PACK-ADMISSION.json',wa)
+- code="import sys,signal,time,runpy,subprocess\np=sys.argv[1];deadline=float(sys.argv[2])\ndef expired(*a):raise subprocess.TimeoutExpired('Original PACK active deadline',150)\nsignal.signal(signal.SIGALRM,expired);signal.signal(signal.SIGTERM,expired)\nsignal.setitimer(signal.ITIMER_REAL,max(.01,deadline-time.time()))\nsys.argv=[p]\nrunpy.run_path(p,run_name='__main__')\n"
+- argv=['/usr/bin/python3','-c',code,str(ctrl/'PACK-UNSIGNED-ARCHIVE.py'),str(worker_stop)]
+- save('ONE-PACK-INTENT.json',{'at':now(),'workerSHA256':plan['workerSHA256'],'argv':argv,'rootReference':ad['rootAdmissionReference'],'workDeadlineUTC':dt.datetime.fromtimestamp(worker_stop,dt.timezone.utc).isoformat(),'automaticRetry':False})
+- with (ctrl/'PACK-STDOUT.log').open('xb') as so,(ctrl/'PACK-STDERR.log').open('xb') as se:
+-  left(1);assert time.time()<worker_stop,'Original worker active deadline expired before dispatch'
+-  proc=subprocess.Popen(argv,stdout=so,stderr=se,start_new_session=True)
+-  result.update(workerDispatched=True,workerPID=proc.pid,workerPGID=proc.pid)
+-  save('PACK-PROCESS.json',{'pid':proc.pid,'pgid':proc.pid,'at':now(),'workerSHA256':plan['workerSHA256']})
+-  print(json.dumps({'phase':'PACK_ENTERED','pid':proc.pid,'pgid':proc.pid,'at':now(),'deadlineUTC':wa['latestWholeStopUTC']}),file=sys.stderr,flush=True)
+-  while proc.poll() is None:
+-   left(1);assert time.time()<worker_stop+4,'Worker did not close after its original active deadline'
+-   root_entry=json.loads((ctrl/'ROOT-ENTRY.json').read_bytes())
+-   assert root_entry['pgid']>1 and os.getpgrp()>1
+-   groups={proc.pid,os.getpgrp(),root_entry['pgid']}
+-   tp=packetroot/'TAR-PROCESS.json'
+-   if tp.exists():
+-    ordinary(tp);t=json.loads(tp.read_bytes())
+-    expected_tar=['/usr/bin/tar','-czpf',str(packetroot/'notebook-unsigned-2026121102-57f8ff69.tar.gz'),'-C',str(Path(plan['archivePath']).parent),'NotebookUnsigned.xcarchive','-C',str(packetroot),'ARCHIVE-RESULT.json','ARCHIVE-PHYSICAL-CLOSURE.json','ARCHIVE-FILES.json','ACTUAL-FIVE-PRODUCTS.json']
+-    assert t['argv']==expected_tar and t['pid']==t['pgid'] and t['pid']>1
+-    result['tarProcess']=t;groups.add(t['pgid'])
+-   obs=observe_groups(groups,deadline=time.monotonic()+left(3))
+-   assert obs['available']
+-   assert obs['rssBytes']+resource.getrusage(resource.RUSAGE_SELF).ru_maxrss<=plan['ownRAMBytes']
+-   assert allocated()<=plan['ownNewDiskBytes']
+-   assert shutil.disk_usage(packetroot.parent).free>=ad['operatingDiskMarginBytes']+ad['peerAdditionalBudgetBytes']
+-   assert (ctrl/'PACK-STDOUT.log').stat().st_size<=1048576 and (ctrl/'PACK-STDERR.log').stat().st_size<=65536
+-   if proc.poll() is None:time.sleep(left(.25))
+-  proc.wait(timeout=left(2,True))
+- collect_worker()
+- assert proc.returncode==0 and worker and worker['outcome']=='PASS'
+- assert workerraw is not None and worker['sourceInventoryBeforeAfterExact'] and worker['allUnsignedArchiveBytesSymlinksModesExact']
+- assert sha(lp)==lease['sha256']
+- result.update(outcome='PASS',workerNaturalExit=proc.returncode)
+-except BaseException as exc:
+- result.update(error=type(exc).__name__+': '+str(exc))
+- if proc is not None and proc.poll() is None:result['termination']=stop(proc)
+- try:collect_worker()
+- except BaseException as ce:result['workerCustodyError']=type(ce).__name__+': '+str(ce)
+-finally:
+- for f in reversed(locks):
+-  try:fcntl.flock(f,fcntl.LOCK_UN)
+-  finally:f.close()
+- result.update(endedAt=now(),workerExit=None if proc is None else proc.poll(),scopeRequiresIndependentPhysical=True)
+- rh=save('SUPERVISOR-RESULT.json',result)
+- print(json.dumps({'phase':'TRANSIT_TERMINAL','outcome':result['outcome'],'sha256':rh,'path':str(ctrl/'SUPERVISOR-RESULT.json'),'wireBytes':0,'physicalClosureRequired':True}),file=sys.stderr,flush=True)
+-sys.exit(0 if result['outcome']=='PASS' else 1)
+--- new-pack/PACK-ROOT-ENTRY.template.py
++++ reviewed-finite/REMOTE-ENVELOPE.prepared.py
+@@ -1,89 +1,52 @@
+-"""NEW PACK root entry; derived from the reviewed root-to-Aqua finite file envelope."""
+-import os,sys,pathlib,json,hashlib,base64,socket,datetime as dt,time,stat,subprocess,signal,shutil,fcntl
++# Existing authenticated root transport to normal m1 Aqua; no authorization is embedded.
++import pathlib,os,sys,json,hashlib,base64,socket,datetime,time
+ AD=ROOT_FILL_FRESH_ADMISSION
+ FILES=ROOT_FILL_SMALL_FILES
+-if os.getpgrp()!=os.getpid():os.setsid()
+-entry={'phase':'PACK_ROOT_ENTRY','pid':os.getpid(),'pgid':os.getpgrp(),'at':dt.datetime.now(dt.timezone.utc).isoformat(),'commands':[],'lockPaths':[],'controlCreated':False}
+-print(json.dumps(entry),file=sys.stderr,flush=True)
+-ctrl=None
+-def probe(argv,cap=3):
+- timeout=min(cap,end-time.time()-30);assert timeout>0,'Original active deadline expired before probe'
+- p=subprocess.Popen(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
+- row={'pid':p.pid,'pgid':p.pid,'tool':argv[0]};entry['commands'].append(row)
+- try:o,e=p.communicate(timeout=timeout)
+- except BaseException:
+-  for sig,t in [(signal.SIGTERM,1),(signal.SIGKILL,1)]:
+-   if p.poll() is not None:break
+-   try:os.killpg(p.pid,sig)
+-   except ProcessLookupError:pass
+-   try:p.wait(timeout=t)
+-   except subprocess.TimeoutExpired:pass
+-  raise
+- row['exit']=p.returncode
+- assert p.returncode==0 and len(o.encode())<=1048576 and len(e.encode())<=65536
+- return o
+-def ordinary(p,directory=False):
+- p=pathlib.Path(p)
+- for q in [p,*p.parents]:
+-  s=q.lstat();assert not stat.S_ISLNK(s.st_mode)
+-  if q!=p:assert stat.S_ISDIR(s.st_mode)
+- s=p.lstat();assert stat.S_ISDIR(s.st_mode) if directory else stat.S_ISREG(s.st_mode)
+- assert (s.st_uid,s.st_gid)==(501,20)
+- return s
+-try:
+- name='PACK-SUPERVISOR-PLAN.json'
+- raw=base64.b64decode(FILES[name]['base64'],validate=True)
+- assert hashlib.sha256(raw).hexdigest()==AD['planSHA256']
+- plan=json.loads(raw);cfg=plan['hosts']['pack'];base=pathlib.Path(cfg['root'])
+- assert os.getuid()==0 and socket.gethostname()==cfg['hostname']
+- assert AD['rootAllocationConfirmed'] is True and AD['owner']=='/root/apple_notes_sync'
+- assert AD['sourceSHA']==plan['sourceSHA'] and AD['rootAdmissionReference'] and AD['role']=='pack'
+- end=dt.datetime.fromisoformat(AD['absoluteDeadlineUTC']).timestamp()
+- assert 30<end-time.time()<=180 and dt.datetime.now(dt.timezone.utc)<=dt.datetime.fromisoformat(AD['startByUTC'])
+- ordinary(base,True);ctrl=pathlib.Path(plan['controlRoot'])
+- assert ctrl.parent==base and not os.path.lexists(ctrl) and not os.path.lexists(plan['packetRoot'])
+- assert AD['operatingDiskMarginBytes']>=plan['operatingDiskMarginBytes'] and AD['operatingRAMMarginBytes']>=plan['operatingRAMMarginBytes']
+- assert AD['currentPeerEvidenceReference'] and isinstance(AD['joinedProducerPIDs'],list)
+- free=shutil.disk_usage(base).free
+- assert free>=AD['operatingDiskMarginBytes']+AD['peerAdditionalBudgetBytes']+134217728
+- pressure=int(probe(['/usr/sbin/sysctl','-n','kern.memorystatus_vm_pressure_level']).strip())
+- mem=probe(['/usr/bin/memory_pressure','-Q']);import re
+- percent=int(re.search(r'free percentage:\s*(\d+)%',mem).group(1))
+- hw=int(probe(['/usr/sbin/sysctl','-n','hw.memsize']).strip())
+- assert pressure==1 and hw*percent//100>=AD['operatingRAMMarginBytes']+AD['peerAdditionalRAMBytes']+268435456
+- rows=probe(['/bin/ps','-axo','pid=,comm=']).splitlines()
+- names={'xcodebuild','swift-frontend','swiftc','clang','xctest'}
+- producers=[int(x.split(None,1)[0]) for x in rows if len(x.split(None,1))==2 and pathlib.Path(x.split(None,1)[1]).name in names]
+- assert all(x in AD['joinedProducerPIDs'] for x in producers)
+- lease=plan['finishedArchiveLease'];lp=pathlib.Path(lease['path']);ordinary(lp)
+- assert hashlib.sha256(lp.read_bytes()).hexdigest()==lease['sha256']
+- lj=json.loads(lp.read_bytes());assert lj['state']=='finished' and lj['exit_code']==0 and lj['job_key']==plan['archiveJobKey'] and lj['workspace']==plan['sourcePath']
+- assert isinstance(plan['archiveLocks'],list) and len(plan['archiveLocks'])>=2
+- for p in plan['archiveLocks']:
+-  ordinary(p)
+-  with pathlib.Path(p).open('rb') as f:fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);fcntl.flock(f,fcntl.LOCK_UN)
+-  entry['lockPaths'].append(p)
+- expected={plan['controllerFile']:plan['controllerSHA256'],'finite_observer.py':plan['observerSHA256'],
+- 'PACK-LAUNCHER.py':plan['launcherSHA256'],name:AD['planSHA256'],
+- 'PACK-UNSIGNED-ARCHIVE.py':plan['workerSHA256'],'PACK-PLAN.json':plan['workerPlanSHA256']}
+- assert set(FILES)==set(expected)
+- data={}
+- for n,row in FILES.items():
+-  b=base64.b64decode(row['base64'],validate=True)
+-  assert len(b)==row['bytes'] and hashlib.sha256(b).hexdigest()==expected[n];data[n]=b
+- assert sum(map(len,data.values()))<131072 and end-time.time()>30
+- ctrl.mkdir(mode=0o700);os.chown(ctrl,501,20);entry['controlCreated']=True
+- for n,b in data.items():
+-  p=ctrl/n
+-  with p.open('xb') as f:f.write(b);f.flush();os.fsync(f.fileno())
+-  os.chmod(p,0o644);os.chown(p,501,20)
+-  assert hashlib.sha256(p.read_bytes()).hexdigest()==expected[n]
+- for n,v in [('ADMISSION.actual.json',AD),('ROOT-ENTRY.json',entry)]:
+-  with (ctrl/n).open('x') as f:json.dump(v,f,indent=2);f.write('\n');f.flush();os.fsync(f.fileno())
+-  os.chown(ctrl/n,501,20)
+- assert end-time.time()>30
+- os.execv('/usr/bin/python3',['/usr/bin/python3',str(ctrl/'PACK-LAUNCHER.py'),str(ctrl/name),str(ctrl/'ADMISSION.actual.json')])
+-except BaseException as exc:
+- entry.update(phase='PACK_PRELAUNCH_REFUSAL',endedAt=dt.datetime.now(dt.timezone.utc).isoformat(),error=type(exc).__name__+': '+str(exc),appLaunches=0,workerDispatched=False)
+- print(json.dumps(entry),file=sys.stderr,flush=True)
+- raise
++PLAN_NAME="PLAN.archive-cache-copy.prepared.json"
++planbytes=base64.b64decode(FILES[PLAN_NAME]["base64"],validate=True)
++assert hashlib.sha256(planbytes).hexdigest()==AD["planSHA256"]
++plan=json.loads(planbytes);cfg=plan["hosts"][AD["role"]];base=pathlib.Path(cfg["root"])
++assert os.getuid()==0 and socket.gethostname()==cfg["hostname"]
++assert AD["rootAllocationConfirmed"] is True and AD["owner"]=="/root/apple_notes_sync"
++assert AD["sourceSHA"]==plan["sourceSHA"] and AD["rootAdmissionReference"]
++deadline=datetime.datetime.fromisoformat(AD["absoluteDeadlineUTC"]).timestamp()
++assert 20<deadline-time.time()<=120 and datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(AD["startByUTC"])
++assert AD["role"]=="import" and base.is_dir() and not base.is_symlink()
++for p in [base,*base.parents]:assert p.is_dir() and not p.is_symlink()
++assert base.stat().st_uid==501 and base.stat().st_gid==20
++previous={}
++for key in ["sourceStageResult","sourceStageFull","archiveProfileRead","archiveProfileFull","archiveManagedPlan","priorCopyResult","priorCopyFull"]:
++ binding=plan[key];p=pathlib.Path(binding["path"])
++ assert p.is_file() and not p.is_symlink() and p.stat().st_uid==501 and p.stat().st_size<2097152
++ assert all(not parent.is_symlink() for parent in p.parents)
++ b=p.read_bytes();assert hashlib.sha256(b).hexdigest()==binding["sha256"]
++ previous[key]=json.loads(b)
++assert previous["sourceStageResult"]["outcome"]=="PASS" and previous["sourceStageResult"]["sourceSHA"]==plan["sourceSHA"]
++assert previous["sourceStageFull"]["outcome"]=="FULL_PHYSICAL_RETURN" and previous["sourceStageFull"]["resultSHA256"]==plan["sourceStageResult"]["sha256"]
++assert previous["archiveProfileFull"]["outcome"]=="FULL_PHYSICAL_RETURN" and previous["archiveProfileFull"]["resultSHA256"]==plan["archiveProfileRead"]["sha256"]
++assert previous["archiveManagedPlan"]==plan["cachePlan"]
++prior=previous["priorCopyResult"];prior_full=previous["priorCopyFull"]
++assert prior["outcome"]=="FAILED" and prior["sourceSHA"]==plan["sourceSHA"] and prior["source"]==plan["source"] and prior["destination"]==plan["destination"]
++assert prior["cacheCopyStarted"] is False and prior["partialDestinationPreserved"] is False and prior["resolverInvoked"] is False and prior["archiveDispatched"] is False
++assert prior_full["outcome"]=="FULL_PHYSICAL_RETURN" and prior_full["resultSHA256"]==plan["priorCopyResult"]["sha256"]
++assert not os.path.lexists(base/"control-archive-cache-copy-02") and not os.path.lexists(plan["evidenceRoot"])
++assert not os.path.lexists(plan["destination"])
++expected={plan["controllerFile"]:plan["controllerSHA256"],"finite_observer.py":plan["observerSHA256"],"transit_launcher.py":plan["launcherSHA256"],PLAN_NAME:AD["planSHA256"]}
++assert set(FILES)==set(expected)
++data={}
++for n,row in FILES.items():
++ b=base64.b64decode(row["base64"],validate=True)
++ assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==expected[n]
++ data[n]=b
++assert sum(map(len,data.values()))<131072
++ctrl=base/"control-archive-cache-copy-02";ctrl.mkdir(mode=0o755);os.chown(ctrl,501,20)
++for name,b in data.items():
++ f=ctrl/name
++ with f.open("xb") as out:out.write(b);out.flush();os.fsync(out.fileno())
++ os.chmod(f,0o644);os.chown(f,501,20)
++ assert hashlib.sha256(f.read_bytes()).hexdigest()==expected[name]
++a=ctrl/"ADMISSION.actual.json"
++with a.open("x") as out:out.write(json.dumps(AD,indent=2)+"\n");out.flush();os.fsync(out.fileno())
++os.chown(a,501,20)
++assert deadline-time.time()>20
++os.execv("/usr/bin/python3",["/usr/bin/python3",str(ctrl/"transit_launcher.py"),str(ctrl/PLAN_NAME),str(a)])
+--- new-pack/PACK-PHYSICAL.template.py
++++ reviewed-finite/PHYSICAL.prepared.py
+@@ -1,109 +1,46 @@
+-"""NEW independent PACK closure; uses the reviewed recorded-PID/group/lock two-read method."""
++# Independent post-terminal read of only the exact recorded producer identities and locks.
+ from pathlib import Path
+-import os,sys,json,time,datetime,hashlib,subprocess,fcntl,socket,stat,base64,signal
++import os,sys,json,time,datetime,hashlib,subprocess,fcntl,socket,stat
+ REQUEST=ROOT_FILL_PHYSICAL_REQUEST
+-end=REQUEST['deadlineEpoch'];base=Path(REQUEST['root'])
+-assert os.getuid()==0 and socket.gethostname()==REQUEST['hostname']
++P=Path(REQUEST["root"]);end=REQUEST["deadlineEpoch"]
++assert os.getuid()==0 and socket.gethostname()==REQUEST["hostname"]
+ def remaining(cap=3):
+- n=end-time.time();assert n>0,'Original PACK closure deadline exhausted';return min(n,cap)
+-def expired(*a):raise TimeoutError('Original PACK physical deadline')
+-signal.signal(signal.SIGALRM,expired);signal.setitimer(signal.ITIMER_REAL,max(.01,end-time.time()))
+-def sha(p):
+- h=hashlib.sha256();fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)
+- with os.fdopen(fd,'rb') as f:
+-  while True:
+-   remaining();b=f.read(1048576)
+-   if not b:break
+-   h.update(b)
+- return h.hexdigest()
+-ctrl=base/'control-unsigned-archive-transfer-01'
+-pre=REQUEST.get('prelaunch')
+-pids=set();groups=set();lockpaths=[];packraw=None;wr=None
+-if pre is not None:
+- pids.add(pre['pid']);groups.add(pre['pgid']);lockpaths=list(pre['lockPaths'])
+- for x in pre['commands']:pids.add(x['pid']);groups.add(x['pgid'])
+- result={'outcome':'PRELAUNCH_REFUSED','sourceSHA':REQUEST['sourceSHA'],'commands':[],'workerDispatched':False}
+-elif REQUEST.get('resultSHA256') is None:
+- rootentry=json.loads((ctrl/'ROOT-ENTRY.json').read_bytes())
+- pids.update([rootentry['pid'],REQUEST['launcherPID'],REQUEST['childPID']])
+- groups.update([rootentry['pgid'],REQUEST['launcherPGID'],REQUEST['childPGID']])
+- for x in rootentry['commands']:pids.add(x['pid']);groups.add(x['pgid'])
+- lockpaths=list(rootentry['lockPaths'])
+- result={'outcome':'MISSING_SUPERVISOR_TERMINAL','sourceSHA':REQUEST['sourceSHA'],'workerDispatched':False}
+- # Without a terminal record only an absent durable dispatch intent proves no worker.
+- # Any possible worker requires explicit reconciliation; never infer it absent.
+- result['unknownWorkerOwnership']=(ctrl/'ONE-PACK-INTENT.json').exists()
+-else:
+- rp=ctrl/'SUPERVISOR-RESULT.json'
+- assert rp.is_file() and not rp.is_symlink() and rp.stat().st_uid==501 and rp.stat().st_size<=2097152
+- assert sha(rp)==REQUEST['resultSHA256'];result=json.loads(rp.read_bytes())
+- pids.update([result['controllerPID'],REQUEST['launcherPID'],REQUEST['childPID']])
+- groups.update([result['controllerPGID'],REQUEST['launcherPGID'],REQUEST['childPGID']])
+- rootentry=json.loads((ctrl/'ROOT-ENTRY.json').read_bytes())
+- pids.add(rootentry['pid']);groups.add(rootentry['pgid'])
+- for x in rootentry['commands']+result['commands']:pids.add(x['pid']);groups.add(x['pgid'])
+- lockpaths=list(result['lockPaths'])
+- if result['workerDispatched']:
+-  pids.add(result['workerPID']);groups.add(result['workerPGID'])
+- if result.get('tarProcess'):
+-  pids.add(result['tarProcess']['pid']);groups.add(result['tarProcess']['pgid'])
+- if result.get('worker'):
+-  for x in result['worker']['commands']:pids.add(x['pid']);groups.add(x['pgid'])
+- if result.get('workerResultPath'):
+-  wp=Path(result['workerResultPath'])
+-  assert wp==base/'unsigned-archive-packet-01/RESULT.json' and not wp.is_symlink()
+-  packraw=wp.read_bytes();assert hashlib.sha256(packraw).hexdigest()==result['workerResultSHA256']
+-  wr=json.loads(packraw)
+-assert all(type(n) is int and n>1 for n in pids|groups)
++ r=end-time.time();assert r>0,"Closure deadline exhausted";return min(r,cap)
++def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++ev=P/"ios-cache-source-stage-02";rp=ev/"RESULT.json"
++result=json.loads(rp.read_bytes());assert sha(rp)==REQUEST["resultSHA256"]
++pids={result["controllerPID"],REQUEST["launcherPID"],REQUEST["childPID"]}
++groups={result["controllerPGID"],REQUEST["launcherPGID"],REQUEST["childPGID"]}
++for g in result.get("groups",[]):pids.add(g["pid"]);groups.add(g["pgid"])
+ observations=[]
+ for iteration in range(2):
+- q=subprocess.run(['/bin/ps','-axo','pid=,ppid=,pgid=,comm='],text=True,capture_output=True,timeout=remaining())
++ item={"at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"pids":[],"groups":[],"locks":[]}
++ q=subprocess.run(["/bin/ps","-axo","pid=,ppid=,pgid=,comm="],text=True,capture_output=True,timeout=remaining())
+  available=q.returncode==0;rows=[]
+  if available:
+   for line in q.stdout.splitlines():
+-   a=line.split(None,3)
+-   if len(a)==4:
+-    pid,ppid,pgid=map(int,a[:3])
+-    if pid in pids or pgid in groups:rows.append({'pid':pid,'ppid':ppid,'pgid':pgid,'executable':a[3]})
+- item={'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+-  'pids':[{'id':n,'available':available,'absent':available and not any(x['pid']==n for x in rows)} for n in sorted(pids)],
+-  'groups':[{'id':n,'available':available,'absent':available and not any(x['pgid']==n for x in rows)} for n in sorted(groups)],
+-  'locks':[],'remainingRecordedOwnedRows':rows}
+- for name in lockpaths:
+-  p=Path(name);s=p.lstat();assert stat.S_ISREG(s.st_mode) and (s.st_uid,s.st_gid)==(501,20)
+-  with p.open('rb') as f:
++   fields=line.split(None,3)
++   if len(fields)==4:
++    pid,ppid,pgid=map(int,fields[:3])
++    if pid in pids or pgid in groups:rows.append({"pid":pid,"ppid":ppid,"pgid":pgid,"executable":fields[3]})
++ for value in sorted(pids):item["pids"].append({"id":value,"available":available,"absent":available and not any(r["pid"]==value for r in rows)})
++ for value in sorted(groups):item["groups"].append({"id":value,"available":available,"absent":available and not any(r["pgid"]==value for r in rows)})
++ item["remainingRecordedOwnedRows"]=rows
++ for name in result.get("lockPaths",[]):
++  p=Path(name);assert p.is_file() and not p.is_symlink()
++  assert p.stat().st_uid==501 and p.stat().st_gid==20
++  with p.open("rb") as f:
+    try:fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);fcntl.flock(f,fcntl.LOCK_UN);free=True
+    except BlockingIOError:free=False
+-  item['locks'].append({'path':name,'free':free})
++  item["locks"].append({"path":name,"free":free})
+  observations.append(item)
+  if iteration==0:
+   assert remaining(3)>2;time.sleep(2)
+-full=not result.get('unknownWorkerOwnership',False) and all(x['available'] and x['absent'] for s in observations for k in ('pids','groups') for x in s[k]) and all(x['free'] for s in observations for x in s['locks'])
+-record={'schema':'NotebookUnsignedArchivePackPhysical.v1','outcome':'FULL_PACKAGING_PHYSICAL_RETURN' if full else 'HANDOFF_REQUIRED',
+- 'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sourceSHA':result['sourceSHA'],
+- 'supervisorResultSHA256':REQUEST.get('resultSHA256'),'resultSHA256':result.get('workerResultSHA256'),
+- 'supervisorOutcome':result['outcome'],'packOutcome':None if wr is None else wr['outcome'],
+- 'observations':observations,'appLaunches':0,'automaticTransfer':False,'noForeignSignals':True,
+- 'retainedPartialBytesNotDeleted':True,'unknownWorkerOwnership':result.get('unknownWorkerOwnership',False),'externalReaderNaturalExitRequired':True,'freeBytes':os.statvfs('/System/Volumes/Data').f_bavail*os.statvfs('/System/Volumes/Data').f_frsize,
+- 'futureRAMBytes':0 if full else None,'futureNewDiskBytes':0 if full else None}
+-if result.get('leasePath'):
+- p=Path(result['leasePath']);assert sha(p)==result['leaseSHA256']
+- record['finishedLeaseSHA256']=result['leaseSHA256']
+-packet=base/'unsigned-archive-packet-01/notebook-unsigned-2026121102-57f8ff69.tar.gz'
+-if os.path.lexists(packet):
+- s=packet.lstat();assert stat.S_ISREG(s.st_mode) and (s.st_uid,s.st_gid)==(501,20)
+- record['packetRetained']={'bytes':s.st_size,'mode':stat.S_IMODE(s.st_mode),'device':s.st_dev,'inode':s.st_ino}
+- if wr and wr['outcome']=='PASS':
+-  remaining();assert s.st_size==wr['packetBytes'] and sha(packet)==wr['packetSHA256']
+-  record['packetSHA256']=wr['packetSHA256']
+-remaining()
+-raw=(json.dumps(record,indent=2)+'\n').encode()
+-path=None
+-if pre is None:
+- p=ctrl/'PHYSICAL-CLOSURE.json';assert not os.path.lexists(p)
+- with p.open('xb') as f:f.write(raw);f.flush();os.fsync(f.fileno())
+- os.chown(p,501,20);path=str(p)
+-files=[{'name':'PACK-PHYSICAL.mac-raw.json','bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'base64':base64.b64encode(raw).decode()}]
+-if packraw is not None:files.append({'name':'PACK-RESULT.mac-raw.json','bytes':len(packraw),'sha256':hashlib.sha256(packraw).hexdigest(),'base64':base64.b64encode(packraw).decode()})
+-print(json.dumps({'phase':'PHYSICAL_TERMINAL','outcome':'FULL_PHYSICAL_RETURN' if full else 'HANDOFF_REQUIRED','path':path,'sha256':hashlib.sha256(raw).hexdigest(),'record':record,'rawFiles':files}),flush=True)
++full=all(x["available"] and x["absent"] for o in observations for k in ("pids","groups") for x in o[k]) and all(x["free"] for o in observations for x in o["locks"])
++record={"outcome":"FULL_PHYSICAL_RETURN" if full else "HANDOFF_REQUIRED","at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"resultSHA256":REQUEST["resultSHA256"],"sourceSHA":result["sourceSHA"],"observations":observations,"noForeignSignals":True,"freeBytes":os.statvfs("/System/Volumes/Data").f_bavail*os.statvfs("/System/Volumes/Data").f_frsize,"retainedBytesNotFreed":True}
++q=ev/"PHYSICAL-CLOSURE.json";assert not os.path.lexists(q)
++b=(json.dumps(record,indent=2)+"\n").encode()
++with q.open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
++os.chown(q,501,20)
++print(json.dumps({"phase":"PHYSICAL_TERMINAL","outcome":record["outcome"],"path":str(q),"sha256":hashlib.sha256(b).hexdigest(),"record":record}),flush=True)
+ sys.exit(0 if full else 1)
+--- new-pack/RUN-PACK.prepared.py
++++ reviewed-finite/RUN-CACHE-COPY.prepared.py
+@@ -1,28 +1,27 @@
+-"""NEW PACK binding of the reviewed finite single-host operator, including automatic external closure."""
++"""Retained finite single-host operator for the explicitly new Archive cache-copy adapter."""
+ from pathlib import Path
+ import os,sys,json,hashlib,time,datetime,subprocess,shlex,select,base64,signal,shutil,concurrent.futures
+ Q=Path(__file__).resolve().parent;ap,ev=map(Path,sys.argv[1:3])
+-planpath=Q/"PACK-SUPERVISOR-PLAN.json";plan=json.loads(planpath.read_bytes());ad=json.loads(ap.read_bytes())
++planpath=Q/"PLAN.archive-cache-copy.prepared.json";plan=json.loads(planpath.read_bytes());ad=json.loads(ap.read_bytes())
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+ assert ad["rootAllocationConfirmed"] is True and ad["planSHA256"]==sha(planpath) and ad["owner"]=="/root/apple_notes_sync"
+ assert ad["sourceSHA"]==plan["sourceSHA"] and ad["rootAdmissionReference"]
+ end=datetime.datetime.fromisoformat(ad["absoluteDeadlineUTC"]).timestamp()
+-assert 30<end-time.time()<=180
+-active=end-30;start=time.monotonic();procs={};handles=[];entries={};terminal={};closures={}
++assert 20<end-time.time()<=120
++active=end-20;start=time.monotonic();procs={};handles=[];entries={};terminal={};closures={}
+ assert not os.path.lexists(ev) and ev.parent.is_dir()
+ assert isinstance(ad["peerAdditionalGCPBudgetBytes"],int) and ad["peerAdditionalGCPBudgetBytes"]>=0
+ assert ad["GCPPeerScopeReference"]
+-assert shutil.disk_usage(ev.parent).free>=98*1024**2+ad["peerAdditionalGCPBudgetBytes"]
++assert shutil.disk_usage(ev.parent).free>=112*1024**2+ad["peerAdditionalGCPBudgetBytes"]
+ for name,digest in plan["transportFiles"].items():assert sha(Q/name)==digest
+ small={}
+-for name in [plan["controllerFile"],"PACK-LAUNCHER.py","finite_observer.py",planpath.name,"PACK-UNSIGNED-ARCHIVE.py","PACK-PLAN.json"]:
++for name in [plan["controllerFile"],"transit_launcher.py","finite_observer.py",planpath.name]:
+  b=(Q/name).read_bytes();small[name]={"bytes":len(b),"base64":base64.b64encode(b).decode()}
+ assert sum(x["bytes"] for x in small.values())<131072
+ ev.mkdir();(ev/"ADMISSION.actual.json").write_bytes(ap.read_bytes())
+ def persist(name,j):
+  b=(json.dumps(j,indent=2,ensure_ascii=False)+"\n").encode()
+- disk_guard(len(b),terminal=name=="PHYSICAL-CLOSURE.json")
+  with (ev/name).open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
+  return hashlib.sha256(b).hexdigest()
+ def sshargv(role,remote):
+@@ -31,52 +30,48 @@
+  assert active-time.time()>0
+  actual={k:v for k,v in ad.items() if k!="hosts"}
+  actual.update(ad["hosts"][role]);actual["role"]=role
+- remote=(Q/"PACK-ROOT-ENTRY.template.py").read_text().replace("AD=ROOT_FILL_FRESH_ADMISSION","AD="+repr(actual)).replace("FILES=ROOT_FILL_SMALL_FILES","FILES="+repr(small))
++ remote=(Q/"REMOTE-ENVELOPE.prepared.py").read_text().replace("AD=ROOT_FILL_FRESH_ADMISSION","AD="+repr(actual)).replace("FILES=ROOT_FILL_SMALL_FILES","FILES="+repr(small))
+  assert "ROOT_FILL_" not in remote
+- disk_guard(len(remote.encode()))
+  (ev/(role+"-REMOTE.actual.py")).write_text(remote)
+  err=(ev/(role+"-STDERR.log")).open("wb",buffering=0);handles.append(err)
+  assert active-time.time()>0
+- p=subprocess.Popen(sshargv(role,remote),stdin=subprocess.PIPE if role=="pack" else subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=err,start_new_session=True)
++ p=subprocess.Popen(sshargv(role,remote),stdin=subprocess.PIPE if role=="import" else subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=err,start_new_session=True)
+  os.set_blocking(p.stdout.fileno(),False)
+- if role=="pack":os.set_blocking(p.stdin.fileno(),False)
++ if role=="import":os.set_blocking(p.stdin.fileno(),False)
+  procs[role]=p;entries[role]={"sshPID":p.pid,"sshPGID":p.pid,"role":role,"at":now()}
+  persist(role+"-SSH-ENTRY.json",entries[role])
+  print(json.dumps(entries[role]),flush=True)
+  return p
+ def allowance():
+- r=active-time.time();assert r>0,"Original 150-second active PACK window expired";return min(1,r)
+-def disk_guard(additional=0,terminal=False):
+- assert type(additional) is int and additional>=0
+- # Reserve closure metadata inside the original 2 MiB cap; never enlarge it.
+- limit=2*1024**2-(0 if terminal else 64*1024)
+- assert sum(p.stat().st_size for p in ev.iterdir() if p.is_file())+additional<=limit,"GCP projected metadata cap"
+- assert shutil.disk_usage(ev.parent).free>=96*1024**2+ad["peerAdditionalGCPBudgetBytes"]+additional
++ r=active-time.time();assert r>0,"Original 100-second active source window expired";return min(1,r)
++def disk_guard():
++ assert sum(p.stat().st_size for p in ev.iterdir() if p.is_file())<=16*1024**2,"GCP metadata cap"
++ assert shutil.disk_usage(ev.parent).free>=96*1024**2+ad["peerAdditionalGCPBudgetBytes"]
+ def jsonlines(p):
+  found=[]
+  for b in p.read_bytes().splitlines():
+   try:found.append(json.loads(b))
+   except (UnicodeDecodeError,json.JSONDecodeError):pass
+  return found
+-out=(ev/"pack-STDOUT.log").open("wb",buffering=0);handles.append(out)
++out=(ev/"import-STDOUT.log").open("wb",buffering=0);handles.append(out)
+ result={"outcome":"FAILED","at":now(),"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"automaticRetry":False,"noResidentSourceArchive":True,"physicalClosureRequired":True}
+ sent=0;readbytes=0;wirehash=hashlib.sha256();ready=False;buf=bytearray();eof=False;closed_stdin=False
+ try:
+- receiver=spawn("pack");receiver.stdin.close();ready=True;receiver_eof=False;lastdisk=0
++ receiver=spawn("import");receiver.stdin.close();ready=True;receiver_eof=False;lastdisk=0
+  while not (receiver_eof and receiver.poll() is not None):
+   seconds=allowance()
+   if time.monotonic()-lastdisk>1:disk_guard();lastdisk=time.monotonic()
+   rd,_,_=select.select([] if receiver_eof else [receiver.stdout.fileno()],[],[],seconds)
+   if rd:
+    b=os.read(receiver.stdout.fileno(),65536)
+-   if b:disk_guard(len(b));out.write(b)
++   if b:out.write(b)
+    else:receiver_eof=True
+- assert receiver.returncode==0,("pack",receiver.returncode)
+- rows=jsonlines(ev/"pack-STDERR.log")
++ assert receiver.returncode==0,("import",receiver.returncode)
++ rows=jsonlines(ev/"import-STDERR.log")
+  ts=[r for r in rows if r.get("phase")=="TRANSIT_TERMINAL"];ls=[r for r in rows if r.get("phase")=="REMOTE_LAUNCHER"]
+  assert len(ts)==len(ls)==1 and ts[0]["outcome"]=="PASS" and ts[0]["wireBytes"]==0
+- terminal["pack"]=ts[0];entries["pack"].update(ls[0])
+- result.update(outcome="PACK_AND_QUALIFICATION_PASS",sentBytes=0,readBytes=0,remoteTerminal=terminal)
++ terminal["import"]=ts[0];entries["import"].update(ls[0])
++ result.update(outcome="CACHE_COPY_AND_QUALIFICATION_PASS",sentBytes=0,readBytes=0,remoteTerminal=terminal)
+ except BaseException as exc:
+  result.update(error=type(exc).__name__+": "+str(exc),sentBytes=sent,readBytes=readbytes,remoteMutationUnknown=ready)
+ finally:
+@@ -95,15 +90,9 @@
+ def close_role(role):
+  p=procs[role];rows=jsonlines(ev/(role+"-STDERR.log"))
+  ts=[r for r in rows if r.get("phase")=="TRANSIT_TERMINAL" and r.get("sha256")];ls=[r for r in rows if r.get("phase")=="REMOTE_LAUNCHER"]
+- assert p.poll() is not None
+- pre=[r for r in rows if r.get("phase")=="PACK_PRELAUNCH_REFUSAL"]
+- request={"root":plan["hosts"][role]["root"],"hostname":plan["hosts"][role]["hostname"],"deadlineEpoch":end-3,"sourceSHA":plan["sourceSHA"]}
+- if len(pre)==1 and not ls:
+-  request.update(prelaunch=pre[0],resultSHA256=None)
+- else:
+-  assert len(ls)==1 and len(ts)<=1
+-  request.update(resultSHA256=ts[0]["sha256"] if ts else None,**{k:ls[0][k] for k in ["launcherPID","launcherPGID","childPID","childPGID"]})
+- remote=(Q/"PACK-PHYSICAL.template.py").read_text().replace("REQUEST=ROOT_FILL_PHYSICAL_REQUEST","REQUEST="+repr(request))
++ assert p.poll() is not None and len(ts)==len(ls)==1
++ request={"root":plan["hosts"][role]["root"],"hostname":plan["hosts"][role]["hostname"],"deadlineEpoch":end-3,"resultSHA256":ts[0]["sha256"],**{k:ls[0][k] for k in ["launcherPID","launcherPGID","childPID","childPGID"]}}
++ remote=(Q/"PHYSICAL.prepared.py").read_text().replace("REQUEST=ROOT_FILL_PHYSICAL_REQUEST","REQUEST="+repr(request))
+  remaining=end-time.time()-3;assert remaining>3
+  cp=subprocess.Popen(sshargv(role,remote),stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
+  try:a,b=cp.communicate(timeout=max(.01,end-time.time()-3))
+@@ -115,16 +104,9 @@
+    try:cp.wait(timeout=max(.01,min(1,end-time.time())))
+    except subprocess.TimeoutExpired:pass
+   raise
+- disk_guard(len(a)+len(b))
+  (ev/(role+"-PHYSICAL-STDOUT.log")).write_bytes(a);(ev/(role+"-PHYSICAL-STDERR.log")).write_bytes(b)
+  assert cp.returncode==0,(role,cp.returncode,b[-300:])
+  j=json.loads(a);assert j["phase"]=="PHYSICAL_TERMINAL" and j["outcome"]=="FULL_PHYSICAL_RETURN"
+- for item in j["rawFiles"]:
+-  raw=base64.b64decode(item["base64"],validate=True)
+-  assert len(raw)==item["bytes"] and hashlib.sha256(raw).hexdigest()==item["sha256"]
+-  assert item["name"] in {"PACK-RESULT.mac-raw.json","PACK-PHYSICAL.mac-raw.json"}
+-  disk_guard(len(raw))
+-  with (ev/item["name"]).open("xb") as f:f.write(raw);f.flush();os.fsync(f.fileno())
+  return {"role":role,"externalReadPID":cp.pid,"externalReadPGID":cp.pid,"externalReadNaturalExit":cp.returncode,"receipt":j}
+ futures={}
+ with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+@@ -150,4 +132,4 @@
+ physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","remote":closures,"GCPKnownChildObservations":local,"GCPControllerRequiresProviderNaturalTerminal":True,"futureBudgetsReleasedByRootOnly":True,"retainedBytesNotFreed":True}
+ persist("PHYSICAL-CLOSURE.json",physical)
+ print(json.dumps({"outcome":result["outcome"],"physical":physical["outcome"],"transportResultSHA256":sha(ev/"TRANSPORT-RESULT.json"),"physicalSHA256":sha(ev/"PHYSICAL-CLOSURE.json"),"evidence":str(ev)}),flush=True)
+-sys.exit(0 if result["outcome"]=="PACK_AND_QUALIFICATION_PASS" and full else 1)
++sys.exit(0 if result["outcome"]=="CACHE_COPY_AND_QUALIFICATION_PASS" and full else 1)
+--- new-pack/PACK-LAUNCHER.py
++++ reviewed-finite/transit_launcher.py
+@@ -1,4 +1,4 @@
+-"""NEW PACK binding of the reviewed 6c01 Aqua outer; original PACK180/150/30 bounds."""
++"""Original finite 6c01 Aqua outer; diagnostics go to stderr to preserve the source stream."""
+ from pathlib import Path
+ import datetime as dt,hashlib,json,os,signal,subprocess,sys,time
+ p,a=map(Path,sys.argv[1:3]);assert os.getuid()==0
+@@ -8,16 +8,16 @@
+ controller=p.parent/plan["controllerFile"]
+ assert sha(controller)==plan["controllerSHA256"] and sha(p.parent/"finite_observer.py")==plan["observerSHA256"]
+ end=dt.datetime.fromisoformat(ad["absoluteDeadlineUTC"]).timestamp()
+-remaining=end-time.time();assert 30<remaining<=180
++remaining=end-time.time();assert 20<remaining<=120
+ argv=["/bin/launchctl","asuser","501","/usr/bin/sudo","-n","-H","-u","m1","/usr/bin/env","PYTHONDONTWRITEBYTECODE=1","DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer","/usr/bin/python3",str(controller),str(p),str(a)]
+-assert end-time.time()>30
++assert end-time.time()>20
+ proc=subprocess.Popen(argv,start_new_session=True)
+ print(json.dumps({"phase":"REMOTE_LAUNCHER","at":dt.datetime.now(dt.timezone.utc).isoformat(),"launcherPID":os.getpid(),"launcherPGID":os.getpgrp(),"childPID":proc.pid,"childPGID":proc.pid,"role":ad["role"]}),file=sys.stderr,flush=True)
+ timeout=False
+-try:proc.wait(timeout=max(.01,end-time.time()-20))
++try:proc.wait(timeout=max(.01,end-time.time()-15))
+ except subprocess.TimeoutExpired:
+  timeout=True
+- for sig,cap in [(signal.SIGTERM,3),(signal.SIGKILL,2)]:
++ for sig,cap in [(signal.SIGTERM,5),(signal.SIGKILL,5)]:
+   if proc.poll() is not None:break
+   try:os.killpg(proc.pid,sig)
+   except ProcessLookupError:pass

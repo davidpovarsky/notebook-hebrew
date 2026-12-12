@@ -1,0 +1,681 @@
+--- original/PACK-SIGNED-APP.py
++++ prepared/PACK-UNSIGNED-ARCHIVE.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""NEW finite native-tar adapter for the already signed 1102 app; no app launch."""
++"""Original finite native-tar adapter, explicitly rebound to the complete unsigned 1102 Archive."""
+ import datetime, hashlib, json, os, pathlib, plistlib, posixpath, re, resource
+ import shutil, signal, socket, stat, subprocess, sys, tarfile, time
+ 
+@@ -8,8 +8,8 @@
+ ADMISSION_PATH = pathlib.Path(__file__).with_name('PACK-ADMISSION.json')
+ SOURCE = '57f8ff693807700e6dc9f177a845c5f1ebc38a91'
+ HOST = 'b9c3396a-d75c-4700-870e-9cb7387c97ae'
+-BID = 'com.davidpovarsky.NotebookHebrew.QA.d2f85ca0'
+-TEAM = 'NA6HPWARQ2'
++ARCHIVE_SOURCE_PATH = "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/archives/57f8ff693807/NotebookUnsigned.xcarchive"
++SHIPPING_PRODUCTS = [{"bundleID":"com.davidpovarsky.NotebookHebrew","path":"Products/Applications/Notebook.app","target":"Notebook"},{"bundleID":"com.davidpovarsky.NotebookHebrew.Widgets","path":"Products/Applications/Notebook.app/PlugIns/NotebookWidgets.appex","target":"NotebookWidgets"},{"bundleID":"com.davidpovarsky.NotebookHebrew.Share","path":"Products/Applications/Notebook.app/PlugIns/NotebookShare.appex","target":"NotebookShare"},{"bundleID":"com.davidpovarsky.NotebookHebrew.QuickLook","path":"Products/Applications/Notebook.app/PlugIns/NotebookQuickLook.appex","target":"NotebookQuickLook"},{"bundleID":"com.davidpovarsky.NotebookHebrew.Thumbnail","path":"Products/Applications/Notebook.app/PlugIns/NotebookThumbnail.appex","target":"NotebookThumbnail"}]
+ records = []
+ started = time.monotonic()
+ work_end = started + 150
+@@ -91,7 +91,7 @@
+             link = os.readlink(path)
+             resolved = posixpath.normpath(posixpath.join(posixpath.dirname(rel), link))
+             assert not link.startswith('/') and resolved != '..' and not resolved.startswith('../')
+-            result[rel] = {'link': link}
++            result[rel] = {'link': link, 'mode': stat.S_IMODE(info.st_mode)}
+         elif stat.S_ISREG(info.st_mode):
+             result[rel] = {'sha256': digest(path), 'bytes': info.st_size,
+                            'mode': stat.S_IMODE(info.st_mode)}
+@@ -100,9 +100,72 @@
+             directories[rel] = stat.S_IMODE(info.st_mode)
+     return result, directories
+ 
++def archive_views(manifest, root_mode):
++    assert manifest['sourceSHA'] == SOURCE
++    assert manifest['archive'] == ARCHIVE_SOURCE_PATH
++    rows = manifest['entries']
++    assert isinstance(rows, list) and rows
++    members, dirs, kinds = {}, {'.': root_mode}, {}
++    for x in rows:
++        rel = x['path']
++        assert isinstance(rel, str) and rel not in ('', '.') and not rel.startswith('/')
++        assert posixpath.normpath(rel) == rel and '..' not in rel.split('/')
++        assert rel not in kinds and type(x['mode']) is int and 0 <= x['mode'] <= 0o7777
++        kinds[rel] = x['kind']
++        if x['kind'] == 'file':
++            assert set(x) == {'path', 'mode', 'kind', 'bytes', 'sha256'}
++            assert type(x['bytes']) is int and x['bytes'] >= 0
++            assert re.fullmatch('[0-9a-f]{64}', x['sha256'])
++            members[rel] = {k: x[k] for k in ('sha256', 'bytes', 'mode')}
++        elif x['kind'] == 'directory':
++            assert set(x) == {'path', 'mode', 'kind'}
++            dirs[rel] = x['mode']
++        else:
++            assert x['kind'] == 'symlink' and set(x) == {'path', 'mode', 'kind', 'target'}
++            link = x['target']
++            resolved = posixpath.normpath(posixpath.join(posixpath.dirname(rel), link))
++            assert isinstance(link, str) and not link.startswith('/')
++            assert resolved != '..' and not resolved.startswith('../')
++            members[rel] = {'link': link, 'mode': x['mode']}
++    for rel in kinds:
++        parent = posixpath.dirname(rel)
++        while parent:
++            assert kinds.get(parent) == 'directory', ('Non-directory archive ancestor', rel)
++            parent = posixpath.dirname(parent)
++    assert kinds.get('Info.plist') == 'file'
++    return members, dirs
++
++def check_archive_provenance(ar, closed, manifest, products, hashes):
++    assert ar['outcome'] == 'PASS_UNSIGNED_ARCHIVE_CUSTODY'
++    assert ar['sourceSHA'] == SOURCE and ar['archivePath'] == ARCHIVE_SOURCE_PATH
++    assert ar['actualShippingProducts'] == 5 and ar['archiveDispatched'] is True
++    assert all(ar[k] is False for k in ('signed', 'exported', 'uploaded'))
++    assert ar['archiveFilesSHA256'] == hashes['ARCHIVE-FILES.json']
++    assert ar['productReceiptSHA256'] == hashes['ACTUAL-FIVE-PRODUCTS.json']
++    assert closed['schema'] == 'NotebookUnsignedArchiveExternalPhysicalClosure.v1'
++    assert closed['scopePhysicallyClosed'] is True
++    assert closed['resultSHA256'] == hashes['ARCHIVE-RESULT.json']
++    assert closed['retainedArchivePath'] == ARCHIVE_SOURCE_PATH
++    assert closed['providerTerminalExitCode'] == 0
++    assert closed['originalUnsignedArchivePreserved'] is True
++    assert all(closed[k] is False for k in ('signed', 'exported', 'uploaded'))
++    assert len(closed['samples']) == 2
++    for sample in closed['samples']:
++        assert sample['closed'] and sample['workspaceLockFree']
++        assert sample['managedLease']['state'] == 'finished' and sample['managedLease']['exit_code'] == 0
++        assert all(x['absent'] for k in ('pids', 'groups') for x in sample[k])
++    assert len(products) == 5
++    assert [{k: p[k] for k in ('bundleID', 'path', 'target')} for p in products] == SHIPPING_PRODUCTS
++    for p in products:
++        assert p['version'] == '1.5.2' and p['build'] == '2026121102'
++        assert p['platform'] == 'iPhoneOS' and 'arm64' in p['architectures'].split()
++        assert re.fullmatch('[0-9a-f]{64}', p['infoSHA256'])
++        assert re.fullmatch('[0-9a-f]{64}', p['executableSHA256'])
++    assert manifest['sourceSHA'] == SOURCE and manifest['archive'] == ARCHIVE_SOURCE_PATH
++
+ result = {'startedAt': now(), 'controllerPID': os.getpid(),
+           'controllerPGID': os.getpgrp(), 'sourceSHA': SOURCE,
+-          'adapterKind': 'NEW_NATIVE_TAR_PACKAGING_ADAPTER',
++          'adapterKind': 'ORIGINAL_NATIVE_TAR_ADAPTED_TO_UNSIGNED_ARCHIVE',
+           'outcome': 'FAILED_OR_UNCERTAIN', 'commands': records,
+           'appLaunched': False, 'appRegistered': False, 'sourceWritesPerformed': False,
+           'automaticTransfer': False}
+@@ -130,30 +193,41 @@
+     assert admission['peerDiskBytes'] >= 0 and admission['peerRAMBytes'] >= 0
+     assert admission['noUnreconciledWriter'] is True
+ 
+-    signed = load_bound(plan['signedResultPath'], plan['signedResultSHA256'])
+-    closed = load_bound(plan['signedFullPath'], plan['signedFullSHA256'])
+-    app = pathlib.Path(plan['signedAppPath'])
+-    assert signed['status'] == 'PASS' and signed['sourceSHA'] == SOURCE
+-    assert signed['version'] == '1.5.2/2026121102'
+-    assert signed['bundleIdentifier'] == BID and signed['outputApp'] == str(app)
+-    assert signed['expectedTeamIdentifier'] == TEAM and signed['appLaunched'] is False
+-    assert signed['entitlementsUnchanged'] and signed['appIntentsMetadataUnchanged']
+-    assert signed['sourceAppUnchanged']
+-    assert len(signed['identityChecks']) == 6
+-    assert all(x['team'] == TEAM and x['strictVerification'] for x in signed['identityChecks'])
+-    assert closed['outcome'] == 'FULL_RECORDED_SIGNER_RETURN'
+-    assert closed['helperResultSHA256'] == plan['signedResultSHA256']
+-    assert closed['allRecordedPIDsAbsentTwice'] and closed['allRecordedPrivateGroupsAbsentTwice']
+-    assert closed['appLaunched'] is False and closed['foreignSignals'] is False
+-    assert app.is_dir() and not app.is_symlink()
+-    expected = signed['outputInventory']
++    assert plan['owner'] == '/root/apple_notes_sync'
++    assert plan['archivePath'] == ARCHIVE_SOURCE_PATH
++    proof_paths = {
++        'ARCHIVE-RESULT.json': (plan['archiveResultPath'], plan['archiveResultSHA256']),
++        'ARCHIVE-PHYSICAL-CLOSURE.json': (plan['archiveFullPath'], plan['archiveFullSHA256']),
++        'ARCHIVE-FILES.json': (plan['archiveFilesPath'], plan['archiveFilesSHA256']),
++        'ACTUAL-FIVE-PRODUCTS.json': (plan['productsPath'], plan['productReceiptSHA256'])}
++    proof_raw, proofs = {}, {}
++    for name, (path, expected_hash) in proof_paths.items():
++        assert isinstance(expected_hash, str) and re.fullmatch('[0-9a-f]{64}', expected_hash)
++        p = pathlib.Path(path)
++        assert p.lstat().st_uid == 501 and p.stat().st_size <= 2097152
++        proofs[name] = load_bound(p, expected_hash)
++        raw = p.read_bytes()
++        assert hashlib.sha256(raw).hexdigest() == expected_hash
++        proof_raw[name] = raw
++    assert sum(map(len, proof_raw.values())) <= 2097152
++    proof_hashes = {name: item[1] for name, item in proof_paths.items()}
++    check_archive_provenance(proofs['ARCHIVE-RESULT.json'],
++        proofs['ARCHIVE-PHYSICAL-CLOSURE.json'], proofs['ARCHIVE-FILES.json'],
++        proofs['ACTUAL-FIVE-PRODUCTS.json'], proof_hashes)
++    app = pathlib.Path(ARCHIVE_SOURCE_PATH)
++    assert app.is_dir() and not app.is_symlink() and app.name == 'NotebookUnsigned.xcarchive'
+     before, directories = inventory(app)
+-    assert before == expected and len(before) == plan['signedMemberCount']
+-    assert sum(x.get('bytes', 0) for x in before.values()) == plan['signedRegularFileBytes']
+-    info = plistlib.loads((app/'Contents/Info.plist').read_bytes())
+-    assert info['CFBundleIdentifier'] == BID
+-    assert str(info['CFBundleVersion']) == '2026121102'
+-    assert str(info['CFBundleShortVersionString']) == '1.5.2'
++    expected, expected_dirs = archive_views(proofs['ARCHIVE-FILES.json'], directories['.'])
++    assert (before, directories) == (expected, expected_dirs)
++    for item in proofs['ACTUAL-FIVE-PRODUCTS.json']:
++        product = app / item['path']
++        info_path = product / 'Info.plist'
++        assert digest(info_path) == item['infoSHA256']
++        info = plistlib.loads(info_path.read_bytes())
++        assert info['CFBundleIdentifier'] == item['bundleID']
++        assert info['CFBundleVersion'] == '2026121102' and info['CFBundleShortVersionString'] == '1.5.2'
++        assert info['CFBundleSupportedPlatforms'] == ['iPhoneOS']
++        assert digest(product / info['CFBundleExecutable']) == item['executableSHA256']
+ 
+     pressure = int(command(['/usr/sbin/sysctl', '-n', 'kern.memorystatus_vm_pressure_level']))
+     mem = command(['/usr/bin/memory_pressure', '-Q'])
+@@ -172,11 +246,15 @@
+     candidate.mkdir(mode=0o700)
+     evidence = candidate
+     packet = evidence / plan['packetName']
+-    assert packet.name == 'notebook-qa-2026121102-57f8ff69.tar.gz'
++    assert packet.name == 'notebook-unsigned-2026121102-57f8ff69.tar.gz'
++    for name, raw in proof_raw.items():
++        fd = os.open(evidence/name, os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW, 0o600)
++        with os.fdopen(fd, 'wb') as stream:
++            stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+     save('START.json', {'atUTC': now(), 'planSHA256': digest(PLAN_PATH),
+          'admission': admission, 'controllerPID': os.getpid(), 'controllerPGID': os.getpgrp(),
+-         'sourceApp': str(app), 'signedResultSHA256': plan['signedResultSHA256'],
+-         'signedFullSHA256': plan['signedFullSHA256'], 'sourceMemberCount': len(before),
++         'sourceArchive': str(app), 'archiveResultSHA256': plan['archiveResultSHA256'],
++         'archiveFullSHA256': plan['archiveFullSHA256'], 'sourceMemberCount': len(before),
+          'sourceDirectoryModes': directories, 'freeBytes': free,
+          'estimatedAvailableRAMBytes': total*percentage//100, 'pressure': pressure,
+          'noAppOrGUIAction': True})
+@@ -186,6 +264,7 @@
+     restored_estimate = sum(((x['bytes']+block-1)//block)*block
+                             for x in before.values() if 'bytes' in x)
+     restored_estimate += (len(directories)+sum('link' in x for x in before.values()))*block
++    restored_estimate += sum(((len(raw)+block-1)//block)*block for raw in proof_raw.values())
+     metadata_allowance = plan['receiptAndMetadataAllowanceBytes']
+     assert metadata_allowance == 2097152
+     packet_limit = admission['ownNewDiskBytes'] - restored_estimate - metadata_allowance
+@@ -195,9 +274,10 @@
+         pass
+     packet_inode = packet.stat().st_ino
+     tar_cap = remaining(30)
+-    argv = ['/usr/bin/tar', '-czpf', str(packet), '-C', str(app.parent), app.name]
++    argv = ['/usr/bin/tar', '-czpf', str(packet), '-C', str(app.parent), app.name,
++            '-C', str(evidence)] + list(proof_raw)
+     env = os.environ.copy()
+-    # Only the signed regular-file/symlink/mode inventory is the portable carrier.
++    # Preserve the complete unsigned Archive and its exact producer receipts; no source tree or credentials.
+     env['COPYFILE_DISABLE'] = '1'
+     with (evidence/'tar.stdout').open('xb') as so, (evidence/'tar.stderr').open('xb') as se:
+         p = subprocess.Popen(argv, stdout=so, stderr=se, env=env, start_new_session=True)
+@@ -221,9 +301,9 @@
+     assert p.returncode == 0
+     assert packet.stat().st_ino == packet_inode
+     assert packet.stat().st_size <= packet_limit
+-    assert inventory(app) == (before, directories), 'Signed source changed during packaging'
+-
+-    archived, archived_dirs = {}, {}
++    assert inventory(app) == (before, directories), 'Unsigned Archive changed during packaging'
++
++    archived, archived_dirs, archived_proofs = {}, {}, {}
+     with tarfile.open(packet, 'r:gz') as archive:
+         members = archive.getmembers()
+         seen = set()
+@@ -232,13 +312,20 @@
+             name = posixpath.normpath(member.name)
+             assert name not in seen, 'Duplicate archive path'
+             seen.add(name)
+-            assert name == 'Notebook.app' or name.startswith('Notebook.app/')
++            if name in proof_raw:
++                assert member.isfile() and not member.islnk() and member.mode == 0o600
++                stream = archive.extractfile(member)
++                raw = stream.read(2097153)
++                assert raw == proof_raw[name] and len(raw) == member.size
++                archived_proofs[name] = hashlib.sha256(raw).hexdigest()
++                continue
++            assert name == app.name or name.startswith(app.name + '/')
+             assert not name.startswith('/') and '..' not in name.split('/')
+-            rel = '.' if name == 'Notebook.app' else name[len('Notebook.app/'):]
++            rel = '.' if name == app.name else name[len(app.name)+1:]
+             if member.issym():
+                 target = posixpath.normpath(posixpath.join(posixpath.dirname(rel), member.linkname))
+                 assert not member.linkname.startswith('/') and target != '..' and not target.startswith('../')
+-                archived[rel] = {'link': member.linkname}
++                archived[rel] = {'link': member.linkname, 'mode': stat.S_IMODE(member.mode)}
+             elif member.isfile():
+                 h = hashlib.sha256()
+                 stream = archive.extractfile(member)
+@@ -253,20 +340,23 @@
+             else:
+                 assert member.isdir(), 'Unsupported tar entry, including hard links'
+                 archived_dirs[rel] = stat.S_IMODE(member.mode)
+-    assert archived == before and archived_dirs == directories
+-    assert inventory(app) == (before, directories), 'Signed source changed during archive validation'
++    assert archived == before and archived_dirs == directories and archived_proofs == proof_hashes
++    assert all(digest(path) == expected_hash for path, expected_hash in proof_paths.values())
++    assert inventory(app) == (before, directories), 'Unsigned Archive changed during archive validation'
+     packet_sha = digest(packet)
+     packet_allocated = packet.stat().st_blocks*512
+     projected_receiving = packet_allocated + restored_estimate + metadata_allowance
+     assert projected_receiving <= admission['ownNewDiskBytes']
+-    save('PACKET-APP-MEMBERS.json', before)
++    save('PACKET-ARCHIVE-MEMBERS.json', before)
+     save('PACKET-DIRECTORY-MODES.json', directories)
+     result.update(outcome='PASS', packetPath=str(packet), packetBytes=packet.stat().st_size,
+         packetAllocatedBytes=packet_allocated, packetSHA256=packet_sha,
+-        tarMemberCount=len(members), signedMemberCount=len(before),
++        tarMemberCount=len(members), archiveMemberCount=len(before), archiveEntryCount=len(proofs['ARCHIVE-FILES.json']['entries']),
++        archiveRootMode=directories['.'], archivePath=str(app),
+         regularFileBytes=sum(x.get('bytes',0) for x in before.values()),
+-        signedResultSHA256=plan['signedResultSHA256'], signedFullSHA256=plan['signedFullSHA256'],
+-        allSignedBytesSymlinksModesExact=True, sourceInventoryBeforeAfterExact=True,
++        archiveResultSHA256=plan['archiveResultSHA256'], archiveFullSHA256=plan['archiveFullSHA256'],
++        archiveFilesSHA256=plan['archiveFilesSHA256'], productReceiptSHA256=plan['productReceiptSHA256'],
++        allUnsignedArchiveBytesSymlinksModesExact=True, sourceInventoryBeforeAfterExact=True,
+         restoredAllocationConservativeEstimateBytes=restored_estimate,
+         receiptAndMetadataAllowanceBytes=metadata_allowance,
+         projectedMac1ReceivingNewBytes=projected_receiving,
+--- original/RECEIVER-INIT.py
++++ prepared/RECEIVER-INIT.py
+@@ -1,7 +1,7 @@
+ import os,sys,json,pathlib,subprocess,datetime,shutil,socket,re
+-root=pathlib.Path('/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01')
++root=pathlib.Path('/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-01')
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==501
+-assert not root.exists() and not root.is_symlink()
++assert not os.path.lexists(root)
+ records=[]
+ def run(c,t=5):
+  p=subprocess.Popen(c,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True);records.append({'pid':p.pid,'pgid':p.pid,'tool':c[0]})
+@@ -19,6 +19,6 @@
+ free=shutil.disk_usage('/Users/m1/builds').free
+ assert pressure=='1' and free>=(AD['osDiskBytes']+AD['peerDiskBytes']+AD['ownNewDiskBytes']) and 17179869184*percent//100>=(AD['osRAMBytes']+AD['peerRAMBytes']+AD['ownRAMBytes']),('capacity',free,percent,pressure)
+ root.mkdir(mode=0o700);(root/'received').mkdir(mode=0o700)
+-d={'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'controllerPID':os.getpid(),'commands':records,'freeBytes':free,'freeMemoryPercent':percent,'pressureLevel':pressure,'requiredDiskBytes':(AD['osDiskBytes']+AD['peerDiskBytes']+AD['ownNewDiskBytes']),'requiredRAMBytes':(AD['osRAMBytes']+AD['peerRAMBytes']+AD['ownRAMBytes']),'ownNewDiskBytes':134217728,'ownRAMBytes':268435456,'peerDiskBytes':AD['peerDiskBytes'],'peerRAMBytes':AD['peerRAMBytes'],'osDiskBytes':AD['osDiskBytes'],'osRAMBytes':AD['osRAMBytes'],'scope':'Receive and verify immutable QA-only version copy; no launch/registration/signing/source/user-data changes.'}
++d={'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'controllerPID':os.getpid(),'commands':records,'freeBytes':free,'freeMemoryPercent':percent,'pressureLevel':pressure,'requiredDiskBytes':(AD['osDiskBytes']+AD['peerDiskBytes']+AD['ownNewDiskBytes']),'requiredRAMBytes':(AD['osRAMBytes']+AD['peerRAMBytes']+AD['ownRAMBytes']),'ownNewDiskBytes':134217728,'ownRAMBytes':268435456,'peerDiskBytes':AD['peerDiskBytes'],'peerRAMBytes':AD['peerRAMBytes'],'osDiskBytes':AD['osDiskBytes'],'osRAMBytes':AD['osRAMBytes'],'scope':'Receive and verify immutable complete unsigned1102 Archive; no launch/registration/signing/source/user-data changes.'}
+ (root/'TRANSFER-ADMISSION.json').write_text(json.dumps(d,indent=2)+'\n')
+ print(json.dumps(d))
+--- original/RECEIVER-VERIFY.py
++++ prepared/RECEIVER-VERIFY.py
+@@ -1,12 +1,35 @@
+-import os,json,pathlib,subprocess,datetime,shutil,socket,hashlib,tarfile,posixpath,plistlib,time,stat
+-root=pathlib.Path('/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01')
+-packet=root/'received/notebook-qa-2026121102-57f8ff69.tar.gz'
+-out=root/'restored';app=out/'Notebook.app';records=[]
++import os,json,pathlib,subprocess,datetime,shutil,socket,hashlib,tarfile,posixpath,plistlib,time,stat,re
++root=pathlib.Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-01")
++packet=root/'received/notebook-unsigned-2026121102-57f8ff69.tar.gz'
++out=root/'restored';app=out/'NotebookUnsigned.xcarchive';records=[]
++SOURCE='57f8ff693807700e6dc9f177a845c5f1ebc38a91'
++ARCHIVE_SOURCE_PATH="/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/archives/57f8ff693807/NotebookUnsigned.xcarchive"
++SHIPPING_PRODUCTS=[{"bundleID":"com.davidpovarsky.NotebookHebrew","path":"Products/Applications/Notebook.app","target":"Notebook"},{"bundleID":"com.davidpovarsky.NotebookHebrew.Widgets","path":"Products/Applications/Notebook.app/PlugIns/NotebookWidgets.appex","target":"NotebookWidgets"},{"bundleID":"com.davidpovarsky.NotebookHebrew.Share","path":"Products/Applications/Notebook.app/PlugIns/NotebookShare.appex","target":"NotebookShare"},{"bundleID":"com.davidpovarsky.NotebookHebrew.QuickLook","path":"Products/Applications/Notebook.app/PlugIns/NotebookQuickLook.appex","target":"NotebookQuickLook"},{"bundleID":"com.davidpovarsky.NotebookHebrew.Thumbnail","path":"Products/Applications/Notebook.app/PlugIns/NotebookThumbnail.appex","target":"NotebookThumbnail"}]
+ start=time.monotonic()
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==501
+-assert packet.is_file() and not packet.is_symlink() and packet.stat().st_size==28562789
+-assert hashlib.sha256(packet.read_bytes()).hexdigest()=='cb2520b52d3ee61b464d3edbd235e66089f3ae2c181df07e6c1361a692c9476a'
+-assert not out.exists()
++assert B['sourceSHA']==SOURCE and B['archiveSourcePath']==ARCHIVE_SOURCE_PATH
++assert type(B['packetBytes']) is int and 0<B['packetBytes']<=134217728
++assert type(B['archiveRootMode']) is int and 0<=B['archiveRootMode']<=0o7777
++assert B['projectedMac1ReceivingNewBytes']<=134217728
++assert set(B['proofHashes'])=={'ARCHIVE-RESULT.json','ARCHIVE-PHYSICAL-CLOSURE.json','ARCHIVE-FILES.json','ACTUAL-FIVE-PRODUCTS.json'}
++assert all(re.fullmatch('[0-9a-f]{64}',v) for v in B['proofHashes'].values())
++assert packet.is_file() and not packet.is_symlink() and packet.stat().st_size==B['packetBytes']
++assert not os.path.lexists(out)
++def remaining(cap,margin=0):
++ n=min(cap,75-(time.monotonic()-start)-margin)
++ if n<=0:raise TimeoutError('Original75-second verification budget exhausted')
++ return n
++def digest(path):
++ h=hashlib.sha256()
++ fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
++ with os.fdopen(fd,'rb') as f:
++  assert stat.S_ISREG(os.fstat(f.fileno()).st_mode)
++  while True:
++   remaining(1)
++   b=f.read(1048576)
++   if not b:break
++   h.update(b)
++ return h.hexdigest()
+ def run(c,t=12):
+  assert time.monotonic()-start<75
+  p=subprocess.Popen(c,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True);records.append({'pid':p.pid,'pgid':p.pid,'tool':c[0]})
+@@ -18,49 +41,165 @@
+   raise RuntimeError('bounded verification timed out')
+  assert p.returncode==0,(c[0],p.returncode,e)
+  return o,e
++
++def inventory(app):
++    result, directories = {}, {}
++    entries = [app] + sorted(app.rglob('*'))
++    for path in entries:
++        remaining(1, 0)
++        info = path.lstat()
++        assert info.st_uid == 501 and info.st_gid == 20, ('Owner', str(path))
++        rel = '.' if path == app else path.relative_to(app).as_posix()
++        if stat.S_ISLNK(info.st_mode):
++            link = os.readlink(path)
++            resolved = posixpath.normpath(posixpath.join(posixpath.dirname(rel), link))
++            assert not link.startswith('/') and resolved != '..' and not resolved.startswith('../')
++            result[rel] = {'link': link, 'mode': stat.S_IMODE(info.st_mode)}
++        elif stat.S_ISREG(info.st_mode):
++            result[rel] = {'sha256': digest(path), 'bytes': info.st_size,
++                           'mode': stat.S_IMODE(info.st_mode)}
++        else:
++            assert stat.S_ISDIR(info.st_mode), ('Unsupported source member', rel)
++            directories[rel] = stat.S_IMODE(info.st_mode)
++    return result, directories
++
++
++def archive_views(manifest, root_mode):
++    assert manifest['sourceSHA'] == SOURCE
++    assert manifest['archive'] == ARCHIVE_SOURCE_PATH
++    rows = manifest['entries']
++    assert isinstance(rows, list) and rows
++    members, dirs, kinds = {}, {'.': root_mode}, {}
++    for x in rows:
++        rel = x['path']
++        assert isinstance(rel, str) and rel not in ('', '.') and not rel.startswith('/')
++        assert posixpath.normpath(rel) == rel and '..' not in rel.split('/')
++        assert rel not in kinds and type(x['mode']) is int and 0 <= x['mode'] <= 0o7777
++        kinds[rel] = x['kind']
++        if x['kind'] == 'file':
++            assert set(x) == {'path', 'mode', 'kind', 'bytes', 'sha256'}
++            assert type(x['bytes']) is int and x['bytes'] >= 0
++            assert re.fullmatch('[0-9a-f]{64}', x['sha256'])
++            members[rel] = {k: x[k] for k in ('sha256', 'bytes', 'mode')}
++        elif x['kind'] == 'directory':
++            assert set(x) == {'path', 'mode', 'kind'}
++            dirs[rel] = x['mode']
++        else:
++            assert x['kind'] == 'symlink' and set(x) == {'path', 'mode', 'kind', 'target'}
++            link = x['target']
++            resolved = posixpath.normpath(posixpath.join(posixpath.dirname(rel), link))
++            assert isinstance(link, str) and not link.startswith('/')
++            assert resolved != '..' and not resolved.startswith('../')
++            members[rel] = {'link': link, 'mode': x['mode']}
++    for rel in kinds:
++        parent = posixpath.dirname(rel)
++        while parent:
++            assert kinds.get(parent) == 'directory', ('Non-directory archive ancestor', rel)
++            parent = posixpath.dirname(parent)
++    assert kinds.get('Info.plist') == 'file'
++    return members, dirs
++
++def check_archive_provenance(ar, closed, manifest, products, hashes):
++    assert ar['outcome'] == 'PASS_UNSIGNED_ARCHIVE_CUSTODY'
++    assert ar['sourceSHA'] == SOURCE and ar['archivePath'] == ARCHIVE_SOURCE_PATH
++    assert ar['actualShippingProducts'] == 5 and ar['archiveDispatched'] is True
++    assert all(ar[k] is False for k in ('signed', 'exported', 'uploaded'))
++    assert ar['archiveFilesSHA256'] == hashes['ARCHIVE-FILES.json']
++    assert ar['productReceiptSHA256'] == hashes['ACTUAL-FIVE-PRODUCTS.json']
++    assert closed['schema'] == 'NotebookUnsignedArchiveExternalPhysicalClosure.v1'
++    assert closed['scopePhysicallyClosed'] is True
++    assert closed['resultSHA256'] == hashes['ARCHIVE-RESULT.json']
++    assert closed['retainedArchivePath'] == ARCHIVE_SOURCE_PATH
++    assert closed['providerTerminalExitCode'] == 0
++    assert closed['originalUnsignedArchivePreserved'] is True
++    assert all(closed[k] is False for k in ('signed', 'exported', 'uploaded'))
++    assert len(closed['samples']) == 2
++    for sample in closed['samples']:
++        assert sample['closed'] and sample['workspaceLockFree']
++        assert sample['managedLease']['state'] == 'finished' and sample['managedLease']['exit_code'] == 0
++        assert all(x['absent'] for k in ('pids', 'groups') for x in sample[k])
++    assert len(products) == 5
++    assert [{k: p[k] for k in ('bundleID', 'path', 'target')} for p in products] == SHIPPING_PRODUCTS
++    for p in products:
++        assert p['version'] == '1.5.2' and p['build'] == '2026121102'
++        assert p['platform'] == 'iPhoneOS' and 'arm64' in p['architectures'].split()
++        assert re.fullmatch('[0-9a-f]{64}', p['infoSHA256'])
++        assert re.fullmatch('[0-9a-f]{64}', p['executableSHA256'])
++    assert manifest['sourceSHA'] == SOURCE and manifest['archive'] == ARCHIVE_SOURCE_PATH
++
++assert digest(packet)==B['packetSHA256']
+ assert run(['/usr/sbin/sysctl','-n','kern.memorystatus_vm_pressure_level'])[0].strip()=='1'
+ assert shutil.disk_usage(root).free>=(AD['osDiskBytes']+AD['peerDiskBytes'])
+-expected={}
++expected={};expected_dirs={};proof_raw={};seen=set()
+ with tarfile.open(packet,'r:gz') as t:
+  members=t.getmembers()
+- assert len(members)==217
++ assert len(members)==B['tarMemberCount']
+  for m in members:
++  remaining(1)
+   n=posixpath.normpath(m.name)
+-  assert not(n.startswith('../') or n.startswith('/') or n=='..')
++  assert n not in seen and not n.startswith('/') and '..' not in n.split('/')
++  seen.add(n)
++  if n in B['proofHashes']:
++   assert m.isfile() and not m.islnk() and m.size<=2097152 and m.mode==0o600
++   raw=t.extractfile(m).read(2097153)
++   assert len(raw)==m.size and hashlib.sha256(raw).hexdigest()==B['proofHashes'][n]
++   proof_raw[n]=raw
++   continue
++  assert n==app.name or n.startswith(app.name+'/')
++  rel='.' if n==app.name else n[len(app.name)+1:]
+   if m.issym():
+-   target=posixpath.normpath(posixpath.join(posixpath.dirname(n),m.linkname))
+-   assert not(target.startswith('../') or target.startswith('/') or target=='..')
+-  else:assert m.isfile() or m.isdir()
+-  if n.startswith('Notebook.app/') and (m.isfile() or m.issym()):
+-   rel=n[len('Notebook.app/'):]
+-   expected[rel]={'kind':'symlink','target':m.linkname} if m.issym() else {'kind':'file','size':m.size,'sha256':hashlib.sha256(t.extractfile(m).read()).hexdigest(),'mode':stat.S_IMODE(m.mode)}
+-assert len(expected)==134
++   target=posixpath.normpath(posixpath.join(posixpath.dirname(rel),m.linkname))
++   assert not m.linkname.startswith('/') and target!='..' and not target.startswith('../')
++   expected[rel]={'link':m.linkname,'mode':stat.S_IMODE(m.mode)}
++  elif m.isfile():
++   h=hashlib.sha256();f=t.extractfile(m)
++   while True:
++    remaining(1)
++    b=f.read(1048576)
++    if not b:break
++    h.update(b)
++   expected[rel]={'bytes':m.size,'sha256':h.hexdigest(),'mode':stat.S_IMODE(m.mode)}
++  else:
++   assert m.isdir(),'Unsupported archive entry, including hardlinks'
++   expected_dirs[rel]=stat.S_IMODE(m.mode)
++assert set(proof_raw)==set(B['proofHashes']) and sum(map(len,proof_raw.values()))<=2097152
++proofs={n:json.loads(raw) for n,raw in proof_raw.items()}
++check_archive_provenance(proofs['ARCHIVE-RESULT.json'],proofs['ARCHIVE-PHYSICAL-CLOSURE.json'],
++                        proofs['ARCHIVE-FILES.json'],proofs['ACTUAL-FIVE-PRODUCTS.json'],B['proofHashes'])
++manifest=proofs['ARCHIVE-FILES.json']
++assert len(manifest['entries'])==B['archiveEntryCount'] and len(expected)==B['archiveMemberCount']
++assert (expected,expected_dirs)==archive_views(manifest,B['archiveRootMode'])
+ out.mkdir(mode=0o700)
+ run(['/usr/bin/tar','-xpf',str(packet),'-C',str(out)],20)
+-actual={}
+-for base,dirs,files in os.walk(app,followlinks=False):
+- for name in files+dirs:
+-  p=pathlib.Path(base)/name;rel=p.relative_to(app).as_posix()
+-  if p.is_symlink():actual[rel]={'kind':'symlink','target':os.readlink(p)}
+-  elif p.is_file():actual[rel]={'kind':'file','size':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'mode':stat.S_IMODE(p.stat().st_mode)}
+-assert actual==expected
+-targets=[app,app/'Contents/Frameworks/NotebookKit.framework']+sorted((app/'Contents/PlugIns').glob('*.appex'))
+-assert len(targets)==6
++assert inventory(app)==(expected,expected_dirs)
++for name,raw in proof_raw.items():
++ p=out/name;s=p.lstat()
++ assert stat.S_ISREG(s.st_mode) and s.st_uid==501 and s.st_gid==20 and stat.S_IMODE(s.st_mode)==0o600
++ assert p.read_bytes()==raw
+ identities=[]
+-run(['/usr/bin/codesign','--verify','--strict','--deep',str(app)],15)
+-for p in targets:
+- run(['/usr/bin/codesign','--verify','--strict',str(p)],10)
+- o,e=run(['/usr/bin/codesign','-d','--verbose=4',str(p)],10)
+- assert 'TeamIdentifier=NA6HPWARQ2' in o+e
+- identities.append({'path':str(p.relative_to(out)),'strict':True,'team':'NA6HPWARQ2'})
+-for p in [app]+sorted((app/'Contents/PlugIns').glob('*.appex')):
+- info=plistlib.loads((p/'Contents/Info.plist').read_bytes())
++for item in proofs['ACTUAL-FIVE-PRODUCTS.json']:
++ product=app/item['path'];ip=product/'Info.plist'
++ assert digest(ip)==item['infoSHA256']
++ info=plistlib.loads(ip.read_bytes())
++ assert info['CFBundleIdentifier']==item['bundleID']
+  assert info['CFBundleVersion']=='2026121102' and info['CFBundleShortVersionString']=='1.5.2'
+-main=plistlib.loads((app/'Contents/Info.plist').read_bytes())
+-assert main['CFBundleIdentifier']=='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0'
+-allocated=sum(p.lstat().st_blocks*512 for p in root.rglob('*') if not p.is_dir())
+-assert allocated<=134217728
+-result={'status':'TRANSFER_VERIFIED','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'controllerPID':os.getpid(),'commands':records,'elapsedSeconds':time.monotonic()-start,'packageSHA256':'cb2520b52d3ee61b464d3edbd235e66089f3ae2c181df07e6c1361a692c9476a','packageBytes':28562789,'appPath':str(app),'appMembers':len(actual),'allAppMembersByteExact':True,'identities':identities,'version':'1.5.2/2026121102','bundleIdentifier':main['CFBundleIdentifier'],'allocatedBytes':allocated,'freeBytesAfter':shutil.disk_usage(root).free,'appLaunched':False,'appRegistered':False,'signingOrProfilesChanged':False,'originalCopiesChanged':False}
++ assert info['CFBundleSupportedPlatforms']==['iPhoneOS']
++ assert digest(product/info['CFBundleExecutable'])==item['executableSHA256']
++ identities.append({k:item[k] for k in ('path','bundleID','version','build','platform','infoSHA256','executableSHA256')})
++allocated=sum(p.lstat().st_blocks*512 for p in root.rglob('*'))
++assert allocated<=134217728 and time.monotonic()-start<75
++result={'status':'TRANSFER_VERIFIED','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),
++ 'controllerPID':os.getpid(),'commands':records,'elapsedSeconds':time.monotonic()-start,
++ 'packageSHA256':B['packetSHA256'],'packageBytes':B['packetBytes'],'archivePath':str(app),
++ 'archiveSourcePath':ARCHIVE_SOURCE_PATH,'archiveMembers':len(expected),'archiveEntries':len(manifest['entries']),
++ 'allArchiveBytesSymlinksDirectoryModesExact':True,'sourceSHA':SOURCE,'identities':identities,
++ 'archiveResultSHA256':B['proofHashes']['ARCHIVE-RESULT.json'],
++ 'archiveFilesSHA256':B['proofHashes']['ARCHIVE-FILES.json'],
++ 'archiveFullSHA256':B['proofHashes']['ARCHIVE-PHYSICAL-CLOSURE.json'],
++ 'productReceiptSHA256':B['proofHashes']['ACTUAL-FIVE-PRODUCTS.json'],
++ 'archiveManifestPath':str(out/'ARCHIVE-FILES.json'),'version':'1.5.2/2026121102',
++ 'allocatedBytes':allocated,'freeBytesAfter':shutil.disk_usage(root).free,
++ 'appLaunched':False,'appRegistered':False,'signed':False,'exported':False,'uploaded':False,
++ 'signingOrProfilesChanged':False,'originalCopiesChanged':False,'automaticSuccessor':False}
+ (root/'TRANSFER-RESULT.json').write_text(json.dumps(result,indent=2)+'\n')
+-(root/'TRANSFER-APP-MEMBERS.json').write_text(json.dumps(actual,indent=2)+'\n')
+ print(json.dumps(result))
+--- original/STREAM-SIGNED-APP.py
++++ prepared/STREAM-UNSIGNED-ARCHIVE.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""NEW bounded two-SSH packet relay feeding the retained c3f9 INIT/VERIFY bodies."""
++"""Original bounded two-SSH relay with explicit unsigned-Archive receiver binding."""
+ import ast,datetime,hashlib,json,os,pathlib,select,shlex,shutil,signal,subprocess,sys,time
+ here=pathlib.Path(__file__).resolve().parent
+ plan_path=here/'STREAM-PLAN.json'
+@@ -30,7 +30,15 @@
+ assert sha(packet_result)==plan['packetResultSHA256']
+ pr=json.loads(packet_result.read_bytes())
+ assert pr['outcome']=='PASS' and pr['packetSHA256']==plan['packetSHA256'] and pr['packetBytes']==plan['packetBytes']
+-assert pr['allSignedBytesSymlinksModesExact'] and pr['sourceInventoryBeforeAfterExact']
++assert pr['allUnsignedArchiveBytesSymlinksModesExact'] and pr['sourceInventoryBeforeAfterExact']
++assert plan['owner']=='/root/apple_notes_sync' and plan['sourceSHA']=='57f8ff693807700e6dc9f177a845c5f1ebc38a91'
++B=plan['receiverBindings'];assert isinstance(B,dict) and all(v is not None for v in B.values())
++assert B['packetBytes']==plan['packetBytes'] and B['packetSHA256']==plan['packetSHA256']
++assert B['sourceSHA']==plan['sourceSHA'] and B['archiveSourcePath']==pr['archivePath']
++for key in ('tarMemberCount','archiveMemberCount','archiveEntryCount','archiveRootMode','projectedMac1ReceivingNewBytes'):
++    assert B[key]==pr[key]
++for name,key in [('ARCHIVE-RESULT.json','archiveResultSHA256'),('ARCHIVE-PHYSICAL-CLOSURE.json','archiveFullSHA256'),('ARCHIVE-FILES.json','archiveFilesSHA256'),('ACTUAL-FIVE-PRODUCTS.json','productReceiptSHA256')]:
++    assert B['proofHashes'][name]==pr[key]
+ assert pr['projectedMac1ReceivingNewBytes']<=134217728
+ assert sha(plan['packetFullGCPPath'])==plan['packetFullSHA256']
+ pf=json.loads(pathlib.Path(plan['packetFullGCPPath']).read_bytes())
+@@ -51,7 +59,7 @@
+ def timed_remote(code,role):
+     deadline=time.time()+remaining(150)
+     prefix="import os,sys,time,signal,json\nif os.getpgrp()!=os.getpid():os.setsid()\ndef _expired(*a):raise TimeoutError('Original receiver deadline')\nsignal.signal(signal.SIGALRM,_expired)\nsignal.setitimer(signal.ITIMER_REAL,max(.01,"+repr(deadline)+"-time.time()))\nprint(json.dumps({'phase':'ORIGINAL_RECEIVER_PROCESS','role':"+repr(role)+",'pid':os.getpid(),'pgid':os.getpgrp()}),file=sys.stderr,flush=True)\n"
+-    return prefix+'AD='+repr(ad)+'\n'+code
++    return prefix+'AD='+repr(ad)+'\nB='+repr(B)+'\n'+code
+ def run_meta(code,label,cap):
+     limit=remaining(cap)
+     p=subprocess.Popen(ssh('scaleway-mac',timed_remote(code,label)),stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
+--- original/DISPATCH-SOURCE.py
++++ prepared/DISPATCH-STREAM.template.py
+@@ -1,15 +1,18 @@
+ import os,sys,pathlib,json,hashlib,datetime,shutil,subprocess
+-PREFLIGHT=json.loads("{\"atUTC\": \"2026-12-11T21:46:11.076913+00:00\", \"elapsedSeconds\": 1.970907927956432, \"gcpPID\": 1453915, \"gcpPGID\": 1453914, \"gcpFreeBytes\": 181755904, \"children\": [{\"role\": \"source\", \"pid\": 1453917, \"pgid\": 1453917}, {\"role\": \"target\", \"pid\": 1453919, \"pgid\": 1453919}], \"hosts\": [{\"role\": \"source\", \"exit\": 0, \"result\": {\"atUTC\": \"2026-12-11T21:46:10.663790+00:00\", \"hostname\": \"b9c3396a-d75c-4700-870e-9cb7387c97ae\", \"uid\": 501, \"pid\": 46304, \"pgid\": 46304, \"freeDiskBytes\": 13509844992, \"freeMemoryPercent\": 57, \"availableRAMBasisBytes\": 9792525434, \"pressure\": 1, \"knownPeerRoots\": [], \"knownRootRows\": [], \"heavyRows\": [{\"pid\": 731, \"ppid\": 1, \"pgid\": 731, \"uid\": 501, \"rssKiB\": 13904, \"command\": \"/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/XPCServices/com.apple.CoreSimulator.CoreSimulatorService.xpc/Contents/MacOS/com.apple.CoreSimulator.CoreSimulatorService\", \"knownPeerDescendant\": false}, {\"pid\": 770, \"ppid\": 1, \"pgid\": 770, \"uid\": 501, \"rssKiB\": 480, \"command\": \"/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/XPCServices/SimulatorTrampoline.xpc/Contents/MacOS/SimulatorTrampoline\", \"knownPeerDescendant\": false}, {\"pid\": 6216, \"ppid\": 6177, \"pgid\": 6216, \"uid\": 501, \"rssKiB\": 4208, \"command\": \"/usr/libexec/CoreSimulatorBridge\", \"knownPeerDescendant\": false}, {\"pid\": 17613, \"ppid\": 17576, \"pgid\": 17613, \"uid\": 501, \"rssKiB\": 3936, \"command\": \"/usr/libexec/CoreSimulatorBridge\", \"knownPeerDescendant\": false}, {\"pid\": 37010, \"ppid\": 36976, \"pgid\": 37010, \"uid\": 501, \"rssKiB\": 3936, \"command\": \"/usr/libexec/CoreSimulatorBridge\", \"knownPeerDescendant\": false}, {\"pid\": 65470, \"ppid\": 65435, \"pgid\": 65470, \"uid\": 501, \"rssKiB\": 4080, \"command\": \"/usr/libexec/CoreSimulatorBridge\", \"knownPeerDescendant\": false}], \"noUnknownHeavyProducer\": false, \"requiredDiskBytes\": 6981419008, \"requiredRAMBytes\": 3489660928, \"children\": [{\"pid\": 46314, \"pgid\": 46314, \"tool\": \"/usr/sbin/sysctl\"}, {\"pid\": 46315, \"pgid\": 46315, \"tool\": \"/usr/bin/memory_pressure\"}, {\"pid\": 46316, \"pgid\": 46316, \"tool\": \"/bin/ps\"}, {\"pid\": 46318, \"pgid\": 46318, \"tool\": \"/usr/sbin/lsof\"}], \"sourceOrTargetWrites\": false, \"capacityFits\": true, \"packet\": {\"path\": \"/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/qa-signed-app-packet-01/notebook-qa-2026121102-57f8ff69.tar.gz\", \"sha256\": \"cb2520b52d3ee61b464d3edbd235e66089f3ae2c181df07e6c1361a692c9476a\", \"bytes\": 28562789, \"uid\": 501, \"gid\": 20, \"mode\": \"0o644\", \"device\": 16777233, \"inode\": 63566574, \"mtimeNS\": 1797024109509497361, \"lsofExit\": 1, \"openHandles\": \"\", \"noOpenHandles\": true}}, \"stderr\": \"\", \"stdoutOnFailure\": null}, {\"role\": \"target\", \"exit\": 0, \"result\": {\"atUTC\": \"2026-12-11T21:46:10.636440+00:00\", \"hostname\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"uid\": 501, \"pid\": 26889, \"pgid\": 26889, \"freeDiskBytes\": 5432033280, \"freeMemoryPercent\": 47, \"availableRAMBasisBytes\": 8074538516, \"pressure\": 1, \"knownPeerRoots\": [], \"knownRootRows\": [], \"heavyRows\": [{\"pid\": 1410, \"ppid\": 1375, \"pgid\": 1410, \"uid\": 501, \"rssKiB\": 80, \"command\": \"/usr/libexec/CoreSimulatorBridge\", \"knownPeerDescendant\": false}, {\"pid\": 2528, \"ppid\": 2495, \"pgid\": 2528, \"uid\": 501, \"rssKiB\": 80, \"command\": \"/usr/libexec/CoreSimulatorBridge\", \"knownPeerDescendant\": false}, {\"pid\": 8185, \"ppid\": 8142, \"pgid\": 8185, \"uid\": 501, \"rssKiB\": 64, \"command\": \"/usr/libexec/CoreSimulatorBridge\", \"knownPeerDescendant\": false}, {\"pid\": 23569, \"ppid\": 1, \"pgid\": 23569, \"uid\": 501, \"rssKiB\": 6496, \"command\": \"/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/XPCServices/com.apple.CoreSimulator.CoreSimulatorService.xpc/Contents/MacOS/com.apple.CoreSimulator.CoreSimulatorService\", \"knownPeerDescendant\": false}, {\"pid\": 23577, \"ppid\": 1, \"pgid\": 23577, \"uid\": 501, \"rssKiB\": 3920, \"command\": \"/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/XPCServices/SimulatorTrampoline.xpc/Contents/MacOS/SimulatorTrampoline\", \"knownPeerDescendant\": false}, {\"pid\": 25851, \"ppid\": 25811, \"pgid\": 25851, \"uid\": 501, \"rssKiB\": 80, \"command\": \"/usr/libexec/CoreSimulatorBridge\", \"knownPeerDescendant\": false}, {\"pid\": 54402, \"ppid\": 54368, \"pgid\": 54402, \"uid\": 501, \"rssKiB\": 64, \"command\": \"/usr/libexec/CoreSimulatorBridge\", \"knownPeerDescendant\": false}], \"noUnknownHeavyProducer\": false, \"requiredDiskBytes\": 5100273664, \"requiredRAMBytes\": 4563402752, \"children\": [{\"pid\": 26904, \"pgid\": 26904, \"tool\": \"/usr/sbin/sysctl\"}, {\"pid\": 26905, \"pgid\": 26905, \"tool\": \"/usr/bin/memory_pressure\"}, {\"pid\": 26906, \"pgid\": 26906, \"tool\": \"/bin/ps\"}], \"sourceOrTargetWrites\": false, \"capacityFits\": true, \"target\": {\"path\": \"/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01\", \"lexicallyAbsent\": true, \"parentUID\": 501, \"parentGID\": 20, \"parentMode\": \"0o755\", \"parentNotSymlink\": true}}, \"stderr\": \"\", \"stdoutOnFailure\": null}], \"streamInvoked\": false, \"targetCreated\": false, \"sourceProofCreated\": false, \"aa44551AuthenticFull\": \"07daeb87d17ad9ec7e8865883fa5815c4154734acaa32d1baafff6806acb31d2\", \"appleMac1ConservativelyJoinedGrantedBudget\": \"1GiB RAM/128MiB NEW; actual entry pending root update\"}")
+-W=pathlib.Path('/mnt/development/projects/notebook-stable1102-source-3ffe18bd/Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/native-acceptance-1102/signed-app-transfer-01')
++PREFLIGHT=ROOT_FILL_FRESH_DUAL_HOST_READ
++AD=ROOT_FILL_FRESH_ROOT_ADMISSION
++W=pathlib.Path("/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/unsigned-archive-transfer-01")
+ B=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd')
+-C=B/'stable-release-1102-signed-app-transfer-01-control';E=B/'stable-release-1102-signed-app-transfer-01'
++C=B/'stable-release-1102-unsigned-archive-transfer-01-control';E=B/'stable-release-1102-unsigned-archive-transfer-01'
+ now=datetime.datetime.now(datetime.timezone.utc)
+-assert now<=datetime.datetime.fromisoformat('2026-12-11T22:00:00+00:00')
++assert AD['rootGranted'] is True and AD['owner']=='/root/apple_notes_sync'
++assert now<=datetime.datetime.fromisoformat(AD['startByUTC'])
++assert AD['currentDualHostPeerJoinConfirmed'] and AD['noUnreconciledPacketWriter']
+ assert 0<=(now-datetime.datetime.fromisoformat(PREFLIGHT['atUTC'])).total_seconds()<=120,'Fresh dual-host check expired before entry'
+ assert not C.exists()and not E.exists()
+-assert shutil.disk_usage(B).free>=98*1024**2
++assert shutil.disk_usage(B).free>=98*1024**2+AD['peerGCPBudgetBytes']
+ mem={k:int(v.strip().split()[0])*1024 for k,v in (x.split(':',1)for x in pathlib.Path('/proc/meminfo').read_text().splitlines())}
+-assert mem['MemAvailable']>=int(3.25*1073741824),'GCP current3GiB peer plus own.25GiB does not fit'
++assert mem['MemAvailable']>=AD['gcpPeerRAMForecastBytes']+268435456,'Fresh GCP peer plus original own.25GiB does not fit'
+ for h in PREFLIGHT['hosts']:
+  assert h['exit']==0 and h['result']['capacityFits'] and h['result']['pressure']==1
+  # Retained simulator service daemons are not new compiler allocations.
+@@ -17,8 +20,8 @@
+ src=next(x['result']for x in PREFLIGHT['hosts']if x['role']=='source');dst=next(x['result']for x in PREFLIGHT['hosts']if x['role']=='target')
+ assert src['packet']['noOpenHandles']and dst['target']['lexicallyAbsent']and dst['target']['parentNotSymlink']
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+-assert sha(W/'STREAM-SIGNED-APP.py')=='1e28ade1aaeae4e2e6caacb9f86581f4ac1c77192ddcc7e07af6d63de28e4a20'
+-assert sha(W/'STREAM-PLAN.json')=='c4886dc58ebec5612b62631267b57f6c44e447b9d6691928db21c37fa8cc1dc8'
++assert sha(W/'STREAM-UNSIGNED-ARCHIVE.py')=='e0b3e6c845ca5a813d4b759763205248f06d1a61df98fbf6e7996f5c777f63b8'
++assert sha(W/'STREAM-PLAN.json')=='892786ef568f79d547ad26e9fd0c79d6b1643b9b8a28b09347a3923dc80ff4f5'
+ if os.getpgrp()!=os.getpid():os.setsid()
+ C.mkdir();os.chown(C,999,1003)
+ def save(n,d):
+@@ -26,10 +29,24 @@
+  with p.open('xb')as f:f.write(raw)
+  os.chown(p,999,1003);return hashlib.sha256(raw).hexdigest()
+ ph=save('DUAL-HOST-PREFLIGHT.json',PREFLIGHT)
+-ad={'schema':1,'rootGranted':True,'rootAuthority':'Renewed /root ONE signed-app transfer after authentic AA FULL07da; startBy22:00UTC','issuedAtUTC':now.isoformat(),'startByUTC':'2026-12-11T22:00:00+00:00','latestWholeStopUTC':(now+datetime.timedelta(seconds=180)).isoformat(),'planSHA256':'c4886dc58ebec5612b62631267b57f6c44e447b9d6691928db21c37fa8cc1dc8','controllerSHA256':'1e28ade1aaeae4e2e6caacb9f86581f4ac1c77192ddcc7e07af6d63de28e4a20','totalSeconds':180,'workSeconds':150,'ownNewDiskBytes':134217728,'ownRAMBytes':268435456,'osDiskBytes':4294967296,'osRAMBytes':2684354560,'peerDiskBytes':671088640,'peerRAMBytes':1610612736,'peerGCPBudgetBytes':0,'currentDualHostPeerJoinConfirmed':True,'noUnreconciledPacketWriter':True,'actualPreflightSHA256':ph,'actualPreflightPath':str(C/'DUAL-HOST-PREFLIGHT.json'),'Mac2ResourceJoin':{'osDiskBytes':6442450944,'osRAMBytes':2684354560,'ordinaryDiskBytes':536870912,'ordinaryRAMBytes':536870912,'ownNewDiskBytes':2097152,'ownRAMBytes':268435456,'requiredDiskBytes':6981419008,'requiredRAMBytes':3489660928,'actualReadback':src,'aa44551FullSHA256':'07daeb87d17ad9ec7e8865883fa5815c4154734acaa32d1baafff6806acb31d2','newAAEntryKnown':False},'Mac1ActualAppleScope':{'controllerPID':26762,'pgid':26761,'appPID':26790,'actualEntryUTC':'2026-12-11T21:45:50.310+00:00','ramBytes':1073741824,'newDiskBytes':134217728},'gcpMemAvailableBytes':mem['MemAvailable'],'gcpPeerRAMForecastBytes':3221225472,'gcpOwnNewDiskBytes':2097152,'appLaunches':0,'automaticRetry':False}
++ad=dict(AD)
++assert ad['totalSeconds']==180 and ad['workSeconds']==150
++assert ad['ownNewDiskBytes']==134217728 and ad['ownRAMBytes']==268435456
++assert ad['planSHA256']==sha(W/'STREAM-PLAN.json') and ad['controllerSHA256']==sha(W/'STREAM-UNSIGNED-ARCHIVE.py')
++assert 0<(datetime.datetime.fromisoformat(ad['latestWholeStopUTC'])-now).total_seconds()<=180
++assert src['hostname']=='b9c3396a-d75c-4700-870e-9cb7387c97ae' and dst['hostname']=='109bcd84-6a7a-475f-9c53-0cf427912d04'
++assert src['requiredDiskBytes']==ad['Mac2ResourceJoin']['requiredDiskBytes']
++assert src['requiredRAMBytes']==ad['Mac2ResourceJoin']['requiredRAMBytes']
++assert dst['requiredDiskBytes']==ad['osDiskBytes']+ad['peerDiskBytes']+ad['ownNewDiskBytes']
++assert dst['requiredRAMBytes']==ad['osRAMBytes']+ad['peerRAMBytes']+ad['ownRAMBytes']
++pl=json.loads((W/'STREAM-PLAN.json').read_bytes())
++assert src['packet']['path']==pl['sourcePacketPath']
++assert src['packet']['sha256']==pl['packetSHA256'] and src['packet']['bytes']==pl['packetBytes']
++assert dst['target']['path']==str(pathlib.Path(pl['targetPacketPath']).parent.parent)
++ad.update(actualPreflightSHA256=ph,actualPreflightPath=str(C/'DUAL-HOST-PREFLIGHT.json'),gcpMemAvailableBytes=mem['MemAvailable'])
+ ah=save('ADMISSION.json',ad)
+-entry={'atUTC':now.isoformat(),'pid':os.getpid(),'pgid':os.getpgrp(),'admissionSHA256':ah,'wholeDeadlineUTC':ad['latestWholeStopUTC'],'sourcePacketBytes':28562789,'sourcePacketSHA256':'cb2520b52d3ee61b464d3edbd235e66089f3ae2c181df07e6c1361a692c9476a','evidence':str(E)}
++entry={'atUTC':now.isoformat(),'pid':os.getpid(),'pgid':os.getpgrp(),'admissionSHA256':ah,'wholeDeadlineUTC':ad['latestWholeStopUTC'],'sourcePacketBytes':pl['packetBytes'],'sourcePacketSHA256':pl['packetSHA256'],'evidence':str(E)}
+ save('DISPATCH.json',entry)
+ print(json.dumps({'status':'DISPATCHING_ORIGINAL_STREAM','entry':entry}),flush=True)
+ os.environ['PYTHONDONTWRITEBYTECODE']='1'
+-os.execv(sys.executable,[sys.executable,str(W/'STREAM-SIGNED-APP.py'),str(C/'ADMISSION.json'),str(E)])
++os.execv(sys.executable,[sys.executable,str(W/'STREAM-UNSIGNED-ARCHIVE.py'),str(C/'ADMISSION.json'),str(E)])
+--- original/PHYSICAL-SOURCE.py
++++ prepared/PHYSICAL-STREAM.template.py
+@@ -1,10 +1,11 @@
+ import os,pathlib,json,hashlib,subprocess,shlex,concurrent.futures,datetime,time,base64,shutil
+-B=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd');E=B/'stable-release-1102-signed-app-transfer-01';C=B/'stable-release-1102-signed-app-transfer-01-control'
+-PROVIDER=json.loads("{\"id\":\"job_6e91f4d7ed08\",\"type\":\"job_result\",\"source\":\"script_run@host_d9371d7904a92eba\",\"severity\":\"info\",\"tool\":\"script_run\",\"host\":\"host_d9371d7904a92eba\",\"status\":\"succeeded\",\"exit_code\":0,\"created_at\":1797025632.9540272,\"started_at\":\"2026-12-11T21:47:13.114092+00:00\",\"finished_at\":\"2026-12-11T21:47:24.803580+00:00\",\"duration_s\":11.69,\"error\":null,\"output_truncated\":false,\"timeout_s\":180,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"status\\\": \\\"DISPATCHING_ORIGINAL_STREAM\\\", \\\"entry\\\": {\\\"atUTC\\\": \\\"2026-12-11T21:47:13.216869+00:00\\\", \\\"pid\\\": 1453963, \\\"pgid\\\": 1453963, \\\"admissionSHA256\\\": \\\"377585dd4fcc8455193078938c989274bb1f18cbc85fd6b05619a85f90b65e72\\\", \\\"wholeDeadlineUTC\\\": \\\"2026-12-11T21:50:13.216869+00:00\\\", \\\"sourcePacketBytes\\\": 28562789, \\\"sourcePacketSHA256\\\": \\\"cb2520b52d3ee61b464d3edbd235e66089f3ae2c181df07e6c1361a692c9476a\\\", \\\"evidence\\\": \\\"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-signed-app-transfer-01\\\"}}\\n{\\\"status\\\": \\\"STREAM_ENTERED\\\", \\\"senderSSH\\\": 1453968, \\\"receiverSSH\\\": 1453966, \\\"controllerPID\\\": 1453963, \\\"packetBytes\\\": 28562789}\\n{\\\"outcome\\\": \\\"TRANSFER_VERIFIED\\\", \\\"resultPath\\\": \\\"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-signed-app-transfer-01/RESULT.json\\\", \\\"resultSHA256\\\": \\\"9c2a5863620949a9da4c4f821921f4d874c82f37510a93bf852c440dd0df8144\\\", \\\"sentBytes\\\": 28562789, \\\"allHostPhysicalRequired\\\": true}\"}")
++B=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd');E=B/'stable-release-1102-unsigned-archive-transfer-01';C=B/'stable-release-1102-unsigned-archive-transfer-01-control'
++PROVIDER=ROOT_FILL_ACTUAL_PROVIDER_TERMINAL
++assert PROVIDER['status']=='succeeded' and PROVIDER['exit_code']==0 and PROVIDER.get('output_truncated') is not True
+ REMOTE="import os,sys,json,pathlib,hashlib,shutil,socket,time,datetime,subprocess,base64,stat\nP=ROOT_PHYSICAL_PARAMS\nassert os.getuid()==501 and socket.gethostname()==P['hostname']\nroot=pathlib.Path(P['root']);packet=pathlib.Path(P['packet'])\ndef gone(n,g=False):\n try:(os.killpg if g else os.kill)(n,0);return False\n except ProcessLookupError:return True\n except PermissionError:return False\nsamples=[]\nfor i in range(2):\n samples.append({'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pids':[{'pid':x,'absent':gone(x)}for x in P['pids']],'groups':[{'pgid':x,'absent':gone(x,True)}for x in P['pgids']]})\n if i==0:time.sleep(5)\nassert all(x['absent']for s in samples for k in ('pids','groups')for x in s[k])\nh=hashlib.sha256()\nwith packet.open('rb')as f:\n for b in iter(lambda:f.read(1048576),b''):h.update(b)\nassert h.hexdigest()==P['packetSHA256']and packet.stat().st_size==P['packetBytes']\ncmd=subprocess.Popen(['/usr/sbin/lsof','-nP','-F','pcfan','--',str(packet)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)\ntry:o,e=cmd.communicate(timeout=5)\nexcept subprocess.TimeoutExpired:\n if cmd.poll()is None:os.killpg(cmd.pid,15)\n o,e=cmd.communicate(timeout=2);raise\nassert cmd.returncode==1 and not o.strip(),(cmd.returncode,o,e)\nfiles=[]\nfor name in P['files']:\n p=root/name;assert p.is_file()and not p.is_symlink()and p.stat().st_uid==501\n raw=p.read_bytes();assert len(raw)<131072\n files.append({'name':name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'base64':base64.b64encode(raw).decode()})\nfull={'outcome':'FULL_TRANSFER_PHYSICAL_RETURN','role':P['role'],'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'hostname':socket.gethostname(),'observations':samples,'operationLocksAcquired':0,'exclusiveAbsentNamespaceAndProofFilesWereOriginalOwnershipGuards':True,'packetSHA256':h.hexdigest(),'packetBytes':packet.stat().st_size,'packetNoOpenHandles':True,'lsofPID':cmd.pid,'lsofPGID':cmd.pid,'lsofExit':cmd.returncode,'freeDiskBytes':shutil.disk_usage(root).free,'appLaunches':0,'noForeignSignals':True,'futureRAMBytes':0,'futureDiskBytes':0,'physicalObserverPID':os.getpid(),'physicalObserverPGID':os.getpgrp(),'originalGCPResultSHA256':P['resultSHA256']}\np=root/'STREAM-PHYSICAL-CLOSURE-01.json';assert not p.exists()\nraw=(json.dumps(full,indent=2)+'\\n').encode()\nwith p.open('xb')as f:f.write(raw)\nfiles.append({'name':p.name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'base64':base64.b64encode(raw).decode()})\nprint(json.dumps({'role':P['role'],'physicalSHA256':hashlib.sha256(raw).hexdigest(),'physical':full,'files':files}))\n"
+-rp=E/'RESULT.json';rb=rp.read_bytes();rh=hashlib.sha256(rb).hexdigest();assert rh=='9c2a5863620949a9da4c4f821921f4d874c82f37510a93bf852c440dd0df8144';R=json.loads(rb);assert R['outcome']=='TRANSFER_VERIFIED'
++rp=E/'RESULT.json';rb=rp.read_bytes();rh=hashlib.sha256(rb).hexdigest();assert rh==ROOT_FILL_ACTUAL_TRANSFER_RESULT_SHA256;R=json.loads(rb);assert R['outcome']=='TRANSFER_VERIFIED'
+ P=json.loads((C/'DUAL-HOST-PREFLIGHT.json').read_bytes());ad=json.loads((C/'ADMISSION.json').read_bytes());assert datetime.datetime.now(datetime.timezone.utc)<datetime.datetime.fromisoformat(ad['latestWholeStopUTC'])
+-assert shutil.disk_usage(E).free>=98*1024**2
++assert shutil.disk_usage(E).free>=98*1024**2+ad['peerGCPBudgetBytes']
+ assert not (E/'PHYSICAL-CLOSURE.json').exists()
+ def lines(n):return[json.loads(x)for x in(E/n).read_text().splitlines()if x.strip()]
+ sender=lines('sender.stderr')[0];receiver=lines('receiver.stderr')[0];init=lines('remote-init.stderr')[0];verify=lines('remote-verify.stderr')[0]
+@@ -14,12 +15,12 @@
+  pids=[old['pid']]+[x['pid']for x in old['children']];pgids=[old['pgid']]+[x['pgid']for x in old['children']]
+  if role=='source':
+   pids+=[sender['pid']];pgids+=[sender['pgid']]
+-  root='/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/qa-signed-app-packet-01';packet=root+'/notebook-qa-2026121102-57f8ff69.tar.gz';files=['STREAM-SEND-01.json'];alias='scaleway-mac-2'
++  root='/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/unsigned-archive-packet-01';packet=root+'/notebook-unsigned-2026121102-57f8ff69.tar.gz';files=['STREAM-SEND-01.json'];alias='scaleway-mac-2'
+  else:
+   pids+=[init['pid'],receiver['pid'],verify['pid']]+[x['pid']for x in R['remoteAdmission']['commands']+R['verification']['commands']]
+   pgids+=[init['pgid'],receiver['pgid'],verify['pgid']]+[x['pgid']for x in R['remoteAdmission']['commands']+R['verification']['commands']]
+-  root='/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01';packet=root+'/received/notebook-qa-2026121102-57f8ff69.tar.gz';files=['TRANSFER-ADMISSION.json','STREAM-RECEIVE-01.json','TRANSFER-RESULT.json','TRANSFER-APP-MEMBERS.json'];alias='scaleway-mac'
+- params.append({'role':role,'alias':alias,'hostname':old['hostname'],'root':root,'packet':packet,'files':files,'pids':sorted(set(pids)),'pgids':sorted(set(pgids)),'packetBytes':28562789,'packetSHA256':R['packetSHA256'],'resultSHA256':rh})
++  root='/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-01';packet=root+'/received/notebook-unsigned-2026121102-57f8ff69.tar.gz';files=['TRANSFER-ADMISSION.json','STREAM-RECEIVE-01.json','TRANSFER-RESULT.json'];alias='scaleway-mac'
++ params.append({'role':role,'alias':alias,'hostname':old['hostname'],'root':root,'packet':packet,'files':files,'pids':sorted(set(pids)),'pgids':sorted(set(pgids)),'packetBytes':R['packetBytes'],'packetSHA256':R['packetSHA256'],'resultSHA256':rh})
+ def save(path,d):
+  raw=(json.dumps(d,indent=2)+'\n').encode()
+  with path.open('xb')as f:f.write(raw)
+@@ -53,5 +54,5 @@
+ with concurrent.futures.ThreadPoolExecutor(max_workers=3)as ex:
+  futs=[ex.submit(one,p)for p in params];fg=ex.submit(gcp);hosts=[x.result()for x in futs];gp=fg.result()
+ full={'outcome':'FULL_ALL_HOST_TRANSFER_RETURN','atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'resultSHA256':rh,'providerJob':PROVIDER['id'],'providerStatus':PROVIDER['status'],'providerNaturalExit':PROVIDER['exit_code'],'providerFinishedAtUTC':PROVIDER['finished_at'],'hosts':hosts,'gcpObservations':gp,'noAppLaunchOrGUI':True,'noForeignSignals':True,'futureRAMBytes':0,'futureDiskBytes':0,'retainedTargetAllocatedBytes':R['verification']['allocatedBytes'],'archiveResidentOnGCP':False}
+-assert full['atUTC']<ad['latestWholeStopUTC'];fh=save(E/'PHYSICAL-CLOSURE.json',full)
++assert datetime.datetime.fromisoformat(full['atUTC'])<datetime.datetime.fromisoformat(ad['latestWholeStopUTC']);fh=save(E/'PHYSICAL-CLOSURE.json',full)
+ print(json.dumps({'outcome':full['outcome'],'path':str(E),'fullSHA256':fh,'resultSHA256':rh,'hosts':[{'role':h['role'],'fullSHA256':h['physicalSHA256'],'pids':len(h['physical']['observations'][0]['pids']),'pgids':len(h['physical']['observations'][0]['groups']),'freeDiskBytes':h['physical']['freeDiskBytes']}for h in hosts],'gcpPIDs':len(gp[0]['pids']),'gcpPGs':len(gp[0]['groups']),'freeGCPBytes':shutil.disk_usage(E).free,'atUTC':full['atUTC']}))
