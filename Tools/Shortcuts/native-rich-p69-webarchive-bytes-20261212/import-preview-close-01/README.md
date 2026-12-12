@@ -36,3 +36,11 @@ The static expired serialization has no host/Python execution. It verifies field
 - [Public Accessibility action](https://developer.apple.com/documentation/applicationservices/axuielementperformaction(_:_:))
 
 No upload, Mac invocation, close, new preview, import, carrier run or Notes action was performed in preparing this packet.
+
+## Corrected direct-provider privilege prefix
+
+The first invocation is retained at a1d2e86d96a3f72084c86721f36eace1efaf3817 / actual-01. It refused at the initial combined host/caller assertion before any UI or child setup. The missing assertion operands prevent attributing that runtime failure to a particular UID or hostname.
+
+A separate source comparison proves that the first binder omitted the established noninteractive root transport: accepted 9caf/cf8d commands use sudo -n before /usr/bin/python3. The corrected binder restores that same prefix (retaining -B). Worker, AX source, PLAN, admission fields, native guards, bounds and action scope are byte-identical. No identity/authentication probe was made. The transport may elevate only under existing noninteractive sudo policy; it never prompts. The worker still strictly requires root and remains childless. Natural completion of the entire provider command remains required.
+
+The consumed first grant does not authorize another attempt. A separate Root correction authority and fresh original admission are required. No retry was executed by this source correction.

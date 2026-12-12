@@ -1,0 +1,57 @@
+{
+  "schema": "NotebookOwnedPreviewCloseRootPrefixCorrection.v1",
+  "sourceOnly": true,
+  "runtimeAuthorized": false,
+  "originalSourceCommit": "72fefeb882e706b43b2e330a6eb504693efca1e5",
+  "actualFirstAttemptCommit": "a1d2e86d96a3f72084c86721f36eace1efaf3817",
+  "actualDirectory": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-preview-close-01/actual-01",
+  "actualProviderSHA256": "6244e6c7ff5c0373c4b5bfa8c8fc59bcf81fb41c1317f53db0c0f5f3b3dcda94",
+  "actualStatus": "REFUSED_BEFORE_CLOSE",
+  "individualRuntimeMismatch": "UNKNOWN_NOT_RECORDED",
+  "demonstratedSourceDefect": "First binder omitted the established noninteractive sudo -n root transport prefix",
+  "oldBinderSHA256": "d95cd4d5f41697ffb06365f5e575ec42fff926861851dd454b1e370304b109c8",
+  "newBinderSHA256": "b06c8cd861507a6686736f786f871a56ef945ec02fe0e1cc220b1d8106605566",
+  "forwardSHA256": "17caeb29030b1f5f42b3eeaa6825f546102f04d903df3ff73058199708519e86",
+  "inverseSHA256": "352f31933448bacce36ce1c8f9f4eae24e21dbcdf13e17dc73ce8c96786de2cd",
+  "unchangedFiles": {
+    "CLOSE.template.py": {
+      "bytes": 15798,
+      "sha256": "83c5633a6a3a89cb0cdfef4fe74d5fe74c844d8efd32d546bd82ca1d17a1f68a"
+    },
+    "NATIVE-AX-ORIGINAL.py": {
+      "bytes": 7089,
+      "sha256": "291745fe18050ab5b00b12f39c467448e09077e8c129246c08a8a8f86b970e89"
+    },
+    "PLAN.close.json": {
+      "bytes": 4787,
+      "sha256": "1cab445e6cf11415bf6b69ac3e2fd1e53473fe4e40df57404df284b5b7a6d70f"
+    },
+    "ADMISSION.close.example.json": {
+      "bytes": 519,
+      "sha256": "1548798857fd85d002e1e428ae6e482fa7634c7ae34f36092d7aad1805fcd174"
+    }
+  },
+  "checks": {
+    "onlyOneCodeLineChanged": true,
+    "inverseRestoresOriginal": true,
+    "workerExact": true,
+    "AXExact": true,
+    "planExact": true,
+    "admissionExact": true,
+    "sourceSerializationUnchanged": true,
+    "allArgumentBytesWithinCaps": true,
+    "noHostCall": true
+  },
+  "staticExpiredArgumentBytes": {
+    "source": 28404,
+    "python": 30597,
+    "shell": 31394
+  },
+  "establishedTransport": {
+    "preloadCommit": "9caf818058035cdd9540996097887ab656076482",
+    "preloadWrapperSHA256": "001786ce596046426defaabe178208c40f40d4ec0042e776d3b53a6a2c986e54",
+    "successorCommit": "0ba54ebff68dda0ec3604549c2d120cd57769d9e",
+    "successorWrapperSHA256": "cf8df6f545f75dab18a3f292d44e6ba1458827efe281804cff46f77eda72b800",
+    "prefix": "sudo -n /usr/bin/python3"
+  }
+}

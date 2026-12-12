@@ -38,7 +38,7 @@ function bindOwnedPreviewClose(files,admission){
  const sourceSHA256=hash256(source);
  const bootstrap="import sys\nsys.dont_write_bytecode=True\nimport hashlib\ns="+JSON.stringify(source)+"\nassert hashlib.sha256(s.encode('utf-8')).hexdigest()=="+JSON.stringify(sourceSHA256)+"\nexec(compile(s,'<owned-preview-close>','exec'),{'ACTUAL_SOURCE':s,'__name__':'__main__'})\n";
  require(byteLength(bootstrap)<131072,"Python argument limit exceeded");
- const command="exec /usr/bin/python3 -B -c "+shellQuote(bootstrap);
+ const command="sudo -n /usr/bin/python3 -B -c "+shellQuote(bootstrap);
  require(byteLength(command)<131072,"Shell argument limit exceeded");
  return {provider:{host_id:p.hostID,link_id:p.linkID,background:true,timeout:60,command},source,sourceSHA256,bootstrap,bootstrapSHA256:hash256(bootstrap),commandSHA256:hash256(command),admission:JSON.parse(JSON.stringify(admission)),argumentBytes:{source:byteLength(source),python:byteLength(bootstrap),shell:byteLength(command)},noToolCallMade:true};
 }

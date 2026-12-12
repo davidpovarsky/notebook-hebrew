@@ -1,0 +1,5 @@
+--- a/DIRECT-DISPATCH.js
++++ b/DIRECT-DISPATCH.js
+@@ -41,1 +41,1 @@
+- const command="sudo -n /usr/bin/python3 -B -c "+shellQuote(bootstrap);
++ const command="exec /usr/bin/python3 -B -c "+shellQuote(bootstrap);
