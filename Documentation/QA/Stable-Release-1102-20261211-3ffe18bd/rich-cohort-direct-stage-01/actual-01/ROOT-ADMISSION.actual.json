@@ -1,0 +1,56 @@
+{
+  "schema": "NotebookRichInputDirectStageAdmission.v1",
+  "state": "ADMITTED_ONE_DIRECT_STAGE_ONLY",
+  "owner": "/root/apple_notes_sync",
+  "transportPhase": "rich-input-direct-stage",
+  "phase": "rich-input-file-stage",
+  "directProvider": true,
+  "GCPWrites": false,
+  "rootAllocationConfirmed": true,
+  "rootAdmissionReference": "ROOT-MAC1-DIRECT-RICH-INPUT-STAGE-F462-3ffe18bd",
+  "sourceReviewReference": "Storage FINAL SOURCE GO for immutable f462c2951ae685aaa3b293fe8bc282b5daad38fa; supervisor2dedf4b9/physical44bc0cb2/binder88b2655d/plan2e8a000d",
+  "rootDispatcher": "agent-e6f2288e8ca740e481a2369c4de28709",
+  "at": "2026-12-12T14:14:16.000+00:00",
+  "startByUTC": "2026-12-12T14:14:46.000+00:00",
+  "absoluteDeadlineUTC": "2026-12-12T14:16:16.000+00:00",
+  "executionBindingSHA256": "3047c8d0a201f5e67a069a7d42393777e34e1614c50ccbb79a6f1239c9109cac",
+  "directPlanSHA256": "a9a306a7547fa8e57c427e7c5334bfca0bfbaaa504c35aeee55d39df834fc918",
+  "sourceSHA": "52184057cf59bced8f377ed0740d2681de1fe5a3",
+  "fixtureManifestSHA256": "4e261c35e4792f8707da58f643000d250dccac7ea185b0289143d7d5989ba65b",
+  "peerAdditionalBudgetBytes": 536870912,
+  "peerAdditionalRAMBytes": 536870912,
+  "peerScopes": [
+    {
+      "owner": "ordinary background allowance",
+      "RAMBytes": 536870912,
+      "NEWBytes": 536870912
+    },
+    {
+      "owner": "PRO01",
+      "RAMBytes": 0,
+      "NEWBytes": 0,
+      "evidence": "msg-87a7b9710c4141d7a476092a822d49a1; fresh inbox14:13:31 no later actual entry"
+    },
+    {
+      "owner": "MainA Mac1",
+      "RAMBytes": 0,
+      "NEWBytes": 0,
+      "evidence": "Mac1 no-hold922c36f6; current Main work is Mac2; no newer Mac1 entry"
+    },
+    {
+      "owner": "/root/native_quality",
+      "RAMBytes": 0,
+      "NEWBytes": 0,
+      "evidence": "Source-only F462 source handoff; no Mac action"
+    },
+    {
+      "owner": "/root/asana_quality_storage",
+      "RAMBytes": 0,
+      "NEWBytes": 0,
+      "evidence": "Source-only final direct-stage review; no Mac action"
+    }
+  ],
+  "peerJoinReference": "Root direct F462 grant; canonical inbox read2026-12-12T14:13:31.655901+00:00 has no new Mac1 entry; P1 msg-87a7b9710c4141d7a476092a822d49a1 reports Mac1/Mac2/CI0; original same-scope e640 compatibility msg-425033ea21d54510bf01c380636ca177; MainA Mac1 no-hold922c36f6; Native/Storage source-only current0",
+  "peerAdditionalGCPBudgetBytes": 0,
+  "GCPPeerScopeReference": "DIRECT_MAC_PROVIDER_NO_GCP_OPERATION_OR_RESERVATION"
+}
