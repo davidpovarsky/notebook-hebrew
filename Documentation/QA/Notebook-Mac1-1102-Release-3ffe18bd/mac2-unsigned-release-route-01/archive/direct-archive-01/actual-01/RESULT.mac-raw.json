@@ -1,0 +1,37 @@
+{
+  "archiveDispatched": false,
+  "budgetsReleased": false,
+  "controllerClosureRequiresExternalTwoChecks": true,
+  "controllerPGID": 90007,
+  "controllerPID": 90018,
+  "endedAt": "2026-12-12T22:02:25.459515+00:00",
+  "error": "[Errno 2] No such file or directory: '/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Tools/Localization/ui-he.json'",
+  "exported": false,
+  "freeBytesAfter": 10999242752,
+  "observedProcessGroups": [],
+  "outcome": "FAILED",
+  "owner": "/root/apple_notes_sync",
+  "processGroupClosure": [
+    {
+      "at": "2026-12-12T22:02:20.436859+00:00",
+      "available": true,
+      "observations": [],
+      "rows": [],
+      "rssBytes": 0
+    },
+    {
+      "at": "2026-12-12T22:02:25.458045+00:00",
+      "available": true,
+      "observations": [],
+      "rows": [],
+      "rssBytes": 0
+    }
+  ],
+  "releaseAccepted": false,
+  "runtimeTestsExecuted": false,
+  "signed": false,
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "startedAt": "2026-12-12T22:02:10.715514+00:00",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-01/archive_execution.py\", line 180, in <module>\n    source_manifest = verify_source(work_deadline)\n  File \"/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-01/archive_execution.py\", line 123, in verify_source\n    s = p.lstat()\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1360, in lstat\n    return self._accessor.lstat(self)\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Tools/Localization/ui-he.json'\n",
+  "uploaded": false
+}

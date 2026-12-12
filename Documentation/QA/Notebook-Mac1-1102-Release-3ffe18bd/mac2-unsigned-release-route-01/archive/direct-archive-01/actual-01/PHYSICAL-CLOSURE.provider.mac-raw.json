@@ -1,0 +1,36 @@
+{
+  "DirectKnownChildObservations": [
+    {
+      "at": "2026-12-12T22:02:31.179874+00:00",
+      "available": false,
+      "error": "TimeoutExpired: Command '['/bin/ps', '-axo', 'pid=,ppid=,pgid=,comm=']' timed out after 1 seconds"
+    }
+  ],
+  "DirectProviderNaturalTerminalRequired": true,
+  "allocation": {
+    "limitBytes": 5368709120,
+    "observedAllocatedBytes": 167936,
+    "providerMetadataAllocatedBytes": 147456,
+    "withinLimit": true
+  },
+  "at": "2026-12-12T22:02:31.311267+00:00",
+  "futureBudgetsReleasedByRootOnly": true,
+  "mode": "archive",
+  "outcome": "HANDOFF_REQUIRED",
+  "phaseIdentity": "unsigned-archive-direct-01",
+  "providerIdentity": {
+    "birth": [
+      1797112904,
+      451857
+    ],
+    "pgid": 89936,
+    "pid": 89936,
+    "ppid": 89931
+  },
+  "remote": {
+    "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+    "outcome": "HANDOFF_REQUIRED"
+  },
+  "retainedBytesNotFreed": true,
+  "withinOriginalWholeDeadline": true
+}
