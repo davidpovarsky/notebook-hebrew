@@ -90,15 +90,18 @@ try:
  try:
   worker_rc,closed=m.run_owned(pre+['/usr/bin/env','PYTHONDONTWRITEBYTECODE=1','/usr/bin/python3',str(C/'WORKER.py'),str(R)],R,dict(os.environ,PYTHONDONTWRITEBYTECODE='1',LC_ALL='C',TZ='UTC'),timeout=wait,phase='offload-worker')
  except BaseException as e:error=type(e).__name__+': '+str(e)[:1500]
- sync()
- write(C/'WORKER-TRANSPORT-RESULT.json',{'at':utc(),'workerNaturalExit':worker_rc,'error':error,'physicalPending':True})
+ try:
+  sync()
+  write(C/'WORKER-TRANSPORT-RESULT.json',{'at':utc(),'workerNaturalExit':worker_rc,'error':error,'physicalPending':True})
+ except BaseException as e:error=(error or '')+'; transport persistence: '+type(e).__name__+': '+str(e)[:700]
  # This independent closure is in the persisted provider script, never awaiting a model turn.
  remaining=END-time.time();assert remaining>25
  physical_wait=min(15,remaining-24);assert physical_wait>0
  try:
   physical_rc,closed=m.run_owned(pre+['/usr/bin/env','PYTHONDONTWRITEBYTECODE=1','/usr/bin/python3',str(C/'PHYSICAL.py'),str(R),plan_sha,ad_sha],R,dict(os.environ,PYTHONDONTWRITEBYTECODE='1',LC_ALL='C',TZ='UTC'),timeout=physical_wait,phase='independent-physical')
  except BaseException as e:error=(error or '')+'; physical: '+type(e).__name__+': '+str(e)[:1000]
- sync()
+ try:sync()
+ except BaseException as e:error=(error or '')+'; physical sync: '+type(e).__name__+': '+str(e)[:700]
  if (C/'PHYSICAL.mac.json').is_file():mac=json.loads((C/'PHYSICAL.mac.json').read_bytes())
  # Confirm the independent physical helper itself has also actually returned.
  known=set();groups=set()
