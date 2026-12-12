@@ -1,0 +1,66 @@
+{
+  "sourceCommit": "e293020302f8d1baedbba1174626ccd6ea845207",
+  "sourceTree": "857c6eb238158c1a37912721bc2db627900a5aa6",
+  "parent": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+  "branch": "fix/notebook-torah-tool-preparation-20261212-5d1c1ec6",
+  "sourcePush": {
+    "exitCode": 0,
+    "remoteReadback": "e293020302f8d1baedbba1174626ccd6ea845207\trefs/heads/fix/notebook-torah-tool-preparation-20261212-5d1c1ec6",
+    "worktreeClean": true
+  },
+  "sourceBinding": "e52b479cdefc043d1641a99919be1f7fe50c075731819dc58d23816cc82262a2",
+  "producerInputs": "f81169e8246c0ec3ea4d745116955156ddd0d7d149a7aa33f3e790828dffdbf1",
+  "reviews": {
+    "production": {
+      "reviewer": "root",
+      "kind": "Direct collaboration review and independent source/remote readback",
+      "verdict": "SOURCE_CLEAR",
+      "sealedSeparateJSON": false
+    },
+    "test": {
+      "reviewer": "ui_upstream_recovery",
+      "path": "INDEPENDENT-UI-ONE-CASE-SOURCE-REVIEW.json",
+      "sha256": "a59da33f77f8a10d3d1d227c1eb2a1445388a8b55887b45e77730bf24e6b2be2",
+      "verdict": "SOURCE_CLEAR"
+    }
+  },
+  "callSite": {
+    "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplication.swift",
+    "sha256": "2fbb2e48cb6e79b84c2c1b7e076a72581b06237aaa9fb691def145139dd76721",
+    "soleExistingInvocation": "let context = try HanlinApplicationContext(configuration: policy.configuration {",
+    "existingTryAndDoCatchCoverThrowingArgument": true,
+    "sourceChanged": false
+  },
+  "asana": {
+    "task": "1221075583537340",
+    "comment": "1221439519381441",
+    "createdAt": "2026-12-12T15:24:36.610Z",
+    "responseTextMatchesRequested": true,
+    "completionChanged": false
+  },
+  "handoffs": {
+    "receipt": "HANDOFFS01.json",
+    "sha256": "3a0c2efe630073bd6480101654134de3c92a11ad573a6dcac80d7ba8611f0e33",
+    "core": "msg-8ec3028ae5d44d50b9c673176edd2fa4",
+    "sdkSource": "msg-da820a3b2a5e4d76b20b556bf3c99c6b",
+    "pro02": "msg-7e23434dd9414f3ea6de6315f6449d5b"
+  },
+  "acceptance": {
+    "compile": "NOT_RUN",
+    "native": "NOT_RUN",
+    "newCases": 1,
+    "requiresOriginalFullTestableAIHanlinOnIOS": true,
+    "requiresCoherentMainConfiguredCatalogControllerGetterComposition": true,
+    "requiredProducerCandidate": "6c22428d78e5df7a0c16c4755d5e75a8a014eba7",
+    "notEquivalentToProductSDK6f1Or206d": true,
+    "productPinChanged": false,
+    "releaseEligible": false
+  },
+  "operations": {
+    "Mac1Allocation": 0,
+    "Mac2Allocation": 0,
+    "CIAllocation": 0,
+    "producerSourceEdits": 0
+  },
+  "sealedAtUTC": "2026-12-12T15:25:21.500870+00:00"
+}
