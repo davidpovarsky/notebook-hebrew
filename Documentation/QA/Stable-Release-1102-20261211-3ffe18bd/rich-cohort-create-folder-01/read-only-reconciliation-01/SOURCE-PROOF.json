@@ -1,0 +1,299 @@
+{
+  "schema": "NotebookExactFolderReadOnlyReconciliationSourceProof.v1",
+  "state": "SOURCE_ONLY_NOT_RUN",
+  "owner": "/root/apple_notes_sync",
+  "sourcePreparationOwner": "/root/asana_quality_storage",
+  "baselineCommit": "25e66e8b41db8e9663224985fceaf383867f8ed6",
+  "originalNativeSourceCommit": "52184057cf59bced8f377ed0740d2681de1fe5a3",
+  "correction": {
+    "oldSHA256": "06bb217c042b563156c7eac009e347e24d04977ff15b8e2164ed19c8eed89ab2",
+    "newSHA256": "a429660eb41a91edb544c78e4fbf5a34c660cca67f596b37d7c5a8e3e2827ca3",
+    "oldBytes": 7707,
+    "newBytes": 7725,
+    "indices": [
+      5343,
+      5422
+    ],
+    "originalCharacterRange": [
+      5343,
+      5349
+    ],
+    "originalByteOffsets": [
+      5345,
+      5424
+    ],
+    "exactInverse": true
+  },
+  "actualFailure": {
+    "commit": "2d06af4790cba423b95be92c722058ce0e4819ed",
+    "result": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-control-01/RESULT.mac-raw.json",
+      "sha256": "1b3067afc3e8f487f88a5263bc7791f0ad54dfaed420d1a19776c82cbc5a8210"
+    },
+    "physical": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-control-01/PHYSICAL-CLOSURE.mac-raw.json",
+      "sha256": "d605e08b6fe626efb5357d955833a95bcba56154fd12128e1f61794d4ede8e09"
+    },
+    "aggregate": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-control-01/PHYSICAL-CLOSURE.json",
+      "sha256": "8b8caad9758c0f86ba7582e01c17b934a9e1dee69cef5a0aeafd30a639c477d7"
+    },
+    "providerSHA256": "640d66aef8f2f9006e90ee953ff4ac97b8e1d61deef29da78c39ee3d844e26f2",
+    "providerJobID": "job_a27cfac714ed",
+    "invocation": "0631eea0c8354fcba8d19afe9c2482ad",
+    "callResultSHA256": "de815e7e5778227b90606dd11d1fb4667988a4632f5c906daf9570add75ea1c2",
+    "reportedRange": [
+      5343,
+      5349
+    ],
+    "diagnostic": "Expected variable name or property but found command name. (-2741)",
+    "producerExit": 1,
+    "actualNotesWrites": null,
+    "canonicalIntentDisposition": "UNCERTAIN_DO_NOT_RETRY_WRITE retained; no folder-absence assumption."
+  },
+  "operation": {
+    "argv": [
+      "/usr/bin/osascript",
+      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/folder-reconcile-control-01/native-notes.corrected.applescript",
+      "inspect-folder",
+      "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICAccount/p6",
+      "NSQ-20261210-283615b0-6031-4a7d-b555-bb2f9fc22b2c",
+      ""
+    ],
+    "readOnly": true,
+    "notesWrites": 0,
+    "originalProducerInvoked": false,
+    "permissionHelperSHA256": "fbe496070cc7f0020c95e5d1e971bf170240ff96daa013763fc4409dcf0ef648",
+    "freshNonpromptingCheck": true,
+    "noHCaller": true,
+    "expectedAlreadyRunningTarget": {
+      "pid": 80400,
+      "bundleID": "com.apple.Notes",
+      "launchEpochSeconds": 1796587448.8099608
+    },
+    "accountResultSHA256": "aa09645d60f0d92f7c89646b507d2e300cd003c0186aa1208eb5026916b65463",
+    "canonicalJournal": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/rich-native-283615b0-6031-4a7d-b555-bb2f9fc22b2c",
+    "priorJournalFiles": {
+      "INVOKE-0631eea0c8354fcba8d19afe9c2482ad.json": {
+        "bytes": 628,
+        "sha256": "9db9f5e1551420592b715a05d86578b5b6f24e2576d68eebb4a3cadbcddb8dcc"
+      },
+      "CALL-0631eea0c8354fcba8d19afe9c2482ad-01-INTENT.json": {
+        "bytes": 524,
+        "sha256": "9d7fc81bf26a245fbd1f56038cfeb9fc2f3f3612cca07aa6ef85917f11b50809"
+      },
+      "CALL-0631eea0c8354fcba8d19afe9c2482ad-01-RESULT.json": {
+        "bytes": 404,
+        "sha256": "de815e7e5778227b90606dd11d1fb4667988a4632f5c906daf9570add75ea1c2"
+      },
+      "folder-main-ERROR.json": {
+        "bytes": 536,
+        "sha256": "b6d7ffedb6e804150094e191ea50228b74bc4cede44f4ddbad0b0ccbfe9a1ac9"
+      },
+      "folder-main-INTENT.json": {
+        "bytes": 423,
+        "sha256": "911cb6cfe3db7b13b2540906105605bd3dc991dde0c0112f5ab9500b2d29efaf"
+      }
+    },
+    "priorJournalFullBeforeAfterEquality": true,
+    "originalInputs": 30,
+    "originalInputBytes": 42161,
+    "originalInputHashes": {
+      "synthetic_notes.py": "8d128b664b5e8b3c7e1f89d1d848c4f5e88cefcb4356e994e016c4288d9faace",
+      "native-notes.applescript": "06bb217c042b563156c7eac009e347e24d04977ff15b8e2164ed19c8eed89ab2",
+      "FIXTURE-MANIFEST.json": "4e261c35e4792f8707da58f643000d250dccac7ea185b0289143d7d5989ba65b"
+    },
+    "separateSyntaxOperation": false,
+    "readQualifiesCompilationIfItReturns": true,
+    "zeroOneAmbiguousOrUnknownFromRawOnly": true,
+    "lowLevelAppleEventCount": null,
+    "automaticRetry": false,
+    "automaticSuccessor": false,
+    "readDoesNotGrantWriteOrAdoption": true
+  },
+  "guards": {
+    "wholeSeconds": 120,
+    "activeSeconds": 100,
+    "closureSeconds": 20,
+    "nativeTimeoutSeconds": 25,
+    "inspectionSubprocessSeconds": 32,
+    "maximumNativeCalls": 3,
+    "plannedSuccessfulNativeCalls": 2,
+    "notesWritesMax": 0,
+    "ownRAMBytes": 268435456,
+    "ownNEWBytes": 33554432,
+    "Mac1OSDiskBytes": 4294967296,
+    "Mac1OSRAMBytes": 2684354560,
+    "ordinaryAndActualPeersUnchanged": true,
+    "metadataCapBytes": 16777216,
+    "sourceCapBytes": 131072,
+    "commandCapBytes": 250000,
+    "GCPFilesystemReads": false,
+    "GCPFilesystemWrites": false,
+    "privateGroupsAndAutomaticPhysical": true,
+    "protectedSnapshotExact": true,
+    "NotesContentOrFolderEnumeration": false,
+    "exactNewFolderLookupOnly": true
+  },
+  "exactDiffChecks": {
+    "OFFSET-IDENTIFIER": {
+      "before": "06bb217c042b563156c7eac009e347e24d04977ff15b8e2164ed19c8eed89ab2",
+      "after": "a429660eb41a91edb544c78e4fbf5a34c660cca67f596b37d7c5a8e3e2827ca3",
+      "forward": "ae6ffe78b1a3251abad71fc9d1f360ccd915677f6d0c35af845e7885ff9882d8",
+      "inverse": "57b884fad8200f7a131e0df78dcb9c32535c9dcd5564dc642e85312e868fb7d6"
+    },
+    "INSPECT-ENTRY": {
+      "before": "6dd756872af7049d5f7db44ad356b3bd0ed16b891235fc66f26f38b9108bb831",
+      "after": "7cdc87ec4d77076a55e2a63d8a05a1775c61c61665909e04cfd84891dc66f9e9",
+      "forward": "c8fafbe39b5028cc8c950efca16ab07aa38798dc4bddca26e99a7c90e58bf2f7",
+      "inverse": "3b4df82fd66d935391f37f0ef6acbc1cb35290fd71f766f3cd04d6246a50a8bc"
+    },
+    "INSPECT-PHYSICAL": {
+      "before": "0116d9f36fe93a5d6daedfb7356c7039ac0b359356b38ee28119861edc6a76d5",
+      "after": "328742aeccc14f9d242384c9586f99e4cae6d7ff6d28dae5839b21047d21ea37",
+      "forward": "9c17fa2e77aba3081cc59dccc6371383ef128305103dffbff7e8e48de88e585d",
+      "inverse": "af13220f922cdb05d79578cc8a08c4ac10da3491b32a80208985116ef033cc42"
+    },
+    "DIRECT-EXECUTION": {
+      "before": "2bec5dd963ade4398eea189249bdacbdc1ac0275a72b334e456103eaa1a9f237",
+      "after": "dc006c530050f42efa868c3463bb637a58a5cf625a853c6616093035c3847a07",
+      "forward": "bcbde5eb8e0de63f7d6e37127a31645402bb5a332ec3647fa155e6ef4a943779",
+      "inverse": "167c59f2817baa9df5a73bd7c494b2c2677c7496563e5c2ed269fd1ad454a472"
+    },
+    "DIRECT-BINDER": {
+      "before": "93027e67f13d15ec6c7e1fadd6f454177f3ddf8481ec8b9145db7aca3efd48f1",
+      "after": "99e634491b6e78ec309d84c5884e0c40ba7e2df08d22eadef91c9893d6480b85",
+      "forward": "ed431a4a0681ade336cb4556f491a5fa6669098d85613bf6c9daf45eeaff61c8",
+      "inverse": "5b56c39f1ead79bec5ff55a396881fe009aa39c5cecc93563d17ef6d53744c89"
+    },
+    "RECONCILIATION-PLAN": {
+      "before": "4c4931b4c5747d368d3dbc6bce2bb941a993d858f78b6cd4dc3089f93e07b7bb",
+      "after": "dff4d5b8a2beb1700e087b0389a211ecda1b57b20bddadb276abc1df122a5f50",
+      "forward": "3b4d58741cb67d37aa9f12c9fe95709a2beddc5e14d2a846b5fa1fa758b9d7dd",
+      "inverse": "f39a2d9929635c398fc26d7844bb536f90dc84daa71271d9a90c33230c0f9ac6"
+    }
+  },
+  "staticInterfaceChecks": {
+    "allOuterHelpersExact": true,
+    "outerHelperNames": [
+      "used",
+      "save",
+      "persist",
+      "remaining",
+      "ownedargv",
+      "jsonlines",
+      "stop_local",
+      "allocated",
+      "md",
+      "read_raw",
+      "snapshot"
+    ],
+    "consumedPlanKeys": {
+      "inspect_folder_entry.py": [],
+      "FOLDER-RECONCILE-PHYSICAL.template.py": [
+        "hostname",
+        "controlRoot",
+        "evidenceRoot",
+        "canonicalJournal",
+        "explicitAccountID",
+        "expectedTarget",
+        "priorWriteReceipts",
+        "producerInputHashes",
+        "controls",
+        "folderName",
+        "metadataPSCapBytes",
+        "originalInputFiles",
+        "inputRoot",
+        "protectedSnapshotExpected",
+        "priorJournalFiles",
+        "ledgerLock"
+      ],
+      "DIRECT-SUPERVISOR.template.py": [
+        "hostname",
+        "runtimeAdmission",
+        "runtimeAuthority",
+        "owner",
+        "explicitAccountID",
+        "accountReceipts",
+        "canonicalJournal",
+        "priorWriteReceipts",
+        "expectedTarget",
+        "callerContract",
+        "wholeSeconds",
+        "activeSeconds",
+        "closureReserveSeconds",
+        "ownRAMBytes",
+        "ownNEWBytes",
+        "osDiskBytes",
+        "osRAMBytes",
+        "controlRoot",
+        "evidenceRoot",
+        "inputRoot",
+        "priorJournalFiles",
+        "identityModulePath",
+        "identityModuleSHA256",
+        "metadataPSCapBytes",
+        "ledgerLock",
+        "protectedExistingCohort",
+        "stageReceipts",
+        "stageProviderSHA256",
+        "stageProviderJobID",
+        "originalInputFiles",
+        "controls",
+        "accountProviderJobID",
+        "priorWriteProviderJobID",
+        "priorWriteInvocation",
+        "protectedSnapshotExpected"
+      ]
+    },
+    "entryPlanKeys": [
+      "canonicalJournal",
+      "explicitAccountID",
+      "accountReceipts",
+      "expectedTarget",
+      "producerInputHashes",
+      "priorJournalFiles",
+      "controls",
+      "folderName",
+      "priorWriteReceipts"
+    ],
+    "adKeys": [
+      "planCanonicalSHA256",
+      "rootAllocationConfirmed",
+      "owner",
+      "phase",
+      "rootAdmissionReference",
+      "mode",
+      "automaticSuccessor",
+      "automaticRetry",
+      "nativePermissionCallAttemptsMax",
+      "nativeCallsMax",
+      "notesWritesMax",
+      "canonicalJournal",
+      "explicitAccountID",
+      "accountResultSHA256",
+      "expectedTarget",
+      "priorWriteResultSHA256",
+      "absoluteDeadlineUTC",
+      "transportPhase",
+      "directProvider",
+      "GCPWrites",
+      "sourceReviewReference",
+      "peerJoinReference",
+      "peerScopes",
+      "callerContract",
+      "at",
+      "startByUTC",
+      "peerAdditionalBudgetBytes",
+      "peerAdditionalRAMBytes"
+    ],
+    "preparedAdmissionFalse": true,
+    "unadmittedBoundBytes": 125821,
+    "unadmittedBoundSHA256": "2070704d608e4df7c221e727c04a21951da1f4ad0f3e9a99e3343aa998be33b2",
+    "bindingInverseExact": true
+  },
+  "actualInspection": null,
+  "actualFolderID": null,
+  "actualRuntimeAdmission": null,
+  "validation": "Exact source/receipt hashes, six forward/inverse diff pairs, byte-exact inherited helpers, field/interface checks and unadmitted binder rejection. No Python/native execution, syntax run, Notes read/write or Mac/GCP filesystem operation."
+}

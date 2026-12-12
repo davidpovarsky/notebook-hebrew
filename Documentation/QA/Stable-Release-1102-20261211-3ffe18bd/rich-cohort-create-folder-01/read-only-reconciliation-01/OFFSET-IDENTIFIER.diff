@@ -1,0 +1,13 @@
+--- original/native-notes.applescript
++++ native-notes.corrected.applescript
+@@ -75,8 +75,8 @@
+                 if (count of argv) is not (8 + expectedCount) then error "Expected ID argument count mismatch" number 1713
+                 if (count of priorIDs) is not expectedCount then error "Attachment count changed; inspect without adding" number 1714
+                 set expectedIDs to {}
+-                repeat with offset from 1 to expectedCount
+-                    set expectedID to item (8 + offset) of argv
++                repeat with attachmentIndex from 1 to expectedCount
++                    set expectedID to item (8 + attachmentIndex) of argv
+                     if expectedID is in expectedIDs then error "Duplicate expected attachment ID" number 1715
+                     if expectedID is not in priorIDs then error "Prior native attachment identity changed" number 1716
+                     set end of expectedIDs to expectedID

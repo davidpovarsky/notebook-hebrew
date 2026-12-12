@@ -1,0 +1,62 @@
+--- before/DIRECT-DISPATCH.js
++++ DIRECT-DISPATCH.js
+@@ -22,24 +22,26 @@
+  if(x!==null&&typeof x==="object")return Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])]));
+  return x;
+ }
+-function bindDirectCreateFolder(files,freshAdmission) {
++function bindDirectFolderReconciliation(files,freshAdmission) {
+  const fixed={
+   "permission-preflight.js": "fbe496070cc7f0020c95e5d1e971bf170240ff96daa013763fc4409dcf0ef648",
+-  "create_folder_entry.py": "6dd756872af7049d5f7db44ad356b3bd0ed16b891235fc66f26f38b9108bb831",
+-  "CREATE-FOLDER-PHYSICAL.template.py": "0116d9f36fe93a5d6daedfb7356c7039ac0b359356b38ee28119861edc6a76d5",
+-  "DIRECT-SUPERVISOR.template.py": "2bec5dd963ade4398eea189249bdacbdc1ac0275a72b334e456103eaa1a9f237",
+-  "PLAN.create-folder.json": "4c4931b4c5747d368d3dbc6bce2bb941a993d858f78b6cd4dc3089f93e07b7bb",
++  "inspect_folder_entry.py": "7cdc87ec4d77076a55e2a63d8a05a1775c61c61665909e04cfd84891dc66f9e9",
++  "FOLDER-RECONCILE-PHYSICAL.template.py": "328742aeccc14f9d242384c9586f99e4cae6d7ff6d28dae5839b21047d21ea37",
++  "native-notes.corrected.applescript": "a429660eb41a91edb544c78e4fbf5a34c660cca67f596b37d7c5a8e3e2827ca3",
++  "DIRECT-SUPERVISOR.template.py": "dc006c530050f42efa868c3463bb637a58a5cf625a853c6616093035c3847a07",
++  "PLAN.folder-reconcile.json": "dff4d5b8a2beb1700e087b0389a211ecda1b57b20bddadb276abc1df122a5f50",
+   "STAGE-PROVIDER.raw.json": "572b38c242a1fe40fc394d6ca689689f80ab26ee5cccf9ccfc20c793276c471c",
+   "ACCOUNT-PROVIDER.raw.json": "2656ecf6a232e4942c3e3ccc23ea7c10eebbd840ddb9fac55742f113c3e0b5c0",
+-  "OPERATION-PLAN.original.json": "7c2986fd6eb56d41184ede21c9861ab2e612da33c319d1ee5462872a68643dcf"
++  "PRIOR-WRITE-PROVIDER.raw.json": "640d66aef8f2f9006e90ee953ff4ac97b8e1d61deef29da78c39ee3d844e26f2"
+ };
+- for(const [name,want]of Object.entries(fixed))if(hash256(files[name])!==want)throw Error("Reviewed create-folder source mismatch "+name);
+- const plan=JSON.parse(files["PLAN.create-folder.json"]);
++ for(const [name,want]of Object.entries(fixed))if(hash256(files[name])!==want)throw Error("Reviewed read-only folder-reconciliation source mismatch "+name);
++ const plan=JSON.parse(files["PLAN.folder-reconcile.json"]);
+  if(plan.runtimeAdmission!==false||plan.runtimeAuthority!==null)throw Error("Source-only plan required");
+- if(freshAdmission.rootAllocationConfirmed!==true||freshAdmission.owner!==plan.owner||freshAdmission.mode!=="create-folder"||freshAdmission.automaticRetry!==false||freshAdmission.automaticSuccessor!==false)throw Error("Fresh separate one-create-folder authority required");
+- if(freshAdmission.phase!=="rich-notes-create-folder"||freshAdmission.transportPhase!=="create-folder-direct-execution-01"||freshAdmission.directProvider!==true||freshAdmission.GCPWrites!==false)throw Error("Direct create-folder-only scope");
+- if(freshAdmission.nativePermissionCallAttemptsMax!==1||freshAdmission.nativeCallsMax!==3||freshAdmission.notesWritesMax!==1)throw Error("Original one-write/three-call bound");
++ if(freshAdmission.rootAllocationConfirmed!==true||freshAdmission.owner!==plan.owner||freshAdmission.mode!=="inspect-folder"||freshAdmission.automaticRetry!==false||freshAdmission.automaticSuccessor!==false)throw Error("Fresh separate read-only reconciliation authority required");
++ if(freshAdmission.phase!=="rich-notes-inspect-folder-reconciliation"||freshAdmission.transportPhase!=="folder-reconcile-direct-execution-01"||freshAdmission.directProvider!==true||freshAdmission.GCPWrites!==false)throw Error("Direct one inspect-folder read only");
++ if(freshAdmission.nativePermissionCallAttemptsMax!==1||freshAdmission.nativeCallsMax!==3||freshAdmission.notesWritesMax!==0||freshAdmission.notesReadCommandsMax!==1)throw Error("One read, zero writes, original three-call bound");
+  if(freshAdmission.canonicalJournal!==plan.canonicalJournal||freshAdmission.explicitAccountID!==plan.explicitAccountID||freshAdmission.accountResultSHA256!==plan.accountReceipts.result.sha256)throw Error("Exact canonical journal and observed explicit account");
++ if(freshAdmission.priorWriteResultSHA256!==plan.priorWriteReceipts.result.sha256||freshAdmission.priorIntentDisposition!=="RETAINED_NO_RETRY_AUTHORITY")throw Error("Exact failed intent remains immutable");
+  if(JSON.stringify(canonical(freshAdmission.expectedTarget))!==JSON.stringify(canonical(plan.expectedTarget)))throw Error("Exact existing target identity required");
+  if(freshAdmission.planCanonicalSHA256!==hash256(JSON.stringify(canonical(plan)))||JSON.stringify(canonical(freshAdmission.callerContract))!==JSON.stringify(canonical(plan.callerContract)))throw Error("Exact plan/caller contract");
+  for(const key of ["rootAdmissionReference","sourceReviewReference","peerJoinReference"])if(typeof freshAdmission[key]!=="string"||!freshAdmission[key].trim())throw Error("Missing current "+key);
+@@ -50,9 +52,9 @@
+  const opaque={};
+  for(const name of Object.keys(plan.controls))opaque[name]={bytes:utf8Bytes(files[name]).length,base64:utf8Base64(files[name])};
+  const replacements={
+-  "PLAN=ROOT_FILL_CREATE_FOLDER_PLAN":"PLAN=json.loads("+JSON.stringify(JSON.stringify(plan))+")",
+-  "AD=ROOT_FILL_CREATE_FOLDER_ADMISSION":"AD=json.loads("+JSON.stringify(JSON.stringify(freshAdmission))+")",
+-  "OPAQUE=ROOT_FILL_CREATE_FOLDER_CONTROLS":"OPAQUE=json.loads("+JSON.stringify(JSON.stringify(opaque))+")",
++  "PLAN=ROOT_FILL_FOLDER_RECONCILE_PLAN":"PLAN=json.loads("+JSON.stringify(JSON.stringify(plan))+")",
++  "AD=ROOT_FILL_FOLDER_RECONCILE_ADMISSION":"AD=json.loads("+JSON.stringify(JSON.stringify(freshAdmission))+")",
++  "OPAQUE=ROOT_FILL_FOLDER_RECONCILE_CONTROLS":"OPAQUE=json.loads("+JSON.stringify(JSON.stringify(opaque))+")",
+   "PROVIDER_RAW=ROOT_FILL_STAGE_PROVIDER_BYTES":"PROVIDER_RAW=base64.b64decode("+JSON.stringify(utf8Base64(files["STAGE-PROVIDER.raw.json"]))+",validate=True)"
+  };
+  let source=files["DIRECT-SUPERVISOR.template.py"];
+@@ -63,7 +65,7 @@
+  const bytes=utf8Bytes(source).length;
+  if(source.split("\n").some(line=>/^(PLAN|AD|OPAQUE|PROVIDER_RAW)=ROOT_FILL_/.test(line))||bytes>=131072)throw Error("Unbound or oversized source");
+  const digest=hash256(source),encoded=utf8Base64(source);
+- const bootstrap="import base64,hashlib\nb=base64.b64decode("+JSON.stringify(encoded)+",validate=True)\nassert hashlib.sha256(b).hexdigest()=="+JSON.stringify(digest)+"\nexec(compile(b,'<Notebook original create-folder direct provider>','exec'),{'__name__':'__main__','ACTUAL_SOURCE':b})\n";
++ const bootstrap="import base64,hashlib\nb=base64.b64decode("+JSON.stringify(encoded)+",validate=True)\nassert hashlib.sha256(b).hexdigest()=="+JSON.stringify(digest)+"\nexec(compile(b,'<Notebook read-only folder reconciliation direct provider>','exec'),{'__name__':'__main__','ACTUAL_SOURCE':b})\n";
+  const command="sudo -n /usr/bin/python3 -c '"+bootstrap.replaceAll("'","'\"'\"'")+"'";
+  if(utf8Bytes(command).length>=250000)throw Error("Original bounded direct command");
+  return {command,executionSource:source,executionSHA256:digest,executionBytes:bytes,bootstrap,filesSHA256:fixed,admission:freshAdmission,provider:{host_id:plan.hostID,link_id:plan.linkID,background:true,timeout:120},GCPFilesystemWrites:false,automaticRetry:false,automaticSuccessor:false};

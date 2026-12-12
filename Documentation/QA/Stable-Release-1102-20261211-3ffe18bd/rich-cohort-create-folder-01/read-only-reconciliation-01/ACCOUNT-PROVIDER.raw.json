@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_deea4375a728",
+    "type": "job_result",
+    "source": "exec@host_4b47bdb65d00e49d",
+    "severity": "info",
+    "tool": "exec",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1797087685.8282602,
+    "started_at": "2026-12-12T15:01:25.908398+00:00",
+    "finished_at": "2026-12-12T15:01:32.832106+00:00",
+    "duration_s": 6.92,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 120,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"phase\": \"DIRECT_PROVIDER_ENTRY\", \"at\": \"2026-12-12T15:01:26.140683+00:00\", \"identity\": {\"pid\": 99460, \"ppid\": 99457, \"pgid\": 99460, \"birth\": [1797087686, 15722]}, \"wholeDeadlineUTC\": \"2026-12-12T15:03:23.770+00:00\", \"defaultAccountIDReadOnly\": true, \"GCPWrites\": false}\n{\"phase\": \"DEFAULT_ACCOUNT_CALLER_ENTRY\", \"at\": \"2026-12-12T15:01:26.280669+00:00\", \"identity\": {\"pid\": 99469, \"ppid\": 99460, \"pgid\": 99469, \"birth\": [1797087686, 277233]}, \"defaultAccountIDReadOnly\": true}\n{\"phase\": \"DIRECT_PROVIDER_TERMINAL\", \"at\": \"2026-12-12T15:01:32.825337+00:00\", \"providerIdentity\": {\"pid\": 99460, \"ppid\": 99457, \"pgid\": 99460, \"birth\": [1797087686, 15722]}, \"status\": \"COMPLETED_DEFAULT_ACCOUNT_READ\", \"qualificationOutcome\": \"QUALIFIED_DEFAULT_ACCOUNT_ID\", \"permissionGrantedAtCheck\": true, \"defaultAccountIDReadCompleted\": true, \"defaultAccountID\": \"x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICAccount/p6\", \"notesReadCommandAttempts\": 1, \"notesLowLevelAppleEventCount\": null, \"permissionPortableToDifferentCaller\": false, \"callerContract\": {\"provider\": \"Same authorized Sentinel direct Mac1 provider and root Python bootstrap\", \"hostID\": \"host_4b47bdb65d00e49d\", \"linkID\": \"link_6b05f2866b80819186b74f8c85154eac\", \"userUID\": 501, \"userName\": \"m1\", \"bootstrap\": \"Aqua\", \"prefix\": [\"/bin/launchctl\", \"asuser\", \"501\", \"/usr/bin/sudo\", \"-n\", \"-u\", \"m1\"], \"pythonPath\": \"/usr/bin/python3\", \"osascriptPath\": \"/usr/bin/osascript\", \"homeOverride\": false, \"preflightPythonPath\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/default-account-id-control-01/default_account_id.py\", \"preflightJXAPath\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/default-account-id-control-01/default-account-id.js\", \"futureProducerPath\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/synthetic_notes.py\", \"futureProducerSHA256\": \"8d128b664b5e8b3c7e1f89d1d848c4f5e88cefcb4356e994e016c4288d9faace\", \"futureAppleScriptPath\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs/native-notes.applescript\", \"futureAppleScriptSHA256\": \"06bb217c042b563156c7eac009e347e24d04977ff15b8e2164ed19c8eed89ab2\", \"requiresSameFutureExecutableUIDBootstrapChain\": true, \"permissionPortableToDifferentCaller\": false, \"permissionIsTimeLocalOnly\": true, \"futureProducerInvoked\": false}, \"physical\": {\"at\": \"2026-12-12T15:01:32.823718+00:00\", \"outcome\": \"FULL_RECORDED_CHILD_RETURN\", \"mode\": \"default-account-id\", \"remote\": {\"externalReadPID\": 99472, \"externalReadPGID\": 99472, \"externalReadNaturalExit\": 0, \"receipt\": {\"phase\": \"PHYSICAL_TERMINAL\", \"path\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/default-account-id-01/PHYSICAL-CLOSURE.json\", \"outcome\": \"FULL_PHYSICAL_RETURN\", \"sha256\": \"b057a45ba729eef55a5281fb1b486447be6f8d2ea37bc4c688468c0d901470d5\", \"resultSHA256\": \"aa09645d60f0d92f7c89646b507d2e300cd003c0186aa1208eb5026916b65463\", \"bytes\": 3487, \"atUTC\": \"2026-12-12T15:01:31.957366+00:00\", \"metadataObserverPID\": 99472, \"metadataObserverPGID\": 99472}}, \"directKnownChildObservations\": [{\"at\": \"2026-12-12T15:01:32.052385+00:00\", \"available\": true, \"remainingRecordedOwnedRows\": []}, {\"at\": \"2026-12-12T15:01:32.823682+00:00\", \"available\": true, \"remainingRecordedOwnedRows\": []}], \"providerIdentity\": {\"pid\": 99460, \"ppid\": 99457, \"pgid\": 99460, \"birth\": [1797087686, 15722]}, \"directProviderNaturalTerminalRequired\": true, \"withinOriginalWholeDeadline\": true, \"automaticSuccessor\": false, \"retainedBytesNotFreed\": true}, \"physicalSHA256\": \"89f5b5f7164d75f4857a9e36a0d9fbdd89b6d1799a880217c4bb583687d6818c\", \"evidence\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/default-account-id-control-01\", \"workerResultPath\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/default-account-id-control-01/RESULT.mac-raw.json\", \"workerResultSHA256\": \"aa09645d60f0d92f7c89646b507d2e300cd003c0186aa1208eb5026916b65463\", \"macPhysicalPath\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/default-account-id-control-01/PHYSICAL-CLOSURE.mac-raw.json\", \"macPhysicalSHA256\": \"b057a45ba729eef55a5281fb1b486447be6f8d2ea37bc4c688468c0d901470d5\", \"GCPWrites\": false, \"noAutomaticSuccessor\": true}"
+  }
+}
