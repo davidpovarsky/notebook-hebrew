@@ -371,14 +371,29 @@ enum FileOperations {
     }
     #endif
 
-    static func duplicate(_ url: URL) -> URL? {
+    static func duplicate(_ url: URL, to requestedDestination: URL? = nil, transform: ((URL) throws -> Void)? = nil) -> URL? {
         debugWait("duplicated", url)
         let base = url.deletingPathExtension().lastPathComponent
         let ext = url.pathExtension.isEmpty ? nil : url.pathExtension
-        let destination = uniqueURL(in: url.deletingLastPathComponent(), name: "\(base) copy", extension: ext)
+        let destination = requestedDestination ?? uniqueURL(in: url.deletingLastPathComponent(), name: "\(base) copy", extension: ext)
         var copied = false
         NSFileCoordinator().coordinate(readingItemAt: url, options: [], writingItemAt: destination, options: .forReplacing, error: nil) { from, to in
-            copied = (try? FileManager.default.copyItem(at: from, to: to)) != nil
+            do {
+                if let transform {
+                    // Keep original identities outside the published destination until every opaque payload is
+                    // remapped. A failed transform can leave only an unpublished temporary copy, never a live clone.
+                    let stagingFolder = try FileManager.default.url(for: .itemReplacementDirectory, in: .userDomainMask,
+                                                                   appropriateFor: to, create: true)
+                    defer { try? FileManager.default.removeItem(at: stagingFolder) }
+                    let staging = stagingFolder.appendingPathComponent(to.lastPathComponent)
+                    try FileManager.default.copyItem(at: from, to: staging)
+                    try transform(staging)
+                    try FileManager.default.moveItem(at: staging, to: to)
+                } else {
+                    try FileManager.default.copyItem(at: from, to: to)
+                }
+                copied = true
+            } catch { copied = false }
         }
         guard copied else { return nil }
         NoteHistory.shared.made(destination)
