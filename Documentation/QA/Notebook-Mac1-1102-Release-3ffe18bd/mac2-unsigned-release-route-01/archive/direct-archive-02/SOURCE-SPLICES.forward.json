@@ -1,0 +1,136 @@
+{
+  "ARCHIVE-ENTRY.template.py": [
+    {
+      "from": "\"\"\"Existing root-to-Aqua Archive route with actual file-stage and predecessor bindings.\"\"\"",
+      "to": "\"\"\"Attempt02 of the original root-to-Aqua route; original controls and failed history remain intact.\"\"\""
+    },
+    {
+      "from": "ctrl=Path(CFG[\"controlRoot\"]);p=ctrl/\"PLAN.archive.actual.json\"",
+      "to": "spec=CFG[\"attempt02\"];ctrl=Path(spec[\"originalControlRoot\"]);old_ctrl=ctrl;p=ctrl/\"PLAN.archive.actual.json\"\nassert CFG[\"controlRoot\"]==spec[\"controlRoot\"] and spec[\"phaseIdentity\"]==\"unsigned-archive-direct-02\""
+    },
+    {
+      "from": "assert AD[\"planSHA256\"]==CFG[\"archiveFiles\"][p.name][\"sha256\"]",
+      "to": "assert AD[\"planSHA256\"]==spec[\"archivePlanSHA256\"]\nassert AD[\"priorKnownScopeAcceptanceReference\"] and AD[\"priorAttemptResultSHA256\"]==spec[\"historyRequiredSHA256\"][spec[\"originalEvidencePath\"]+\"/RESULT.json\"]"
+    },
+    {
+      "from": "assert sorted(q.name for q in ctrl.iterdir())==sorted(CFG[\"archiveFiles\"])",
+      "to": "assert sorted(q.name for q in ctrl.iterdir())==sorted(list(CFG[\"archiveFiles\"])+[\"ADMISSION.archive.actual.json\"])\nprior_ad=ctrl/\"ADMISSION.archive.actual.json\";prior_s=prior_ad.lstat()\nassert stat.S_ISREG(prior_s.st_mode) and not prior_ad.is_symlink() and prior_s.st_uid==501 and prior_s.st_gid==20 and prior_s.st_size<=65536 and sha(prior_ad)==spec[\"originalAdmissionSHA256\"]"
+    },
+    {
+      "from": "plan=json.loads(p.read_bytes());assert plan==CFG[\"archivePlan\"]",
+      "to": "original_plan=json.loads(p.read_bytes())\noriginal_recipe=json.loads((old_ctrl/\"UNSIGNED-ARCHIVE.actual.json\").read_bytes())\nassert original_recipe[\"command\"]==original_plan[\"command\"] and original_recipe[\"effectiveXcodeArgv\"]==original_plan[\"effectiveXcodeArgv\"]\nplan=json.loads(json.dumps(original_plan));recipe=json.loads(json.dumps(original_recipe))\nassert original_plan[\"evidencePath\"]==spec[\"originalEvidencePath\"]\nassert spec[\"originalResultBundlePath\"]==original_plan[\"evidencePath\"]+\"/result.xcresult\"\nassert spec[\"resultBundlePath\"]==spec[\"evidencePath\"]+\"/result.xcresult\"\nfor obj in (plan,recipe):\n for key in (\"command\",\"effectiveXcodeArgv\"):\n  assert obj[key].count(spec[\"originalResultBundlePath\"])==1\n  obj[key]=[spec[\"resultBundlePath\"] if v==spec[\"originalResultBundlePath\"] else v for v in obj[key]]\nplan[\"evidencePath\"]=spec[\"evidencePath\"]\nplan[\"preparedRecipePath\"]=str(Path(spec[\"controlRoot\"])/\"UNSIGNED-ARCHIVE.actual.json\")\nplan[\"preparedRecipeSHA256\"]=spec[\"archiveRecipeSHA256\"]\nassert plan==CFG[\"archivePlan\"]\nplan_bytes=(json.dumps(plan,indent=2,sort_keys=True)+\"\\n\").encode()\nrecipe_bytes=(json.dumps(recipe,indent=2,sort_keys=True)+\"\\n\").encode()\nassert hashlib.sha256(plan_bytes).hexdigest()==spec[\"archivePlanSHA256\"]\nassert hashlib.sha256(recipe_bytes).hexdigest()==spec[\"archiveRecipeSHA256\"]\nassert plan[\"archivePath\"]==original_plan[\"archivePath\"] and plan[\"cachePlan\"]==original_plan[\"cachePlan\"]"
+    },
+    {
+      "from": "a=ctrl/\"ADMISSION.archive.actual.json\";assert not os.path.lexists(a)",
+      "to": "ctrl=Path(spec[\"controlRoot\"]);assert not os.path.lexists(ctrl)\nassert ctrl.parent==old_ctrl.parent and ctrl.parent.is_dir() and not ctrl.parent.is_symlink()\nfor parent in [ctrl.parent,*ctrl.parent.parents]:assert parent.is_dir() and not parent.is_symlink()\nassert end-time.time()>180\nctrl.mkdir(mode=0o700);os.chown(ctrl,501,20)\ndef put_control(name,data):\n row=spec[\"files\"][name]\n assert len(data)==row[\"bytes\"] and hashlib.sha256(data).hexdigest()==row[\"sha256\"]\n q=ctrl/name;assert not os.path.lexists(q)\n with q.open(\"xb\") as f:f.write(data);f.flush();os.fsync(f.fileno())\n os.chmod(q,0o644);os.chown(q,501,20)\n t=q.lstat();assert stat.S_ISREG(t.st_mode) and t.st_nlink==1 and t.st_uid==501 and t.st_gid==20 and sha(q)==row[\"sha256\"]\nfor name in (\"archive_execution.py\",\"archive_launcher.py\",\"finite_observer.py\"):put_control(name,(old_ctrl/name).read_bytes())\nput_control(\"PLAN.archive.actual.json\",plan_bytes);put_control(\"UNSIGNED-ARCHIVE.actual.json\",recipe_bytes)\nassert sorted(q.name for q in ctrl.iterdir())==sorted(spec[\"files\"])\np=ctrl/\"PLAN.archive.actual.json\"\na=ctrl/\"ADMISSION.archive.actual.json\";assert not os.path.lexists(a)"
+    }
+  ],
+  "DIRECT-DISPATCH.js": [
+    {
+      "from": "function bindDirectUnsignedArchive(files,freshAdmission)",
+      "to": "function bindDirectUnsignedArchiveAttempt02(files,freshAdmission)"
+    },
+    {
+      "from": "\"DIRECT-SUPERVISOR.template.py\": \"212af00a1464579e290add4e42390f5125174ae5cc0a9e38b50af24cc54bd67c\"",
+      "to": "\"DIRECT-SUPERVISOR.template.py\": \"c9e57fbb32408627b9ef7d94986a45a7a4371810133fd9e62b76d0c309ae3196\""
+    },
+    {
+      "from": "\"EXECUTION-BINDING.direct.json\": \"b5afd6be67d6439346b7d499fdd044150819589e1b7c64d1ec206e55d8f79de4\"",
+      "to": "\"EXECUTION-BINDING.direct.json\": \"b7ce690c52a04949b752d85a63c5a28ce61d4583fc6a0c5d921ceb3ecb3c0fb8\""
+    },
+    {
+      "from": "\"PLAN.direct.json\": \"6361a0cc3837f48954a507552db92d74c8b79d8b9c8c44fa5c94148b32254e52\"",
+      "to": "\"PLAN.direct.json\": \"d9cf54f2644e721932b912d7440919c2c21c2ed1fd1edcddf5ee2fa01a2c30e1\""
+    },
+    {
+      "from": "\"ARCHIVE-ENTRY.template.py\": \"fbba0d369871a2b664bc2637e47943514621732196fe4c0560f41eef2bc3e402\"",
+      "to": "\"ARCHIVE-ENTRY.template.py\": \"8d006f5fbbb301ecb2e1891677e1fde2941c83be8bc856780b5c6b58c927c203\""
+    },
+    {
+      "from": "freshAdmission.planSHA256!==plan.originalArchivePlanSHA256",
+      "to": "freshAdmission.planSHA256!==plan.attemptArchivePlanSHA256"
+    },
+    {
+      "from": "[\"rootAdmissionReference\",\"sourceReviewReference\",\"MainWindowReference\",\"peerJoinReference\",\"stageAcceptanceReference\"]",
+      "to": "[\"rootAdmissionReference\",\"sourceReviewReference\",\"MainWindowReference\",\"peerJoinReference\",\"stageAcceptanceReference\",\"priorKnownScopeAcceptanceReference\"]"
+    },
+    {
+      "from": "if(!Array.isArray(freshAdmission.peerScopes))throw Error(\"Explicit actual peers required\");",
+      "to": "if(!Array.isArray(freshAdmission.peerScopes))throw Error(\"Explicit actual peers required\");\n if(freshAdmission.priorAttemptResultSHA256!==cfg.attempt02.historyRequiredSHA256[cfg.attempt02.originalEvidencePath+\"/RESULT.json\"])throw Error(\"Exact preserved prior result required\");"
+    },
+    {
+      "from": "Object.keys(plan.originalControls)",
+      "to": "Object.keys(plan.executionControls)"
+    },
+    {
+      "from": "if(fixed[name]!==plan.originalControls[name])",
+      "to": "if(fixed[name]!==plan.executionControls[name])"
+    },
+    {
+      "from": "if(Object.keys(templates).length!==2)throw Error(\"Only unchanged Archive entry/physical\");",
+      "to": "if(Object.keys(templates).length!==2)throw Error(\"Only reviewed namespace entry and unchanged original physical\");"
+    },
+    {
+      "from": "if(command.length>=250000)throw Error(\"Bounded direct argv\");",
+      "to": "if(command.length>=250000||bootstrap.length>=131072||command.length>=131072)throw Error(\"Original direct argv and real single-argument bounds\");"
+    }
+  ],
+  "DIRECT-SUPERVISOR.template.py": [
+    {
+      "from": "\"\"\"Direct Mac2 transport of original fd729 Archive route; fbba/c263/6242/6b57/e38 stay exact.\"\"\"",
+      "to": "\"\"\"Attempt02 namespace transport; c263/6242/6b57/e38 stay exact and failed attempt01 stays preserved.\"\"\""
+    },
+    {
+      "from": "pending=[ev]",
+      "to": "pending=[ev]+([Path(cfg[\"controlRoot\"])] if os.path.lexists(cfg[\"controlRoot\"]) else [])"
+    },
+    {
+      "from": " paths=[Path(ap[\"cachePlan\"][\"sources\"]),Path(ap[\"cachePlan\"][\"derived\"]),Path(ap[\"archivePath\"]),Path(ap[\"evidencePath\"]),ev]",
+      "to": " paths=[Path(ap[\"cachePlan\"][\"sources\"]),Path(ap[\"cachePlan\"][\"derived\"]),Path(ap[\"archivePath\"]),Path(ap[\"evidencePath\"]),ev,Path(cfg[\"controlRoot\"])]"
+    },
+    {
+      "from": "assert os.getuid()==0 and sys.platform==\"darwin\" and socket.gethostname()==cfg[\"hostname\"]==PLAN[\"hostname\"]",
+      "to": "def history_snapshot():\n spec=cfg[\"attempt02\"];rows=[];total=0;count=0\n for root_name in spec[\"historyRoots\"]:\n  root=Path(root_name);rs=root.lstat()\n  assert stat.S_ISDIR(rs.st_mode) and not root.is_symlink() and rs.st_uid==501 and rs.st_gid==20\n  for parent in root.parents:assert parent.is_dir() and not parent.is_symlink()\n  assert sorted(q.name for q in root.iterdir())==sorted(spec[\"historyMembers\"][root_name])\n  for q in sorted(root.iterdir()):\n   assert time.time()<end\n   before=q.lstat();count+=1\n   assert count<=spec[\"historyMaximumFiles\"] and stat.S_ISREG(before.st_mode) and not q.is_symlink() and before.st_nlink==1\n   assert before.st_uid==501 and before.st_gid==20\n   total+=before.st_size;assert total<=spec[\"historyMaximumBytes\"]\n   fd=os.open(q,os.O_RDONLY|os.O_NOFOLLOW)\n   try:\n    fs=os.fstat(fd);assert (fs.st_dev,fs.st_ino,fs.st_size,fs.st_mtime_ns)==(before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns)\n    h=hashlib.sha256();n=0\n    while True:\n     assert time.time()<end\n     b=os.read(fd,65536)\n     if not b:break\n     n+=len(b);assert n<=before.st_size;h.update(b)\n    after=os.fstat(fd);assert n==before.st_size\n   finally:os.close(fd)\n   path_after=q.lstat()\n   ident=lambda v:(v.st_dev,v.st_ino,v.st_size,v.st_mtime_ns,v.st_mode,v.st_uid,v.st_gid,v.st_nlink)\n   assert ident(before)==ident(after)==ident(path_after)\n   digest=h.hexdigest();expected=spec[\"historyRequiredSHA256\"].get(str(q))\n   assert expected is None or digest==expected\n   rows.append({\"path\":str(q),\"identity\":list(ident(before)),\"sha256\":digest})\n  re=root.lstat();assert (rs.st_dev,rs.st_ino,rs.st_mode,rs.st_uid,rs.st_gid,rs.st_mtime_ns)==(re.st_dev,re.st_ino,re.st_mode,re.st_uid,re.st_gid,re.st_mtime_ns)\n return {\"roots\":spec[\"historyRoots\"],\"files\":rows,\"bytes\":total,\"count\":count}\nassert os.getuid()==0 and sys.platform==\"darwin\" and socket.gethostname()==cfg[\"hostname\"]==PLAN[\"hostname\"]"
+    },
+    {
+      "from": "assert ad[\"directPhaseIdentity\"]==PLAN[\"phaseIdentity\"]==\"unsigned-archive-direct-01\"",
+      "to": "assert ad[\"directPhaseIdentity\"]==PLAN[\"phaseIdentity\"]==cfg[\"attempt02\"][\"phaseIdentity\"]==\"unsigned-archive-direct-02\"\nassert ad[\"priorKnownScopeAcceptanceReference\"] and ad[\"priorAttemptResultSHA256\"]==cfg[\"attempt02\"][\"historyRequiredSHA256\"][cfg[\"attempt02\"][\"originalEvidencePath\"]+\"/RESULT.json\"]"
+    },
+    {
+      "from": "assert ad[\"planSHA256\"]==cfg[\"archiveFiles\"][\"PLAN.archive.actual.json\"][\"sha256\"]==PLAN[\"originalArchivePlanSHA256\"]",
+      "to": "assert ad[\"planSHA256\"]==cfg[\"attempt02\"][\"archivePlanSHA256\"]==PLAN[\"attemptArchivePlanSHA256\"]\nassert cfg[\"archiveFiles\"][\"PLAN.archive.actual.json\"][\"sha256\"]==PLAN[\"originalArchivePlanSHA256\"]\nassert hashlib.sha256((json.dumps(cfg[\"archivePlan\"],indent=2,sort_keys=True)+\"\\n\").encode()).hexdigest()==ad[\"planSHA256\"]"
+    },
+    {
+      "from": "assert Path(cfg[\"stageEvidencePath\"]).is_dir() and Path(cfg[\"controlRoot\"]).is_dir()",
+      "to": "assert Path(cfg[\"stageEvidencePath\"]).is_dir() and Path(cfg[\"attempt02\"][\"originalControlRoot\"]).is_dir()\nassert not os.path.lexists(cfg[\"controlRoot\"]) and Path(cfg[\"controlRoot\"]).parent==Path(cfg[\"attempt02\"][\"originalControlRoot\"]).parent"
+    },
+    {
+      "from": "# The unchanged fbba entry rehashes all six existing Mac-local payloads and both actual stage proofs.\n# This outer neither transports nor rewrites those payloads.",
+      "to": "# The namespace-derived entry rehashes all six original Mac-local payloads and actual stage proofs.\n# Only three already-qualified code files are copied locally; plan/recipe derive solely the new output namespace."
+    },
+    {
+      "from": "assert len(b)==row[\"bytes\"] and hashlib.sha256(b).hexdigest()==PLAN[\"originalControls\"][name]",
+      "to": "assert len(b)==row[\"bytes\"] and hashlib.sha256(b).hexdigest()==PLAN[\"executionControls\"][name]"
+    },
+    {
+      "from": "ev.mkdir(mode=0o700);os.chown(ev,501,20)",
+      "to": "history_before=history_snapshot()\nev.mkdir(mode=0o700);os.chown(ev,501,20)"
+    },
+    {
+      "from": "def used():return sum(p.stat().st_size for p in ev.iterdir() if p.is_file())",
+      "to": "def used():return sum(p.stat().st_size for root in (ev,Path(cfg[\"controlRoot\"])) if root.is_dir() for p in root.iterdir() if p.is_file())"
+    },
+    {
+      "from": "save(\"REMOTE.actual.py\",remote.encode())",
+      "to": "save(\"REMOTE.actual.py\",remote.encode())\npersist(\"PRIOR-HISTORY-BEFORE.json\",history_before)"
+    },
+    {
+      "from": "full=allocation[\"withinLimit\"] and mac_closure.get(\"externalReadNaturalExit\")==0",
+      "to": "history_after=None;history_error=None\ntry:\n history_after=history_snapshot()\n persist(\"PRIOR-HISTORY-AFTER.json\",history_after)\n assert history_after==history_before,\"Failed-attempt history changed\"\nexcept BaseException as exc:history_error=type(exc).__name__+\": \"+str(exc)[:1000]\nfull=history_error is None and history_after==history_before and allocation[\"withinLimit\"] and mac_closure.get(\"externalReadNaturalExit\")==0"
+    },
+    {
+      "from": "\"futureBudgetsReleasedByRootOnly\":True,\"retainedBytesNotFreed\":True,\"withinOriginalWholeDeadline\":time.time()<=end}",
+      "to": "\"futureBudgetsReleasedByRootOnly\":True,\"retainedBytesNotFreed\":True,\"withinOriginalWholeDeadline\":time.time()<=end,\"priorHistoryUnchanged\":history_error is None and history_after==history_before,\"priorHistoryError\":history_error}"
+    }
+  ]
+}
