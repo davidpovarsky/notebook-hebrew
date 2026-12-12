@@ -1,0 +1,333 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Test Suite 'Selected tests' started at 2026-12-12 20:03:52.551.
+Test Suite 'NotebookKitTests.xctest' started at 2026-12-12 20:03:52.562.
+Test Suite 'EditorSDKAuthorityRetirementTests' started at 2026-12-12 20:03:52.563.
+Test Case '-[NotebookKitTests.EditorSDKAuthorityRetirementTests testDocumentChangedRevocationSuppressesFollowingSavedEvent]' started.
+Test Case '-[NotebookKitTests.EditorSDKAuthorityRetirementTests testDocumentChangedRevocationSuppressesFollowingSavedEvent]' passed (0.610 seconds).
+Test Case '-[NotebookKitTests.EditorSDKAuthorityRetirementTests testLateDraftCreationPreservesNewerDraftAndRecoveryCapture]' started.
+Test Case '-[NotebookKitTests.EditorSDKAuthorityRetirementTests testLateDraftCreationPreservesNewerDraftAndRecoveryCapture]' passed (0.290 seconds).
+Test Case '-[NotebookKitTests.EditorSDKAuthorityRetirementTests testLateLegacyCreationRetainsItsRequestWithoutInstallingContent]' started.
+Test Case '-[NotebookKitTests.EditorSDKAuthorityRetirementTests testLateLegacyCreationRetainsItsRequestWithoutInstallingContent]' passed (0.025 seconds).
+Test Case '-[NotebookKitTests.EditorSDKAuthorityRetirementTests testLateLoadDoesNotReplaceOriginalDraftAfterRevocation]' started.
+Test Case '-[NotebookKitTests.EditorSDKAuthorityRetirementTests testLateLoadDoesNotReplaceOriginalDraftAfterRevocation]' passed (0.031 seconds).
+Test Case '-[NotebookKitTests.EditorSDKAuthorityRetirementTests testLateSaveRetainsOriginalOperationAndDurableRecovery]' started.
+Test Case '-[NotebookKitTests.EditorSDKAuthorityRetirementTests testLateSaveRetainsOriginalOperationAndDurableRecovery]' passed (0.077 seconds).
+Test Case '-[NotebookKitTests.EditorSDKAuthorityRetirementTests testRetirementDuringTypedRefusalDoesNotDiscardPendingInput]' started.
+Test Case '-[NotebookKitTests.EditorSDKAuthorityRetirementTests testRetirementDuringTypedRefusalDoesNotDiscardPendingInput]' passed (0.018 seconds).
+Test Case '-[NotebookKitTests.EditorSDKAuthorityRetirementTests testRevocationFreezesOriginalEditorAndFencesHostEntrypoints]' started.
+Test Case '-[NotebookKitTests.EditorSDKAuthorityRetirementTests testRevocationFreezesOriginalEditorAndFencesHostEntrypoints]' passed (0.010 seconds).
+Test Case '-[NotebookKitTests.EditorSDKAuthorityRetirementTests testSynchronousDraftCallbackCanRevokeBeforeProviderDispatch]' started.
+Test Case '-[NotebookKitTests.EditorSDKAuthorityRetirementTests testSynchronousDraftCallbackCanRevokeBeforeProviderDispatch]' passed (0.013 seconds).
+Test Suite 'EditorSDKAuthorityRetirementTests' passed at 2026-12-12 20:03:53.641.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 1.075 (1.078) seconds
+Test Suite 'EditorSDKCheckpointTests' started at 2026-12-12 20:03:53.641.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testCancelledAndRetiredSerializedTargetsRemainEmpty]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testCancelledAndRetiredSerializedTargetsRemainEmpty]' passed (0.038 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testCancelledTargetLoadReleasesOnlyItsReservationAndKeepsOriginalCapture]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testCancelledTargetLoadReleasesOnlyItsReservationAndKeepsOriginalCapture]' passed (0.038 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testCancelledTransferPreservesOriginalNativeUndoRedoAndSelection]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testCancelledTransferPreservesOriginalNativeUndoRedoAndSelection]' passed (0.792 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testCanonicalUnicodeProviderIdentityIsComparedByteExactly]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testCanonicalUnicodeProviderIdentityIsComparedByteExactly]' passed (0.030 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testChangedProviderContextRefusesBeforeRetainingOrRetiring]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testChangedProviderContextRefusesBeforeRetainingOrRetiring]' passed (0.113 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testChangedRetainedTargetInvalidatesReceiptWithoutRetiringSource]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testChangedRetainedTargetInvalidatesReceiptWithoutRetiringSource]' passed (0.022 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testCompleteRichCheckpointRetainsExactOriginalContentBeforeRetirement]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testCompleteRichCheckpointRetainsExactOriginalContentBeforeRetirement]' passed (0.346 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testDraftExportDecoderRefusesUnknownEnvelopeVersionAndInvalidSelection]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testDraftExportDecoderRefusesUnknownEnvelopeVersionAndInvalidSelection]' passed (0.035 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testForeignSessionAndReadOnlyTargetCannotConsumeCheckpoint]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testForeignSessionAndReadOnlyTargetCannotConsumeCheckpoint]' passed (0.023 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testModifiedExportCannotAuthenticateSourceOrMatchOriginalTargetReceipt]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testModifiedExportCannotAuthenticateSourceOrMatchOriginalTargetReceipt]' passed (0.016 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testNativeReloadSelectionAndConfigurationInvalidateCheckpointEvenAfterReturn]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testNativeReloadSelectionAndConfigurationInvalidateCheckpointEvenAfterReturn]' passed (0.013 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testOnlyOneOriginalTargetMayRetainEachCapture]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testOnlyOneOriginalTargetMayRetainEachCapture]' passed (0.030 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testOriginalMarkedInputAndExternalRendererCannotBeAssumedDrained]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testOriginalMarkedInputAndExternalRendererCannotBeAssumedDrained]' passed (0.023 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testPreparedCheckpointFencesOriginalCommandsWritesAndCallbacks]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testPreparedCheckpointFencesOriginalCommandsWritesAndCallbacks]' passed (0.011 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testSerializedAtomicSelectionRefusesUnrepresentableNativeRangeWithoutStrandingTarget]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testSerializedAtomicSelectionRefusesUnrepresentableNativeRangeWithoutStrandingTarget]' passed (0.058 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testSerializedPublicationFailurePreservesOriginalUndoAndExactExport]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testSerializedPublicationFailurePreservesOriginalUndoAndExactExport]' passed (0.222 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testSerializedReceiptRejectsWrongTargetAndSameTextNativeReload]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testSerializedReceiptRejectsWrongTargetAndSameTextNativeReload]' passed (0.055 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testSerializedRichCheckpointRetainsCompleteOriginalBytesAndTargetReceipt]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testSerializedRichCheckpointRetainsCompleteOriginalBytesAndTargetReceipt]' passed (0.130 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testSerializedTargetRefusesChangedBaselineAndUnprovenUnsavedOwner]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testSerializedTargetRefusesChangedBaselineAndUnprovenUnsavedOwner]' passed (0.141 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testSourceCancellationDuringLoadDoesNotReplaceItsLaterEdit]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testSourceCancellationDuringLoadDoesNotReplaceItsLaterEdit]' passed (0.039 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testSourceRetirementDuringSerializedRestoreRequiresTargetRollback]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testSourceRetirementDuringSerializedRestoreRequiresTargetRollback]' passed (0.028 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testSourceRevocationDuringTargetLoadRetainsOutgoingDraftAndEmptyTarget]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testSourceRevocationDuringTargetLoadRetainsOutgoingDraftAndEmptyTarget]' passed (0.016 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testTargetRevocationDuringLoadCannotPublishTheCheckpoint]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testTargetRevocationDuringLoadCannotPublishTheCheckpoint]' passed (0.018 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testUnknownSaveAndCreationRetainTheirOriginalOperationsAndRefuseTransfer]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testUnknownSaveAndCreationRetainTheirOriginalOperationsAndRefuseTransfer]' passed (0.018 seconds).
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testUnsavedReservationMovesWithoutCreatingUntilExplicitFirstSave]' started.
+Test Case '-[NotebookKitTests.EditorSDKCheckpointTests testUnsavedReservationMovesWithoutCreatingUntilExplicitFirstSave]' passed (0.038 seconds).
+Test Suite 'EditorSDKCheckpointTests' passed at 2026-12-12 20:03:55.938.
+	 Executed 25 tests, with 0 failures (0 unexpected) in 2.293 (2.297) seconds
+Test Suite 'EditorSDKDraftLifecycleTests' started at 2026-12-12 20:03:55.938.
+Test Case '-[NotebookKitTests.EditorSDKDraftLifecycleTests testCreationRefusalAndMalformedAcknowledgementPreserveReservationBoundaries]' started.
+Test Case '-[NotebookKitTests.EditorSDKDraftLifecycleTests testCreationRefusalAndMalformedAcknowledgementPreserveReservationBoundaries]' passed (0.075 seconds).
+Test Case '-[NotebookKitTests.EditorSDKDraftLifecycleTests testHistoricalCreationResolutionUsesActualCurrentProjectionAndExplicitDraftChoice]' started.
+Test Case '-[NotebookKitTests.EditorSDKDraftLifecycleTests testHistoricalCreationResolutionUsesActualCurrentProjectionAndExplicitDraftChoice]' passed (0.029 seconds).
+Test Case '-[NotebookKitTests.EditorSDKDraftLifecycleTests testReservedImmediateCreationBlocksReentryAndHandoffRefusesProgrammaticDrift]' started.
+Test Case '-[NotebookKitTests.EditorSDKDraftLifecycleTests testReservedImmediateCreationBlocksReentryAndHandoffRefusesProgrammaticDrift]' passed (0.019 seconds).
+Test Case '-[NotebookKitTests.EditorSDKDraftLifecycleTests testRetiredOwnerDurablyHandsOffOriginalSaveAndLatestDraftWithoutCurrentContent]' started.
+Test Case '-[NotebookKitTests.EditorSDKDraftLifecycleTests testRetiredOwnerDurablyHandsOffOriginalSaveAndLatestDraftWithoutCurrentContent]' passed (0.015 seconds).
+Test Case '-[NotebookKitTests.EditorSDKDraftLifecycleTests testUnknownCreationRestoresFrozenRequestSeparatelyFromLaterDraft]' started.
+Test Case '-[NotebookKitTests.EditorSDKDraftLifecycleTests testUnknownCreationRestoresFrozenRequestSeparatelyFromLaterDraft]' passed (0.025 seconds).
+Test Case '-[NotebookKitTests.EditorSDKDraftLifecycleTests testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping]' started.
+Test Case '-[NotebookKitTests.EditorSDKDraftLifecycleTests testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping]' passed (0.170 seconds).
+Test Suite 'EditorSDKDraftLifecycleTests' passed at 2026-12-12 20:03:56.272.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.333 (0.334) seconds
+Test Suite 'EditorSDKHostIdentityTests' started at 2026-12-12 20:03:56.272.
+Test Case '-[NotebookKitTests.EditorSDKHostIdentityTests testLegacyNativeEditorKeepsWindowUndoAuthority]' started.
+Test Case '-[NotebookKitTests.EditorSDKHostIdentityTests testLegacyNativeEditorKeepsWindowUndoAuthority]' passed (0.080 seconds).
+Test Case '-[NotebookKitTests.EditorSDKHostIdentityTests testMountedCheckpointTargetStartsFreshHistoryAndRetainsRetiredDraft]' started.
+Test Case '-[NotebookKitTests.EditorSDKHostIdentityTests testMountedCheckpointTargetStartsFreshHistoryAndRetainsRetiredDraft]' passed (0.160 seconds).
+Test Case '-[NotebookKitTests.EditorSDKHostIdentityTests testOpeningAnotherDocumentClearsOnlyCurrentSessionNativeHistory]' started.
+Test Case '-[NotebookKitTests.EditorSDKHostIdentityTests testOpeningAnotherDocumentClearsOnlyCurrentSessionNativeHistory]' passed (0.139 seconds).
+Test Case '-[NotebookKitTests.EditorSDKHostIdentityTests testOriginalTitleFieldEditorUsesTheCurrentSessionUndoOwner]' started.
+Test Case '-[NotebookKitTests.EditorSDKHostIdentityTests testOriginalTitleFieldEditorUsesTheCurrentSessionUndoOwner]' passed (0.199 seconds).
+Test Case '-[NotebookKitTests.EditorSDKHostIdentityTests testReplacementAtSameSwiftUIPositionUsesNewOriginalController]' started.
+Test Case '-[NotebookKitTests.EditorSDKHostIdentityTests testReplacementAtSameSwiftUIPositionUsesNewOriginalController]' passed (0.115 seconds).
+Test Case '-[NotebookKitTests.EditorSDKHostIdentityTests testReplacingOnePaneKeepsPeerAndWindowUndoWhileRetainedSessionCanReturn]' started.
+Test Case '-[NotebookKitTests.EditorSDKHostIdentityTests testReplacingOnePaneKeepsPeerAndWindowUndoWhileRetainedSessionCanReturn]' passed (0.170 seconds).
+Test Suite 'EditorSDKHostIdentityTests' passed at 2026-12-12 20:03:57.136.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.863 (0.864) seconds
+Test Suite 'EditorSDKPresentationRetirementTests' started at 2026-12-12 20:03:57.136.
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testDirectNativeSameByteReloadDismantlesContentWithoutSessionEditEvent]' started.
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testDirectNativeSameByteReloadDismantlesContentWithoutSessionEditEvent]' passed (0.367 seconds).
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testFailedSameDocumentReloadKeepsCurrentContentActivation]' started.
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testFailedSameDocumentReloadKeepsCurrentContentActivation]' passed (0.174 seconds).
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testReentrantNativeLoadCompletionCannotRestorePreviousScrollMapping]' started.
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testReentrantNativeLoadCompletionCannotRestorePreviousScrollMapping]' passed (0.110 seconds).
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testReplacementSessionWithSameLogicalIdentityCannotInheritActivation]' started.
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testReplacementSessionWithSameLogicalIdentityCannotInheritActivation]' passed (0.459 seconds).
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testRetiringOneSessionLeavesTheOtherOriginalInstanceMounted]' started.
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testRetiringOneSessionLeavesTheOtherOriginalInstanceMounted]' passed (0.153 seconds).
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testReturningToFormerProjectionRequiresExplicitActivationAgain]' started.
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testReturningToFormerProjectionRequiresExplicitActivationAgain]' passed (0.188 seconds).
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testRevocationDismantlesActiveContentAndKeepsOriginalDraftAndUndo]' started.
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testRevocationDismantlesActiveContentAndKeepsOriginalDraftAndUndo]' passed (0.349 seconds).
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testSameDocumentReloadDismantlesPriorContentAndRequiresNewActivation]' started.
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testSameDocumentReloadDismantlesPriorContentAndRequiresNewActivation]' passed (0.200 seconds).
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testSynchronousActivationCallbackRetirementNeverMountsContent]' started.
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testSynchronousActivationCallbackRetirementNeverMountsContent]' passed (0.178 seconds).
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testSynchronousActivationCallbackSameDocumentReloadNeverMountsOldContent]' started.
+Test Case '-[NotebookKitTests.EditorSDKPresentationRetirementTests testSynchronousActivationCallbackSameDocumentReloadNeverMountsOldContent]' passed (0.188 seconds).
+Test Suite 'EditorSDKPresentationRetirementTests' passed at 2026-12-12 20:03:59.504.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 2.366 (2.368) seconds
+Test Suite 'EditorSDKTests' started at 2026-12-12 20:03:59.504.
+Test Case '-[NotebookKitTests.EditorSDKTests testAsciiDocDoesNotConvertOrNormalizeUnknownAttributes]' started.
+Test Case '-[NotebookKitTests.EditorSDKTests testAsciiDocDoesNotConvertOrNormalizeUnknownAttributes]' passed (0.020 seconds).
+Test Case '-[NotebookKitTests.EditorSDKTests testCancelledLoadRetainsCurrentDocument]' started.
+Test Case '-[NotebookKitTests.EditorSDKTests testCancelledLoadRetainsCurrentDocument]' passed (0.012 seconds).
+Test Case '-[NotebookKitTests.EditorSDKTests testCanonicalUnicodeEditsAndAcknowledgementsRemainByteExact]' started.
+Test Case '-[NotebookKitTests.EditorSDKTests testCanonicalUnicodeEditsAndAcknowledgementsRemainByteExact]' passed (0.011 seconds).
+Test Case '-[NotebookKitTests.EditorSDKTests testCommittedAdvancedResolutionKeepsDraftUntilExplicitHostChoice]' started.
+Test Case '-[NotebookKitTests.EditorSDKTests testCommittedAdvancedResolutionKeepsDraftUntilExplicitHostChoice]' passed (0.012 seconds).
+Test Case '-[NotebookKitTests.EditorSDKTests testConflictRefusalPreservesDraftAndPermitsExplicitReload]' started.
+Test Case '-[NotebookKitTests.EditorSDKTests testConflictRefusalPreservesDraftAndPermitsExplicitReload]' passed (0.010 seconds).
+Test Case '-[NotebookKitTests.EditorSDKTests testCreateUsesProviderIdentityAndReadOnlyCreationIsRefused]' started.
+Test Case '-[NotebookKitTests.EditorSDKTests testCreateUsesProviderIdentityAndReadOnlyCreationIsRefused]' passed (0.008 seconds).
+Test Case '-[NotebookKitTests.EditorSDKTests testDirtySwitchAndBusyLifecycleAreRejected]' started.
+Test Case '-[NotebookKitTests.EditorSDKTests testDirtySwitchAndBusyLifecycleAreRejected]' passed (0.009 seconds).
+Test Case '-[NotebookKitTests.EditorSDKTests testFailedReplacementLoadRetainsUnsavedDraft]' started.
+Test Case '-[NotebookKitTests.EditorSDKTests testFailedReplacementLoadRetainsUnsavedDraft]' passed (0.015 seconds).
+Test Case '-[NotebookKitTests.EditorSDKTests testInvalidAcknowledgementCannotReplaceDocumentIdentity]' started.
+Test Case '-[NotebookKitTests.EditorSDKTests testInvalidAcknowledgementCannotReplaceDocumentIdentity]' passed (0.010 seconds).
+Test Case '-[NotebookKitTests.EditorSDKTests testLostAcknowledgementRetriesIdenticalOperationAndBlocksDiscard]' started.
+Test Case '-[NotebookKitTests.EditorSDKTests testLostAcknowledgementRetriesIdenticalOperationAndBlocksDiscard]' passed (0.013 seconds).
+Test Case '-[NotebookKitTests.EditorSDKTests testNativeProjectionPreservesOpaqueDataAndUnknownSource]' started.
+Test Case '-[NotebookKitTests.EditorSDKTests testNativeProjectionPreservesOpaqueDataAndUnknownSource]' passed (0.022 seconds).
+Test Case '-[NotebookKitTests.EditorSDKTests testNativeSwiftUIHostAndEmbeddedContentIdentity]' started.
+Test Case '-[NotebookKitTests.EditorSDKTests testNativeSwiftUIHostAndEmbeddedContentIdentity]' passed (0.026 seconds).
+Test Case '-[NotebookKitTests.EditorSDKTests testOpaqueUnicodeIdentityAndEmbeddedActivationUseExactBytes]' started.
+Test Case '-[NotebookKitTests.EditorSDKTests testOpaqueUnicodeIdentityAndEmbeddedActivationUseExactBytes]' passed (0.018 seconds).
+Test Case '-[NotebookKitTests.EditorSDKTests testReadOnlyAndRestrictedCommandsAreEnforcedByOriginalEditor]' started.
+Test Case '-[NotebookKitTests.EditorSDKTests testReadOnlyAndRestrictedCommandsAreEnforcedByOriginalEditor]' passed (0.023 seconds).
+Test Case '-[NotebookKitTests.EditorSDKTests testRevokedAssetBaseClearsRelativeResolutionWithoutLosingEdits]' started.
+Test Case '-[NotebookKitTests.EditorSDKTests testRevokedAssetBaseClearsRelativeResolutionWithoutLosingEdits]' passed (0.014 seconds).
+Test Case '-[NotebookKitTests.EditorSDKTests testSelectionEventsAndCancellationKeepSourceCoordinates]' started.
+Test Case '-[NotebookKitTests.EditorSDKTests testSelectionEventsAndCancellationKeepSourceCoordinates]' passed (0.028 seconds).
+Test Case '-[NotebookKitTests.EditorSDKTests testTypingDuringSaveKeepsNewerDraftAndUpdatesRevision]' started.
+Test Case '-[NotebookKitTests.EditorSDKTests testTypingDuringSaveKeepsNewerDraftAndUpdatesRevision]' passed (0.012 seconds).
+Test Suite 'EditorSDKTests' passed at 2026-12-12 20:03:59.770.
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.263 (0.266) seconds
+Test Suite 'NotebookEmbeddedContentCloseTests' started at 2026-12-12 20:03:59.770.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testCloseCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testCloseCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts]' passed (0.555 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testClosePreservesSavedInstanceAndReleasesCapacityForReopen]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testClosePreservesSavedInstanceAndReleasesCapacityForReopen]' passed (0.535 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testExpandCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testExpandCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts]' passed (0.238 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testHeldNativeWriteKeepsTheStagedRendererUntilDurableRetry]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testHeldNativeWriteKeepsTheStagedRendererUntilDurableRetry]' passed (0.260 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testRejectedExpandKeepsTheCurrentRendererAndCanRetryItsOriginalInput]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testRejectedExpandKeepsTheCurrentRendererAndCanRetryItsOriginalInput]' passed (0.557 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testRejectedInputKeepsTheSameActiveRendererUntilSuccessfulRetry]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testRejectedInputKeepsTheSameActiveRendererUntilSuccessfulRetry]' passed (0.256 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testReturnCleanupCannotOverwriteASynchronouslyReopenedPresentationOrItsStatus]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testReturnCleanupCannotOverwriteASynchronouslyReopenedPresentationOrItsStatus]' passed (0.399 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testReturnCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testReturnCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts]' passed (0.398 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testSuspendedCloseCannotRevokeAnAuthoritativeReplacementRenderer]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testSuspendedCloseCannotRevokeAnAuthoritativeReplacementRenderer]' passed (0.477 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testSuspendedCloseCannotRevokeSameIdentityInANewBinding]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testSuspendedCloseCannotRevokeSameIdentityInANewBinding]' passed (0.246 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testSynchronousReopenDuringCleanupIsNotOverwrittenByRetiredClose]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentCloseTests testSynchronousReopenDuringCleanupIsNotOverwrittenByRetiredClose]' passed (0.369 seconds).
+Test Suite 'NotebookEmbeddedContentCloseTests' passed at 2026-12-12 20:04:04.062.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 4.289 (4.292) seconds
+Test Suite 'NotebookEmbeddedContentDuplicateTests' started at 2026-12-12 20:04:04.062.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentDuplicateTests testCopyRemapsEveryInstanceAndKeepsSurroundingSourceInBothSyntaxes]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentDuplicateTests testCopyRemapsEveryInstanceAndKeepsSurroundingSourceInBothSyntaxes]' passed (0.016 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentDuplicateTests testMetadataOnlyCopyGetsNewIdentityAndOrdinaryTextDoesNotInvokeRemapper]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentDuplicateTests testMetadataOnlyCopyGetsNewIdentityAndOrdinaryTextDoesNotInvokeRemapper]' passed (0.001 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentDuplicateTests testRejectedPayloadOrAmbiguousIdentityNeverReturnsPartialCopy]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentDuplicateTests testRejectedPayloadOrAmbiguousIdentityNeverReturnsPartialCopy]' passed (0.003 seconds).
+Test Suite 'NotebookEmbeddedContentDuplicateTests' passed at 2026-12-12 20:04:04.083.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.020 (0.021) seconds
+Test Suite 'NotebookEmbeddedContentLifecycleTests' started at 2026-12-12 20:04:04.083.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testCancelledCallerDoesNotReleaseSuspendedWriteOrAdmitConcurrentDrain]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testCancelledCallerDoesNotReleaseSuspendedWriteOrAdmitConcurrentDrain]' passed (0.099 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testDuplicateWithoutOriginalRemapperFailsAndCopiedByteRaceNeverPublishes]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testDuplicateWithoutOriginalRemapperFailsAndCopiedByteRaceNeverPublishes]' passed (0.052 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testExternalReplacementRetainsRealConflictUntilOriginalInputIsDrained]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testExternalReplacementRetainsRealConflictUntilOriginalInputIsDrained]' passed (0.707 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testFailedInputPreservesNoteHistoryAndQuitAndDoesNotCreateNewFile]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testFailedInputPreservesNoteHistoryAndQuitAndDoesNotCreateNewFile]' passed (0.091 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testFailedTransformLeavesOriginalAndExistingDestinationUntouched]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testFailedTransformLeavesOriginalAndExistingDestinationUntouched]' passed (0.014 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testNativeTextUndoJoinsOriginalInputBeforeReplayAndKeepsRedo]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testNativeTextUndoJoinsOriginalInputBeforeReplayAndKeepsRedo]' passed (0.183 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testNativeUndoFailureKeepsOriginalStackAndUnserializedInput]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testNativeUndoFailureKeepsOriginalStackAndUnserializedInput]' passed (0.123 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testNavigationJoinsInputAndOnlyLatestDestinationChangesHistory]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testNavigationJoinsInputAndOnlyLatestDestinationChangesHistory]' passed (0.078 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testNewRemoteConflictDuringDrainDoesNotReceiveThePreviousUserDecision]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testNewRemoteConflictDuringDrainDoesNotReceiveThePreviousUserDecision]' passed (0.183 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testRestoreVersionJoinsPendingInputBeforeOriginalUndoableReplacement]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testRestoreVersionJoinsPendingInputBeforeOriginalUndoableReplacement]' passed (0.113 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testSDKNativeUndoCallbackCannotRebindOldAuthorityOverReplacementDocument]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testSDKNativeUndoCallbackCannotRebindOldAuthorityOverReplacementDocument]' passed (0.130 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testSDKNativeUndoDoesNotOverwriteIndependentDraftMutationInCallback]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testSDKNativeUndoDoesNotOverwriteIndependentDraftMutationInCallback]' passed (0.121 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testSDKNativeUndoUpdatesOnlyOriginalDraftBeforeRebinding]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testSDKNativeUndoUpdatesOnlyOriginalDraftBeforeRebinding]' passed (0.156 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testSidebarNativeFileUndoWaitsForAnotherOpenNoteBeforeHistoryReplay]' started.
+2026-12-12 20:04:07.042 xctest[20972:58632] NSFileSandboxingRequestRelatedItemExtension: Failed to issue extension for /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/notebook-embedded-lifecycle-59750B1E-994F-4BCD-AD3E-729EA2679648/Before Move.md because: Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"
+2026-12-12 20:04:07.050 xctest[20972:58953] NSFileSandboxingRequestRelatedItemExtension: Failed to issue extension for /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/Notebook history D1D7CD7E-FAF9-47E6-9CAC-FBF18ED586DC/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/notebook-embedded-lifecycle-59750B1E-994F-4BCD-AD3E-729EA2679648/Before Move.md because: Error Domain=NSPOSIXErrorDomain Code=2 "No such file or directory"
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentLifecycleTests testSidebarNativeFileUndoWaitsForAnotherOpenNoteBeforeHistoryReplay]' passed (1.186 seconds).
+Test Suite 'NotebookEmbeddedContentLifecycleTests' passed at 2026-12-12 20:04:07.324.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 3.238 (3.241) seconds
+Test Suite 'NotebookEmbeddedContentPayloadFormatTests' started at 2026-12-12 20:04:07.325.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests testCanonicalAppAndPayloadFormatCannotBeRelabelled]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests testCanonicalAppAndPayloadFormatCannotBeRelabelled]' passed (0.007 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests testHeldOriginalAtomicSaveAndReopenRetainMixedFormats]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests testHeldOriginalAtomicSaveAndReopenRetainMixedFormats]' passed (1.016 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests testLegacyRichEnvelopeRetainsItsExactSerializedContract]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests testLegacyRichEnvelopeRetainsItsExactSerializedContract]' passed (0.003 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests testMixedOriginalFormatsRoundTripWithoutReencodingTheirPayloads]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests testMixedOriginalFormatsRoundTripWithoutReencodingTheirPayloads]' passed (0.007 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests testNativeCASReplayAndOriginalCommitPreserveTheChosenFormat]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests testNativeCASReplayAndOriginalCommitPreserveTheChosenFormat]' passed (0.005 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests testNativeDuplicatePreservesBothFormatsAndCreatesIndependentIdentities]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests testNativeDuplicatePreservesBothFormatsAndCreatesIndependentIdentities]' passed (0.006 seconds).
+Test Suite 'NotebookEmbeddedContentPayloadFormatTests' passed at 2026-12-12 20:04:08.370.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 1.044 (1.045) seconds
+Test Suite 'NotebookEmbeddedContentPendingInputTests' started at 2026-12-12 20:04:08.370.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentPendingInputTests testInputAfterAcknowledgedFrontierPreventsCloseUntilItsOwnSave]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentPendingInputTests testInputAfterAcknowledgedFrontierPreventsCloseUntilItsOwnSave]' passed (0.355 seconds).
+Test Suite 'NotebookEmbeddedContentPendingInputTests' passed at 2026-12-12 20:04:08.725.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.355 (0.355) seconds
+Test Suite 'NotebookEmbeddedContentStagingTests' started at 2026-12-12 20:04:08.726.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testAppliedReceiptSurvivesSynchronousRetirementAndCancellation]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testAppliedReceiptSurvivesSynchronousRetirementAndCancellation]' passed (0.291 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testAuthoritativeRestoreAndSameByteReloadRevokeCapturedAccess]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testAuthoritativeRestoreAndSameByteReloadRevokeCapturedAccess]' passed (0.245 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testFactoryCannotIssueAccessOutsideOriginalActivation]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testFactoryCannotIssueAccessOutsideOriginalActivation]' passed (0.214 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testFailedFactoryCannotRetainNativeStageAuthority]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testFailedFactoryCannotRetainNativeStageAuthority]' passed (0.216 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testFullReferenceCASAndCurrentOperationReplayUseOriginalCommit]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testFullReferenceCASAndCurrentOperationReplayUseOriginalCommit]' passed (0.295 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testInputFrontierStagesOnceAndOnlyOuterNativeFlushPersistsItsCommit]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testInputFrontierStagesOnceAndOnlyOuterNativeFlushPersistsItsCommit]' passed (0.304 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testLegacyVoidCallbackPreservesNoOpAndUsesOriginalStaging]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testLegacyVoidCallbackPreservesNoOpAndUsesOriginalStaging]' passed (0.272 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testOriginalAppKitEditRefusalDoesNotReturnPreparedCommitAsApplied]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testOriginalAppKitEditRefusalDoesNotReturnPreparedCommitAsApplied]' passed (0.181 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testReentrantLaterStageRetainsBothEffectsWithoutOverwritingLatestReceipt]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testReentrantLaterStageRetainsBothEffectsWithoutOverwritingLatestReceipt]' passed (0.189 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testWorkspaceFactoryBindsEachActualEditorWithTheSameNativeReference]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentStagingTests testWorkspaceFactoryBindsEachActualEditorWithTheSameNativeReference]' passed (0.568 seconds).
+Test Suite 'NotebookEmbeddedContentStagingTests' passed at 2026-12-12 20:04:11.504.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 2.776 (2.779) seconds
+Test Suite 'NotebookEmbeddedContentTests' started at 2026-12-12 20:04:11.504.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testAtomicNativePersistenceAndReopenKeepIndependentSnapshots]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testAtomicNativePersistenceAndReopenKeepIndependentSnapshots]' passed (0.836 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testCASChangesOnlyItsOwnInstanceAndRejectsStaleRevision]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testCASChangesOnlyItsOwnInstanceAndRejectsStaleRevision]' passed (0.008 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testFinitePayloadAndInstanceLimits]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testFinitePayloadAndInstanceLimits]' passed (0.091 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testFirstInsertionPreservesFrontmatterAndAllocatesIdentityOnlyOnce]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testFirstInsertionPreservesFrontmatterAndAllocatesIdentityOnlyOnce]' passed (0.449 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testForeignDuplicateAndAmbiguousIdentitiesFailClosed]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testForeignDuplicateAndAmbiguousIdentitiesFailClosed]' passed (0.004 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testHeldNativeSaveCannotPublishDurableReceipt]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testHeldNativeSaveCannotPublishDurableReceipt]' passed (0.304 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testLiteralCodeNeverExecutesMetadata]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testLiteralCodeNeverExecutesMetadata]' passed (0.002 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testOldRendererCallbackIsRevokedAfterAuthoritativeUndoAndDocumentSwitch]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testOldRendererCallbackIsRevokedAfterAuthoritativeUndoAndDocumentSwitch]' passed (0.286 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testOriginalTextKitPositionsBothObjectsAndRetainsExactSource]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testOriginalTextKitPositionsBothObjectsAndRetainsExactSource]' passed (0.190 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testReplayIsIdempotentAndCannotChangeCommittedPayload]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testReplayIsIdempotentAndCannotChangeCommittedPayload]' passed (0.004 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testSynchronousFactoryReentryRevokesReturnedPresentation]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testSynchronousFactoryReentryRevokesReturnedPresentation]' passed (0.322 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testTwoIndependentInstancesPreserveUnknownOriginalBytesInBothSyntaxes]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testTwoIndependentInstancesPreserveUnknownOriginalBytesInBothSyntaxes]' passed (0.004 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testUnicodeEquivalenceDoesNotWeakenByteIdentityCAS]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testUnicodeEquivalenceDoesNotWeakenByteIdentityCAS]' passed (0.002 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testUnknownEnvelopeKeepsReadableFallbackAndOpaqueBytes]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTests testUnknownEnvelopeKeepsReadableFallbackAndOpaqueBytes]' passed (0.014 seconds).
+Test Suite 'NotebookEmbeddedContentTests' passed at 2026-12-12 20:04:14.023.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 2.516 (2.519) seconds
+Test Suite 'NotebookEmbeddedContentTransitionTests' started at 2026-12-12 20:04:14.023.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testCancelledPreservedTransitionRetainsAppliedDraftAndSameOwner]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testCancelledPreservedTransitionRetainsAppliedDraftAndSameOwner]' passed (0.489 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testDefaultTransitionsStillRecreateAndRevokeOldAccess]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testDefaultTransitionsStillRecreateAndRevokeOldAccess]' passed (0.323 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testHeldNativeWriteKeepsPreservedPresentationUntilDurableRetry]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testHeldNativeWriteKeepsPreservedPresentationUntilDurableRetry]' passed (0.656 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testNativeUndoRedoAndCloseStillRevokePreservedAccess]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testNativeUndoRedoAndCloseStillRevokePreservedAccess]' passed (0.592 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testPreservedCommandsCannotMoveAReplacementInstalledBeforeTheirTask]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testPreservedCommandsCannotMoveAReplacementInstalledBeforeTheirTask]' passed (0.659 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testPreservedRoundTripKeepsOnePresentationAndPersistsBothInputFrontiers]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testPreservedRoundTripKeepsOnePresentationAndPersistsBothInputFrontiers]' passed (0.381 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testPreservedRouteIsScopedToActualWindowAndInstance]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testPreservedRouteIsScopedToActualWindowAndInstance]' passed (0.837 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testRejectedPreservedInputKeepsItsRouteAndCanRetry]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testRejectedPreservedInputKeepsItsRouteAndCanRetry]' passed (0.670 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testSuspendedPreservedCommandCannotMoveSameIdentityInANewBinding]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testSuspendedPreservedCommandCannotMoveSameIdentityInANewBinding]' passed (0.238 seconds).
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testSuspendedPreservedCommandsCannotMoveAuthoritativeReplacement]' started.
+Test Case '-[NotebookKitTests.NotebookEmbeddedContentTransitionTests testSuspendedPreservedCommandsCannotMoveAuthoritativeReplacement]' passed (0.688 seconds).
+Test Suite 'NotebookEmbeddedContentTransitionTests' passed at 2026-12-12 20:04:19.559.
+	 Executed 10 tests, with 0 failures (0 unexpected) in 5.533 (5.536) seconds
+Test Suite 'NotebookKitTests.xctest' passed at 2026-12-12 20:04:19.559.
+	 Executed 141 tests, with 0 failures (0 unexpected) in 26.963 (26.997) seconds
+Test Suite 'Selected tests' passed at 2026-12-12 20:04:19.560.
+	 Executed 141 tests, with 0 failures (0 unexpected) in 26.963 (27.009) seconds

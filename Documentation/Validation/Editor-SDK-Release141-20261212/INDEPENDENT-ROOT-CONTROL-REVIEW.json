@@ -1,0 +1,81 @@
+{
+  "schema": "NotebookCurrentSDKNative141RootPreExecutionReview.v1",
+  "reviewer": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "conversation": "conv-5d1c1ec613fe40c59493eafc1452cfdb",
+  "status": "SOURCE_AND_ORIGINAL_CONTROL_REVIEW_PASS_NOT_EXECUTED",
+  "productSource": "3130f9acb75985f906a9e5a495938e96f7527c5c",
+  "productParent": "9a493e64835e64425c8b07375e7a237127692d5b",
+  "ciCommit": "09b2eb34f43285f54355be641c5dc0d54cd58767",
+  "ciTree": "6149c31f8bf1a793d7eaecff553e0da35aa5e2cc",
+  "ciOnlyAdditions": [
+    {
+      "path": ".github/workflows/notebook-editor-sdk-release141.yml",
+      "gitBlob": "43b5c8c134b3b805600be4c4a0b2eaecf247b467"
+    },
+    {
+      "path": "Tools/Validation/editor-sdk-release141/README.md",
+      "gitBlob": "0df91f670ab77f2393caa48404cca939b735ab4e"
+    },
+    {
+      "path": "Tools/Validation/editor-sdk-release141/build_only.py",
+      "gitBlob": "e7711555fafa5ebe2a494cc402bbe22ee25ea6c8"
+    },
+    {
+      "path": "Tools/Validation/editor-sdk-release141/ci_support.py",
+      "gitBlob": "7a2206f2ad9b3f87aec48da14392028d002fe41e"
+    },
+    {
+      "path": "Tools/Validation/editor-sdk-release141/coordinator.py",
+      "gitBlob": "ab22db6d041de6f40abf36872c65252df5c5a687"
+    },
+    {
+      "path": "Tools/Validation/editor-sdk-release141/manifest.json",
+      "gitBlob": "f8f99e0b11a23d3ed9b88969bf8889aff1ab630d"
+    },
+    {
+      "path": "Tools/Validation/editor-sdk-release141/submit_gui_job.py",
+      "gitBlob": "650b8330043e2835b1d0a73a8a710bb9582eb2bf"
+    },
+    {
+      "path": "Tools/Validation/editor-sdk-release141/test_only.py",
+      "gitBlob": "8d421650e02b9904d063f85d357f140285d001bd"
+    }
+  ],
+  "manifestSHA256": "504fab9126ab16abef2084ec3fa12a23a5b6a4d8ae441b76ff093e8b74dc842b",
+  "selectedClassCount": 14,
+  "selectedCaseCount": 141,
+  "sourceFileCount": 423,
+  "sourceBytes": 8806048,
+  "originalAcceptedController": "290713614bb0040a5a4a49e197c184b1497e3b2c",
+  "originalAcceptedRun": 48980703567,
+  "readControlAdaptationDiffGitBlob": "6fd974b620c97f6147e271af720830c3b3d1c4e5",
+  "sourceBindingAndInverseProofGitBlob": "5035d00cd1ec5c11158089fdf8e717045f6ca48b",
+  "independentSourceSelectorReview": {
+    "reviewer": "agent-137d4f38ed924d66aa5f89274edc929a",
+    "sha256": "e53b69be4aa71e63cb79c17fe208b8b0bbfe1b88c8af4b31f72f023f6845fa65",
+    "result": "All423 rows match independent3130 snapshot;14fixture blobs equal3cf;141exact declared IDs;105inherited9a entries unchanged."
+  },
+  "reviewedBehavior": "Only exact source/parent/manifest/count and unique route/branch substitutions in six original controls. Original assertion, discovery, source/pin/runtime, ownership, resource and physical closure behavior retained. Actual test_only/workflow read in full; coordinator guards and six-file adaptation reviewed. No source/test-body change.",
+  "resourceProfile": {
+    "environment": "Existing disposable public xcode-27 ARM VM",
+    "workRAMBytes": 2147483648,
+    "additionalRAMReserveBytes": 536870912,
+    "buildDiskBytes": 7516192768,
+    "testDiskBytes": 5100273664,
+    "buildSeconds": 900,
+    "discoverySeconds": 60,
+    "nativeSeconds": 300,
+    "outerBuildSeconds": 1020,
+    "outerTestSeconds": 480,
+    "workflowMinutes": 35,
+    "swiftJobs": 1,
+    "note": "Original actual-entry checks remain mandatory; forecasts are not measured peaks or hard RSS caps. No shared Mac cache or allocation."
+  },
+  "scope": "Current combined NotebookKit source. No native21/UD,UIKit,new59,fullApp,UIgallery or release acceptance. No blanket141 pass before actual exact discovery/native completion.",
+  "publicationRoute": "Existing authorized GitHub API while GCP is offline. No local Python/compiler/native execution claimed. Current instructions inspected; no mandatory local commit/syntax gate omitted. Existing CI preflights remain.",
+  "oneRunAuthorization": {
+    "operator": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+    "triggerBranch": "test/notebook-editor-sdk-release141-ci-20261212-5d1c1ec6",
+    "condition": "Immediately confirm no existing candidate run and intended ref state, then one normal non-force ref publication. If branch is first created at3130, update it once with expected3130 to exact09b2. Preserve real failure/closure and do not auto-retry."
+  }
+}

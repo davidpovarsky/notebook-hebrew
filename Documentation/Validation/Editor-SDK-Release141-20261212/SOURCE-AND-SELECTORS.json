@@ -1,0 +1,1213 @@
+{
+  "schema": 1,
+  "status": "CANDIDATE_ASSEMBLED_NOT_DISPATCHED",
+  "sourceSHA": "3130f9acb75985f906a9e5a495938e96f7527c5c",
+  "sourceParentSHA": "9a493e64835e64425c8b07375e7a237127692d5b",
+  "sourceTree": "bef5d0c602688736b55312a7ea3cac46d614ead3",
+  "donorCI": "290713614bb0040a5a4a49e197c184b1497e3b2c",
+  "donorRun": 48980703567,
+  "sourceFileCount": 423,
+  "sourceBytes": 8806048,
+  "manifestSHA256": "504fab9126ab16abef2084ec3fa12a23a5b6a4d8ae441b76ff093e8b74dc842b",
+  "expectedOriginalIdentities": 141,
+  "selectedClasses": [
+    "EditorSDKAuthorityRetirementTests",
+    "EditorSDKCheckpointTests",
+    "EditorSDKDraftLifecycleTests",
+    "EditorSDKHostIdentityTests",
+    "EditorSDKPresentationRetirementTests",
+    "EditorSDKTests",
+    "NotebookEmbeddedContentCloseTests",
+    "NotebookEmbeddedContentDuplicateTests",
+    "NotebookEmbeddedContentLifecycleTests",
+    "NotebookEmbeddedContentPayloadFormatTests",
+    "NotebookEmbeddedContentPendingInputTests",
+    "NotebookEmbeddedContentStagingTests",
+    "NotebookEmbeddedContentTests",
+    "NotebookEmbeddedContentTransitionTests"
+  ],
+  "testFiles": [
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKAuthorityRetirementTests.swift",
+      "class": "EditorSDKAuthorityRetirementTests",
+      "count": 8,
+      "gitBlob": "41926ddc3d49bd998c43c11ed56b7c8fca04bd55",
+      "sha256": "c96cf50adf04a136767d760f1517cc073262ceb912845d9c48753121e29775f9",
+      "bytes": 18256,
+      "mode": "0644",
+      "sameAsDonorSource": true,
+      "identities": [
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testRevocationFreezesOriginalEditorAndFencesHostEntrypoints",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testLateLoadDoesNotReplaceOriginalDraftAfterRevocation",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testLateSaveRetainsOriginalOperationAndDurableRecovery",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testLateDraftCreationPreservesNewerDraftAndRecoveryCapture",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testLateLegacyCreationRetainsItsRequestWithoutInstallingContent",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testRetirementDuringTypedRefusalDoesNotDiscardPendingInput",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testSynchronousDraftCallbackCanRevokeBeforeProviderDispatch",
+        "NotebookKitTests.EditorSDKAuthorityRetirementTests/testDocumentChangedRevocationSuppressesFollowingSavedEvent"
+      ]
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKCheckpointTests.swift",
+      "class": "EditorSDKCheckpointTests",
+      "count": 25,
+      "gitBlob": "8ba0202d11a7d509f473e866d6a03cda8756658a",
+      "sha256": "5169c403a32a2ece9a5974ea8bc7552461edbadf5ba473bdd186f819ddde0b7f",
+      "bytes": 47691,
+      "mode": "0644",
+      "sameAsDonorSource": true,
+      "identities": [
+        "NotebookKitTests.EditorSDKCheckpointTests/testCompleteRichCheckpointRetainsExactOriginalContentBeforeRetirement",
+        "NotebookKitTests.EditorSDKCheckpointTests/testCancelledTransferPreservesOriginalNativeUndoRedoAndSelection",
+        "NotebookKitTests.EditorSDKCheckpointTests/testChangedProviderContextRefusesBeforeRetainingOrRetiring",
+        "NotebookKitTests.EditorSDKCheckpointTests/testCanonicalUnicodeProviderIdentityIsComparedByteExactly",
+        "NotebookKitTests.EditorSDKCheckpointTests/testNativeReloadSelectionAndConfigurationInvalidateCheckpointEvenAfterReturn",
+        "NotebookKitTests.EditorSDKCheckpointTests/testPreparedCheckpointFencesOriginalCommandsWritesAndCallbacks",
+        "NotebookKitTests.EditorSDKCheckpointTests/testUnknownSaveAndCreationRetainTheirOriginalOperationsAndRefuseTransfer",
+        "NotebookKitTests.EditorSDKCheckpointTests/testOriginalMarkedInputAndExternalRendererCannotBeAssumedDrained",
+        "NotebookKitTests.EditorSDKCheckpointTests/testSourceRevocationDuringTargetLoadRetainsOutgoingDraftAndEmptyTarget",
+        "NotebookKitTests.EditorSDKCheckpointTests/testTargetRevocationDuringLoadCannotPublishTheCheckpoint",
+        "NotebookKitTests.EditorSDKCheckpointTests/testCancelledTargetLoadReleasesOnlyItsReservationAndKeepsOriginalCapture",
+        "NotebookKitTests.EditorSDKCheckpointTests/testSourceCancellationDuringLoadDoesNotReplaceItsLaterEdit",
+        "NotebookKitTests.EditorSDKCheckpointTests/testOnlyOneOriginalTargetMayRetainEachCapture",
+        "NotebookKitTests.EditorSDKCheckpointTests/testChangedRetainedTargetInvalidatesReceiptWithoutRetiringSource",
+        "NotebookKitTests.EditorSDKCheckpointTests/testUnsavedReservationMovesWithoutCreatingUntilExplicitFirstSave",
+        "NotebookKitTests.EditorSDKCheckpointTests/testForeignSessionAndReadOnlyTargetCannotConsumeCheckpoint",
+        "NotebookKitTests.EditorSDKCheckpointTests/testSerializedRichCheckpointRetainsCompleteOriginalBytesAndTargetReceipt",
+        "NotebookKitTests.EditorSDKCheckpointTests/testModifiedExportCannotAuthenticateSourceOrMatchOriginalTargetReceipt",
+        "NotebookKitTests.EditorSDKCheckpointTests/testSerializedReceiptRejectsWrongTargetAndSameTextNativeReload",
+        "NotebookKitTests.EditorSDKCheckpointTests/testSerializedTargetRefusesChangedBaselineAndUnprovenUnsavedOwner",
+        "NotebookKitTests.EditorSDKCheckpointTests/testSerializedPublicationFailurePreservesOriginalUndoAndExactExport",
+        "NotebookKitTests.EditorSDKCheckpointTests/testCancelledAndRetiredSerializedTargetsRemainEmpty",
+        "NotebookKitTests.EditorSDKCheckpointTests/testSourceRetirementDuringSerializedRestoreRequiresTargetRollback",
+        "NotebookKitTests.EditorSDKCheckpointTests/testDraftExportDecoderRefusesUnknownEnvelopeVersionAndInvalidSelection",
+        "NotebookKitTests.EditorSDKCheckpointTests/testSerializedAtomicSelectionRefusesUnrepresentableNativeRangeWithoutStrandingTarget"
+      ]
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKDraftLifecycleTests.swift",
+      "class": "EditorSDKDraftLifecycleTests",
+      "count": 6,
+      "gitBlob": "79cfd8a634781b672cc0ee7f55da7dab7694edab",
+      "sha256": "a49cf43b41ed81c8307360cd8425920ed5b3978edd88794e26f11ccb23d1e65c",
+      "bytes": 29071,
+      "mode": "0644",
+      "sameAsDonorSource": true,
+      "identities": [
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testUnsavedOriginalFormattingCreatesOnlyOnExplicitSaveAndKeepsLaterTyping",
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testUnknownCreationRestoresFrozenRequestSeparatelyFromLaterDraft",
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testCreationRefusalAndMalformedAcknowledgementPreserveReservationBoundaries",
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testHistoricalCreationResolutionUsesActualCurrentProjectionAndExplicitDraftChoice",
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testRetiredOwnerDurablyHandsOffOriginalSaveAndLatestDraftWithoutCurrentContent",
+        "NotebookKitTests.EditorSDKDraftLifecycleTests/testReservedImmediateCreationBlocksReentryAndHandoffRefusesProgrammaticDrift"
+      ]
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKHostIdentityTests.swift",
+      "class": "EditorSDKHostIdentityTests",
+      "count": 6,
+      "gitBlob": "d54b1961625ce384457a54ada8a10691d67edcf7",
+      "sha256": "9ab080f12504865c413bbbd07ba681ba0c07d864c1947c4d6430484faf78a4ec",
+      "bytes": 18905,
+      "mode": "0644",
+      "sameAsDonorSource": true,
+      "identities": [
+        "NotebookKitTests.EditorSDKHostIdentityTests/testReplacementAtSameSwiftUIPositionUsesNewOriginalController",
+        "NotebookKitTests.EditorSDKHostIdentityTests/testMountedCheckpointTargetStartsFreshHistoryAndRetainsRetiredDraft",
+        "NotebookKitTests.EditorSDKHostIdentityTests/testReplacingOnePaneKeepsPeerAndWindowUndoWhileRetainedSessionCanReturn",
+        "NotebookKitTests.EditorSDKHostIdentityTests/testOpeningAnotherDocumentClearsOnlyCurrentSessionNativeHistory",
+        "NotebookKitTests.EditorSDKHostIdentityTests/testOriginalTitleFieldEditorUsesTheCurrentSessionUndoOwner",
+        "NotebookKitTests.EditorSDKHostIdentityTests/testLegacyNativeEditorKeepsWindowUndoAuthority"
+      ]
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift",
+      "class": "EditorSDKPresentationRetirementTests",
+      "count": 10,
+      "gitBlob": "cdaf5b80cdca866a5c55727a437b5ddc1eb0cfe9",
+      "sha256": "9dce8f918f4a3784ea8d300e77ca4ca80d00fd96eaa6fcd7d815f70e5a9f8a69",
+      "bytes": 24019,
+      "mode": "0644",
+      "sameAsDonorSource": true,
+      "identities": [
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testRevocationDismantlesActiveContentAndKeepsOriginalDraftAndUndo",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testSynchronousActivationCallbackRetirementNeverMountsContent",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testRetiringOneSessionLeavesTheOtherOriginalInstanceMounted",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testReplacementSessionWithSameLogicalIdentityCannotInheritActivation",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testSameDocumentReloadDismantlesPriorContentAndRequiresNewActivation",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testSynchronousActivationCallbackSameDocumentReloadNeverMountsOldContent",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testDirectNativeSameByteReloadDismantlesContentWithoutSessionEditEvent",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testReentrantNativeLoadCompletionCannotRestorePreviousScrollMapping",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testFailedSameDocumentReloadKeepsCurrentContentActivation",
+        "NotebookKitTests.EditorSDKPresentationRetirementTests/testReturningToFormerProjectionRequiresExplicitActivationAgain"
+      ]
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKTests.swift",
+      "class": "EditorSDKTests",
+      "count": 17,
+      "gitBlob": "adf737a05e5c6d3488112167a5283b5c188ed94c",
+      "sha256": "28b128e103aecfb7ffaeedaa7ba007819b8bcdef74394a93c37ed02a02e4c08c",
+      "bytes": 28427,
+      "mode": "0644",
+      "sameAsDonorSource": true,
+      "identities": [
+        "NotebookKitTests.EditorSDKTests/testNativeProjectionPreservesOpaqueDataAndUnknownSource",
+        "NotebookKitTests.EditorSDKTests/testAsciiDocDoesNotConvertOrNormalizeUnknownAttributes",
+        "NotebookKitTests.EditorSDKTests/testTypingDuringSaveKeepsNewerDraftAndUpdatesRevision",
+        "NotebookKitTests.EditorSDKTests/testLostAcknowledgementRetriesIdenticalOperationAndBlocksDiscard",
+        "NotebookKitTests.EditorSDKTests/testFailedReplacementLoadRetainsUnsavedDraft",
+        "NotebookKitTests.EditorSDKTests/testCancelledLoadRetainsCurrentDocument",
+        "NotebookKitTests.EditorSDKTests/testDirtySwitchAndBusyLifecycleAreRejected",
+        "NotebookKitTests.EditorSDKTests/testConflictRefusalPreservesDraftAndPermitsExplicitReload",
+        "NotebookKitTests.EditorSDKTests/testReadOnlyAndRestrictedCommandsAreEnforcedByOriginalEditor",
+        "NotebookKitTests.EditorSDKTests/testSelectionEventsAndCancellationKeepSourceCoordinates",
+        "NotebookKitTests.EditorSDKTests/testNativeSwiftUIHostAndEmbeddedContentIdentity",
+        "NotebookKitTests.EditorSDKTests/testCreateUsesProviderIdentityAndReadOnlyCreationIsRefused",
+        "NotebookKitTests.EditorSDKTests/testInvalidAcknowledgementCannotReplaceDocumentIdentity",
+        "NotebookKitTests.EditorSDKTests/testRevokedAssetBaseClearsRelativeResolutionWithoutLosingEdits",
+        "NotebookKitTests.EditorSDKTests/testCanonicalUnicodeEditsAndAcknowledgementsRemainByteExact",
+        "NotebookKitTests.EditorSDKTests/testOpaqueUnicodeIdentityAndEmbeddedActivationUseExactBytes",
+        "NotebookKitTests.EditorSDKTests/testCommittedAdvancedResolutionKeepsDraftUntilExplicitHostChoice"
+      ]
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentCloseTests.swift",
+      "class": "NotebookEmbeddedContentCloseTests",
+      "count": 11,
+      "gitBlob": "f254b241a84f7a5993c5342d005937f17f2703aa",
+      "sha256": "416e118632892cb0a5583568d4de6ef31763cbb5cc42c188485e45f975b6684f",
+      "bytes": 23975,
+      "mode": "0644",
+      "sameAsDonorSource": true,
+      "identities": [
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testClosePreservesSavedInstanceAndReleasesCapacityForReopen",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testRejectedInputKeepsTheSameActiveRendererUntilSuccessfulRetry",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testHeldNativeWriteKeepsTheStagedRendererUntilDurableRetry",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSuspendedCloseCannotRevokeAnAuthoritativeReplacementRenderer",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSuspendedCloseCannotRevokeSameIdentityInANewBinding",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testCloseCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testSynchronousReopenDuringCleanupIsNotOverwrittenByRetiredClose",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testExpandCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testReturnCommandCannotAdmitAReplacementInstalledBeforeItsTaskStarts",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testReturnCleanupCannotOverwriteASynchronouslyReopenedPresentationOrItsStatus",
+        "NotebookKitTests.NotebookEmbeddedContentCloseTests/testRejectedExpandKeepsTheCurrentRendererAndCanRetryItsOriginalInput"
+      ]
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentDuplicateTests.swift",
+      "class": "NotebookEmbeddedContentDuplicateTests",
+      "count": 3,
+      "gitBlob": "0430ca1bb0cfaa616398c28f364ab5a8d11d9233",
+      "sha256": "7061f593a8b4e958da0107414577426a26eca8b4c9a33c42ef6c046a96baa8a5",
+      "bytes": 4631,
+      "mode": "0644",
+      "sameAsDonorSource": true,
+      "identities": [
+        "NotebookKitTests.NotebookEmbeddedContentDuplicateTests/testCopyRemapsEveryInstanceAndKeepsSurroundingSourceInBothSyntaxes",
+        "NotebookKitTests.NotebookEmbeddedContentDuplicateTests/testMetadataOnlyCopyGetsNewIdentityAndOrdinaryTextDoesNotInvokeRemapper",
+        "NotebookKitTests.NotebookEmbeddedContentDuplicateTests/testRejectedPayloadOrAmbiguousIdentityNeverReturnsPartialCopy"
+      ]
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentLifecycleTests.swift",
+      "class": "NotebookEmbeddedContentLifecycleTests",
+      "count": 14,
+      "gitBlob": "cc91f3d33832b546a2279c02806dcb29b7afeb13",
+      "sha256": "64d8e83d71d31f3e3034f8817c2ed65f25195eb9915b61952058093eb8416193",
+      "bytes": 29747,
+      "mode": "0644",
+      "sameAsDonorSource": true,
+      "identities": [
+        "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testNavigationJoinsInputAndOnlyLatestDestinationChangesHistory",
+        "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testFailedInputPreservesNoteHistoryAndQuitAndDoesNotCreateNewFile",
+        "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testCancelledCallerDoesNotReleaseSuspendedWriteOrAdmitConcurrentDrain",
+        "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testExternalReplacementRetainsRealConflictUntilOriginalInputIsDrained",
+        "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testRestoreVersionJoinsPendingInputBeforeOriginalUndoableReplacement",
+        "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testNewRemoteConflictDuringDrainDoesNotReceiveThePreviousUserDecision",
+        "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testDuplicateWithoutOriginalRemapperFailsAndCopiedByteRaceNeverPublishes",
+        "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testFailedTransformLeavesOriginalAndExistingDestinationUntouched",
+        "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testNativeTextUndoJoinsOriginalInputBeforeReplayAndKeepsRedo",
+        "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testNativeUndoFailureKeepsOriginalStackAndUnserializedInput",
+        "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testSidebarNativeFileUndoWaitsForAnotherOpenNoteBeforeHistoryReplay",
+        "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testSDKNativeUndoUpdatesOnlyOriginalDraftBeforeRebinding",
+        "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testSDKNativeUndoCallbackCannotRebindOldAuthorityOverReplacementDocument",
+        "NotebookKitTests.NotebookEmbeddedContentLifecycleTests/testSDKNativeUndoDoesNotOverwriteIndependentDraftMutationInCallback"
+      ]
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentPayloadFormatTests.swift",
+      "class": "NotebookEmbeddedContentPayloadFormatTests",
+      "count": 6,
+      "gitBlob": "2a8be50dcbe753ed65db14e2f8d92c72fdf1f16e",
+      "sha256": "31d2d7b7564a98e237758af7d60f4708166f3869348e38a1ae02153bcf4977d9",
+      "bytes": 12684,
+      "mode": "0644",
+      "sameAsDonorSource": true,
+      "identities": [
+        "NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests/testLegacyRichEnvelopeRetainsItsExactSerializedContract",
+        "NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests/testMixedOriginalFormatsRoundTripWithoutReencodingTheirPayloads",
+        "NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests/testCanonicalAppAndPayloadFormatCannotBeRelabelled",
+        "NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests/testNativeCASReplayAndOriginalCommitPreserveTheChosenFormat",
+        "NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests/testNativeDuplicatePreservesBothFormatsAndCreatesIndependentIdentities",
+        "NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests/testHeldOriginalAtomicSaveAndReopenRetainMixedFormats"
+      ]
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentPendingInputTests.swift",
+      "class": "NotebookEmbeddedContentPendingInputTests",
+      "count": 1,
+      "gitBlob": "1f4b03aadd8af03c8160efd4ce22a8c7f4e9f365",
+      "sha256": "97ba2f9ebe6235c00d3e5ef8d8f848e697f905eebf7d2064fdfeb35289567bcc",
+      "bytes": 3405,
+      "mode": "0644",
+      "sameAsDonorSource": true,
+      "identities": [
+        "NotebookKitTests.NotebookEmbeddedContentPendingInputTests/testInputAfterAcknowledgedFrontierPreventsCloseUntilItsOwnSave"
+      ]
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentStagingTests.swift",
+      "class": "NotebookEmbeddedContentStagingTests",
+      "count": 10,
+      "gitBlob": "c9921821d2a6c9a9c569c233773504e59e943686",
+      "sha256": "0a40591898d254aa02dfbc66047f0b881feb91df841951d47ecff55e9ba22be6",
+      "bytes": 26141,
+      "mode": "0644",
+      "sameAsDonorSource": true,
+      "identities": [
+        "NotebookKitTests.NotebookEmbeddedContentStagingTests/testFullReferenceCASAndCurrentOperationReplayUseOriginalCommit",
+        "NotebookKitTests.NotebookEmbeddedContentStagingTests/testAuthoritativeRestoreAndSameByteReloadRevokeCapturedAccess",
+        "NotebookKitTests.NotebookEmbeddedContentStagingTests/testAppliedReceiptSurvivesSynchronousRetirementAndCancellation",
+        "NotebookKitTests.NotebookEmbeddedContentStagingTests/testReentrantLaterStageRetainsBothEffectsWithoutOverwritingLatestReceipt",
+        "NotebookKitTests.NotebookEmbeddedContentStagingTests/testOriginalAppKitEditRefusalDoesNotReturnPreparedCommitAsApplied",
+        "NotebookKitTests.NotebookEmbeddedContentStagingTests/testInputFrontierStagesOnceAndOnlyOuterNativeFlushPersistsItsCommit",
+        "NotebookKitTests.NotebookEmbeddedContentStagingTests/testFactoryCannotIssueAccessOutsideOriginalActivation",
+        "NotebookKitTests.NotebookEmbeddedContentStagingTests/testFailedFactoryCannotRetainNativeStageAuthority",
+        "NotebookKitTests.NotebookEmbeddedContentStagingTests/testWorkspaceFactoryBindsEachActualEditorWithTheSameNativeReference",
+        "NotebookKitTests.NotebookEmbeddedContentStagingTests/testLegacyVoidCallbackPreservesNoOpAndUsesOriginalStaging"
+      ]
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentTests.swift",
+      "class": "NotebookEmbeddedContentTests",
+      "count": 14,
+      "gitBlob": "dcbfa46ae6a180d5ee09779f0c0ff22d21620353",
+      "sha256": "863315b8d28d5039f5634eb9fdceefad12c09ae1eec952176dcd4858ea9d1b96",
+      "bytes": 17488,
+      "mode": "0644",
+      "sameAsDonorSource": true,
+      "identities": [
+        "NotebookKitTests.NotebookEmbeddedContentTests/testTwoIndependentInstancesPreserveUnknownOriginalBytesInBothSyntaxes",
+        "NotebookKitTests.NotebookEmbeddedContentTests/testForeignDuplicateAndAmbiguousIdentitiesFailClosed",
+        "NotebookKitTests.NotebookEmbeddedContentTests/testLiteralCodeNeverExecutesMetadata",
+        "NotebookKitTests.NotebookEmbeddedContentTests/testFinitePayloadAndInstanceLimits",
+        "NotebookKitTests.NotebookEmbeddedContentTests/testCASChangesOnlyItsOwnInstanceAndRejectsStaleRevision",
+        "NotebookKitTests.NotebookEmbeddedContentTests/testReplayIsIdempotentAndCannotChangeCommittedPayload",
+        "NotebookKitTests.NotebookEmbeddedContentTests/testUnknownEnvelopeKeepsReadableFallbackAndOpaqueBytes",
+        "NotebookKitTests.NotebookEmbeddedContentTests/testUnicodeEquivalenceDoesNotWeakenByteIdentityCAS",
+        "NotebookKitTests.NotebookEmbeddedContentTests/testOriginalTextKitPositionsBothObjectsAndRetainsExactSource",
+        "NotebookKitTests.NotebookEmbeddedContentTests/testAtomicNativePersistenceAndReopenKeepIndependentSnapshots",
+        "NotebookKitTests.NotebookEmbeddedContentTests/testHeldNativeSaveCannotPublishDurableReceipt",
+        "NotebookKitTests.NotebookEmbeddedContentTests/testOldRendererCallbackIsRevokedAfterAuthoritativeUndoAndDocumentSwitch",
+        "NotebookKitTests.NotebookEmbeddedContentTests/testSynchronousFactoryReentryRevokesReturnedPresentation",
+        "NotebookKitTests.NotebookEmbeddedContentTests/testFirstInsertionPreservesFrontmatterAndAllocatesIdentityOnlyOnce"
+      ]
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentTransitionTests.swift",
+      "class": "NotebookEmbeddedContentTransitionTests",
+      "count": 10,
+      "gitBlob": "0170bc8b2e8056d4c6326ffa404983fdf2ffba9e",
+      "sha256": "8d71092bd4cc5f48194e5ea3c04c7022cee41df1564aa9e09672408d8c503a99",
+      "bytes": 31483,
+      "mode": "0644",
+      "sameAsDonorSource": true,
+      "identities": [
+        "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testDefaultTransitionsStillRecreateAndRevokeOldAccess",
+        "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testPreservedRoundTripKeepsOnePresentationAndPersistsBothInputFrontiers",
+        "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testRejectedPreservedInputKeepsItsRouteAndCanRetry",
+        "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testHeldNativeWriteKeepsPreservedPresentationUntilDurableRetry",
+        "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testPreservedCommandsCannotMoveAReplacementInstalledBeforeTheirTask",
+        "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testSuspendedPreservedCommandsCannotMoveAuthoritativeReplacement",
+        "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testCancelledPreservedTransitionRetainsAppliedDraftAndSameOwner",
+        "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testSuspendedPreservedCommandCannotMoveSameIdentityInANewBinding",
+        "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testNativeUndoRedoAndCloseStillRevokePreservedAccess",
+        "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testPreservedRouteIsScopedToActualWindowAndInstance"
+      ]
+    }
+  ],
+  "unchangedBaseTestEntries": 105,
+  "unchangedBaseTargetTests": 103,
+  "unchangedBaseSupportFiles": 2,
+  "allSelectedTestsByteIdenticalToDonorSource": true,
+  "packageRows": [
+    {
+      "path": "Packages/NotebookKit/Package.swift",
+      "sha256": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b",
+      "bytes": 2885,
+      "byteIdenticalToDonor": true
+    },
+    {
+      "path": "Packages/NotebookKit/Package.resolved",
+      "sha256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+      "bytes": 1203,
+      "byteIdenticalToDonor": true
+    },
+    {
+      "path": "Packages/NotesSyncKit/Package.swift",
+      "sha256": "3b07255faf3ba5d34ac3ff10b7997a085e69513388ab4e8b4cdd76095b2a6483",
+      "bytes": 940,
+      "byteIdenticalToDonor": true
+    }
+  ],
+  "controls": [
+    {
+      "path": "Tools/Validation/editor-sdk-release141/ci_support.py",
+      "originalSHA256": "f60f4983f3e75443f39f4cd7c67d5f67189ed966c2878f100d9ca790f191c12b",
+      "sha256": "dc98a8afe83f878fe54df5fb5d206d34ffb16ad8ee49dd8c73a34c555efb7b5b",
+      "bytes": 13627,
+      "substitutions": [
+        {
+          "before": "preservation10",
+          "after": "editor-sdk-release141",
+          "count": 2
+        },
+        {
+          "before": "fix/notebook-editor-sdk-release141-ci-20261212-5d1c1ec6",
+          "after": "test/notebook-editor-sdk-release141-ci-20261212-5d1c1ec6",
+          "count": 1
+        },
+        {
+          "before": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+          "after": "3130f9acb75985f906a9e5a495938e96f7527c5c",
+          "count": 1
+        },
+        {
+          "before": "e27b1e47062e46c158a906f6b9f35abaa8d4414f",
+          "after": "9a493e64835e64425c8b07375e7a237127692d5b",
+          "count": 1
+        },
+        {
+          "before": "23d2cfad3e1235fa21bf4a909174928f23fdbfbbd9b31bcac8e5cea11ab100c5",
+          "after": "504fab9126ab16abef2084ec3fa12a23a5b6a4d8ae441b76ff093e8b74dc842b",
+          "count": 1
+        },
+        {
+          "before": "len(manifest[\"files\"]) == 425",
+          "after": "len(manifest[\"files\"]) == 423",
+          "count": 1
+        },
+        {
+          "before": "len(set(manifest[\"testNames\"])) == 10",
+          "after": "len(set(manifest[\"testNames\"])) == 141",
+          "count": 1
+        }
+      ],
+      "inverseByteExact": true
+    },
+    {
+      "path": "Tools/Validation/editor-sdk-release141/build_only.py",
+      "originalSHA256": "4a5bfc2b64853ee2eb5ef4cc004c9bda6013bfbcb4957c411f5e7e71c45a21ed",
+      "sha256": "13cfd81e2be6dede7dee7e746ae91dfa8c4c53afef3a4080f671d5d11e66bbb0",
+      "bytes": 6490,
+      "substitutions": [
+        {
+          "before": "preservation10",
+          "after": "editor-sdk-release141",
+          "count": 1
+        },
+        {
+          "before": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+          "after": "3130f9acb75985f906a9e5a495938e96f7527c5c",
+          "count": 1
+        },
+        {
+          "before": "23d2cfad3e1235fa21bf4a909174928f23fdbfbbd9b31bcac8e5cea11ab100c5",
+          "after": "504fab9126ab16abef2084ec3fa12a23a5b6a4d8ae441b76ff093e8b74dc842b",
+          "count": 1
+        },
+        {
+          "before": "\"expectedTests\":10",
+          "after": "\"expectedTests\":141",
+          "count": 1
+        },
+        {
+          "before": "manifest[\"expectedTests\"]==10",
+          "after": "manifest[\"expectedTests\"]==141",
+          "count": 1
+        },
+        {
+          "before": "len(manifest[\"files\"])==425",
+          "after": "len(manifest[\"files\"])==423",
+          "count": 1
+        }
+      ],
+      "inverseByteExact": true
+    },
+    {
+      "path": "Tools/Validation/editor-sdk-release141/test_only.py",
+      "originalSHA256": "ab11be1952a828fa197ddc90e7a72ecb7ceb7f5682b5863828d731a1f7cb403c",
+      "sha256": "0089f6a2274cd8d6b58f71671ae52def5788cd31c5ff854d7618201b2036bd50",
+      "bytes": 8222,
+      "substitutions": [
+        {
+          "before": "preservation10",
+          "after": "editor-sdk-release141",
+          "count": 1
+        },
+        {
+          "before": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+          "after": "3130f9acb75985f906a9e5a495938e96f7527c5c",
+          "count": 1
+        },
+        {
+          "before": "23d2cfad3e1235fa21bf4a909174928f23fdbfbbd9b31bcac8e5cea11ab100c5",
+          "after": "504fab9126ab16abef2084ec3fa12a23a5b6a4d8ae441b76ff093e8b74dc842b",
+          "count": 1
+        },
+        {
+          "before": "\"expectedTests\":10",
+          "after": "\"expectedTests\":141",
+          "count": 1
+        },
+        {
+          "before": "manifest[\"expectedTests\"]==10",
+          "after": "manifest[\"expectedTests\"]==141",
+          "count": 1
+        },
+        {
+          "before": "len(manifest[\"files\"])==425",
+          "after": "len(manifest[\"files\"])==423",
+          "count": 1
+        },
+        {
+          "before": "len(selected)==10",
+          "after": "len(selected)==141",
+          "count": 1
+        }
+      ],
+      "inverseByteExact": true
+    },
+    {
+      "path": "Tools/Validation/editor-sdk-release141/coordinator.py",
+      "originalSHA256": "4b80108e04c2de33b8fbffbc765e49956d2738f7b0edfb508951040d02cd8e81",
+      "sha256": "490dfc99d4701fec7c92ac86e8c0ec14e72814038b15e39f67f4fb467e6e25f1",
+      "bytes": 20567,
+      "substitutions": [
+        {
+          "before": "preservation10",
+          "after": "editor-sdk-release141",
+          "count": 11
+        },
+        {
+          "before": "native[\"testCountPassed\"] == 10",
+          "after": "native[\"testCountPassed\"] == 141",
+          "count": 1
+        }
+      ],
+      "inverseByteExact": true
+    },
+    {
+      "path": "Tools/Validation/editor-sdk-release141/submit_gui_job.py",
+      "originalSHA256": "18ef7005e59151de291fc49313eb342c76a27fb2a8384461dc11a357d4a2711c",
+      "sha256": "bf021f563fe32ed6acade2d89df3ead1277be77bd63bc0a66d764f0451bb43d4",
+      "bytes": 1277,
+      "substitutions": [
+        {
+          "before": "preservation10",
+          "after": "editor-sdk-release141",
+          "count": 2
+        }
+      ],
+      "inverseByteExact": true
+    },
+    {
+      "path": ".github/workflows/notebook-editor-sdk-release141.yml",
+      "originalSHA256": "f929b025e445b9e15505e20746e33d200a2e9c331dcc1ac22c14e8aead1bf6de",
+      "sha256": "baefdda2a958087f9b18228f9a9a668d09d8689ed9ef4e7a5a4d6d5eca01f584",
+      "bytes": 1508,
+      "substitutions": [
+        {
+          "before": "preservation10",
+          "after": "editor-sdk-release141",
+          "count": 8
+        },
+        {
+          "before": "fix/notebook-editor-sdk-release141-ci-20261212-5d1c1ec6",
+          "after": "test/notebook-editor-sdk-release141-ci-20261212-5d1c1ec6",
+          "count": 2
+        },
+        {
+          "before": "Notebook native presentation preservation (10)",
+          "after": "Notebook current editor SDK integration (141)",
+          "count": 1
+        },
+        {
+          "before": "Build, discover and execute the original ten preservation cases",
+          "after": "Build, discover and execute the 141 original current SDK cases",
+          "count": 1
+        }
+      ],
+      "inverseByteExact": true
+    }
+  ],
+  "preservedFunctions": [
+    {
+      "file": "ci_support.py",
+      "name": "now",
+      "originalTextSHA256": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade",
+      "candidateTextSHA256": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "ci_support.py",
+      "name": "sha",
+      "originalTextSHA256": "3d415f5c23ee20731523765aba65f1d77a460587ac662338198c5a95315b86c4",
+      "candidateTextSHA256": "3d415f5c23ee20731523765aba65f1d77a460587ac662338198c5a95315b86c4",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "ci_support.py",
+      "name": "save",
+      "originalTextSHA256": "00686a43a7e3156b41cb46199ff443e7240e00df3c2e03e377878c551100e34d",
+      "candidateTextSHA256": "00686a43a7e3156b41cb46199ff443e7240e00df3c2e03e377878c551100e34d",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "ci_support.py",
+      "name": "context",
+      "originalTextSHA256": "5bf9f0d35f7766135b0640b2abed414984b21eb3f4a93c7e201b917f99366d02",
+      "candidateTextSHA256": "5bf9f0d35f7766135b0640b2abed414984b21eb3f4a93c7e201b917f99366d02",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "ci_support.py",
+      "name": "checked_output",
+      "originalTextSHA256": "6ded43fe04f2afba1658b02e3e1ab83e5226760ec2f5484d43c5751036d68513",
+      "candidateTextSHA256": "6ded43fe04f2afba1658b02e3e1ab83e5226760ec2f5484d43c5751036d68513",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "ci_support.py",
+      "name": "process_rows",
+      "originalTextSHA256": "4c3be845339756858f8245cb10654d23ad1cc3c06269b0f3bfa62197760c581d",
+      "candidateTextSHA256": "4c3be845339756858f8245cb10654d23ad1cc3c06269b0f3bfa62197760c581d",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "ci_support.py",
+      "name": "same_process",
+      "originalTextSHA256": "7278b2d7c19b6783aebb7138cbe4768b50d8159ea22a724a38c842933acce50e",
+      "candidateTextSHA256": "7278b2d7c19b6783aebb7138cbe4768b50d8159ea22a724a38c842933acce50e",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "ci_support.py",
+      "name": "process_identity",
+      "originalTextSHA256": "009d6e409e4cc828bddcbd95fff1e9ff58b790337e95a1ae39d5edf5b8e98a5e",
+      "candidateTextSHA256": "009d6e409e4cc828bddcbd95fff1e9ff58b790337e95a1ae39d5edf5b8e98a5e",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "ci_support.py",
+      "name": "group_members",
+      "originalTextSHA256": "9cd9756ba14a2cc295f6b09a2730f0cfdd9e86f27a0bd3733db6945edda5e45d",
+      "candidateTextSHA256": "9cd9756ba14a2cc295f6b09a2730f0cfdd9e86f27a0bd3733db6945edda5e45d",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "ci_support.py",
+      "name": "qualified_group",
+      "originalTextSHA256": "e739d343572a7edb684fb5caa2136693192d8bb56a7eec634ade1a3e0836ff7f",
+      "candidateTextSHA256": "e739d343572a7edb684fb5caa2136693192d8bb56a7eec634ade1a3e0836ff7f",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "ci_support.py",
+      "name": "verify_ci",
+      "originalTextSHA256": "1be19860c163c9e2340099d2e07e140ead24c4d11e86cc9db9e64b4fa20d5ade",
+      "candidateTextSHA256": "8c162d677b8b0d5ab9412621a29497e3b57bd524d34bf31eb90969304cfb2c0e",
+      "byteExactWithoutSubstitutions": false,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "ci_support.py",
+      "name": "capacity",
+      "originalTextSHA256": "4e783d53223148e75d84a5c8031e38670962d70e48c9fa6947efbb873a11ab7d",
+      "candidateTextSHA256": "4e783d53223148e75d84a5c8031e38670962d70e48c9fa6947efbb873a11ab7d",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "ci_support.py",
+      "name": "journal",
+      "originalTextSHA256": "2bef8547f4bb0ca04da7d01cb052ed5d88d5c447d57104dc7ae2a31bc3cc4306",
+      "candidateTextSHA256": "2bef8547f4bb0ca04da7d01cb052ed5d88d5c447d57104dc7ae2a31bc3cc4306",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "ci_support.py",
+      "name": "terminate_group",
+      "originalTextSHA256": "c4d8b8b9eacc39b9ae3aacdefdccaeab6ced5709ad2e92fb68124b266a58577c",
+      "candidateTextSHA256": "c4d8b8b9eacc39b9ae3aacdefdccaeab6ced5709ad2e92fb68124b266a58577c",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "ci_support.py",
+      "name": "run_owned",
+      "originalTextSHA256": "977e0b9ad2bff5e9207068bb6f91623e58a79be12e5b9c3c9670990c261364d1",
+      "candidateTextSHA256": "977e0b9ad2bff5e9207068bb6f91623e58a79be12e5b9c3c9670990c261364d1",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "ci_support.py",
+      "name": "worker_entry",
+      "originalTextSHA256": "43128646cac39dc00f65d855d67b21121680ac74c7bf8f5afa78607d211189f0",
+      "candidateTextSHA256": "43128646cac39dc00f65d855d67b21121680ac74c7bf8f5afa78607d211189f0",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "ci_support.py",
+      "name": "verify_dependencies",
+      "originalTextSHA256": "25c469c5769bacd4e240fc141bb2da465d4dab3ebb1670cb8a40248af73a0492",
+      "candidateTextSHA256": "25c469c5769bacd4e240fc141bb2da465d4dab3ebb1670cb8a40248af73a0492",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "ci_support.py",
+      "name": "growth",
+      "originalTextSHA256": "82baf4003b95c82daabefaf0a41cb14af9da1bc190b7f5683c4f9f0d38d47ea0",
+      "candidateTextSHA256": "82baf4003b95c82daabefaf0a41cb14af9da1bc190b7f5683c4f9f0d38d47ea0",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "build_only.py",
+      "name": "digest",
+      "originalTextSHA256": "07d1140cbbdeb7d00cdcdb15f4a402d4f5380ffb57905639b05f60815b18cfa3",
+      "candidateTextSHA256": "07d1140cbbdeb7d00cdcdb15f4a402d4f5380ffb57905639b05f60815b18cfa3",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "build_only.py",
+      "name": "free",
+      "originalTextSHA256": "02628cd82ec73e4899902ec0d47fc09d29346bed5279b2f35a14005213a6e7d7",
+      "candidateTextSHA256": "02628cd82ec73e4899902ec0d47fc09d29346bed5279b2f35a14005213a6e7d7",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "build_only.py",
+      "name": "verify",
+      "originalTextSHA256": "76a26e56fc395787867920a2b29b5e6424dee8bdb41e9ccac6727e01452e8f73",
+      "candidateTextSHA256": "76a26e56fc395787867920a2b29b5e6424dee8bdb41e9ccac6727e01452e8f73",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "build_only.py",
+      "name": "run",
+      "originalTextSHA256": "9b852db7b0b7d4ca203e399d7f0d16634599ad4e7198bea5544960807ef0ea5a",
+      "candidateTextSHA256": "8b4b44fe98e3c07cf5f0ab47eac5157d9479b3acb4e057ea651d2181e501b632",
+      "byteExactWithoutSubstitutions": false,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "test_only.py",
+      "name": "digest",
+      "originalTextSHA256": "07d1140cbbdeb7d00cdcdb15f4a402d4f5380ffb57905639b05f60815b18cfa3",
+      "candidateTextSHA256": "07d1140cbbdeb7d00cdcdb15f4a402d4f5380ffb57905639b05f60815b18cfa3",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "test_only.py",
+      "name": "free",
+      "originalTextSHA256": "02628cd82ec73e4899902ec0d47fc09d29346bed5279b2f35a14005213a6e7d7",
+      "candidateTextSHA256": "02628cd82ec73e4899902ec0d47fc09d29346bed5279b2f35a14005213a6e7d7",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "test_only.py",
+      "name": "verify",
+      "originalTextSHA256": "76a26e56fc395787867920a2b29b5e6424dee8bdb41e9ccac6727e01452e8f73",
+      "candidateTextSHA256": "76a26e56fc395787867920a2b29b5e6424dee8bdb41e9ccac6727e01452e8f73",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "test_only.py",
+      "name": "run",
+      "originalTextSHA256": "094a92489117063b20122413813fa9709767b1794fc1bac48e82e99d6faf8ceb",
+      "candidateTextSHA256": "f051bca89ce8fe4d661f685a26d22a792efe1ca671fdee46547865d0dcd6e55b",
+      "byteExactWithoutSubstitutions": false,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "coordinator.py",
+      "name": "output",
+      "originalTextSHA256": "9c63bbcbe0aeb29b8b0a2a23b4075bcde25debac66732447f89550c783ef3450",
+      "candidateTextSHA256": "9c63bbcbe0aeb29b8b0a2a23b4075bcde25debac66732447f89550c783ef3450",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "coordinator.py",
+      "name": "run_root",
+      "originalTextSHA256": "cfe2c5956bfa2e75a11eadccec3efb586b32231fb08e9aa92d7c8cc69fcd5a11",
+      "candidateTextSHA256": "27f2140eea9d21de02c634a6519535f605e0a3f64f6c646d3feba7ae1cb3bf39",
+      "byteExactWithoutSubstitutions": false,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "coordinator.py",
+      "name": "ps_rows",
+      "originalTextSHA256": "5ab752d6e238c2660d2e195a9b786ac50eed2b8ee1049d4d51f5e4a8f1cabff0",
+      "candidateTextSHA256": "5ab752d6e238c2660d2e195a9b786ac50eed2b8ee1049d4d51f5e4a8f1cabff0",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "coordinator.py",
+      "name": "scopes",
+      "originalTextSHA256": "3eaf8fca0133ac84bed45b92143206346830448915fbb2370483df774ec9b2e9",
+      "candidateTextSHA256": "3eaf8fca0133ac84bed45b92143206346830448915fbb2370483df774ec9b2e9",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "coordinator.py",
+      "name": "targets",
+      "originalTextSHA256": "12f8f6479ac1b80d6190914293157f8256f112cb4ea74701f1175964634be0c0",
+      "candidateTextSHA256": "12f8f6479ac1b80d6190914293157f8256f112cb4ea74701f1175964634be0c0",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "coordinator.py",
+      "name": "matched",
+      "originalTextSHA256": "fe839d24d3a5e3c4b2b2aac5489000bce6c2cbbe24c29472a503bdce2f2cca54",
+      "candidateTextSHA256": "fe839d24d3a5e3c4b2b2aac5489000bce6c2cbbe24c29472a503bdce2f2cca54",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "coordinator.py",
+      "name": "absence",
+      "originalTextSHA256": "bafedeb7adc85449b46d15ac3120f280923c87e0ead6b5cd1ef33a48cc6616c8",
+      "candidateTextSHA256": "bafedeb7adc85449b46d15ac3120f280923c87e0ead6b5cd1ef33a48cc6616c8",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "coordinator.py",
+      "name": "gui_state",
+      "originalTextSHA256": "dfa157ab0a29d1ec0af81e0457315e05b4caf70c576e0d0336f694a31211c63c",
+      "candidateTextSHA256": "dfa157ab0a29d1ec0af81e0457315e05b4caf70c576e0d0336f694a31211c63c",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "coordinator.py",
+      "name": "stop_owned_groups",
+      "originalTextSHA256": "53e8ec5f5fb2b1f16c298e766173c193383f29df36f5296eb187c6b4f67e901e",
+      "candidateTextSHA256": "53e8ec5f5fb2b1f16c298e766173c193383f29df36f5296eb187c6b4f67e901e",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "coordinator.py",
+      "name": "close_gui",
+      "originalTextSHA256": "8b103a3d15160606efb263a34c57f6110d40f8c0e78147482a421139fe91b39e",
+      "candidateTextSHA256": "8b103a3d15160606efb263a34c57f6110d40f8c0e78147482a421139fe91b39e",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "coordinator.py",
+      "name": "prepare",
+      "originalTextSHA256": "6187ab892edd91ee9b7ac1129f1e9003168dfdaece6e5dfe827183c2b5b830ba",
+      "candidateTextSHA256": "7779d82202bb760f2e2e2b70238a99b5025416e838dfa6e485bcbee2ea541acb",
+      "byteExactWithoutSubstitutions": false,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "coordinator.py",
+      "name": "allocation",
+      "originalTextSHA256": "dd746cca558c233b9df059c420d92bcbdf6861d6986fa3344f6b02ea8866521d",
+      "candidateTextSHA256": "dd746cca558c233b9df059c420d92bcbdf6861d6986fa3344f6b02ea8866521d",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "coordinator.py",
+      "name": "launch_phase",
+      "originalTextSHA256": "06bd2cf356397d0e8cba9eca21f8b7cf33cbe2e5e17a0543b500d863acbdfe3e",
+      "candidateTextSHA256": "80375c850be63f9609572735048b7fc00cf48609f26beafc7430968792adb70f",
+      "byteExactWithoutSubstitutions": false,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "coordinator.py",
+      "name": "run",
+      "originalTextSHA256": "82eff209ac33ab84e206d1ac71dc64a484af60c54bd45c73609b9f97572f7357",
+      "candidateTextSHA256": "2465d06759e1d69133933f482823cbd08bd2142f0be6f51220d6a112134b33d9",
+      "byteExactWithoutSubstitutions": false,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "coordinator.py",
+      "name": "emit",
+      "originalTextSHA256": "218c82b594ee8f9a1105da149e54d0956cb12bfb34ffc510dbe90766fbbf2cfc",
+      "candidateTextSHA256": "7dbd9c56d7062876a06f6839df02f8e66285263397a676d99d2e305e609c26dc",
+      "byteExactWithoutSubstitutions": false,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    },
+    {
+      "file": "coordinator.py",
+      "name": "close",
+      "originalTextSHA256": "0761952712de9742a51c24a85d451cb6190b67a977ec10189e95aafbe935d8e6",
+      "candidateTextSHA256": "0761952712de9742a51c24a85d451cb6190b67a977ec10189e95aafbe935d8e6",
+      "byteExactWithoutSubstitutions": true,
+      "inverseByteExact": true,
+      "extraction": "Top-level lexical function spans; not a Python parser run"
+    }
+  ],
+  "originalActualReceipts": {
+    "Documentation/Validation/Preservation10-20261212/Run-48980703567/BUILD-RESULT.json": {
+      "sha256": "07aa1ae498c436b4546d920e9b6f5471d995424f25c700b9f7a954e1274f614b",
+      "outcome": "BUILD_PASSED_TESTS_NOT_RUN",
+      "status": null,
+      "sourceSHA": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+      "sourceFileCount": 425,
+      "commands": [
+        {
+          "exitCode": 0,
+          "seconds": 366.4668784580001,
+          "command": [
+            "/usr/bin/swift",
+            "build",
+            "--jobs",
+            "1",
+            "--package-path",
+            "/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit",
+            "--scratch-path",
+            "/Users/runner/work/_temp/notebook-preservation10-3cf412b02909-48980703567-1/derived",
+            "--cache-path",
+            "/Users/runner/work/_temp/notebook-preservation10-3cf412b02909-48980703567-1/packages",
+            "--disable-automatic-resolution",
+            "--skip-update",
+            "--build-tests"
+          ]
+        }
+      ],
+      "observedGrowth": {
+        "at": "2026-12-12T13:43:47.082790+00:00",
+        "allocatedOwnedBytes": 973893632,
+        "allowedOwnedBytes": 2684354560,
+        "peakGrowthMeasured": false,
+        "includesFreshDependencyCache": true
+      },
+      "capacityBudget": {
+        "coordinatedAtEpoch": 1797082653.669173,
+        "ownIncrementalBytes": 1207959552,
+        "ownTransientBytes": 402653184,
+        "freshDependencyFetchBytes": 1073741824,
+        "operatingSystemMarginBytes": 4294967296,
+        "ordinaryMarginBytes": 536870912,
+        "peerRemainingBytes": 0,
+        "workRAMBytes": 2147483648,
+        "osRAMMarginBytes": 536870912,
+        "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+        "swiftJobs": 1,
+        "RAMPolicyBasis": "Disposable unique GitHub VM: unchanged 2 GiB work allowance plus 512 MiB additional reserve; no lower measured footprint or hard cap claim",
+        "cacheState": "fresh, empty, no warm claim",
+        "dependencyBudgetBasis": "Additional 1 GiB reserved for fresh four-pin mirrors/checkouts; budget, not a measured peak",
+        "standardUniqueVM": true,
+        "phase": "build"
+      },
+      "testCountPassed": null,
+      "endedAt": "2026-12-12T13:43:47.120898+00:00",
+      "physicalStatus": null
+    },
+    "Documentation/Validation/Preservation10-20261212/Run-48980703567/PHYSICAL-CLOSURE.json": {
+      "sha256": "f7d82573b0081d70df428b1406d08651f801906bb8ee1f6845ae7a040479ae31",
+      "outcome": null,
+      "status": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+      "sourceSHA": null,
+      "sourceFileCount": null,
+      "commands": [],
+      "observedGrowth": null,
+      "capacityBudget": null,
+      "testCountPassed": null,
+      "endedAt": "2026-12-12T13:44:11.704129+00:00",
+      "physicalStatus": true
+    },
+    "Documentation/Validation/Preservation10-20261212/Run-48980703567/RESULT.json": {
+      "sha256": "f72b8981a637bf5be0de37251960ab7c244d197023b09fe9ca235a59e427e30a",
+      "outcome": "PASSED",
+      "status": null,
+      "sourceSHA": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+      "sourceFileCount": 425,
+      "commands": [
+        {
+          "exitCode": 0,
+          "seconds": 5.058405624999978,
+          "command": [
+            "/usr/bin/swift",
+            "test",
+            "--jobs",
+            "1",
+            "--package-path",
+            "/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit",
+            "--scratch-path",
+            "/Users/runner/work/_temp/notebook-preservation10-3cf412b02909-48980703567-1/derived",
+            "--cache-path",
+            "/Users/runner/work/_temp/notebook-preservation10-3cf412b02909-48980703567-1/packages",
+            "--disable-automatic-resolution",
+            "--skip-update",
+            "list",
+            "--skip-build"
+          ]
+        },
+        {
+          "exitCode": 0,
+          "seconds": 10.019078375000163,
+          "command": [
+            "/usr/bin/swift",
+            "test",
+            "--jobs",
+            "1",
+            "--package-path",
+            "/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookKit",
+            "--scratch-path",
+            "/Users/runner/work/_temp/notebook-preservation10-3cf412b02909-48980703567-1/derived",
+            "--cache-path",
+            "/Users/runner/work/_temp/notebook-preservation10-3cf412b02909-48980703567-1/packages",
+            "--disable-automatic-resolution",
+            "--skip-update",
+            "--skip-build",
+            "--filter",
+            "NotebookEmbeddedContentTransitionTests"
+          ]
+        }
+      ],
+      "observedGrowth": {
+        "at": "2026-12-12T13:44:06.930305+00:00",
+        "allocatedOwnedBytes": 974127104,
+        "allowedOwnedBytes": 2952790016,
+        "peakGrowthMeasured": false,
+        "includesFreshDependencyCache": true
+      },
+      "capacityBudget": {
+        "coordinatedAtEpoch": 1797083028.605705,
+        "ownIncrementalBytes": 134217728,
+        "ownTransientBytes": 134217728,
+        "freshDependencyFetchBytes": 0,
+        "operatingSystemMarginBytes": 4294967296,
+        "ordinaryMarginBytes": 536870912,
+        "peerRemainingBytes": 0,
+        "workRAMBytes": 2147483648,
+        "osRAMMarginBytes": 536870912,
+        "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+        "swiftJobs": 1,
+        "RAMPolicyBasis": "Disposable unique GitHub VM: unchanged 2 GiB work allowance plus 512 MiB additional reserve; no lower measured footprint or hard cap claim",
+        "cacheState": "this run's authenticated build",
+        "dependencyBudgetBasis": "Additional 1 GiB reserved for fresh four-pin mirrors/checkouts; budget, not a measured peak",
+        "standardUniqueVM": true,
+        "phase": "test"
+      },
+      "testCountPassed": 10,
+      "endedAt": "2026-12-12T13:44:06.965338+00:00",
+      "physicalStatus": null
+    }
+  },
+  "plannedBranch": "test/notebook-editor-sdk-release141-ci-20261212-5d1c1ec6",
+  "publicationMethod": "Connected GitHub data API; unreferenced direct-source commit before review and trigger",
+  "sourceAndTestsMutated": false,
+  "syntaxExecution": "NOT_RUN: GCP disconnected; no local execution available",
+  "currentMac1": 0,
+  "currentMac2": 0,
+  "currentCI": 0,
+  "limitations": [
+    "141 is the authenticated existing method declaration set; original actual discovery and case reconciliation are mandatory.",
+    "Native21 UnifiedDocuments is a distinct package and is excluded.",
+    "No current composition/native result is inferred from old accepted receipts.",
+    "Original 300-second test limit and all original resource/closure controls are unchanged.",
+    "All 105 base test/support entries are preserved; their broader unrelated test cohorts are not rerun."
+  ],
+  "originalCohortOverlap": {
+    "native21": {
+      "originalCount": 21,
+      "currentSelectedIdentities": 0,
+      "originalSource": "74a7d49cec5f31a6f19c5738fa394a790b7f28b6",
+      "rawResultSHA256": "a10d90e277ba5435df72b8a5b3760b28720a44bdf166e7b380e8ad9354de6b68",
+      "rawOutcome": "FAIL",
+      "qualification": "Actual21 native cases PASS and nativecommand exit0. Raw wrapper FAIL preserved; overbroad diagnostic text classifier matched AppKit naturallanguaged warning. Original reconciliation51cd accepted; no test rerun."
+    },
+    "native31": {
+      "originalCount": 31,
+      "currentSelectedIdentities": 31,
+      "originalSource": "4c71add73b4da76477b59b8d1b276cce346b3e60",
+      "rawResultSHA256": "660ed517401ba13e8efd96a27ad11d8e8e3564d63d04957d560f80e61c56db01",
+      "rawOutcome": "PASSED",
+      "qualification": null
+    },
+    "native7": {
+      "originalCount": 7,
+      "currentSelectedIdentities": 7,
+      "originalSource": "1d7b2d517f8972a8ee4a9afe1b22c785102d840b",
+      "rawResultSHA256": "668643df75ab307349d1ee83b56ff77e4d912747cc41cb62bd43e3b2770be517",
+      "rawOutcome": "PASSED",
+      "qualification": null
+    },
+    "native24": {
+      "originalCount": 24,
+      "currentSelectedIdentities": 24,
+      "originalSource": "aaedca7efa0bf908dd0b9de62a10316e9d863ba5",
+      "rawResultSHA256": "08fa8fba3ebe575e67fa465fb97f734bbefa508c12595aa4a9e5ca615a04ba06",
+      "rawOutcome": "PASSED",
+      "qualification": null
+    },
+    "native10": {
+      "originalCount": 10,
+      "currentSelectedIdentities": 10,
+      "originalSource": "e268a938424ad64960ef159407f1ddba854a2a58",
+      "rawResultSHA256": "c3b508b3830c4e4eaad823abaf6d01463c8737448a61ca3219b133b888dd08a4",
+      "rawOutcome": "FAILED",
+      "qualification": "Actual10 cases PASS; raw FAILED final Git metadata postcheck retained. Exact1019dependencyfiles/modes/pins and436source recovered with4 own stale-alternate metadata repairs only; no code/pin changes or native rerun."
+    },
+    "UIKit2": {
+      "originalCount": 2,
+      "currentSelectedIdentities": 0,
+      "originalSource": "154bdf102ab878ee8d76ac4b405a958143fb06df",
+      "rawResultSHA256": "09268129cf111b45c0a3389c8fd867aae54084a339691d08b02f8700815f6121",
+      "rawOutcome": "NATIVE2_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE",
+      "qualification": null
+    }
+  },
+  "candidate": {
+    "sha": "09b2eb34f43285f54355be641c5dc0d54cd58767",
+    "parent": "3130f9acb75985f906a9e5a495938e96f7527c5c",
+    "tree": "6149c31f8bf1a793d7eaecff553e0da35aa5e2cc",
+    "files": [
+      {
+        "path": ".github/workflows/notebook-editor-sdk-release141.yml",
+        "status": "added",
+        "gitBlob": "43b5c8c134b3b805600be4c4a0b2eaecf247b467"
+      },
+      {
+        "path": "Tools/Validation/editor-sdk-release141/README.md",
+        "status": "added",
+        "gitBlob": "0df91f670ab77f2393caa48404cca939b735ab4e"
+      },
+      {
+        "path": "Tools/Validation/editor-sdk-release141/build_only.py",
+        "status": "added",
+        "gitBlob": "e7711555fafa5ebe2a494cc402bbe22ee25ea6c8"
+      },
+      {
+        "path": "Tools/Validation/editor-sdk-release141/ci_support.py",
+        "status": "added",
+        "gitBlob": "7a2206f2ad9b3f87aec48da14392028d002fe41e"
+      },
+      {
+        "path": "Tools/Validation/editor-sdk-release141/coordinator.py",
+        "status": "added",
+        "gitBlob": "ab22db6d041de6f40abf36872c65252df5c5a687"
+      },
+      {
+        "path": "Tools/Validation/editor-sdk-release141/manifest.json",
+        "status": "added",
+        "gitBlob": "f8f99e0b11a23d3ed9b88969bf8889aff1ab630d"
+      },
+      {
+        "path": "Tools/Validation/editor-sdk-release141/submit_gui_job.py",
+        "status": "added",
+        "gitBlob": "650b8330043e2835b1d0a73a8a710bb9582eb2bf"
+      },
+      {
+        "path": "Tools/Validation/editor-sdk-release141/test_only.py",
+        "status": "added",
+        "gitBlob": "8d421650e02b9904d063f85d357f140285d001bd"
+      }
+    ],
+    "at": "2026-12-12T19:48:54.193Z"
+  },
+  "adaptationSHA256": "f4c2213f594430cc165795dd94e2e4342e52a3d173411cc9e2df6bec7809cc75",
+  "adaptationBytes": 14189,
+  "exactNamesSHA256": "bb5a1bee2895ed7ffdeaebf22861b406a531f6a26d0fb06a1aeea2b0c4a8478b",
+  "initialDedup": {
+    "exactObservationTimestamp": null,
+    "observedBeforeCandidateReadbackAt": "2026-12-12T19:48:54.193Z",
+    "exactTriggerMatchingRefs": [],
+    "sourceCommitPushRuns": [],
+    "finalImmediateCheckRequired": true,
+    "timeQualification": "The read results are retained in call order; no exact earlier timestamp is asserted."
+  },
+  "instructionFiles": {
+    "AGENTS.md": "317aac7398a2ef77a0a1fb58444ad0fe6c34fd57a689a6a5cdacbff16a096723",
+    "CLAUDE.md": "8f2b2ec2ba4922c72543fd3aa8d61dd349bae23af03d1f1b8bf51fd07c85b7a0",
+    "CONTRIBUTING.md": "4f01cae09fb6b743a1572f6ac636f4c173fabb329f7e34de0bef9623cda27604",
+    "agent.md": "c8425604de05b8888b2a19653063c20c3594459a545739e776f37add8a516249"
+  }
+}

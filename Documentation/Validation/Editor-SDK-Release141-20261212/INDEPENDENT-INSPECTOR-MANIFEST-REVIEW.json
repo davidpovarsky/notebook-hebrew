@@ -1,0 +1,32 @@
+{
+  "scope": "Independent manifest and selector review only; no controller or resource review",
+  "candidate": "09b2eb34f43285f54355be641c5dc0d54cd58767",
+  "parent": "3130f9acb75985f906a9e5a495938e96f7527c5c",
+  "manifestPath": "Tools/Validation/editor-sdk-release141/manifest.json",
+  "manifestSHA256": "504fab9126ab16abef2084ec3fa12a23a5b6a4d8ae441b76ff093e8b74dc842b",
+  "status": "SOURCE_CLEAR",
+  "source": {
+    "roots": [
+      "Packages/NotebookKit",
+      "Packages/NotesSyncKit"
+    ],
+    "files": 423,
+    "bytes": 8806048,
+    "allFileGitBlobsModesBytesSHA256EqualIndependent3130Manifest": true
+  },
+  "selectors": {
+    "classes": 14,
+    "uniqueMethods": 141,
+    "actualMethodDeclarationsExact": true,
+    "all14BlobsEqual3cf": true,
+    "originalInheritedTestAndSupportEntries": 105,
+    "allInheritedEntriesEqual9a": true
+  },
+  "executed": false,
+  "macCalls": 0,
+  "ciCalls": 0,
+  "notes": [
+    "The source includes only original NotebookKit and NotesSyncKit; this is not full-App, Hanlin mounted UI, native21, or shared/external authority acceptance.",
+    "Controller and resource review remain with Root; actual discovery and native pass remain unrun at this review."
+  ]
+}

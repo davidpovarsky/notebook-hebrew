@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "status": "CURRENT_KIT141_PASSED_AND_PHYSICALLY_CLOSED",
+  "at": "2026-12-12T20:07:07.254Z",
+  "source": "3130f9acb75985f906a9e5a495938e96f7527c5c",
+  "ci": "09b2eb34f43285f54355be641c5dc0d54cd58767",
+  "passed": 141,
+  "failed": 0,
+  "skipped": 0,
+  "extra": 0,
+  "sourceFiles": 423,
+  "cleanPins": [
+    {
+      "name": "SwiftMath",
+      "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "status": ""
+    },
+    {
+      "name": "SwiftSoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "status": ""
+    },
+    {
+      "name": "beautiful-mermaid-swift",
+      "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "status": ""
+    },
+    {
+      "name": "elk-swift",
+      "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "status": ""
+    }
+  ],
+  "classCounts": {
+    "NotebookKitTests.EditorSDKAuthorityRetirementTests": 8,
+    "NotebookKitTests.EditorSDKCheckpointTests": 25,
+    "NotebookKitTests.EditorSDKDraftLifecycleTests": 6,
+    "NotebookKitTests.EditorSDKHostIdentityTests": 6,
+    "NotebookKitTests.EditorSDKPresentationRetirementTests": 10,
+    "NotebookKitTests.EditorSDKTests": 17,
+    "NotebookKitTests.NotebookEmbeddedContentCloseTests": 11,
+    "NotebookKitTests.NotebookEmbeddedContentDuplicateTests": 3,
+    "NotebookKitTests.NotebookEmbeddedContentLifecycleTests": 14,
+    "NotebookKitTests.NotebookEmbeddedContentPayloadFormatTests": 6,
+    "NotebookKitTests.NotebookEmbeddedContentPendingInputTests": 1,
+    "NotebookKitTests.NotebookEmbeddedContentStagingTests": 10,
+    "NotebookKitTests.NotebookEmbeddedContentTests": 14,
+    "NotebookKitTests.NotebookEmbeddedContentTransitionTests": 10
+  },
+  "closure": "2026-12-12T20:04:28.908495+00:00",
+  "providerCompletedAt": "2026-12-12T20:04:43Z",
+  "allocation": 0,
+  "ciTree": "6149c31f8bf1a793d7eaecff553e0da35aa5e2cc",
+  "sourceParent": "9a493e64835e64425c8b07375e7a237127692d5b",
+  "runId": 49018875663,
+  "jobId": 150775444761,
+  "runURL": "https://github.com/davidpovarsky/notebook-hebrew/actions/runs/49018875663",
+  "runAttempt": 1,
+  "providerStatus": "completed",
+  "providerConclusion": "success",
+  "sourceBytes": 8806048,
+  "manifestSHA256": "504fab9126ab16abef2084ec3fa12a23a5b6a4d8ae441b76ff093e8b74dc842b",
+  "expectedTests": 141,
+  "buildSeconds": 581.778356625,
+  "discoverySeconds": 6.982208083000046,
+  "nativeSeconds": 30.102394125000046,
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "buildResultSHA256": "89969b1d626b9faab6a4c00a071bc3d70731acd6b6891f53399c06d362b2d237",
+  "resultSHA256": "2d45866becfba1140ff3f3c861f13bf9630364478976cd71da35ba0a579fcb8b",
+  "coordinatorResultSHA256": "7a26f7a701056860159fa9b33e756ba3bd600fc580b469dfa8f8c9577142897c",
+  "physicalClosureSHA256": "7557a44ea2217895dd6ed7f6288c10353f2aa79a89938f52df41e707b03e9b20",
+  "rawJobLogSHA256": "57b9c6fccca777179b33ce5abc19deb092574d3c50335be372c41a86823933e6",
+  "rawJobLogBytes": 523412,
+  "originalGroups": 38,
+  "allActualCasesIndependentlyReconciledWithLog": true,
+  "allSourcePostchecksClear": true,
+  "originalLocalLockReturned": true,
+  "twoEmptyProcessSamples": true,
+  "bothGUILabelsAbsent": true,
+  "cleanupSignals": [],
+  "buildObservedAllocation": {
+    "at": "2026-12-12T20:03:36.034533+00:00",
+    "allocatedOwnedBytes": 980103168,
+    "allowedOwnedBytes": 2684354560,
+    "peakGrowthMeasured": false,
+    "includesFreshDependencyCache": true
+  },
+  "testObservedAllocation": {
+    "at": "2026-12-12T20:04:22.624123+00:00",
+    "allocatedOwnedBytes": 980393984,
+    "allowedOwnedBytes": 2952790016,
+    "peakGrowthMeasured": false,
+    "includesFreshDependencyCache": true
+  },
+  "compiledTestExecutable": [
+    {
+      "path": "/Users/runner/work/_temp/notebook-editor-sdk-release141-3130f9acb759-49018875663-1/derived/out/Products/Debug/NotebookKitTests.xctest/Contents/MacOS/NotebookKitTests",
+      "sha256": "dbc13fd232ff92574649818696ecc972202fa1dbc197ace33c7c8ee60e5f3062",
+      "bytes": 74313504
+    }
+  ],
+  "limitations": [
+    "Observed allocated disk is not a measured process/RAM or disk peak.",
+    "Scope is the 14 original NotebookKit classes on current composition3130; no whole-App, UIKit, gallery XCUI, native59, UnifiedDocuments21 or release acceptance is implied.",
+    "No unrelated accepted Sidebar cohort was rerun.",
+    "No automatic retry or second dispatch occurred."
+  ]
+}
