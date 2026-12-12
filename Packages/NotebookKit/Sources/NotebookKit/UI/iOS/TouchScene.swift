@@ -6,16 +6,21 @@ import UIKit
 /// has to show this scene.
 public struct NotebookScene: Scene {
     private let workspaceExtensions: [NotebookWorkspaceExtension]
+    private let settingsContributions: [NotebookSettingsContribution]
     @State private var workspace = Workspace.shared
 
-    public init(workspaceExtension: NotebookWorkspaceExtension? = nil) {
-        self.init(workspaceExtensions: workspaceExtension.map { [$0] } ?? [])
+    public init(workspaceExtension: NotebookWorkspaceExtension? = nil,
+                settingsContributions: [NotebookSettingsContribution] = []) {
+        self.init(workspaceExtensions: workspaceExtension.map { [$0] } ?? [],
+                  settingsContributions: settingsContributions)
     }
 
     /// Existing native actions and surfaces, in a stable caller-defined order.
     /// Each chosen action captures its own selection only when it is invoked.
-    public init(workspaceExtensions: [NotebookWorkspaceExtension]) {
+    public init(workspaceExtensions: [NotebookWorkspaceExtension],
+                settingsContributions: [NotebookSettingsContribution] = []) {
         self.workspaceExtensions = workspaceExtensions
+        self.settingsContributions = settingsContributions
         // Before a tap on a reminder's notification, which can be what started the app, reaches it.
         ReminderNotifications.activate()
         // Before the first frame, which would otherwise show the welcome screen until the locations are read.
@@ -26,6 +31,7 @@ public struct NotebookScene: Scene {
         WindowGroup {
             TouchRootView(workspace: workspace)
                 .modifier(NotebookWorkspaceExtensionModifier(hosts: workspaceExtensions, workspace: workspace))
+                .environment(\.notebookSettingsContributions, settingsContributions)
                 .onAppear {
                     #if DEBUG
                     DebugRemote.startIfRequested(workspace: workspace)
@@ -408,6 +414,7 @@ struct TouchSettings: View {
                 } header: {
                     Text(String(localized: "Sync", bundle: .module))
                 }
+                NotebookSettingsContributionRows()
                 TodosSetting()
                 Section {
                     Picker(selection: Bindable(NotebookSettings.shared).newNoteKind) {
