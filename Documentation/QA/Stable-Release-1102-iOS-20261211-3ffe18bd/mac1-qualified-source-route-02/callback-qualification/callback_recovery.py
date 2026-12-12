@@ -7,7 +7,7 @@ assert len(sys.argv) == 2 and sys.argv[1] in ("bft", "native")
 mode = sys.argv[1]
 stage = Path(__file__).parent
 prepared_path = stage / "PLAN.callbacks.prepared.json"
-prepared_sha = "0035a3ddead55610b1177632909e29e717ffd7e2eaf6bbf6f3fb9ddea51c1238"
+prepared_sha = "bf7b9911bd33aae563add6565ccfabb7b1b45d0f039080e7c52868326b5f0360"
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert sha(prepared_path) == prepared_sha
 prepared = json.loads(prepared_path.read_text())
