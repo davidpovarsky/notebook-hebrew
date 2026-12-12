@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "status": "TESTS_PASSED_PHYSICAL_HANDOFF_PENDING",
+  "nativeStatus": "PASSED",
+  "phase": "submit-test",
+  "startedAt": "2026-12-12T13:02:08.074248+00:00",
+  "sourceSHA": "731a1eea3def9d20bca9369ebf9dfaa7bcbd8036",
+  "commands": [
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/native16/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-native16-731a1eea3def-48977358370-1",
+        "build"
+      ],
+      "log": "submit-build.log",
+      "exitCode": 0,
+      "seconds": 0.2613481669999942,
+      "sha256": "a20ec145ba36eb03d14f567927e2f5bd2f6c7de7b4ef1e88159e04e040ae990c",
+      "pid": 1857,
+      "processGroup": 1857,
+      "error": null
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/native16/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-native16-731a1eea3def-48977358370-1",
+        "test"
+      ],
+      "log": "submit-test.log",
+      "exitCode": 0,
+      "seconds": 0.1937168339999289,
+      "sha256": "2181809ce226fb1ece0587fa6bc2bbe36ddc78c93e476b0fa50baf47faf9fed2",
+      "pid": 17343,
+      "processGroup": 17343,
+      "error": null
+    }
+  ],
+  "build": {
+    "receipt": "BUILD-RESULT.json",
+    "sha256": "11ea7eab32062e4af20608f0ac03dbe055a2270e186ad1d5d7efae87a1d8b32e",
+    "outcome": "BUILD_PASSED_TESTS_NOT_RUN",
+    "guiTerminal": {
+      "present": true,
+      "target": "gui/501/com.notebook.qa.native16.s731a1eea3def-48977358370-1-build",
+      "pid": null,
+      "lastExitCode": 0
+    },
+    "absenceSamples": [
+      {
+        "sample": 1,
+        "at": "2026-12-12T13:09:23.813557+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-12T13:09:24.901131+00:00",
+        "matched": []
+      }
+    ],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.native16.s731a1eea3def-48977358370-1-build",
+        "absent": true,
+        "at": "2026-12-12T13:09:24.921506+00:00"
+      }
+    ]
+  },
+  "test": {
+    "receipt": "RESULT.json",
+    "sha256": "74e9b6d3dde298c453837e866ca749b3485db9a8ba411def9da93996eabbc4b1",
+    "outcome": "PASSED",
+    "guiTerminal": {
+      "present": true,
+      "target": "gui/501/com.notebook.qa.native16.s731a1eea3def-48977358370-1-test",
+      "pid": null,
+      "lastExitCode": 0
+    },
+    "absenceSamples": [
+      {
+        "sample": 1,
+        "at": "2026-12-12T13:09:36.176484+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-12T13:09:37.247196+00:00",
+        "matched": []
+      }
+    ],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.native16.s731a1eea3def-48977358370-1-build",
+        "absent": true,
+        "at": "2026-12-12T13:09:37.258153+00:00"
+      },
+      {
+        "phase": "test",
+        "label": "com.notebook.qa.native16.s731a1eea3def-48977358370-1-test",
+        "absent": true,
+        "at": "2026-12-12T13:09:37.273500+00:00"
+      }
+    ]
+  },
+  "cleanupSignals": [],
+  "guiClosure": [
+    {
+      "phase": "build",
+      "label": "com.notebook.qa.native16.s731a1eea3def-48977358370-1-build",
+      "absent": true,
+      "at": "2026-12-12T13:09:37.313912+00:00"
+    },
+    {
+      "phase": "test",
+      "label": "com.notebook.qa.native16.s731a1eea3def-48977358370-1-test",
+      "absent": true,
+      "at": "2026-12-12T13:09:37.322423+00:00"
+    }
+  ],
+  "ownedPhaseAbsenceSamples": [
+    {
+      "sample": 1,
+      "at": "2026-12-12T13:09:37.351464+00:00",
+      "matched": []
+    },
+    {
+      "sample": 2,
+      "at": "2026-12-12T13:09:38.512570+00:00",
+      "matched": []
+    }
+  ],
+  "endedAt": "2026-12-12T13:09:38.512612+00:00",
+  "coordinatorExitMustBeObservedByFollowingStep": true
+}
