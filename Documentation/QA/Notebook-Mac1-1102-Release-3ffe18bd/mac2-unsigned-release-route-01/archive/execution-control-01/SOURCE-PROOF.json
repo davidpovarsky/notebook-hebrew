@@ -56,11 +56,11 @@
   "controls": {
     "ADMISSION.archive.example.json": {
       "bytes": 892,
-      "sha256": "f8a77527e6e0e81b76c81961f52f8c9616f9e0cd5c58ce9b99107461bae73ae0"
+      "sha256": "45c3dcf11c7476bebb5abaa3d998cbdb7fb03ce30d596e051a159cbfe7b4a9a6"
     },
     "ADMISSION.stage.example.json": {
       "bytes": 837,
-      "sha256": "319c82f54be3593338bcb8f4b664e4de1f3e911d1c69b523a16f1ba7dc26e132"
+      "sha256": "4fe2046fdefb9a764f25a61f511293bb3bf629caa74bd5cfaf624c060573ad84"
     },
     "ARCHIVE-ENTRY.template.py": {
       "bytes": 3074,
@@ -68,31 +68,39 @@
     },
     "EXECUTION-BINDING.json": {
       "bytes": 15659,
-      "sha256": "229a83eb465ef90a8792bea06afd5e39205bd8333721b8482584424aa04fc31d"
+      "sha256": "dee1c6cef4bb4e3e0eec73b9212b779fb9943cbb363ee320b6a938d34e07c094"
+    },
+    "EXTERNAL-READ-NATURAL-EXIT.diff": {
+      "bytes": 2634,
+      "sha256": "5c5e7a5a50bd4d290c4a37642fa8bb9e7259ee4d12f520ff5e355e0e7a29f92f"
+    },
+    "EXTERNAL-READ-NATURAL-EXIT.inverse.diff": {
+      "bytes": 2634,
+      "sha256": "4de067da60830fd8014d8da22b31ff9a826324482e96a6e536c0359bf89bf780"
     },
     "FILE-STAGE-ENTRY.template.py": {
       "bytes": 7343,
       "sha256": "6f60498566aa7cfe23912f76e0e0183da15e976e9eebe6e4f6abe5b92d40f58e"
     },
     "PERSISTED-ROUTE.diff": {
-      "bytes": 66278,
-      "sha256": "78ba965dbd7b47702d98cec22f4ca07319f89b7805dc2ad79ac4f888994528d2"
+      "bytes": 66542,
+      "sha256": "4e8fdefbc3a01db0321e6007374255f893c63e416b543577a6db0bb747736304"
     },
     "PERSISTED-ROUTE.inverse.diff": {
-      "bytes": 66278,
-      "sha256": "1f66bd083294adaccbb007ba566ae085280363c45d26fab5b59fdf8af5a2f00e"
+      "bytes": 66542,
+      "sha256": "14925f10ddb8fa5bbc78f93ca4c9ba9b585b2bd1df97901f84704d331290ab4b"
     },
     "PHYSICAL-ARCHIVE.template.py": {
       "bytes": 6945,
       "sha256": "e38dd3cac443e46ffd1285285dd84cd2e441e5b066ef9c965f2c49d1785dc28a"
     },
     "RUN-ARCHIVE.prepared.py": {
-      "bytes": 11078,
-      "sha256": "4cf72eb14df7bc877d454ba74b7a36e7cf7c5662aced029419af0bd09d671285"
+      "bytes": 11210,
+      "sha256": "fd729de7dc8916a00acfc020490ba6be35c037079d14e5c029a7dbb605029712"
     },
     "RUN-FILE-STAGE.prepared.py": {
-      "bytes": 11076,
-      "sha256": "b23c5dbed655adaf4576e0b4bf6098ed6c9b99c5997f3d1549b431c07abab94b"
+      "bytes": 11208,
+      "sha256": "8481383f4169c67aabd9e2fea8b14ee1a23075e122e51e3a5750418cfcf0e28a"
     }
   },
   "failureRules": [
@@ -103,6 +111,16 @@
     "No FULL may be reported after the original absolute deadline; a late or incomplete case remains a handoff. The original6242 supervisory grace is preserved without reclassifying it as a longer admission."
   ],
   "historicalOneOffExternalExecutableRecovered": false,
+  "naturalExitCorrection": {
+    "changedExecutableLines": 2,
+    "exactByteInverseToPriorOperators": true,
+    "forwardSHA256": "5c5e7a5a50bd4d290c4a37642fa8bb9e7259ee4d12f520ff5e355e0e7a29f92f",
+    "inverseSHA256": "4de067da60830fd8014d8da22b31ff9a826324482e96a6e536c0359bf89bf780",
+    "physicalTemplateUnchanged": true,
+    "priorSourceOnlyCommit": "c65c267c2e56c58824900a4cffe9bab00c6d2f01",
+    "runtimeCalls": 0,
+    "scope": "Require actual external physical SSH natural exit0 and absence of HANDOFF/error in both identical aggregate FULL predicates."
+  },
   "newOrchestrationExplicit": true,
   "originalReferences": [
     {
