@@ -1,0 +1,41 @@
+--- retained-native-template
++++ current24-sdk-native
+@@ -2,7 +2,7 @@
+ START=time.monotonic();WHOLE=1200;G=1024**3
+ sys.dont_write_bytecode=True
+ ROOT=pathlib.Path('/Users/m1/builds/notebook-inline-authoring14-5d1c1ec6')
+-SOURCE_STAGE_SHA256='PENDING_ACTUAL_CURRENT24_STAGE'
++SOURCE_STAGE_SHA256='0fd8c159caf4352ab3bacb7482b37537895fa1c40c3c269c920cccae7e9cf242'
+ BUILD_RECEIPT_SHA256='PENDING_ACTUAL_ORIGINAL24_BFT'
+ BUILD_FULL_SHA256='PENDING_ACTUAL_ORIGINAL24_BFT_FULL'
+ PEER_RAM_BYTES=0;PEER_NEW_BYTES=0;PEER_EVIDENCE='PENDING_CURRENT_ACTUAL_OWNER_JOIN'
+@@ -12,15 +12,15 @@
+ assert len(sys.argv)==2
+ BUILD=ROOT/sys.argv[1]
+ assert BUILD.parent==ROOT and BUILD.name=='original-consumer24-bft-01'
+-STAGE=ROOT/'source-stage-24-01'
++STAGE=ROOT/'source-stage-24-sdk-02'
+ HANLIN=ROOT/'raw-hanlin'
+ ENV=dict(os.environ,DEVELOPER_DIR='/Applications/Xcode_27.2.app/Contents/Developer',SWIFTPM_MIRROR_CONFIG=str(ROOT/'inputs/ORIGINAL-C11-mirrors.json'),GIT_TERMINAL_PROMPT='0',GIT_OPTIONAL_LOCKS='0',GIT_NO_LAZY_FETCH='1',PYTHONDONTWRITEBYTECODE='1',NOTEBOOK_HANLIN_BRIDGE_PACKAGE=str(HANLIN/'Packages/HanlinMiniAppsBridge'),NOTEBOOK_HANLIN_PRESENTATION_PACKAGE=str(HANLIN/'Packages/HanlinPresentationSDK'))
+ ENV.pop('NOTEBOOK_HANLIN_SDK_ROOT',None)
+ TARGET='NotebookInlineMiniAppsNativeTests'
+-SOURCE='PENDING_CURRENT24_SOURCE_COMMIT'
++SOURCE='3f40f87e034e00e6b7c55dfb475e82c1a5164602'
+ assert len(SOURCE)==40
+ LOCK=SRC/'Verification/NotebookInlineMiniAppsNativeHost/NotebookInlineMiniAppsNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved'
+-manifest=json.loads((ROOT/'inputs/SOURCE-TRANSPORT-CURRENT24.json').read_text())
++manifest=json.loads((ROOT/'inputs/SOURCE-TRANSPORT-CURRENT24-SDK.json').read_text())
+ phases=[];owned=None
+ def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+@@ -55,8 +55,9 @@
+     return record
+ assert os.getuid()==501 and not any((EV/name).exists() for name in ['ENTRY.json','RUN.json','RESULT.json'])
+ assert sha(STAGE/'RESULT.json')==SOURCE_STAGE_SHA256
++assert sha(STAGE/'PHYSICAL-CLOSURE.json')=='9849ff49cab7cafe3b685d967edd10fb43a1d53de406e2040cf716622fc8adde'
+ stage=json.loads((STAGE/'RESULT.json').read_text())
+-assert sha(ROOT/'inputs/SOURCE-TRANSPORT-CURRENT24.json')==stage['sourceManifestSHA256']
++assert sha(ROOT/'inputs/SOURCE-TRANSPORT-CURRENT24-SDK.json')==stage['sourceManifestSHA256']
+ assert sha(ROOT/'inputs/ORIGINAL-C11-mirrors.json')=='64864bce5bcd076c0381997c46048b550c0e39df5bda2077021eae03d5ee9596'
+ for name,digest in stage['generated'].items():assert sha(SRC/name)==digest,name
+ assert sha(BUILD/'RESULT-BUILD.json')==BUILD_RECEIPT_SHA256 and sha(BUILD/'PHYSICAL-CLOSURE.json')==BUILD_FULL_SHA256

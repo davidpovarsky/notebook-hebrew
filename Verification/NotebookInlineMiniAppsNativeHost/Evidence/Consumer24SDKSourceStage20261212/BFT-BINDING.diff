@@ -1,0 +1,118 @@
+--- retained-bft-template
++++ current24-sdk-bft
+@@ -3,16 +3,16 @@
+ sys.dont_write_bytecode=True
+ ROOT=pathlib.Path('/Users/m1/builds/notebook-inline-authoring14-5d1c1ec6')
+ SRC=ROOT/'source'
+-EV=ROOT/'original-consumer19-bft-01'
+-STAGE=ROOT/'source-stage-19-01'
++EV=ROOT/'original-consumer24-bft-01'
++STAGE=ROOT/'source-stage-24-sdk-02'
+ HANLIN=ROOT/'raw-hanlin'
+-STAGE_RESULT_SHA256='PENDING_ACTUAL_SOURCE_STAGE_RESULT'
+-STAGE_FULL_SHA256='PENDING_ACTUAL_SOURCE_STAGE_FULL'
++STAGE_RESULT_SHA256='0fd8c159caf4352ab3bacb7482b37537895fa1c40c3c269c920cccae7e9cf242'
++STAGE_FULL_SHA256='9849ff49cab7cafe3b685d967edd10fb43a1d53de406e2040cf716622fc8adde'
+ PEER_RAM_BYTES=0;PEER_NEW_BYTES=0
+ PEER_EVIDENCE='PENDING_CURRENT_OWNER_FULL_AND_ADMISSION'
+ assert len(STAGE_RESULT_SHA256)==len(STAGE_FULL_SHA256)==64 and not PEER_EVIDENCE.startswith('PENDING'), 'Source-only binding; actual source stage and current ownership must be pinned before execution'
+ INPUT=ROOT/'inputs'
+-SOURCE_SHA='7fce2d093d0596d3c016c7aeaecb40bc642e7717'
++SOURCE_SHA='3f40f87e034e00e6b7c55dfb475e82c1a5164602'
+ ENV=dict(os.environ,DEVELOPER_DIR='/Applications/Xcode_27.2.app/Contents/Developer',SWIFTPM_MIRROR_CONFIG=str(INPUT/'ORIGINAL-C11-mirrors.json'),GIT_TERMINAL_PROMPT='0',GIT_OPTIONAL_LOCKS='0',GIT_NO_LAZY_FETCH='1',PYTHONDONTWRITEBYTECODE='1',NOTEBOOK_HANLIN_BRIDGE_PACKAGE=str(HANLIN/'Packages/HanlinMiniAppsBridge'),NOTEBOOK_HANLIN_PRESENTATION_PACKAGE=str(HANLIN/'Packages/HanlinPresentationSDK'))
+ ENV.pop('NOTEBOOK_HANLIN_SDK_ROOT',None)
+ PROJECT=SRC/'Verification/NotebookInlineMiniAppsNativeHost/NotebookInlineMiniAppsNativeHost.xcodeproj'
+@@ -21,7 +21,7 @@
+ TARGET='NotebookInlineMiniAppsNativeTests'
+ DERIVED=pathlib.Path('/Users/m1/caches/managed/derived/7e3100386b0b6a5ab5de8a98')
+ SOURCES=pathlib.Path('/Users/m1/caches/managed/sources/7e3100386b0b6a5ab5de8a98')
+-manifest=json.loads((INPUT/'SOURCE-TRANSPORT-7FCE.json').read_text())
++manifest=json.loads((INPUT/'SOURCE-TRANSPORT-CURRENT24-SDK.json').read_text())
+ phases=[]
+ def utc(): return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def sha(p): return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+@@ -62,38 +62,39 @@
+     return ['/usr/bin/xcodebuild','-derivedDataPath',plan['derived'],'-clonedSourcePackagesDirPath',plan['sources'],'-packageCachePath',plan['packages']]
+ assert os.getuid()==501 and not EV.exists()
+ assert sha(STAGE/'RESULT.json')==STAGE_RESULT_SHA256 and sha(STAGE/'PHYSICAL-CLOSURE.json')==STAGE_FULL_SHA256
+-assert sha(INPUT/'SOURCE-TRANSPORT-7FCE.json')=='1a8a7807f3b4d400138061a7b6d310f2d82e9c95dc9b36c512ddc8e8f12080f7'
++assert sha(INPUT/'SOURCE-TRANSPORT-CURRENT24-SDK.json')=='7bb29518cdc5a9269e5d4bbe70da14bbbbaaba4920ebadc14678b05b2e939cb7'
+ assert sha(INPUT/'ORIGINAL-C11-BFT.py')=='9b8aaaa0b9d78eb63ff2660c3c3e79f7583863ac1256a7a37f0f94ecf11ffea7'
+ assert sha(INPUT/'ORIGINAL-C11-mirrors.json')=='64864bce5bcd076c0381997c46048b550c0e39df5bda2077021eae03d5ee9596'
+ stage=json.loads((STAGE/'RESULT.json').read_text())
+-assert stage['outcome']=='ORIGINAL_CONSUMER19_SOURCE_STAGE_PASS' and stage['nativeExecuted']==stage['compilerInvocations']==stage['resolverInvocations']==0
++assert stage['outcome']=='ORIGINAL_CONSUMER24_SOURCE_STAGE_PASS' and stage['nativeExecuted']==stage['compilerInvocations']==stage['resolverInvocations']==0
+ assert stage['sourceNotebook']==SOURCE_SHA and stage['sourceHanlin']=='e56f8ef72f94cf532d12acf0b8f0256c279bad22'
+-assert stage['notebookFiles']==442 and stage['hanlinFiles']==1586
++assert stage['notebookFiles']==444 and stage['hanlinFiles']==1586
+ expected=json.loads((SRC/'Verification/NotebookInlineMiniAppsNativeHost/EXPECTED.json').read_text())
+-assert expected['declared_methods']==19 and [len(x['methods']) for x in expected['suites']]==[14,5]
+-assert len({(x['class'],m) for x in expected['suites'] for m in x['methods']})==19
++assert expected['declared_methods']==24 and [len(x['methods']) for x in expected['suites']]==[14,5,5]
++assert len({(x['class'],m) for x in expected['suites'] for m in x['methods']})==24
+ assert expected['suites'][0]['source_sha256']=='74b9a706a670759b6aa4eb3dbbe2acf7e0c9e07e33a16bc56a2022c0415cf0e6'
+ assert expected['suites'][1]['source_sha256']=='85c8367cb6c18855b7e60d69bd92683682773b11f7e99dc7a35f2634125e8dd5'
++assert expected['suites'][2]['source_sha256']=='e9ae005829c569365828faa59deca5d6cae06ef98208ef0a6d93c67fbec05b00'
+ for name,digest in stage['generated'].items():assert sha(SRC/name)==digest,name
+ plan=stage['plan']
+ manager_file=pathlib.Path('/Users/m1/.local/share/mac-storage/mac_storage.py')
+ assert sha(manager_file)=='612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9'
+ sys.path.insert(0,str(manager_file.parent))
+-spec=importlib.util.spec_from_file_location('original_c19_storage',manager_file);storage=importlib.util.module_from_spec(spec);sys.modules[spec.name]=storage;spec.loader.exec_module(storage)
++spec=importlib.util.spec_from_file_location('original_c24_storage',manager_file);storage=importlib.util.module_from_spec(spec);sys.modules[spec.name]=storage;spec.loader.exec_module(storage)
+ owned_file=pathlib.Path('/Users/m1/builds/notebook-torah-final-010da439/native-workspace14-b0f404c/run_workspace14.py')
+ assert sha(owned_file)=='cc0d31a462584e8a0ac7fcea931aa4ae482ec923b7820423408eb67f10ed3059'
+-spec=importlib.util.spec_from_file_location('original_c19_custody',owned_file);owned=importlib.util.module_from_spec(spec);sys.modules[spec.name]=owned;spec.loader.exec_module(owned)
++spec=importlib.util.spec_from_file_location('original_c24_custody',owned_file);owned=importlib.util.module_from_spec(spec);sys.modules[spec.name]=owned;spec.loader.exec_module(owned)
+ os.environ['DEVELOPER_DIR']=ENV['DEVELOPER_DIR']
+ assert plan==storage.plan(types.SimpleNamespace(workspace=str(SRC),project='NotebookInlineMiniApps',profile='ios-inline14-authoring-xcode27.2-5d1c1ec6',dependency_file=[str(LOCK)]))
+ assert plan['job_key']=='7e3100386b0b6a5ab5de8a98' and plan['derived']==str(DERIVED) and plan['sources']==str(SOURCES)
+ lease=storage.STATE/'leases'/(plan['job_key']+'.json')
+ handles=[];rec=None
+ EV.mkdir();(EV/'CONTROLLER.py').write_bytes(pathlib.Path(__file__).read_bytes());owned.EV=EV
+-def interruption(signum,frame):raise KeyboardInterrupt('Owned original C19 BFT interrupted '+str(signum))
++def interruption(signum,frame):raise KeyboardInterrupt('Owned original C24 BFT interrupted '+str(signum))
+ for signum in [signal.SIGINT,signal.SIGTERM]:signal.signal(signum,interruption)
+ write('ENTRY.json',{'at':utc(),'pid':os.getpid(),'pgid':os.getpgid(0),'sourceSHA':SOURCE_SHA,'wholeSecondsIncludingClosure':WHOLE,'originalBFTSeconds':900,'originalSettingsSeconds':240,'ownRAMBytes':3*G,'ownNEWBytes':6*G,'osRAMBytes':int(2.5*G),'osNEWBytes':4*G,'ordinaryRAMBytes':int(.5*G),'ordinaryNEWBytes':int(.5*G),'peerRAMBytes':PEER_RAM_BYTES,'peerNEWBytes':PEER_NEW_BYTES,'peerEvidence':PEER_EVIDENCE,'nativeAutochain':False})
+ COMMON=['-project',str(PROJECT),'-scheme',SCHEME,'-configuration','Debug','-destination','generic/platform=iOS Simulator','-skipPackageUpdates','-disableAutomaticPackageResolution','-onlyUsePackageVersionsFromResolvedFile','-jobs','2','ARCHS=arm64','ONLY_ACTIVE_ARCH=YES']
+-result={'sourceSHA':SOURCE_SHA,'state':'PREPARING','nativeTests':'NOT_RUN','startedAt':utc(),'expectedNativeInvocations':19,'declaredMethods':19}
++result={'sourceSHA':SOURCE_SHA,'state':'PREPARING','nativeTests':'NOT_RUN','startedAt':utc(),'expectedNativeInvocations':24,'declaredMethods':24}
+ try:
+     assert sha(ROOT/'original-natural-resolve-05/RESULT.json')=='982dbdf3b1e63cbe7a9b08fdada6895a52667b6136372844f23150aee2863906'
+     assert sha(ROOT/'original-natural-resolve-05/PHYSICAL-CLOSURE.json')=='335af388c7f6b150bdf1306bd504b15e1c9df70478fc307a888bf94adaea6e90'
+@@ -120,7 +121,7 @@
+     available_ram=total*int(match.group(1))//100;required_ram=6*G+PEER_RAM_BYTES
+     assert pressure==1 and available_ram>=required_ram,(pressure,available_ram,required_ram)
+     write('MEMORY-BEFORE-BUILD.json',{'utc':utc(),'stdout':memory.stdout,'stderr':memory.stderr,'exitCode':memory.returncode,'availableRAMBytes':available_ram,'requiredRAMBytes':required_ram,'pressure':pressure})
+-    pre={'utc':utc(),'uid':os.getuid(),'manager':manager,'manageruid':manageruid,'freeBytes':free,'incrementalBudgetBytes':6*1024**3,'osMarginBytes':4*1024**3,'activeNativeJobs':native,'environment':{k:ENV[k] for k in ['DEVELOPER_DIR','SWIFTPM_MIRROR_CONFIG']},'sourceFiles':2028,'sourceUnchanged':True}
++    pre={'utc':utc(),'uid':os.getuid(),'manager':manager,'manageruid':manageruid,'freeBytes':free,'incrementalBudgetBytes':6*1024**3,'osMarginBytes':4*1024**3,'activeNativeJobs':native,'environment':{k:ENV[k] for k in ['DEVELOPER_DIR','SWIFTPM_MIRROR_CONFIG']},'sourceFiles':2030,'sourceUnchanged':True}
+     pre.update(requiredDiskBytes=required_disk,requiredRAMBytes=required_ram,peerRAMBytes=PEER_RAM_BYTES,peerNEWBytes=PEER_NEW_BYTES,peerEvidence=PEER_EVIDENCE)
+     write('PREFLIGHT.json',pre)
+     for path in [ROOT/'.operation.lock',storage.STATE/'locks'/plan['workspace_lock_key']]:
+@@ -135,7 +136,7 @@
+     packages=pathlib.Path(plan['packages']);assert not packages.is_symlink()
+     if packages.exists():assert packages.is_dir() and packages.stat().st_uid==501
+     else:packages.mkdir(parents=True)
+-    rec={**plan,'state':'running','pid':os.getpid(),'started':storage.utc(),'estimate_incremental_bytes':6*G,'before_bytes':free,'ephemeral':False,'ownerAgentID':'agent-137d4f38ed924d66aa5f89274edc929a','sourceSHA':SOURCE_SHA,'scope':'original-c11-current19-bft','originalControlSHA256':sha(INPUT/'ORIGINAL-C11-BFT.py'),'manualInvocationReason':'Original documented manual final xcodebuild command; preserve plan/lease/normal locks without unrelated global maintain'}
++    rec={**plan,'state':'running','pid':os.getpid(),'started':storage.utc(),'estimate_incremental_bytes':6*G,'before_bytes':free,'ephemeral':False,'ownerAgentID':'agent-137d4f38ed924d66aa5f89274edc929a','sourceSHA':SOURCE_SHA,'scope':'original-c11-current24-bft','originalControlSHA256':sha(INPUT/'ORIGINAL-C11-BFT.py'),'manualInvocationReason':'Original documented manual final xcodebuild command; preserve plan/lease/normal locks without unrelated global maintain'}
+     storage.atomic(lease,rec);write('LEASE-START.json',rec)
+     write('RUN-BUILD.json',{**result,'state':'RUNNING','runnerPID':os.getpid()})
+     lock=json.loads(LOCK.read_text());pins={x['identity']:x for x in lock['pins']}
+@@ -177,7 +178,7 @@
+         assert sha(record['path'])==record['sha256']==original['outputs'][name]['sha256'],name
+     write('A2UI-OUTPUT-EQUIVALENCE.json',{'sourceReceipt':str(previous),'receiptSHA256':sha(previous),'generatorSHA256':sha(generator),'outputs':regenerated['outputs'],'allTwelveOriginalInputsEqual':True,'bothGeneratedOutputsByteEqual':True,'reusedWithoutRegeneration':reusable})
+     devices=json.loads(subprocess.check_output(['/usr/bin/xcrun','simctl','list','devices','-j'],env=ENV,text=True))
+-    simulator_name='Notebook-Inline19-7fce-5d1c1ec6'
++    simulator_name='Notebook-Inline24-current-5d1c1ec6'
+     runtime='com.apple.CoreSimulator.SimRuntime.iOS-27-0'
+     assert not [x for group in devices['devices'].values() for x in group if x['name']==simulator_name], 'Do not duplicate an existing owned device'
+     created=phase('create-owned-simulator',['/usr/bin/xcrun','simctl','create',simulator_name,'com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro',runtime],60).strip()
+@@ -243,7 +244,7 @@
+     if rec is not None:
+         rec.update(state='finished' if custody else 'closure_unproved',finished=storage.utc(),outcome=result['state']);storage.atomic(lease,rec)
+     for h in reversed(handles):fcntl.flock(h,fcntl.LOCK_UN);h.close()
+-    result.update(finishedAt=utc(),phases=phases,changedInputs=verify_source(),inputFiles=2028,freeAfterBytes=shutil.disk_usage('/System/Volumes/Data').free,lockAfterSHA256=sha(LOCK),nextPhaseAllocation=0)
++    result.update(finishedAt=utc(),phases=phases,changedInputs=verify_source(),inputFiles=2030,freeAfterBytes=shutil.disk_usage('/System/Volumes/Data').free,lockAfterSHA256=sha(LOCK),nextPhaseAllocation=0)
+     write('RESULT-BUILD.json',result)
+     print(json.dumps(result),flush=True)
+ raise SystemExit(0 if result['state']=='BUILT_FOR_TESTING' else 1)

@@ -1,0 +1,94 @@
+{
+  "outcome": "ORIGINAL_CONSUMER24_SOURCE_STAGE_PASS",
+  "startedAt": "2026-12-12T01:27:50.884872+00:00",
+  "sourceNotebook": "3f40f87e034e00e6b7c55dfb475e82c1a5164602",
+  "sourceHanlin": "e56f8ef72f94cf532d12acf0b8f0256c279bad22",
+  "compilerInvocations": 0,
+  "resolverInvocations": 0,
+  "nativeExecuted": 0,
+  "generatorInvocations": 0,
+  "notebookFiles": 444,
+  "hanlinFiles": 1586,
+  "sourceReclones": 0,
+  "objectFetches": 0,
+  "reviewedDeltaObjects": 24,
+  "original24GraphPreserved": true,
+  "originalProjectAndExpectedLedgerReused": true,
+  "sourceIdentityOnlyRebind": true,
+  "companionSDKFixtureIn24": false,
+  "generated": {
+    "Verification/NotebookInlineMiniAppsNativeHost/INPUTS.json": "185f6cd57438d1e1f895a6d52768e84b55236759f992d868f2b23205614568d2",
+    "Verification/NotebookInlineMiniAppsNativeHost/EXPECTED.json": "1d54ce1758cbdc3b01f776b320a51fdbca53702a5d9e218916b72835a2eadd75",
+    "Verification/NotebookInlineMiniAppsNativeHost/NotebookInlineMiniAppsNativeHost.xcodeproj/project.pbxproj": "7eb076629c3ea16743344b495136f349ba7278a9b930cd0198d4ea5dbd064cf2",
+    "Verification/NotebookInlineMiniAppsNativeHost/NotebookInlineMiniAppsNativeHost.xcodeproj/xcshareddata/xcschemes/NotebookInlineMiniAppsNativeHost.xcscheme": "04eed60be74c7cee0b82836f9b56db5f4bf244c562d56c09afba48f599f87eff"
+  },
+  "plan": {
+    "workspace": "/Users/m1/builds/notebook-inline-authoring14-5d1c1ec6/source",
+    "workspace_lock_key": "5a1f7d48940c7f3c162fcf26.workspace.lock",
+    "project": "NotebookInlineMiniApps",
+    "profile": "ios-inline14-authoring-xcode27.2-5d1c1ec6",
+    "job_key": "7e3100386b0b6a5ab5de8a98",
+    "package_key": "cda1e6be4b39cbc4eaaf9627",
+    "derived": "/Users/m1/caches/managed/derived/7e3100386b0b6a5ab5de8a98",
+    "sources": "/Users/m1/caches/managed/sources/7e3100386b0b6a5ab5de8a98",
+    "packages": "/Users/m1/caches/managed/packages/cda1e6be4b39cbc4eaaf9627"
+  },
+  "requiredEnvironment": {
+    "NOTEBOOK_HANLIN_BRIDGE_PACKAGE": "/Users/m1/builds/notebook-inline-authoring14-5d1c1ec6/raw-hanlin/Packages/HanlinMiniAppsBridge",
+    "NOTEBOOK_HANLIN_PRESENTATION_PACKAGE": "/Users/m1/builds/notebook-inline-authoring14-5d1c1ec6/raw-hanlin/Packages/HanlinPresentationSDK"
+  },
+  "naturalConsumerLock": "ACTUAL_ORIGINAL23_SAME_FILE_RETAINED_CURRENT_CLOSURE",
+  "expectedSuites": [
+    {
+      "source": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookInlineMiniAppsTests.swift",
+      "source_sha256": "74b9a706a670759b6aa4eb3dbbe2acf7e0c9e07e33a16bc56a2022c0415cf0e6",
+      "class": "NotebookInlineMiniAppsTests",
+      "methods": [
+        "testOriginalAuthoringAndIdentityProduceIndependentDocuments",
+        "testForeignNativeDocumentOrInstanceNeverRebindsOriginalPayload",
+        "testUnknownTopLevelAndNestedOriginalFieldsStayOpaque",
+        "testSetOrderIsSemanticButStateArrayOrderAndDuplicateSetMembersArePreserved",
+        "testImportedProfileCannotGrantItselfCapabilitiesOrCatalogs",
+        "testSummaryIsBoundedWhileOriginalPlainTextAndStateRemainComplete",
+        "testNativeStagingErrorRemainsUntilSuccessfulStageOrAuthoritativeReplacement",
+        "testSynchronousNativeReplacementCannotBeOverwrittenByRetiredEmission",
+        "testSynchronousNativeRevocationCannotPublishTheRetiredDocument",
+        "testDefaultActionsAreDeniedAndSuspendedExplicitActionIsFencedOnRevoke",
+        "testPublicFactoryCreatesOriginalPresentationsAndFencesOnlyTheRevokedInstance",
+        "testAuthoringBindingStagesOriginalContentAndRetiresAcrossUndoAndRedo",
+        "testAuthoringBindingRetiresDuringSynchronousSameValueReplacementOrClose",
+        "testAuthoringBindingKeepsNativeRejectionUntilTheExactRetryStages"
+      ]
+    },
+    {
+      "source": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookMiniAppActionOwnershipTests.swift",
+      "source_sha256": "85c8367cb6c18855b7e60d69bd92683682773b11f7e99dc7a35f2634125e8dd5",
+      "class": "NotebookMiniAppActionOwnershipTests",
+      "methods": [
+        "testDefaultDenialAndExplicitNonconsumingServiceForwardExactIdentity",
+        "testLivePermissionAndProviderErrorsAreForwardedWithoutGrantingNativeEdits",
+        "testInFlightServiceRechecksOriginalPrecommitAfterDetachReconfigureUndoOrRevoke",
+        "testDelayedWindowWitnessAndLateOldMountCannotBorrowAReplacementRoot",
+        "testNativeNoteReplacementAndSynchronousFactoryReconfigurationRemainStale"
+      ]
+    },
+    {
+      "source": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookMiniAppWebLinkTests.swift",
+      "source_sha256": "e9ae005829c569365828faa59deca5d6cae06ef98208ef0a6d93c67fbec05b00",
+      "class": "NotebookMiniAppWebLinkTests",
+      "methods": [
+        "testOriginalWebURLDispatchPreservesAddressAndValidatesBeforeEffect",
+        "testRelativeOpaqueMissingAndOtherSchemeURLsCannotDispatch",
+        "testOtherOriginalEventsAndSavedActionIDsDoNotGrantWebDispatch",
+        "testEachInvocationRevalidatesAndAStaleContextHasNoEffect",
+        "testDispatchFailureIsPreserved"
+      ]
+    }
+  ],
+  "sourceManifestSHA256": "7bb29518cdc5a9269e5d4bbe70da14bbbbaaba4920ebadc14678b05b2e939cb7",
+  "ownedChildrenClosureQualified": true,
+  "endedAt": "2026-12-12T01:27:53.114284+00:00",
+  "seconds": 2.257095458,
+  "freeBytesAfter": 6833324032,
+  "nextPhaseAllocation": 0
+}
