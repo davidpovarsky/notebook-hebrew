@@ -1,0 +1,146 @@
+{
+  "schema": "NotebookFrozen57DiagnosticActualCustody.v1",
+  "sourceCommit": "a67729bf68bcd11c5713918fae115cea757dfdeb",
+  "sourceDirectory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/frozen57-materialization-01",
+  "rootAuthority": "ROOT-MAC2-FROZEN57-DIAGNOSE-01",
+  "jobID": "job_e6114bdf0619",
+  "dispatchRequestedAtUTC": "2026-12-12T22:41:20.319Z",
+  "dispatchReturnedAtUTC": "2026-12-12T22:41:22.255Z",
+  "providerReceivedAtUTC": "2026-12-12T22:42:05.417Z",
+  "providerStartedAtUTC": "2026-12-12T22:41:22.127036+00:00",
+  "providerFinishedAtUTC": "2026-12-12T22:41:25.206598+00:00",
+  "outcome": "DIAGNOSTIC_COMPLETED",
+  "sourceWrites": 0,
+  "materializationPass": false,
+  "originalArchiveFull": false,
+  "globalClosure": false,
+  "sourceClassifications": {
+    "resultBytes": 708364,
+    "resultSHA256": "c22293bf59ad97c5a30b47d4900490c7e64f2bb957c10e19dd9104e700182494",
+    "counts": {
+      "MATCH": 709,
+      "MISSING": 1
+    },
+    "missing": [
+      {
+        "expected": {
+          "bytes": 349474,
+          "gitBlob": "554cc544f0a4a169a298d4ef85b9100e1a3021c6",
+          "mode": "100644",
+          "sha256": "fe7bee9b3f228662e8f62edc9b7758820d22affb7ee5e22a8304c4e96692082c"
+        },
+        "path": "Tools/Localization/ui-he.json",
+        "repairEligible": true,
+        "status": "MISSING"
+      }
+    ],
+    "files": 710,
+    "complete": true,
+    "conflicts": [],
+    "missingParentPaths": [],
+    "sourceWrites": 0,
+    "leaseBefore": {
+      "exists": false
+    },
+    "leaseAfter": {
+      "exists": false
+    },
+    "locksReleased": [
+      {
+        "identity": {
+          "bytes": 0,
+          "ctimeNS": "1796924182146519373",
+          "device": 16777233,
+          "gid": 20,
+          "inode": 50568784,
+          "mode": 420,
+          "mtimeNS": "1796924182146435040",
+          "nlink": 1,
+          "uid": 501
+        },
+        "path": "/Users/m1/.local/state/mac-storage/locks/7395facf8adaf75d2e6598e8.package.lock",
+        "released": true
+      },
+      {
+        "identity": {
+          "bytes": 0,
+          "ctimeNS": "1797019459985157057",
+          "device": 16777233,
+          "gid": 20,
+          "inode": 63505570,
+          "mode": 420,
+          "mtimeNS": "1797019459985157057",
+          "nlink": 1,
+          "uid": 501
+        },
+        "path": "/Users/m1/.local/state/mac-storage/locks/89cc359ad5c3bda068dc0182.workspace.lock",
+        "released": true
+      },
+      {
+        "identity": {
+          "bytes": 0,
+          "ctimeNS": "1797021651221733602",
+          "device": 16777233,
+          "gid": 20,
+          "inode": 63512379,
+          "mode": 420,
+          "mtimeNS": "1797021651221733602",
+          "nlink": 1,
+          "uid": 501
+        },
+        "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/notebookkit.operation.lock",
+        "released": true
+      },
+      {
+        "identity": {
+          "bytes": 0,
+          "ctimeNS": "1797112930716566473",
+          "device": 16777233,
+          "gid": 20,
+          "inode": 68522953,
+          "mode": 420,
+          "mtimeNS": "1797112930716566473",
+          "nlink": 1,
+          "uid": 501
+        },
+        "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/archive.operation.lock",
+        "released": true
+      }
+    ],
+    "freshCapacity": {
+      "atUTC": "2026-12-12T22:41:22.411812+00:00",
+      "availableRAMRoundedBytes": 9964324126,
+      "freeBytes": 25512902656,
+      "pressure": 1,
+      "requiredDiskBytes": 4857004032,
+      "requiredRAMBytes": 3489660928
+    },
+    "physicalComplete": true,
+    "physicalOutcome": "FULL_KNOWN_OPERATION_RETURN",
+    "providerNaturalTerminal": true
+  },
+  "verification": {
+    "resultDigest": true,
+    "resultLength": true,
+    "full710": true,
+    "exactClassification": true,
+    "noSourceWrites": true,
+    "preserved": true,
+    "leaseAbsent": true,
+    "fourLocksReleased": true,
+    "independentFull": true,
+    "aggregateFull": true,
+    "genuineProvider": true,
+    "executedSource": true,
+    "noOldFull": true,
+    "noAutomaticRetry": true
+  },
+  "executionSHA256": "a0e511eec68694938115d1e5e552875c30f43f65076027cdf13b7e92fc9a4a31",
+  "executionBytes": 63875,
+  "macEvidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/source-materialization-diagnostic-01",
+  "notes": [
+    "This operation diagnoses the original frozen source only; no file was restored.",
+    "The complete RESULT was reconstructed through nonoverlapping file-API line ranges and verified against the original full byte count and SHA256.",
+    "Resource return is a new diagnostic/known-scope observation. The earlier Archive failure and HANDOFF remain unchanged."
+  ]
+}

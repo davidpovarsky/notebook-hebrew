@@ -1,0 +1,129 @@
+{
+  "atUTC": "2026-12-12T22:41:25.190224+00:00",
+  "automaticRetry": false,
+  "automaticSuccessor": false,
+  "budgetsReleased": false,
+  "diagnosticComplete": true,
+  "failures": [],
+  "observations": [
+    {
+      "atUTC": "2026-12-12T22:41:24.928169+00:00",
+      "directChildrenReaped": true,
+      "groups": [
+        {
+          "atUTC": "2026-12-12T22:41:24.927955+00:00",
+          "empty": true,
+          "errno": 0,
+          "pgid": 42114,
+          "returnBytes": 0
+        },
+        {
+          "atUTC": "2026-12-12T22:41:24.928161+00:00",
+          "empty": true,
+          "errno": 0,
+          "pgid": 42121,
+          "returnBytes": 0
+        }
+      ]
+    },
+    {
+      "atUTC": "2026-12-12T22:41:25.190198+00:00",
+      "directChildrenReaped": true,
+      "groups": [
+        {
+          "atUTC": "2026-12-12T22:41:25.189980+00:00",
+          "empty": true,
+          "errno": 0,
+          "pgid": 42114,
+          "returnBytes": 0
+        },
+        {
+          "atUTC": "2026-12-12T22:41:25.190190+00:00",
+          "empty": true,
+          "errno": 0,
+          "pgid": 42121,
+          "returnBytes": 0
+        }
+      ]
+    }
+  ],
+  "originalArchiveFullQualified": false,
+  "outcome": "FULL",
+  "ownMaxRSSBytes": 19005440,
+  "physicalEntry": {
+    "argvSHA256": "2bbb7167e02a94951241a0f38416e2ed23fb26331b5f42c5f1425ff8f14c320b",
+    "identity": {
+      "birth": [
+        1797115282,
+        762906
+      ],
+      "pgid": 42121,
+      "pid": 42121,
+      "ppid": 42113
+    },
+    "pgid": 42121,
+    "pid": 42121
+  },
+  "physicalExecutedSHA256": "7af748ff53e45b88b119f6b39572ff7f53ee5b6cc8ad91b79bca62c1b0fe3cfd",
+  "physicalPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/source-materialization-diagnostic-01/PHYSICAL-CLOSURE.json",
+  "physicalReturncode": 0,
+  "physicalSHA256": "795d0ba534ebdc3baa5fee8796c186f349c5c27091480481d9b762d87948b02b",
+  "providerIdentity": {
+    "birth": [
+      1797115282,
+      190380
+    ],
+    "pgid": 42113,
+    "pid": 42113,
+    "ppid": 42110
+  },
+  "providerNaturalTerminalRequired": true,
+  "schema": "NotebookFrozen57MaterializationDirectClosure.v1",
+  "sourceQualified": false,
+  "wholeDeadlineUTC": "2026-12-12T22:43:20.144+00:00",
+  "withinWholeDeadline": true,
+  "workerEntry": {
+    "argvSHA256": "06dc06c5d6272c605715806b30c9417805c9b77e855456e8eb19c1527f290924",
+    "identity": {
+      "birth": [
+        1797115282,
+        289545
+      ],
+      "pgid": 42114,
+      "pid": 42114,
+      "ppid": 42113
+    },
+    "pgid": 42114,
+    "pid": 42114
+  },
+  "workerExecutedSHA256": "f1d1aed54ad6617aeaa74fc95bbb9650163333f194b42a59aff42d433c01fbc7",
+  "workerReturncode": 0,
+  "workerStderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "workerStdoutSHA256": "0c192e58c5147ce73ed31d07e941985b9a5a1518fe92bf077265b3b9a9ac8f61",
+  "workerTerminal": {
+    "budgetsReleased": false,
+    "controllerPGID": 42115,
+    "controllerPID": 42115,
+    "error": null,
+    "identity": {
+      "birth": [
+        1797115282,
+        328534
+      ],
+      "pgid": 42115,
+      "pid": 42115,
+      "ppid": 42114
+    },
+    "materializationPass": false,
+    "mode": "diagnose",
+    "outcome": "DIAGNOSTIC_COMPLETED",
+    "phase": "MATERIALIZATION_TERMINAL",
+    "physicalClosureRequired": true,
+    "result": {
+      "bytes": 708364,
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/source-materialization-diagnostic-01/RESULT.json",
+      "sha256": "c22293bf59ad97c5a30b47d4900490c7e64f2bb957c10e19dd9104e700182494"
+    },
+    "sourceWrites": 0
+  }
+}
