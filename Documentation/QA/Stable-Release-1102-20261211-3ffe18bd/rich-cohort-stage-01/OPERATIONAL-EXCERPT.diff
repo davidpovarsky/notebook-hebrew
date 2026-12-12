@@ -1,0 +1,286 @@
+--- before/FILE-STAGE-SOURCE.py (payload elided; see full diff)
++++ FILE-STAGE-ENTRY.template.py
+@@ -1,11 +1,14 @@
+-import datetime,fcntl,hashlib,json,os,pathlib,plistlib,re,signal,socket,subprocess,time
+-assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04" and os.getuid()==0
+-payload=<original immutable five-file JSON omitted here; full diff retains it>
++import base64,datetime,fcntl,hashlib,json,os,pathlib,plistlib,re,signal,socket,stat,subprocess,sys,time
++AD=ROOT_FILL_FRESH_ADMISSION
++CFG=ROOT_FILL_EXECUTION_BINDING
++FILES=ROOT_FILL_SMALL_FILES
+ B=pathlib.Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7")
+-E=B/"notes-evidence/qa-managed-notes-ui-1102-cold-01"
++N=pathlib.Path(CFG["stageRoot"]);I=pathlib.Path(CFG["inputRoot"]);E=pathlib.Path(CFG["stageEvidencePath"])
+ ledger=pathlib.Path("/Users/m1/Library/Application Support/AppleNotesSync/edd324e7-2d29-453a-8f02-740d0aff92e7")
+ managed=pathlib.Path("/Users/m1/Library/Application Support/com.davidpovarsky.NotebookHebrew.QA.d2f85ca0/Imported Notes/Apple Notes")
+-plan=json.loads(payload["UI-PLAN.json"]["text"]);start=time.monotonic();end=start+100;whole=start+120;children=[]
++plan=CFG["protectedExistingCohort"]
++start=time.monotonic();remaining=datetime.datetime.fromisoformat(AD["absoluteDeadlineUTC"]).timestamp()-time.time()
++whole=start+remaining;end=whole-20;children=[]
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def call(a,cap=4):
+     budget=min(cap,end-time.monotonic()-1)
+@@ -44,47 +47,73 @@
+     config={"configuration":json.loads(pref["AppleNotesSync.configuration.v1"]),"direction":pref["AppleNotesSync.direction.v2"],"batchSize":pref["AppleNotesSync.batchSize.v2"]}
+     assert config==plan["configuration"]
+     return {"protectedState":out,"managedFiles":current,"protectedLocalFiles":plan["protectedLocalFiles"],"configuration":config}
+-assert datetime.datetime.now(datetime.timezone.utc)<datetime.datetime(2026,12,11,23,5,tzinfo=datetime.timezone.utc)
+-assert len(payload)==5 and sum(v["bytes"] for v in payload.values())==45399
+-for n,v in payload.items():assert len(v["text"].encode())==v["bytes"] and hashlib.sha256(v["text"].encode()).hexdigest()==v["sha256"]
+-for rp,rh in json.loads("[[\"/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/native-uikit4-diagnostic-test-01/PHYSICAL-CLOSURE.json\",\"b3ace790a913ca480e6750dac0f57b555c8f1e9072508239eaa8c110cbc4ec56\"],[\"/Users/m1/builds/notebook-editor-uikit-5d1c1ec6/retire-closed-uikit4-2982-01/PHYSICAL-CLOSURE.json\",\"21d969e2ea0ac4f3cd67c7e98bc0b15cbe3d752ce9590911582e4f1b7aa6b94f\"],[\"/Users/m1/builds/notebook-inline-authoring14-5d1c1ec6/original-natural-resolve-05/PHYSICAL-CLOSURE.json\",\"335af388c7f6b150bdf1306bd504b15e1c9df70478fc307a888bf94adaea6e90\"]]"):
+-    assert h(pathlib.Path(rp))==rh, "Actual peer FULL receipt changed"
+-for key in ["phaseResult","physicalClosure","lockedPreservation"]:
+-    proof=plan["actualWarmPhysicalBeforeCold"][key]
+-    assert h(pathlib.Path(proof["path"]))==proof["sha256"], "Warm predecessor receipt changed"
+-assert not os.path.lexists(E) and not E.parent.is_symlink() and E.parent.stat().st_uid==501 and E.parent.stat().st_gid==20
+-assert os.stat("/dev/console").st_uid==501
+-assert h(pathlib.Path(plan["nativeHelper"]["macPath"]))==plan["nativeHelper"]["sha256"]
+-pid=os.getpid();pgid=os.getpgrp()
+-pct=int(re.search(r"free percentage:\s*(\d+)%",call(["/usr/bin/memory_pressure","-Q"])).group(1))
+-total=int(call(["/usr/sbin/sysctl","-n","hw.memsize"]))
+-free=int(call(["/bin/df","-k","/System/Volumes/Data"]).splitlines()[-1].split()[3])*1024
+-pressure=int(call(["/usr/sbin/sysctl","-n","kern.memorystatus_vm_pressure_level"]))
+-rows=[]
+-for line in call(["/bin/ps","-axo","pid=,ppid=,pgid=,rss=,comm="]).splitlines():
+-    x=line.strip().split(None,4)
+-    if len(x)==5 and any(k in x[4].lower() for k in ["xcodebuild","swift-frontend","xcbuildservice","xctest","notebook.app","clang","mac-storage"]):rows.append(x)
+-assert not rows,{"unexpectedProducerRows":rows}
+-needDisk=4294967296+536870912+16777216+33554432
+-needRAM=2684354560+536870912+268435456+268435456
+-assert pressure==1 and free>=needDisk and total*pct//100>=needRAM,{"free":free,"needDisk":needDisk,"freeRAM":total*pct//100,"needRAM":needRAM,"pressure":pressure}
+-fd=os.open(ledger/"sync.lock",os.O_RDONLY|os.O_NOFOLLOW);fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+-before=snapshot();entry=now()
+-E.mkdir(mode=0o755);os.chown(E,501,20)
+-admission={"atUTC":entry,"phase":"qa-managed-notes-ui-1102-cold-file-stage-01","rootAuthorization":"Root approved cold9274d811/ffad2897; actual UIKit4 and retirement FULL plus Inspector05 FULL received; stage then separate one cold admission, native start-by23:05UTC","sourceCommit":"180641999dc8689dd307cc6c96fb1a8bfbbca33a","maxSeconds":120,"closureReserveSeconds":20,"ownMaxNewDiskBytes":33554432,"ownMaxRSSBytes":268435456,"osDiskReserveBytes":4294967296,"osRAMReserveBytes":2684354560,"ordinaryNEWBytes":536870912,"ordinaryRAMBytes":536870912,"conservativeProductExporter":{"RAMBytes":268435456,"NEWBytes":16777216,"actualEntryNotClaimed":True},"UIKitFullSHA256":"b3ace790a913ca480e6750dac0f57b555c8f1e9072508239eaa8c110cbc4ec56","UIKitRetirementFullSHA256":"21d969e2ea0ac4f3cd67c7e98bc0b15cbe3d752ce9590911582e4f1b7aa6b94f","InspectorFullSHA256":"335af388c7f6b150bdf1306bd504b15e1c9df70478fc307a888bf94adaea6e90","capacity":{"freeDiskBytes":free,"estimatedFreeRAMBytes":total*pct//100,"pressure":pressure,"needDiskBytes":needDisk,"needRAMBytes":needRAM},"producerRows":rows,"controllerPID":pid,"controllerPGID":pgid,"nativeAppLaunches":0}
+-save("FILE-STAGE-ADMISSION.json",admission)
++pid=os.getpid();pgid=os.getpgrp();entry=now();fd=None;actual=[]
++ad_sha=hashlib.sha256(json.dumps(AD,sort_keys=True,separators=(",",":")).encode()).hexdigest()
++print(json.dumps({"phase":"ROOT_STAGE_ENTRY","at":entry,"rootPID":pid,"rootPGID":pgid,"admissionCanonicalSHA256":ad_sha,"nativeAppLaunches":0,"nativeNotesCalls":0}),flush=True)
++result={"outcome":"FAILED","atUTC":entry,"controllerPID":pid,"controllerPGID":pgid,"admissionCanonicalSHA256":ad_sha,"files":actual,"namespaceCreated":False,"nativeAppLaunches":0,"nativeNotesCalls":0,"syntaxCalls":0,"physicalIndependentClosureRequired":True}
+ try:
+-    actual=[]
+-    for n,v in payload.items():
++    assert socket.gethostname()==CFG["hostname"]=="109bcd84-6a7a-475f-9c53-0cf427912d04" and os.getuid()==0
++    assert AD["rootAllocationConfirmed"] is True and AD["owner"]==CFG["owner"]=="/root/apple_notes_sync"
++    assert AD["executionBindingSHA256"]==CFG["_sha256"] and AD["sourceSHA"]==CFG["sourceSHA"]
++    assert AD["phase"]=="rich-input-file-stage" and AD["rootAdmissionReference"] and AD["peerJoinReference"]
++    assert isinstance(AD["peerScopes"],list) and AD["GCPPeerScopeReference"]
++    assert 20<remaining<=120 and datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(AD["startByUTC"])
++    assert CFG["stage"]=={"wholeSeconds":120,"activeSeconds":100,"closureReserveSeconds":20,"newDiskForecastBytes":33554432,"ownRAMForecastBytes":268435456,"operatingDiskMarginBytes":4294967296,"operatingRAMMarginBytes":2684354560}
++    assert type(AD["peerAdditionalBudgetBytes"]) is int and AD["peerAdditionalBudgetBytes"]>=536870912
++    assert type(AD["peerAdditionalRAMBytes"]) is int and AD["peerAdditionalRAMBytes"]>=536870912
++    assert set(FILES)==set(CFG["inputFiles"]) and len(FILES)==30 and sum(v["bytes"] for v in FILES.values())==42161
++    decoded={}
++    for n,v in FILES.items():
++        rel=pathlib.PurePosixPath(n);assert not rel.is_absolute() and rel.as_posix()==n and all(x not in ("",".","..") for x in rel.parts)
++        b=base64.b64decode(v["base64"],validate=True);expected=CFG["inputFiles"][n]
++        assert len(b)==v["bytes"]==expected["bytes"] and hashlib.sha256(b).hexdigest()==expected["sha256"]
++        decoded[n]=b
++    assert I==N/"inputs" and E==N/"file-stage-01"
++    assert not os.path.lexists(N) and not N.parent.is_symlink() and N.parent.stat().st_uid==501 and N.parent.stat().st_gid==20
++    assert all(not p.is_symlink() for p in (N.parent,*N.parent.parents))
++    assert os.stat("/dev/console").st_uid==501
++    for proof in CFG["originalStageReceipts"]:
++        assert h(pathlib.Path(proof["path"]))==proof["sha256"],"Original stage receipt changed"
++    pct=int(re.search(r"free percentage:\s*(\d+)%",call(["/usr/bin/memory_pressure","-Q"])).group(1))
++    total=int(call(["/usr/sbin/sysctl","-n","hw.memsize"]))
++    free=int(call(["/bin/df","-k","/System/Volumes/Data"]).splitlines()[-1].split()[3])*1024
++    pressure=int(call(["/usr/sbin/sysctl","-n","kern.memorystatus_vm_pressure_level"]))
++    rows=[]
++    for line in call(["/bin/ps","-axo","pid=,ppid=,pgid=,rss=,comm="]).splitlines():
++        x=line.strip().split(None,4)
++        if len(x)==5 and any(k in x[4].lower() for k in ["xcodebuild","swift-frontend","xcbuildservice","xctest","notebook.app","clang","mac-storage"]):rows.append(x)
++    assert not rows,{"unexpectedProducerRows":rows}
++    needDisk=4294967296+AD["peerAdditionalBudgetBytes"]+33554432
++    needRAM=2684354560+AD["peerAdditionalRAMBytes"]+268435456
++    assert pressure==1 and free>=needDisk and total*pct//100>=needRAM,{"free":free,"needDisk":needDisk,"freeRAM":total*pct//100,"needRAM":needRAM,"pressure":pressure}
++    fd=os.open(ledger/"sync.lock",os.O_RDONLY|os.O_NOFOLLOW);fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
++    before=snapshot()
++    assert time.monotonic()<end
++    N.mkdir(mode=0o755);os.chown(N,501,20);result["namespaceCreated"]=True
++    for p in (I,E):p.mkdir(mode=0o755);os.chown(p,501,20)
++    admission={"atUTC":entry,"phase":"rich-input-file-stage","request":AD,"admissionCanonicalSHA256":ad_sha,"capacity":{"freeDiskBytes":free,"estimatedFreeRAMBytes":total*pct//100,"pressure":pressure,"needDiskBytes":needDisk,"needRAMBytes":needRAM},"producerRows":rows,"controllerPID":pid,"controllerPGID":pgid,"nativeAppLaunches":0,"nativeNotesCalls":0,"syntaxCalls":0}
++    save("FILE-STAGE-ADMISSION.json",admission)
++    for n,b in decoded.items():
+         assert time.monotonic()<end
+-        with (E/n).open("xb") as f:f.write(v["text"].encode());f.flush();os.fsync(f.fileno())
+-        os.chmod(E/n,0o644);os.chown(E/n,501,20)
+-        s=(E/n).lstat();assert s.st_uid==501 and s.st_gid==20 and not (E/n).is_symlink() and h(E/n)==v["sha256"]
+-        actual.append({"name":n,"bytes":s.st_size,"sha256":h(E/n),"uid":s.st_uid,"gid":s.st_gid,"mode":oct(s.st_mode&0o777)})
++        p=I/n
++        for parent in reversed(p.parents):
++            if parent==I or not parent.is_relative_to(I):continue
++            if not os.path.lexists(parent):parent.mkdir(mode=0o755);os.chown(parent,501,20)
++            assert parent.is_dir() and not parent.is_symlink() and parent.stat().st_uid==501 and parent.stat().st_gid==20
++        with p.open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
++        os.chmod(p,0o644);os.chown(p,501,20)
++        s=p.lstat();assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_uid==501 and s.st_gid==20 and not p.is_symlink() and h(p)==CFG["inputFiles"][n]["sha256"]
++        actual.append({"name":n,"bytes":s.st_size,"sha256":h(p),"uid":s.st_uid,"gid":s.st_gid,"mode":oct(s.st_mode&0o777)})
+     after=snapshot();assert before==after
+-    result={"outcome":"PASS","atUTC":now(),"controllerPID":pid,"controllerPGID":pgid,"children":children,"files":actual,"fileCount":5,"payloadBytes":45399,"protectedBefore":before,"protectedAfter":after,"unchanged":True,"elapsedSeconds":time.monotonic()-start,"phaseDeadlineUTC":(datetime.datetime.fromisoformat(entry)+datetime.timedelta(seconds=max(0,whole-time.monotonic()))).isoformat(),"nativeAppLaunches":0,"physicalIndependentClosureRequired":True}
++    allocated=sum(p.lstat().st_blocks*512 for p in N.rglob("*"));assert allocated<=33554432 and time.monotonic()<end
++    result.update(outcome="PASS_RICH_INPUT_STAGE",fileCount=len(actual),payloadBytes=42161,protectedBefore=before,protectedAfter=after,unchanged=True,allocatedBytes=allocated)
+ except Exception as ex:
+-    result={"outcome":"FAILED","atUTC":now(),"error":repr(ex),"controllerPID":pid,"controllerPGID":pgid,"children":children,"elapsedSeconds":time.monotonic()-start,"nativeAppLaunches":0,"physicalIndependentClosureRequired":True}
+-finally:os.close(fd)
+-receipt=save("FILE-STAGE-RESULT.json",result)
+-print(json.dumps({"outcome":result["outcome"],"entryUTC":entry,"controllerPID":pid,"controllerPGID":pgid,"receipt":receipt,"elapsedSeconds":result["elapsedSeconds"],"nativeAppLaunches":0}))
++    result.update(error=type(ex).__name__+": "+str(ex)[:2000],partialStagePreserved=result["namespaceCreated"],protectedRetentionVerified=False)
++finally:
++    if fd is not None:os.close(fd)
++result.update(atUTC=now(),children=children,elapsedSeconds=time.monotonic()-start,phaseDeadlineUTC=AD["absoluteDeadlineUTC"])
++raw=(json.dumps(result,ensure_ascii=False,indent=2)+"\n").encode()
++assert len(raw)<=65536
++receipt=save("FILE-STAGE-RESULT.json",result) if E.is_dir() else None
++print(json.dumps({"phase":"STAGE_TERMINAL","outcome":result["outcome"],"entryUTC":entry,"rootPID":pid,"rootPGID":pgid,"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),"rawResultBase64":base64.b64encode(raw).decode(),"receipt":receipt,"elapsedSeconds":result["elapsedSeconds"],"nativeAppLaunches":0,"nativeNotesCalls":0}),flush=True)
++sys.exit(0 if result["outcome"]=="PASS_RICH_INPUT_STAGE" else 1)
+--- before/FILE-STAGE-PHYSICAL-SOURCE.py
++++ PHYSICAL-FILE-STAGE.template.py
+@@ -1,28 +1,60 @@
+-import datetime,fcntl,hashlib,json,os,pathlib,subprocess,time
+-E=pathlib.Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-cold-01")
++import base64,datetime,fcntl,hashlib,json,os,pathlib,socket,stat,subprocess,time
++REQUEST=ROOT_FILL_PHYSICAL_REQUEST
++CFG=ROOT_FILL_EXECUTION_BINDING
++assert socket.gethostname()==CFG["hostname"]=="109bcd84-6a7a-475f-9c53-0cf427912d04" and os.getuid()==0
++assert REQUEST["rootTerminalObserved"] is True and time.time()<REQUEST["deadlineEpoch"]
++E=pathlib.Path(CFG["stageEvidencePath"]);I=pathlib.Path(CFG["inputRoot"]);N=pathlib.Path(CFG["stageRoot"])
+ def h(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+-assert h(E/"FILE-STAGE-RESULT.json")=="ad93eb699aea61837ca2aee92f98aaa2e1ad25a3bb7e4a210782da5b086eb9be"
+-r=json.loads((E/"FILE-STAGE-RESULT.json").read_text())
++rp=E/"FILE-STAGE-RESULT.json"
++supplied=base64.b64decode(REQUEST["rawResultBase64"],validate=True) if REQUEST.get("rawResultBase64") else None
++if rp.is_file():
++    assert not rp.is_symlink() and rp.stat().st_size<=65536
++    rawr=rp.read_bytes()
++    if supplied is not None:assert rawr==supplied
++else:
++    assert supplied is not None
++    rawr=supplied
++assert len(rawr)<=65536
++r=json.loads(rawr);resultSHA=hashlib.sha256(rawr).hexdigest()
++if REQUEST.get("resultSHA256"):assert resultSHA==REQUEST["resultSHA256"]
++assert r["controllerPID"]==REQUEST["rootPID"] and r["controllerPGID"]==REQUEST["rootPGID"]
++assert r["admissionCanonicalSHA256"]==REQUEST["admissionCanonicalSHA256"]
++assert r["nativeAppLaunches"]==r["nativeNotesCalls"]==r["syntaxCalls"]==0
++if not rp.is_file():assert r["outcome"]!="PASS_RICH_INPUT_STAGE"
+ pids={r["controllerPID"]};pgs={r["controllerPGID"]}
+ for x in r["children"]:pids.add(x["pid"]);pgs.add(x["pgid"])
+ samples=[]
+ for i in range(2):
+- rows=[]
+- raw=subprocess.check_output(["/bin/ps","-axo","pid=,pgid="],text=True,timeout=4)
+- for line in raw.splitlines():
+-  s=line.split()
+-  if len(s)==2 and (int(s[0]) in pids or int(s[1]) in pgs):rows.append([int(s[0]),int(s[1])])
+- samples.append({"atUTC":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remaining":rows})
+- assert not rows,rows
+- if i==0:time.sleep(5)
++    rows=[]
++    budget=min(4,REQUEST["deadlineEpoch"]-time.time());assert budget>0
++    raw=subprocess.check_output(["/bin/ps","-axo","pid=,pgid="],text=True,timeout=budget)
++    for line in raw.splitlines():
++        s=line.split()
++        if len(s)==2 and (int(s[0]) in pids or int(s[1]) in pgs):rows.append([int(s[0]),int(s[1])])
++    samples.append({"atUTC":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remaining":rows})
++    assert not rows,rows
++    if i==0:assert REQUEST["deadlineEpoch"]-time.time()>5;time.sleep(5)
+ for f in r["files"]:
+- p=E/f["name"];s=p.lstat()
+- assert s.st_uid==501 and s.st_gid==20 and not p.is_symlink() and h(p)==f["sha256"]
++    p=I/f["name"];s=p.lstat()
++    assert all(not q.is_symlink() for q in (p,*p.parents))
++    assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_uid==501 and s.st_gid==20 and s.st_size==f["bytes"] and h(p)==f["sha256"]
++stage_pass=r["outcome"]=="PASS_RICH_INPUT_STAGE"
++if stage_pass:
++    assert r["fileCount"]==30 and r["payloadBytes"]==42161 and r["unchanged"] is True and r["protectedBefore"]==r["protectedAfter"]==CFG["protectedExistingCohort"]
++    assert set(f["name"] for f in r["files"])==set(CFG["inputFiles"])
++    assert all(f["sha256"]==CFG["inputFiles"][f["name"]]["sha256"] for f in r["files"])
++    actual={str(p.relative_to(I)) for p in I.rglob("*") if p.is_file()}
++    assert actual==set(CFG["inputFiles"]) and all(not p.is_symlink() for p in I.rglob("*"))
++elif not r["namespaceCreated"]:
++    assert not os.path.lexists(N)
+ ledger=pathlib.Path("/Users/m1/Library/Application Support/AppleNotesSync/edd324e7-2d29-453a-8f02-740d0aff92e7")
+ fd=os.open(ledger/"sync.lock",os.O_RDONLY|os.O_NOFOLLOW)
+-fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB);os.close(fd)
+-out={"schema":"NotebookCold1102FileStagePhysicalClosure.v1","atUTC":datetime.datetime.now(datetime.timezone.utc).isoformat(),"stageResultSHA256":h(E/"FILE-STAGE-RESULT.json"),"pids":sorted(pids),"pgids":sorted(pgs),"samples":samples,"sourceFilesStillExact":True,"ledgerReadOnlyLockFree":True,"providerNaturalExit0Retained":True,"nativeAppLaunches":0,"outcome":"FULL_PHYSICAL_RETURN"}
+-p=E/"FILE-STAGE-PHYSICAL-CLOSURE.json";raw=(json.dumps(out,indent=2)+"\n").encode()
+-with p.open("xb") as f:f.write(raw);f.flush();os.fsync(f.fileno())
+-os.chown(p,501,20)
+-print(json.dumps({"path":str(p),"sha256":hashlib.sha256(raw).hexdigest(),"bytes":len(raw),"atUTC":out["atUTC"],"pidCount":len(pids),"pgCount":len(pgs),"metadataObserverPID":os.getpid(),"metadataObserverPGID":os.getpgrp()}))
++try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
++finally:os.close(fd)
++assert time.time()<REQUEST["deadlineEpoch"]
++out={"schema":"NotebookRichInputStagePhysicalClosure.v1","atUTC":datetime.datetime.now(datetime.timezone.utc).isoformat(),"stageResultSHA256":resultSHA,"stageOutcome":r["outcome"],"pids":sorted(pids),"pgids":sorted(pgs),"samples":samples,"completedFilesStillExact":True,"completeStageFilesVerified":stage_pass,"protectedRetentionVerifiedFromWorker":stage_pass,"ledgerReadOnlyLockFree":True,"entrySSHNaturalExitCode":REQUEST["entrySSHNaturalExitCode"],"nativeAppLaunches":0,"nativeNotesCalls":0,"syntaxCalls":0,"partialFilesPreserved":not stage_pass and r["namespaceCreated"],"outcome":"FULL_PHYSICAL_RETURN","absoluteDeadlineUTC":r["phaseDeadlineUTC"]}
++rawp=(json.dumps(out,indent=2)+"\n").encode();p=E/"FILE-STAGE-PHYSICAL-CLOSURE.json"
++if E.is_dir():
++    with p.open("xb") as f:f.write(rawp);f.flush();os.fsync(f.fileno())
++    os.chown(p,501,20)
++print(json.dumps({"phase":"PHYSICAL_TERMINAL","path":str(p) if E.is_dir() else None,"outcome":out["outcome"],"sha256":hashlib.sha256(rawp).hexdigest(),"resultSHA256":resultSHA,"bytes":len(rawp),"rawPhysicalBase64":base64.b64encode(rawp).decode(),"rawResultBase64":base64.b64encode(rawr).decode(),"atUTC":out["atUTC"],"metadataObserverPID":os.getpid(),"metadataObserverPGID":os.getpgrp()}),flush=True)
+--- before/RUN-FILE-STAGE.prepared.py
++++ RUN-FILE-STAGE.prepared.py
+@@ -10,8 +10,8 @@
+ assert ad["rootAllocationConfirmed"] is True and ad["executionBindingSHA256"]==hashlib.sha256(cfgbytes).hexdigest()
+ assert ad["owner"]==cfg["owner"]=="/root/apple_notes_sync" and ad["sourceSHA"]==cfg["sourceSHA"]
+ assert ad["rootAdmissionReference"] and ad["peerJoinReference"] and isinstance(ad["peerScopes"],list)
+-expected_phase="archive-control-stage" if MODE=="stage" else "unsigned-archive"
+-assert ad["phase"]==expected_phase and MODE in ("stage","archive")
++expected_phase="rich-input-file-stage"
++assert ad["phase"]==expected_phase and MODE=="stage"
+ end=datetime.datetime.fromisoformat(ad["absoluteDeadlineUTC"]).timestamp()
+ assert datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(ad["startByUTC"])
+ assert (20<end-time.time()<=120) if MODE=="stage" else (180<end-time.time()<=3180)
+@@ -21,13 +21,13 @@
+ assert shutil.disk_usage(ev.parent).free>=112*1024**2+ad["peerAdditionalGCPBudgetBytes"]
+ for name,digest in cfg["controls"].items():assert sha(Q/name)==digest
+ archive_files={}
+-for name,row in cfg["archiveFiles"].items():
++for name,row in cfg["inputFiles"].items():
+  p=(Q/row["GCPRelativePath"]).resolve()
+- assert p.is_file() and not p.is_symlink() and p.is_relative_to(Q.parent/"actual-binding-01")
++ assert p.is_file() and not p.is_symlink() and p.is_relative_to(Q/"inputs")
+  b=p.read_bytes();assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==row["sha256"]
+  archive_files[name]={"bytes":len(b),"base64":base64.b64encode(b).decode()}
+-assert sum(x["bytes"] for x in archive_files.values())<131072
+-assert ad["planSHA256"]==cfg["archiveFiles"]["PLAN.archive.actual.json"]["sha256"]
++assert len(archive_files)==30 and sum(x["bytes"] for x in archive_files.values())==42161
++assert ad["fixtureManifestSHA256"]==cfg["inputFiles"]["FIXTURE-MANIFEST.json"]["sha256"]
+ cfg["_sha256"]=hashlib.sha256(cfgbytes).hexdigest()
+ remote=(Q/("FILE-STAGE-ENTRY.template.py" if MODE=="stage" else "ARCHIVE-ENTRY.template.py")).read_text()
+ remote=remote.replace("AD=ROOT_FILL_FRESH_ADMISSION","AD="+repr(ad)).replace("CFG=ROOT_FILL_EXECUTION_BINDING","CFG="+repr(cfg))
+@@ -99,6 +99,7 @@
+   assert len(launches)==len(terms)==1
+   assert launches[0]["launcherPID"]==entry["rootPID"]
+   entry.update(launches[0]);terminal=terms[0]
++ terminal={k:v for k,v in terminal.items() if k!="rawResultBase64"}
+  result.update(outcome="ORIGINAL_ROUTE_TERMINAL",rootEntry=entry,remoteTerminal=terminal,sshExitCode=p.returncode)
+ except BaseException as exc:
+  result.update(error=type(exc).__name__+": "+str(exc)[:2000],remoteOutcomeUncertain=p is not None)
+@@ -118,8 +119,8 @@
+  assert len(roots)==1;root=roots[0]
+  request={"mode":MODE,"deadlineEpoch":end-2,"rootPID":root["rootPID"],"rootPGID":root["rootPGID"],"rootTerminalObserved":p.poll() is not None}
+  if MODE=="stage":
+-  terms=[r for r in rows if r.get("phase")=="STAGE_TERMINAL"];assert len(terms)==1
+-  request["resultSHA256"]=terms[0]["sha256"]
++  terms=[r for r in rows if r.get("phase")=="STAGE_TERMINAL"];assert len(terms)<=1
++  request.update(resultSHA256=terms[0]["sha256"] if terms else None,rawResultBase64=terms[0]["rawResultBase64"] if terms else None,admissionCanonicalSHA256=hashlib.sha256(json.dumps(ad,sort_keys=True,separators=(",",":")).encode()).hexdigest(),entrySSHNaturalExitCode=p.returncode)
+  else:
+   launches=[r for r in rows if "launcherPID" in r and "childPID" in r and "childPGID" in r]
+   terms=[r for r in rows if "childExitCode" in r and "outerDeadlineExceeded" in r]
+@@ -127,7 +128,7 @@
+   assert launches[0]["launcherPID"]==root["rootPID"]
+   request.update({k:launches[0][k] for k in ("childPID","childPGID")})
+   request["launcherTerminalObserved"]=True
+- physical=(Q/"PHYSICAL-ARCHIVE.template.py").read_text().replace("REQUEST=ROOT_FILL_PHYSICAL_REQUEST","REQUEST="+repr(request)).replace("CFG=ROOT_FILL_EXECUTION_BINDING","CFG="+repr(cfg))
++ physical=(Q/"PHYSICAL-FILE-STAGE.template.py").read_text().replace("REQUEST=ROOT_FILL_PHYSICAL_REQUEST","REQUEST="+repr(request)).replace("CFG=ROOT_FILL_EXECUTION_BINDING","CFG="+repr(cfg))
+  assert "ROOT_FILL_" not in physical
+  allowance=end-time.time()-2;assert allowance>6
+  cp=subprocess.Popen(sshargv(physical),stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True);procs.append(cp)
+@@ -165,6 +166,6 @@
+  physical_sha=None;full=False
+  print(json.dumps({"phase":"PHYSICAL_PERSISTENCE_FAILED","error":type(exc).__name__+": "+str(exc)[:2000],"record":physical}),flush=True)
+ raw_result=json.loads((ev/"RESULT.mac-raw.json").read_bytes()) if (ev/"RESULT.mac-raw.json").is_file() else {}
+-success=full and p is not None and p.returncode==0 and raw_result.get("outcome")==("PASS_ARCHIVE_CONTROL_STAGE" if MODE=="stage" else "PASS_UNSIGNED_ARCHIVE_CUSTODY") and "transportPersistenceError" not in result
++success=full and p is not None and p.returncode==0 and raw_result.get("outcome")==("PASS_RICH_INPUT_STAGE" if MODE=="stage" else "PASS_UNSIGNED_ARCHIVE_CUSTODY") and "transportPersistenceError" not in result
+ print(json.dumps({"outcome":"PASS" if success else "FAILED_OR_HANDOFF_REQUIRED","mode":MODE,"physical":physical["outcome"],"physicalSHA256":physical_sha,"evidence":str(ev),"noAutomaticSuccessor":True}),flush=True)
+ sys.exit(0 if success else 1)
