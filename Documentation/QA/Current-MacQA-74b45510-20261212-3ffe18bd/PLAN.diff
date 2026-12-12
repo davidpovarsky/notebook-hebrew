@@ -92,14 +92,14 @@
 +  "sourceStageReceiptPath": null,
 +  "sourceStageClosurePath": null,
 +  "controllerFile": "mac_qa_build_current.py",
-+  "controllerSHA256": "055703bb460c42241c0110a8c09b3239db7edcc08c076e713a1479175c67e90c",
++  "controllerSHA256": "fbb0a1836ea1b6270cead4498b83633436dd985a8caa2bb1799fc25114682a78",
 -  "sourceStageReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/cache-completion-01/RESULT.json",
 -  "sourceStageClosurePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/cache-completion-01/PHYSICAL-CLOSURE.json",
 -  "controllerFile": "mac_qa_build_1102.py",
 -  "controllerSHA256": "5bcaa451a0b74cb71789cad488fc7d7143c8e7224f6a63222e96d7f019dc013b",
    "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
 +  "launcherFile": "mac_qa_launcher_current.py",
-+  "launcherSHA256": "94ec8a63034e8f0391684e83e95902fe9d519ec6c4fe0b963b44643ed35a4269",
++  "launcherSHA256": "72d85d202e3af92fb8a680bd50b56e5291cfa3b0e48f0920052efff9159b8d21",
 -  "launcherFile": "mac_qa_launcher.py",
 -  "launcherSHA256": "bcbb460f07fff23da0588f419ec6328b7e6ecb08829a90c67101275d65529d68",
    "commandLimitSeconds": 1500,
@@ -137,7 +137,7 @@
    "pins": [
      {
        "directory": "beautiful-mermaid-swift",
-@@ -124,5 +119,32 @@
+@@ -124,5 +119,40 @@
        "directory": "SwiftSoup",
        "revision": "8397a860c6955924b584c50c5265c6aac0970015"
      }
@@ -168,6 +168,14 @@
 +  "budgetsReleased": false,
 +  "externalPhysicalClosureRequired": true,
 +  "fullAppBuild": "NOT_RUN",
-+  "UIAcceptance": false
++  "UIAcceptance": false,
++  "newLauncherEntryPublication": {
++    "exclusivePendingLeaf": ".LAUNCHER-ENTRY.pending.json",
++    "publishedLeaf": "LAUNCHER-ENTRY.json",
++    "completeWriteAndOwnershipBeforeLink": true,
++    "maximumWaitSeconds": 5,
++    "clippedToOriginalWorkAndWholeDeadline": true,
++    "clockReset": false
++  }
 -  ]
  }

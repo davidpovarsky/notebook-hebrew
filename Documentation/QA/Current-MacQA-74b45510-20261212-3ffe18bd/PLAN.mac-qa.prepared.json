@@ -68,10 +68,10 @@
   "sourceStageReceiptPath": null,
   "sourceStageClosurePath": null,
   "controllerFile": "mac_qa_build_current.py",
-  "controllerSHA256": "055703bb460c42241c0110a8c09b3239db7edcc08c076e713a1479175c67e90c",
+  "controllerSHA256": "fbb0a1836ea1b6270cead4498b83633436dd985a8caa2bb1799fc25114682a78",
   "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
   "launcherFile": "mac_qa_launcher_current.py",
-  "launcherSHA256": "94ec8a63034e8f0391684e83e95902fe9d519ec6c4fe0b963b44643ed35a4269",
+  "launcherSHA256": "72d85d202e3af92fb8a680bd50b56e5291cfa3b0e48f0920052efff9159b8d21",
   "commandLimitSeconds": 1500,
   "closureReserveSeconds": 60,
   "wallSeconds": 1560,
@@ -146,5 +146,13 @@
   "budgetsReleased": false,
   "externalPhysicalClosureRequired": true,
   "fullAppBuild": "NOT_RUN",
-  "UIAcceptance": false
+  "UIAcceptance": false,
+  "newLauncherEntryPublication": {
+    "exclusivePendingLeaf": ".LAUNCHER-ENTRY.pending.json",
+    "publishedLeaf": "LAUNCHER-ENTRY.json",
+    "completeWriteAndOwnershipBeforeLink": true,
+    "maximumWaitSeconds": 5,
+    "clippedToOriginalWorkAndWholeDeadline": true,
+    "clockReset": false
+  }
 }

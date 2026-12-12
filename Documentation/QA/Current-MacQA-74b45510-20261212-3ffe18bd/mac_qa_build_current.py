@@ -1,5 +1,6 @@
 from pathlib import Path
 import os,json,hashlib,stat,subprocess,time,datetime,signal,fcntl,traceback,contextlib,plistlib,sys
+sys.dont_write_bytecode=True
 from finite_observer import memory_observation, bounded_timeout
 from process_identity import process_identity
 # NEW source binding of the original full Mac QA controller. No app runtime or successor.
@@ -94,7 +95,14 @@ try:
  entry={"atUTC":now(),"identity":process_identity(os.getpid()),"sourceSHA":manifest["sourceSHA"],"planSHA256":sha(plan_path),"controllerSHA256":sha(Path(__file__))}
  assert entry["identity"] and entry["identity"]["pid"]==os.getpid()
  write("CONTROLLER-ENTRY.json",entry)
- launcher_entry=json.loads((ev/"LAUNCHER-ENTRY.json").read_text())
+ admission=json.loads(admission_path.read_text())
+ launcher_entry_path=ev/"LAUNCHER-ENTRY.json"
+ entry_deadline=min(time.monotonic()+5,operation_deadline,time.monotonic()+datetime.datetime.fromisoformat(admission["absoluteDeadlineUTC"]).timestamp()-time.time()-60)
+ while not launcher_entry_path.exists():
+  if time.monotonic()>=entry_deadline:raise TimeoutError("Atomic launcher entry was not published within the original work window")
+  time.sleep(min(0.01,max(0,entry_deadline-time.monotonic())))
+ assert not launcher_entry_path.is_symlink()
+ launcher_entry=json.loads(launcher_entry_path.read_text())
  assert launcher_entry["sourceSHA"]==manifest["sourceSHA"] and launcher_entry["planSHA256"]==sha(plan_path)
  assert launcher_entry["childPID"]==launcher_entry["childPGID"]==entry["identity"]["pgid"]
  assert not (ev/"RESULT.json").exists()

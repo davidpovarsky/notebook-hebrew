@@ -1,0 +1,53 @@
+--- 43b/mac_qa_build_current.py
++++ mac_qa_build_current.py
+@@ -1,5 +1,6 @@
+ from pathlib import Path
+ import os,json,hashlib,stat,subprocess,time,datetime,signal,fcntl,traceback,contextlib,plistlib,sys
++sys.dont_write_bytecode=True
+ from finite_observer import memory_observation, bounded_timeout
+ from process_identity import process_identity
+ # NEW source binding of the original full Mac QA controller. No app runtime or successor.
+@@ -94,7 +95,14 @@
+  entry={"atUTC":now(),"identity":process_identity(os.getpid()),"sourceSHA":manifest["sourceSHA"],"planSHA256":sha(plan_path),"controllerSHA256":sha(Path(__file__))}
+  assert entry["identity"] and entry["identity"]["pid"]==os.getpid()
+  write("CONTROLLER-ENTRY.json",entry)
++ admission=json.loads(admission_path.read_text())
++ launcher_entry_path=ev/"LAUNCHER-ENTRY.json"
++ entry_deadline=min(time.monotonic()+5,operation_deadline,time.monotonic()+datetime.datetime.fromisoformat(admission["absoluteDeadlineUTC"]).timestamp()-time.time()-60)
++ while not launcher_entry_path.exists():
++  if time.monotonic()>=entry_deadline:raise TimeoutError("Atomic launcher entry was not published within the original work window")
++  time.sleep(min(0.01,max(0,entry_deadline-time.monotonic())))
++ assert not launcher_entry_path.is_symlink()
++ launcher_entry=json.loads(launcher_entry_path.read_text())
+- launcher_entry=json.loads((ev/"LAUNCHER-ENTRY.json").read_text())
+  assert launcher_entry["sourceSHA"]==manifest["sourceSHA"] and launcher_entry["planSHA256"]==sha(plan_path)
+  assert launcher_entry["childPID"]==launcher_entry["childPGID"]==entry["identity"]["pgid"]
+  assert not (ev/"RESULT.json").exists()
+--- 43b/mac_qa_launcher_current.py
++++ mac_qa_launcher_current.py
+@@ -8,6 +8,7 @@
+ import subprocess
+ import sys
+ import time
++sys.dont_write_bytecode=True
+ from process_identity import process_identity
+ 
+ p,a=map(Path,sys.argv[1:3])
+@@ -44,9 +45,14 @@
+     proc=subprocess.Popen(argv,start_new_session=True)
+     entry={"at":dt.datetime.now(dt.timezone.utc).isoformat(),"identity":identity,"launcherPID":os.getpid(),"childPID":proc.pid,"childPGID":proc.pid,"argv":argv,"sourceSHA":plan["sourceSHA"],"planSHA256":sha(p)}
+     print(json.dumps(entry),flush=True)
++    pending=ev/".LAUNCHER-ENTRY.pending.json"
++    with pending.open("x") as out:
++        out.write(json.dumps(entry,indent=2)+"\n");out.flush();os.fchown(out.fileno(),501,20);os.fsync(out.fileno())
++    os.link(pending,ev/"LAUNCHER-ENTRY.json")
++    pending.unlink()
++    directory_fd=os.open(ev,os.O_RDONLY)
++    try:os.fsync(directory_fd)
++    finally:os.close(directory_fd)
+-    with (ev/"LAUNCHER-ENTRY.json").open("x") as out:
+-        out.write(json.dumps(entry,indent=2)+"\n");out.flush();os.fsync(out.fileno())
+-    os.chown(ev/"LAUNCHER-ENTRY.json",501,20)
+     proc.wait(timeout=max(0,(end-dt.datetime.now(dt.timezone.utc)).total_seconds()-15))
+ except subprocess.TimeoutExpired:
+     timeout=True
