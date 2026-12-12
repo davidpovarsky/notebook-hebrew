@@ -1,0 +1,34 @@
+{
+  "at": "2026-12-12T00:45:17.848147+00:00",
+  "observerPID": 78041,
+  "observerPGID": 78040,
+  "resultPath": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/evidence/notebookkit-c846-native-01/RESULT.json",
+  "resultSHA256": "f1f7b77bee63d19eee72b8c96310a1ab5f7394ec4aa62de4a752806eef92b591",
+  "resultBytes": 25288,
+  "passed": [
+    "AppleNotesSyncCheckpointBridgeTests.testCompletedIncomingKeepsClaimUnknownOnBusyThenShowsRecoveryAfterExplicitRetry",
+    "AppleNotesSyncCheckpointBridgeTests.testOutboxRefreshRejectsStaleDestinationRevisionAndCancelledCompletions"
+  ],
+  "logs": {
+    "resolve": {
+      "bytes": 1195,
+      "sha256": "ae3c38224d1c5bd17d8a93c63379c378d84f77a5756b19c3d785ed9cd764f106",
+      "seconds": 6.477251,
+      "peakObservedGroupRSSBytes": 27328512,
+      "maximumObservedWorkingGrowthBytes": 0,
+      "exitCode": 0,
+      "stopReason": null
+    },
+    "native": {
+      "bytes": 40009,
+      "sha256": "6fb81d9564313fa4d1d256ecb918731c6a98df68635dfa581b4e2b5070a2d5e0",
+      "seconds": 203.000496,
+      "peakObservedGroupRSSBytes": 684081152,
+      "maximumObservedWorkingGrowthBytes": 909742080,
+      "exitCode": 0,
+      "stopReason": null
+    }
+  },
+  "nativeTail": "l init(defaults: UserDefaults = .standard, stateRoot: URL? = nil, managedRoot: URL? = nil, bookmarkCreationOptions: URL.BookmarkCreationOptions? = nil, bookmarkResolutionOptions: URL.BookmarkResolutionOptions? = nil, readMarkdown: @escaping @Sendable (URL) throws -> String = { try String(contentsOf: $0, encoding: .utf8) }, readExport: @escaping @Sendable (URL) throws -> NotebookKit.AppleNotesSyncEngine.Snapshot = { try AppleNotesSyncExports.read($0) })}\n  \u001b[0;36m|\u001b[0;0m                     `- \u001b[1;39mnote: \u001b[1;39m'init(defaults:stateRoot:managedRoot:bookmarkCreationOptions:bookmarkResolutionOptions:readMarkdown:readExport:)' declared here\u001b[0;0m\n\u001b[0;36m3 |\u001b[0;0m \n\n[#TrailingClosureMatching]: <https://docs.swift.org/compiler/documentation/diagnostics/trailing-closure-matching>\n[566\u2009/\u2009570] NotebookKitTests-product\n[568\u2009/\u2009570] NotebookKitTests-product\nBuild complete! (190,46 secs)\nTest Suite 'Selected tests' started at 2026-12-12 01:43:45.859.\nTest Suite 'NotebookKitTests.xctest' started at 2026-12-12 01:43:45.860.\nTest Suite 'AppleNotesSyncCheckpointBridgeTests' started at 2026-12-12 01:43:45.860.\nTest Case '-[NotebookKitTests.AppleNotesSyncCheckpointBridgeTests testCompletedIncomingKeepsClaimUnknownOnBusyThenShowsRecoveryAfterExplicitRetry]' started.\nTest Case '-[NotebookKitTests.AppleNotesSyncCheckpointBridgeTests testCompletedIncomingKeepsClaimUnknownOnBusyThenShowsRecoveryAfterExplicitRetry]' passed (0.054 seconds).\nTest Case '-[NotebookKitTests.AppleNotesSyncCheckpointBridgeTests testOutboxRefreshRejectsStaleDestinationRevisionAndCancelledCompletions]' started.\nTest Case '-[NotebookKitTests.AppleNotesSyncCheckpointBridgeTests testOutboxRefreshRejectsStaleDestinationRevisionAndCancelledCompletions]' passed (0.013 seconds).\nTest Suite 'AppleNotesSyncCheckpointBridgeTests' passed at 2026-12-12 01:43:45.928.\n\t Executed 2 tests, with 0 failures (0 unexpected) in 0.067 (0.068) seconds\nTest Suite 'NotebookKitTests.xctest' passed at 2026-12-12 01:43:45.928.\n\t Executed 2 tests, with 0 failures (0 unexpected) in 0.067 (0.068) seconds\nTest Suite 'Selected tests' passed at 2026-12-12 01:43:45.928.\n\t Executed 2 tests, with 0 failures (0 unexpected) in 0.067 (0.069) seconds\n",
+  "sourceMismatchesAfter": []
+}

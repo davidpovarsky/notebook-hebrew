@@ -1,0 +1,49 @@
+{
+  "startedAt": "2026-12-12T00:40:19.558963+00:00",
+  "endedAt": "2026-12-12T00:40:26.036214+00:00",
+  "exitCode": 0,
+  "stopReason": null,
+  "peakObservedGroupRSSBytes": 27328512,
+  "samples": [
+    {
+      "at": "2026-12-12T00:40:19.695113+00:00",
+      "rssBytes": 4194304,
+      "pids": [
+        75759
+      ],
+      "freeBytes": 8142848000
+    },
+    {
+      "at": "2026-12-12T00:40:21.817658+00:00",
+      "rssBytes": 25837568,
+      "pids": [
+        75759
+      ],
+      "freeBytes": 8141516800
+    },
+    {
+      "at": "2026-12-12T00:40:24.029194+00:00",
+      "rssBytes": 27328512,
+      "pids": [
+        75759
+      ],
+      "freeBytes": 8118489088
+    }
+  ],
+  "logBytes": 1195,
+  "logSHA256": "ae3c38224d1c5bd17d8a93c63379c378d84f77a5756b19c3d785ed9cd764f106",
+  "command": [
+    "/usr/bin/xcrun",
+    "swift",
+    "package",
+    "--package-path",
+    "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/source/Packages/NotebookKit",
+    "--scratch-path",
+    "/Users/m1/caches/managed/derived/65b99a3474ec5f2c7087f26a",
+    "--cache-path",
+    "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+    "--skip-update",
+    "resolve",
+    "--force-resolved-versions"
+  ]
+}
