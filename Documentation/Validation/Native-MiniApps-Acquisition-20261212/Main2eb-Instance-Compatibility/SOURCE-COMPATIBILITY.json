@@ -1,0 +1,205 @@
+{
+  "status": "FOUNDATION_API_COMPATIBLE_TEXTSTUDIO_INSTANCE_COMPOSITION_REQUIRED",
+  "producer": "2eb1dd9ec8ee02c20d4fb54b746ba8f084ba09ae",
+  "consumer": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+  "priorAcquisition": "26335dd5841a631dc5e59f408c656c410887ad92",
+  "priorCoherentSDK": "6f1bd7c78a28053fb540edc9068ad02d0d6db56f",
+  "reviewScope": "Actual source/API compatibility only. No whole-producer re-review, dependency adoption, install, resolver, compiler, test, CI dispatch or watch.",
+  "foundation": [
+    {
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "gitBlob": "fda0b17a8e5dc01c378bbe11fd0df8bfc859b810",
+      "comparison": "compiledInstanceDestination body independently byte-equal6f; current Main surrounding host preserved"
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "gitBlob": "1a14fd6ab8d73fbf34825ee587e8e4d17a818b0c",
+      "comparison": "Exact Git blob equals original6f"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinCompiledMiniAppProvider.swift",
+      "gitBlob": "2b8ace62bab048adeb72c1ae59df973ff0476750",
+      "comparison": "Exact Git blob equals original6f"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsLibrary.swift",
+      "gitBlob": "643d6807e758855fbe3bc71078ffb7045002fda3",
+      "comparison": "Exact Git blob equals original6f"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinMiniAppsUI/HanlinMiniAppsServices.swift",
+      "gitBlob": "9b90cf64100a4bd9ff136be8bb222466ec47a2de",
+      "comparison": "Exact Git blob equals original6f"
+    }
+  ],
+  "consumerSources": [
+    {
+      "path": "Notebook/NotebookApp.swift",
+      "sha256": "29bd5f36b22c845350d12bf1753b4777605a60147e03419be3aa2493fc8a9850",
+      "bytes": 2799
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinApplication.swift",
+      "sha256": "2fbb2e48cb6e79b84c2c1b7e076a72581b06237aaa9fb691def145139dd76721",
+      "bytes": 10550,
+      "exact26335": true
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinServiceScopes.swift",
+      "sha256": "8e8e915d880d98b40af34f96b5cadc1bee1500898cfaf2dcbe21822e0dfa299e",
+      "bytes": 11967,
+      "exact26335": true
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Package.swift",
+      "sha256": "a47261078127d9dac7aab8679906d68b5776eca2240fd39450ace42a399e81c8",
+      "bytes": 6148,
+      "exact26335": true
+    },
+    {
+      "path": "Packages/NotebookHanlinMiniApps/Sources/NotebookMiniAppsHost/NotebookMiniAppsHost.swift",
+      "sha256": "eec9445684b4c69b86665d0e811064b63f1a72ad534fe0d37f6fb6597b6ff9a2",
+      "bytes": 28550
+    },
+    {
+      "path": "Packages/NotebookHanlinMiniApps/Sources/NotebookMiniAppsHost/NotebookTextStudioMountedPresentation.swift",
+      "sha256": "ade8cf18963935667f731c4088287dace2bb8ade8ccba330902cde7aa043ab54",
+      "bytes": 6326
+    },
+    {
+      "path": "Packages/NotebookHanlinMiniApps/Sources/NotebookInlineMiniApps/NotebookTextStudioInstanceAccess.swift",
+      "sha256": "da8cf8399ab125d21dfa3a0b4284973a385d8e4bd9f128037ad618419d1debc9",
+      "bytes": 9166
+    },
+    {
+      "path": "Packages/NotebookHanlinMiniApps/Package.swift",
+      "sha256": "eb4cc5b9f1e63b8563325e8b24111161accd2a31684c4689876548f02a2648ef",
+      "bytes": 7560
+    }
+  ],
+  "compatibleCalls": [
+    "Application nativeMiniAppsServices() -> actual original Context.miniAppsServices()",
+    "Application nativeMiniAppsLibrary(catalogFilter:onSelect:) -> original configured Library services/onSelect overload",
+    "Same catalog projection; original launch/packageManagement/openInstance forwarded",
+    "Host actual original catalog selection and openInstance(item, issued native access)",
+    "Mounted handle identity/view/hasPendingChanges/commitPendingChanges/replaceSnapshot/revoke",
+    "Original full nativeReference/payload/operationID and applied native-effect outcome preserved"
+  ],
+  "targetMembership": {
+    "source": "Authenticated GitHub contents API at exact2eb",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/contents/Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp?ref=2eb1dd9ec8ee02c20d4fb54b746ba8f084ba09ae",
+    "count": 6,
+    "entries": [
+      {
+        "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioModels.swift",
+        "gitBlob": "37da37eb4dc577b70380200c47bee9c4b235891a",
+        "bytes": 2539,
+        "type": "file"
+      },
+      {
+        "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioProtocols.swift",
+        "gitBlob": "783ddf4772c087c63c5c40bd1c22eb30f307b048",
+        "bytes": 2156,
+        "type": "file"
+      },
+      {
+        "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioService.swift",
+        "gitBlob": "f330cf730e3a27fcb8e7f248dcfa36af91155186",
+        "bytes": 3692,
+        "type": "file"
+      },
+      {
+        "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioStore.swift",
+        "gitBlob": "5f0b34e7f44b8ccbdd8981d819ac098471abed3f",
+        "bytes": 1661,
+        "type": "file"
+      },
+      {
+        "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioViews.swift",
+        "gitBlob": "f63d2aa7923524fe3189ff8e3e0d3186f542afde",
+        "bytes": 14219,
+        "type": "file"
+      },
+      {
+        "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/TextStudioMiniApp.swift",
+        "gitBlob": "7aca2b915ed165f4b02373edadfc7a2eb9f7e6c5",
+        "bytes": 7672,
+        "type": "file"
+      }
+    ],
+    "everyFileContentRead": true,
+    "rootManifestGitBlob": "5862804e7e4bca21da5a91a725fc16ac9ac3ad39",
+    "rootTargetExcerpt": "        .target(\n            name: \"HanlinTextStudioMiniApp\",\n            dependencies: [.target(name: \"HanlinPlatformContracts\"), .target(name: \"HanlinMiniAppCore\")],\n            path: \"Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp\"\n        ),\n        .testTarget(",
+    "absentFromAllSixFiles": [
+      {
+        "symbol": "NativeAppTextStudioInstancePayload",
+        "matches": 0
+      },
+      {
+        "symbol": "HanlinCompiledInstanceMiniAppProvider",
+        "matches": 0
+      },
+      {
+        "symbol": "makeInstancePresentation",
+        "matches": 0
+      },
+      {
+        "symbol": "instanceInputEpoch",
+        "matches": 0
+      }
+    ]
+  },
+  "blockers": [
+    {
+      "kind": "Source compile contract",
+      "consumerPath": "Packages/NotebookHanlinMiniApps/Sources/NotebookInlineMiniApps/NotebookTextStudioInstanceAccess.swift",
+      "required": "NativeAppTextStudioInstancePayload.initialState(draft:) and validate(_:)",
+      "finding": "Current2eb target still contains standalone TextStudio. The required instance payload declaration is absent from the complete six-file target. Consumer's calls are unconditional."
+    },
+    {
+      "kind": "Original runtime adoption",
+      "producerPath": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "required": "Registered TextStudio provider conforms to HanlinCompiledInstanceMiniAppProvider and supplies makeInstancePresentation",
+      "finding": "Actual2eb TextStudioMiniAppProvider only conforms to HanlinCompiledMiniAppProvider. Restored compiledInstanceDestination correctly throws unsupportedRuntime instead of opening the app-global standalone view."
+    },
+    {
+      "kind": "Native input frontier",
+      "finding": "Actual2eb Store/Views remain the standalone implementation. M05bc owns the original native input synchronization, authoritative snapshot replacement and generated-summary constraints; these are not supplied by the restored generic foundation."
+    }
+  ],
+  "requiredOriginalM": {
+    "commit": "05bc8f601ee15f647218a09008711f1a462ad503",
+    "source": [
+      {
+        "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/TextStudioMiniApp.swift",
+        "gitBlob": "32de2d5a45d7cd3fd314f758d7c01136ab23807d"
+      },
+      {
+        "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioStore.swift",
+        "gitBlob": "3ae5d9795517ada92e48f022d029b4bb3ee6b6b6"
+      },
+      {
+        "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioViews.swift",
+        "gitBlob": "c610ea584169804628ad9a2b65370ef182fc96c9"
+      }
+    ],
+    "originalTest": "Packages/HanlinTextStudioMiniApp/Tests/HanlinTextStudioMiniAppTests/TextStudioInstanceInputTests.swift",
+    "disposition": "Original published four-file M leaf; integrate through its existing owner, preserving any separately owned current UIKit-font hunk. No duplicate author or restoration requested. Its three authored methods remain NOT_RUN."
+  },
+  "producerQualification": {
+    "owner": "Main only",
+    "run": "48978238482",
+    "job": "150644620947",
+    "scope": "Original instance6 + Node9; not TextStudio/Notebook acceptance",
+    "observedByInspector": false
+  },
+  "noOverlap": {
+    "hTwoHostConstructorMetadataCallsites": true,
+    "bExportEntryGuard": true,
+    "bThreeArtifactDetailViewReadViewFormattingHunks": true,
+    "mUIKitMakeUIViewFontBlock": true,
+    "originalTorahSchema": "aa02dbe remains published, unchanged and solely owned"
+  },
+  "disposition": "Do not adopt2eb as a complete Notebook TextStudio source vector. Existing Notebook3cf/26335 acquisition signatures need no compensating rewrite for the restored foundation. Main/SDK retain original composition and qualification.",
+  "sealedAt": "2026-12-12T13:42:01.443559+00:00"
+}
