@@ -1,0 +1,454 @@
+--- transfer02/PACK-UNSIGNED-ARCHIVE.py
++++ transfer01/PACK-UNSIGNED-ARCHIVE.py
+@@ -187,7 +187,6 @@
+     work_end = min(work_end, whole_end-30)
+     assert admission['wholeSeconds'] == 180 and admission['workSeconds'] == 150
+     assert admission['ownNewDiskBytes'] == 134217728
+-    assert admission['receiverBudgetBytes'] == plan['receiverBudgetBytes'] == 268435456
+     assert admission['ownRAMBytes'] == 268435456
+     assert admission['osDiskBytes'] >= 4294967296
+     assert admission['osRAMBytes'] >= 2147483648
+@@ -268,8 +267,7 @@
+     restored_estimate += sum(((len(raw)+block-1)//block)*block for raw in proof_raw.values())
+     metadata_allowance = plan['receiptAndMetadataAllowanceBytes']
+     assert metadata_allowance == 2097152
+-    packet_limit = min(admission['ownNewDiskBytes'] - metadata_allowance,
+-                       admission['receiverBudgetBytes'] - restored_estimate - metadata_allowance)
++    packet_limit = admission['ownNewDiskBytes'] - restored_estimate - metadata_allowance
+     assert packet_limit > 0
+ 
+     with packet.open('xb'):
+@@ -348,8 +346,7 @@
+     packet_sha = digest(packet)
+     packet_allocated = packet.stat().st_blocks*512
+     projected_receiving = packet_allocated + restored_estimate + metadata_allowance
+-    assert packet_allocated + metadata_allowance <= admission['ownNewDiskBytes']
+-    assert projected_receiving <= admission['receiverBudgetBytes']
++    assert projected_receiving <= admission['ownNewDiskBytes']
+     save('PACKET-ARCHIVE-MEMBERS.json', before)
+     save('PACKET-DIRECTORY-MODES.json', directories)
+     result.update(outcome='PASS', packetPath=str(packet), packetBytes=packet.stat().st_size,
+@@ -362,7 +359,6 @@
+         allUnsignedArchiveBytesSymlinksModesExact=True, sourceInventoryBeforeAfterExact=True,
+         restoredAllocationConservativeEstimateBytes=restored_estimate,
+         receiptAndMetadataAllowanceBytes=metadata_allowance,
+-        sourcePacketBudgetBytes=admission['ownNewDiskBytes'], receiverBudgetBytes=admission['receiverBudgetBytes'],
+         projectedMac1ReceivingNewBytes=projected_receiving,
+         actualMac1RestoredAllocationBytes=None, actualMac1TransferResult=None)
+ except BaseException as exc:
+--- transfer02/STREAM-UNSIGNED-ARCHIVE.py
++++ transfer01/STREAM-UNSIGNED-ARCHIVE.py
+@@ -13,7 +13,7 @@
+ assert ad['rootGranted'] is True and sha(plan_path)==ad['planSHA256']
+ assert sha(__file__)==ad['controllerSHA256']
+ assert ad['totalSeconds']==180 and ad['workSeconds']==150
+-assert ad['ownNewDiskBytes']==ad['receiverBudgetBytes']==plan['receiverBudgetBytes']==268435456 and ad['ownRAMBytes']==268435456
++assert ad['ownNewDiskBytes']==134217728 and ad['ownRAMBytes']==268435456
+ assert ad['osDiskBytes']>=4294967296 and ad['osRAMBytes']>=2147483648
+ assert ad['peerDiskBytes']>=0 and ad['peerRAMBytes']>=0 and ad['peerGCPBudgetBytes']>=0
+ assert ad['currentDualHostPeerJoinConfirmed'] is True and ad['noUnreconciledPacketWriter'] is True
+@@ -39,9 +39,7 @@
+     assert B[key]==pr[key]
+ for name,key in [('ARCHIVE-RESULT.json','archiveResultSHA256'),('ARCHIVE-PHYSICAL-CLOSURE.json','archiveFullSHA256'),('ARCHIVE-FILES.json','archiveFilesSHA256'),('ACTUAL-FIVE-PRODUCTS.json','productReceiptSHA256')]:
+     assert B['proofHashes'][name]==pr[key]
+-assert pr['sourcePacketBudgetBytes']==134217728 and 0<pr['packetBytes']<=134217728
+-assert B['receiverBudgetBytes']==pr['receiverBudgetBytes']==ad['receiverBudgetBytes']
+-assert pr['projectedMac1ReceivingNewBytes']<=ad['receiverBudgetBytes']
++assert pr['projectedMac1ReceivingNewBytes']<=134217728
+ assert sha(plan['packetFullGCPPath'])==plan['packetFullSHA256']
+ pf=json.loads(pathlib.Path(plan['packetFullGCPPath']).read_bytes())
+ assert pf['outcome']=='FULL_PACKAGING_PHYSICAL_RETURN' and pf['resultSHA256']==plan['packetResultSHA256']
+--- transfer02/RECEIVER-INIT.py
++++ transfer01/RECEIVER-INIT.py
+@@ -1,5 +1,5 @@
+ import os,sys,json,pathlib,subprocess,datetime,shutil,socket,re
+-root=pathlib.Path('/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-02')
++root=pathlib.Path('/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-01')
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==501
+ assert not os.path.lexists(root)
+ records=[]
+@@ -18,8 +18,7 @@
+ percent=int(re.search(r'free percentage:\s*(\d+)%',memory).group(1))
+ free=shutil.disk_usage('/Users/m1/builds').free
+ assert pressure=='1' and free>=(AD['osDiskBytes']+AD['peerDiskBytes']+AD['ownNewDiskBytes']) and 17179869184*percent//100>=(AD['osRAMBytes']+AD['peerRAMBytes']+AD['ownRAMBytes']),('capacity',free,percent,pressure)
+-assert AD['ownNewDiskBytes']==AD['receiverBudgetBytes']==268435456
+ root.mkdir(mode=0o700);(root/'received').mkdir(mode=0o700)
+-d={'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'controllerPID':os.getpid(),'commands':records,'freeBytes':free,'freeMemoryPercent':percent,'pressureLevel':pressure,'requiredDiskBytes':(AD['osDiskBytes']+AD['peerDiskBytes']+AD['ownNewDiskBytes']),'requiredRAMBytes':(AD['osRAMBytes']+AD['peerRAMBytes']+AD['ownRAMBytes']),'ownNewDiskBytes':268435456,'receiverBudgetBytes':AD['receiverBudgetBytes'],'ownRAMBytes':268435456,'peerDiskBytes':AD['peerDiskBytes'],'peerRAMBytes':AD['peerRAMBytes'],'osDiskBytes':AD['osDiskBytes'],'osRAMBytes':AD['osRAMBytes'],'scope':'Receive and verify immutable complete unsigned1102 Archive; no launch/registration/signing/source/user-data changes.'}
++d={'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'controllerPID':os.getpid(),'commands':records,'freeBytes':free,'freeMemoryPercent':percent,'pressureLevel':pressure,'requiredDiskBytes':(AD['osDiskBytes']+AD['peerDiskBytes']+AD['ownNewDiskBytes']),'requiredRAMBytes':(AD['osRAMBytes']+AD['peerRAMBytes']+AD['ownRAMBytes']),'ownNewDiskBytes':134217728,'ownRAMBytes':268435456,'peerDiskBytes':AD['peerDiskBytes'],'peerRAMBytes':AD['peerRAMBytes'],'osDiskBytes':AD['osDiskBytes'],'osRAMBytes':AD['osRAMBytes'],'scope':'Receive and verify immutable complete unsigned1102 Archive; no launch/registration/signing/source/user-data changes.'}
+ (root/'TRANSFER-ADMISSION.json').write_text(json.dumps(d,indent=2)+'\n')
+ print(json.dumps(d))
+--- transfer02/RECEIVER-VERIFY.py
++++ transfer01/RECEIVER-VERIFY.py
+@@ -1,5 +1,5 @@
+ import os,json,pathlib,subprocess,datetime,shutil,socket,hashlib,tarfile,posixpath,plistlib,time,stat,re
+-root=pathlib.Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-02")
++root=pathlib.Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-01")
+ packet=root/'received/notebook-unsigned-2026121102-57f8ff69.tar.gz'
+ out=root/'restored';app=out/'NotebookUnsigned.xcarchive';records=[]
+ SOURCE='57f8ff693807700e6dc9f177a845c5f1ebc38a91'
+@@ -10,8 +10,7 @@
+ assert B['sourceSHA']==SOURCE and B['archiveSourcePath']==ARCHIVE_SOURCE_PATH
+ assert type(B['packetBytes']) is int and 0<B['packetBytes']<=134217728
+ assert type(B['archiveRootMode']) is int and 0<=B['archiveRootMode']<=0o7777
+-assert B['receiverBudgetBytes']==268435456
+-assert B['projectedMac1ReceivingNewBytes']<=B['receiverBudgetBytes']
++assert B['projectedMac1ReceivingNewBytes']<=134217728
+ assert set(B['proofHashes'])=={'ARCHIVE-RESULT.json','ARCHIVE-PHYSICAL-CLOSURE.json','ARCHIVE-FILES.json','ACTUAL-FIVE-PRODUCTS.json'}
+ assert all(re.fullmatch('[0-9a-f]{64}',v) for v in B['proofHashes'].values())
+ assert packet.is_file() and not packet.is_symlink() and packet.stat().st_size==B['packetBytes']
+@@ -188,7 +187,7 @@
+  assert digest(product/info['CFBundleExecutable'])==item['executableSHA256']
+  identities.append({k:item[k] for k in ('path','bundleID','version','build','platform','infoSHA256','executableSHA256')})
+ allocated=sum(p.lstat().st_blocks*512 for p in root.rglob('*'))
+-assert allocated<=B['receiverBudgetBytes'] and time.monotonic()-start<75
++assert allocated<=134217728 and time.monotonic()-start<75
+ result={'status':'TRANSFER_VERIFIED','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+  'controllerPID':os.getpid(),'commands':records,'elapsedSeconds':time.monotonic()-start,
+  'packageSHA256':B['packetSHA256'],'packageBytes':B['packetBytes'],'archivePath':str(app),
+@@ -199,7 +198,7 @@
+  'archiveFullSHA256':B['proofHashes']['ARCHIVE-PHYSICAL-CLOSURE.json'],
+  'productReceiptSHA256':B['proofHashes']['ACTUAL-FIVE-PRODUCTS.json'],
+  'archiveManifestPath':str(out/'ARCHIVE-FILES.json'),'version':'1.5.2/2026121102',
+- 'allocatedBytes':allocated,'receiverBudgetBytes':B['receiverBudgetBytes'],'freeBytesAfter':shutil.disk_usage(root).free,
++ 'allocatedBytes':allocated,'freeBytesAfter':shutil.disk_usage(root).free,
+  'appLaunched':False,'appRegistered':False,'signed':False,'exported':False,'uploaded':False,
+  'signingOrProfilesChanged':False,'originalCopiesChanged':False,'automaticSuccessor':False}
+ (root/'TRANSFER-RESULT.json').write_text(json.dumps(result,indent=2)+'\n')
+--- transfer02/DISPATCH-STREAM.template.py
++++ transfer01/DISPATCH-STREAM.template.py
+@@ -1,9 +1,9 @@
+ import os,sys,pathlib,json,hashlib,datetime,shutil,subprocess
+ PREFLIGHT=ROOT_FILL_FRESH_DUAL_HOST_READ
+ AD=ROOT_FILL_FRESH_ROOT_ADMISSION
+-W=pathlib.Path("/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/unsigned-archive-transfer-02")
++W=pathlib.Path("/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/unsigned-archive-transfer-01")
+ B=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd')
+-C=B/'stable-release-1102-unsigned-archive-transfer-02-control';E=B/'stable-release-1102-unsigned-archive-transfer-02'
++C=B/'stable-release-1102-unsigned-archive-transfer-01-control';E=B/'stable-release-1102-unsigned-archive-transfer-01'
+ now=datetime.datetime.now(datetime.timezone.utc)
+ assert AD['rootGranted'] is True and AD['owner']=='/root/apple_notes_sync'
+ assert now<=datetime.datetime.fromisoformat(AD['startByUTC'])
+@@ -20,8 +20,8 @@
+ src=next(x['result']for x in PREFLIGHT['hosts']if x['role']=='source');dst=next(x['result']for x in PREFLIGHT['hosts']if x['role']=='target')
+ assert src['packet']['noOpenHandles']and dst['target']['lexicallyAbsent']and dst['target']['parentNotSymlink']
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+-assert sha(W/'STREAM-UNSIGNED-ARCHIVE.py')=='d6add163ff34b55ef9340e7b40a4aa420f047895f520d3185dd4da37ba1c4c60'
+-assert sha(W/'STREAM-PLAN.json')=='ce28512bf9944ed8c1877640fc37436b78d726516da207f05632addda9d033af'
++assert sha(W/'STREAM-UNSIGNED-ARCHIVE.py')=='e0b3e6c845ca5a813d4b759763205248f06d1a61df98fbf6e7996f5c777f63b8'
++assert sha(W/'STREAM-PLAN.json')=='892786ef568f79d547ad26e9fd0c79d6b1643b9b8a28b09347a3923dc80ff4f5'
+ if os.getpgrp()!=os.getpid():os.setsid()
+ C.mkdir();os.chown(C,999,1003)
+ def save(n,d):
+@@ -31,7 +31,7 @@
+ ph=save('DUAL-HOST-PREFLIGHT.json',PREFLIGHT)
+ ad=dict(AD)
+ assert ad['totalSeconds']==180 and ad['workSeconds']==150
+-assert ad['ownNewDiskBytes']==ad['receiverBudgetBytes']==268435456 and ad['ownRAMBytes']==268435456
++assert ad['ownNewDiskBytes']==134217728 and ad['ownRAMBytes']==268435456
+ assert ad['planSHA256']==sha(W/'STREAM-PLAN.json') and ad['controllerSHA256']==sha(W/'STREAM-UNSIGNED-ARCHIVE.py')
+ assert 0<(datetime.datetime.fromisoformat(ad['latestWholeStopUTC'])-now).total_seconds()<=180
+ assert src['hostname']=='b9c3396a-d75c-4700-870e-9cb7387c97ae' and dst['hostname']=='109bcd84-6a7a-475f-9c53-0cf427912d04'
+--- transfer02/PHYSICAL-STREAM.template.py
++++ transfer01/PHYSICAL-STREAM.template.py
+@@ -1,8 +1,8 @@
+ import os,pathlib,json,hashlib,subprocess,shlex,concurrent.futures,datetime,time,base64,shutil
+-B=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd');E=B/'stable-release-1102-unsigned-archive-transfer-02';C=B/'stable-release-1102-unsigned-archive-transfer-02-control'
++B=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd');E=B/'stable-release-1102-unsigned-archive-transfer-01';C=B/'stable-release-1102-unsigned-archive-transfer-01-control'
+ PROVIDER=ROOT_FILL_ACTUAL_PROVIDER_TERMINAL
+ assert PROVIDER['status']=='succeeded' and PROVIDER['exit_code']==0 and PROVIDER.get('output_truncated') is not True
+-REMOTE="import os,sys,json,pathlib,hashlib,shutil,socket,time,datetime,subprocess,base64,stat\nP=ROOT_PHYSICAL_PARAMS\nassert os.getuid()==501 and socket.gethostname()==P['hostname']\nroot=pathlib.Path(P['root']);packet=pathlib.Path(P['packet'])\ndef gone(n,g=False):\n try:(os.killpg if g else os.kill)(n,0);return False\n except ProcessLookupError:return True\n except PermissionError:return False\nsamples=[]\nfor i in range(2):\n samples.append({'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pids':[{'pid':x,'absent':gone(x)}for x in P['pids']],'groups':[{'pgid':x,'absent':gone(x,True)}for x in P['pgids']]})\n if i==0:time.sleep(5)\nassert all(x['absent']for s in samples for k in ('pids','groups')for x in s[k])\nh=hashlib.sha256()\nwith packet.open('rb')as f:\n for b in iter(lambda:f.read(1048576),b''):h.update(b)\nassert h.hexdigest()==P['packetSHA256']and packet.stat().st_size==P['packetBytes']\ncmd=subprocess.Popen(['/usr/sbin/lsof','-nP','-F','pcfan','--',str(packet)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)\ntry:o,e=cmd.communicate(timeout=5)\nexcept subprocess.TimeoutExpired:\n if cmd.poll()is None:os.killpg(cmd.pid,15)\n o,e=cmd.communicate(timeout=2);raise\nassert cmd.returncode==1 and not o.strip(),(cmd.returncode,o,e)\nfiles=[]\nfor name in P['files']:\n p=root/name;assert p.is_file()and not p.is_symlink()and p.stat().st_uid==501\n raw=p.read_bytes();assert len(raw)<131072\n files.append({'name':name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'base64':base64.b64encode(raw).decode()})\nfull={'outcome':'FULL_TRANSFER_PHYSICAL_RETURN','role':P['role'],'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'hostname':socket.gethostname(),'observations':samples,'operationLocksAcquired':0,'exclusiveAbsentNamespaceAndProofFilesWereOriginalOwnershipGuards':True,'packetSHA256':h.hexdigest(),'packetBytes':packet.stat().st_size,'packetNoOpenHandles':True,'lsofPID':cmd.pid,'lsofPGID':cmd.pid,'lsofExit':cmd.returncode,'freeDiskBytes':shutil.disk_usage(root).free,'appLaunches':0,'noForeignSignals':True,'futureRAMBytes':0,'futureDiskBytes':0,'physicalObserverPID':os.getpid(),'physicalObserverPGID':os.getpgrp(),'originalGCPResultSHA256':P['resultSHA256']}\np=root/'STREAM-PHYSICAL-CLOSURE-02.json';assert not p.exists()\nraw=(json.dumps(full,indent=2)+'\\n').encode()\nwith p.open('xb')as f:f.write(raw)\nfiles.append({'name':p.name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'base64':base64.b64encode(raw).decode()})\nprint(json.dumps({'role':P['role'],'physicalSHA256':hashlib.sha256(raw).hexdigest(),'physical':full,'files':files}))\n"
++REMOTE="import os,sys,json,pathlib,hashlib,shutil,socket,time,datetime,subprocess,base64,stat\nP=ROOT_PHYSICAL_PARAMS\nassert os.getuid()==501 and socket.gethostname()==P['hostname']\nroot=pathlib.Path(P['root']);packet=pathlib.Path(P['packet'])\ndef gone(n,g=False):\n try:(os.killpg if g else os.kill)(n,0);return False\n except ProcessLookupError:return True\n except PermissionError:return False\nsamples=[]\nfor i in range(2):\n samples.append({'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pids':[{'pid':x,'absent':gone(x)}for x in P['pids']],'groups':[{'pgid':x,'absent':gone(x,True)}for x in P['pgids']]})\n if i==0:time.sleep(5)\nassert all(x['absent']for s in samples for k in ('pids','groups')for x in s[k])\nh=hashlib.sha256()\nwith packet.open('rb')as f:\n for b in iter(lambda:f.read(1048576),b''):h.update(b)\nassert h.hexdigest()==P['packetSHA256']and packet.stat().st_size==P['packetBytes']\ncmd=subprocess.Popen(['/usr/sbin/lsof','-nP','-F','pcfan','--',str(packet)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)\ntry:o,e=cmd.communicate(timeout=5)\nexcept subprocess.TimeoutExpired:\n if cmd.poll()is None:os.killpg(cmd.pid,15)\n o,e=cmd.communicate(timeout=2);raise\nassert cmd.returncode==1 and not o.strip(),(cmd.returncode,o,e)\nfiles=[]\nfor name in P['files']:\n p=root/name;assert p.is_file()and not p.is_symlink()and p.stat().st_uid==501\n raw=p.read_bytes();assert len(raw)<131072\n files.append({'name':name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'base64':base64.b64encode(raw).decode()})\nfull={'outcome':'FULL_TRANSFER_PHYSICAL_RETURN','role':P['role'],'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'hostname':socket.gethostname(),'observations':samples,'operationLocksAcquired':0,'exclusiveAbsentNamespaceAndProofFilesWereOriginalOwnershipGuards':True,'packetSHA256':h.hexdigest(),'packetBytes':packet.stat().st_size,'packetNoOpenHandles':True,'lsofPID':cmd.pid,'lsofPGID':cmd.pid,'lsofExit':cmd.returncode,'freeDiskBytes':shutil.disk_usage(root).free,'appLaunches':0,'noForeignSignals':True,'futureRAMBytes':0,'futureDiskBytes':0,'physicalObserverPID':os.getpid(),'physicalObserverPGID':os.getpgrp(),'originalGCPResultSHA256':P['resultSHA256']}\np=root/'STREAM-PHYSICAL-CLOSURE-01.json';assert not p.exists()\nraw=(json.dumps(full,indent=2)+'\\n').encode()\nwith p.open('xb')as f:f.write(raw)\nfiles.append({'name':p.name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'base64':base64.b64encode(raw).decode()})\nprint(json.dumps({'role':P['role'],'physicalSHA256':hashlib.sha256(raw).hexdigest(),'physical':full,'files':files}))\n"
+ rp=E/'RESULT.json';rb=rp.read_bytes();rh=hashlib.sha256(rb).hexdigest();assert rh==ROOT_FILL_ACTUAL_TRANSFER_RESULT_SHA256;R=json.loads(rb);assert R['outcome']=='TRANSFER_VERIFIED'
+ P=json.loads((C/'DUAL-HOST-PREFLIGHT.json').read_bytes());ad=json.loads((C/'ADMISSION.json').read_bytes());assert datetime.datetime.now(datetime.timezone.utc)<datetime.datetime.fromisoformat(ad['latestWholeStopUTC'])
+ assert shutil.disk_usage(E).free>=98*1024**2+ad['peerGCPBudgetBytes']
+@@ -15,11 +15,11 @@
+  pids=[old['pid']]+[x['pid']for x in old['children']];pgids=[old['pgid']]+[x['pgid']for x in old['children']]
+  if role=='source':
+   pids+=[sender['pid']];pgids+=[sender['pgid']]
+-  root='/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/unsigned-archive-packet-02';packet=root+'/notebook-unsigned-2026121102-57f8ff69.tar.gz';files=['STREAM-SEND-01.json'];alias='scaleway-mac-2'
++  root='/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/unsigned-archive-packet-01';packet=root+'/notebook-unsigned-2026121102-57f8ff69.tar.gz';files=['STREAM-SEND-01.json'];alias='scaleway-mac-2'
+  else:
+   pids+=[init['pid'],receiver['pid'],verify['pid']]+[x['pid']for x in R['remoteAdmission']['commands']+R['verification']['commands']]
+   pgids+=[init['pgid'],receiver['pgid'],verify['pgid']]+[x['pgid']for x in R['remoteAdmission']['commands']+R['verification']['commands']]
+-  root='/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-02';packet=root+'/received/notebook-unsigned-2026121102-57f8ff69.tar.gz';files=['TRANSFER-ADMISSION.json','STREAM-RECEIVE-01.json','TRANSFER-RESULT.json'];alias='scaleway-mac'
++  root='/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-01';packet=root+'/received/notebook-unsigned-2026121102-57f8ff69.tar.gz';files=['TRANSFER-ADMISSION.json','STREAM-RECEIVE-01.json','TRANSFER-RESULT.json'];alias='scaleway-mac'
+  params.append({'role':role,'alias':alias,'hostname':old['hostname'],'root':root,'packet':packet,'files':files,'pids':sorted(set(pids)),'pgids':sorted(set(pgids)),'packetBytes':R['packetBytes'],'packetSHA256':R['packetSHA256'],'resultSHA256':rh})
+ def save(path,d):
+  raw=(json.dumps(d,indent=2)+'\n').encode()
+--- transfer02/PACK-SUPERVISOR.py
++++ transfer01/PACK-SUPERVISOR.py
+@@ -21,7 +21,6 @@
+ assert dt.datetime.now(dt.timezone.utc)<=dt.datetime.fromisoformat(ad['startByUTC'])
+ assert 30<end-time.time()<=180 and plan['wholeSeconds']==180 and plan['workSeconds']==150
+ assert plan['ownNewDiskBytes']==134217728 and plan['ownRAMBytes']==268435456
+-assert ad['receiverBudgetBytes']==plan['receiverBudgetBytes']==268435456
+ packetroot=Path(plan['packetRoot']);locks=[];commands=[];proc=None;worker=None;workerraw=None
+ result={'outcome':'FAILED_OR_UNCERTAIN','sourceSHA':plan['sourceSHA'],'owner':plan['owner'],
+  'startedAt':now(),'controllerPID':os.getpid(),'controllerPGID':os.getpgrp(),
+@@ -124,7 +123,6 @@
+  'controllerSHA256':plan['workerSHA256'],'issuedAtUTC':ad['at'],'startByUTC':ad['startByUTC'],
+  'latestWholeStopUTC':dt.datetime.fromtimestamp(worker_stop+30,dt.timezone.utc).isoformat(),
+  'wholeSeconds':180,'workSeconds':150,'ownNewDiskBytes':134217728,'ownRAMBytes':268435456,
+- 'receiverBudgetBytes':plan['receiverBudgetBytes'],
+  'osDiskBytes':ad['operatingDiskMarginBytes'],'osRAMBytes':ad['operatingRAMMarginBytes'],
+  'peerDiskBytes':ad['peerAdditionalBudgetBytes'],'peerRAMBytes':ad['peerAdditionalRAMBytes'],
+  'noUnreconciledWriter':True}
+--- transfer02/PACK-PHYSICAL.template.py
++++ transfer01/PACK-PHYSICAL.template.py
+@@ -16,7 +16,7 @@
+    if not b:break
+    h.update(b)
+  return h.hexdigest()
+-ctrl=base/'control-unsigned-archive-transfer-02'
++ctrl=base/'control-unsigned-archive-transfer-01'
+ pre=REQUEST.get('prelaunch')
+ pids=set();groups=set();lockpaths=[];packraw=None;wr=None
+ if pre is not None:
+@@ -53,7 +53,7 @@
+   for x in result['worker']['commands']:pids.add(x['pid']);groups.add(x['pgid'])
+  if result.get('workerResultPath'):
+   wp=Path(result['workerResultPath'])
+-  assert wp==base/'unsigned-archive-packet-02/RESULT.json' and not wp.is_symlink()
++  assert wp==base/'unsigned-archive-packet-01/RESULT.json' and not wp.is_symlink()
+   packraw=wp.read_bytes();assert hashlib.sha256(packraw).hexdigest()==result['workerResultSHA256']
+   wr=json.loads(packraw)
+ assert all(type(n) is int and n>1 for n in pids|groups)
+@@ -91,7 +91,7 @@
+ if result.get('leasePath'):
+  p=Path(result['leasePath']);assert sha(p)==result['leaseSHA256']
+  record['finishedLeaseSHA256']=result['leaseSHA256']
+-packet=base/'unsigned-archive-packet-02/notebook-unsigned-2026121102-57f8ff69.tar.gz'
++packet=base/'unsigned-archive-packet-01/notebook-unsigned-2026121102-57f8ff69.tar.gz'
+ if os.path.lexists(packet):
+  s=packet.lstat();assert stat.S_ISREG(s.st_mode) and (s.st_uid,s.st_gid)==(501,20)
+  record['packetRetained']={'bytes':s.st_size,'mode':stat.S_IMODE(s.st_mode),'device':s.st_dev,'inode':s.st_ino}
+--- transfer02/PACK-PLAN.json
++++ transfer01/PACK-PLAN.json
+@@ -13,14 +13,14 @@
+   "archiveFilesSHA256": null,
+   "productsPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/unsigned-archive-01/ACTUAL-FIVE-PRODUCTS.json",
+   "productReceiptSHA256": null,
+-  "packetRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/unsigned-archive-packet-02",
++  "packetRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/unsigned-archive-packet-01",
+   "packetName": "notebook-unsigned-2026121102-57f8ff69.tar.gz",
+   "receiptAndMetadataAllowanceBytes": 2097152,
+-  "controllerSHA256": "c7ee14801fd873a49643b045fb33263b7dfdf70dee26f23d92a79a7f20b9ba27",
++  "controllerSHA256": "3942d9744607e39d954d47f8878235a96549e6ae403f59c6a8add758b8791949",
+   "rootGranted": false,
+   "actualPacketResult": null,
+   "actualPacketFull": null,
+-  "receiverProposedRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-02",
++  "receiverProposedRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-01",
+   "wholeSeconds": 180,
+   "workSeconds": 150,
+   "normalClosureReserveSeconds": 30,
+@@ -30,6 +30,5 @@
+   "credentialFilesIncluded": false,
+   "retainsOriginalArchiveDSYMsAndLogsOnMac2": true,
+   "completeArchiveRequiredByOriginalSignExport": true,
+-  "actualArchiveSizeFit": null,
+-  "receiverBudgetBytes": 268435456
++  "actualArchiveSizeFit": null
+ }
+--- transfer02/STREAM-PLAN.json
++++ transfer01/STREAM-PLAN.json
+@@ -4,13 +4,13 @@
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "sourceHostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+   "targetHostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+-  "sourcePacketPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/unsigned-archive-packet-02/notebook-unsigned-2026121102-57f8ff69.tar.gz",
+-  "targetPacketPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-02/received/notebook-unsigned-2026121102-57f8ff69.tar.gz",
++  "sourcePacketPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/unsigned-archive-packet-01/notebook-unsigned-2026121102-57f8ff69.tar.gz",
++  "targetPacketPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-01/received/notebook-unsigned-2026121102-57f8ff69.tar.gz",
+   "packetBytes": null,
+   "packetSHA256": null,
+-  "packetResultGCPPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-unsigned-archive-package-02/PACK-RESULT.mac-raw.json",
++  "packetResultGCPPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-unsigned-archive-package-01/PACK-RESULT.mac-raw.json",
+   "packetResultSHA256": null,
+-  "packetFullGCPPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-unsigned-archive-package-02/PACK-PHYSICAL.mac-raw.json",
++  "packetFullGCPPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-unsigned-archive-package-01/PACK-PHYSICAL.mac-raw.json",
+   "packetFullSHA256": null,
+   "tarMemberCount": null,
+   "packetAllocatedBytes": null,
+@@ -19,15 +19,15 @@
+   "projectedMac1ReceivingNewBytes": null,
+   "originalReceiverControllerSHA256": "c3f9c0097b92d1e6edd19abefecf88908fa11c9427b12c888cdc4dfc1b89af0d",
+   "reusedBoundedRelayPatternSHA256": "cffd55bdc5f3085b48154343793a17a62d7ea767c609b3fea8edf8ce033aaf37",
+-  "controllerSHA256": "d6add163ff34b55ef9340e7b40a4aa420f047895f520d3185dd4da37ba1c4c60",
+-  "receiverInitSHA256": "b135b53e06ee974c58e6ff075fcdd6de2ca06317b23eb923575716a6716e30ba",
+-  "receiverVerifySHA256": "187a85d463c1f05530dd77c6ea479322e77dbe41f5715952bfba44c3cde50aa8",
++  "controllerSHA256": "e0b3e6c845ca5a813d4b759763205248f06d1a61df98fbf6e7996f5c777f63b8",
++  "receiverInitSHA256": "9aa23770e5525713720fe0e1ffb5a94ee30dfca16c60ee61f52a00b62f807e19",
++  "receiverVerifySHA256": "09216df4903fff59a14f63b3c58584f547b55bfd8251021fcbf47e087e419ad8",
+   "endpointSHA256": "c393d85e678ef299e5d8833746dd3b484bee6904766ec9e2037f659802721ebc",
+   "resourceEnvelope": {
+     "workSeconds": 150,
+     "wholeSeconds": 180,
+     "closureReserveSeconds": 30,
+-    "ownMac1NewDiskBytes": 268435456,
++    "ownMac1NewDiskBytes": 134217728,
+     "ownRAMBytesPerHost": 268435456,
+     "ownMac2NewDiskBytes": 2097152,
+     "ownGCPNewDiskBytes": 2097152,
+@@ -59,8 +59,6 @@
+       "ARCHIVE-PHYSICAL-CLOSURE.json": null,
+       "ARCHIVE-FILES.json": null,
+       "ACTUAL-FIVE-PRODUCTS.json": null
+-    },
+-    "receiverBudgetBytes": 268435456
+-  },
+-  "receiverBudgetBytes": 268435456
++    }
++  }
+ }
+--- transfer02/PACK-SUPERVISOR-PLAN.json
++++ transfer01/PACK-SUPERVISOR-PLAN.json
+@@ -5,13 +5,13 @@
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+   "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+-  "controlRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-unsigned-archive-transfer-02",
+-  "packetRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/unsigned-archive-packet-02",
++  "controlRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-unsigned-archive-transfer-01",
++  "packetRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/unsigned-archive-packet-01",
+   "archivePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/archives/57f8ff693807/NotebookUnsigned.xcarchive",
+   "controllerFile": "PACK-SUPERVISOR.py",
+-  "controllerSHA256": "2a89e0253ff1c25ff59d2f89e2593d0d76426d2858561b858d8e78041cb695f7",
+-  "workerSHA256": "c7ee14801fd873a49643b045fb33263b7dfdf70dee26f23d92a79a7f20b9ba27",
+-  "workerPlanSHA256": "6c07952e7e2ebab8ca4a00f7193611a6636c2771d53260a964cf58216d44cbfd",
++  "controllerSHA256": "5bde23f89146f0a107d9d3d559520dd1cd07b9c5e011e39c9e6716fb9ccca355",
++  "workerSHA256": "3942d9744607e39d954d47f8878235a96549e6ae403f59c6a8add758b8791949",
++  "workerPlanSHA256": "a81e3a600c56d6a3c883ce3d5747ba027fa4cd18f2b6fd5d9227367664e69d5d",
+   "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+   "launcherSHA256": "f1988a728fea5b64f5c65d78c82b16cb00eacd96b9047dc693f8ab423f3d8080",
+   "archiveJobKey": "b6d05440205f2e8c330f237e",
+@@ -42,18 +42,17 @@
+     }
+   },
+   "transportFiles": {
+-    "PACK-SUPERVISOR.py": "2a89e0253ff1c25ff59d2f89e2593d0d76426d2858561b858d8e78041cb695f7",
++    "PACK-SUPERVISOR.py": "5bde23f89146f0a107d9d3d559520dd1cd07b9c5e011e39c9e6716fb9ccca355",
+     "PACK-ROOT-ENTRY.template.py": "414a68461612a89986f962b2a6ea5f80486310b6790cc0bfb59773d0dd753b95",
+-    "PACK-PHYSICAL.template.py": "25519b8b7ac7709dd043a4c822867ecdf1477fd2ada7bafeaac00ae2cb0710eb",
++    "PACK-PHYSICAL.template.py": "b331f9f89cfbe44192afb7182915ef4717d77ec716ae5627fc54f753845a3b04",
+     "RUN-PACK.prepared.py": "264a26cb45bc9fa12c99e1692208156e1e04c939c23ba1391f4b5aa2a592b8f7",
+     "PACK-LAUNCHER.py": "f1988a728fea5b64f5c65d78c82b16cb00eacd96b9047dc693f8ab423f3d8080",
+     "finite_observer.py": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+-    "PACK-UNSIGNED-ARCHIVE.py": "c7ee14801fd873a49643b045fb33263b7dfdf70dee26f23d92a79a7f20b9ba27",
+-    "PACK-PLAN.json": "6c07952e7e2ebab8ca4a00f7193611a6636c2771d53260a964cf58216d44cbfd"
++    "PACK-UNSIGNED-ARCHIVE.py": "3942d9744607e39d954d47f8878235a96549e6ae403f59c6a8add758b8791949",
++    "PACK-PLAN.json": "a81e3a600c56d6a3c883ce3d5747ba027fa4cd18f2b6fd5d9227367664e69d5d"
+   },
+   "automaticTransfer": false,
+   "actualEntry": null,
+   "actualPack": null,
+-  "actualPhysical": null,
+-  "receiverBudgetBytes": 268435456
++  "actualPhysical": null
+ }
+--- transfer02/PACK-ADMISSION.example.json
++++ transfer01/PACK-ADMISSION.example.json
+@@ -5,8 +5,8 @@
+   "issuedAtUTC": null,
+   "startByUTC": null,
+   "latestWholeStopUTC": null,
+-  "planSHA256": "6c07952e7e2ebab8ca4a00f7193611a6636c2771d53260a964cf58216d44cbfd",
+-  "controllerSHA256": "c7ee14801fd873a49643b045fb33263b7dfdf70dee26f23d92a79a7f20b9ba27",
++  "planSHA256": "a81e3a600c56d6a3c883ce3d5747ba027fa4cd18f2b6fd5d9227367664e69d5d",
++  "controllerSHA256": "3942d9744607e39d954d47f8878235a96549e6ae403f59c6a8add758b8791949",
+   "wholeSeconds": 180,
+   "workSeconds": 150,
+   "ownNewDiskBytes": 134217728,
+@@ -17,6 +17,5 @@
+   "peerRAMBytes": null,
+   "noUnreconciledWriter": false,
+   "owner": "/root/apple_notes_sync",
+-  "rootAdmissionReference": null,
+-  "receiverBudgetBytes": 268435456
++  "rootAdmissionReference": null
+ }
+--- transfer02/STREAM-ADMISSION.example.json
++++ transfer01/STREAM-ADMISSION.example.json
+@@ -5,11 +5,11 @@
+   "issuedAtUTC": null,
+   "startByUTC": null,
+   "latestWholeStopUTC": null,
+-  "planSHA256": "ce28512bf9944ed8c1877640fc37436b78d726516da207f05632addda9d033af",
+-  "controllerSHA256": "d6add163ff34b55ef9340e7b40a4aa420f047895f520d3185dd4da37ba1c4c60",
++  "planSHA256": "892786ef568f79d547ad26e9fd0c79d6b1643b9b8a28b09347a3923dc80ff4f5",
++  "controllerSHA256": "e0b3e6c845ca5a813d4b759763205248f06d1a61df98fbf6e7996f5c777f63b8",
+   "totalSeconds": 180,
+   "workSeconds": 150,
+-  "ownNewDiskBytes": 268435456,
++  "ownNewDiskBytes": 134217728,
+   "ownRAMBytes": 268435456,
+   "osDiskBytes": 4294967296,
+   "osRAMBytes": 2684354560,
+@@ -34,6 +34,5 @@
+     "requiredDiskBytes": null,
+     "requiredRAMBytes": null,
+     "currentOwnerJoinReference": null
+-  },
+-  "receiverBudgetBytes": 268435456
++  }
+ }
+--- transfer02/ADMISSION.pack-supervisor.example.json
++++ transfer01/ADMISSION.pack-supervisor.example.json
+@@ -2,7 +2,7 @@
+   "rootAllocationConfirmed": false,
+   "owner": "/root/apple_notes_sync",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+-  "planSHA256": "d2d9d86b85c4c9b9c1521e665e4dad9802dfc9859b1d504ae8ad810f72b9a6e4",
++  "planSHA256": "fa6f5287443b6778eff7ded22fe596d9e2ffa3e6b3f11c05608eb16aaa244d3e",
+   "rootAdmissionReference": null,
+   "at": null,
+   "startByUTC": null,
+@@ -18,6 +18,5 @@
+       "operatingRAMMarginBytes": null,
+       "currentPeerEvidenceReference": null
+     }
+-  },
+-  "receiverBudgetBytes": 268435456
++  }
+ }
+--- transfer02/PLAN.mac1-sign-export.prepared.json
++++ transfer01/PLAN.mac1-sign-export.prepared.json
+@@ -1,6 +1,6 @@
+ {
+   "activeSeconds": 900,
+-  "archiveManifestPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-02/restored/ARCHIVE-FILES.json",
++  "archiveManifestPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-01/restored/ARCHIVE-FILES.json",
+   "archiveManifestSHA256": null,
+   "automaticSuccessor": false,
+   "bundleIDs": [
+@@ -30,15 +30,15 @@
+   "operatingRAMMarginBytes": 2147483648,
+   "originalArchiveController": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/control-sign-export-from-mac2-01/archive_execution.py",
+   "originalArchiveControllerSHA256": "c2634d942e8b3c6d5c1dd86f79215e5ba4f499da782a3227da1eacc91fffe002",
+-  "originalUnsignedArchive": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-02/restored/NotebookUnsigned.xcarchive",
++  "originalUnsignedArchive": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-01/restored/NotebookUnsigned.xcarchive",
+   "ownRAMForecastBytes": 805306368,
+   "owner": "/root/apple_notes_sync",
+   "physicalRAMBytes": 17179869184,
+   "releaseRoot": "/Users/m1/builds/notebook-hebrew-release-20261127",
+   "requiredPredecessors": {
+-    "archivePhysicalClosurePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-02/restored/ARCHIVE-PHYSICAL-CLOSURE.json",
++    "archivePhysicalClosurePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-01/restored/ARCHIVE-PHYSICAL-CLOSURE.json",
+     "archivePhysicalClosureSHA256": null,
+-    "archiveResultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-02/restored/ARCHIVE-RESULT.json",
++    "archiveResultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-01/restored/ARCHIVE-RESULT.json",
+     "archiveResultSHA256": null,
+     "rootAcceptanceQualificationReference": null,
+     "signingPreflightPath": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/57f8ff693807/signing-preflight.json",
+@@ -66,9 +66,9 @@
+   },
+   "validationPath": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/57f8ff693807",
+   "wallSeconds": 1200,
+-  "actualTransferResultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-02/TRANSFER-RESULT.json",
++  "actualTransferResultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-01/TRANSFER-RESULT.json",
+   "actualTransferResultSHA256": null,
+-  "actualTransferPhysicalPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-02/STREAM-PHYSICAL-CLOSURE-02.json",
++  "actualTransferPhysicalPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac2-transfer-01/STREAM-PHYSICAL-CLOSURE-01.json",
+   "actualTransferPhysicalSHA256": null,
+   "actualAllHostTransferPhysicalSHA256": null
+ }
