@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-12T15:01:26.279412+00:00",
+  "command": [
+    "/bin/launchctl",
+    "asuser",
+    "501",
+    "/usr/bin/sudo",
+    "-n",
+    "-u",
+    "m1",
+    "/usr/bin/python3",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/default-account-id-control-01/default_account_id.py",
+    "--fixtures",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/inputs",
+    "--evidence",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/default-account-id-01/caller",
+    "--deadline-utc",
+    "2026-12-12T15:03:03.770000+00:00",
+    "--admission",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/default-account-id-control-01/ADMISSION.actual.json",
+    "--admission-sha256",
+    "59c47208595bd085c9f522a522d88978519ba32ea1698456fccd54888f8d20c8"
+  ],
+  "identity": {
+    "birth": [
+      1797087686,
+      277233
+    ],
+    "pgid": 99469,
+    "pid": 99469,
+    "ppid": 99460
+  }
+}
