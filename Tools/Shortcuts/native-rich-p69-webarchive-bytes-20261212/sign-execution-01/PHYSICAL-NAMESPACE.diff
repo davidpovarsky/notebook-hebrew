@@ -1,0 +1,16 @@
+--- before/PHYSICAL.template.py
++++ PHYSICAL.template.py
+@@ -1,4 +1,4 @@
+-"""New GCP-only independent closure binding; no compiler or Mac action."""
++"""New GCP-only independent closure binding; no signer or Mac action."""
+ import os,sys,json,time,datetime
+ REQ=json.loads(sys.argv[1])
+ end=REQ["deadlineEpoch"]
+@@ -23,6 +23,6 @@
+  checks.append({"at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remaining":census()})
+  if i==0:time.sleep(.5)
+ full=all(not x["remaining"] for x in checks) and time.time()<end
+-record={"schema":"NotebookP69CompilePhysical.v1","outcome":"FULL_COMPILER_GROUP_RETURN" if full else "HANDOFF_REQUIRED","checks":checks,"knownPIDs":sorted(known),"knownPGIDs":sorted(groups),"providerNaturalTerminalRequired":True,"deadlineEpoch":end}
++record={"schema":"NotebookP69SignPhysical.v1","outcome":"FULL_SIGNER_GROUP_RETURN" if full else "HANDOFF_REQUIRED","checks":checks,"knownPIDs":sorted(known),"knownPGIDs":sorted(groups),"providerNaturalTerminalRequired":True,"deadlineEpoch":end}
+ print(json.dumps(record,sort_keys=True),flush=True)
+ sys.exit(0 if full else 1)
