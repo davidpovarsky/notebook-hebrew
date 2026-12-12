@@ -46,12 +46,27 @@ final class NotebookHanlinDisplayedLifetimeTests: XCTestCase {
     }
 
     @MainActor
+    private final class SceneState: ObservableObject {
+        @Published var id: UUID
+        @Published var suppliesIdentity = true
+        init(id: UUID) { self.id = id }
+    }
+
+    @MainActor
     private struct CoverHarness: View {
         let content: AnyView
         @ObservedObject var state: CoverState
+        @ObservedObject var scene: SceneState
+
+        @ViewBuilder
+        private var sceneContent: some View {
+            if scene.suppliesIdentity {
+                content.notebookHanlinExecutionScene(scene.id)
+            } else { content }
+        }
 
         var body: some View {
-            content
+            sceneContent
                 .onAppear { state.contentAppearances += 1 }
                 .onDisappear { state.contentDisappearances += 1 }
                 .fullScreenCover(isPresented: $state.presented) {
@@ -73,9 +88,10 @@ final class NotebookHanlinDisplayedLifetimeTests: XCTestCase {
         let nativeWindow: UIWindow
         let previousKeyWindow: UIWindow?
         let scene: UIWindowScene
-        let executionSceneID = UUID()
+        let executionSceneID: UUID
+        let executionScene: SceneState
         var binding: NotebookWorkspaceEditBinding!
-        let host = NotebookHanlinRendererHost()
+        let host: NotebookHanlinRendererHost
         let cover = CoverState()
         var kitLifetime: TorahInspectorAIContextLifetime!
         var inspector: TorahInspectorAIContext!
@@ -85,6 +101,8 @@ final class NotebookHanlinDisplayedLifetimeTests: XCTestCase {
         var conversationWindow: UIWindow?
         var conversationHost: UIHostingController<CoverHarness>?
         var factoryEntries = 0
+        var suppliedSceneIDs: [UUID] = []
+        var issuedScope: NotebookHanlinSourceScope?
         var servicesCurrent = true
         var serviceRevocations = 0
         var serviceDrains = 0
@@ -98,7 +116,7 @@ final class NotebookHanlinDisplayedLifetimeTests: XCTestCase {
         init(application: HanlinApplicationContext, record: ChatRecords,
              workspace: Workspace, folder: URL, noteURL: URL,
              nativeWindow: UIWindow, previousKeyWindow: UIWindow?,
-             scene: UIWindowScene) {
+             scene: UIWindowScene, host: NotebookHanlinRendererHost, executionSceneID: UUID?) {
             self.application = application
             self.record = record
             self.workspace = workspace
@@ -107,6 +125,10 @@ final class NotebookHanlinDisplayedLifetimeTests: XCTestCase {
             self.nativeWindow = nativeWindow
             self.previousKeyWindow = previousKeyWindow
             self.scene = scene
+            self.host = host
+            let executionSceneID = executionSceneID ?? UUID()
+            self.executionSceneID = executionSceneID
+            self.executionScene = SceneState(id: executionSceneID)
         }
 
         func signal() -> Signal {
@@ -135,11 +157,18 @@ final class NotebookHanlinDisplayedLifetimeTests: XCTestCase {
                 })
         }
 
-        func mountConversation() {
-            let window = UIWindow(windowScene: scene)
+        func mountConversation(in retainedWindow: UIWindow? = nil,
+                               suppliesScene: Bool = true, sceneID: UUID? = nil) {
+            executionScene.suppliesIdentity = suppliesScene
+            executionScene.id = sceneID ?? executionSceneID
+            let window = retainedWindow ?? UIWindow(windowScene: scene)
+            guard window.windowScene === scene else {
+                XCTFail("The replacement must use its actual original window scene")
+                return
+            }
             window.frame = scene.coordinateSpace.bounds
             let controller = UIHostingController(rootView: CoverHarness(
-                content: capability.content(context: inspector), state: cover))
+                content: capability.content(context: inspector), state: cover, scene: executionScene))
             conversationWindow = window
             conversationHost = controller
             window.rootViewController = controller
@@ -207,6 +236,7 @@ final class NotebookHanlinDisplayedLifetimeTests: XCTestCase {
     }
 
     private func fixture(
+        host: NotebookHanlinRendererHost? = nil, executionSceneID: UUID? = nil,
         factory: (@MainActor (Fixture, NotebookHanlinSourceScope) async throws -> NotebookHanlinInstallation)? = nil
     ) async throws -> Fixture {
         let application = try XCTUnwrap(HanlinApplicationContextRegistry.soleContext(),
@@ -234,7 +264,8 @@ final class NotebookHanlinDisplayedLifetimeTests: XCTestCase {
         window.rootViewController = native
         let record = ChatRecords(id: UUID(), name: "Notebook displayed lifetime", type: "chat")
         let value = Fixture(application: application, record: record, workspace: workspace,
-            folder: folder, noteURL: noteURL, nativeWindow: window, previousKeyWindow: previous, scene: scene)
+            folder: folder, noteURL: noteURL, nativeWindow: window, previousKeyWindow: previous,
+            scene: scene, host: host ?? NotebookHanlinRendererHost(), executionSceneID: executionSceneID)
         fixtures.append(value)
         retainedForCleanup = true
         application.modelContainer.mainContext.insert(record)
@@ -252,11 +283,15 @@ final class NotebookHanlinDisplayedLifetimeTests: XCTestCase {
         let binding = try workspace.captureNativeSelection()
         value.binding = binding
         XCTAssertEqual(binding.selection.selectedText, "Original")
-        try await value.host.install { scope in
-            value.factoryEntries += 1
-            try scope.validate()
-            if let factory { return try await factory(value, scope) }
-            return try XCTUnwrap(value.installation)
+        if host == nil {
+            try await value.host.install { scope in
+                value.factoryEntries += 1
+                value.suppliedSceneIDs.append(scope.executionSceneID)
+                value.issuedScope = scope
+                try scope.validate()
+                if let factory { return try await factory(value, scope) }
+                return try XCTUnwrap(value.installation)
+            }
         }
         value.capability = try XCTUnwrap(value.host.capability(for: binding))
         // This uses the original Kit context and its actual retirement callback.
@@ -285,6 +320,33 @@ final class NotebookHanlinDisplayedLifetimeTests: XCTestCase {
             })
         value.installation = try value.makeInstallation()
         return value
+    }
+
+    /// One real Application/renderer owns two original records and actual
+    /// native bindings. The router selects only the fixture's captured binding.
+    private func fixturePair(sameExecutionScene: Bool = false) async throws -> (Fixture, Fixture) {
+        let host = NotebookHanlinRendererHost()
+        var owners: [ObjectIdentifier: Fixture] = [:]
+        try await host.install { scope in
+            guard let owner = owners[ObjectIdentifier(scope.binding)],
+                  owner.inspector.id == scope.inspector.id else {
+                throw FixtureError.unexpectedSuccessor
+            }
+            owner.factoryEntries += 1
+            owner.suppliedSceneIDs.append(scope.executionSceneID)
+            owner.issuedScope = scope
+            try scope.validate()
+            return try XCTUnwrap(owner.installation)
+        }
+        let first = try await fixture(host: host)
+        owners[ObjectIdentifier(first.binding)] = first
+        let second = try await fixture(host: host,
+            executionSceneID: sameExecutionScene ? first.executionSceneID : nil)
+        owners[ObjectIdentifier(second.binding)] = second
+        XCTAssertTrue(first.application === second.application)
+        XCTAssertTrue(first.host === second.host)
+        XCTAssertNotEqual(first.record.id, second.record.id)
+        return (first, second)
     }
 
     func testOneSuppliedLifetimeCannotBeClaimedByTwoInstallationsBeforeMount() async throws {
@@ -469,6 +531,206 @@ final class NotebookHanlinDisplayedLifetimeTests: XCTestCase {
         try f.binding.validate()
         XCTAssertThrowsError(try f.lifetime.validateSource())
         XCTAssertThrowsError(try f.installation.validate())
+    }
+
+    func testFactoryWaitsForRealSceneAndBindsSameOriginalExecutionIdentity() async throws {
+        let f = try await fixture { value, scope in
+            XCTAssertEqual(scope.executionSceneID, value.executionSceneID)
+            XCTAssertNotEqual(scope.executionSceneID, value.binding.selection.id)
+            try scope.validate()
+            return try XCTUnwrap(value.installation)
+        }
+        f.mountConversation(suppliesScene: false)
+        try await until { f.cover.contentAppearances == 1 }
+        XCTAssertEqual(f.factoryEntries, 0)
+        XCTAssertFalse(f.lifetime.isBound)
+        XCTAssertFalse(f.lifetime.isInvalidated)
+        f.executionScene.suppliesIdentity = true
+        try await until { f.lifetime.isBound }
+        XCTAssertEqual(f.suppliedSceneIDs, [f.executionSceneID])
+        XCTAssertEqual(f.factoryEntries, 1)
+        XCTAssertEqual(f.lifetime.executionSceneID, f.executionSceneID)
+        XCTAssertTrue(f.conversationHost?.view.window === f.conversationWindow)
+        try f.lifetime.validateMountedSource()
+        try f.binding.validate()
+        XCTAssertEqual(f.serviceRevocations, 0)
+    }
+
+    func testSuppliedLifetimeForAnotherSceneIsDrainedWithoutMounting() async throws {
+        let f = try await fixture()
+        let actualRootScene = UUID()
+        XCTAssertNotEqual(actualRootScene, f.executionSceneID)
+        f.mountConversation(sceneID: actualRootScene)
+        try await until { f.serviceDrains == 1 }
+        XCTAssertEqual(f.suppliedSceneIDs, [actualRootScene])
+        XCTAssertEqual(f.factoryEntries, 1)
+        XCTAssertTrue(f.lifetime.isInvalidated)
+        XCTAssertFalse(f.lifetime.isBound)
+        XCTAssertEqual(f.serviceRevocations, 1)
+        try await f.host.retireAndDrain()
+        XCTAssertEqual(f.serviceDrains, 1)
+        try f.binding.validate()
+        XCTAssertEqual(try f.application.conversation(f.installation.conversationID).id, f.record.id)
+    }
+
+    func testMountedSceneReplacementRetiresOnlyTheOriginalDisplayedOwner() async throws {
+        let f = try await fixture()
+        f.mountConversation()
+        try await until { f.lifetime.isBound }
+        let original = try XCTUnwrap(f.lifetime)
+        f.executionScene.id = UUID()
+        try await until { original.isInvalidated && f.serviceDrains == 1 }
+        XCTAssertTrue(f.lifetime === original)
+        XCTAssertEqual(f.suppliedSceneIDs, [f.executionSceneID])
+        XCTAssertEqual(f.factoryEntries, 1)
+        XCTAssertEqual(f.serviceRevocations, 1)
+        XCTAssertThrowsError(try original.validateMountedSource())
+        try await f.host.retireAndDrain()
+        XCTAssertEqual(f.serviceDrains, 1)
+        try f.binding.validate()
+        XCTAssertEqual(try String(contentsOf: f.noteURL, encoding: .utf8), "Original Notebook source\n")
+    }
+
+    func testSceneReplacementDuringFactoryWaitDrainsWithoutAdoptingItsCompletion() async throws {
+        let entered = Signal(), release = Signal()
+        var issuedScope: NotebookHanlinSourceScope?
+        defer { release.fire() }
+        let f = try await fixture { value, scope in
+            issuedScope = scope
+            entered.fire()
+            await release.wait()
+            return try XCTUnwrap(value.installation)
+        }
+        f.gates.append(release)
+        f.mountConversation()
+        try await until { entered.fired }
+        let oldScene = f.executionSceneID
+        let capturedScope = try XCTUnwrap(issuedScope)
+        try capturedScope.validate()
+        f.executionScene.id = UUID()
+        // Observe the actual captured supplier validator closing before its
+        // original suspended operation is released; no timing assumption.
+        try await until { (try? capturedScope.validate()) == nil }
+        release.fire()
+        try await until { f.serviceDrains == 1 }
+        XCTAssertEqual(f.suppliedSceneIDs, [oldScene])
+        XCTAssertEqual(f.factoryEntries, 1)
+        XCTAssertFalse(f.lifetime.isBound)
+        XCTAssertTrue(f.lifetime.isInvalidated)
+        XCTAssertEqual(f.serviceRevocations, 1)
+        try await f.host.retireAndDrain()
+        XCTAssertEqual(f.serviceDrains, 1)
+        try f.binding.validate()
+    }
+
+    func testDifferentWindowsKeepTheirOriginalConversationOwnersIndependent() async throws {
+        let (first, second) = try await fixturePair()
+        XCTAssertNotEqual(first.executionSceneID, second.executionSceneID)
+        first.mountConversation()
+        try await until { first.lifetime.isBound }
+        second.mountConversation()
+        try await until { second.lifetime.isBound }
+        XCTAssertFalse(first.lifetime.isInvalidated)
+        XCTAssertFalse(second.lifetime.isInvalidated)
+        XCTAssertEqual(first.serviceRevocations, 0)
+        XCTAssertEqual(second.serviceRevocations, 0)
+        XCTAssertFalse(first.conversationWindow === second.conversationWindow)
+        XCTAssertTrue(first.conversationHost?.view.window === first.conversationWindow)
+        XCTAssertTrue(second.conversationHost?.view.window === second.conversationWindow)
+        try first.lifetime.validateMountedSource()
+        try second.lifetime.validateMountedSource()
+        first.kitLifetime.retire()
+        try await until { first.serviceDrains == 1 }
+        XCTAssertEqual(first.serviceRevocations, 1)
+        XCTAssertEqual(second.serviceRevocations, 0)
+        XCTAssertEqual(second.serviceDrains, 0)
+        XCTAssertEqual(first.factoryEntries, 1)
+        XCTAssertEqual(second.factoryEntries, 1)
+        try second.lifetime.validateMountedSource()
+        try XCTUnwrap(second.issuedScope).validate()
+        XCTAssertTrue(second.conversationHost?.view.window === second.conversationWindow)
+    }
+
+    func testAnotherWindowCanPrepareWhileAnOriginalRetirementIsBlocked() async throws {
+        let (first, second) = try await fixturePair()
+        first.mountConversation()
+        try await until { first.lifetime.isBound }
+        let entered = first.signal(), release = first.signal()
+        var completed = false
+        defer { release.fire() }
+        first.serviceDrain = { entered.fire(); await release.wait(); completed = true }
+        first.kitLifetime.retire()
+        try await until { entered.fired }
+        second.mountConversation()
+        try await until { second.lifetime.isBound }
+        XCTAssertFalse(release.fired)
+        XCTAssertFalse(completed)
+        XCTAssertEqual(second.factoryEntries, 1)
+        XCTAssertEqual(second.serviceRevocations, 0)
+        try second.lifetime.validateMountedSource()
+        release.fire()
+        try await until { completed }
+        try second.lifetime.validateMountedSource()
+    }
+
+    func testUnrelatedFailedPreparationDoesNotPoisonAWindowButGlobalJoinRetainsIt() async throws {
+        let (first, second) = try await fixturePair()
+        first.expectedDrainFailure = true
+        second.expectedDrainFailure = true // They share the same global retirement barrier.
+        first.serviceDrain = { throw FixtureError.serviceDrain }
+        first.mountConversation(sceneID: UUID()) // Refuse its genuinely wrong-scene lifetime.
+        try await until {
+            guard let scope = first.issuedScope else { return false }
+            return (try? scope.validate()) == nil
+        }
+        XCTAssertEqual(first.serviceDrains, 1)
+        XCTAssertTrue(first.lifetime.isInvalidated)
+        XCTAssertFalse(first.lifetime.isBound)
+        try first.binding.validate()
+        try first.inspector.validate()
+        second.mountConversation()
+        try await until { second.lifetime.isBound }
+        XCTAssertEqual(second.factoryEntries, 1)
+        XCTAssertEqual(second.serviceRevocations, 0)
+        try second.lifetime.validateMountedSource()
+        do {
+            try await first.host.retireAndDrain()
+            XCTFail("The original failed preparation's write/service error was lost")
+        } catch {
+            guard case FixtureError.serviceDrain = error else {
+                return XCTFail("Unexpected retained original error: \(error)")
+            }
+        }
+        XCTAssertTrue(second.lifetime.isInvalidated)
+        XCTAssertEqual(second.serviceRevocations, 1)
+        XCTAssertEqual(second.serviceDrains, 1)
+    }
+
+    func testSameWindowReplacementStillWaitsForItsOriginalRetirement() async throws {
+        let (first, second) = try await fixturePair(sameExecutionScene: true)
+        first.mountConversation()
+        try await until { first.lifetime.isBound }
+        let originalWindow = try XCTUnwrap(first.conversationWindow)
+        let entered = first.signal(), release = first.signal()
+        var completed = false
+        defer { release.fire() }
+        first.serviceDrain = { entered.fire(); await release.wait(); completed = true }
+        second.mountConversation(in: originalWindow)
+        try await until { entered.fired }
+        XCTAssertTrue(first.lifetime.isInvalidated)
+        XCTAssertEqual(first.serviceRevocations, 1)
+        XCTAssertFalse(second.lifetime.isBound)
+        XCTAssertEqual(second.factoryEntries, 0)
+        XCTAssertFalse(completed)
+        XCTAssertTrue(second.conversationWindow === originalWindow)
+        release.fire()
+        try await until { completed && second.lifetime.isBound }
+        XCTAssertEqual(first.serviceDrains, 1)
+        XCTAssertEqual(second.factoryEntries, 1)
+        XCTAssertEqual(second.serviceRevocations, 0)
+        XCTAssertEqual(first.executionSceneID, second.executionSceneID)
+        try second.lifetime.validateMountedSource()
+        try second.binding.validate()
     }
 }
 #endif

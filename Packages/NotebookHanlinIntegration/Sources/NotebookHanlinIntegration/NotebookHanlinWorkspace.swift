@@ -31,6 +31,7 @@ public enum NotebookHanlinWorkspace {
                                           bridgeConfiguration: NotebookHanlinBridgeConfiguration?) -> NotebookWorkspaceExtension {
         torahHost.workspaceExtension.decoratingRoot { content, workspace in
             content.modifier(OriginalBridgeRoot(workspace: workspace, configuration: bridgeConfiguration))
+                .modifier(NotebookHanlinExecutionSceneRoot())
         }
     }
 

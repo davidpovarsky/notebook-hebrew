@@ -1,0 +1,77 @@
+{
+  "status": "SOURCE_CANDIDATE_NOT_COMPILED_NOT_RUN",
+  "notebookBase": "6fece4444f8951033d8b451ed31f0e0b0f829d84",
+  "originalConsumerSource": "5a4424bcc6974643e8229cdf5fd3268e8f999ea2",
+  "producerSource": "64eb4b41c3b5053e41da5d40246324d592e084d4",
+  "supersedesCandidate01Production": {
+    "diffSHA256": "34f8e46d70f9f79d7b6db9e2beeae1030b7d88625e70a101b83df8babcfe124e",
+    "rootFindings": [
+      "Global prepare retired unrelated windows",
+      "Global predecessor tasks and retained failed-preparation errors crossed execution-scene boundaries"
+    ]
+  },
+  "files": [
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinRendererHost.swift",
+      "bytes": 15610,
+      "sha256": "c5131722f986deca298ef8070f390fbf0ac1f6533ff8e52f96260a172dfdc810"
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinWorkspace.swift",
+      "bytes": 5012,
+      "sha256": "13668dba4d88d09e04d294e4d45dab4e6277a0d6883f79fef893e497d860b24a"
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Sources/NotebookHanlinIntegration/NotebookHanlinExecutionScene.swift",
+      "bytes": 1453,
+      "sha256": "812d443d003118a7da71bf3864a478bf6760e58a284c7b5083fb7c9a8a8ef5ee"
+    },
+    {
+      "path": "Packages/NotebookHanlinIntegration/Tests/NotebookHanlinIntegrationTests/NotebookHanlinDisplayedLifetimeTests.swift",
+      "bytes": 33754,
+      "sha256": "8273863d3e8f54c5d1986ba0e9a244d907783f271d6dd8d6eae74c45f10848d0"
+    }
+  ],
+  "diffSHA256": "f67cec13caea3b30e41ede61eeae65c8127d338ef280c6db3a59d11ee6b7ed11",
+  "delta01To02SHA256": "704462bd2d9f81c2f043f5707d377ac0dd4c8bfa1c7f53ab5fca874ed4a9e8ef",
+  "originalSevenBodiesPreserved": true,
+  "candidate01ElevenBodiesPreserved": true,
+  "originalMethods": [
+    "testOneSuppliedLifetimeCannotBeClaimedByTwoInstallationsBeforeMount",
+    "testRealConversationChildCoverPreservesOwnerUntilKitRetires",
+    "testFactoryReplacementWaitsForExactDisplayedOwnerAndHostServices",
+    "testTerminalJoinRetainsOriginalFailureAndStillDrainsTaskAndServices",
+    "testLateFactoryCompletionAfterKitRetirementDrainsWithoutMounting",
+    "testRetiredNativeBindingRemainsDeniedBySuppliedLifetimeAndInstallation",
+    "testDeletedCanonicalConversationCannotBeReplacedByItsIdentifier"
+  ],
+  "sceneIdentityMethods": [
+    "testFactoryWaitsForRealSceneAndBindsSameOriginalExecutionIdentity",
+    "testSuppliedLifetimeForAnotherSceneIsDrainedWithoutMounting",
+    "testMountedSceneReplacementRetiresOnlyTheOriginalDisplayedOwner",
+    "testSceneReplacementDuringFactoryWaitDrainsWithoutAdoptingItsCompletion"
+  ],
+  "additionalMultiwindowMethods": [
+    "testDifferentWindowsKeepTheirOriginalConversationOwnersIndependent",
+    "testAnotherWindowCanPrepareWhileAnOriginalRetirementIsBlocked",
+    "testUnrelatedFailedPreparationDoesNotPoisonAWindowButGlobalJoinRetainsIt",
+    "testSameWindowReplacementStillWaitsForItsOriginalRetirement"
+  ],
+  "currentMethodCount": 15,
+  "allMethodsStatus": "NOT_RUN",
+  "scope": "Actual per-window scene identity; same-scene retire/drain and sticky errors; global factory/account retirement remains global",
+  "checks": {
+    "gitDiffCheck": true,
+    "sourceComparisonOnly": true,
+    "SwiftCompiler": false,
+    "nativeTests": false,
+    "MacAllocation": 0
+  },
+  "unchanged": [
+    "Native binding99c",
+    "Kit APIs",
+    "Package.swift",
+    "Current24 staged source/fixtures/natural lock/A2UI",
+    "No canonical supplier or service activation"
+  ]
+}

@@ -105,10 +105,16 @@ public final class NotebookHanlinInstallation {
 public struct NotebookHanlinSourceScope {
     public let binding: NotebookWorkspaceEditBinding
     public let inspector: TorahInspectorAIContext
+    /// The actual displayed root supplies this same identity to the original
+    /// Hanlin environment. It is neither a capture ID nor session authority.
+    public let executionSceneID: UUID
+    fileprivate let validateExecutionScene: @MainActor () throws -> Void
 
     public func validate() throws {
+        try validateExecutionScene()
         try binding.validate()
         try inspector.validate()
+        try validateExecutionScene()
     }
 }
 
@@ -122,6 +128,7 @@ public final class NotebookHanlinRendererHost {
     private var factory: InstallationFactory?
     private var generation = UUID()
     @ObservationIgnored private var attempted = Set<UUID>()
+    @ObservationIgnored private var sourceScenes: [UUID: UUID] = [:]
     @ObservationIgnored private var retired = Set<UUID>()
     @ObservationIgnored private var preparing: [UUID: Task<Void, Never>] = [:]
     @ObservationIgnored private var retirement: [UUID: Task<Void, any Error>] = [:]
@@ -158,7 +165,7 @@ public final class NotebookHanlinRendererHost {
         return TorahInspectorAICapability(id: "notebook-original-hanlin-" + ticket.uuidString + "-" + binding.selection.id.uuidString,
             onContextRetired: { [weak self] in _ = self?.retire($0) }) { [weak self] inspector in
                 if let self {
-                    OriginalConversationSurface(owner: self, scope: .init(binding: binding, inspector: inspector),
+                    OriginalConversationSurface(owner: self, binding: binding, inspector: inspector,
                         generation: ticket)
                 } else {
                     OriginalConversationUnavailable()
@@ -179,8 +186,14 @@ public final class NotebookHanlinRendererHost {
 
     fileprivate func prepare(_ scope: NotebookHanlinSourceScope, generation ticket: UUID) async {
         let id = scope.inspector.id
+        if let originalScene = sourceScenes[id], originalScene != scope.executionSceneID {
+            _ = retire(id)
+            failures.insert(id)
+            return
+        }
         do { try validate(scope, generation: ticket) }
         catch { failures.insert(id); return }
+        sourceScenes[id] = scope.executionSceneID
         if let existing = installed[id] {
             do { try existing.validate(); try validate(scope, generation: ticket) }
             catch { _ = retire(id); failures.insert(id) }
@@ -190,10 +203,11 @@ public final class NotebookHanlinRendererHost {
         guard attempted.insert(id).inserted, let originalFactory = factory else {
             failures.insert(id); return
         }
-        for old in Set(installed.keys).union(preparing.keys) where old != id { _ = retire(old) }
-        // Capture only predecessors. A later retire(id) joins this preparation;
-        // this preparation must never wait for that same retirement task.
-        let predecessors = retirement
+        for old in Set(installed.keys).union(preparing.keys)
+            where old != id && sourceScenes[old] == scope.executionSceneID { _ = retire(old) }
+        // Capture only this window's predecessors. A later retire(id) joins
+        // this preparation, which must not await itself or another scene.
+        let predecessors = retirement.filter { sourceScenes[$0.key] == scope.executionSceneID }
         let task = Task { @MainActor [weak self] in
             guard let self else { return }
             var owned: NotebookHanlinInstallation?
@@ -201,12 +215,15 @@ public final class NotebookHanlinRendererHost {
                 // The native binding/Kit source was captured before this wait.
                 // No later source, selection or history record is substituted.
                 try self.validate(scope, generation: ticket)
-                try await self.drainRetired(predecessors)
+                try await self.drainRetired(predecessors, executionSceneID: scope.executionSceneID)
                 try self.validate(scope, generation: ticket)
                 let candidate = try await originalFactory(scope)
                 // A rejected duplicate must not revoke another original owner.
                 try candidate.claim()
                 owned = candidate
+                guard candidate.lifetime.executionSceneID == scope.executionSceneID else {
+                    throw NotebookHanlinEmbeddingError.staleSource
+                }
                 try self.validate(scope, generation: ticket)
                 try candidate.validate()
                 try self.validate(scope, generation: ticket)
@@ -246,32 +263,68 @@ public final class NotebookHanlinRendererHost {
         for id in Set(installed.keys).union(preparing.keys) { _ = retire(id) }
     }
 
-    private func drainRetired(_ predecessors: [UUID: Task<Void, any Error>]? = nil) async throws {
-        let original = predecessors ?? retirement
+    private func drainRetired(_ predecessors: [UUID: Task<Void, any Error>]? = nil,
+                              executionSceneID: UUID? = nil) async throws {
+        let original = (predecessors ?? retirement).filter {
+            executionSceneID == nil || sourceScenes[$0.key] == executionSceneID
+        }
         var failure: (any Error)?
         for (id, task) in original {
             do { try await task.value; retirement[id] = nil }
             catch { failure = failure ?? error }
         }
         if let failure { throw failure }
-        if let failure = drainFailures.values.first { throw failure }
+        // Failed preparation can retain a real drain error after its task
+        // leaves preparing. Keep it sticky for this scene and all global joins.
+        for (id, failure) in drainFailures
+            where executionSceneID == nil || sourceScenes[id] == executionSceneID {
+            throw failure
+        }
     }
 
     @MainActor
     private struct OriginalConversationSurface: View {
         let owner: NotebookHanlinRendererHost
-        let scope: NotebookHanlinSourceScope
+        let binding: NotebookWorkspaceEditBinding
+        let inspector: TorahInspectorAIContext
         let generation: UUID
+        @Environment(\.notebookHanlinExecutionSceneID) private var executionSceneID
+
+        private struct SourceIdentity: Hashable {
+            let inspectorID: UUID
+            let executionSceneID: UUID?
+        }
 
         var body: some View {
             Group {
-                if let installation = owner.installed[scope.inspector.id] {
-                    HanlinConversationView(lifetime: installation.lifetime)
-                } else if owner.failures.contains(scope.inspector.id) {
-                    OriginalConversationUnavailable()
-                } else { ProgressView() }
+                if let executionSceneID {
+                    if let installation = owner.installed[inspector.id] {
+                        if installation.lifetime.executionSceneID == executionSceneID {
+                            HanlinConversationView(lifetime: installation.lifetime)
+                                .hanlinAIExecutionScene(executionSceneID)
+                        } else { OriginalConversationUnavailable() }
+                    } else if owner.failures.contains(inspector.id) {
+                        OriginalConversationUnavailable()
+                    } else { ProgressView() }
+                } else { OriginalConversationUnavailable() }
             }
-            .task(id: scope.inspector.id) { await owner.prepare(scope, generation: generation) }
+            .task(id: SourceIdentity(inspectorID: inspector.id, executionSceneID: executionSceneID)) {
+                guard let executionSceneID else { return }
+                let scope = NotebookHanlinSourceScope(binding: binding, inspector: inspector,
+                    executionSceneID: executionSceneID, validateExecutionScene: { [weak owner, inspectorID = inspector.id, generation] in
+                        try Task.checkCancellation()
+                        guard let owner, owner.generation == generation, owner.factory != nil,
+                              !owner.retired.contains(inspectorID), !owner.failures.contains(inspectorID),
+                              owner.sourceScenes[inspectorID].map({ $0 == executionSceneID }) ?? true
+                        else { throw NotebookHanlinEmbeddingError.staleSource }
+                    })
+                await owner.prepare(scope, generation: generation)
+            }
+            .onChange(of: executionSceneID) { previous, current in
+                // A different root cannot adopt this context or a pending
+                // supplier. This is identity replacement, not disappearance.
+                if previous != nil, previous != current { _ = owner.retire(inspector.id) }
+            }
             // Kit's terminal onContextRetired callback and actual factory/source
             // retirement own this boundary. Child sheets may disappear transiently.
         }
