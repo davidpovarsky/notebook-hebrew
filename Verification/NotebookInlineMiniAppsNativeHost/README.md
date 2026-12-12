@@ -10,7 +10,7 @@ NotebookKit resource and CodeSignOnCopy framework embedding.
 ## Current immutable inputs
 
 Notebook implementation is from immutable
-`ed4688881a3b6cf889ce349eea2b065fe09173fe`. The original consumer fixture is
+`3030bc06d1a5ff23dabd8fc3c8f4fd3a09397c57`. The original consumer fixture is
 unchanged from `84a06cd1d44e75c6f48f0c16995b9842f663443f`: fourteen methods,
 the eleven retained controls plus three authoring ownership methods.
 Its SHA-256 is
@@ -21,8 +21,10 @@ The same native target additionally compiles the separate five-method
 `85c8367cb6c18855b7e60d69bd92683682773b11f7e99dc7a35f2634125e8dd5`,
 and links the existing `NotebookMiniAppsHost` local product. The original native
 binding remains byte-identical (`99c887f8e87a0a947f8cb49c10bf01a7a3d62a25e2f619381a222c61d236c64c`).
-Both suites must execute in the same original whole-target run; neither is a
-substitute for the other.
+The third suite is `NotebookMiniAppWebLinkTests.swift`, five methods at SHA-256
+`e9ae005829c569365828faa59deca5d6cae06ef98208ef0a6d93c67fbec05b00`.
+All three suites must execute in the same original whole-target run; no suite
+substitutes for another.
 
 The exact raw Hanlin checkout is
 `e56f8ef72f94cf532d12acf0b8f0256c279bad22`, tree
@@ -56,8 +58,9 @@ Use the existing Mac storage plan/lease and original finite controller custody,
 Xcode27.2, the whole `NotebookInlineMiniAppsNativeTests` target, and a genuinely
 owned iOS27 simulator. Preserve original BFT900/resolve600 bounds, actual source
 and dependency checks, TEST_HOST/BUNDLE_LOADER, all signature checks and the
-unchanged generated xctestrun. Native acceptance requires nineteen actual method
-passes (the unchanged original fourteen and the separate five) with no failed, skipped, substituted or excluded assertion. Source
+unchanged generated xctestrun. Native acceptance requires twenty-four actual method
+passes (the unchanged original fourteen, ownership five and web-link five),
+with no failed, skipped, substituted or excluded assertion. Source
 generation and successful compilation do not satisfy that gate.
 
 The prior native runner SHA-256
@@ -65,7 +68,8 @@ The prior native runner SHA-256
 has been restored byte-for-byte from the original retained file and authenticated
 against its original archive index. Bind that original control before native
 execution; do not substitute the different mounted14 target/ledger. No C11 or
-current consumer19 pass is claimed.
+current consumer24 pass is claimed. The unentered current19 source preparation
+and its original generation evidence remain preserved separately.
 
 ## Scope
 
@@ -74,8 +78,11 @@ failure/retry, public presentation revocation and the captured authoring binding
 across Undo/Redo, same-value replacement and close. The five additional cases
 cover default denial, exact nonconsuming supplier/error forwarding, late native
 attachment, retired root/generation/configuration, and in-flight precommit
-validation. No genuine supplier is configured by these controls, and a
-post-await check cannot undo an already performed provider effect. Native
+validation. The separate web-link five use the actual narrowly configured
+supplier with an injected dispatch port; the public Workspace wrapper and
+actual browser completion are not accepted by those cases. No generic live
+provider binding is established, and a post-await check cannot undo an already
+performed provider effect. Native
 text-consuming writes require the original completion contract and remain
 unsupported by this seam. These cases do not prove mounted
 rich-editor interaction, real NoteDocument durable save, gallery/picker UX,
@@ -93,3 +100,12 @@ SwiftMath version through one standard exact-version package reference, without
 changing package manifests, product linkage, implementation, or any test body.
 The original resolver must still generate and verify the host's own natural
 lock; neither the product lock nor the producer-only lock is copied into it.
+
+
+## Explicit current24 successor — 12 December 2026
+
+Source `3030bc06d1a5ff23dabd8fc3c8f4fd3a09397c57` adds the original app-configured HTTP(S) link supplier. This preparation selects the unchanged original14 adapter methods, unchanged five action-ownership methods, and the five separate `NotebookMiniAppWebLinkTests` methods in one original UIKit test target. The three cohorts remain explicit: 14 + 5 + 5 = 24 unique methods. All old7fce/current19 generation and unentered source-stage evidence remain historical; no pass is transferred.
+
+The five new methods observe an injected dispatch port. They validate supported intent, HTTP(S)/host admission, last-moment validation, stale/error forwarding and dispatch-only acknowledgement. They do not prove the public Workspace wrapper, actual browser completion, or the original real-window ownership cohort. Native consuming writes, arbitrary saved actions, shared conversations and external AI remain separate contracts.
+
+No application graph or package declaration changes are made by this preparation. Preserve the actually issued natural23 lock only through the reviewed exact current-closure and same-file custody route; the generator itself creates no lock. The original cold BFT6GiB NEW/4GiB OS, 900-second build, unchanged generated descriptor/signatures and original whole-target native420/case300 remain required. Current24 BFT and native execution are NOT_RUN.

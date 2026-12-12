@@ -19,7 +19,7 @@ raw_root = os.environ.get("NOTEBOOK_HANLIN_RAW_ROOT")
 assert raw_root and Path(raw_root).is_absolute(), "Bind the exact original raw Hanlin checkout explicitly."
 HANLIN = Path(raw_root).resolve(strict=True)
 assert not os.environ.get("NOTEBOOK_HANLIN_SDK_ROOT"), "This original consumer route uses the raw nested packages."
-BASE = "ed4688881a3b6cf889ce349eea2b065fe09173fe"
+BASE = "3030bc06d1a5ff23dabd8fc3c8f4fd3a09397c57"
 HANLIN_PIN = "e56f8ef72f94cf532d12acf0b8f0256c279bad22"
 HANLIN_TREE = "add071786418a4d55d6ed8be11dc2d08c82b78a2"
 RAW_ENV = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1")
@@ -59,6 +59,8 @@ HISTORICAL_LOCK_SHA = "819ab3a6376679e1264ed11ad0a462455a6e0889705b99f0b9b1d0668
 TEST_SHA = "74b9a706a670759b6aa4eb3dbbe2acf7e0c9e07e33a16bc56a2022c0415cf0e6"
 ACTION_TEST_SOURCE = "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookMiniAppActionOwnershipTests.swift"
 ACTION_TEST_SHA = "85c8367cb6c18855b7e60d69bd92683682773b11f7e99dc7a35f2634125e8dd5"
+WEB_TEST_SOURCE = "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookMiniAppWebLinkTests.swift"
+WEB_TEST_SHA = "e9ae005829c569365828faa59deca5d6cae06ef98208ef0a6d93c67fbec05b00"
 NATIVE_BINDING_SOURCE = "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookWorkspaceEditBinding.swift"
 NATIVE_BINDING_SHA = "99c887f8e87a0a947f8cb49c10bf01a7a3d62a25e2f619381a222c61d236c64c"
 CURRENT_PRODUCT_LOCK = "Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
@@ -99,9 +101,13 @@ def generate():
     assert digest(ROOT / NATIVE_BINDING_SOURCE) == NATIVE_BINDING_SHA
     action_methods = re.findall(r"^\s*func (test\w+)\(", (ROOT / ACTION_TEST_SOURCE).read_text(), re.MULTILINE)
     assert len(action_methods) == 5 and len(set(action_methods)) == 5
+    assert digest(ROOT / WEB_TEST_SOURCE) == WEB_TEST_SHA
+    web_methods = re.findall(r"^\s*func (test\w+)\(", (ROOT / WEB_TEST_SOURCE).read_text(), re.MULTILINE)
+    assert len(web_methods) == 5 and len(set(web_methods)) == 5
     suites = [
         {"source": TEST_SOURCE, "source_sha256": TEST_SHA, "class": "NotebookInlineMiniAppsTests", "methods": methods},
         {"source": ACTION_TEST_SOURCE, "source_sha256": ACTION_TEST_SHA, "class": "NotebookMiniAppActionOwnershipTests", "methods": action_methods},
+        {"source": WEB_TEST_SOURCE, "source_sha256": WEB_TEST_SHA, "class": "NotebookMiniAppWebLinkTests", "methods": web_methods},
     ]
     graph = parse_project((ORIGINAL / "project.pbxproj").read_text())
     objects = graph["objects"]
@@ -151,6 +157,7 @@ def generate():
     source(HOST_SOURCE, app)
     source(TEST_SOURCE, tests)
     source(ACTION_TEST_SOURCE, tests)
+    source(WEB_TEST_SOURCE, tests)
 
     packages = {}
     for name, path in [
@@ -259,7 +266,7 @@ def generate():
         "Vendor/Hanlin/Packages/HanlinMiniAppsBridge/Package.swift",
     ]
     manifest = {
-        "purpose": "The unchanged original fourteen-method inline-adapter suite plus five separate action-ownership methods in the original UIKit host; not mounted editor or release acceptance",
+        "purpose": "The unchanged original fourteen-method inline-adapter suite, five separate action-ownership methods and five HTTP(S) supplier dispatch methods in the original UIKit host; not mounted editor or release acceptance",
         "notebook_base_sha": BASE,
         "original_hanlin_sha": HANLIN_PIN,
         "original_hanlin_tree": HANLIN_TREE,
@@ -285,13 +292,13 @@ def generate():
                          "policy": "This generator creates no lock. Reuse actual natural23 only after exact current dependency-closure proof and fresh lock/checkouts; otherwise use original resolution. No historical or producer-only acceptance."},
         "native_binding": {"path": NATIVE_BINDING_SOURCE, "sha256": NATIVE_BINDING_SHA},
         "expected_suites": suites,
-        "expected_method_count": 19,
+        "expected_method_count": 24,
         "test_status": "NOT_RUN",
-        "factory_scope": "Original14 plus nonconsuming, default-denied action ownership5; no genuine supplier activation, native consuming writes, whole-app mounted authoring or persistence acceptance.",
+        "factory_scope": "Original14 plus default-denied ownership5 and five explicit HTTP(S) supplier tests using injected dispatch. These do not accept the public Workspace wrapper, real browser completion, native consuming writes, whole-app mounted authoring or persistence.",
     }
     (HERE / "INPUTS.json").write_text(json.dumps(manifest, indent=2) + "\n")
     (HERE / "EXPECTED.json").write_text(json.dumps({
-        "declared_methods": len(methods) + len(action_methods),
+        "declared_methods": len(methods) + len(action_methods) + len(web_methods),
         "target": TEST_TARGET, "suites": suites,
         "acceptance": "Every original method must execute and pass; no skipped, filtered or substituted assertion",
     }, indent=2) + "\n")
@@ -300,7 +307,7 @@ def generate():
     assert len([v for v in rebuilt.values() if v.get("isa") == "XCLocalSwiftPackageReference"]) == 3
     assert rebuilt[math_reference] == objects[math_reference]
     assert rebuilt[graph["rootObject"]]["packageReferences"] == [*packages.values(), math_reference]
-    assert tests["dependencies"] and len(inputs) == 3
+    assert tests["dependencies"] and len(inputs) == 4
     assert embed_file["settings"]["ATTRIBUTES"] == ["CodeSignOnCopy"]
     for target in [app, tests]:
         for key in rebuilt[target["buildConfigurationList"]]["buildConfigurations"]:
