@@ -1,0 +1,87 @@
+{
+  "schema": "NotebookFrozen57ManifestRecoveryFinding.v1",
+  "sourceOnly": true,
+  "observedHostActions": 0,
+  "originalManifest": {
+    "repository": "davidpovarsky/notebook-hebrew",
+    "commit": "fae81f7f7a22e3ffdeb2509c756f5f39cb9fbb5f",
+    "path": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/SOURCE-57f8ff69.json",
+    "gitBlob": "e4796985728d24f2e51dca13501f43bf3ff864b6",
+    "bytes": 235475,
+    "sha256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+    "rawBytesIndependentlyRecovered": true
+  },
+  "exactTarget": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/SOURCE-57f8ff69.json",
+  "preservationJoin": [
+    {
+      "kind": "diagnose",
+      "manifest": {
+        "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/SOURCE-57f8ff69.json",
+        "sha256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+        "bytes": 235475,
+        "count": 710,
+        "totalBytes": 21030363
+      },
+      "exactTarget": true,
+      "resultMeta": {
+        "bytes": 708364,
+        "sha256": "c22293bf59ad97c5a30b47d4900490c7e64f2bb957c10e19dd9104e700182494"
+      },
+      "resultMatchesCustody": true,
+      "sourceMeta": {
+        "bytes": 63875,
+        "sha256": "a0e511eec68694938115d1e5e552875c30f43f65076027cdf13b7e92fc9a4a31"
+      },
+      "sourceMatchesCustody": true,
+      "workerSHA256": "38d5a8b013be8bfa92a5c9815e693bbd5be98f4bef4fea9fc5de044bc5e8e6fa",
+      "start": "2026-12-12T22:41:22.394511+00:00",
+      "end": "2026-12-12T22:41:22.740884+00:00",
+      "manifestUnchanged": true,
+      "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+      "onlyCreatedPaths": []
+    },
+    {
+      "kind": "repair",
+      "manifest": {
+        "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/SOURCE-57f8ff69.json",
+        "sha256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+        "bytes": 235475,
+        "count": 710,
+        "totalBytes": 21030363
+      },
+      "exactTarget": true,
+      "resultMeta": {
+        "bytes": 1407378,
+        "sha256": "a98395b96337238bea996d7ca5820104e162b86095badf37146ca3c90993dd58"
+      },
+      "resultMatchesCustody": true,
+      "sourceMeta": {
+        "bytes": 64780,
+        "sha256": "9bb5122e29748958924fe3b92b4e24e896694bc3c9467eb1bccf95c8ee7be4fb"
+      },
+      "sourceMatchesCustody": true,
+      "workerSHA256": "38d5a8b013be8bfa92a5c9815e693bbd5be98f4bef4fea9fc5de044bc5e8e6fa",
+      "start": "2026-12-12T23:00:43.398962+00:00",
+      "end": "2026-12-12T23:00:57.360450+00:00",
+      "manifestUnchanged": true,
+      "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+      "onlyCreatedPaths": [
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Tools/Localization/ui-he.json"
+      ]
+    }
+  ],
+  "interpretation": "The identical exact manifest path was read from the Mac filesystem and hash-verified before/after both completed phases, not merely supplied as an embedded manifest. This establishes its historical presence through the repair finish time, not current presence or any later deletion cause.",
+  "latestProvenUnchangedAt": "2026-12-12T23:00:57.360450+00:00",
+  "verifiedLocalDuplicate": null,
+  "hostCallRequiredForThisFinding": false,
+  "restorationStatus": "PROPOSAL_ONLY_NO_UPLOAD_NO_COPY_NO_AUTHORITY",
+  "sourceAuditOwner": "/root/asana_quality_storage",
+  "scopeExclusions": [
+    "No new 710 diagnostic",
+    "No ui-he repair replay",
+    "No source/product/refs/config/index/sparse changes",
+    "No symlink/clobber/parent creation",
+    "No automatic Archive retry"
+  ],
+  "toolContract": "sentinel_upload_file target_path is relative to configured upload base; content_base64 provides exact bytes; overwrite=false; actual returned absolute path and metadata remain unobserved until a separately authorized upload."
+}

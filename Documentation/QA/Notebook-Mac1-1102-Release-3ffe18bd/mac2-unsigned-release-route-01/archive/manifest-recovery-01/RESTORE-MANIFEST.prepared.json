@@ -1,0 +1,75 @@
+{
+  "schema": "NotebookFrozen57ManifestRestorationProposal.v1",
+  "sourceOnly": true,
+  "runtimeAuthority": null,
+  "macCalls": 0,
+  "source": {
+    "repository": "davidpovarsky/notebook-hebrew",
+    "commit": "fae81f7f7a22e3ffdeb2509c756f5f39cb9fbb5f",
+    "path": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/SOURCE-57f8ff69.json",
+    "gitBlob": "e4796985728d24f2e51dca13501f43bf3ff864b6",
+    "bytes": 235475,
+    "sha256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+    "rawBytesIndependentlyRecovered": true
+  },
+  "target": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/SOURCE-57f8ff69.json",
+  "previouslyVerifiedLocalDuplicate": null,
+  "transport": {
+    "tool": "sentinel_upload_file",
+    "host_id": "host_a7a5c99a2800101b",
+    "link_id": "link_6b11909bc164819188351f827bd80d81",
+    "target_path": "notebook-frozen57-manifest-3ffe18bd-731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007.json",
+    "overwrite": false,
+    "input": "content_base64 of the already verified exact original raw bytes; never reserialize JSON",
+    "actualReturnedPath": null,
+    "actualUploadReceipt": null,
+    "qualifiedLocalSourceIdentity": null,
+    "shellInlinePayload": false,
+    "retry": "NONE; ambiguous upload must be reconciled at its exact target before any further action"
+  },
+  "copy": {
+    "reuse": "Existing 38d no-follow FD validation and original exclusive missing-leaf write/fsync primitives, limited to the control manifest",
+    "existingParentsRequired": true,
+    "createParents": false,
+    "targetMustBeAbsent": true,
+    "flags": [
+      "O_WRONLY",
+      "O_CREAT",
+      "O_EXCL",
+      "O_NOFOLLOW"
+    ],
+    "mode": "0644",
+    "uid": 501,
+    "gid": 20,
+    "nlink": 1,
+    "chunkBytes": 65536,
+    "exactSourceHashAndLengthBefore": true,
+    "stableSourceFDAndPathIdentityBeforeAfter": true,
+    "verifyExactTargetBytes": true,
+    "fsyncFileAndParent": true,
+    "retainPartialOnFailure": true,
+    "automaticRetry": false
+  },
+  "guards": {
+    "existingOriginalHostUIDCapacityPeerAdmission": true,
+    "existingFourLockAndLeasePredicates": true,
+    "originalSourceGitRefsConfigIndexSparseUntouched": true,
+    "priorAll710RepairAndArchiveHistoryUntouched": true
+  },
+  "acceptance": {
+    "restoredSingleManifestOnly": true,
+    "newFileIdentityMustBeRecorded": true,
+    "productFilesChanged": 0,
+    "replay710Diagnostic": false,
+    "replayUIHERepair": false,
+    "automaticArchive": false,
+    "originalArchiveSourceGuardRemainsMandatory": true
+  },
+  "evidence": {
+    "diagnoseCommit": "d70fc9c3cee4a7a4aa2359c739dc1c0350999e8c",
+    "repairCommit": "1c97078c8bacf5c93c6fb6a2b6e9b04d78457c61",
+    "manifestActuallyReadBeforeAndAfter": true,
+    "latestProvenUnchangedAt": "2026-12-12T23:00:57.360450+00:00",
+    "laterMissingCause": "UNKNOWN"
+  }
+}
