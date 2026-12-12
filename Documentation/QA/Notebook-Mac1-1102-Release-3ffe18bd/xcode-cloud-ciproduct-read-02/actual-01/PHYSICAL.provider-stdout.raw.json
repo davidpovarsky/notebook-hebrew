@@ -1,0 +1,76 @@
+{
+  "allocatedBytesBeforeFinalReceipt": 0,
+  "at": "2026-12-12T19:01:54.125055+00:00",
+  "automaticSuccessor": false,
+  "directKnownChildObservations": [
+    {
+      "at": "2026-12-12T19:01:54.125024+00:00",
+      "available": false,
+      "errorType": "AssertionError"
+    }
+  ],
+  "directProviderNaturalTerminalRequired": true,
+  "outcome": "HANDOFF_REQUIRED",
+  "payloadPhysicalQualified": false,
+  "preEntryKnownScope": {
+    "errorType": "TimeoutExpired",
+    "outcome": "HANDOFF_REQUIRED"
+  },
+  "providerIdentity": {
+    "birth": [
+      1797102056,
+      117066
+    ],
+    "pgid": 18930,
+    "pid": 18930,
+    "ppid": 18911
+  },
+  "recordedMetadataProbes": [
+    {
+      "at": "2026-12-12T19:01:06.174602+00:00",
+      "command": "/bin/launchctl",
+      "finishedAt": "2026-12-12T19:01:11.036544+00:00",
+      "identity": {
+        "birth": [
+          1797102065,
+          852068
+        ],
+        "pgid": 18974,
+        "pid": 18974,
+        "ppid": 18930
+      },
+      "outputComplete": false,
+      "pgid": 18974,
+      "pid": 18974,
+      "returncode": -9,
+      "terminalObserved": true,
+      "timeoutSeconds": 4
+    },
+    {
+      "at": "2026-12-12T19:01:53.036245+00:00",
+      "command": "/bin/ps",
+      "finishedAt": "2026-12-12T19:01:53.109344+00:00",
+      "identity": {
+        "birth": [
+          1797102112,
+          523096
+        ],
+        "pgid": 19400,
+        "pid": 19400,
+        "ppid": 18930
+      },
+      "outputComplete": false,
+      "pgid": 19400,
+      "pid": 19400,
+      "returncode": -15,
+      "terminalObserved": true,
+      "timeoutSeconds": 0.7438929080963135
+    }
+  ],
+  "remote": {
+    "errorType": "AssertionError",
+    "outcome": "HANDOFF_REQUIRED"
+  },
+  "retainedBytesNotFreed": true,
+  "withinOriginalWholeDeadline": false
+}

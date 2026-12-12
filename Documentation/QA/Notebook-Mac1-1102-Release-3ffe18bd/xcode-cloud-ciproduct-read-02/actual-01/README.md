@@ -1,0 +1,7 @@
+# ASC attempt02: no request and unresolved known scope
+
+The exact corrected bbbe caller recorded its failed original four-second Aqua probe and attempted independent closure. It never dispatched the HTTP worker or created the run namespace. The provider timed out at60.73 seconds and its lossless stdout contains HANDOFF_REQUIRED with payloadPhysicalQualified=false, resourceScopeClosed=false and withinOriginalWholeDeadline=false. The original absolute deadline remains19:01:52.968+00:00.
+
+The separately authorized20-second late observer was also unable to obtain a census. Its actual entry appeared after its absolute deadline19:04:38.420+00:00; the unchanged positive-time assertion refused before spawning any ps child. Its provider returned natural1. No two observations, resource return, successful GET, product, or new admission is inferred. All five recorded original PIDs and four groups remain unreconciled in this packet.
+
+The native physical JSON is decoded losslessly from provider stdout and is explicitly not a Mac-file receipt. Exact dispatched source/bootstrap, admission, complete provider envelopes/stdout and the late observer/source/anchors are preserved. Provider-added timeout text is retained. No additional Aqua, GET, import, signal to prior or foreign processes, timeout extension, automatic retry, or successor follows from this evidence. The old4cfa failure and its separate known-scope return remain unchanged at9ec80.
