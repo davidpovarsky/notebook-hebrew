@@ -284,6 +284,7 @@ def main():
     save('RUNNER-ENTRY.json', {'atUTC': now(), 'pid': os.getpid(), 'pgid': os.getpgrp(),
                              'phase': PHASE, 'maximumNativeDispatches': 1})
     admission = json.loads((EVIDENCE / 'PHASE-ADMISSION.json').read_text())
+    assert admission['planSHA256'] == hashlib.sha256(json.dumps(PLAN,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
     absolute_end = datetime.datetime.fromisoformat(admission['absoluteDeadlineUTC']).timestamp()
     created = datetime.datetime.fromisoformat(admission['atUTC']).timestamp()
     assert absolute_end-created == ENVELOPE_SECONDS and 0 < absolute_end-time.time() <= ENVELOPE_SECONDS

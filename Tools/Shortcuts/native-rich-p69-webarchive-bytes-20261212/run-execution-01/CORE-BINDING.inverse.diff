@@ -1,0 +1,58 @@
+--- RUNNER.template.py
++++ 19c/RUNNER.template.py
+@@ -284,7 +284,6 @@
+     save('RUNNER-ENTRY.json', {'atUTC': now(), 'pid': os.getpid(), 'pgid': os.getpgrp(),
+                              'phase': PHASE, 'maximumNativeDispatches': 1})
+     admission = json.loads((EVIDENCE / 'PHASE-ADMISSION.json').read_text())
+-    assert admission['planSHA256'] == hashlib.sha256(json.dumps(PLAN,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+     absolute_end = datetime.datetime.fromisoformat(admission['absoluteDeadlineUTC']).timestamp()
+     created = datetime.datetime.fromisoformat(admission['atUTC']).timestamp()
+     assert absolute_end-created == ENVELOPE_SECONDS and 0 < absolute_end-time.time() <= ENVELOPE_SECONDS
+--- PHYSICAL.template.py
++++ 19c/PHYSICAL.template.py
+@@ -27,7 +27,6 @@
+ try:
+  assert os.getuid()==0 and time.time()+1<end
+  assert str(Q)==PLAN["controlRoot"] and Q.is_dir() and E.is_dir() and not Q.is_symlink() and not E.is_symlink()
+- assert REQ["planSHA256"]==hashlib.sha256(json.dumps(PLAN,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
+  terminalRaw=read_raw(E/"RUNNER-TERMINAL.json",262144);terminal=json.loads(terminalRaw)
+  assert terminal["schema"]=="NotebookP69CarrierWorkerTerminal.v1"
+  assert terminal["controllerPID"]==REQ["workerPID"] and terminal["controllerPGID"]==REQ["workerPGID"]
+@@ -84,26 +83,19 @@
+  signed=read_raw(PLAN["actualImport"]["signedArtifactPath"],PLAN["signedBytes"])
+  assert len(source)==PLAN["sourceBytes"] and hashlib.sha256(source).hexdigest()==PLAN["sourceSHA256"]
+  assert len(signed)==PLAN["signedBytes"] and hashlib.sha256(signed).hexdigest()==PLAN["signedSHA256"]
+- for name,row in PLAN["stagedFiles"].items():
+-  raw=read_raw(Q/name,131072);assert len(raw)==row["bytes"] and hashlib.sha256(raw).hexdigest()==row["sha256"]
+  full=len(record["snapshots"])==2 and all(not x["ownedPIDOrGroupOrNativeRunMatches"] for x in record["snapshots"]) and time.time()<end
+  qualified=False
++ if result is not None and terminal["scriptCompleted"] is True and REQ["workerNaturalExit"]==0 and result["exitCode"]==0 and result["terminationReason"] is None and result["sourceMetadataUnchanged"] is True and result["sourceBodyUnchanged"] is True:
++  before=json.loads(read_raw(E/"FRESH-ADMISSION-SCOPE.json",131072))["sourceScope"]
++  after=json.loads(read_raw(E/"SOURCE-SCOPE-AFTER.json",131072))["scope"]
++  bodyBefore=json.loads(read_raw(E/"SOURCE-BODY-BEFORE.json",16384))
++  bodyAfter=json.loads(read_raw(E/"SOURCE-BODY-AFTER.json",16384))
++  assert before==after and bodyBefore==bodyAfter==PLAN["expectedBody"]
++  original=read_raw(E/"CLI-OUTPUT.txt",2097152);retained=read_raw(E/"CLI-OUTPUT-RETAINED.txt",2097152)
++  assert len(original)>0 and original==retained
++  qualified=REQ["workerNaturalExit"]==0 and result["exitCode"]==0 and result["dispatchCount"]==1 and result["terminationReason"] is None and result["nativeProcessClosureObserved"] is True and result["sourceMetadataUnchanged"] is True and result["sourceBodyUnchanged"] is True and result["originalInputsAndJournalUnchanged"] is True
++  record.update(carrierBytes=len(original),carrierSHA256=hashlib.sha256(original).hexdigest(),
++                sourceMetadataAndBodyUnchangedFromWorker=True,strictDecoderStillRequired=True)
+- try:
+-  if result is not None and terminal["scriptCompleted"] is True and REQ["workerNaturalExit"]==0 and result["exitCode"]==0 and result["terminationReason"] is None and result["sourceMetadataUnchanged"] is True and result["sourceBodyUnchanged"] is True:
+-   before=json.loads(read_raw(E/"FRESH-ADMISSION-SCOPE.json",131072))["sourceScope"]
+-   after=json.loads(read_raw(E/"SOURCE-SCOPE-AFTER.json",131072))["scope"]
+-   bodyBefore=json.loads(read_raw(E/"SOURCE-BODY-BEFORE.json",16384))
+-   bodyAfter=json.loads(read_raw(E/"SOURCE-BODY-AFTER.json",16384))
+-   assert before==after and bodyBefore==bodyAfter==PLAN["expectedBody"]
+-   original=read_raw(E/"CLI-OUTPUT.txt",2097152);retained=read_raw(E/"CLI-OUTPUT-RETAINED.txt",2097152)
+-   assert len(original)>0 and original==retained
+-   qualified=REQ["workerNaturalExit"]==0 and result["exitCode"]==0 and result["dispatchCount"]==1 and result["terminationReason"] is None and result["nativeProcessClosureObserved"] is True and result["sourceMetadataUnchanged"] is True and result["sourceBodyUnchanged"] is True and result["originalInputsAndJournalUnchanged"] is True
+-   record.update(carrierBytes=len(original),carrierSHA256=hashlib.sha256(original).hexdigest(),
+-                 sourceMetadataAndBodyUnchangedFromWorker=True,strictDecoderStillRequired=True)
+- except BaseException as exc:
+-  qualified=False
+-  record["payloadValidationError"]=type(exc).__name__+": "+str(exc)[:1000]
+-
+  record.update(outcome="FULL_RECORDED_CARRIER_RETURN" if full else "HANDOFF_REQUIRED",atUTC=now(),
+                knownPIDs=sorted(known),knownPGIDs=sorted(groups),workerTerminalSHA256=hashlib.sha256(terminalRaw).hexdigest(),
+                workerResultSHA256=hashlib.sha256(resultRaw).hexdigest() if resultRaw is not None else None,

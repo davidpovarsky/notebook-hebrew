@@ -135,7 +135,7 @@
  def checked(argv, seconds=3):
      result = call(argv, seconds)
      assert result['exitCode'] == 0 and not result['timedOut'], result
-@@ -148,146 +106,18 @@
+@@ -148,147 +106,18 @@
      return '/usr/bin/shortcuts run ' in row['args'] or 'BackgroundShortcutRunner' in row['args']
  
  
@@ -277,6 +277,7 @@
 -    save('RUNNER-ENTRY.json', {'atUTC': now(), 'pid': os.getpid(), 'pgid': os.getpgrp(),
 -                             'phase': PHASE, 'maximumNativeDispatches': 1})
      admission = json.loads((EVIDENCE / 'PHASE-ADMISSION.json').read_text())
+-    assert admission['planSHA256'] == hashlib.sha256(json.dumps(PLAN,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
 -    absolute_end = datetime.datetime.fromisoformat(admission['absoluteDeadlineUTC']).timestamp()
 -    created = datetime.datetime.fromisoformat(admission['atUTC']).timestamp()
 -    assert absolute_end-created == ENVELOPE_SECONDS and 0 < absolute_end-time.time() <= ENVELOPE_SECONDS
@@ -284,7 +285,7 @@
      assert admission['phase'] == PHASE and admission['authorizedByRoot'] is True
      assert admission['maxSeconds'] == SECONDS
      assert admission['maxEnvelopeSeconds'] == ENVELOPE_SECONDS
-@@ -299,7 +129,6 @@
+@@ -300,7 +129,6 @@
      assert admission['compilerSourceSHA'] == COMPILER_SOURCE
      assert admission['compilerBinarySHA256'] == COMPILER_BINARY
      assert admission['exclusiveNativeRunCustody'] is True
@@ -292,7 +293,7 @@
      assert digest(pathlib.Path(__file__)) == admission['runnerSHA256']
      age = (datetime.datetime.now(datetime.timezone.utc) -
             datetime.datetime.fromisoformat(admission['atUTC'])).total_seconds()
-@@ -308,21 +137,26 @@
+@@ -309,21 +137,26 @@
      for name in ['CLI-OUTPUT.txt', 'CLI-OUTPUT-RETAINED.txt', 'RUN-RESULT.json',
                   'RUN-STDOUT.txt', 'RUN-STDERR.txt', 'RUN-PROCESS.json']:
          assert not (EVIDENCE / name).exists(), name
@@ -334,7 +335,7 @@
      baseline = processes()
      assert not [row for row in baseline if native_run(row)]
      before = scope()
-@@ -361,9 +195,6 @@
+@@ -362,9 +195,6 @@
      with (EVIDENCE / 'RUN-STDOUT.txt').open('xb') as stdout, (EVIDENCE / 'RUN-STDERR.txt').open('xb') as stderr:
          try:
              process = subprocess.Popen(argv, stdout=stdout, stderr=stderr, start_new_session=True)
@@ -344,7 +345,7 @@
              save('RUN-PROCESS.json', {'atUTC': now(), 'controllerPID': os.getpid(),
                   'controllerPGID': os.getpgrp(), 'cliPID': process.pid,
                   'cliPGID': os.getpgid(process.pid), 'argv': argv,
-@@ -379,9 +210,6 @@
+@@ -380,9 +210,6 @@
                  for row in relevant:
                      helpers[(row['pid'], row['started'])] = row
                  rss = sum(r['rssKiB'] for r in relevant) * 1024
@@ -354,7 +355,7 @@
                  pressure = int(checked(['/usr/sbin/sysctl', '-n', 'kern.memorystatus_vm_pressure_level']))
                  files = list(EVIDENCE.iterdir())
                  assert all(p.is_file() and not p.is_symlink() for p in files), 'Unexpected output entity'
-@@ -438,9 +266,9 @@
+@@ -439,9 +266,9 @@
      after = None
      if postflight['exitCode'] == 0 and not postflight['timedOut']:
          try:
@@ -367,7 +368,7 @@
      save('SOURCE-SCOPE-AFTER.json', {'atUTC': now(), 'call': postflight,
                                    'scope': after, 'exactMetadataUnchanged': after == before})
      closure = []
-@@ -456,11 +284,6 @@
+@@ -457,11 +284,6 @@
                          'nativeCLIGroupAndBackgroundRunnersAbsent': not remaining})
          if index == 0:
              time.sleep(.5)
@@ -379,7 +380,7 @@
      save('NATIVE-PROCESS-CLOSURE.json', {'snapshots': closure, 'signalsToForeignOrLaunchdOwnedProcesses': [],
                                        'controllerStillRunning': True,
                                        'independentControllerClosureRequiredAfterReturn': True})
-@@ -472,12 +295,8 @@
+@@ -473,12 +295,8 @@
                'maxNativeSeconds': SECONDS, 'maxEnvelopeSeconds': ENVELOPE_SECONDS,
                'terminationReason': reason, 'observerError': error, 'samples': samples,
                'observedProcessIdentities': list(helpers.values()), 'custody': custody,
@@ -392,7 +393,7 @@
                'noRetry': True, 'independentPhysicalClosureRequired': True,
                'rawWebArchiveAcceptance': 'Requires strict decoding, original plist/resource/fidelity inspection'}
      receipt = save('RUN-RESULT.json', result)
-@@ -486,25 +305,4 @@
+@@ -487,25 +305,4 @@
  
  
  if __name__ == '__main__':

@@ -1,0 +1,354 @@
+--- DIRECT-SUPERVISOR.template.py
++++ 54c/DIRECT-SUPERVISOR.template.py
+@@ -1,41 +1,50 @@
++"""Finite direct p69 import transport; observe and reviewed Add share one original 60-second admission."""
++from pathlib import Path
++import os,sys,json,hashlib,time,datetime,subprocess,select,base64,signal,shutil,stat,socket,importlib.util,re
+-"""New direct binding around exact original carrier run20/60/30; no decode or automatic successor."""
+-import sys
+ sys.dont_write_bytecode=True
++PLAN=ROOT_FILL_P69_IMPORT_PLAN
++AD=ROOT_FILL_P69_IMPORT_ADMISSION
++PAYLOAD=ROOT_FILL_P69_IMPORT_PAYLOAD
++MODE=ROOT_FILL_P69_IMPORT_MODE
++REVIEW=ROOT_FILL_P69_IMPORT_REVIEW
+-from pathlib import Path
+-import os,json,hashlib,time,datetime,subprocess,select,base64,signal,shutil,stat,socket,importlib.util,re
+-PLAN=ROOT_FILL_P69_CARRIER_PLAN
+-AD=ROOT_FILL_P69_CARRIER_ADMISSION
+-PAYLOAD=ROOT_BOUND_P69_CARRIER_PAYLOAD
+ ad=AD
+ now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert os.getuid()==0 and sys.platform=="darwin" and socket.gethostname()==PLAN["hostname"]
++assert PLAN["runtimeAdmission"] is False and PLAN["runtimeAuthority"] is None
++assert MODE in ("observe","add") and ad["rootAllocationConfirmed"] is True
+-assert PLAN["runtimeAdmission"] is True and ad["authorizedByRoot"] is True and PLAN["rootAuthority"]==ad["rootAuthority"]
+ assert ad["owner"]==PLAN["owner"]=="/root/apple_notes_sync" and ad["phase"]==PLAN["phase"]
++assert ad["exclusiveNativeGUI"] is True and ad["directProvider"] is True and ad["GCPWrites"] is False
++assert ad["automaticRetry"] is False and ad["automaticSuccessor"] is False and ad["maximumOpen"]==ad["maximumAddShortcut"]==1
++assert ad["maximumWorkflowRun"]==ad["NotesCalls"]==ad["NotebookActions"]==ad["maximumCopy"]==ad["maximumView"]==0
++assert ad["rootAdmissionReference"] and ad["sourceReviewReference"] and ad["peerJoinReference"] and isinstance(ad["peerScopes"],list)
+-assert ad["directProvider"] is True and ad["GCPWrites"] is False and ad["exclusiveNativeRunCustody"] is True
+-assert ad["automaticRetry"] is False and ad["automaticSuccessor"] is False and ad["maximumDispatches"]==1
+-assert ad["notesOrNotebookWrites"]==0 and ad["peerJoinReference"] and ad["sourceReviewReference"]
+ assert ad["planSHA256"]==hashlib.sha256(json.dumps(PLAN,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
++assert ad["signedSHA256"]==PLAN["signedSHA256"] and ad["name"]==PLAN["name"] and ad["actionCount"]==41
++assert ad["callerContract"]==PLAN["callerContract"]
+ for k in ("peerFutureNewDiskBytes","peerFutureRAMBytes"):assert type(ad[k]) is int and ad[k]>=536870912
+ end=datetime.datetime.fromisoformat(ad["absoluteDeadlineUTC"]).timestamp()
++active=datetime.datetime.fromisoformat(ad["operationDeadlineUTC"]).timestamp()
++created=datetime.datetime.fromisoformat(ad["createdAtUTC"]).timestamp()
++assert end-created==60 and active-created==40 and end-active==20 and time.time()>=created and time.time()<active
++assert PLAN["wholeSeconds"]==60 and PLAN["operationSeconds"]==40 and PLAN["closureReserveSeconds"]==20
++assert PLAN["ownMaxNewDiskBytes"]==33554432 and PLAN["ownMaxRSSBytes"]==268435456
+-created=datetime.datetime.fromisoformat(ad["atUTC"]).timestamp()
+-active=end-PLAN["automaticPhysicalReserveSeconds"]
+-assert end-created==110 and 0<=time.time()-created<20 and active<end
+-assert PLAN["originalWholeSeconds"]==110 and PLAN["originalPreflightSeconds"]==20 and PLAN["originalNativeSeconds"]==60 and PLAN["originalPostflightAndClosureSeconds"]==30
+-assert PLAN["automaticPhysicalReserveSeconds"]==10 and PLAN["ownMaxNewDiskBytes"]==8388608 and PLAN["ownMaxRSSBytes"]==268435456
+ assert PLAN["osDiskReserveBytes"]==4294967296 and PLAN["osRAMReserveBytes"]==2684354560
++Q=Path(PLAN["controlRoot"]);E=Path(PLAN["evidenceRoot"]);ev=E;I=Path(PLAN["inputRoot"]);J=Path(PLAN["canonicalJournal"])
++assert Q.parent==E.parent==I.parent==J.parent==Path(PLAN["cohortRoot"]) and len({Q,E,I,J})==4
++for p in (Q.parent,*Q.parent.parents):assert p.is_dir() and not p.is_symlink()
+-Q=Path(PLAN["controlRoot"]);E=Path(PLAN["evidenceRoot"]);ev=E
+-assert Q.parent==E.parent==Path(PLAN["cohortRoot"]) and Q!=E
+-for parent in (Q.parent,*Q.parent.parents):assert parent.is_dir() and not parent.is_symlink()
+ assert (Q.parent.stat().st_uid,Q.parent.stat().st_gid)==(501,20) and os.stat("/dev/console").st_uid==501
++if MODE=="observe":
++ assert REVIEW is None and not os.path.lexists(Q) and not os.path.lexists(E)
++ assert datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(ad["startByUTC"])
++else:
++ assert REVIEW and Q.is_dir() and E.is_dir() and not Q.is_symlink() and not E.is_symlink()
++ assert active-time.time()>=18
+-assert not os.path.lexists(Q) and not os.path.lexists(E)
+ assert sha(PLAN["identityModulePath"])==PLAN["identityModuleSHA256"]
++spec=importlib.util.spec_from_file_location("original_import_identity",PLAN["identityModulePath"]);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+-spec=importlib.util.spec_from_file_location("original_carrier_identity",PLAN["identityModulePath"]);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+ if os.getpgrp()!=os.getpid():os.setsid()
+ provider=m.process_identity(os.getpid());assert provider and provider["pid"]==provider["pgid"]==os.getpid()
++print(json.dumps({"phase":"DIRECT_PROVIDER_ENTRY","mode":MODE,"atUTC":now(),"identity":provider,"wholeDeadlineUTC":ad["absoluteDeadlineUTC"],"operationDeadlineUTC":ad["operationDeadlineUTC"],"GCPWrites":False}),flush=True)
++CAP=PLAN["metadataCapBytes"];RESERVE=65536;procs=[];probes=[];probe_rows=[];handles=[];samples=[];mac={};early_closure={};worker=None;stopped=False
+-print(json.dumps({"phase":"CARRIER_PROVIDER_ENTRY","atUTC":now(),"identity":provider,"absoluteDeadlineUTC":ad["absoluteDeadlineUTC"],"nativeUUID":PLAN["nativeUUID"]}),flush=True)
+-CAP=PLAN["metadataCapBytes"];RESERVE=65536
+-procs=[];probes=[];probe_rows=[];worker=None;stopped=False;mac={};samples=[];capacity=None;worker_out=b"";worker_err=b""
+ def used():
+  return sum(p.lstat().st_size for root in (Q,E) if root.is_dir() for p in root.iterdir() if p.is_file())
+ 
+@@ -119,116 +128,177 @@
+  available=total*int(mt.group(1))//100;free=shutil.disk_usage("/System/Volumes/Data").free
+  need_disk=PLAN["osDiskReserveBytes"]+ad["peerFutureNewDiskBytes"]+(PLAN["ownMaxNewDiskBytes"] if initial else 0)
+  need_ram=PLAN["osRAMReserveBytes"]+ad["peerFutureRAMBytes"]+(PLAN["ownMaxRSSBytes"] if initial else 0)
++ assert pressure==1 and free>=need_disk and available>=need_ram,{"pressure":pressure,"free":free,"requiredDisk":need_disk,"availableRAM":available,"requiredRAM":need_ram}
+- assert pressure<4 and free>=need_disk and available>=need_ram,{"pressure":pressure,"free":free,"requiredDisk":need_disk,"availableRAM":available,"requiredRAM":need_ram}
+  assert allocated()<=PLAN["ownMaxNewDiskBytes"]
+  return {"pressure":pressure,"freeBytes":free,"requiredDiskBytes":need_disk,"availableRAMBytes":available,"requiredRAMBytes":need_ram}
++
++def census(work=True):
++ rows=[]
++ for line in md(["/bin/ps","-axo","pid=,ppid=,pgid=,rss=,comm="],t=3,work=work).splitlines():
++  x=line.strip().split(None,4);assert len(x)==5 and all(v.isdigit() for v in x[:4])
++  rows.append({"pid":int(x[0]),"ppid":int(x[1]),"pgid":int(x[2]),"rss":int(x[3])*1024,"comm":x[4]})
++ return rows
++
++def monitor():
++ rows=census()
++ owned={os.getpid(),*(p.pid for p in procs)}
++ changed=True
++ while changed:
++  more={x["pid"] for x in rows if x["ppid"] in owned or x["pgid"] in owned}
++  changed=not more.issubset(owned);owned.update(more)
++ rss=sum(x["rss"] for x in rows if x["pid"] in owned)
++ assert rss<=PLAN["ownMaxRSSBytes"],{"ownedRSSBytes":rss}
++ # Only identities/counts are retained; unrelated argv are never published.
++ veto=[{"pid":x["pid"],"pgid":x["pgid"],"comm":Path(x["comm"]).name} for x in rows if x["pid"] not in owned and any(k in x["comm"].lower() for k in PLAN["producerVeto"])]
++ assert not veto,{"unexpectedProducerRows":veto}
++ return rss
++
++transport={"schema":"NotebookP69ImportTransport.v1","mode":MODE,"atUTC":now(),"outcome":"FAILED_OR_UNKNOWN","automaticRetry":False,"automaticSuccessor":False}
++capacity=None;decoded={};command=None
+-transport={"schema":"NotebookP69CarrierTransport.v1","atUTC":now(),"outcome":"FAILED_OR_UNKNOWN","automaticRetry":False,"automaticSuccessor":False}
+ try:
++ assert PLAN["callerContract"]["prefix"]==["/bin/launchctl","asuser","501","/usr/bin/sudo","-n","-u","m1"]
++ assert md(PLAN["callerContract"]["prefix"]+["/bin/launchctl","managername"]).strip()=="Aqua"
++ capacity=live_guard(initial=True);monitor()
+- capacity=live_guard(initial=True)
+- assert set(PAYLOAD)==set(PLAN["stagedFiles"])
+  decoded={}
++ if MODE=="observe":
++  assert set(PAYLOAD)==set(PLAN["stagedFiles"])
++  for name,row in PAYLOAD.items():
++   assert Path(name).name==name
++   b=base64.b64decode(row["base64"],validate=True);want=PLAN["stagedFiles"][name]
++   assert len(b)==row["bytes"]==want["bytes"] and hashlib.sha256(b).hexdigest()==want["sha256"]
++   decoded[name]=b
++  assert decoded[PLAN["signedFilename"]][:4]==b"AEA1"
++  assert active-time.time()>18
++  for p in (Q,E):p.mkdir(mode=0o700);os.chown(p,501,20)
++  oldev=ev;ev=Q
++  try:
++   for name,b in decoded.items():save(name,b)
++   save("PLAN.import.json",(json.dumps(PLAN,ensure_ascii=False,indent=2)+"\n").encode())
++   save("ADMISSION.actual.json",(json.dumps(ad,ensure_ascii=False,indent=2)+"\n").encode())
++  finally:ev=oldev
++ else:
++  assert not PAYLOAD
++  assert json.loads(read_raw(Q/"PLAN.import.json",65536))==PLAN and json.loads(read_raw(Q/"ADMISSION.actual.json",16384))==ad
++  for name,want in PLAN["stagedFiles"].items():
++   b=read_raw(Q/name,max(131072,want["bytes"]));assert len(b)==want["bytes"] and hashlib.sha256(b).hexdigest()==want["sha256"]
++  assert not os.path.lexists(E/"ADD-PROVIDER-ENTRY.json") and not os.path.lexists(E/"ADD-INTENT.json")
++  assert REVIEW["visualReviewCompleted"] is True and REVIEW["reviewedBy"]==PLAN["owner"] and REVIEW["securityDialogObserved"] is False
++  review_at=datetime.datetime.fromisoformat(REVIEW["reviewedAtUTC"]).timestamp();assert created<=review_at<=time.time()<active and active-time.time()>=18
++  obsraw=read_raw(E/"IMPORT-OBSERVATION.json",131072);obs=json.loads(obsraw)
++  assert hashlib.sha256(obsraw).hexdigest()==REVIEW["observationSHA256"] and obs["screenshot"]["sha256"]==REVIEW["reviewedImageSHA256"]
++  assert obs["window"]==REVIEW["window"] and obs["name"]==PLAN["name"] and obs["signedSHA256"]==PLAN["signedSHA256"]
++  b=read_raw(obs["screenshot"]["path"],PLAN["ownMaxNewDiskBytes"]);assert hashlib.sha256(b).hexdigest()==REVIEW["reviewedImageSHA256"] and obs["screenshot"]["path"]==str(E/"BEFORE-ADD.png")
++  priorraw=read_raw(E/"OBSERVE-PROVIDER-CLOSURE.json",65536);prior=json.loads(priorraw)
++  assert hashlib.sha256(priorraw).hexdigest()==REVIEW["observeClosureSHA256"] and prior["outcome"]=="FULL_RECORDED_CHILD_RETURN" and prior["payloadOutcome"]=="PREVIEW_READY_FOR_REVIEW"
++  assert prior["workerNaturalExit"]==prior["independentPhysicalNaturalExit"]==0 and prior["withinOriginalWholeDeadline"] is True
++  assert len(prior["observations"])==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in prior["observations"])
++  providerraw=REVIEW["observeProviderRaw"].encode();assert len(providerraw)<=65536 and hashlib.sha256(providerraw).hexdigest()==REVIEW["observeProviderSHA256"]
++  pv=json.loads(providerraw);job=pv["job"]
++  assert pv["ok"] is True and job["id"]==REVIEW["observeProviderJobID"] and job["status"]=="succeeded" and job["exit_code"]==0 and job["error"] is None and job["output_truncated"] is False
++  assert created<=datetime.datetime.fromisoformat(job["started_at"]).timestamp()<=datetime.datetime.fromisoformat(job["finished_at"]).timestamp()<=review_at
++  terminal=json.loads(job["output"].splitlines()[-1])
++  assert terminal["phase"]=="DIRECT_PROVIDER_TERMINAL" and terminal["mode"]=="observe" and terminal["status"]=="PASS"
++  assert terminal["physicalSHA256"]==REVIEW["observeClosureSHA256"] and terminal["preview"]["screenshot"]["sha256"]==REVIEW["reviewedImageSHA256"]
++  save("OBSERVE-PROVIDER.raw.json",providerraw)
++  persist("VISUAL-REVIEW.json",{k:v for k,v in REVIEW.items() if k!="observeProviderRaw"})
+- for name,row in PAYLOAD.items():
+-  assert Path(name).name==name
+-  raw=base64.b64decode(row["base64"],validate=True);want=PLAN["stagedFiles"][name]
+-  assert len(raw)==row["bytes"]==want["bytes"] and hashlib.sha256(raw).hexdigest()==row["sha256"]==want["sha256"]
+-  decoded[name]=raw
+- assert end-time.time()>90,"Original20s preflight must include transport/staging"
+- for stage_dir in (Q,E):stage_dir.mkdir(mode=0o700);os.chown(stage_dir,501,20)
+- oldev=ev;ev=Q
+- try:
+-  for name,raw in decoded.items():save(name,raw)
+-  persist("PLAN.actual.json",PLAN)
+- finally:ev=oldev
+  assert isinstance(ACTUAL_SOURCE,bytes) and len(ACTUAL_SOURCE)<PLAN["maximumBoundSourceBytes"]
++ save(MODE.upper()+"-DIRECT-SUPERVISOR.actual.py",ACTUAL_SOURCE)
++ persist(MODE.upper()+"-PROVIDER-ENTRY.json",{"atUTC":now(),"mode":MODE,"identity":provider,"absoluteDeadlineUTC":ad["absoluteDeadlineUTC"],"operationDeadlineUTC":ad["operationDeadlineUTC"],"admissionSHA256":sha(Q/"ADMISSION.actual.json"),"capacity":capacity})
++ command=["/usr/bin/env","PYTHONDONTWRITEBYTECODE=1","/usr/bin/python3",str(Q/"IMPORT.template.py"),MODE]
++ if MODE=="add":command.append(REVIEW["reviewedImageSHA256"])
++ out=(E/(MODE.upper()+"-STDOUT.log")).open("xb",buffering=0);err=(E/(MODE.upper()+"-STDERR.log")).open("xb",buffering=0);handles.extend((out,err))
++ for handle in handles:os.fchown(handle.fileno(),501,20);os.fchmod(handle.fileno(),0o600)
++ assert remaining(40,work=True)>(18 if MODE=="add" else 1)
++ worker=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True);procs.append(worker)
++ identity=m.process_identity(worker.pid);assert identity and identity["pid"]==identity["pgid"]==worker.pid and identity["ppid"]==os.getpid()
++ persist(MODE.upper()+"-WORKER-LAUNCH.json",{"atUTC":now(),"identity":identity,"argv":command})
++ for pipe in (worker.stdout,worker.stderr):os.set_blocking(pipe.fileno(),False)
++ streams={worker.stdout.fileno():out,worker.stderr.fileno():err};logged=0;next_guard=time.monotonic()
++ while streams or worker.poll() is None:
++  allowance=remaining(work=True)
++  if time.monotonic()>=next_guard:
++   live_guard();monitor();next_guard=time.monotonic()+1
++  ready,_,_=select.select(list(streams),[],[],min(.1,allowance))
++  for fileno in ready:
++   b=os.read(fileno,65536)
++   if b:
++    logged+=len(b);assert logged<=PLAN["maximumWorkerLogBytes"] and used()+len(b)<=CAP-RESERVE
++    streams[fileno].write(b)
++   else:del streams[fileno]
++ transport.update(outcome="WORKER_TERMINAL",workerNaturalExit=worker.returncode)
++except BaseException as exc:transport["error"]=type(exc).__name__+": "+str(exc)[:2000]
+- save("DIRECT-SUPERVISOR.executed.py",ACTUAL_SOURCE)
+- actual_ad=dict(ad);actual_ad["providerPID"]=os.getpid();actual_ad["runnerSHA256"]=PLAN["stagedFiles"]["RUNNER.py"]["sha256"]
+- persist("PHASE-ADMISSION.json",actual_ad)
+- persist("DIRECT-ADMISSION.json",{"atUTC":now(),"provider":provider,"capacity":capacity,"sourceSHA256":hashlib.sha256(ACTUAL_SOURCE).hexdigest(),"boundPlanSHA256":ad["planSHA256"]})
+- allowance=active-time.time();assert allowance>0 and end-time.time()>90
+- worker=subprocess.Popen(["/usr/bin/env","PYTHONDONTWRITEBYTECODE=1","/usr/bin/python3",str(Q/"RUNNER.py")],stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
+- procs.append(worker)
+- print(json.dumps({"phase":"CARRIER_WORKER_ENTRY","atUTC":now(),"pid":worker.pid,"pgid":worker.pid}),flush=True)
+- pipes={worker.stdout:"stdout",worker.stderr:"stderr"};parts={"stdout":[],"stderr":[]};lengths={"stdout":0,"stderr":0}
+- while pipes:
+-  allowance=active-time.time();assert allowance>0,"Original postflight/physical reserve reached"
+-  assert allocated()+sum(lengths.values())+65536<=PLAN["ownMaxNewDiskBytes"]
+-  ready,_,_=select.select(list(pipes),[],[],min(.25,allowance))
+-  for pipe in ready:
+-   chunk=os.read(pipe.fileno(),65536)
+-   if chunk:
+-    key=pipes[pipe];parts[key].append(chunk);lengths[key]+=len(chunk)
+-    assert lengths[key]<=(524288 if key=="stdout" else 65536)
+-   else:del pipes[pipe]
+-  if worker.poll() is not None and not pipes:break
+- worker.wait(timeout=remaining(1,work=True))
+- worker_out=b"".join(parts["stdout"]);worker_err=b"".join(parts["stderr"])
+- transport.update(outcome="WORKER_TERMINAL_OBSERVED",workerPID=worker.pid,workerPGID=worker.pid,workerReturncode=worker.returncode,stdoutBytes=len(worker_out),stderrBytes=len(worker_err))
+-except BaseException as exc:
+- transport["error"]=type(exc).__name__+": "+str(exc)[:2000]
+ finally:
++ if worker is not None and worker.poll() is None:stopped=True;stop_local(worker)
++ for probe in probes:
++  if probe.poll() is None:stop_local(probe)
++ for handle in handles:handle.close()
++ transport.update(atUTC=now(),workerNaturalExit=worker.poll() if worker else None,workerWasStopped=stopped,operatorDispatched=worker is not None,recordedProbeCount=len(probe_rows),recordedProbesTerminal=all(q.poll() is not None for q in probes))
++ try:persist(MODE.upper()+"-TRANSPORT-RESULT.json",transport,terminal=True)
++ except BaseException as exc:
++  transport["persistenceError"]=type(exc).__name__+": "+str(exc)[:1000]
++  print(json.dumps({"phase":"TRANSPORT_PERSISTENCE_FAILED","mode":MODE,"error":transport["persistenceError"],"transport":transport,"providerIdentity":provider}),flush=True)
++# This attempt follows terminal/stop regardless of payload success.
++try:
++ assert worker is not None and worker.poll() is not None
++ req={"mode":MODE,"deadlineEpoch":end-2,"workerPID":worker.pid,"workerPGID":worker.pid,"workerNaturalExit":worker.returncode}
++ allowance=end-time.time()-2;assert allowance>3
++ cp=subprocess.Popen(["/usr/bin/env","PYTHONDONTWRITEBYTECODE=1","/usr/bin/python3",str(Q/"PHYSICAL.template.py"),json.dumps(req)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True);procs.append(cp)
+- if worker is not None and worker.poll() is None:
+-  stopped=True;stop_local(worker)
+- if worker is not None:
+-  for own_log in ("RUN-STDOUT.txt","RUN-STDERR.txt"):
+-   try:
+-    leaf=E/own_log
+-    if os.path.lexists(leaf):
+-     st=leaf.lstat();assert stat.S_ISREG(st.st_mode) and not leaf.is_symlink() and st.st_nlink==1 and st.st_uid in (0,501)
+-     os.chown(leaf,501,20)
+-   except BaseException as exc:transport["logOwnershipError"]=type(exc).__name__+": "+str(exc)[:1000]
+-  if "parts" in globals():
+-   worker_out=b"".join(parts["stdout"]);worker_err=b"".join(parts["stderr"])
+-  transport.update(workerPID=worker.pid,workerPGID=worker.pid,workerReturncode=worker.poll(),workerWasStopped=stopped)
+  try:
++  persist(MODE.upper()+"-PHYSICAL-LAUNCH.json",{"atUTC":now(),"pid":cp.pid,"pgid":cp.pid})
++  a,b=cp.communicate(timeout=allowance)
++ except BaseException:stop_local(cp);raise
++ assert len(a)<=131072 and len(b)<=32768
++ save(MODE.upper()+"-PHYSICAL-STDERR.log",b)
++ raw=json.loads(a);macsha=save(MODE.upper()+"-PHYSICAL.mac-raw.json",a)
++ mac={"naturalExit":cp.returncode,"sha256":macsha,"record":raw,"pid":cp.pid,"pgid":cp.pid}
++ assert cp.returncode==0 and raw["outcome"]=="FULL_IMPORT_HELPER_RETURN"
++except BaseException as exc:mac.update(error=type(exc).__name__+": "+str(exc)[:2000])
++# Only a pre-operator refusal has a complete probe-only ownership inventory.
++# After import dispatch, original durable CHILD/result inventory remains mandatory.
++if worker is None:
+-  if E.is_dir():
+-   save("WORKER-STDOUT.log",worker_out);save("WORKER-STDERR.log",worker_err)
+-   persist("WORKER-TRANSPORT.json",transport,terminal=True)
+- except BaseException as exc:transport["persistenceError"]=type(exc).__name__+": "+str(exc)[:1000]
+-if worker is not None:
+  try:
++  assert all(q.poll() is not None for q in procs+probes)
++  request={"pids":[q.pid for q in procs+probes],"pgids":[q.pid for q in procs+probes],"deadlineEpoch":end-2,"metadataPSCapBytes":PLAN["metadataPSCapBytes"],"sampleIntervalSeconds":.25}
++  code="\"\"\"Independent known process/group return only; never ASC or import payload acceptance.\"\"\"\nimport os,sys,json,time,datetime,subprocess\nassert os.getuid()==0\nrequest=REQUEST\nknown=set(request[\"pids\"]);groups=set(request[\"pgids\"]);checks=[]\nfor i in range(2):\n left=request[\"deadlineEpoch\"]-time.time();assert left>0\n p=subprocess.run([\"/bin/ps\",\"-axo\",\"pid=,pgid=\"],capture_output=True,text=True,timeout=min(3,left))\n assert p.returncode==0 and len(p.stdout.encode())+len(p.stderr.encode())<=request[\"metadataPSCapBytes\"]\n rows=[]\n for line in p.stdout.splitlines():\n  fields=line.split();assert len(fields)==2 and all(x.isdigit() for x in fields)\n  pid,pg=map(int,fields)\n  if pid in known or pg in groups:rows.append({\"pid\":pid,\"pgid\":pg})\n checks.append({\"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"remainingRecordedOwnedRows\":rows})\n if not i:\n  assert request[\"deadlineEpoch\"]-time.time()>request[\"sampleIntervalSeconds\"]\n  time.sleep(request[\"sampleIntervalSeconds\"])\nfull=all(not x[\"remainingRecordedOwnedRows\"] for x in checks) and time.time()<request[\"deadlineEpoch\"]\nrecord={\"schema\":\"NotebookPreEntryKnownScopeReturn.v1\",\"outcome\":\"FULL_KNOWN_SCOPE_RETURN\" if full else \"HANDOFF_REQUIRED\",\"pids\":sorted(known),\"pgids\":sorted(groups),\"checks\":checks,\"payloadAcceptance\":False,\"unknownOwnershipExcludedFromClaim\":True,\"deadlineEpoch\":request[\"deadlineEpoch\"]}\nprint(json.dumps(record,sort_keys=True),flush=True)\nsys.exit(0 if full else 1)\n".replace("request=REQUEST","request="+repr(request))
++  allowance=end-time.time()-2;assert allowance>3
++  cp=subprocess.Popen(ownedargv(code),stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True);procs.append(cp)
++  print(json.dumps({"phase":"PREENTRY_PHYSICAL_ENTRY","mode":MODE,"atUTC":now(),"pid":cp.pid,"pgid":cp.pid,"knownPIDs":request["pids"],"knownPGIDs":request["pgids"]}),flush=True)
++  try:a,b=cp.communicate(timeout=allowance)
+-  assert worker.poll() is not None and end-time.time()>2
+-  req={"workerPID":worker.pid,"workerPGID":worker.pid,"workerNaturalExit":worker.returncode if not stopped else None,"deadlineEpoch":end-2,"planSHA256":ad["planSHA256"]}
+-  cp=subprocess.Popen(["/usr/bin/env","PYTHONDONTWRITEBYTECODE=1","/usr/bin/python3",str(Q/"PHYSICAL.py"),json.dumps(req)],stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True);procs.append(cp)
+-  print(json.dumps({"phase":"CARRIER_PHYSICAL_ENTRY","atUTC":now(),"pid":cp.pid,"pgid":cp.pid}),flush=True)
+-  try:a,b=cp.communicate(timeout=remaining(8))
+   except BaseException:stop_local(cp);raise
++  assert len(a)<=32768 and len(b)<=32768 and not b
++  rr=json.loads(a);assert rr["outcome"]=="FULL_KNOWN_SCOPE_RETURN" and rr["payloadAcceptance"] is False and cp.returncode==0
++  early_closure={"naturalExit":cp.returncode,"observerPID":cp.pid,"observerPGID":cp.pid,"sha256":hashlib.sha256(a).hexdigest(),"rawBase64":base64.b64encode(a).decode(),"record":rr}
++  print(json.dumps({"phase":"PREENTRY_PHYSICAL_TERMINAL","mode":MODE,"closure":early_closure}),flush=True)
++ except BaseException as exc:early_closure={"outcome":"HANDOFF_REQUIRED","errorType":type(exc).__name__}
++known={p.pid for p in procs+probes}
++
+-  assert len(a)<=65536 and len(b)<=16384
+-  mac_record=json.loads(a);mac_sha=save("PHYSICAL.mac-raw.json",a)
+-  save("PHYSICAL-STDERR.log",b)
+-  mac={"naturalExit":cp.returncode,"sha256":mac_sha,"record":mac_record,"pid":cp.pid,"pgid":cp.pid}
+-  assert cp.returncode==0 and mac_record["outcome"]=="FULL_RECORDED_CARRIER_RETURN"
+- except BaseException as exc:mac["error"]=type(exc).__name__+": "+str(exc)[:2000]
+-# Original cc0d31 process_identity/group_exists queries are reused; signal0 delivers no signal.
+ try:
++ for index in range(2):
++  rows=census(work=False)
++  remaining_rows=[{"pid":x["pid"],"pgid":x["pgid"]} for x in rows if x["pid"] in known or x["pgid"] in known]
++  samples.append({"atUTC":now(),"available":True,"remainingRecordedOwnedRows":remaining_rows})
++  if index==0:assert remaining(1)>.5;time.sleep(.5)
++except BaseException as exc:samples.append({"atUTC":now(),"available":False,"error":type(exc).__name__+": "+str(exc)[:2000]})
++normal_physical=mac.get("naturalExit")==0 and mac.get("record",{}).get("outcome")=="FULL_IMPORT_HELPER_RETURN" and "error" not in mac and len(samples)==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in samples) and time.time()<end
++full=(normal_physical or (worker is None and early_closure.get("naturalExit")==0)) and len(samples)==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in samples) and all(q.poll() is not None for q in probes) and time.time()<end
++operation={}
++try:operation=json.loads(read_raw(E/(MODE.upper()+"-RESULT.json"),131072))
++except BaseException as exc:transport["workerResultError"]=type(exc).__name__+": "+str(exc)[:1000]
++closure={"schema":"NotebookP69ImportProviderClosure.v1","atUTC":now(),"mode":MODE,"outcome":("FULL_RECORDED_CHILD_RETURN" if normal_physical else "FULL_PREOPERATOR_KNOWN_SCOPE") if full else "HANDOFF_REQUIRED","preEntryKnownScope":early_closure,"recordedMetadataProbes":probe_rows,"operatorDispatched":worker is not None,"payloadPhysicalQualified":normal_physical,"workerNaturalExit":worker.returncode if worker else None,"workerWasStopped":stopped,"independentPhysicalNaturalExit":mac.get("naturalExit"),"macPhysicalSHA256":mac.get("sha256"),"payloadOutcome":operation.get("outcome"),"observations":samples,"withinOriginalWholeDeadline":time.time()<end,"providerIdentity":provider,"providerNaturalTerminalRequired":True}
++closure_persisted=False
+- for i in range(2):
+-  assert time.time()<end
+-  rows=[]
+-  for child in procs+probes:
+-   identity=m.process_identity(child.pid)
+-   group_live=m.group_exists(child.pid)
+-   if child.poll() is None or identity is not None or group_live:
+-    rows.append({"pid":child.pid,"pgid":child.pid,"identity":identity,"groupPresent":group_live,"returncode":child.poll()})
+-  samples.append({"atUTC":now(),"complete":True,"remainingRecordedOwnedRows":rows})
+-  if not i:assert end-time.time()>.5;time.sleep(.5)
+-except BaseException as exc:samples.append({"atUTC":now(),"complete":False,"error":type(exc).__name__+": "+str(exc)[:1000]})
+-outer_closed=len(samples)==2 and all(x["complete"] and not x["remainingRecordedOwnedRows"] for x in samples) and time.time()<end
+-normal=mac.get("naturalExit")==0 and mac.get("record",{}).get("outcome")=="FULL_RECORDED_CARRIER_RETURN" and "error" not in mac
+-full=outer_closed and (normal if worker is not None else all(p.poll() is not None for p in probes))
+-qualified=full and normal and not stopped and worker.returncode==0 and mac["record"].get("nativeRunQualified") is True and "error" not in transport and "persistenceError" not in transport and "logOwnershipError" not in transport
+-closure={"schema":"NotebookP69CarrierProviderClosure.v1","atUTC":now(),"outcome":"FULL_RECORDED_CARRIER_RETURN" if full and normal else ("PREWORKER_KNOWN_SCOPE_RETURN" if full and worker is None else "HANDOFF_REQUIRED"),"providerIdentity":provider,"workerDispatched":worker is not None,"workerNaturalExit":worker.returncode if worker is not None and not stopped else None,"workerWasStopped":stopped,"independentPhysicalNaturalExit":mac.get("naturalExit"),"macPhysicalSHA256":mac.get("sha256"),"observations":samples,"metadataProbes":probe_rows,"withinOriginal110":time.time()<end,"nativeRunQualified":qualified,"rawWebArchiveAcceptance":False,"richFidelityAccepted":False,"providerNaturalTerminalRequired":True}
+-closure_sha=None;persisted=False
+ try:
++ final_bytes=allocated(final=True);assert final_bytes<=PLAN["ownMaxNewDiskBytes"]
++ closure["combinedAllocatedBytesBeforeFinalReceipt"]=final_bytes
++ closure_sha=persist(MODE.upper()+"-PROVIDER-CLOSURE.json",closure,physical=True);closure_persisted=True
++ assert allocated(final=True)<=PLAN["ownMaxNewDiskBytes"]
+- if E.is_dir():
+-  assert allocated(final=True)<=PLAN["ownMaxNewDiskBytes"]
+-  closure_sha=persist("PHYSICAL-CLOSURE.json",closure,physical=True);persisted=True
+-  assert allocated(final=True)<=PLAN["ownMaxNewDiskBytes"]
+ except BaseException as exc:
++ closure_sha=None;closure_persisted=False
++ raw=(json.dumps(closure,indent=2,sort_keys=True)+"\n").encode();assert len(raw)<=32768
++ print(json.dumps({"phase":"PHYSICAL_PROVIDER_STDOUT_ONLY","mode":MODE,"errorType":type(exc).__name__,"sha256":hashlib.sha256(raw).hexdigest(),"rawPhysicalBase64":base64.b64encode(raw).decode(),"resourceScopeClosed":full,"payloadAcceptance":False}),flush=True)
++qualified=full and normal_physical and closure_persisted and not stopped and worker is not None and worker.returncode==0 and operation.get("protectedPreservationVerified") is True and "error" not in transport and "persistenceError" not in transport and "workerResultError" not in transport and operation.get("outcome") in ("PREVIEW_READY_FOR_REVIEW","IMPORTED_EXACT_NAME_AND_ACTION_COUNT")
++summary={"phase":"DIRECT_PROVIDER_TERMINAL","atUTC":now(),"mode":MODE,"status":"PASS" if qualified else ("FULL_WITHOUT_PAYLOAD_ACCEPTANCE" if full else "HANDOFF_REQUIRED"),"physicalSHA256":closure_sha,"physicalPersistedOnMac":closure_persisted,"resourceScopeClosed":full,"operatorDispatched":worker is not None,"macPhysicalSHA256":mac.get("sha256"),"workerResultSHA256":sha(E/(MODE.upper()+"-RESULT.json")) if (E/(MODE.upper()+"-RESULT.json")).is_file() else None,"payloadOutcome":operation.get("outcome"),"absoluteDeadlineUTC":ad["absoluteDeadlineUTC"],"operationDeadlineUTC":ad["operationDeadlineUTC"],"evidenceRoot":str(E),"noWorkflowRun":True,"NotesCalls":0,"NotebookActions":0,"automaticRetry":False,"automaticSuccessor":False,"providerNaturalTerminalRequired":True}
++if qualified and MODE=="observe":
++ preview=operation["preview"];summary["preview"]={"window":preview["window"],"screenshot":preview["screenshot"],"name":preview["name"],"observationSHA256":sha(E/"IMPORT-OBSERVATION.json")}
++if qualified and MODE=="add":summary["nativeShortcut"]=operation["nativeShortcut"]
+- closure_sha=None;persisted=False
+- closure["persistenceError"]=type(exc).__name__+": "+str(exc)[:1000]
+-if not persisted:
+- raw=(json.dumps(closure,sort_keys=True)+"\n").encode();assert len(raw)<=65536
+- print(json.dumps({"phase":"CARRIER_CLOSURE_STDOUT_ONLY","rawBase64":base64.b64encode(raw).decode(),"sha256":hashlib.sha256(raw).hexdigest(),"payloadAcceptance":False}),flush=True)
+-qualified=qualified and persisted
+-summary={"phase":"CARRIER_PROVIDER_TERMINAL","atUTC":now(),"status":"PASS_NATIVE_CARRIER_CUSTODY" if qualified else ("RETURNED_WITHOUT_NATIVE_ACCEPTANCE" if full else "HANDOFF_REQUIRED"),"resourceScopeClosed":full,"physicalPersistedOnMac":persisted,"physicalSHA256":closure_sha,"macPhysicalSHA256":mac.get("sha256"),"workerResultSHA256":mac.get("record",{}).get("workerResultSHA256"),"workerWasStopped":stopped,"nativeUUID":PLAN["nativeUUID"],"evidenceRoot":str(E),"absoluteDeadlineUTC":ad["absoluteDeadlineUTC"],"decoderNotRun":True,"rawWebArchiveAcceptance":False,"richFidelityAccepted":False,"NotebookAcceptance":False,"automaticRetry":False,"automaticSuccessor":False}
+ print(json.dumps(summary,ensure_ascii=False),flush=True)
+ sys.exit(0 if full else 1)
