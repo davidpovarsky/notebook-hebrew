@@ -1,0 +1,70 @@
+{
+  "schema": "NotebookNotesPermissionPreflightSource.v1",
+  "state": "PRESERVED_SOURCE_DRAFT_NOT_RUNTIME_ADMITTED",
+  "baseCommit": "e64094c678c87ff7fb1aedfe2ef40044746ce036",
+  "branch": "qa/notebook-notes-permission-preflight-20261212-3ffe18bd",
+  "parentStageUnchanged": true,
+  "originalProducer": {
+    "gitPath": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/rich-cohort-stage-01/inputs/synthetic_notes.py",
+    "sha256": "8d128b664b5e8b3c7e1f89d1d848c4f5e88cefcb4356e994e016c4288d9faace",
+    "nativeSHA256": "06bb217c042b563156c7eac009e347e24d04977ff15b8e2164ed19c8eed89ab2",
+    "manifestSHA256": "4e261c35e4792f8707da58f643000d250dccac7ea185b0289143d7d5989ba65b"
+  },
+  "files": {
+    "permission-preflight.js": {
+      "bytes": 4636,
+      "sha256": "fbe496070cc7f0020c95e5d1e971bf170240ff96daa013763fc4409dcf0ef648"
+    },
+    "permission_preflight.py": {
+      "bytes": 7456,
+      "sha256": "f3a0e90d139a5f0141846fb2c3d974569fac343c62bccce134dfa32ae76a1413"
+    }
+  },
+  "unchangedOriginalHelperBodies": [
+    {
+      "name": "stamp",
+      "sha256": "9436394125f8796bd1a45790a73e5dd3f37a7c4dd59eaeaa054b85469d3e05d1"
+    },
+    {
+      "name": "digest",
+      "sha256": "b46c442db8153d4caa4e3d7ebb3560f6dc261f2c614ac20722d41b32fb1785fd"
+    },
+    {
+      "name": "record",
+      "sha256": "cf7a783a87d1d03f0097ec93467e342a6d9c9dd296d04bbcb35943809a6f0a86"
+    }
+  ],
+  "sourceAssembly": "Retained JXA and Python main draft unchanged; import header, exact JXA digest and the three original producer helper bodies assembled as the earlier unsaved generation recipe specified.",
+  "bounds": {
+    "wholeSecondsMax": 120,
+    "nativeSecondsMax": 25,
+    "subprocessSecondsMax": 32,
+    "originalNativeCallsMax": 3,
+    "originalWritesMax": 1,
+    "permissionAttemptsMax": 1,
+    "notesEventsMax": 0,
+    "notesWritesMax": 0
+  },
+  "actual": {
+    "MacInvocations": 0,
+    "permissionObservation": null,
+    "staging": null,
+    "admission": null,
+    "independentPhysicalClosure": null,
+    "fixtureCreation": null
+  },
+  "runtimeValidation": "NOT_RUN",
+  "pythonSyntaxValidation": "NOT_RUN",
+  "outcomeSemantics": "PERMITTED_AT_CHECK is time-local only and never an automatic producer grant. All other, raced, unsupported or unknown cases block.",
+  "remainingBinding": "Existing outer entry/admission/physical route and genuine stage/caller/resource/peer custody; no additional controller is supplied.",
+  "primarySources": [
+    "https://developer.apple.com/videos/play/wwdc2019/701/",
+    "https://developer.apple.com/documentation/coreservices/3025784-aedeterminepermissiontoautomatet",
+    "https://developer.apple.com/library/archive/releasenotes/InterapplicationCommunication/RN-JavaScriptForAutomation/Articles/OSX10-10.html",
+    "https://developer.apple.com/documentation/foundation/nsappleeventdescriptor/init%28processidentifier%3A%29?language=objc",
+    "https://developer.apple.com/documentation/foundation/nsappleeventdescriptor/aedesc.md",
+    "https://developer.apple.com/documentation/appkit/nsrunningapplication/runningapplications(withbundleidentifier:).md",
+    "https://developer.apple.com/documentation/coreservices/1527221-anonymous/erraeeventnotpermitted",
+    "https://developer.apple.com/documentation/coreservices/3025780-anonymous/erraeeventwouldrequireuserconsent?language=objc"
+  ]
+}
