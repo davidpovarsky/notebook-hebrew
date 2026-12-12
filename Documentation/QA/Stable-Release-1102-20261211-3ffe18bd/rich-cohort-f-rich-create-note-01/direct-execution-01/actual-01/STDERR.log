@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-control-02/synthetic_notes_reconciled.py", line 446, in <module>
+    result = write_once("note-" + args.fixture, {"fixtureID": args.fixture, "input": fixture, "folder": f}, create)
+  File "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-control-02/synthetic_notes_reconciled.py", line 330, in write_once
+    value = operation()
+  File "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/create-folder-corrective-control-02/synthetic_notes_reconciled.py", line 443, in create
+    assert len(value) == 3 and value[0] and value[1] == fixture["title"] and value[2] == "0"
+AssertionError
