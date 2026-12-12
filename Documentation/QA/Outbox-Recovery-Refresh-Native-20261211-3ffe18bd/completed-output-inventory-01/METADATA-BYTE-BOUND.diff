@@ -1,0 +1,20 @@
+--- 30cc7fc/inventory_completed_output.py
++++ inventory_completed_output.py
+@@ -107,8 +107,6 @@
+   path,rel,scope=stack.pop()
+   m=row_meta(path,rel)
+   assert len(rows)<P["maxMetadataEntries"],"Finite metadata-entry bound reached"
+-  encoded+=len(json.dumps(m,separators=(",",":")).encode())
+-  assert encoded<=P["maxMetadataEncodedBytes"],"Finite metadata-byte bound reached"
+   rows.append(m)
+   parent_protected=scope=="PROTECTED"
+   protected=(parent_protected or any(path.name.endswith(x) for x in P["protectedProductSuffixes"]) or (m["kind"]=="file" and (int(m["mode"],8)&0o111)!=0))
+@@ -127,6 +125,8 @@
+    if m["kind"]=="symlink":group["containsSymlink"]=True
+    m["candidateGroup"]=scope
+   elif not protected:m["disposition"]="PRESERVE_UNCLASSIFIED_GENERATED_OUTPUT"
++  encoded+=len(json.dumps(m,separators=(",",":")).encode())
++  assert encoded<=P["maxMetadataEncodedBytes"],"Finite metadata-byte bound reached"
+   if m["kind"]=="directory":
+    directory_fences.append((path,(m["device"],m["inode"],m["mtimeNS"])))
+    for child in reversed(bounded_children(path)):
