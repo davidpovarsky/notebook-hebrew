@@ -40,6 +40,7 @@ if r.get("proof"):
 v=os.statvfs("/System/Volumes/Data")
 out={"owner":"/root/asana_quality_storage","at":now(),"outcome":"FULL_RECORDED_PROCESS_RETURN","physicalClosureConfirmed":True,"resultSHA256":hashlib.sha256(rb).hexdigest(),"providerJob":actual["providerJob"],"providerNaturalExit":actual["providerNaturalExit"],"providerFinishedAt":actual["providerFinishedAt"],"samples":samples,"recordedPIDs":pids,"recordedPGIDs":groups,"inputMutations":0,"cacheCopies":0,"compilerInvocations":0,"runtimeExecuted":False,"preservationScope":"Source710, four pins and static input hashes are the worker RESULT before/after observations, not a new external product rehash.","finishedLeaseSHA256":"765a081b8840a553e7b284cf3ebf2919dcaf8e267531c829c052f59536e87136","observerPID":os.getpid(),"observerPGID":os.getpgrp(),"observerReturnRequiresNaturalProviderTerminal":True,"freeBytes":v.f_bavail*v.f_frsize}
 b=(json.dumps(out,indent=2)+"\n").encode()
+assert len(b)<256*1024 and sum(p.stat().st_blocks*512 for p in ev.iterdir() if p.is_file())+len(b)+65536<16*1024**2
 with (ev/"PHYSICAL-CLOSURE.json").open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
 os.chown(ev/"PHYSICAL-CLOSURE.json",501,20)
 print(json.dumps({"physicalSHA256":hashlib.sha256(b).hexdigest(),"physicalRaw":b.decode(),"resultRaw":rb.decode(),"entryRaw":(ev/"ENTRY.json").read_text(),"ownershipRaw":(ev/"OWNERSHIP.json").read_text(),"proofRaw":(ev/"STATIC-LINK-READONLY.json").read_text() if r.get("proof") else None}))
