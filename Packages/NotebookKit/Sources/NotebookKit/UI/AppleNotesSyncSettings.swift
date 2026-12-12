@@ -17,6 +17,9 @@ public struct AppleNotesSyncSettings: View {
     @State private var presentation = NotesSyncPresentation.shared
     @State private var shortcuts = NotebookShortcutDistribution.shared
     @State private var showingFolderPicker = false
+    #if DEBUG && os(macOS)
+    @State private var showingQADestinationPicker = false
+    #endif
     @State private var pending: [AppleNotesSyncEngine.Outbound] = []
     @State private var undoableIDs: Set<String> = []
     @State private var outgoingClaim: NotesSyncEngine.OutboundClaim?
@@ -478,6 +481,23 @@ public struct AppleNotesSyncSettings: View {
                     LabeledContent(text("Import destination"), value: service.destinationName)
                         .accessibilityIdentifier("notesSync.destinationInfo")
                 }
+                #if DEBUG && os(macOS)
+                Button {
+                    showingQADestinationPicker = true
+                } label: {
+                    Label(text("Choose QA import destination"), systemImage: "folder")
+                }
+                .disabled(queues || service.isRunning || hasUnfinishedSession)
+                .accessibilityIdentifier("notesSync.qaDestinationPicker")
+                .fileImporter(isPresented: $showingQADestinationPicker, allowedContentTypes: [.folder]) { result in
+                    do {
+                        guard !queues, !service.isRunning, !hasUnfinishedSession else {
+                            throw AppleNotesSyncEngine.Failure.busy
+                        }
+                        try service.chooseDestination(result.get())
+                    } catch { message = error.localizedDescription }
+                }
+                #endif
                 Picker(text("Sync direction"), selection: $service.syncDirection) {
                     Text(text("Import and send queued changes")).tag("both")
                     Text(text("Import only")).tag("importOnly")
