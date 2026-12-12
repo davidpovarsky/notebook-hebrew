@@ -1,0 +1,40 @@
+{
+  "inverseRestoredFiles": [
+    "callback-build/PLAN.callbacks.prepared.json",
+    "callback-build/callback_recovery.py",
+    "callback-build/PLAN.callback-bft.execution.json",
+    "callback-build/ADMISSION.callback-bft.example.json",
+    "callback-build/PLAN.callback-native.execution.json",
+    "callback-build/ADMISSION.callback-native.example.json",
+    "callback-build/callback_launcher.prepared.py",
+    "callback-qualification/PLAN.callbacks.prepared.json",
+    "callback-qualification/callback_recovery.py",
+    "callback-qualification/PLAN.callback-bft.execution.json",
+    "callback-qualification/ADMISSION.callback-bft.example.json",
+    "callback-qualification/PLAN.callback-native.execution.json",
+    "callback-qualification/ADMISSION.callback-native.example.json",
+    "callback-qualification/callback_launcher.prepared.py"
+  ],
+  "macCalls": 0,
+  "nativeAcceptanceClaimed": false,
+  "schema": "NotebookMac1CallbackRebindReceiptAssertions.v1",
+  "scope": "GCP-only evaluation of exact new receipt assertions and inverse restoration, no product test or Mac execution",
+  "sourceOrProductWrites": 0,
+  "sourceProofSHA256": "bf80d4c6e977719c3a643b88d338396eff9eafad3d77ce53cf113f59da74d3e6",
+  "variants": [
+    {
+      "allPassed": true,
+      "controllerSHA256": "12c9cea2fa5f318192a934d2df479a7e797c18ee726f300ee4da784a97e07d26",
+      "exactAssertionsEvaluated": 18,
+      "preparedPlanSHA256": "aa4bd906750aa456c73fb62d882923acfaa091191888339cf206f9a31c8422b5",
+      "variant": "callback-build"
+    },
+    {
+      "allPassed": true,
+      "controllerSHA256": "80faae3bdab31b2275627916a4851efd7db3e02d2b489045e1c60a5d1b4f4678",
+      "exactAssertionsEvaluated": 18,
+      "preparedPlanSHA256": "b3e102d393556d6b60acc18a8ee865e9a2c2fc72fd0f1c6d9c69625a561e9e56",
+      "variant": "callback-qualification"
+    }
+  ]
+}
