@@ -103,4 +103,53 @@ final class NotesRichArchiveTests: XCTestCase {
         XCTAssertEqual(RichMarkdownStyle.normalizeAppleDirectionBlocks("<div dir=\"rtl\">\ntext"),"<div dir=\"rtl\">\ntext")
     }
 
+    func testFontShorthandMatchesLonghandsAndRetainsSource() throws {
+        let cases = [("italic bold", "bold", "italic"),
+                     ("700 oblique", "700", "oblique"),
+                     ("normal", "normal", "normal")]
+        for (prefix, weight, fontStyle) in cases {
+            let source = try archive("<p style=\"font: \(prefix) 18pt Helvetica\">שלום English</p>")
+            let control = try archive("<p style=\"font-size:18pt; font-family:Helvetica; font-weight:\(weight); font-style:\(fontStyle)\">שלום English</p>")
+            let actual = try NotesRichArchive.convert(source)
+            let expected = try NotesRichArchive.convert(control)
+            XCTAssertEqual(actual.markdown, expected.markdown, prefix)
+            XCTAssertTrue(try styles(actual.markdown).contains {
+                $0.fontSize == 24 && $0.fontFamily == "Helvetica" &&
+                $0.bold == (weight != "normal") && $0.italic == (fontStyle != "normal")
+            }, prefix)
+            XCTAssertEqual(RichMarkdownStyle.plainMarkup(actual.markdown),
+                           RichMarkdownStyle.plainMarkup(expected.markdown), prefix)
+            XCTAssertTrue(RichMarkdownStyle.plainMarkup(actual.markdown).contains("שלום English"))
+            XCTAssertEqual(actual.resources.first { $0.mime == "application/x-webarchive" }?.data, source)
+            XCTAssertTrue(actual.limitations.isEmpty)
+        }
+    }
+
+    func testFontShorthandResetsInheritedTraitsAndHonorsDeclarationOrder() throws {
+        let reset = try NotesRichArchive.convertHTML("<p style=\"font: normal 24px Helvetica\">שלום English</p>")
+        let inherited = try NotesRichArchive.convertHTML("""
+        <div style="font-weight:bold; font-style:italic"><p style="font:24px Helvetica">שלום English</p></div>
+        """)
+        let earlierLonghands = try NotesRichArchive.convertHTML("""
+        <p style="font-weight:bold; font-style:italic; font:24px Helvetica">שלום English</p>
+        """)
+        let earlierRule = try NotesRichArchive.convertHTML("""
+        <style>.note {font-weight:bold; font-style:italic} .note {font:24px Helvetica}</style>
+        <p class="note">שלום English</p>
+        """)
+        XCTAssertEqual(inherited.markdown, reset.markdown)
+        XCTAssertEqual(earlierLonghands.markdown, reset.markdown)
+        XCTAssertEqual(earlierRule.markdown, reset.markdown)
+        XCTAssertTrue(try styles(reset.markdown).contains { $0.bold == false && $0.italic == false })
+
+        let laterLonghands = try NotesRichArchive.convertHTML("""
+        <p style="font:24px Helvetica; font-weight:bold; font-style:italic">שלום English</p>
+        """)
+        let explicit = try NotesRichArchive.convertHTML("""
+        <p style="font-size:24px; font-family:Helvetica; font-weight:bold; font-style:italic">שלום English</p>
+        """)
+        XCTAssertEqual(laterLonghands.markdown, explicit.markdown)
+        XCTAssertTrue(try styles(laterLonghands.markdown).contains { $0.bold == true && $0.italic == true })
+    }
+
 }
