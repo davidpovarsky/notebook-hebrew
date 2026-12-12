@@ -58,6 +58,7 @@ let package = Package(
         .product(name: "NotebookTorahIntegration", package: "NotebookTorahIntegration"),
         .product(name: "TorahInspectorCore", package: "TorahInspectorKit"),
         .product(name: "TorahInspectorUI", package: "TorahInspectorKit"),
+        .product(name: "HanlinHostContracts", package: "HanlinSDK"),
         .product(name: "HanlinExternalBridge", package: "HanlinSDK"),
         .product(name: "HanlinExternalBridgeUI", package: "HanlinSDK"),
     ] + applicationDependencies, resources: [.process("Resources/Localization")],

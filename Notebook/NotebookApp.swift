@@ -10,6 +10,7 @@ struct NotebookApp: App {
     @State private var miniApps = NotebookMiniAppsHost(
         makeActionHandler: NotebookMiniAppsHost.webLinkActions(in: Workspace.shared))
     @State private var torah: NotebookWorkspaceTorahHost
+    @State private var hanlin = NotebookHanlinApplication.shared
     #if os(macOS)
     @NSApplicationDelegateAdaptor(NotebookAppDelegate.self) private var appDelegate
     #endif
@@ -45,7 +46,7 @@ struct NotebookApp: App {
     var body: some Scene {
         NotebookScene(workspaceExtensions: [
             miniApps.workspaceExtension,
-            NotebookHanlinWorkspace.workspaceExtension(torahHost: torah),
-        ])
+            hanlin.workspaceExtension(torahHost: torah),
+        ], settingsContributions: hanlin.settingsContributions)
     }
 }
