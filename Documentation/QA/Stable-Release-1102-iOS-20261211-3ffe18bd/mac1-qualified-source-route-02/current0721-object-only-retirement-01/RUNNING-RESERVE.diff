@@ -1,0 +1,10 @@
+--- RUN.before-running-reserve.py
++++ RUN-CURRENT472.prepared.py
+@@ -45,6 +45,7 @@
+  n=end-time.monotonic()-reserve
+  assert n>0,"Original whole/closure deadline exhausted"
+  assert resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024<=268435456
++ v=os.statvfs(str(allowed));assert v.f_bavail*v.f_frsize>=96*1024**2+A["gcpPeerAdditionalBudgetBytes"],"Original running GCP reserve and actual peers"
+  return n
+ def sshargv(remote):
+  return ["sudo","-n","-u","ubuntu","ssh","-oBatchMode=yes","-oStrictHostKeyChecking=yes",
