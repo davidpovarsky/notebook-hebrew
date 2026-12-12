@@ -1,0 +1,319 @@
+{
+  "schema": "NotebookPhysicalIPadGuideSourceBindings.v1",
+  "status": "SOURCE_ONLY_PHYSICAL_ACCEPTANCE_NOT_RUN",
+  "owner": "/root/native_quality",
+  "candidate": {
+    "version": "1.5.2",
+    "build": "2026121102",
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "publicationStatus": "NOT_PUBLISHED",
+    "appStoreConnectBuildID": null,
+    "ipaSHA256": null,
+    "actualDeviceReceipt": null
+  },
+  "historicalGuide": {
+    "preserved": true,
+    "ref": "d2b0d733ed41c6767490b642eb80e6c286984185",
+    "sha256": "888bf54dfa005d9af7808d5fa951f84f813dcef7bf12a348714597639908a788",
+    "reconfirmedAtRootHEAD": "26158c8e160dd8dbe72f39b8ec4c442dd043e7b2",
+    "futureGuideDoesNotReplace1101": true
+  },
+  "constraints": {
+    "frozenProductUnchanged": true,
+    "currentCatalogUnchanged": true,
+    "existing54RowsUnchanged": true,
+    "existing26CasesUnchanged": true,
+    "S11Closed": false,
+    "newReleaseRequirements": 0,
+    "noPhysicalInvocation": true,
+    "noMacInvocation": true,
+    "noLedgerOrOutboxMutation": true,
+    "noControlledBatch1UserRouteInvented": true,
+    "noSimultaneousSyncResumeButton": true,
+    "unknownPriorOutcomeRequiresReconciliation": true,
+    "noAutomaticRequeueOrReset": true
+  },
+  "shortcutFacts": {
+    "syncActionCount": 172,
+    "syncUnparsedLiteralLines": [],
+    "notesQueries": [
+      {
+        "line": 39,
+        "identifier": "is.workflow.actions.filter.notes",
+        "parameters": {
+          "AppIntentDescriptor": {
+            "ActionRequiresAppInstallation": true,
+            "AppIntentIdentifier": "NoteEntity",
+            "BundleIdentifier": "com.apple.mobilenotes",
+            "Name": "Notes",
+            "TeamIdentifier": "0000000000"
+          },
+          "UUID": "25DCC958-DC51-53EB-B427-14981AF84EE6",
+          "WFContentItemLimitEnabled": false
+        },
+        "folderFilterPresent": false,
+        "contentLimitEnabled": false
+      },
+      {
+        "line": 80,
+        "identifier": "is.workflow.actions.filter.notes",
+        "parameters": {
+          "AppIntentDescriptor": {
+            "ActionRequiresAppInstallation": true,
+            "AppIntentIdentifier": "NoteEntity",
+            "BundleIdentifier": "com.apple.mobilenotes",
+            "Name": "Notes",
+            "TeamIdentifier": "0000000000"
+          },
+          "UUID": "8C455735-9732-5D5F-87DF-B8CECC5340D5",
+          "WFContentItemLimitEnabled": false
+        },
+        "folderFilterPresent": false,
+        "contentLimitEnabled": false
+      }
+    ],
+    "markerNotesDoNotIsolateLibrary": true,
+    "resumeActionCount": 4,
+    "resumeSigningVerificationTier": "SIGNED_ARTIFACT_HASH_AND_AEA1_ONLY",
+    "resumeNativeImportOrExecutionThisGuide": "NOT_RUN",
+    "fixedNames": [
+      "Notebook Notes Sync",
+      "Notebook Notes Resume"
+    ],
+    "catalogVersionAndHashesAtActualInstallationMustBeRecorded": true
+  },
+  "uiFacts": {
+    "heLabels": {
+      "Sync notes": "סנכרון פתקים",
+      "Advanced": "מתקדם",
+      "Sync direction": "כיוון הסנכרון",
+      "Import only": "ייבוא בלבד",
+      "Import destination": "תיקיית יעד לייבוא",
+      "Notes per batch": "פתקים בכל סבב",
+      "Sync now": "סנכרן עכשיו",
+      "Show imported notes": "הצגת פתקים שיובאו",
+      "Pause sync": "השהיית הסנכרון",
+      "Resume sync": "המשך סנכרון",
+      "Cancel sync": "ביטול הסנכרון",
+      "Keep syncing": "המשך הסנכרון",
+      "Notes shortcut connected": "קיצור הפתקים מחובר",
+      "Notes shortcut not connected": "לא מחובר",
+      "Check shortcut connection": "בדוק חיבור מחדש",
+      "Install or update the Notes shortcut": "התקנה או עדכון של קיצור הפתקים",
+      "Continue automatically between batches": "המשך אוטומטי בין סבבים",
+      "Show live progress": "הצגת התקדמות בזמן אמת",
+      "Recover interrupted batch": "חידוש סבב שנקטע",
+      "Resume interrupted send": "המשך שליחה שנקטעה"
+    },
+    "batchDefault": 100,
+    "batchRange": [
+      1,
+      100
+    ],
+    "batchUI": "LabeledContent only; no edit control",
+    "direction": "Import only",
+    "newDestinationCreationTrigger": "Enabling sync or starting sync through ensureDestination; opening Settings alone is not a creation claim",
+    "existingDestinationPreserved": true,
+    "ordinaryResumeIsNotOutgoingClaimRecovery": true,
+    "activitySurfaceAvailability": "Observe actual model/OS/authorization; N/A does not close untested app fallback"
+  },
+  "evidenceRules": {
+    "ackRequiresMatchingDurableReceipt": true,
+    "receiptJoin": [
+      "sourceIDs",
+      "sessionID",
+      "batchID",
+      "leaseEpoch",
+      "receipt",
+      "destinationFiles"
+    ],
+    "coldOpenOnlyAfterKnownTerminalAndACK": true,
+    "pdfChipIsNotOpenability": true,
+    "assetByteFidelityDistinctFromRender": true,
+    "backgroundAndLockSeconds": 60,
+    "missedWindow": "NOT_OBSERVED; no replay merely to manufacture timing",
+    "unknownState": "BLOCKED until reconciled; no reset/requeue",
+    "controlledBoundaryCasesRemainSeparate": true
+  },
+  "sources": [
+    {
+      "id": "current1101Guide",
+      "path": "Documentation/QA/Physical-iPad-Acceptance-1.5.2.md",
+      "gitRef": "d2b0d733ed41c6767490b642eb80e6c286984185",
+      "sha256": "888bf54dfa005d9af7808d5fa951f84f813dcef7bf12a348714597639908a788",
+      "role": "Full 182-line guide, including preserved historical 26 cases. Reconfirmed unchanged at root 26158c8e."
+    },
+    {
+      "id": "coverage54",
+      "path": "Documentation/QA/Notebook-Acceptance-20261210/coverage-template.csv",
+      "gitRef": "d2b0d733ed41c6767490b642eb80e6c286984185",
+      "sha256": "6600658507f5127d6376158a02714beab3cb407ac0bd46ee24bc51c8f6cfe6a3",
+      "role": "Original 54-row coverage template; no new gate or status edit."
+    },
+    {
+      "id": "currentMatrix",
+      "path": "Documentation/QA/Notebook-Acceptance-20261210/actual-status-20261211-3ffe18bd.json",
+      "gitRef": "d2b0d733ed41c6767490b642eb80e6c286984185",
+      "sha256": "5fb78916fe32bdb3a0e82d0798a51747c798d19a21fff7ee8e63a1d86f48361e",
+      "role": "Existing status/provenance reference; physical S11 remains open, not rewritten here."
+    },
+    {
+      "id": "settingsUI",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift",
+      "gitRef": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "sha256": "c1603db217e7b4df3c4218eb0e2c80fd2d3c8c84cf9ddd1933b0241994ddf3b8",
+      "role": "Visible labels, direction picker, readonly batch label, state-dependent controls and confirmations."
+    },
+    {
+      "id": "syncService",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncService.swift",
+      "gitRef": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "sha256": "501d4667d2c0b23e58d67ad808ea350edb0f9761f52c19cbc6f79c2820ac68f6",
+      "role": "Batch default100/bounds1...100, managed destination, read/commit/ACK and separate outgoing recovery."
+    },
+    {
+      "id": "shortcutCatalog",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NotebookShortcutDistribution.swift",
+      "gitRef": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "sha256": "f9a2ff2427f23dddcc2abd7d1b9eff08fcd4e7b416592c17ca8f41ea02039147",
+      "role": "Bundled validated catalog and fixed shortcut names; refresh is not install or execution."
+    },
+    {
+      "id": "distribution",
+      "path": "Tools/Shortcuts/distribution.json",
+      "gitRef": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "sha256": "fb0b49bd9fb259f96ea388c83d4143fcc8aa202027ead28b7edf2e12cf90ab98",
+      "role": "Frozen distribution hashes/URLs; no unverified current remote catalog assertion."
+    },
+    {
+      "id": "sync172Source",
+      "path": "Tools/Shortcuts/cherri-webarchive-direct-handoff-20261206/Notebook Notes Sync.cherri",
+      "gitRef": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "sha256": "1b4ed7c2a3356e0e8a545d0e1f7d16faf11d85562e92970ab773cdc2e00a7707",
+      "role": "172 parsed literal native actions; two unfiltered Notes queries."
+    },
+    {
+      "id": "sync172Signed",
+      "path": "Tools/Shortcuts/Releases/1.5.2-webarchive-direct-handoff-20261207/Notebook Notes Sync.shortcut",
+      "gitRef": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "sha256": "7859dd54fb4df37eef4bc6b4f94a2c6c7f036935d730f9868533f08b1be21794",
+      "role": "Frozen signed catalog artifact; no physical installation/execution claim."
+    },
+    {
+      "id": "resume4Unsigned",
+      "path": "Tools/Shortcuts/batched-1.5.0/Notebook Notes Resume.unsigned.shortcut",
+      "gitRef": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "sha256": "d7bfb0f7705eef358af257427c77362184dec6f9a8869ad4a2f1bce33f143054",
+      "role": "Four-action source: comment, exact receive, fixed Sync run, complete."
+    },
+    {
+      "id": "resume4Signing",
+      "path": "Tools/Shortcuts/batched-1.5.0/Notebook-Notes-Resume.signing.json",
+      "gitRef": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "sha256": "6ca96f343c6da7be1b109c0416b73a937ab569f0d2db3e54fd9466e6b48a77be",
+      "role": "Links source digest/nativeActionCount4 to signed098b. Receipt itself claims hash/AEA1 only, native unverified."
+    },
+    {
+      "id": "resume4Signed",
+      "path": "Tools/Shortcuts/Releases/1.5.2/Notebook Notes Resume.shortcut",
+      "gitRef": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "sha256": "098b230cedaea915b05b7cf3e4066c098830aa1089fc9e8c085ab0f186bde01d",
+      "role": "Frozen current Resume catalog artifact."
+    },
+    {
+      "id": "resumeDirectReceipt",
+      "path": "Tools/Shortcuts/Releases/1.5.2/resume-direct-receipt.json",
+      "gitRef": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "sha256": "1eed29c5a81873d9195b26de4fd7d5b0908ffdd25c86cc66b10af60fbafa070c",
+      "role": "Exact extraction/signature preservation, no new native run."
+    },
+    {
+      "id": "heLabels",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Resources/Localization/he.lproj/Localizable.strings",
+      "gitRef": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "sha256": "f8290579c21f1af4e871d9f8fd9a637e527724523bc7bb516fb339a005cda599",
+      "role": "Actual Hebrew localized strings."
+    },
+    {
+      "id": "presentation",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NotesSyncPresentation.swift",
+      "gitRef": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "sha256": "022a09490ded4be7177986de44b8f39832d6d27f925bfc3e94cc783149513875",
+      "role": "Connection state and actual continuation/live-progress controls; OS-surface denial has app fallback."
+    },
+    {
+      "id": "activityWidget",
+      "path": "NotebookWidgets/NotesSyncLiveActivity.swift",
+      "gitRef": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "sha256": "a76bbff41552969ea0daba576d9253191f05f57d45a9d93448dda74161ac6ba6",
+      "role": "Only exposed state-fenced pause/resume/cancel; no universal device-surface claim."
+    },
+    {
+      "id": "activityState",
+      "path": "Packages/NotebookKit/Sources/NotebookCapture/NotesSyncActivity.swift",
+      "gitRef": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "sha256": "ddfbc04aef4f842f6a4aed0fa4c0ac8311d9d2f59ed1072f1a3164c0ac8c18e9",
+      "role": "Only exposed state-fenced pause/resume/cancel; no universal device-surface claim."
+    }
+  ],
+  "originalCoverageCheckIDs": [
+    "REL-01",
+    "MAP-01",
+    "SET-01",
+    "SET-02",
+    "CAT-01",
+    "IN-01",
+    "IN-02",
+    "IN-03",
+    "IN-04",
+    "IN-05",
+    "RICH-01",
+    "RICH-02",
+    "RICH-03",
+    "INPUT-01",
+    "REC-01",
+    "REC-02",
+    "REC-03",
+    "REC-04",
+    "REC-05",
+    "REC-06",
+    "REC-07",
+    "REC-08",
+    "ORCH-01",
+    "ORCH-02",
+    "ORCH-03",
+    "ORCH-04",
+    "LA-01",
+    "LA-02",
+    "OUT-01",
+    "OUT-02",
+    "OUT-03",
+    "OUT-04",
+    "FP-01",
+    "FP-02",
+    "FP-03",
+    "DAV-01",
+    "DAV-02",
+    "DOC-01",
+    "PDF-01",
+    "UI-01",
+    "UI-02",
+    "WIN-02",
+    "WIN-03",
+    "WIN-04",
+    "SCALE-01",
+    "PERF-01",
+    "RECOVERY-200",
+    "SOAK-02",
+    "SOAK-08",
+    "SOAK-24",
+    "SAN-ASAN",
+    "SAN-TSAN",
+    "SAN-UBSAN",
+    "CLOSE-01"
+  ],
+  "sourceReadVerification": {
+    "hashesVerified": 17,
+    "method": "Immutable local Git objects, no network/catalog refresh, no compilation or runtime invocation"
+  }
+}
