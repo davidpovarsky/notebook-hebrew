@@ -1,0 +1,492 @@
+{
+  "schema": 2,
+  "status": "SOURCE_CANDIDATE_02_NOT_RUN",
+  "author": "agent-137d4f38ed924d66aa5f89274edc929a",
+  "worktree": "/mnt/development/projects/notebook-torah-sefaria-registration-5d1c1ec6",
+  "branch": "fix/notebook-sefaria-original-search-20261212-5d1c1ec6",
+  "base": "0b7c2e0cd77729ac79d053b1f1c7e89a1fab66e0",
+  "files": [
+    {
+      "path": "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSefariaSourceOwner.swift",
+      "sha256": "d23c62a5affd074697b651c4dfed132ae657e36dcdb205c94934ced77e553b7c",
+      "bytes": 4764
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookSefariaSourceOwnerTests.swift",
+      "sha256": "433b12096fcb1532812a79245bc32e4e3f4638768f880bbfbd196bde0e69f5f2",
+      "bytes": 4924
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/README.md",
+      "sha256": "ac9f8e99846266f2ce516cc0960ed646829212f8ab98f44fede137ed80fa8de1",
+      "bytes": 8687
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Package.swift",
+      "sha256": "fbc6df6bacc76b4cb92c982d2259b8fbd7c9d07696c68f2069f738e11dddf7dc",
+      "bytes": 3099
+    }
+  ],
+  "diff": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/SOURCE-CANDIDATE02.diff",
+    "sha256": "ce91f219800c1e55f510ef32c76fc4c7f87aed41dda8a697c59a92ef29742a48",
+    "bytes": 14768
+  },
+  "preserved": [
+    {
+      "path": "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookTorahSessionTests.swift",
+      "sha256": "adc9c477d72fbea9e9a6f3c082ebcc97c9c045327ffc2415feff9d289d3dc200",
+      "exactBase": true
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookWorkspaceTorahOwnershipTests.swift",
+      "sha256": "b448183101777b8c19781ef04f4a5b5ab3b72b4f21c6c7d36b8ac5b11aa5162e",
+      "exactBase": true
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookWorkspaceTorahHost.swift",
+      "sha256": "3282aebc49c643f1985caa67cc5189f5b5472d5fa0bd0bfed584bc9a226fb81e",
+      "exactBase": true
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookTorahSession.swift",
+      "sha256": "655ea2d9db47d5cf14d5d6fdc57bde35addfd6d99bce7fa9df0189c94af0cdb8",
+      "exactBase": true
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSharedTorahSourceOwner.swift",
+      "sha256": "7602f8324ad86ffe6002043f579e581e42944f82e8c3791a3597e1517aa01de3",
+      "exactBase": true
+    }
+  ],
+  "originalAPIInputs": [
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-api-inputs/PinkhaSharedTorahService.swift",
+      "sha256": "a94973839668d092147d51d4a8ebf7962a90f71ef918abaa7568a1ace43d2b21",
+      "bytes": 10901
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-api-inputs/PinkhaSefariaRegistration.swift",
+      "sha256": "70f2a5685fa22ee7dd9400c68b53134b7442ded7cd1735ea13a33c145fc903fe",
+      "bytes": 6289
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-api-inputs/PinkhaSharedSourceVerifier.swift",
+      "sha256": "4633636139f82820a0c06a5d1fdbe8542fbffd601566293b89e9226b8e44236b",
+      "bytes": 2973
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-api-inputs/TorahInspectorRepositoryFactory.swift",
+      "sha256": "4223b5b67586a8ac0ed0bb8c724b5607f13224b239dd3871567b20f43495ad51",
+      "bytes": 1538
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-api-inputs/TorahHTTPTransport.swift",
+      "sha256": "92392f721d9cdf6d51a83b80a6229b5b7e1587bca7debbd0e17cc70fdfb1854b",
+      "bytes": 1599
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-api-inputs/SefariaClient.swift",
+      "sha256": "38bae3f054a68a2230a67ea665b25c7f9d3957764a474d23f27ce14067e7bb5f",
+      "bytes": 10355
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-api-inputs/TorahInspectorUnifiedSearch.swift",
+      "sha256": "1a5393eb38956d698ce33649c2c4cd27452ba91eea81e53068acb6ea99f6b959",
+      "bytes": 9065
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-api-inputs/TorahInspectorSearchModel.swift",
+      "sha256": "b0c20729f2a6041ef4892e8ae088607380f74f4349dc900217d30c4f04136f9a",
+      "bytes": 9957
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-api-inputs/OtzariaSharedZayitRuntime.swift",
+      "sha256": "c000ee4536fec4e0d359465bb6c25c85f5c962475d092fa2eb92e1bf70b55b24",
+      "bytes": 12469
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-api-inputs/SefariaReferenceProvider.swift",
+      "sha256": "97ffdc6427957d7a8ca4e3da06625c35112f0cf48f3b182ab4ce49ac58b6972f",
+      "bytes": 4673
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-api-inputs/TorahProviderRegistry.swift",
+      "url": "https://github.com/davidpovarsky/TorahInspectorKit/blob/fc4b0aca347e6ad9f9172231b3f06d0fba184fea/Sources/TorahInspectorCore/TorahProviderRegistry.swift",
+      "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "sha256": "4590436597ab1a6bfa9d76d665eaef087251236ce9d145b7378217e79d13faf8",
+      "bytes": 17551
+    },
+    {
+      "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/original-api-inputs/TorahSearch.swift",
+      "url": "https://github.com/davidpovarsky/TorahInspectorKit/blob/fc4b0aca347e6ad9f9172231b3f06d0fba184fea/Sources/TorahInspectorCore/TorahSearch.swift",
+      "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "sha256": "dc3af9866f5421fd0c4979dbd905142aa1da66b0c9faf8572d6cc42ca70e8b3a",
+      "bytes": 6055
+    }
+  ],
+  "problem": "The installed Sefaria owner omitted the original Core provider registry and allowNetwork flag. The existing Notebook host only projects the original Sheet Search capability when repository.sourceRegistry is present.",
+  "originalInterfaces": {
+    "anytypeRepository": "https://github.com/davidpovarsky/anytype-swift",
+    "anytypeRevision": "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599",
+    "inspectorRepository": "https://github.com/davidpovarsky/TorahInspectorKit",
+    "inspectorRevision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "corpusRepository": "https://github.com/davidpovarsky/Maktabah",
+    "corpusRevision": "a2a44d34d312fa2eb229a6b4e003ed88b068faad",
+    "service": "PinkhaSharedTorahService(localRuntime: nil, transport:)",
+    "lazyPreparation": "prepare() registers the original Sefaria provider only when localRuntime is nil; no local engine is initialized and original local availability is not fabricated.",
+    "repository": "TorahInspectorRepositoryFactory.make(workspace:sourceRegistry:allowNetwork:)",
+    "sourceVerification": "Original registry.read returns its canonical source identity; workspace.verifySourceTransfer uses the original registered verifier.",
+    "retirement": "invalidateAndDrainRegistration joins only the same original service preparation/registration retirement. Original registry.unregister removes entries and does not join an already admitted source/HTTP caller. The existing caller task and registration/current-source fences retain their original responsibilities.",
+    "packageChange": "Only an explicit test-target dependency on the already-declared PinkhaKit product. No package source URL, revision, version constraint, production target dependency or lockfile changes."
+  },
+  "originalSourceLocations": {
+    "service": "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift",
+    "serviceModuleSymlink": "Modules/PinkhaSharedTorah/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift",
+    "serviceSymlinkGitBlob": "06dfa6e184d900750ffdb1d2770c8313c464542d",
+    "serviceSymlinkTarget": "../../../PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift",
+    "factory": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahInspectorRepositoryFactory.swift",
+    "nativeRuntime": "Source/Otzaria/SharedZayit/OtzariaSharedZayitRuntime.swift",
+    "searchView": "Sources/TorahInspectorUI/TorahInspectorUnifiedSearch.swift",
+    "searchModel": "Sources/TorahInspectorUI/TorahInspectorSearchModel.swift",
+    "registry": "Sources/TorahInspectorCore/TorahProviderRegistry.swift",
+    "searchTypes": "Sources/TorahInspectorCore/TorahSearch.swift"
+  },
+  "networkAndAuthority": [
+    "Construction and runtime projection issue no HTTP request. The original explicit reference lookup prepares the provider before reading it.",
+    "The original Sheet Search model begins with an empty query and returns before registry.search. User typing uses the original250ms debounce; Submit/Retry/More retain their existing behavior.",
+    "Native selected text is not copied into the reference or search query. Existing NotebookWorkspaceEditBinding, root scope, runtime generation, authorization and pre/post-await fences remain unchanged.",
+    "The sole available original online registration is Sefaria. The original provider transport and HTTP request/retry/cancellation implementation are reused.",
+    "authorizeInsertion and AI capability remain absent unless supplied by the original host. No shared-write, corpus, authenticated principal or model permission is issued.",
+    "The original live source verifier retains exact selected edition/provenance; final native insertion remains the existing one-use draft edit, not a durable save acknowledgement."
+  ],
+  "localProviders": {
+    "currentApplication": "Sefaria owner installed; no shared corpus owner installation is added.",
+    "originalSharedOwner": "NotebookSharedTorahSourceOwner and its runtime are unchanged.",
+    "originalNativeRegistration": "The exact Maktabah runtime returns the original Otzaria reader registration and provider zayit with local search capability only after native artifact/engine/path validation.",
+    "prerequisitesRemaining": [
+      "Verified original iOS Zayit artifact supplied through original package contract",
+      "Actual authorized App Group/profile paths and installed compatible corpus",
+      "Original current corpus generation/manifest/lease validation",
+      "Separate live corpus, source relation and product-native acceptance"
+    ],
+    "noAutomaticFallback": true
+  },
+  "regressions": [
+    {
+      "name": "testOriginalSefariaSearchRegistrationIsLazyAndRetires",
+      "status": "NOT_RUN",
+      "covers": [
+        "No request on owner/runtime construction or validation",
+        "Original registry absent before explicit preparation",
+        "Explicit lookup reaches original HTTP transport witness once",
+        "Only Sefaria registered with original search capability",
+        "Default insertion and local corpus capability absent",
+        "Original preparation/registration retirement empties the registry and closes owner; no full HTTP-drain claim",
+        "An explicit original registry.search uses runtime.sourceSearchAllowsNetwork",
+        "Same original HTTP witness records exactly the subsequent POST /api/search-wrapper",
+        "Original searched-provider list and providerFailure match the actual refused search; no fabricated successful network response"
+      ]
+    },
+    {
+      "name": "testRetiredSefariaOwnerCannotRegisterOrBeginLookup",
+      "status": "NOT_RUN",
+      "covers": [
+        "A retired owner refuses explicit lookup",
+        "No provider registration or HTTP read begins afterward"
+      ]
+    }
+  ],
+  "testBoundary": "Tests use the actual original provider and registry. Only HTTP delivery is refused at the existing TorahHTTPTransport boundary. No alternate provider, engine, auth grant or live network request is created.",
+  "historicalAcceptance": {
+    "session15": {
+      "source": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+      "resultSHA256": "23ed98ca1d752a837ac4b055490586d79f45feffc38607056599651cc3a8e003",
+      "counts": [
+        15,
+        0,
+        0
+      ],
+      "scope": "Original macOS SwiftPM component; unchanged fixture source, not acceptance of this changed Sefaria owner."
+    },
+    "workspace14": {
+      "source": "b0f404cc318483f82bdd37d5e1dde0b2c30464f8",
+      "scopeSHA256": "ecea0fb997c8bc38079213c75d54da595f212fc118c705754dfd8eb356c6d8dd",
+      "resultSHA256": "ec09d31644976d9729947d9311f228d713750b2dba4a1419efe001c6b2088ddb",
+      "counts": [
+        14,
+        0,
+        0
+      ],
+      "scope": "Original native Workspace/root/selection/Sheet callback ownership with a deterministic provider fixture; no live corpus, online API or full AI application acceptance."
+    },
+    "actualSourceComparison": "Before this candidate, git diff b0f404c..0b7 was empty for the Torah Sources, Tests and original native project paths. This is source continuity, not a new test result.",
+    "oldFixtureBodiesPreserved": true,
+    "noAcceptedPassCarriedToNewOwner": true
+  },
+  "validation": {
+    "sourceDiffWhitespace": "PASS",
+    "exactStagedPathSet": true,
+    "oldSourcePreservation": "PASS",
+    "compilerInvocations": 0,
+    "parseInvocations": 0,
+    "nativeTestInvocations": 0,
+    "MacOperations": 0,
+    "resolverInvocations": 0,
+    "packageLockWrites": 0
+  },
+  "pending": "Independent final production review, then source publication. Two new cases remain NOT_RUN. Original Session15/Workspace14 accepted cohorts are not rerun or relabeled; current original-route qualification and actual two-case native acceptance remain separate.",
+  "createdUTC": "2026-12-12T08:01:41.582530+00:00",
+  "gitStatus": "M  Packages/NotebookTorahIntegration/Package.swift\nM  Packages/NotebookTorahIntegration/README.md\nM  Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSefariaSourceOwner.swift\nA  Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookSefariaSourceOwnerTests.swift\n",
+  "metadataCorrection": {
+    "priorSHA256": "3eddeae4341cbe86c01162135419470b39b1cb8f7a5e3f99967e168639cfc4ae",
+    "preservedAt": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/SOURCE-BINDING01-BEFORE-STATUS-CORRECTION.json",
+    "change": "Move Git status output to gitStatus; restore intended explicit source-review status. No source or dependency change."
+  },
+  "previousBinding": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/SOURCE-BINDING01.json",
+    "sha256": "58e003f14e9106ffcd7b7274ec4d78118e1a0ae306969c526687555b4033bc45"
+  },
+  "incrementalDiff": {
+    "path": "/mnt/development/projects/evidence/notebook-hanlin-appb318-5d1c1ec6/sefaria-original-search-01/CANDIDATE01-TO-02.diff",
+    "sha256": "0d9e5861d5c2b6cbe0f35d5edda60e059937ef72ec2d95fd0479a17a4dbab52e",
+    "bytes": 6199
+  },
+  "retirementBoundary": {
+    "method": "invalidateAndDrainRegistration",
+    "joins": [
+      "Original service preparation task",
+      "Original provider unregister operations",
+      "Original retained registration-retirement task"
+    ],
+    "doesNotClaim": [
+      "Joining a separately admitted caller source/HTTP operation",
+      "A fresh original runtime or new in-flight registry tracker"
+    ],
+    "sourceProof": "Core unregister removes the entry; original read/search await their own provider work and require the admitted registration token afterward."
+  },
+  "originalNativeRouteReferences": {
+    "scope": "Retained original recipes and accepted evidence only. No present-cache, current-source compile, or two-case acceptance claim.",
+    "session15": {
+      "repository": "https://github.com/davidpovarsky/notebook-hebrew",
+      "evidenceCommit": "eaed71c20cece34c7a85f2ee760a755a4a4390b6",
+      "runnerPath": "Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/run_session15_v2.py",
+      "runnerSHA256": "a288d1d0ec58719c300ce918ef663cc50208da0781230a3da04c71a2bb36436c",
+      "sourceManifestOriginalPath": "/Users/m1/builds/notebook-torah-final-010da439/SOURCE-MANIFEST.json",
+      "sourceManifestSHA256": "bd5beedc0fdcec5838067778e26f0eedc772c0ff72ad44ca6c4ba1748da646e0",
+      "originalManifestFiles": 600,
+      "providerSHA": "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599",
+      "originalLockPath": "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration/Package.resolved",
+      "originalLockSHA256": "b3540ae0d98c09b0cc0c2f7834e39271401e8c15879f9e83c021fe74947bd189",
+      "closurePath": "Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/ROOT-INDEPENDENT-CLOSURE-5d1c1ec6.json",
+      "closureSHA256": "aebdbcaee190cac77f0349828872930fa436e2e8414339f3c9af20fe67acd5b4",
+      "originalPhaseSeconds": {
+        "build": 900,
+        "list": 60,
+        "test": 300
+      },
+      "originalEnvironment": {
+        "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+        "NOTEBOOK_UNIFIED_DOCUMENTS_ROOT": "/Users/m1/builds/notebook-torah-final-010da439/original-b849"
+      },
+      "exactRetainedRecords": [
+        {
+          "path": "Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/STORAGE-PLAN.json",
+          "ref": "eaed71c20cece34c7a85f2ee760a755a4a4390b6",
+          "sha256": "49403c3bafddb3be2846f70abc3e1a5c60c818f3c03f3b1735793ec58d41ce31",
+          "bytes": 545,
+          "data": {
+            "workspace": "/Users/m1/builds/notebook-torah-final-010da439/source",
+            "workspace_lock_key": "d23e592e545e6b56021efaf3.workspace.lock",
+            "project": "NotebookTorahIntegration",
+            "profile": "macOS-TorahSession15-Final-010da439",
+            "job_key": "5bb556151acc996a1d3c3da6",
+            "package_key": "531d350288f23d256d9f2e49",
+            "derived": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+            "sources": "/Users/m1/caches/managed/sources/5bb556151acc996a1d3c3da6",
+            "packages": "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49"
+          }
+        },
+        {
+          "path": "Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/ROOT-LOCK-ADMISSION.json",
+          "ref": "eaed71c20cece34c7a85f2ee760a755a4a4390b6",
+          "sha256": "acca4d541b3cf1ebe4b50ea05e2d7006b8b937418dc8d048e33b645c6103dd47",
+          "bytes": 359,
+          "data": {
+            "at": "2026-12-11T00:55:51.950281+00:00",
+            "pid": 30638,
+            "pgid": 30638,
+            "locks": [
+              "/Users/m1/.local/state/mac-storage/locks/d23e592e545e6b56021efaf3.workspace.lock",
+              "/Users/m1/.local/state/mac-storage/locks/531d350288f23d256d9f2e49.packages.lock"
+            ],
+            "forecastSHA256": "771d5ff13735af83f91e2fd1df1495cb2e8f351585e8c8a13977f392cb3697a4"
+          }
+        },
+        {
+          "path": "Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/RUNNER-V2-INTAKE.json",
+          "ref": "eaed71c20cece34c7a85f2ee760a755a4a4390b6",
+          "sha256": "08cac928a913909457d9effabf266e67d4ab5b70d7b62b4d1c031a3e5835281d",
+          "bytes": 506,
+          "data": {
+            "at": "2026-12-10T19:37:07.512165+00:00",
+            "state": "RUNNER_V2_READY_NOT_LAUNCHED",
+            "sha256": "a288d1d0ec58719c300ce918ef663cc50208da0781230a3da04c71a2bb36436c",
+            "v1Preserved": true,
+            "sourceSHA": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+            "packageCacheRepositories": [
+              "elk-swift-c0e11bee",
+              "zstd-bc97cb5e",
+              "beautiful-mermaid-swift-b33dfee2",
+              "SwiftSoup-04d4e63a",
+              "SwiftMath-843ed1ef",
+              "TorahInspectorKit-776a6c0e",
+              "Maktabah-7323c00d"
+            ],
+            "nativeCases": 0
+          }
+        },
+        {
+          "path": "Documentation/Validation/Torah-Session15-20261211/raw/native-session15-01/RESULT.json",
+          "ref": "eaed71c20cece34c7a85f2ee760a755a4a4390b6",
+          "sha256": "23ed98ca1d752a837ac4b055490586d79f45feffc38607056599651cc3a8e003",
+          "bytes": 12174,
+          "selected": {
+            "sourceSHA": "0e9d25695cf784a193430e249d9b6714ce7d616c",
+            "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+            "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+            "plan": {
+              "workspace": "/Users/m1/builds/notebook-torah-final-010da439/source",
+              "workspace_lock_key": "d23e592e545e6b56021efaf3.workspace.lock",
+              "project": "NotebookTorahIntegration",
+              "profile": "macOS-TorahSession15-Final-010da439",
+              "job_key": "5bb556151acc996a1d3c3da6",
+              "package_key": "531d350288f23d256d9f2e49",
+              "derived": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+              "sources": "/Users/m1/caches/managed/sources/5bb556151acc996a1d3c3da6",
+              "packages": "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49"
+            },
+            "dependenciesBefore": {
+              "maktabah": {
+                "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/Maktabah",
+                "head": "a2a44d34d312fa2eb229a6b4e003ed88b068faad",
+                "status": ""
+              },
+              "swiftmath": {
+                "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/SwiftMath",
+                "head": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+                "status": ""
+              },
+              "swiftsoup": {
+                "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/SwiftSoup",
+                "head": "8397a860c6955924b584c50c5265c6aac0970015",
+                "status": ""
+              },
+              "torahinspectorkit": {
+                "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/TorahInspectorKit",
+                "head": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+                "status": ""
+              },
+              "beautiful-mermaid-swift": {
+                "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/beautiful-mermaid-swift",
+                "head": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+                "status": ""
+              },
+              "elk-swift": {
+                "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/elk-swift",
+                "head": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+                "status": ""
+              },
+              "zstd": {
+                "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/zstd",
+                "head": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+                "status": ""
+              }
+            },
+            "commands": [
+              {
+                "command": [
+                  "/usr/bin/swift",
+                  "build",
+                  "--jobs",
+                  "2",
+                  "--package-path",
+                  "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration",
+                  "--scratch-path",
+                  "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+                  "--cache-path",
+                  "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49",
+                  "--disable-automatic-resolution",
+                  "--skip-update",
+                  "--build-tests"
+                ],
+                "log": "build.log",
+                "exitCode": 0,
+                "seconds": 296.72845787499995,
+                "sha256": "2d5c96610f84972044af76034d50a555897cc5c869528b276e6dd241c9a56ee6"
+              },
+              {
+                "command": [
+                  "/usr/bin/swift",
+                  "test",
+                  "--jobs",
+                  "2",
+                  "--package-path",
+                  "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration",
+                  "--scratch-path",
+                  "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+                  "--cache-path",
+                  "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49",
+                  "--disable-automatic-resolution",
+                  "--skip-update",
+                  "list",
+                  "--skip-build"
+                ],
+                "log": "test-list.log",
+                "exitCode": 0,
+                "seconds": 3.951612041999965,
+                "sha256": "6483f58f0ff17fc586fda4cfdc4682b4f36844d7f45d9604c2d13dd44e3d3639"
+              },
+              {
+                "command": [
+                  "/usr/bin/swift",
+                  "test",
+                  "--jobs",
+                  "2",
+                  "--package-path",
+                  "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration",
+                  "--scratch-path",
+                  "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+                  "--cache-path",
+                  "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49",
+                  "--disable-automatic-resolution",
+                  "--skip-update",
+                  "--skip-build",
+                  "--filter",
+                  "NotebookTorahSessionTests"
+                ],
+                "log": "native.log",
+                "exitCode": 0,
+                "seconds": 2.358597583000005,
+                "sha256": "d71856a1f530ead782e7327e6a397d8e011aa61df08a02b27509ca7ffe7c1ef7"
+              }
+            ]
+          }
+        }
+      ],
+      "currentCacheBoundary": "Historical exact 5bb output root was subsequently qualified empty. No cache availability or warmth is inferred."
+    },
+    "workspace14": {
+      "runnerPath": "/mnt/development/projects/evidence/notebook-torah-workspace14-5d1c1ec6/fixture-b0f404c-control-01/run_workspace14.py",
+      "runnerSHA256": "cc0d31a462584e8a0ac7fcea931aa4ae482ec923b7820423408eb67f10ed3059",
+      "acceptedScopePath": "/mnt/development/projects/evidence/notebook-torah-workspace14-5d1c1ec6/actual-b0f404c-acceptance-01/WORKSPACE14-ACCEPTANCE-SCOPE.json",
+      "acceptedScopeSHA256": "ecea0fb997c8bc38079213c75d54da595f212fc118c705754dfd8eb356c6d8dd",
+      "resultSHA256": "ec09d31644976d9729947d9311f228d713750b2dba4a1419efe001c6b2088ddb",
+      "closureSHA256": "4bf9b380f55e51ba6e400b615b50bf23165fbb79916256790cf7e8d40363d91b",
+      "source": "b0f404cc318483f82bdd37d5e1dde0b2c30464f8",
+      "hostScope": "Original iOS NotebookTorahNativeHost, NotebookTorahNativeTests/NotebookWorkspaceTorahOwnershipTests; products NotebookKit, NotebookTorahIntegration, TorahInspectorCore. No AI_Hanlin.",
+      "existingPointerLedger": "/mnt/development/projects/evidence/notebook-editor-uikit-reload-5d1c1ec6/original-torah-native-route-pointers-01/POINTERS.json",
+      "existingPointerLedgerSHA256": "682eea4c413a0430f7aa4e773f606337795f3cbfd29c19bee327139fd78f4ece"
+    }
+  }
+}

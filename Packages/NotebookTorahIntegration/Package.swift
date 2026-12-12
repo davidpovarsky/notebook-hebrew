@@ -47,6 +47,7 @@ let package = Package(
         .testTarget(name: "NotebookTorahIntegrationTests", dependencies: [
             "NotebookTorahIntegration",
             .product(name: "NotebookKit", package: "NotebookKit"),
+            .product(name: "PinkhaKit", package: "PinkhaKit"),
             .product(name: "TorahInspectorCore", package: "TorahInspectorKit"),
         ]),
     ]
