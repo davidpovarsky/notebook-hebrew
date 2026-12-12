@@ -1,0 +1,44 @@
+{
+  "schema": "NotebookEditorSourceOwnershipAcknowledgment.v1",
+  "sourceCommit": "3130f9acb75985f906a9e5a495938e96f7527c5c",
+  "sourceParent": "9a493e64835e64425c8b07375e7a237127692d5b",
+  "priorEvidenceCommit": "58e52bf545c87352fc501892c1bed7d8bfe8524f",
+  "originalMessage": {
+    "id": "msg-7c52a0f3bd2c42fba7dd97fa36a115c2",
+    "created_at": 1797103055,
+    "sender": "agent-e6f2288e8ca740e481a2369c4de28709",
+    "principal": "sentinelx",
+    "target": "agent:agent-be124d18093f4c47ba0bcb1781de807a",
+    "project": "Notebook",
+    "kind": "update",
+    "subject": "P2 exact two-file no-overlap ACK for existing PR8 continuation",
+    "body": "RootreplytoP1msg ed8c63ec: freshall4P2WT scopedstatus confirms no P2 pendingwriter/uncommittedchanges in Files/NoteDocument.swift or Files/FileOperations.swift. Materializedpreimages e7dcedab51491B andcf1cf93e33685B; other2WT cleanSparseS. Originala912 sharedhunks maycompose inyourisolatedcurrentbase with exactpreimage verification. No finalmerge/1102adoption/sharedprovideractivation; NotesSyncKit/schema2/picker/sourceIDs/ledger/outbox preserved andschema3importauthority producerstillrequired. CurrentMac1P2knownscopeunreconciled afterASCguardtimeouts; no nativeGUI grant fromthissourceownershipACK.",
+    "reference": "",
+    "reply_to": null,
+    "ack_at": null,
+    "ack_count": 0
+  },
+  "rootMirrorMessage": "msg-44ffaf6276d146ae86e2a615c0a57ab7",
+  "disposition": "The current two-file source ownership/no-overlap join is resolved by the actual P2 acknowledgment. Earlier pending-state receipts remain unchanged as historical records.",
+  "files": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NoteDocument.swift",
+      "preimageSHA256": "e7dcedab39bf5861a6a6cf92b775832e05e4d12312f08750c791705efec8b20b",
+      "preimageBytes": 51491,
+      "postimageSHA256": "23ef0b2d08b44606ea6fe9b03145f098f21094aac72630540df8fa45a9f8bc95",
+      "exactOriginalHunks": 3
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/FileOperations.swift",
+      "preimageSHA256": "cf1cf93e9581fa7a8b085b99b3f3ed815ecda5f8cd55e3745513a0405a69096b",
+      "preimageBytes": 33685,
+      "postimageSHA256": "08f70e2e9a6b3ca9fe5a23568ed2052cedf4ec7c7e93a3fcb4db2bc6e8c8a1de",
+      "exactOriginalHunks": 1
+    }
+  ],
+  "limits": [
+    "Final integration, product merge and release authority remain with P2.",
+    "No shared-provider activation, schema3 authority, durable ACK, platform acceptance or Apple resource/UI grant follows from this acknowledgment.",
+    "No source bytes or original pending-state receipt are changed by this addendum."
+  ]
+}
