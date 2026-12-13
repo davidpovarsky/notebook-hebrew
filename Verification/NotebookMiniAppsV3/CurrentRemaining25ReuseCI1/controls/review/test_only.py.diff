@@ -1,0 +1,119 @@
+--- 639398/test_only.py
++++ remaining25/test_only.py
+@@ -1,5 +1,6 @@
+ from pathlib import Path
+ import os,sys,subprocess,json,hashlib,time,datetime,re,signal,traceback,fcntl
++from reuse_products import validate_donor, verify_restored_products, donor_contract
+ from ci_support import worker_entry, verify_ci, capacity, run_owned, verify_dependencies, growth, DEVELOPER, original_pin_resolution_command
+ os.environ["DEVELOPER_DIR"]=DEVELOPER
+ root=Path(sys.argv[1]).resolve(strict=True)
+@@ -8,10 +9,10 @@
+ assert os.environ.get("NOTEBOOK_HANLIN_BRIDGE_PACKAGE")==ci["producerSource"]+"/Packages/HanlinMiniAppsBridge"
+ assert os.environ.get("NOTEBOOK_HANLIN_PRESENTATION_PACKAGE")==ci["producerSource"]+"/Packages/HanlinPresentationSDK"
+ ev=root;source=Path(ci["source"])
+-manifestPath=source/"Tools/Validation/component-sets2/manifest.json"
++manifestPath=source/"Tools/Validation/remaining25/manifest.json"
+ manifest=json.loads(manifestPath.read_text())
+ plan=json.loads((ev/"storage-plan.json").read_text())
+-result={"schema":1,"sourceSHA":manifest["sourceSHA"],"outcome":"BLOCKED","phase":"preflight","startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceFileCount":len(manifest["files"]),"expectedTests":2}
++result={"schema":1,"sourceSHA":manifest["sourceSHA"],"outcome":"BLOCKED","phase":"preflight","startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceFileCount":len(manifest["files"]),"expectedTests":25}
+ lock=(ev/".run.lock").open("a")
+ fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+@@ -24,9 +25,9 @@
+ 
+ try:
+  assert os.uname().nodename==ci["host"],"CI host changed"
+- assert digest(manifestPath)=="4895040751603e55151a7f148a07cfc6a423ac8306c248d25ccf7eea0ac2d7fe","Frozen input manifest changed"
++ assert digest(manifestPath)=="480d390f1ffa24223eb6079a4f9b04a2f1131bb3fc82f0159f922fc66972c930","Frozen input manifest changed"
+  assert manifest["sourceSHA"]=="9a2a7bf01c66c597f3f6b7e3293199571227973b"
+- assert manifest["expectedTests"]==2 and len(manifest["files"])==2145
++ assert manifest["expectedTests"]==25 and len(manifest["files"])==2145
+  assert plan["derived"]==str(ev/"derived") and plan["packages"]==str(ev/"packages")
+  assert plan["owner"]==ci["runKey"]
+  verify_ci(ev)
+@@ -51,39 +52,49 @@
+  result["ciIdentity"]=ci
+  common=["--jobs","1","--package-path",str(source/"Packages/NotebookHanlinMiniApps"),"--scratch-path",plan["derived"],"--cache-path",plan["packages"],"--disable-automatic-resolution","--skip-update"]
+  result["outcome"]="FAILED";result["phase"]="reuse-verified-build"
+- buildPath=ev/"BUILD-RESULT.json"
+- build=json.loads(buildPath.read_text())
+- assert build["outcome"]=="BUILD_PASSED_TESTS_NOT_RUN" and build["sourceSHA"]==manifest["sourceSHA"]
+- assert build["derivedPath"]==plan["derived"] and build["sourceMismatches"]==[] and build["executedTests"]==0
+- assert build["toolchain"]==result["toolchain"] and build["xcode"]==result["xcode"]
++ donor,seed,products,build=validate_donor(ev)
++ buildPath=seed/"receipts/BUILD-RESULT.json"
++ preparePath=ev/"PREPARE-RESULT.json"
++ prepared=json.loads(preparePath.read_text())
++ assert prepared["outcome"]=="SOURCE_AND_PRODUCTS_PREPARED_TESTS_NOT_RUN"
++ assert prepared["sourceSHA"]==manifest["sourceSHA"] and prepared["sourceMismatches"]==[]
++ assert prepared["executedTests"]==0 and prepared["newBuildExecuted"] is False
++ assert prepared["derivedPath"]==plan["derived"] and prepared["originalBuildReceiptUnmodified"]
++ assert build["toolchain"]==prepared["toolchain"]==result["toolchain"]
++ assert build["xcode"]==prepared["xcode"]==result["xcode"]
+  resolveCommon=["--package-path",str(source/"Packages/NotebookHanlinMiniApps"),"--scratch-path",plan["derived"],"--cache-path",plan["packages"]]
+- assert len(build["commands"])==3
+- assert build["commands"][0]["command"]==["/usr/bin/swift","package",*resolveCommon,"resolve"]
+- assert build["commands"][0]["exitCode"]==0 and digest(ev/"resolve.log")==build["commands"][0]["sha256"]
+- assert build["commands"][1]["command"]==original_pin_resolution_command(source,plan)
+- assert build["commands"][1]["exitCode"]==0 and digest(ev/"resolve-original-pin.log")==build["commands"][1]["sha256"]
+- assert build["combinedResolveSeconds"]<=240
+- assert build["commands"][2]["command"]==["/usr/bin/swift","build",*common,"--build-tests"]
+- assert build["commands"][2]["exitCode"]==0 and digest(ev/"build.log")==build["commands"][2]["sha256"]
+- assert build["naturalResolution"]["sourceSHA"]==manifest["sourceSHA"] and build["naturalResolution"]["producerSHA"]==ci["producerSHA"]
++ assert len(prepared["resolutionCommands"])==2
++ assert prepared["resolutionCommands"][0]["command"]==["/usr/bin/swift","package",*resolveCommon,"resolve"]
++ assert prepared["resolutionCommands"][1]["command"]==original_pin_resolution_command(source,plan)
++ for command in prepared["resolutionCommands"]:
++  assert command["exitCode"]==0 and digest(ev/command["log"])==command["sha256"]
++ assert prepared["combinedResolveSeconds"]<=240
+  assert digest(source/"Packages/NotebookHanlinMiniApps/Package.resolved")==build["naturalResolution"]["lockSHA256"]==digest(ev/"Package.resolved")
+- for executable in build["builtTestExecutables"]:
+-  assert digest(Path(executable["path"]))==executable["sha256"]
+- result["reusedBuild"]={"receipt":"BUILD-RESULT.json","sha256":digest(buildPath),"buildLogSHA256":build["commands"][2]["sha256"],"builtTestExecutables":build["builtTestExecutables"]}
++ assert prepared["naturalResolution"]["lockSHA256"]==build["naturalResolution"]["lockSHA256"]
++ result["restoredProductsBefore"]=verify_restored_products(ev)
++ assert digest(ev/"PRODUCTS-LOAD-QUALIFICATION.json")
++ result["reusedBuild"]={"donorRunID":donor["runID"],"donorArtifactID":donor["artifactID"],
++  "originalReceipt":str(buildPath),"originalReceiptSHA256":digest(buildPath),
++  "originalBuildReceiptUnmodified":True,"newBuildExecuted":False,
++  "newPreparationReceiptSHA256":digest(preparePath),
++  "actualCurrentDerivedPath":plan["derived"],"originalDonorDerivedPath":build["derivedPath"],
++  "pathMappingSHA256":digest(ev/"PRODUCTS-PATH-MAPPING.json"),
++  "loadQualificationSHA256":digest(ev/"PRODUCTS-LOAD-QUALIFICATION.json")}
+  result["dependenciesBefore"]=verify_dependencies(ev,source,plan)
+- assert result["dependenciesBefore"]==build["dependencies"]
++ assert result["dependenciesBefore"]==prepared["dependencies"]==build["dependencies"]
+  result["phase"]="discovery"
+  rc,listed=run(["/usr/bin/swift","test",*common,"list","--skip-build"],"test-list.log",60)
+  if rc:raise RuntimeError("Original test discovery failed")
+- discovered=re.findall(r"^(NotebookInlineMiniAppsTests\.(\w+)/(test[^\s]+))$",listed,re.M)
++ discovered=re.findall(r"^((?:NotebookInlineMiniAppsTests|NotebookHanlinMiniAppsTests)\.(\w+)/(test[^\s]+))$",listed,re.M)
+  selected=sorted({full for full,cls,method in discovered if cls in manifest["testClasses"] or full in manifest["testNames"]})
+- assert len(selected)==2,(len(selected),selected)
++ assert len(selected)==25,(len(selected),selected)
+  assert set(selected)==set(manifest["testNames"]),("Different native test identity",selected)
+  assert set(manifest["testNames"]).issubset(selected)
+  result["selectedTests"]=selected
+  (ev/"SELECTED-TESTS.json").write_text(json.dumps(selected,indent=2)+"\n")
+  for executable in build["builtTestExecutables"]:
+   assert digest(Path(executable["path"]))==executable["sha256"]
++ result["restoredProductsAfterDiscovery"]=verify_restored_products(ev)
+  result["phase"]="test"
+  rc,output=run(["/usr/bin/swift","test",*common,"--skip-build","--filter",manifest["testFilter"]],"native.log",300)
+  cases={}
+@@ -96,12 +107,13 @@
+  result["testCountPassed"]=sum(cases.get(name)==["passed"] for name in selected)
+  result["summaries"]=[line for line in output.splitlines() if "Executed " in line]
+  result["nativeLogSHA256"]=digest(ev/"native.log")
++ result["restoredProductsAfterTests"]=verify_restored_products(ev)
+  dependencies=verify_dependencies(ev,source,plan)
+  assert dependencies==result["dependenciesBefore"],"Dependency checkout state changed during native execution"
+  (ev/"DEPENDENCIES.json").write_text(json.dumps(dependencies,indent=2)+"\n")
+  if rc or result["missingOrFailed"] or result["unexpectedCases"] or verify():raise RuntimeError("Original native instance-close gate did not qualify")
+  verify_ci(ev)
+- result["observedGrowth"]=growth(ev,int(9.25*1024**3))
++ result["observedGrowth"]=growth(ev,int(6.25*1024**3))
+  result["outcome"]="PASSED";result["phase"]="complete"
+ except BaseException as error:
+  result["error"]=str(error);(ev/"EXCEPTION.txt").write_text(traceback.format_exc())
