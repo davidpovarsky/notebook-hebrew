@@ -37,6 +37,7 @@ public enum NoteExporter {
         Task { @MainActor in
             let info = printInfo()
             let copy = await layOut(editor, title: title, width: info.paperSize.width - info.leftMargin - info.rightMargin, margin: 0)
+            guard copy.delegate.isValid else { return }
             let operation = NSPrintOperation(view: copy.view, printInfo: info)
             operation.jobTitle = title
             operation.showsPrintPanel = true
@@ -66,12 +67,14 @@ public enum NoteExporter {
             operation.showsProgressPanel = false
             operation.run()
             defer { try? FileManager.default.removeItem(at: file) }
+            guard copy.delegate.isValid else { return nil }
             return try? Data(contentsOf: file)
         case .png:
             let copy = await layOut(editor, title: title, width: EditorStyle.contentWidth + 96, margin: 48)
             let view = copy.view
             guard let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return nil }
             view.cacheDisplay(in: view.bounds, to: bitmap)
+            guard copy.delegate.isValid else { return nil }
             return bitmap.representation(using: .png, properties: [:])
         }
     }
@@ -94,7 +97,7 @@ public enum NoteExporter {
         // The page's points on the picture's pixels: the page drawn smaller.
         bitmap.size = page.size
         view.cacheDisplay(in: page, to: bitmap)
-        guard let image = bitmap.cgImage else { return nil }
+        guard copy.delegate.isValid, let image = bitmap.cgImage else { return nil }
         return (image, copy)
     }
 
@@ -114,15 +117,50 @@ public enum NoteExporter {
     /// Links resolve as in the note; nothing else the copy does reaches the window.
     final class ResolvingDelegate: EditorControllerDelegate {
         weak var source: EditorController?
-        init(source: EditorController) { self.source = source }
+        private weak var sourceDelegate: EditorControllerDelegate?
+        private let hadDelegate: Bool
+        private let load: Int
+        private let folder: URL?
+        // Optional values preserve an originally unresolved target as a snapshot too.
+        // Data keys keep canonically equivalent but byte-distinct target names apart.
+        private var resolutions: [Data: URL?] = [:]
+        private var invalidated = false
+        var isValid: Bool { !invalidated }
+
+        init(source: EditorController) {
+            self.source = source
+            sourceDelegate = source.delegate
+            hadDelegate = source.delegate != nil
+            load = source.loadCount
+            folder = source.folder?.standardizedFileURL
+        }
+
+        private func isCurrent(_ source: EditorController,
+                               delegate: EditorControllerDelegate?) -> Bool {
+            source.loadCount == load && source.folder?.standardizedFileURL == folder &&
+                source.delegate === delegate && (delegate != nil || !hadDelegate)
+        }
         func editorTextDidChange(_ editor: EditorController) {}
         func editor(_ editor: EditorController, open target: LinkTarget.Kind) {}
         func editor(_ editor: EditorController, quickLook url: URL) {}
         func editor(_ editor: EditorController, commitTitle title: String) {}
         func editor(_ editor: EditorController, suggestionsFor query: String) -> [LinkSuggestion] { [] }
         func editor(_ editor: EditorController, resolve target: String) -> URL? {
-            guard let source else { return nil }
-            return source.delegate?.editor(source, resolve: target)
+            let key = Data(target.utf8)
+            if let resolved = resolutions[key] { return resolved }
+            let delegate = sourceDelegate
+            guard !invalidated, let source, isCurrent(source, delegate: delegate) else {
+                invalidated = true
+                return nil
+            }
+            let resolved = delegate?.editor(source, resolve: target)
+            // A host callback may synchronously load another document or change owner.
+            guard isCurrent(source, delegate: delegate) else {
+                invalidated = true
+                return nil
+            }
+            resolutions[key] = .some(resolved)
+            return resolved
         }
         func editorNoteName(_ editor: EditorController) -> String { "" }
     }

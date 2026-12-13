@@ -81,7 +81,7 @@ public enum NoteExporter {
                 }
             }
         }
-        return data
+        return copy.delegate.isValid ? data : nil
     }
 
     /// The top of the note on a page `size` points big, `scale` pixels to the point: its PDF's first page, cut off where
@@ -107,6 +107,7 @@ public enum NoteExporter {
                 }.cgImage
             }
         }
+        guard copy.delegate.isValid else { return nil }
         return image.map { ($0, copy) }
     }
 
@@ -146,15 +147,50 @@ public enum NoteExporter {
     /// Links resolve as in the note; nothing else the copy does reaches the app.
     final class ResolvingDelegate: EditorControllerDelegate {
         weak var source: EditorController?
-        init(source: EditorController) { self.source = source }
+        private weak var sourceDelegate: EditorControllerDelegate?
+        private let hadDelegate: Bool
+        private let load: Int
+        private let folder: URL?
+        // Optional values preserve an originally unresolved target as a snapshot too.
+        // Data keys keep canonically equivalent but byte-distinct target names apart.
+        private var resolutions: [Data: URL?] = [:]
+        private var invalidated = false
+        var isValid: Bool { !invalidated }
+
+        init(source: EditorController) {
+            self.source = source
+            sourceDelegate = source.delegate
+            hadDelegate = source.delegate != nil
+            load = source.loadCount
+            folder = source.folder?.standardizedFileURL
+        }
+
+        private func isCurrent(_ source: EditorController,
+                               delegate: EditorControllerDelegate?) -> Bool {
+            source.loadCount == load && source.folder?.standardizedFileURL == folder &&
+                source.delegate === delegate && (delegate != nil || !hadDelegate)
+        }
         func editorTextDidChange(_ editor: EditorController) {}
         func editor(_ editor: EditorController, open target: LinkTarget.Kind) {}
         func editor(_ editor: EditorController, quickLook url: URL) {}
         func editor(_ editor: EditorController, commitTitle title: String) {}
         func editor(_ editor: EditorController, suggestionsFor query: String) -> [LinkSuggestion] { [] }
         func editor(_ editor: EditorController, resolve target: String) -> URL? {
-            guard let source else { return nil }
-            return source.delegate?.editor(source, resolve: target)
+            let key = Data(target.utf8)
+            if let resolved = resolutions[key] { return resolved }
+            let delegate = sourceDelegate
+            guard !invalidated, let source, isCurrent(source, delegate: delegate) else {
+                invalidated = true
+                return nil
+            }
+            let resolved = delegate?.editor(source, resolve: target)
+            // A host callback may synchronously load another document or change owner.
+            guard isCurrent(source, delegate: delegate) else {
+                invalidated = true
+                return nil
+            }
+            resolutions[key] = .some(resolved)
+            return resolved
         }
         func editorNoteName(_ editor: EditorController) -> String { "" }
     }

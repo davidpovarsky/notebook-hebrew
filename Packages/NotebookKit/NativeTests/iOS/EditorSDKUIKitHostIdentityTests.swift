@@ -1344,6 +1344,198 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
         XCTAssertGreaterThan(actual.height, 0, file: file, line: line)
     }
 
+
+    // Export copies use the original resolver and rendering path. The host callback
+    // changes are deliberate public delegate seams, not a second export engine.
+    private func exportContextAssets() throws -> (folder: URL, first: URL, second: URL) {
+        let folder = FileManager.default.temporaryDirectory
+            .appendingPathComponent("Notebook-export-context-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let first = folder.appendingPathComponent("original.md")
+        let second = folder.appendingPathComponent("replacement.md")
+        try Data("Original asset — מקור\n".utf8).write(to: first)
+        try Data("Different asset — אחר\n".utf8).write(to: second)
+        return (folder, first, second)
+    }
+
+    func testUIKitExportSnapshotKeepsExactTargetsAndUnresolvedResults() async throws {
+        let assets = try exportContextAssets()
+        defer { try? FileManager.default.removeItem(at: assets.folder) }
+        let composed = "\u{00E9}"
+        let decomposed = "e\u{0301}"
+        let missing = "חסר"
+        let source = "[[\(composed)]] [[\(decomposed)]] [[\(missing)]]\n"
+        let store = SDKUIKitStore(source: source)
+        let value = try await session(store)
+        let window = try await mount(SDKUIKitHolder(value))
+        let editor = value.controller
+        var calls: [Data: Int] = [:]
+        var replacement = false
+        value.resolveLink = { target in
+            let key = Data(target.utf8)
+            calls[key, default: 0] += 1
+            if replacement { return assets.second }
+            if key == Data(composed.utf8) { return assets.first }
+            if key == Data(decomposed.utf8) { return assets.second }
+            return nil
+        }
+        let load = editor.loadCount
+        let selected = editor.selection
+        let copy = await NoteExporter.layOut(editor, width: 320)
+        XCTAssertEqual(Data(copy.editor.text.utf8), Data(source.utf8))
+        XCTAssertNotEqual(Data(composed.utf8), Data(decomposed.utf8))
+        for target in [composed, decomposed, missing] {
+            XCTAssertGreaterThan(calls[Data(target.utf8), default: 0], 0,
+                                 "The original copy load must actually resolve each original target")
+        }
+        let capturedCalls = calls
+        replacement = true
+        copy.editor.restyle(lines: Array(copy.editor.document.lines.indices))
+        XCTAssertEqual(copy.delegate.editor(copy.editor, resolve: composed), assets.first)
+        XCTAssertEqual(copy.delegate.editor(copy.editor, resolve: decomposed), assets.second)
+        XCTAssertNil(copy.delegate.editor(copy.editor, resolve: missing))
+        XCTAssertEqual(calls, capturedCalls,
+                       "A restyle of the copied note must not consult the mutable live resolver again")
+        XCTAssertTrue(copy.delegate.isValid)
+
+        // A separate valid export still reaches the real UIKit PDF renderer.
+        replacement = false
+        let pdfBytes = await NoteExporter.pdfData(for: editor, title: "ייצוא מקורי")
+        let pdf = try XCTUnwrap(pdfBytes)
+        XCTAssertTrue(pdf.starts(with: Data("%PDF-".utf8)))
+        let provider = try XCTUnwrap(CGDataProvider(data: pdf as CFData))
+        let document = try XCTUnwrap(CGPDFDocument(provider))
+        XCTAssertGreaterThan(document.numberOfPages, 0)
+        let renderedTop = await NoteExporter.top(of: editor, title: "ייצוא מקורי",
+                                                  size: CGSize(width: 120, height: 160), scale: 1)
+        let top = try XCTUnwrap(renderedTop)
+        XCTAssertGreaterThan(top.image.width, 0)
+        XCTAssertGreaterThan(top.image.height, 0)
+
+        // Having no delegate initially is a legitimate unresolved export, not retirement.
+        let standalone = EditorController()
+        standalone.load(text: "[[originally unresolved]]\n", folder: nil, title: "", meta: "")
+        let unresolved = await NoteExporter.pdfData(for: standalone, title: "Unresolved")
+        XCTAssertNotNil(unresolved)
+        assertForeground(window, session: value)
+        XCTAssertEqual(Data(editor.text.utf8), Data(source.utf8))
+        XCTAssertEqual(editor.loadCount, load)
+        XCTAssertEqual(editor.selection, selected)
+        XCTAssertEqual(store.writes, 0)
+        print("NOTEBOOK_EXPORT_CONTEXT valid exact-targets=\(capturedCalls.count) pdf-pages=\(document.numberOfPages)")
+    }
+
+    func testUIKitExportCopyRetainsOldLinksAndRejectsRetiredMisses() async throws {
+        let assets = try exportContextAssets()
+        defer { try? FileManager.default.removeItem(at: assets.folder) }
+        for retirement in ["load", "delegate", "folder"] {
+            let source = "![[kept]]\n[[missing]]\n"
+            let store = SDKUIKitStore(source: source)
+            let value = try await session(store)
+            let window = try await mount(SDKUIKitHolder(value))
+            let editor = value.controller
+            var calls = 0
+            var replacement = false
+            value.resolveLink = { target in
+                calls += 1
+                return target == "kept" ? (replacement ? assets.second : assets.first) : nil
+            }
+            let copy = await NoteExporter.layOut(editor, width: 320)
+            XCTAssertEqual(copy.delegate.editor(copy.editor, resolve: "kept"), assets.first)
+            XCTAssertNil(copy.delegate.editor(copy.editor, resolve: "missing"))
+            XCTAssertTrue(copy.delegate.isValid)
+            let load = editor.loadCount
+            let originalFolder = editor.folder
+            let originalObject = try XCTUnwrap(copy.editor.storage.attribute(
+                .notebookObject, at: 0, effectiveRange: nil) as? EditorObject)
+            XCTAssertEqual(originalObject.kind.shownFile?.url, assets.first)
+            replacement = true
+            switch retirement {
+            case "load":
+                editor.load(text: source, folder: originalFolder, title: "Same bytes, later load", meta: "")
+                XCTAssertEqual(editor.loadCount, load + 1)
+            case "delegate":
+                editor.delegate = nil
+                XCTAssertNil(editor.delegate)
+                XCTAssertEqual(editor.loadCount, load)
+            default:
+                editor.updateAssetBaseURL(assets.folder)
+                XCTAssertEqual(editor.folder, assets.folder)
+                XCTAssertEqual(editor.loadCount, load)
+            }
+            let afterRetirement = calls
+            copy.editor.restyle(lines: Array(copy.editor.document.lines.indices))
+            let restoredObject = try XCTUnwrap(copy.editor.storage.attribute(
+                .notebookObject, at: 0, effectiveRange: nil) as? EditorObject)
+            XCTAssertEqual(restoredObject.kind.shownFile?.url, assets.first,
+                           "The native copied embed must keep the old asset, not the replacement document asset")
+            XCTAssertEqual(copy.delegate.editor(copy.editor, resolve: "kept"), assets.first)
+            XCTAssertNil(copy.delegate.editor(copy.editor, resolve: "missing"))
+            XCTAssertTrue(copy.delegate.isValid,
+                          "Already resolved URL and nil values belong to the original copy")
+            XCTAssertEqual(calls, afterRetirement)
+            XCTAssertNil(copy.delegate.editor(copy.editor, resolve: "late target"))
+            XCTAssertFalse(copy.delegate.isValid,
+                           "A refused new lookup must be distinct from a captured unresolved target")
+            XCTAssertEqual(calls, afterRetirement)
+
+            // Returning the live delegate/folder cannot revive an invalidated export.
+            if retirement == "delegate" { editor.delegate = value }
+            if retirement == "folder" { editor.updateAssetBaseURL(originalFolder) }
+            let afterReturn = calls
+            XCTAssertNil(copy.delegate.editor(copy.editor, resolve: "another late target"))
+            XCTAssertFalse(copy.delegate.isValid)
+            XCTAssertEqual(calls, afterReturn)
+            XCTAssertEqual(Data(copy.editor.text.utf8), Data(source.utf8))
+            assertForeground(window, session: value)
+            XCTAssertEqual(store.writes, 0)
+            print("NOTEBOOK_EXPORT_CONTEXT retired=\(retirement) cached-preserved=true new-query-refused=true")
+        }
+    }
+
+    func testUIKitExportRefusesReentrantResolverRetirement() async throws {
+        let assets = try exportContextAssets()
+        defer { try? FileManager.default.removeItem(at: assets.folder) }
+        for output in ["pdfData", "pdfFile", "thumbnail"] {
+            let source = "[[reference]]\n"
+            let store = SDKUIKitStore(source: source)
+            let value = try await session(store)
+            let window = try await mount(SDKUIKitHolder(value))
+            let editor = value.controller
+            let load = editor.loadCount
+            var armed = true
+            var retiredInsideResolver = false
+            value.resolveLink = { _ in
+                if armed {
+                    armed = false
+                    editor.load(text: source, folder: nil, title: "Reentrant later load", meta: "")
+                    retiredInsideResolver = true
+                }
+                return assets.first
+            }
+            switch output {
+            case "pdfData":
+                let data = await NoteExporter.pdfData(for: editor, title: "Retired")
+                XCTAssertNil(data, "An invalidated original resolver must not publish a partial PDF")
+            case "pdfFile":
+                let file = await NoteExporter.pdfFile(for: editor, title: "Retired")
+                XCTAssertNil(file, "The existing nil boundary must prevent publication of a stale PDF file")
+            default:
+                let top = await NoteExporter.top(of: editor, title: "Retired",
+                                                 size: CGSize(width: 120, height: 160), scale: 1)
+                XCTAssertNil(top, "The thumbnail must not publish a partially resolved copy")
+            }
+            XCTAssertFalse(armed)
+            XCTAssertTrue(retiredInsideResolver,
+                          "The real original host callback must retire the source before output completes")
+            XCTAssertEqual(editor.loadCount, load + 1)
+            XCTAssertEqual(Data(editor.text.utf8), Data(source.utf8))
+            assertForeground(window, session: value)
+            XCTAssertEqual(store.writes, 0)
+            print("NOTEBOOK_EXPORT_CONTEXT output=\(output) reentrant-load=true published=false")
+        }
+    }
+
     func testUIKitTableCaretUsesRequestedPositionWithoutChangingSelection() async throws {
         let previous = NotebookSettings.shared.editsTablesAsMarkdown
         NotebookSettings.shared.editsTablesAsMarkdown = false
