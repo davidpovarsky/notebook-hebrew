@@ -1,0 +1,29 @@
+{
+  "sourceSHA": "e19baef5cab62543cbc3f85a2faaaa0172adbcf4",
+  "command": [
+    "/usr/bin/xcodebuild",
+    "test-without-building",
+    "-xctestrun",
+    "/Users/runner/work/_temp/notebook-editor-uikit-reload3-e19baef5cab6-49125068664-1/derived/Build/Products/NotebookEditorSDKReloadUI_iphonesimulator27.0-arm64.xctestrun",
+    "-destination",
+    "platform=iOS Simulator,id=DCDCF35C-0201-463A-89F5-A1BD72100DF3",
+    "-destination-timeout",
+    "60",
+    "-parallel-testing-enabled",
+    "NO",
+    "-maximum-concurrent-test-simulator-destinations",
+    "1",
+    "-resultBundlePath",
+    "/Users/runner/work/_temp/notebook-editor-uikit-reload3-e19baef5cab6-49125068664-1/uikit-test/Tests.xcresult",
+    "-only-testing:NotebookEditorSDKReloadUITests/EditorSDKUIKitReloadUITests/testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+    "-only-testing:NotebookEditorSDKReloadUITests/EditorSDKUIKitReloadUITests/testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+    "-only-testing:NotebookEditorSDKReloadUITests/EditorSDKUIKitReloadUITests/testSynchronousUIKitActivationReloadNeverMountsRetiredContent"
+  ],
+  "exactInvocations": [
+    "NotebookEditorSDKReloadUITests/EditorSDKUIKitReloadUITests/testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+    "NotebookEditorSDKReloadUITests/EditorSDKUIKitReloadUITests/testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+    "NotebookEditorSDKReloadUITests/EditorSDKUIKitReloadUITests/testSynchronousUIKitActivationReloadNeverMountsRetiredContent"
+  ],
+  "expectedTests": 3,
+  "actualSceneGate": "Original owned UIKit window and exact supported UI Button assertions"
+}
