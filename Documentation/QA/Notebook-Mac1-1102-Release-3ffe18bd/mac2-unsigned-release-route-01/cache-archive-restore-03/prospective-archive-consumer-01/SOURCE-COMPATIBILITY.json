@@ -1,0 +1,124 @@
+{
+  "schema": "NotebookBothCacheArchiveConsumerCompatibility.v1",
+  "sourceOnly": true,
+  "hostExecution": false,
+  "executableChanged": false,
+  "originalInputs": [
+    {
+      "name": "archive controller",
+      "commit": "625e0c14d40aff2569183f65cdf2adbaa3cf6c08",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/actual-binding-01/archive_execution.py",
+      "bytes": 22324,
+      "sha256": "c2634d942e8b3c6d5c1dd86f79215e5ba4f499da782a3227da1eacc91fffe002"
+    },
+    {
+      "name": "prepared entry",
+      "commit": "7cc93e2926f2bb4ac30627662a9415ef30af3256",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-01/prospective-archive-consumer-01/ARCHIVE-ENTRY.prepared.py",
+      "bytes": 6540,
+      "sha256": "563d6b512b34bf9f23531b0fa1f09d9daf9b22e70447d892d4ea14a286bb15ac"
+    },
+    {
+      "name": "original Archive04 entry",
+      "commit": "8a49911d2947af5cf0ea8fcd00dc8aec31e72f20",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/direct-archive-04/ARCHIVE-ENTRY.template.py",
+      "bytes": 6138,
+      "sha256": "0efa96d269da128f018705b4ee51f47337e3386cf8fd91b3bfd46fa578a171f8"
+    }
+  ],
+  "mapSHA256": "5aa10cb89077bb97c7f571df30633f8e43ef1c89ddfdfbc56ed830cd08fdfae3",
+  "original11FieldValuesVerified": [
+    {
+      "file": "PLAN.archive.attempt-04.json",
+      "pointer": "/cacheStageReceiptPath",
+      "oldMatches": true
+    },
+    {
+      "file": "PLAN.archive.attempt-04.json",
+      "pointer": "/cacheStageReceiptSHA256",
+      "oldMatches": true
+    },
+    {
+      "file": "PLAN.archive.attempt-04.json",
+      "pointer": "/cacheFilesSHA256",
+      "oldMatches": true
+    },
+    {
+      "file": "UNSIGNED-ARCHIVE.attempt-04.json",
+      "pointer": "/cacheStageReceiptSHA256",
+      "oldMatches": true
+    },
+    {
+      "file": "UNSIGNED-ARCHIVE.attempt-04.json",
+      "pointer": "/cacheFilesSHA256",
+      "oldMatches": true
+    },
+    {
+      "file": "UNSIGNED-ARCHIVE.attempt-04.json",
+      "pointer": "/cacheCopyContract/source",
+      "oldMatches": true
+    },
+    {
+      "file": "UNSIGNED-ARCHIVE.attempt-04.json",
+      "pointer": "/cacheCopyContract/artifactKind",
+      "oldMatches": true
+    },
+    {
+      "file": "EXECUTION-BINDING.direct.json",
+      "pointer": "/copyResult/path",
+      "oldMatches": true
+    },
+    {
+      "file": "EXECUTION-BINDING.direct.json",
+      "pointer": "/copyResult/sha256",
+      "oldMatches": true
+    },
+    {
+      "file": "EXECUTION-BINDING.direct.json",
+      "pointer": "/copyPhysical/path",
+      "oldMatches": true
+    },
+    {
+      "file": "EXECUTION-BINDING.direct.json",
+      "pointer": "/copyPhysical/sha256",
+      "oldMatches": true
+    }
+  ],
+  "preparedEntrySolePriorAdditionBytes": 402,
+  "priorEntryDeltaUnchanged": true,
+  "exactConsumedRestoreFields": [
+    "outcome",
+    "destination",
+    "sourceUnchanged",
+    "independentFileInodes",
+    "alternateTargetsOwned",
+    "manifestPath",
+    "manifestSHA256"
+  ],
+  "exactConsumedManifestField": "destinationAfter",
+  "packageCacheUnchangedConsumed": false,
+  "packageCacheQualifiedConsumed": false,
+  "originalPackageSnapshotAndEqualityPreserved": true,
+  "controllerSHA256": "c2634d942e8b3c6d5c1dd86f79215e5ba4f499da782a3227da1eacc91fffe002",
+  "originalBounds": {
+    "wholeSeconds": 3180,
+    "activeSeconds": 3000,
+    "closureSeconds": 180,
+    "ownRAMBytes": 3221225472,
+    "newDiskBytes": 5368709120
+  },
+  "untouched": [
+    "Archive04 operational files and namespaces",
+    "All failed01/02/03 history checks and recorded memberships",
+    "Original c263/6242/6b57/kernel91d9",
+    "Frozen57/710/five exact pin revisions/toolchain/locks/managed keys",
+    "Old copy02/ebc table and failed restore receipts",
+    "Opaque preserved artifact in original02 evidence"
+  ],
+  "actualResult": null,
+  "actualManifest": null,
+  "actualPhysical": null,
+  "actualProvider": null,
+  "actualNewArchiveAdmission": null,
+  "finalArgumentCheck": "After actual pins are supplied, refresh original dependent hashes and render the original compact CFG binder under the unchanged131072 individual-argument limit; do not claim a placeholder rendering is admitted."
+}
