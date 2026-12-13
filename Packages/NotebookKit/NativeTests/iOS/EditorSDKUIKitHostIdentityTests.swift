@@ -832,6 +832,107 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
         let previous = NotebookSettings.shared.editsTablesAsMarkdown
         NotebookSettings.shared.editsTablesAsMarkdown = false
         defer { NotebookSettings.shared.editsTablesAsMarkdown = previous }
+        // Read-only native affinity evidence. Original assertions below remain unchanged.
+        func logArrowAffinity(_ text: NSAttributedString, width: CGFloat, requestedY: CGFloat,
+                              label: String, word: String, direction: String, right: Bool,
+                              actualShown: Int, expectedShown: Int, origin: CGPoint,
+                              gridCaret: CGRect?) {
+            guard text.length > 0, width > 0 else { return }
+            func box(_ value: CGRect) -> [Double] {
+                [Double(value.minX), Double(value.minY), Double(value.width), Double(value.height)]
+            }
+            let nativeStorage = NSTextStorage()
+            let nativeLayout = NSLayoutManager()
+            let nativeContainer = NSTextContainer(size: CGSize(width: width, height: 10_000))
+            nativeContainer.lineFragmentPadding = 0
+            nativeLayout.addTextContainer(nativeContainer)
+            nativeStorage.addLayoutManager(nativeLayout)
+            let native = UITextView(frame: CGRect(x: 0, y: 0, width: width, height: 10_000),
+                                    textContainer: nativeContainer)
+            native.textContainerInset = .zero
+            native.contentInset = .zero
+            native.isScrollEnabled = false
+            nativeLayout.usesFontLeading = true
+            nativeStorage.setAttributedString(text)
+            native.layoutIfNeeded()
+            nativeLayout.ensureLayout(for: nativeContainer)
+            let used = nativeLayout.usedRect(for: nativeContainer)
+            let y = min(max(requestedY, 0), max(0, used.height - 1))
+            func points(_ alternate: Bool) -> [[String: Any]] {
+                let count = nativeLayout.getLineFragmentInsertionPoints(forCharacterAt: 0,
+                    alternatePositions: alternate, inDisplayOrder: false, positions: nil, characterIndexes: nil)
+                guard count > 0 else { return [] }
+                var positions = [CGFloat](repeating: 0, count: count)
+                var indexes = [Int](repeating: 0, count: count)
+                _ = nativeLayout.getLineFragmentInsertionPoints(forCharacterAt: 0,
+                    alternatePositions: alternate, inDisplayOrder: false,
+                    positions: &positions, characterIndexes: &indexes)
+                return zip(indexes, positions).map { ["offset": $0.0, "x": Double($0.1)] }
+            }
+            var hits: [[String: Any]] = []
+            for (side, x) in [("left", CGFloat.zero), ("right", width)] {
+                let point = CGPoint(x: x, y: y)
+                let closest = native.closestPosition(to: point)
+                let offset = closest.map { native.offset(from: native.beginningOfDocument, to: $0) }
+                var characterFraction: CGFloat = 0
+                let character = nativeLayout.characterIndex(for: point, in: nativeContainer,
+                    fractionOfDistanceBetweenInsertionPoints: &characterFraction)
+                var glyphFraction: CGFloat = 0
+                let glyph = nativeLayout.glyphIndex(for: point, in: nativeContainer,
+                    fractionOfDistanceThroughGlyph: &glyphFraction)
+                var hit: [String: Any] = [
+                    "side": side, "point": [Double(x), Double(y)],
+                    "closestOffset": offset.map { $0 as Any } ?? NSNull(),
+                    "character": character, "characterFraction": Double(characterFraction),
+                    "glyph": glyph, "glyphFraction": Double(glyphFraction)
+                ]
+                if let closest { hit["closestCaret"] = box(native.caretRect(for: closest)) }
+                if glyph < nativeLayout.numberOfGlyphs {
+                    hit["glyphBounds"] = box(nativeLayout.boundingRect(
+                        forGlyphRange: NSRange(location: glyph, length: 1), in: nativeContainer))
+                    hit["lineBounds"] = box(nativeLayout.lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil))
+                }
+                hits.append(hit)
+            }
+            var carets: [[String: Any]] = []
+            for offset in [0, text.length] {
+                if let position = native.position(from: native.beginningOfDocument, offset: offset) {
+                    carets.append(["offset": offset, "rect": box(native.caretRect(for: position))])
+                }
+            }
+            var glyphs: [[String: Any]] = []
+            for glyph in 0..<nativeLayout.numberOfGlyphs {
+                var level: UInt8 = 0
+                let count = nativeLayout.getGlyphs(in: NSRange(location: glyph, length: 1),
+                    glyphs: nil, properties: nil, characterIndexes: nil, bidiLevels: &level)
+                glyphs.append(["glyph": glyph, "character": nativeLayout.characterIndexForGlyph(at: glyph),
+                    "bidiLevel": Int(level), "readCount": count,
+                    "bounds": box(nativeLayout.boundingRect(forGlyphRange: NSRange(location: glyph, length: 1),
+                                                           in: nativeContainer))])
+            }
+            let paragraph = text.attribute(.paragraphStyle, at: 0, effectiveRange: nil) as? NSParagraphStyle
+            var record: [String: Any] = [
+                "label": label, "word": word, "direction": direction, "right": right,
+                "actualShown": actualShown, "expectedShown": expectedShown,
+                "origin": [Double(origin.x), Double(origin.y)], "requestedY": Double(requestedY),
+                "clampedY": Double(y), "width": Double(width), "nativeFrame": box(native.frame),
+                "containerSize": [Double(nativeContainer.size.width), Double(nativeContainer.size.height)],
+                "usedRect": box(used), "primary": points(false), "alternate": points(true),
+                "nativeHits": hits, "nativeCarets": carets, "nativeGlyphs": glyphs,
+                "nativeInWindow": native.window != nil, "nativeFirstResponder": native.isFirstResponder,
+                "nativeSelectedRange": [native.selectedRange.location, native.selectedRange.length],
+                "nativeSelectionAffinity": native.selectionAffinity.rawValue,
+                "paragraphDirection": paragraph.map { $0.baseWritingDirection.rawValue as Any } ?? NSNull()
+            ]
+            if let gridCaret { record["gridCaret"] = box(gridCaret) }
+            if JSONSerialization.isValidJSONObject(record),
+               let data = try? JSONSerialization.data(withJSONObject: record, options: [.sortedKeys]),
+               let line = String(data: data, encoding: .utf8) {
+                print("[NotebookArrowAffinity] " + line)
+            } else {
+                print("[NotebookArrowAffinity] diagnostic JSON unavailable")
+            }
+        }
         // A paragraph direction does not override the intrinsic direction of
         // the letters in a word. Both directions still use native TextKit.
         for (word, direction, hebrew) in [("שלום", "auto", true), ("שלום", "ltr", true),
@@ -862,6 +963,7 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
                 XCTAssertEqual(drawn.model.rows[0][1].string, word)
                 XCTAssertGreaterThan(grid.contents[0][1].length, word.utf16.count,
                                      "The original cell must contain hidden rich metadata")
+                let diagnosticEntryCaret = editor.tableCaretRect(at: value.selectedRange.location)
                 try sendGridArrow(right, in: view)
                 let selection = value.selectedRange
                 XCTAssertEqual(selection.length, 0)
@@ -885,6 +987,11 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
                 let physicalRight = start == (endpoint.writingDirection == .rightToLeft)
                 let nativeX = physicalRight ? endpoint.rect.maxX : endpoint.rect.minX
                 let caret = try XCTUnwrap(editor.tableCaretRect(at: selection.location))
+                logArrowAffinity(current.model.rows[0][1], width: frame.width,
+                    requestedY: (diagnosticEntryCaret?.midY ?? frame.midY) - frame.minY,
+                    label: "within-row-entry", word: word, direction: direction, right: right,
+                    actualShown: map[sourceOffset], expectedShown: expected, origin: frame.origin,
+                    gridCaret: caret)
                 XCTAssertEqual(caret.minX, frame.minX + nativeX, accuracy: 0.5,
                                "The cell caret must sit at the actual native run edge: \(word), dir=\(direction), right=\(right)")
                 try assertNativeTableCaret(view, editor: editor, at: selection.location)
@@ -896,6 +1003,7 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
             // into a rich cell within a row.
             let grid = try XCTUnwrap(editor.activeGrid)
             try value.select(NSRange(location: grid.contents[0][2].upperBound, length: 0))
+            let diagnosticRowCaret = editor.tableCaretRect(at: value.selectedRange.location)
             try sendGridArrow(true, in: view)
             XCTAssertEqual(grid.cell(at: value.selectedRange.location).map { [$0.row, $0.column] }, [1, 0])
             let lower = try XCTUnwrap(editor.gridDrawing(grid))
@@ -904,6 +1012,14 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
             let leftEdge = hebrew ? word.utf16.count : 0
             let landed = value.selectedRange.location - grid.contents[1][0].location
             XCTAssertTrue(map.indices.contains(landed))
+            if let frame = lower.model.textFrame(row: 1, column: 0, in: lower.rect) {
+                logArrowAffinity(lower.model.rows[1][0], width: frame.width,
+                    requestedY: (diagnosticRowCaret?.midY ?? frame.midY) - frame.minY,
+                    label: "next-row-entry", word: word, direction: direction, right: true,
+                    actualShown: map.indices.contains(landed) ? map[landed] : -1,
+                    expectedShown: leftEdge, origin: frame.origin,
+                    gridCaret: editor.tableCaretRect(at: value.selectedRange.location))
+            }
             if map.indices.contains(landed) { XCTAssertEqual(map[landed], leftEdge) }
             let leftSource = try XCTUnwrap(map.firstIndex(of: leftEdge))
             try value.select(NSRange(location: grid.contents[1][0].location + leftSource, length: 0))
