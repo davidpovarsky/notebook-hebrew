@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "at": "2026-12-13T22:40:08.697355+00:00",
+  "status": "PREPARED_NOT_TRIGGERED",
+  "sameHeadSHA": "8f14cb43fa32be30a8ff8db5f88c3b431d7bd356",
+  "sameRunID": 49171836256,
+  "priorAttempt": 1,
+  "jobDatabaseID": 151264192459,
+  "command": [
+    "/usr/bin/gh",
+    "run",
+    "rerun",
+    "49171836256",
+    "--repo",
+    "davidpovarsky/notebook-hebrew",
+    "--job",
+    "151264192459"
+  ],
+  "scope": "One same-head failed job retry, with dependencies as documented by installed original gh CLI. This workflow has exactly one job. No push/workflow_dispatch/source change.",
+  "supportedBy": {
+    "ghHelpSHA256": "f56f79380e8f35527e9662a0fc88a7b7e200fd3eeb300e90501f9ef3b456daf5",
+    "coordinatorSHA256": "4ddcf70f2b6e2c4d9970e2a1a1ae044c2ee6e9100919a529b75609c350ab184f",
+    "workflowSHA256": "fa65b80336f01eb392c7cacbbff950d8c1bcd8f7ce943afd6cdd1fb3d3dbe5e7",
+    "jobDatabaseReadbackSHA256": "9ebab5865a4e2f7fb30d64e272aff9b3d68d43fac0721807038a4bc479015e1b"
+  },
+  "attemptIsolation": "Original GITHUB_RUN_ATTEMPT is part of private run root, runKey, GUI labels and artifact name; root.mkdir is exclusive. No existing attempt is reused or rewritten.",
+  "unchanged": [
+    "original 2151 source inputs",
+    "SDK621",
+    "23 pins",
+    "AppKit test host",
+    "settings query and validators",
+    "all5 assertions/selectors",
+    "deadlines/resources/physical closure"
+  ],
+  "preconditionsBeforeSingleTrigger": [
+    "Genuine new observed hosted capacity availability after this provider-only failure",
+    "Prior run/job terminal and prior watcher physically returned",
+    "Same candidate8f14 source/remote/control hashes",
+    "No new attempt or competing retry already exists",
+    "Exactly one selected job database ID from current API readback"
+  ],
+  "currentlyTriggered": false,
+  "nativeAcceptance": "NOT_RUN"
+}
