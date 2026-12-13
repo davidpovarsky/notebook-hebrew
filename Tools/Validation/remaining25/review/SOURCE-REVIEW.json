@@ -1,0 +1,101 @@
+{
+  "at": "2026-12-13T20:03:27.095639+00:00",
+  "status": "SOURCE_REVIEW_ONLY_NOT_NATIVE",
+  "sourceSHA": "9a2a7bf01c66c597f3f6b7e3293199571227973b",
+  "producerSHA": "621ab8ce82f122063c0c879219cfa1b1d93fd229",
+  "sourceFileCount": {
+    "Notebook": 467,
+    "SDK": 1678
+  },
+  "sourceBytes": 61417712,
+  "all2145OriginalInputRowsBytesAndCanonicalGitModesUnchanged": true,
+  "notebook467PrivateFilesystemModesMatch": true,
+  "sdkFilesystemPermissionDifferenceCount": 1678,
+  "sdkReadOnlyPermissionNote": "GCP SDK cache has shared-group write permission; canonical Git modes and blob bytes are verified without modifying it. Actual CI still checks all2145 filesystem modes against original manifest.",
+  "privateSourceModeReceiptSHA256": "babafd9c399130b4115f4c1f9cf65989271b05ff5b24a8a7a1a4029e0d7d1ac8",
+  "testMethodsUnchanged": true,
+  "productDiff": "",
+  "manifestSHA256": "480d390f1ffa24223eb6079a4f9b04a2f1131bb3fc82f0159f922fc66972c930",
+  "bindings": {
+    "ci_support.py": {
+      "predecessor": "ci_support.py",
+      "oldSHA256": "710d0d5ef9c30a81d650bb7db433db02bfd4fe37362516c3221df4f82c516571",
+      "newSHA256": "1f60311d934a43b041d44d999b767a9a1f26f9a067c5155fa9b1eea2424eb449",
+      "diffSHA256": "728cc44a80c117adb85ac3c3b0ea5299bcef289d7f5657ba133076c924a003d9"
+    },
+    "submit_gui_job.py": {
+      "predecessor": "submit_gui_job.py",
+      "oldSHA256": "53fc42659fd87c4360184025e8f9e50cb870a2c61b353f0a54ab81c696fff07e",
+      "newSHA256": "598ee0ebb69d6afb69800794489c3072f0f9421ef821a3bd221ee53db36f22e6",
+      "diffSHA256": "8808a84ffec42a3dcd1fe0a287ca82a995de86061203e6022876b23df6de9a92"
+    },
+    "prepare_only.py": {
+      "predecessor": "build_only.py",
+      "oldSHA256": "42773c516c8cf132c126f1a6a3fa0d36736f782bb069e7d09e065a71f8809528",
+      "newSHA256": "29730db88bab0880cd0de6b84df34a4ebf48ea1b990c4021c10135f988c26af0",
+      "diffSHA256": "42dccaed4126770416cce35887b3130a06d9ee757d3eba2480194be7b1251079"
+    },
+    "test_only.py": {
+      "predecessor": "test_only.py",
+      "oldSHA256": "f36d84f05afff7a93324d585c6ee16358181e45c9abd87dbdc534a9ad818d07b",
+      "newSHA256": "28a4e030baea667159305c037489192b6435a394251f5805fa04629bde715b9b",
+      "diffSHA256": "6c94c5705f73067dc09eec493b25ff8c881e5a007b5e6fc84f8e09e27a09a728"
+    },
+    "coordinator.py": {
+      "predecessor": "coordinator.py",
+      "oldSHA256": "3ebef564ba7819468ba92c57a70c5634f5a40a539e5226ea78bbd77f77c5f9f4",
+      "newSHA256": "6e3460f6455e2bfb5f748b7802e5997f0ca5175ca4254f8766028630fe36480c",
+      "diffSHA256": "153c778fcac4ddb026054f52588de403100a11759d9c42aacf46e2b15236cf42"
+    },
+    "product_retention.py": {
+      "predecessor": "product_retention.py",
+      "oldSHA256": "f6d91939b597d8e496a392e6d1cfe128d8ea9a37120aa97fbda97aec7977300d",
+      "newSHA256": "ea4f63fb98b1385381d0038c4cf53e340881f16f1130ec34453ffca199f3a928",
+      "diffSHA256": "4980c3ecc5ca50aade8c5c20863d6e85fc88c75e1b3c7a6fd8a281894339e46b"
+    }
+  },
+  "byteExactCustodyFunctions": {
+    "ci_support.py": [
+      "context",
+      "process_rows",
+      "same_process",
+      "process_identity",
+      "group_members",
+      "qualified_group",
+      "capacity",
+      "journal",
+      "terminate_group",
+      "run_owned",
+      "worker_entry",
+      "original_pin_resolution_command",
+      "verify_dependencies",
+      "growth"
+    ],
+    "coordinator.py": [
+      "ps_rows",
+      "targets",
+      "matched",
+      "absence",
+      "gui_state",
+      "stop_owned_groups",
+      "close_gui"
+    ]
+  },
+  "scopesOnlyMetadataChange": "BUILD worker label -> PREPARE; lifetime/PG/group/absence guards unchanged",
+  "controlFiles": {
+    "Tools/Validation/remaining25/ACCEPTANCE-LEDGER.json": "5c2162ac13f8c0cc4f335ffeacffaf3ea4a87cf9b1517ac7a4356e987fd0b2a9",
+    "Tools/Validation/remaining25/DISPATCH-V3-20261213.json": "27ec98d9c492636d3e6d12c388ccdab9ad0e495ff0c7b55495b033f226c4d7ba",
+    "Tools/Validation/remaining25/DONOR.json": "9275b9645dfb6bff2f66fae59c5f972e1be69361cd18d4cc5f28f4ad199a9617",
+    "Tools/Validation/remaining25/ci_support.py": "1f60311d934a43b041d44d999b767a9a1f26f9a067c5155fa9b1eea2424eb449",
+    "Tools/Validation/remaining25/coordinator.py": "6e3460f6455e2bfb5f748b7802e5997f0ca5175ca4254f8766028630fe36480c",
+    "Tools/Validation/remaining25/manifest.json": "480d390f1ffa24223eb6079a4f9b04a2f1131bb3fc82f0159f922fc66972c930",
+    "Tools/Validation/remaining25/prepare_only.py": "29730db88bab0880cd0de6b84df34a4ebf48ea1b990c4021c10135f988c26af0",
+    "Tools/Validation/remaining25/product_retention.py": "ea4f63fb98b1385381d0038c4cf53e340881f16f1130ec34453ffca199f3a928",
+    "Tools/Validation/remaining25/reuse_products.py": "215718054da52ee870e2061cacb060791d810240236dc2fd796d256f4836e33d",
+    "Tools/Validation/remaining25/submit_gui_job.py": "598ee0ebb69d6afb69800794489c3072f0f9421ef821a3bd221ee53db36f22e6",
+    "Tools/Validation/remaining25/test_only.py": "28a4e030baea667159305c037489192b6435a394251f5805fa04629bde715b9b",
+    ".github/workflows/notebook-remaining25.yml": "94ebb1f43ce27cde7658d51725af1077f4b7b515dd222248a0f706f117ce65c1"
+  },
+  "peerReview": "Daniel scoped PASS of reuse215718/prepare29730/test28a4, no runtime claim",
+  "originalNoCheckoutRecovery": "A new no-checkout worktree initially had an empty index; source creation stopped before test reads. Explicit read-tree -m -u HEAD initialized only this fresh empty index. No existing source/reset/force/foreign worktree modification."
+}

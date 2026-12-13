@@ -1,0 +1,28 @@
+--- 639398/ci_support.py
++++ remaining25/ci_support.py
+@@ -3,8 +3,8 @@
+ import datetime, hashlib, json, os, re, signal, subprocess, time
+ 
+ SOURCE_SHA = "9a2a7bf01c66c597f3f6b7e3293199571227973b"
+-MANIFEST_SHA = "4895040751603e55151a7f148a07cfc6a423ac8306c248d25ccf7eea0ac2d7fe"
+-BRANCH = "refs/heads/feat/notebook-miniapps-component-sets2-yoav-20261213-3ebed39c"
++MANIFEST_SHA = "480d390f1ffa24223eb6079a4f9b04a2f1131bb3fc82f0159f922fc66972c930"
++BRANCH = "refs/heads/test/notebook-miniapps-remaining25-reuse-yoav-20261213-3ebed39c"
+ DEVELOPER = "/Applications/Xcode_27.0.app/Contents/Developer"
+ GIB = 1024 ** 3
+ SOURCE_PARENT_SHA = "dce965bcdb26c13cdae14708fbf801f844c4694f"
+@@ -67,12 +67,12 @@
+ def verify_ci(root):
+     c = context(root)
+     source = Path(c["source"])
+-    manifest_path = source / "Tools/Validation/component-sets2/manifest.json"
++    manifest_path = source / "Tools/Validation/remaining25/manifest.json"
+     assert sha(manifest_path) == MANIFEST_SHA
+     manifest = json.loads(manifest_path.read_text())
+     assert manifest["sourceSHA"] == SOURCE_SHA
+     assert manifest["sourceFileCount"] == len(manifest["files"]) == 2145
+-    assert manifest["expectedTests"] == len(set(manifest["testNames"])) == 2
++    assert manifest["expectedTests"] == len(set(manifest["testNames"])) == 25
+     assert checked_output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD"]).strip() == c["ciCommit"]
+     producer = source / "original-hanlin"
+     assert c["producerSource"] == str(producer.resolve(strict=True))

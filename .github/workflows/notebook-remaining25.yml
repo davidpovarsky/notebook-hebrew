@@ -1,0 +1,86 @@
+name: Notebook remaining original macOS MiniApps cases (25) from retained Products
+
+on:
+  push:
+    branches:
+      - test/notebook-miniapps-remaining25-reuse-yoav-20261213-3ebed39c
+    paths:
+      - Tools/Validation/remaining25/DISPATCH-V3-20261213.json
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: notebook-remaining25-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  remaining25:
+    if: github.ref == 'refs/heads/test/notebook-miniapps-remaining25-reuse-yoav-20261213-3ebed39c' && github.event.repository.private == false
+    runs-on: xcode-27
+    timeout-minutes: 35
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the immutable native source and CI controls
+        id: checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Packages/NotebookKit/
+            /Packages/NotesSyncKit/
+            /Packages/NotebookHanlinMiniApps/
+            /Tools/Validation/remaining25/
+            /.github/workflows/notebook-remaining25.yml
+
+      - name: Check out the original published nested Hanlin source
+        id: producer
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: davidpovarsky/hanlin-ai
+          ref: 621ab8ce82f122063c0c879219cfa1b1d93fd229
+          path: original-hanlin
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Packages/HanlinPlatform/
+            /Packages/HanlinPresentationSDK/
+            /Packages/HanlinMiniAppsBridge/
+            /Packages/HanlinTextStudioMiniApp/
+            /Packages/HanlinAgentSDK/
+
+      - name: Retrieve exact original Native2 Products and preserved receipts
+        id: retained
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '16692564102'
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          repository: davidpovarsky/notebook-hebrew
+          run-id: '49152274784'
+          path: ${{ runner.temp }}/notebook-remaining25-prior-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Requalify exact retained Products and execute only the remaining 25 original cases
+        run: python3 -B Tools/Validation/remaining25/coordinator.py run
+
+      - name: Close the owned GUI jobs and process groups; emit original logs and receipts
+        if: always() && steps.checkout.outcome == 'success'
+        run: python3 -B Tools/Validation/remaining25/coordinator.py close
+
+
+      - name: Preserve original Products and complete source-bound receipts
+        if: always() && steps.checkout.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: notebook-remaining25-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/notebook-remaining25-9a2a7bf01c66-${{ github.run_id }}-${{ github.run_attempt }}/delivery/
+          if-no-files-found: warn
+          retention-days: 1
+          compression-level: 0
