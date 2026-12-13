@@ -813,6 +813,14 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
         XCTAssertTrue(view.isFirstResponder)
     }
 
+    private func sendGridArrow(_ right: Bool, in view: MarkdownTextView) throws {
+        let input = right ? UIKeyCommand.inputRightArrow : UIKeyCommand.inputLeftArrow
+        let key = try XCTUnwrap(view.keyCommands?.first {
+            $0.input == input && $0.modifierFlags.isEmpty
+        })
+        XCTAssertTrue(UIApplication.shared.sendAction(key.action, to: view, from: key, for: nil))
+    }
+
     func testUIKitTableArrowsEnterTheVisibleRichCellEdge() async throws {
         let previous = NotebookSettings.shared.editsTablesAsMarkdown
         NotebookSettings.shared.editsTablesAsMarkdown = false
@@ -824,7 +832,9 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
             let converted = try NotesRichArchive.convertHTML("""
             <table><tr><td>before</td>
             <td dir="\(direction)" style="text-align:start">\(word)</td>
-            <td>after</td></tr></table>
+            <td>after</td></tr>
+            <tr><td dir="\(direction)" style="text-align:start">\(word)</td><td>second</td><td>last</td></tr>
+            </table>
             """)
             let store = SDKUIKitStore(source: converted.markdown)
             let value = try await session(store)
@@ -845,11 +855,7 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
                 XCTAssertEqual(drawn.model.rows[0][1].string, word)
                 XCTAssertGreaterThan(grid.contents[0][1].length, word.utf16.count,
                                      "The original cell must contain hidden rich metadata")
-                let input = right ? UIKeyCommand.inputRightArrow : UIKeyCommand.inputLeftArrow
-                let key = try XCTUnwrap(view.keyCommands?.first {
-                    $0.input == input && $0.modifierFlags.isEmpty
-                })
-                XCTAssertTrue(UIApplication.shared.sendAction(key.action, to: view, from: key, for: nil))
+                try sendGridArrow(right, in: view)
                 let selection = value.selectedRange
                 XCTAssertEqual(selection.length, 0)
                 XCTAssertEqual(grid.cell(at: selection.location).map { [$0.row, $0.column] }, [0, 1])
@@ -866,6 +872,34 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
                 XCTAssertEqual(value.source, converted.markdown)
                 XCTAssertEqual(store.writes, 0)
             }
+
+            // Preserve the original row boundary navigation as well as entry
+            // into a rich cell within a row.
+            let grid = try XCTUnwrap(editor.activeGrid)
+            try value.select(NSRange(location: grid.contents[0][2].upperBound, length: 0))
+            try sendGridArrow(true, in: view)
+            XCTAssertEqual(grid.cell(at: value.selectedRange.location).map { [$0.row, $0.column] }, [1, 0])
+            let lower = try XCTUnwrap(editor.gridDrawing(grid))
+            XCTAssertEqual(lower.model.rows[1][0].string, word)
+            let map = lower.model.maps[1][0]
+            let leftEdge = hebrew ? word.utf16.count : 0
+            let landed = value.selectedRange.location - grid.contents[1][0].location
+            XCTAssertTrue(map.indices.contains(landed))
+            if map.indices.contains(landed) { XCTAssertEqual(map[landed], leftEdge) }
+            let leftSource = try XCTUnwrap(map.firstIndex(of: leftEdge))
+            try value.select(NSRange(location: grid.contents[1][0].location + leftSource, length: 0))
+            try sendGridArrow(false, in: view)
+            XCTAssertEqual(grid.cell(at: value.selectedRange.location).map { [$0.row, $0.column] }, [0, 2])
+            let upper = try XCTUnwrap(editor.gridDrawing(grid))
+            let upperMap = upper.model.maps[0][2]
+            let returned = value.selectedRange.location - grid.contents[0][2].location
+            XCTAssertTrue(upperMap.indices.contains(returned))
+            if upperMap.indices.contains(returned) {
+                XCTAssertEqual(upperMap[returned], "after".utf16.count)
+            }
+            try assertNativeTableCaret(view, editor: editor, at: value.selectedRange.location)
+            XCTAssertEqual(value.source, converted.markdown)
+            XCTAssertEqual(store.writes, 0)
         }
     }
 
