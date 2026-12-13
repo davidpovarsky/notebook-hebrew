@@ -1,0 +1,235 @@
+[
+  {
+    "old": "6c22428d78e5df7a0c16c4755d5e75a8a014eba7",
+    "new": "621ab8ce82f122063c0c879219cfa1b1d93fd229",
+    "path": "AI_HLY/Downstream/ChatInput/HanlinComposerCapabilities.swift",
+    "hunks": [
+      {
+        "oldLine": 5,
+        "newLine": 5,
+        "before": [
+          "import Foundation",
+          "import HanlinLocalization",
+          "import HanlinPlatformContracts"
+        ],
+        "removed": [],
+        "added": [
+          "#if !HANLIN_ASSISTANT_CAPABILITIES_SDK",
+          "import SwiftData",
+          "#endif"
+        ],
+        "after": [
+          "",
+          "/// Projects existing registries into one picker. Reading this catalog does not",
+          "/// start a MiniApp, connect an MCP server, run a Skill, or change preferences."
+        ]
+      },
+      {
+        "oldLine": 109,
+        "newLine": 112,
+        "before": [
+          "        }",
+          "    }",
+          ""
+        ],
+        "removed": [],
+        "added": [
+          "    /// The mounted composer reads the original live host rows. Agent and",
+          "    /// workflow exports keep the same provider identity and request authority",
+          "    /// used by AssistantToolBridge; catalog projection executes nothing.",
+          "    static func catalog(agentModels: [AllModels],",
+          "                        toolPreparation: HanlinApplicationToolPreparation? = nil) -> [HanlinComposerCapabilityDescriptor] {",
+          "        let profiles = agentModels.filter {",
+          "            $0.identity == \"agent\" && !$0.isDeleted && $0.modelContext != nil",
+          "        }.compactMap { try? $0.agentProfileSnapshot() }",
+          "        let original = AssistantToolBridge.capabilityCatalog(toolPreparation: toolPreparation)",
+          "        return (original + HanlinAgentAssistantToolExports.descriptors(profiles: profiles)).sorted {",
+          "            let order = $0.title.localizedStandardCompare($1.title)",
+          "            return order == .orderedSame ? $0.id < $1.id : order == .orderedAscending",
+          "        }",
+          "    }",
+          "",
+          "    /// Resolve admission from this application's live store, using the same",
+          "    /// original projection as its mounted picker. No host-global authority is added.",
+          "    static func catalog(in context: ModelContext,",
+          "                        toolPreparation: HanlinApplicationToolPreparation? = nil) throws -> [HanlinComposerCapabilityDescriptor] {",
+          "        catalog(agentModels: try context.fetch(FetchDescriptor<AllModels>()), toolPreparation: toolPreparation)",
+          "    }",
+          ""
+        ],
+        "after": [
+          "    #else",
+          "    static func catalog() -> [HanlinComposerCapabilityDescriptor] { assistantCatalog() }",
+          "    #endif"
+        ]
+      }
+    ]
+  },
+  {
+    "old": "6c22428d78e5df7a0c16c4755d5e75a8a014eba7",
+    "new": "621ab8ce82f122063c0c879219cfa1b1d93fd229",
+    "path": "AI_HLY/Services/ChatServices/APIManager.swift",
+    "hunks": [
+      {
+        "oldLine": 4121,
+        "newLine": 4121,
+        "before": [
+          "        }",
+          "        let assistantToolScope = try assistantToolScope.preparingTools(",
+          "            HanlinApplicationContextRegistry.configuration(for: context.container).toolPreparation)"
+        ],
+        "removed": [
+          "        try HanlinComposerCapabilities.validate(assistantToolScope.capabilityAttachments,",
+          "            catalog: AssistantToolBridge.capabilityCatalog(toolPreparation: assistantToolScope.toolPreparation))"
+        ],
+        "added": [
+          "        let capabilityCatalog = try HanlinComposerCapabilities.catalog(in: context,",
+          "            toolPreparation: assistantToolScope.toolPreparation)",
+          "        try HanlinComposerCapabilities.validate(assistantToolScope.capabilityAttachments, catalog: capabilityCatalog)",
+          "        if let restriction = assistantToolScope.capabilityRestriction {",
+          "            try HanlinComposerCapabilities.validate(restriction, catalog: capabilityCatalog)",
+          "        }"
+        ],
+        "after": [
+          "        if let agentSDKRequest, agentSDKRequest.uiRunID != runID { throw HanlinHostError.resultMismatch }",
+          "        let admission = try await admitRequest(agentSDKRequest, runID: runID)",
+          "        let admissionEpoch = admission.epoch, ownerAdmission = admission.owner, lifecycleAdmission = admission.lifecycle"
+        ]
+      }
+    ]
+  },
+  {
+    "old": "05bc8f601ee15f647218a09008711f1a462ad503",
+    "new": "621ab8ce82f122063c0c879219cfa1b1d93fd229",
+    "path": "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioViews.swift",
+    "hunks": [
+      {
+        "oldLine": 98,
+        "newLine": 98,
+        "before": [
+          "        .id(store.instanceInputEpoch)",
+          "        .disabled(store.isInstanceOwned && !store.instanceEditingEnabled)",
+          "        .navigationTitle(\"Text Studio\")"
+        ],
+        "removed": [
+          "        .navigationBarTitleDisplayMode(.inline)"
+        ],
+        "added": [
+          "        #if os(iOS)",
+          "        .navigationBarTitleDisplayMode(.inline)",
+          "        #endif"
+        ],
+        "after": [
+          "        .toolbar {",
+          "            if let onReturn {",
+          "                ToolbarItem(placement: .confirmationAction) {"
+        ]
+      },
+      {
+        "oldLine": 652,
+        "newLine": 654,
+        "before": [
+          "        view.delegate = view",
+          "        view.text = session.store.draft",
+          "        view.backgroundColor = .clear"
+        ],
+        "removed": [
+          "        view.font = .monospacedSystemFont(",
+          "            ofSize: UIFont.preferredFont(forTextStyle: .body).pointSize, weight: .regular)"
+        ],
+        "added": [
+          "        let basePointSize = UIFont.preferredFont(",
+          "            forTextStyle: .body,",
+          "            compatibleWith: UITraitCollection(preferredContentSizeCategory: .large)).pointSize",
+          "        view.font = UIFontMetrics(forTextStyle: .body).scaledFont(",
+          "            for: .monospacedSystemFont(ofSize: basePointSize, weight: .regular))"
+        ],
+        "after": [
+          "        view.adjustsFontForContentSizeCategory = true",
+          "        view.textAlignment = .natural",
+          "        view.accessibilityIdentifier = \"miniapps.textstudio.editor\""
+        ]
+      }
+    ]
+  },
+  {
+    "old": "6c22428d78e5df7a0c16c4755d5e75a8a014eba7",
+    "new": "621ab8ce82f122063c0c879219cfa1b1d93fd229",
+    "path": "AI_HLY/Downstream/SDK/HanlinConversationController.swift",
+    "hunks": [
+      {
+        "oldLine": 625,
+        "newLine": 625,
+        "before": [
+          "            await application.prepareApplication()",
+          "            try requireCurrent(token)",
+          "            let context = application.modelContainer.mainContext"
+        ],
+        "removed": [],
+        "added": [
+          "            let toolPreparation = application.configuration.toolPreparation"
+        ],
+        "after": [
+          "            let record = try currentRecord()",
+          "            let models = try context.fetch(FetchDescriptor<AllModels>(",
+          "                sortBy: [SortDescriptor(\\AllModels.position, order: .forward)]))"
+        ]
+      },
+      {
+        "oldLine": 644,
+        "newLine": 645,
+        "before": [
+          "            try access.requireSelectable(model)",
+          "            guard let modelName = model.name else { throw HanlinConversationControllerError.unavailableModel }",
+          "            let admittedProfile = try model.agentProfileSnapshot()"
+        ],
+        "removed": [
+          "            try HanlinComposerCapabilities.validate(request.capabilityAttachments)",
+          "            if let restriction = request.capabilityRestriction {",
+          "                try HanlinComposerCapabilities.validate(restriction)"
+        ],
+        "added": [
+          "            let capabilityCatalog = HanlinComposerCapabilities.catalog(agentModels: models,",
+          "                toolPreparation: toolPreparation)",
+          "            try HanlinComposerCapabilities.validate(request.capabilityAttachments, catalog: capabilityCatalog)",
+          "            if let restriction = request.capabilityRestriction {",
+          "                try HanlinComposerCapabilities.validate(restriction, catalog: capabilityCatalog)"
+        ],
+        "after": [
+          "            }",
+          "            if !request.capabilityAttachments.isEmpty && !model.supportsToolUse {",
+          "                throw HanlinComposerCapabilityError.toolsUnsupported"
+        ]
+      },
+      {
+        "oldLine": 706,
+        "newLine": 709,
+        "before": [
+          "                rowID: assistant.id, uiRunID: coordinator.runID, temporary: isTemporary,",
+          "                interaction: request.interaction, displayedSource: displayedRequests[token]?.displayedSource)",
+          "            var originalToolScope = await MCPRuntimeProvider.shared.requestScope(chatID: conversationID, temporary: isTemporary)"
+        ],
+        "removed": [
+          "            originalToolScope.capabilityRestriction = request.capabilityRestriction",
+          "            let toolScope = try HanlinComposerCapabilities.scope(originalToolScope, attachments: request.capabilityAttachments)"
+        ],
+        "added": [
+          "            try requireCurrent(token)",
+          "            originalToolScope = try originalToolScope.preparingTools(toolPreparation)",
+          "            originalToolScope.capabilityRestriction = request.capabilityRestriction",
+          "            // Original registry and profile declarations can change while the",
+          "            // request suspends. Revalidate against the live catalog at admission.",
+          "            let currentCapabilityCatalog = try HanlinComposerCapabilities.catalog(in: context,",
+          "                toolPreparation: toolPreparation)",
+          "            let toolScope = try HanlinComposerCapabilities.scope(originalToolScope,",
+          "                attachments: request.capabilityAttachments, catalog: currentCapabilityCatalog)"
+        ],
+        "after": [
+          "            try requireCurrent(token)",
+          "            state = .streaming",
+          "            continuation.yield(.state(.streaming))"
+        ]
+      }
+    ]
+  }
+]
