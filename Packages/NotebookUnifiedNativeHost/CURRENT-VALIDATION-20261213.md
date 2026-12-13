@@ -60,3 +60,17 @@ The full original receipts and inventory are in Verification/SDK73ff/Recovery02.
 This is installation and source inventory acceptance only; Apple/Native remains
 NOT_RUN. The validation project uses frozen Notebook98d52e3c, original e16 host
 files and the unchanged complete-rich artifact selection.
+
+## Mac2 transport and source preparation
+
+Original73ff Git/source assembly05 and original complete-rich artifact transport03
+passed their exact source/member checks. The Mac has its own private source root;
+no GCP application marker was treated as a relocated installation receipt.
+Mac producer01 failed on the original helper’s Python3.11+ requirement; producer02
+was interrupted by this consumer’s global process observer timeout, with original
+exit unrecorded. Both returned physically. The prepared controller03 narrows
+observation to its owned group and preserves the existing Python3.12.16 runtime.
+Its next original install/check remains NOT_SENT at this evidence snapshot.
+All ten artifact members match, but Apple compilation/link/XCTest remains
+NOT_RUN. Exact controls, attempts and independent returns are preserved in
+Verification/SDK73ff/Mac02; the README states the original runtime requirement.

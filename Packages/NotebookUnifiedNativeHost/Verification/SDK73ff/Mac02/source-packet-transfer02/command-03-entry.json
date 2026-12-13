@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/bin/curl",
+    "--config",
+    "-",
+    "--request",
+    "POST",
+    "--fail-with-body",
+    "--silent",
+    "--show-error",
+    "--max-time",
+    "85",
+    "--dump-header",
+    "/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/source-packet-transfer02/PART-03.headers",
+    "--output",
+    "/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/source-packet-transfer02/sdk73-source.tar.gz.part003",
+    "--write-out",
+    "%{http_code}"
+  ],
+  "pgid": 34815,
+  "pid": 34815,
+  "transport": "documented curl POST; signed URL supplied only via stdin",
+  "utc": "2026-12-13T15:34:03.336479+00:00"
+}

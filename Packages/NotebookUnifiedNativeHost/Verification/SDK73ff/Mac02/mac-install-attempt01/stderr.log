@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/mac-tmp/pinkha-original-hanlin-installer-r139t6j5/Scripts/SDK/install.py", line 533, in <module>
+    main()
+  File "/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/mac-tmp/pinkha-original-hanlin-installer-r139t6j5/Scripts/SDK/install.py", line 527, in main
+    install(args.host_root, lock_path, args.destination, args.cache, source_cache=args.source_cache))
+  File "/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/mac-tmp/pinkha-original-hanlin-installer-r139t6j5/Scripts/SDK/install.py", line 429, in install
+    root, _ = prepare_checkout(host, lock, destination, repository, source_cache)
+  File "/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/mac-tmp/pinkha-original-hanlin-installer-r139t6j5/Scripts/SDK/install.py", line 379, in prepare_checkout
+    verify_owned_changes(destination, receipt)
+  File "/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/mac-tmp/pinkha-original-hanlin-installer-r139t6j5/Scripts/SDK/install.py", line 117, in verify_owned_changes
+    native_owned = native_artifact_tools().managed_source_outputs(root)
+  File "/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/mac-tmp/pinkha-original-hanlin-installer-r139t6j5/Scripts/SDK/native_artifacts.py", line 284, in managed_source_outputs
+    or widget_source_hashes(root) != owned):
+  File "/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/mac-tmp/pinkha-original-hanlin-installer-r139t6j5/Scripts/SDK/native_artifacts.py", line 263, in widget_source_hashes
+    actual[current.relative_to(root).as_posix()] = digest(current)
+  File "/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/mac-tmp/pinkha-original-hanlin-installer-r139t6j5/Scripts/SDK/native_artifacts.py", line 83, in digest
+    return hashlib.file_digest(stream, "sha256").hexdigest()
+AttributeError: module 'hashlib' has no attribute 'file_digest'
+Traceback (most recent call last):
+  File "/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/source-e16-02/Tools/Hanlin/prepare_sdk.py", line 125, in <module>
+    main()
+  File "/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/source-e16-02/Tools/Hanlin/prepare_sdk.py", line 111, in main
+    record = materialize_application(ROOT, options.source, options.application_contract,
+  File "/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/source-e16-02/Tools/Hanlin/application_source.py", line 370, in materialize_application
+    invoke_original(installer, root, lock_path, cache, check=False)
+  File "/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/source-e16-02/Tools/Hanlin/application_source.py", line 285, in invoke_original
+    result = subprocess.run(argv, check=True, stdout=subprocess.PIPE, env=environment)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Applications/Xcode.app/Contents/Developer/usr/bin/python3', '/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/mac-tmp/pinkha-original-hanlin-installer-r139t6j5/Scripts/SDK/install.py', '--host-root', '/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/source-e16-02', '--lock', '/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/mac-tmp/pinkha-original-hanlin-installer-r139t6j5/HanlinSDK.lock.json', '--destination', 'Dependencies/Hanlin', '--cache', '/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/native-cache']' returned non-zero exit status 1.

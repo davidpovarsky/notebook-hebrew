@@ -28,6 +28,34 @@ and original TorahInspectorKit `fc4b0aca347e6ad9f9172231b3f06d0fba184fea`.
 The hosted test blob `5208ceb2302b7d9dfa19101bb7207084b8640c9b` is identical
 to the reviewed Notebook consumer in `b9d4a08e`.
 
+## Python runtime for the original application installer
+
+The original Hanlin `Scripts/SDK/native_artifacts.py` uses
+`hashlib.file_digest`, which requires **Python 3.11 or newer**. Use the same
+supported interpreter for both the unchanged application-v1 producer and its
+separate `--check`. Do not patch the original helper to support an older
+runtime.
+
+The existing Mac runtime was verified as **Python 3.12.16** at
+`/opt/homebrew/opt/python@3.12/bin/python3.12`. The Mac's Xcode
+`/usr/bin/python3` is Python 3.9.6 and the actual first installation attempt
+failed at `hashlib.file_digest`. That failed attempt remains in the evidence.
+For the private Mac source paths, the original installation command is:
+
+```bash
+/opt/homebrew/opt/python@3.12/bin/python3.12 \
+  /Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/source-e16-02/Tools/Hanlin/prepare_sdk.py \
+  --mode application-v1 \
+  --source /Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/source-e16-02/Dependencies/Hanlin \
+  --application-cache /Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/native-cache
+```
+
+Run the separate original check with the identical command plus `--check`
+after the installer returns successfully. The owning controller provides private
+temporary/cache directories, an explicit Developer directory, fresh resource
+admission and physical process return. The supported Python runtime does not
+change any original source, product selection or validation guard.
+
 ## Preparing an owned validation project
 
 Run the preparer with the already verified original source roots:
