@@ -576,6 +576,113 @@ final class TableModel {
         return touched.compactMap { cellFrame(row: $0.row, column: $0.column, in: rect)?.insetBy(dx: 1, dy: 1) }
     }
 
+    #if !os(macOS)
+    /// UIKit needs the logical endpoints and the direction of each native glyph run as well as its box.
+    /// The AppKit drawing path continues to use selectionBoxes and its original whole-cell highlights.
+    struct SelectionFragment {
+        let rect: CGRect
+        let writingDirection: NSWritingDirection
+        let containsStart: Bool
+        let containsEnd: Bool
+    }
+
+    private func selectionFragments(row: Int, column: Int, range: NSRange, in rect: CGRect) -> [SelectionFragment] {
+        guard let content = contents[safe: row]?[safe: column], let map = maps[safe: row]?[safe: column],
+              let frame = textFrame(row: row, column: column, in: rect), let text = rows[safe: row]?[safe: column] else { return [] }
+        let start = max(range.location, content.location) - content.location
+        let end = min(range.upperBound, content.upperBound) - content.location
+        guard end > start, start >= 0, end < map.count else { return [] }
+        let shown = NSRange(location: map[start], length: map[end] - map[start])
+        guard shown.length > 0 else { return [] }
+        return CellText.measure(text, width: frame.width) { layout, container in
+            let glyphs = layout.glyphRange(forCharacterRange: shown, actualCharacterRange: nil)
+            guard glyphs.length > 0 else { return [] }
+            var levels = [UInt8](repeating: 0, count: glyphs.length)
+            guard layout.getGlyphs(in: glyphs, glyphs: nil, properties: nil,
+                                   characterIndexes: nil, bidiLevels: &levels) == glyphs.length else { return [] }
+            var fragments: [SelectionFragment] = []
+            var cursor = glyphs.location
+            while cursor < glyphs.upperBound {
+                var line = NSRange()
+                _ = layout.lineFragmentRect(forGlyphAt: cursor, effectiveRange: &line)
+                let level = levels[cursor - glyphs.location]
+                var end = cursor + 1
+                while end < min(glyphs.upperBound, line.upperBound), levels[end - glyphs.location] == level { end += 1 }
+                let run = NSRange(location: cursor, length: end - cursor)
+                var boxes: [CGRect] = []
+                layout.enumerateEnclosingRects(forGlyphRange: run, withinSelectedGlyphRange: glyphs, in: container) { box, _ in
+                    boxes.append(box)
+                }
+                // TextKit may enumerate boxes in display order. The logical endpoint glyph, rather than
+                // the order of that enumeration, identifies the box that owns a selection handle.
+                func endpointBox(_ glyph: Int) -> Int? {
+                    guard NSLocationInRange(glyph, run) else { return nil }
+                    let glyphBox = layout.boundingRect(forGlyphRange: NSRange(location: glyph, length: 1), in: container)
+                    let point = CGPoint(x: glyphBox.midX, y: glyphBox.midY)
+                    func distance(_ box: CGRect) -> CGFloat {
+                        let dx = max(max(box.minX - point.x, 0), point.x - box.maxX)
+                        let dy = max(max(box.minY - point.y, 0), point.y - box.maxY)
+                        return dx * dx + dy * dy
+                    }
+                    return boxes.indices.min { distance(boxes[$0]) < distance(boxes[$1]) }
+                }
+                let first = endpointBox(glyphs.location)
+                let last = endpointBox(glyphs.upperBound - 1)
+                for (index, box) in boxes.enumerated() {
+                    fragments.append(SelectionFragment(rect: box.offsetBy(dx: frame.minX, dy: frame.minY),
+                        writingDirection: level.isMultiple(of: 2) ? .leftToRight : .rightToLeft,
+                        containsStart: index == first, containsEnd: index == last))
+                }
+                cursor = end
+            }
+            return fragments
+        }
+    }
+
+    /// Keep the original whole-cell highlight when several cells are selected. Its handles still belong
+    /// at the selected text's native endpoints, not at the physical corners of the first and last cells.
+    func selectionFragments(for range: NSRange, in rect: CGRect) -> [SelectionFragment] {
+        guard range.length > 0 else { return [] }
+        var touched: [(row: Int, column: Int)] = []
+        for (row, cells) in contents.enumerated() {
+            for (column, content) in cells.enumerated() {
+                if NSIntersectionRange(range, content).length > 0 || (content.length == 0 && content.location > range.location && content.location < range.upperBound) {
+                    touched.append((row, column))
+                }
+            }
+        }
+        if touched.count == 1, let only = touched.first {
+            return selectionFragments(row: only.row, column: only.column, range: range, in: rect)
+        }
+        var fragments = touched.compactMap { cell -> SelectionFragment? in
+            guard let box = cellFrame(row: cell.row, column: cell.column, in: rect)?.insetBy(dx: 1, dy: 1) else { return nil }
+            return SelectionFragment(rect: box, writingDirection: .natural, containsStart: false, containsEnd: false)
+        }
+        for start in [true, false] {
+            guard let cell = start ? touched.first : touched.last else { continue }
+            let native = selectionFragments(row: cell.row, column: cell.column, range: range, in: rect)
+            if let endpoint = native.first(where: { start ? $0.containsStart : $0.containsEnd }) {
+                let rightEdge = start == (endpoint.writingDirection == .rightToLeft)
+                let box = CGRect(x: rightEdge ? endpoint.rect.maxX : endpoint.rect.minX,
+                                 y: endpoint.rect.minY, width: 0, height: endpoint.rect.height)
+                fragments.append(SelectionFragment(rect: box, writingDirection: endpoint.writingDirection,
+                    containsStart: start, containsEnd: !start))
+            } else if let content = contents[safe: cell.row]?[safe: cell.column],
+                      let map = maps[safe: cell.row]?[safe: cell.column] {
+                // An empty cell or hidden-only range has no selected glyph. Its existing native caret
+                // remains the endpoint; no visible text direction is invented for an empty selection.
+                let source = min(max((start ? range.location : range.upperBound) - content.location, 0), content.length)
+                if let shown = map[safe: source],
+                   let caret = caretRect(row: cell.row, column: cell.column, at: shown, in: rect) {
+                    fragments.append(SelectionFragment(rect: CGRect(x: caret.minX, y: caret.minY, width: 0, height: caret.height),
+                        writingDirection: .natural, containsStart: start, containsEnd: !start))
+                }
+            }
+        }
+        return fragments
+    }
+    #endif
+
     // MARK: - Handles and the + along the edges
 
     /// Across the top edge of the column the caret is in, as in Notes.

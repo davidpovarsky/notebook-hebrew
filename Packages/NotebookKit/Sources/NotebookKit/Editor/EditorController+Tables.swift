@@ -757,6 +757,15 @@ extension EditorController {
         return drawn.model.selectionBoxes(for: range, in: drawn.rect)
     }
 
+    #if !os(macOS)
+    /// The same grid selection with the native direction and logical endpoints UIKit needs for its handles.
+    func gridSelectionFragments(_ range: NSRange) -> [TableModel.SelectionFragment]? {
+        guard range.length > 0, let grid = activeGrid, range.location >= grid.range.location, range.upperBound <= grid.range.upperBound,
+              let drawn = gridDrawing(grid) else { return nil }
+        return drawn.model.selectionFragments(for: range, in: drawn.rect)
+    }
+    #endif
+
     /// The place in the table being typed in nearest a point over it, for the loupe and a selection's handles.
     func gridIndex(near point: CGPoint) -> Int? {
         guard let grid = activeGrid, let drawn = gridDrawing(grid), drawn.rect.insetBy(dx: -4, dy: -4).contains(point) else { return nil }

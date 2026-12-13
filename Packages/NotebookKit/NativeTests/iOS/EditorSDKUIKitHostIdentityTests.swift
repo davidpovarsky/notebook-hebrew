@@ -904,6 +904,210 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
         }
     }
 
+
+    /// A native UITextView backed explicitly by TextKit 1 is an independent selection oracle.
+    /// It receives the original rendered cell attributes and width, never a second Markdown renderer.
+    private func nativeCellSelection(_ text: NSAttributedString, width: CGFloat,
+                                     range: NSRange) throws -> [UITextSelectionRect] {
+        let storage = NSTextStorage()
+        let layout = NSLayoutManager()
+        let container = NSTextContainer(size: CGSize(width: width, height: 10_000))
+        container.lineFragmentPadding = 0
+        layout.addTextContainer(container)
+        storage.addLayoutManager(layout)
+        let native = UITextView(frame: CGRect(x: 0, y: 0, width: width, height: 10_000), textContainer: container)
+        native.textContainerInset = .zero
+        native.contentInset = .zero
+        native.isScrollEnabled = false
+        layout.usesFontLeading = true
+        storage.setAttributedString(text)
+        native.layoutIfNeeded()
+        layout.ensureLayout(for: container)
+        let start = try XCTUnwrap(native.position(from: native.beginningOfDocument, offset: range.location))
+        let end = try XCTUnwrap(native.position(from: native.beginningOfDocument, offset: range.upperBound))
+        return native.selectionRects(for: try XCTUnwrap(native.textRange(from: start, to: end)))
+    }
+
+    private func sourceSelection(_ shown: NSRange, row: Int, column: Int, model: TableModel) throws -> NSRange {
+        let map = model.maps[row][column]
+        let start = try XCTUnwrap(map.firstIndex(of: shown.location))
+        let end = try XCTUnwrap(map.lastIndex(of: shown.upperBound))
+        return NSRange(location: model.contents[row][column].location + start, length: end - start)
+    }
+
+    private func assertSelectionEndpoint(_ actual: [UITextSelectionRect], native: [UITextSelectionRect],
+                                         start: Bool, origin: CGPoint, file: StaticString = #filePath,
+                                         line: UInt = #line) throws {
+        let actualEnds = actual.filter { start ? $0.containsStart : $0.containsEnd }
+        let nativeEnds = native.filter { start ? $0.containsStart : $0.containsEnd }
+        XCTAssertEqual(actualEnds.count, 1, file: file, line: line)
+        XCTAssertEqual(nativeEnds.count, 1, file: file, line: line)
+        let a = try XCTUnwrap(actualEnds.first, file: file, line: line)
+        let n = try XCTUnwrap(nativeEnds.first, file: file, line: line)
+        func edge(_ value: UITextSelectionRect) -> CGFloat {
+            let right = start == (value.writingDirection == .rightToLeft)
+            return right ? value.rect.maxX : value.rect.minX
+        }
+        XCTAssertEqual(a.writingDirection, n.writingDirection, file: file, line: line)
+        XCTAssertNotEqual(a.writingDirection, .natural, file: file, line: line)
+        XCTAssertEqual(edge(a), origin.x + edge(n), accuracy: 0.5, file: file, line: line)
+        XCTAssertEqual(a.rect.minY, origin.y + n.rect.minY, accuracy: 0.5, file: file, line: line)
+        XCTAssertEqual(a.rect.height, n.rect.height, accuracy: 0.5, file: file, line: line)
+        XCTAssertFalse(a.isVertical, file: file, line: line)
+    }
+
+    private func tableSelection(_ value: NotebookEditorSession, range: NSRange) throws -> [UITextSelectionRect] {
+        let view = value.controller.textView
+        let start = try XCTUnwrap(view.position(from: view.beginningOfDocument, offset: range.location))
+        let end = try XCTUnwrap(view.position(from: view.beginningOfDocument, offset: range.upperBound))
+        return view.selectionRects(for: try XCTUnwrap(view.textRange(from: start, to: end)))
+    }
+
+    func testUIKitTableSelectionPreservesNativeWritingDirection() async throws {
+        let previous = NotebookSettings.shared.editsTablesAsMarkdown
+        NotebookSettings.shared.editsTablesAsMarkdown = false
+        defer { NotebookSettings.shared.editsTablesAsMarkdown = previous }
+        for (word, direction) in [("שלום", "auto"), ("שלום", "ltr"), ("hello", "auto"), ("hello", "rtl")] {
+            let converted = try NotesRichArchive.convertHTML("""
+            <table><tr><td dir="\(direction)" style="text-align:start;padding:5px 13px">\(word)</td>
+            <td>reference text to give the native cell room</td></tr></table>
+            """)
+            let store = SDKUIKitStore(source: converted.markdown)
+            let value = try await session(store)
+            let window = try await mount(SDKUIKitHolder(value))
+            let editor = value.controller
+            let view = editor.textView
+            XCTAssertTrue(view.becomeFirstResponder())
+            try value.select(NSRange(location: (converted.markdown as NSString).range(of: word).location, length: 0))
+            try await until("The selection must use the original foreground grid and its rendered cell") {
+                editor.activeGrid.flatMap { editor.gridDrawing($0) } != nil && view.isFirstResponder
+            }
+            let grid = try XCTUnwrap(editor.activeGrid)
+            let before = try XCTUnwrap(editor.gridDrawing(grid))
+            let shown = NSRange(location: 0, length: before.model.rows[0][0].length)
+            let selected = try sourceSelection(shown, row: 0, column: 0, model: before.model)
+            XCTAssertGreaterThan(selected.length, shown.length, "Hidden rich metadata must not determine the writing direction")
+            try value.select(selected)
+            let drawn = try XCTUnwrap(editor.gridDrawing(grid))
+            let frame = try XCTUnwrap(drawn.model.textFrame(row: 0, column: 0, in: drawn.rect))
+            let oracle = try nativeCellSelection(drawn.model.rows[0][0], width: frame.width, range: shown)
+            let load = editor.loadCount
+            let actual = try tableSelection(value, range: selected)
+            XCTAssertFalse(actual.isEmpty)
+            try assertSelectionEndpoint(actual, native: oracle, start: true, origin: frame.origin)
+            try assertSelectionEndpoint(actual, native: oracle, start: false, origin: frame.origin)
+            assertForeground(window, session: value)
+            XCTAssertEqual(value.selectedRange, selected)
+            XCTAssertEqual(value.source, converted.markdown)
+            XCTAssertEqual(editor.loadCount, load)
+            XCTAssertEqual(store.writes, 0)
+            XCTAssertTrue(view.isFirstResponder)
+        }
+    }
+
+    func testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells() async throws {
+        let previous = NotebookSettings.shared.editsTablesAsMarkdown
+        NotebookSettings.shared.editsTablesAsMarkdown = false
+        defer { NotebookSettings.shared.editsTablesAsMarkdown = previous }
+        let converted = try NotesRichArchive.convertHTML("""
+        <table><tr><td dir="rtl" style="padding:7px 17px">אבג abc דהו xyz</td>
+        <td dir="ltr" style="padding:11px 19px">abc אבג def דהו</td>
+        <td>reference</td></tr></table>
+        """)
+        let store = SDKUIKitStore(source: converted.markdown)
+        let value = try await session(store)
+        let window = try await mount(SDKUIKitHolder(value))
+        let editor = value.controller
+        let view = editor.textView
+        XCTAssertTrue(view.becomeFirstResponder())
+        try value.select(NSRange(location: (converted.markdown as NSString).range(of: "אבג abc").location, length: 0))
+        try await until("Mixed text must use the native grid before its selection is queried") {
+            editor.activeGrid.flatMap { editor.gridDrawing($0) } != nil && view.isFirstResponder
+        }
+        let grid = try XCTUnwrap(editor.activeGrid)
+        var drawn = try XCTUnwrap(editor.gridDrawing(grid))
+        for column in [0, 1] {
+            let text = drawn.model.rows[0][column]
+            let shown = NSRange(location: 1, length: text.length - 2)
+            let selected = try sourceSelection(shown, row: 0, column: column, model: drawn.model)
+            try value.select(selected)
+            drawn = try XCTUnwrap(editor.gridDrawing(grid))
+            let frame = try XCTUnwrap(drawn.model.textFrame(row: 0, column: column, in: drawn.rect))
+            let oracle = try nativeCellSelection(drawn.model.rows[0][column], width: frame.width, range: shown)
+            let actual = try tableSelection(value, range: selected)
+            XCTAssertTrue(actual.contains { $0.writingDirection == .leftToRight })
+            XCTAssertTrue(actual.contains { $0.writingDirection == .rightToLeft })
+            try assertSelectionEndpoint(actual, native: oracle, start: true, origin: frame.origin)
+            try assertSelectionEndpoint(actual, native: oracle, start: false, origin: frame.origin)
+            XCTAssertEqual(value.selectedRange, selected)
+        }
+        let firstShown = NSRange(location: 1, length: drawn.model.rows[0][0].length - 1)
+        let lastShown = NSRange(location: 0, length: drawn.model.rows[0][1].length - 1)
+        let first = try sourceSelection(firstShown, row: 0, column: 0, model: drawn.model)
+        let last = try sourceSelection(lastShown, row: 0, column: 1, model: drawn.model)
+        let selected = NSRange(location: first.location, length: last.upperBound - first.location)
+        try value.select(selected)
+        drawn = try XCTUnwrap(editor.gridDrawing(grid))
+        let actual = try tableSelection(value, range: selected)
+        let originalBoxes = drawn.model.selectionBoxes(for: selected, in: drawn.rect)
+        XCTAssertEqual(actual.filter { $0.rect.width > 0 }.map(\.rect), originalBoxes,
+                       "The whole-cell selection highlight must preserve its exact original geometry")
+        for (column, shown, start) in [(0, firstShown, true), (1, lastShown, false)] {
+            let frame = try XCTUnwrap(drawn.model.textFrame(row: 0, column: column, in: drawn.rect))
+            let oracle = try nativeCellSelection(drawn.model.rows[0][column], width: frame.width, range: shown)
+            try assertSelectionEndpoint(actual, native: oracle, start: start, origin: frame.origin)
+        }
+        assertForeground(window, session: value)
+        XCTAssertEqual(value.selectedRange, selected)
+        XCTAssertEqual(value.source, converted.markdown)
+        XCTAssertEqual(store.writes, 0)
+        XCTAssertTrue(view.isFirstResponder)
+    }
+
+    func testUIKitTableSelectionTracksWrappedNativeLines() async throws {
+        let previous = NotebookSettings.shared.editsTablesAsMarkdown
+        NotebookSettings.shared.editsTablesAsMarkdown = false
+        defer { NotebookSettings.shared.editsTablesAsMarkdown = previous }
+        let words = String(repeating: "שלום abc עולם def ", count: 45)
+        let converted = try NotesRichArchive.convertHTML("""
+        <table><tr><td dir="rtl" style="padding:9px 21px">\(words)</td>
+        <td>reference words to keep a second native column</td></tr></table>
+        """)
+        let store = SDKUIKitStore(source: converted.markdown)
+        let value = try await session(store)
+        let window = try await mount(SDKUIKitHolder(value))
+        let editor = value.controller
+        let view = editor.textView
+        XCTAssertTrue(view.becomeFirstResponder())
+        try value.select(NSRange(location: (converted.markdown as NSString).range(of: "שלום abc").location, length: 0))
+        try await until("The long cell must wrap in its actual foreground table") {
+            editor.activeGrid.flatMap { editor.gridDrawing($0) } != nil && view.isFirstResponder
+        }
+        let grid = try XCTUnwrap(editor.activeGrid)
+        var drawn = try XCTUnwrap(editor.gridDrawing(grid))
+        let shown = NSRange(location: 2, length: drawn.model.rows[0][0].length - 4)
+        let selected = try sourceSelection(shown, row: 0, column: 0, model: drawn.model)
+        try value.select(selected)
+        drawn = try XCTUnwrap(editor.gridDrawing(grid))
+        let frame = try XCTUnwrap(drawn.model.textFrame(row: 0, column: 0, in: drawn.rect))
+        let oracle = try nativeCellSelection(drawn.model.rows[0][0], width: frame.width, range: shown)
+        let nativeStart = try XCTUnwrap(oracle.first { $0.containsStart })
+        let nativeEnd = try XCTUnwrap(oracle.first { $0.containsEnd })
+        XCTAssertGreaterThan(nativeEnd.rect.minY - nativeStart.rect.minY, 30,
+                             "The native oracle must prove the selected text spans separate wrapped lines")
+        let load = editor.loadCount
+        let actual = try tableSelection(value, range: selected)
+        XCTAssertGreaterThan(actual.count, 2)
+        try assertSelectionEndpoint(actual, native: oracle, start: true, origin: frame.origin)
+        try assertSelectionEndpoint(actual, native: oracle, start: false, origin: frame.origin)
+        assertForeground(window, session: value)
+        XCTAssertEqual(value.selectedRange, selected)
+        XCTAssertEqual(value.source, converted.markdown)
+        XCTAssertEqual(editor.loadCount, load)
+        XCTAssertEqual(store.writes, 0)
+        XCTAssertTrue(view.isFirstResponder)
+    }
+
 }
 
 

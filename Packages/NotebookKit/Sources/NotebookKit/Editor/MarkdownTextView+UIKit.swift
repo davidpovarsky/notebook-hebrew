@@ -229,8 +229,8 @@ final class MarkdownTextView: UITextView {
             let start = offset(from: beginningOfDocument, to: range.start)
             let length = offset(from: range.start, to: range.end)
             if controller.isWholeObject(NSRange(location: start, length: length)) { return [] }
-            if let boxes = controller.gridSelectionRects(NSRange(location: start, length: length)), !boxes.isEmpty {
-                return boxes.enumerated().map { TableSelectionRect(box: $1, starts: $0 == 0, ends: $0 == boxes.count - 1) }
+            if let fragments = controller.gridSelectionFragments(NSRange(location: start, length: length)), !fragments.isEmpty {
+                return fragments.map { TableSelectionRect($0) }
             }
         }
         return super.selectionRects(for: range)
@@ -536,21 +536,17 @@ final class TitleField: UITextField {
 }
 /// A box of a selection in a table typed in as a grid, which UIKit draws with its handles.
 final class TableSelectionRect: UITextSelectionRect {
-    private let box: CGRect
-    private let starts: Bool
-    private let ends: Bool
+    private let fragment: TableModel.SelectionFragment
 
-    init(box: CGRect, starts: Bool, ends: Bool) {
-        self.box = box
-        self.starts = starts
-        self.ends = ends
+    init(_ fragment: TableModel.SelectionFragment) {
+        self.fragment = fragment
         super.init()
     }
 
-    override var rect: CGRect { box }
-    override var writingDirection: NSWritingDirection { .natural }
-    override var containsStart: Bool { starts }
-    override var containsEnd: Bool { ends }
+    override var rect: CGRect { fragment.rect }
+    override var writingDirection: NSWritingDirection { fragment.writingDirection }
+    override var containsStart: Bool { fragment.containsStart }
+    override var containsEnd: Bool { fragment.containsEnd }
     override var isVertical: Bool { false }
 }
 /// A table row's handle, drawn as the layout manager draws the column's. Taps on it are the editor's, as on the table.
