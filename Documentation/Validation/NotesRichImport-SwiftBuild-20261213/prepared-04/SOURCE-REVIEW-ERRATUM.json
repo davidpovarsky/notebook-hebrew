@@ -1,0 +1,50 @@
+{
+  "schema": "NotebookSwiftBuildPrepared04SourceReviewErratum.v1",
+  "reviewedCommit": "f9cd1a7704e8b92d7bb6f35baab0aed8b97ac7bc",
+  "review": "Root scoped SOURCE_GO for unchanged operational bytes; this record is not runtime authority",
+  "correction": {
+    "file": "SOURCE-PROOF.json",
+    "field": "officialEvidence.sources entry for PackagePIFProjectBuilder+Products.swift / blob",
+    "old": "fa0531521968ec5eb347599defd691b7404272435",
+    "correct": "fa0531521968ec5eb347599defd691b740427243",
+    "reason": "Nonfunctional citation typo: prior value had41 characters; exact fetched Git blob has40"
+  },
+  "additionalSourceConfirmation": {
+    "file": "SwiftBuildCommand.swift",
+    "blob": "5c3660902248117ba15c9272d0b171d4e5ea2287",
+    "lines": "106-113",
+    "finding": "Both existing test-library compatibility flags are accepted; no parser or command change needed"
+  },
+  "operationalFilesUnchanged": [
+    {
+      "name": "CONTROL.py",
+      "bytes": 47505,
+      "sha256": "dc4e6ac2d9659b352ef416603aba84883fa324fde7eaff16c8d9a494b39769ae"
+    },
+    {
+      "name": "PLAN.json",
+      "bytes": 55218,
+      "sha256": "8e198feb114c27cc9713b0ac3380a5e9cac29f66a78dd1416088af8ca687f189"
+    },
+    {
+      "name": "DISPATCH.template.py",
+      "bytes": 2058,
+      "sha256": "020595d29b13c8e4231893e4facdfd42701e75c2cd55588b89020ca1b29800ce"
+    },
+    {
+      "name": "ADMISSION.example.json",
+      "bytes": 2351,
+      "sha256": "cafa7a920701a6922e6acf5983bbd4a12ded12a6759ada93d99db75915b3c91e"
+    },
+    {
+      "name": "PREFLIGHT.json",
+      "bytes": 25792,
+      "sha256": "e939b1012795d66dba6067642012f364b0d41345d3f32850f178888f23426179"
+    }
+  ],
+  "runtimeAdmitted": false,
+  "sourceOrManifestOrTestsChanged": false,
+  "sourceCommit": "43d15a35ad0ccd773c73b8f75cd3dba18da3c852",
+  "priorPreparedPublicationPreserved": true,
+  "priorFailuresPreserved": true
+}
