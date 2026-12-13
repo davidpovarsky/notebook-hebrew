@@ -69,7 +69,7 @@
     "five pin revisions and clean tracked/untracked checkouts",
     "owned independent source repositories and full connectivity",
     "original dependency lock and Xcode version plist",
-    "four original operation/package/workspace locks",
+    "Original three copy locks unchanged; existing Archive operation lock deliberately added for this composed restore",
     "genuine original lease and absence/new lease guards",
     "old copy02/absence/failed copy03 receipt hashes",
     "independent exact recorded PID/PG two-sample closure and natural provider"
@@ -78,5 +78,17 @@
   "noHostOrPythonExecution": true,
   "actualNewResult": null,
   "actualNewCacheTable": null,
-  "actualNewPhysical": null
+  "actualNewPhysical": null,
+  "lockComposition": {
+    "originalCopy03Locks": [
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/notebookkit.operation.lock",
+      "/Users/m1/.local/state/mac-storage/locks/7395facf8adaf75d2e6598e8.package.lock",
+      "/Users/m1/.local/state/mac-storage/locks/89cc359ad5c3bda068dc0182.workspace.lock"
+    ],
+    "addedExistingArchiveOperationLock": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/archive.operation.lock",
+    "additionDeliberate": true,
+    "newLockFileCreation": false,
+    "allAcquiredNonblocking": true,
+    "withinOriginalAbsoluteDeadline": true
+  }
 }

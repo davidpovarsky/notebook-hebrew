@@ -28,7 +28,7 @@ The new actual CACHE-FILES.json records destinationAfter from the verified mater
 
 The existing 120-second whole / 100-second active / 20-second closure envelope remains. Cache work is additionally clipped to the original 54-second cap, with no deadline extension. Own RAM is 256 MiB; combined retained archive, restored cache, controls and evidence are capped at128 MiB. OS reserves remain6 GiB disk/2.5 GiB RAM plus fresh actual peers. The static allocation forecast is117,262,499 bytes; actual allocation is checked before PASS.
 
-The original recorded child inventory, private groups, four locks, two independent kernel observations and natural provider terminal remain separate from payload acceptance. Unknown/partial results preserve the new files and require reconciliation; no automatic retry or deletion follows.
+The original recorded child inventory, private groups, three original copy locks plus the deliberately added existing Archive operation lock, two independent kernel observations and natural provider terminal remain separate from payload acceptance. Unknown/partial results preserve the new files and require reconciliation; no automatic retry or deletion follows.
 
 ## Validation
 
