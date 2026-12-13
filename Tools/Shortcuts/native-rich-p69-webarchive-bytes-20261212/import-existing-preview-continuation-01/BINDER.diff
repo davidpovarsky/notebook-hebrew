@@ -1,0 +1,36 @@
+--- a/PRELOADED-DISPATCH.js
++++ b/PRELOADED-DISPATCH.js
+@@ -25,13 +25,13 @@
+ 
+ function bindP69Import(files,freshAdmission,mode,review=null) {
+  const fixed={
++  "IMPORT.template.py": "efaf32a1c467f9d2265a681c24bc4f775f769b51aeb925a3b498a4fe54fdc6df",
+-  "IMPORT.template.py": "036e188537854bfb9dd165324b3cc24f68916280bb5a3f2a9f885806b4726fd3",
+   "PHYSICAL.template.py": "da1dd57f222f40d7ca73b462f46caad6c6853a7a27143c51a5581e2473067ef1",
+   "NATIVE-AX-ORIGINAL.py": "291745fe18050ab5b00b12f39c467448e09077e8c129246c08a8a8f86b970e89",
+   "EXACT-FILE-SIGNING.json": "b5c14ea6353a9bb1cb9dc4e7b2c403863756899d6ffeca2ff03937e3e42457df",
+   "SIGNED.base64.json": "c5871613144a4c0742c2b4be2d3955fd16206511954d6847fb80bf0d0c58987e",
+   "DIRECT-SUPERVISOR.template.py": "fc5f2945db57379b26e2298053fd40ba0589fccdb51b287a2e0b9a06f1c21e33",
++  "PLAN.import.json": "3be98e81d31d011fe3343de399a7aa4e5c732823c635bb2e2ff713283c0be200"
+-  "PLAN.import.json": "c2801df878912a6a2ec6231facacf8dc3558921729f4db2e9988d4c0d8fb9bd4"
+ };
+  for(const [name,want] of Object.entries(fixed))if(typeof files[name]!=="string"||hash256(files[name])!==want)throw Error("Reviewed source/input mismatch "+name);
+  const plan=JSON.parse(files["PLAN.import.json"]);
+@@ -94,7 +94,7 @@
+ }
+ 
+ function p69PreloadInputs(files) {
++ const fixed={"PRELOAD-PLAN.json":"ed9dd39d4301afbdd061e652bc1647db9748f29c948108b052ff2137d47ac67c","PRELOAD-READER.py":"961c32860533f93ac74bf78cd6f71655a8a536bad69225f9cd1b774f007ae624","OBSERVE-PREPARED.expired.py":"c9ed1586f6045a164e8ef5dbe552497478d957aca91db87de021820d02e42272"};
+- const fixed={"PRELOAD-PLAN.json":"b62bf59ea938f7d351b43fb158b77180ca19104ccfa4ea29c61d4f804098fc72","PRELOAD-READER.py":"961c32860533f93ac74bf78cd6f71655a8a536bad69225f9cd1b774f007ae624","OBSERVE-PREPARED.expired.py":"e573bb4812121f95b6e798bcfdbad11b1a1b0d9400ef926c7f776cdb4503b2a6"};
+  for(const [name,want] of Object.entries(fixed))if(typeof files[name]!=="string"||hash256(files[name])!==want)throw Error("Exact preload input required "+name);
+  const p=JSON.parse(files["PRELOAD-PLAN.json"]);
+  if(p.sourceOnly!==true||p.actualUploadPath!==null||p.actualStageVerification!==null||p.uploadRuntimeAuthority!==null||p.importRuntimeAuthority!==null)throw Error("Prepared transport only");
+@@ -137,7 +137,7 @@
+  const oldSource=files["OBSERVE-PREPARED.expired.py"],oldLines=oldSource.split("\n"),newLines=out.executionSource.split("\n");
+  const oldAD=oldLines.filter(x=>x.startsWith("AD=json.loads(")),newAD=newLines.filter(x=>x.startsWith("AD=json.loads("));
+  if(oldAD.length!==1||newAD.length!==1||hash256(oldAD[0])!==p.payloadADLineSHA256||utf8Bytes(oldAD[0]).length!==p.payloadADLineBytes)throw Error("Unique old/new AD line required");
++ if(oldSource.replace("\n"+oldAD[0]+"\n","\n"+newAD[0]+"\n")!==out.executionSource)throw Error("Only the AD line may differ from the prepared existing-preview payload");
+- if(oldSource.replace("\n"+oldAD[0]+"\n","\n"+newAD[0]+"\n")!==out.executionSource)throw Error("Only the AD line may differ from the prepared03 payload");
+  const cfg={path:stage.preload.path,plan:p,expectedPreload:stage.preload,newADLineBase64:utf8Base64(newAD[0]),expectedExecutionSHA256:out.executionSHA256,expectedExecutionBytes:out.executionBytes,stageProviderSHA256:hash256(stageVerificationProviderRaw)};
+  const source="import sys\nsys.dont_write_bytecode=True\nimport time\nprint('{\"phase\":\"P69_PRELOAD_PYTHON_ENTRY\",\"wallTimeNS\":\"'+str(time.time_ns())+'\",\"monotonicTimeNS\":\"'+str(time.monotonic_ns())+'\",\"admissionQualified\":false}',flush=True)\n"+files["PRELOAD-READER.py"]+"\nimport base64\nCFG=json.loads("+JSON.stringify(JSON.stringify(cfg))+")\nprint(json.dumps({'phase':'P69_PRELOAD_READ_BEGIN','wallTimeNS':str(time.time_ns()),'monotonicTimeNS':str(time.monotonic_ns()),'admissionQualified':False},sort_keys=True,separators=(',',':')),flush=True)\nb,item=read_p69_preload(CFG['path'],CFG['plan'])\nprint(json.dumps({'phase':'P69_PRELOAD_READ_RETURN','wallTimeNS':str(time.time_ns()),'monotonicTimeNS':str(time.monotonic_ns()),'admissionQualified':False},sort_keys=True,separators=(',',':')),flush=True)\nassert item==CFG['expectedPreload'],'Preloaded identity differs from actual completed stage'\nlines=b.split(b'\\n');indexes=[i for i,line in enumerate(lines) if line.startswith(b'AD=json.loads(')]\nassert len(indexes)==1\nlines[indexes[0]]=base64.b64decode(CFG['newADLineBase64'],validate=True)\nactual=b'\\n'.join(lines)\nassert len(actual)==CFG['expectedExecutionBytes']<CFG['plan']['maximumSourceBytes'] and hashlib.sha256(actual).hexdigest()==CFG['expectedExecutionSHA256']\nprint(json.dumps({'phase':'P69_PRELOADED_SOURCE_BOUND','atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'preloadSHA256':CFG['plan']['payloadSHA256'],'actualSourceSHA256':CFG['expectedExecutionSHA256'],'stageProviderSHA256':CFG['stageProviderSHA256'],'payloadFileChanged':False},sort_keys=True,separators=(',',':')),flush=True)\nexec(compile(actual,'<Notebook p69 import direct provider>','exec'),{'__name__':'__main__','ACTUAL_SOURCE':actual})\n";
+  const short=p69PreloadCommand(source,p);

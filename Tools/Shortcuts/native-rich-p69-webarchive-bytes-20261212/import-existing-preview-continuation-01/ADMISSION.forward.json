@@ -1,0 +1,30 @@
+[
+  {
+    "op": "replace",
+    "path": "/phase",
+    "old": "p69-carrier-import-03",
+    "value": "p69-carrier-existing-preview-continuation-01"
+  },
+  {
+    "op": "replace",
+    "path": "/planSHA256",
+    "old": "45c5c2473f592981ef8a2828c989890e8cdde4fd87548b1e015751364a181872",
+    "value": "0097ed1407c2d4be4f92278c8f2626fa23497f028f6d5e7ab890df4046a9cc9e"
+  },
+  {
+    "op": "remove",
+    "path": "/previousPreviewAbsence",
+    "old": {
+      "sourceCommit": "e022d2f18217aa6b86bd7b44faac20dead186b7e",
+      "rootAcceptanceReference": "Root explicit acceptance of job_93f1f631811d exact6084 absence and limited return; 12 existing-byte checks",
+      "jobID": "job_93f1f631811d",
+      "providerSHA256": "b6f1bebd170b1c4c7533dffe11763dc272795f2c2ae4bd4dd3d0b8ecf994f1a6",
+      "executedSourceSHA256": "9522bfa3801b0899bca104301c39f63a7bced37379db54e2e614f68419c29c33"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/existingPreviewRootAcceptanceReference",
+    "value": null
+  }
+]

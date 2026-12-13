@@ -1,0 +1,120 @@
+{
+  "schema": "NotebookP69ExistingPreviewContinuationSourceProof.v1",
+  "sourceOnly": true,
+  "checks": {
+    "oneOperatorBlockInverse": true,
+    "AddCaptureProtectionTailExact": true,
+    "prechecksExact": true,
+    "DIRECT-SUPERVISOR.template.pyExact": true,
+    "PHYSICAL.template.pyExact": true,
+    "NATIVE-AX-ORIGINAL.pyExact": true,
+    "PRELOAD-READER.pyExact": true,
+    "EXACT-FILE-SIGNING.jsonExact": true,
+    "SIGNED.base64.jsonExact": true,
+    "noOpenDispatch": true,
+    "oneAddBranch": true,
+    "originalSharedClocks": true,
+    "preloadPinsValid": true,
+    "falseADRefuses": true,
+    "falseExpiredPayload": true,
+    "realRead02Shape": true,
+    "OPERATORForwardInverseExact": true,
+    "BINDERForwardInverseExact": true,
+    "ORCHESTRATIONForwardInverseExact": true,
+    "PLANForwardInverseExact": true,
+    "PRELOAD-PLANForwardInverseExact": true,
+    "ADMISSIONForwardInverseExact": true,
+    "pinnedIdentityPathUsesOriginalPathType": true
+  },
+  "operatorDelta": {
+    "originalSHA256": "036e188537854bfb9dd165324b3cc24f68916280bb5a3f2a9f885806b4726fd3",
+    "newSHA256": "efaf32a1c467f9d2265a681c24bc4f775f769b51aeb925a3b498a4fe54fdc6df",
+    "onlyOriginalLines": "228-241",
+    "replacedOpenAndNewWindowDiscovery": true,
+    "openReachable": false,
+    "originalMaximumOpenCeilingRetained": 1,
+    "newAuthorizedOpenCount": 0
+  },
+  "unchangedAddBranch": true,
+  "originalRead02Scope": {
+    "GUIAdmissionForImport": false,
+    "payloadAcceptance": false,
+    "originalProtectedPostflight": false,
+    "oldImport03Outcome": "FAILED_DO_NOT_RETRY_OPEN"
+  },
+  "expiredStaticSerialization": {
+    "ad": {
+      "schema": "NotebookP69ImportAdmission.v1",
+      "rootAllocationConfirmed": false,
+      "rootAdmissionReference": null,
+      "sourceReviewReference": null,
+      "peerJoinReference": null,
+      "owner": "/root/apple_notes_sync",
+      "phase": "p69-carrier-existing-preview-continuation-01",
+      "exclusiveNativeGUI": false,
+      "directProvider": true,
+      "GCPWrites": false,
+      "automaticRetry": false,
+      "automaticSuccessor": false,
+      "maximumOpen": 1,
+      "maximumAddShortcut": 1,
+      "maximumWorkflowRun": 0,
+      "NotesCalls": 0,
+      "NotebookActions": 0,
+      "maximumCopy": 0,
+      "maximumView": 0,
+      "planSHA256": "0097ed1407c2d4be4f92278c8f2626fa23497f028f6d5e7ab890df4046a9cc9e",
+      "signedSHA256": "c1435752259ccf2f7e5c55601ef8a75d0c0a70d99e4e5af6ddc601226df20003",
+      "name": "Notebook QA 283615b0 F-RICH WebArchive bytes v1",
+      "actionCount": 41,
+      "callerContract": {
+        "provider": "Authorized direct Mac1 root Python provider; original no-H Aqua501 child calls",
+        "prefix": [
+          "/bin/launchctl",
+          "asuser",
+          "501",
+          "/usr/bin/sudo",
+          "-n",
+          "-u",
+          "m1"
+        ],
+        "rootPythonPath": "/usr/bin/python3",
+        "userUID": 501,
+        "userName": "m1",
+        "bootstrap": "Aqua",
+        "homeOverride": false,
+        "AXTrust": "AXIsProcessTrusted() only, no prompt",
+        "operatorUID": 0
+      },
+      "peerScopes": [],
+      "peerFutureNewDiskBytes": 536870912,
+      "peerFutureRAMBytes": 536870912,
+      "createdAtUTC": "2026-12-12T20:10:59.239+00:00",
+      "startByUTC": "2026-12-12T20:11:09.239+00:00",
+      "operationDeadlineUTC": "2026-12-12T20:11:39.239+00:00",
+      "absoluteDeadlineUTC": "2026-12-12T20:11:59.239+00:00",
+      "existingPreviewRootAcceptanceReference": null
+    },
+    "sourceSHA256": "c9ed1586f6045a164e8ef5dbe552497478d957aca91db87de021820d02e42272",
+    "payloadADLine": "AD=json.loads(\"{\\\"schema\\\":\\\"NotebookP69ImportAdmission.v1\\\",\\\"rootAllocationConfirmed\\\":false,\\\"rootAdmissionReference\\\":null,\\\"sourceReviewReference\\\":null,\\\"peerJoinReference\\\":null,\\\"owner\\\":\\\"/root/apple_notes_sync\\\",\\\"phase\\\":\\\"p69-carrier-existing-preview-continuation-01\\\",\\\"exclusiveNativeGUI\\\":false,\\\"directProvider\\\":true,\\\"GCPWrites\\\":false,\\\"automaticRetry\\\":false,\\\"automaticSuccessor\\\":false,\\\"maximumOpen\\\":1,\\\"maximumAddShortcut\\\":1,\\\"maximumWorkflowRun\\\":0,\\\"NotesCalls\\\":0,\\\"NotebookActions\\\":0,\\\"maximumCopy\\\":0,\\\"maximumView\\\":0,\\\"planSHA256\\\":\\\"0097ed1407c2d4be4f92278c8f2626fa23497f028f6d5e7ab890df4046a9cc9e\\\",\\\"signedSHA256\\\":\\\"c1435752259ccf2f7e5c55601ef8a75d0c0a70d99e4e5af6ddc601226df20003\\\",\\\"name\\\":\\\"Notebook QA 283615b0 F-RICH WebArchive bytes v1\\\",\\\"actionCount\\\":41,\\\"callerContract\\\":{\\\"provider\\\":\\\"Authorized direct Mac1 root Python provider; original no-H Aqua501 child calls\\\",\\\"prefix\\\":[\\\"/bin/launchctl\\\",\\\"asuser\\\",\\\"501\\\",\\\"/usr/bin/sudo\\\",\\\"-n\\\",\\\"-u\\\",\\\"m1\\\"],\\\"rootPythonPath\\\":\\\"/usr/bin/python3\\\",\\\"userUID\\\":501,\\\"userName\\\":\\\"m1\\\",\\\"bootstrap\\\":\\\"Aqua\\\",\\\"homeOverride\\\":false,\\\"AXTrust\\\":\\\"AXIsProcessTrusted() only, no prompt\\\",\\\"operatorUID\\\":0},\\\"peerScopes\\\":[],\\\"peerFutureNewDiskBytes\\\":536870912,\\\"peerFutureRAMBytes\\\":536870912,\\\"createdAtUTC\\\":\\\"2026-12-12T20:10:59.239+00:00\\\",\\\"startByUTC\\\":\\\"2026-12-12T20:11:09.239+00:00\\\",\\\"operationDeadlineUTC\\\":\\\"2026-12-12T20:11:39.239+00:00\\\",\\\"absoluteDeadlineUTC\\\":\\\"2026-12-12T20:11:59.239+00:00\\\",\\\"existingPreviewRootAcceptanceReference\\\":null}\")",
+    "temporaryAdmittedExpiredByteCounts": {
+      "sourceBytes": 124111,
+      "rootPythonCodeBytes": 128344,
+      "shellCommandBytes": 128422
+    },
+    "runtime": false
+  },
+  "actualPredecessorShape": {
+    "providerSHA256": "b0eb1b79c1f5545528d31fef20fa932655ccea5d12eb79e48b0a6e971cc64688",
+    "accepted": true,
+    "readOnlyCurrentObservationOnly": true
+  },
+  "remainingRuntimeRequirements": [
+    "Separate exact inert upload/read authority and actual readback, no prior e573 substitution",
+    "Fresh Root/Main compatible phase and all original live producer/resource/identity/source guards",
+    "Original fresh capture, protection postflight and natural observe/physical return",
+    "Genuine visual review, original same-AD Add with at least18s active time, one Add and 41-action UUID/catalog match",
+    "Original post-Add preservation and independent/aggregate/provider return"
+  ],
+  "newCallsMade": 0
+}

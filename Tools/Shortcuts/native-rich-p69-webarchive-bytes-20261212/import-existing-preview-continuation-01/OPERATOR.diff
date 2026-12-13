@@ -1,0 +1,31 @@
+--- a/IMPORT.template.py
++++ b/IMPORT.template.py
+@@ -227,18 +227,18 @@
+  old_before=old_shortcuts();save(MODE+"-OLD-SHORTCUTS-BEFORE.json",old_before)
+  if MODE=="observe":
+   assert native()==[],{"exactNewName":NAME}
++  expected=PLAN["existingPreview"]
++  assert sha(Path(PLAN["identityModulePath"]))==PLAN["identityModuleSHA256"]
++  import importlib.util
++  spec=importlib.util.spec_from_file_location("existing_preview_identity",PLAN["identityModulePath"]);ident=importlib.util.module_from_spec(spec);spec.loader.exec_module(ident)
++  current=ident.process_identity(expected["pid"])
++  assert current and all(current[k]==expected[k] for k in ("pid","pgid","birth")),{"existingPreviewIdentity":current}
++  process_identity(expected["pid"])
+   state=cg();assert state["qaAppCount"]==0
++  candidates=[w for w in state["windows"] if w["number"]==expected["number"] and w["pid"]==expected["pid"] and w["bounds"]==expected["bounds"] and w["owner"]=="Shortcuts" and w["onScreen"] and w["layer"]==0]
++  assert len(candidates)==1,{"exactExistingPreviewMatches":len(candidates)}
+-  oldnums={w["number"] for w in state["windows"]}
+-  save("OPEN-INTENT.json",{"atUTC":now(),"signedSHA256":SIGNED,"path":str(Q/PLAN["signedFilename"]),"maximumOpen":1,"nativeRun":False})
+-  result["openDispatchAttempts"]=1
+-  call(PRE+['/usr/bin/open','-a','/System/Applications/Shortcuts.app',str(Q/PLAN["signedFilename"])],4)
+-  candidates=[]
+-  for _ in range(8):
+-   state=cg();candidates=[w for w in state["windows"] if w["owner"]=="Shortcuts" and w["onScreen"] and w["number"] not in oldnums and w["layer"]==0]
+-   if candidates:break
+-   time.sleep(min(.15,max(0,left()-2)))
+-  assert len(candidates)==1,{"newImportWindows":candidates}
+   w=candidates[0];process_identity(w["pid"]);exact_window(w);local_end=time.monotonic()+8
++  save("EXISTING-PREVIEW-IDENTITY.json",{"atUTC":now(),"identity":current,"window":w,"predecessorResultSHA256":PLAN["existingPreview"]["resultSHA256"],"Open":0})
+   with NativeAX(axleft) as ax:
+    app,win=target(ax,w);rows,nodes=scan(ax,win);ts=texts(rows)
+    adds=[r for r in rows if r["role"]=="AXButton" and "Add Shortcut" in [r.get("title"),r.get("description"),r.get("value")]]
