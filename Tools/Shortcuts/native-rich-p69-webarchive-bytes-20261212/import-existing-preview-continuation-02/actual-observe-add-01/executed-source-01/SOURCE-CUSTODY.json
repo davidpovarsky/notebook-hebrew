@@ -1,0 +1,53 @@
+{
+  "schema": "NotebookP69Continuation02ExecutedSourceCustody.v1",
+  "sourceCommit": "6146e63a5eaee1214b0a36ab55fa2999e4b6e2f9",
+  "principalCommit": "8c5ae9eadd302e3bbe34f37e5cf82f7f4b940b70",
+  "observeProvider": "job_cf2c2347ccc6",
+  "AddProvider": "job_a722e18f8602",
+  "files": {
+    "OBSERVE.executed.py": {
+      "bytes": 124797,
+      "sha256": "35fb197f292c03d42d26cae570d74daa2e0a91f6d866147555940e461085ea6a"
+    },
+    "OBSERVE.bootstrap.py": {
+      "bytes": 11986,
+      "sha256": "46a28b9ab32829324832b43d4c859fb4f38b419a080b70c3e1925a6d38e79045"
+    },
+    "OBSERVE.command.txt": {
+      "bytes": 12392,
+      "sha256": "a27c28fb6635ec6f791e139a08b88f18f395e4b055388f522373ed7ffda8194e"
+    },
+    "ADD.executed.py": {
+      "bytes": 77895,
+      "sha256": "51ea5c8bda6bec039e5630a26653e8628aa49d89575d7bafb8cf8d1be1c40a8a"
+    },
+    "ADD.bootstrap.py": {
+      "bytes": 96532,
+      "sha256": "b53becd9792c7a9304508a3795f358eb4a1dfa9bc79205fdacac7cf9769f633d"
+    },
+    "ADD.command.txt": {
+      "bytes": 96610,
+      "sha256": "41733f1117ab24fd9f75d6c1288c2890bc6d4536b354db99425d3ed68981fd64"
+    },
+    "VISUAL-REVIEW.full.json": {
+      "bytes": 24897,
+      "sha256": "edec280189e0ea95119b226d5cd24fcf9d2d7b94787b79d4bfc0fe38cdd081c8"
+    }
+  },
+  "reconstruction": {
+    "observe": "Exact original expired123987-byte payload; replace only its unique AD=json.loads line with the actual admission. Require exact recorded actual bytes/hash.",
+    "add": "Exact original outer template; fill its five original PLAN/AD/PAYLOAD/MODE/REVIEW lines using actual held objects and empty Add payload. Require exact recorded source/bootstrap/command bytes/hash.",
+    "dataOnly": true,
+    "originalNativeSourceUnchanged": true,
+    "actualADReadFromPrincipal": true,
+    "actualVisualReviewOnly": true,
+    "noExecutionOfPreservedSource": true
+  },
+  "consumedKeys": {
+    "observe": "notebook-p69-existing-preview-continuation02-observe-01",
+    "add": "notebook-p69-existing-preview-continuation02-add-01"
+  },
+  "RootAcceptedReturnReference": "msg-46bdfe07a6a940239c790b47b27c2dd7",
+  "RunAuthorized": false,
+  "MacCallsDuringPublication": 0
+}
