@@ -1,0 +1,121 @@
+{
+  "schema": "NotebookP69CarrierActualImportBindingDeltaProof.v1",
+  "original": {
+    "commit": "9a045d8d4a12a0bad618790fce4574d00ad0c3a9",
+    "PLAN": {
+      "bytes": 16824,
+      "sha256": "a998e7aea0605631605fb7fd032e9a93555955808edd4365a7b90f49c11727d0",
+      "gitBlob": "93d5034d08d46fbef53990675fad2c804a7f5b5b"
+    },
+    "binder": {
+      "bytes": 15543,
+      "sha256": "29863bbe534bbe711013eaa7e29f0e94dfd97525634dffefec79e926dd7051fa",
+      "gitBlob": "1e482fbb90705efb08a15b4747f379e929c24552"
+    }
+  },
+  "changed": {
+    "PLAN": {
+      "bytes": 16864,
+      "sha256": "bbb09b8d850ef41821e19fcd382245c7e451c137111e2ff69c99cdf76cde4594"
+    },
+    "binder": {
+      "bytes": 15543,
+      "sha256": "9007b2d978f155be3c5d78a0f1685e6a44a4c60373bc974d857a2d7acab65e39"
+    }
+  },
+  "topLevelPLANChanges": [
+    {
+      "path": "/expectedImportControlRoot",
+      "before": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-control-02",
+      "after": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-existing-control-02"
+    },
+    {
+      "path": "/expectedImportEvidenceRoot",
+      "before": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-02",
+      "after": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-existing-02"
+    },
+    {
+      "path": "/expectedImportSourceCandidate",
+      "before": {
+        "commit": "5dca97b25185daf50087560c151b0a92433e3316",
+        "planSHA256": "1ac6b6b81be8257d44de1a7c734df2a230df4c3df4a30376ffc0c01cfe264c91",
+        "phase": "p69-carrier-import-02",
+        "actualSuccess": false
+      },
+      "after": {
+        "commit": "6146e63a5eaee1214b0a36ab55fa2999e4b6e2f9",
+        "planSHA256": "e8abeddbe7c85fb7348f113a71c79774eba2d9b190c6c057720cb7914512ca3a",
+        "phase": "p69-carrier-existing-preview-continuation-02",
+        "actualSuccess": true
+      },
+      "meaning": "Import-controller provenance only; zero executable references; genuine actual success accepted under 8c5/a722."
+    }
+  ],
+  "binderChanges": [
+    {
+      "meaning": "Sole fixed PLAN raw SHA256 pin",
+      "before": "a998e7aea0605631605fb7fd032e9a93555955808edd4365a7b90f49c11727d0",
+      "after": "bbb09b8d850ef41821e19fcd382245c7e451c137111e2ff69c99cdf76cde4594"
+    }
+  ],
+  "exactInverse": {
+    "PLAN": "a998e7aea0605631605fb7fd032e9a93555955808edd4365a7b90f49c11727d0",
+    "binder": "29863bbe534bbe711013eaa7e29f0e94dfd97525634dffefec79e926dd7051fa",
+    "rawBytesRecovered": true
+  },
+  "patches": {
+    "forward": {
+      "bytes": 1967,
+      "sha256": "87f24efc0b5e2f5f785e08b972e76d9f387b4134800ef86e9d4b58d8cc7f7d6f"
+    },
+    "inverse": {
+      "bytes": 1967,
+      "sha256": "a5c5bff7af29a7e37393b984ca8faae5be507cd47d506f6ea90f263f62978fd5"
+    }
+  },
+  "unchangedInputs": {
+    "CONTROL-BUNDLE.json": {
+      "bytes": 117761,
+      "sha256": "000dad22b4a30aa3366b1c45e5038d77db6c14b84212fc8eee6058adf74d9e81",
+      "gitBlob": "a550f03d323c4f9ab927f5a2d43c5215aa5ed921"
+    },
+    "PRELOAD-READER.py": {
+      "bytes": 2296,
+      "sha256": "e3204c9d247ec9836012afe1ee864e65ab873172194425bfc72ff75f1f58b3d4",
+      "gitBlob": "43bce22ce3c83bef1574761a75d40e28f689bb8f"
+    },
+    "DIRECT-SUPERVISOR.template.py": {
+      "bytes": 16004,
+      "sha256": "498f00e46ffb499eb53d4ce2651f9f5791fc090cf5b8745a53dbe2ebe393cc73",
+      "gitBlob": "32c5c9ae56ddff651efc7b0fb6d0ac274a5c52fd"
+    },
+    "ADMISSION.run.example.json": {
+      "bytes": 1213,
+      "sha256": "245fdc0d8d69cb40003a9c06cf37d53c24970b0a3431c99f411986687d7a2eac",
+      "gitBlob": "f741a151f54e585a52f8de08e60c8c093490b1f8"
+    }
+  },
+  "guards": {
+    "original110": true,
+    "pre20Native60Post30": true,
+    "physicalReserve10InsidePost30": true,
+    "RAM256MiB": true,
+    "NEW8MiB": true,
+    "maximumOutput2MiB": true,
+    "RunNamespaceUnchanged": true,
+    "UUIDName41SignatureProtectionRequired": true,
+    "exactFourActualPathsStillEnforced": true,
+    "actualImportAllNull": true,
+    "preparedAuthorityFalseNull": true,
+    "stageActualStillNull": true,
+    "automaticRetryFalse": true,
+    "automaticSuccessorFalse": true
+  },
+  "operations": {
+    "nativeTests": 0,
+    "MacCalls": 0,
+    "stageCalls": 0,
+    "RunADMinted": false,
+    "RootSourceAuthority": "Root instruction: only two expected-import roots plus dependent pins; align actual-import-controller documentary object as third top-level metadata change."
+  }
+}

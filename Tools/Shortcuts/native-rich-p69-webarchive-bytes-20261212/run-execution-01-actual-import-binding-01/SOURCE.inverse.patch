@@ -1,0 +1,32 @@
+--- a/PLAN.prepared.json
++++ b/PLAN.prepared.json
+@@ -369,12 +369,12 @@
+   "actualStageVerification": null,
+   "uploadRuntimeAuthority": null,
+   "latestImportDispositionCommit": "dd81faba51a451dee90a6aff1d460e691f134e55",
+-  "expectedImportControlRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-existing-control-02",
++  "expectedImportControlRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-control-02",
+-  "expectedImportEvidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-existing-02",
++  "expectedImportEvidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-02",
+   "expectedImportSourceCandidate": {
+-    "commit": "6146e63a5eaee1214b0a36ab55fa2999e4b6e2f9",
++    "commit": "5dca97b25185daf50087560c151b0a92433e3316",
+-    "planSHA256": "e8abeddbe7c85fb7348f113a71c79774eba2d9b190c6c057720cb7914512ca3a",
++    "planSHA256": "1ac6b6b81be8257d44de1a7c734df2a230df4c3df4a30376ffc0c01cfe264c91",
+-    "phase": "p69-carrier-existing-preview-continuation-02",
++    "phase": "p69-carrier-import-02",
+-    "actualSuccess": true
++    "actualSuccess": false
+   }
+ }
+--- a/DIRECT-DISPATCH.js
++++ b/DIRECT-DISPATCH.js
+@@ -26,7 +26,7 @@
+ 
+ function carrierInputs(files) {
+  const fixed={
+-  "PLAN.prepared.json": "bbb09b8d850ef41821e19fcd382245c7e451c137111e2ff69c99cdf76cde4594",
++  "PLAN.prepared.json": "a998e7aea0605631605fb7fd032e9a93555955808edd4365a7b90f49c11727d0",
+   "CONTROL-BUNDLE.json": "000dad22b4a30aa3366b1c45e5038d77db6c14b84212fc8eee6058adf74d9e81",
+   "PRELOAD-READER.py": "e3204c9d247ec9836012afe1ee864e65ab873172194425bfc72ff75f1f58b3d4",
+   "DIRECT-SUPERVISOR.template.py": "498f00e46ffb499eb53d4ce2651f9f5791fc090cf5b8745a53dbe2ebe393cc73"

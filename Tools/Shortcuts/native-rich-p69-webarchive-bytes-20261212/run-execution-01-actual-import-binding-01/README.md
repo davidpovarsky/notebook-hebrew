@@ -1,0 +1,13 @@
+# Carrier run: exact successful-import path binding
+
+This packet changes only the two expected-import roots and the documentary expectedImportSourceCandidate object in the original 9a PLAN, plus the binder's dependent PLAN hash. The runtime Run control/evidence namespace is unchanged.
+
+The actual successful import is continuation02 at commit 6146e63a5eaee1214b0a36ab55fa2999e4b6e2f9, phase p69-carrier-existing-preview-continuation-02, raw PLAN e8abeddbe7c85fb7348f113a71c79774eba2d9b190c6c057720cb7914512ca3a. Accepted actual custody is 8c5ae9eadd302e3bbe34f37e5cf82f7f4b940b70; provider job_a722e18f8602 imported 4F61A0F3-0744-4D23-A1E5-B483546D9FD3, exact name and 41 actions. This is import identity/protection custody, not native graph, Notes export, Notebook or carrier-Run acceptance. The old expectedImportSourceCandidate described the earlier import-controller candidate, not signed-carrier provenance; it is now documentary actual-controller provenance. Other historical disposition fields remain unchanged history.
+
+Load the four strings and separate binder exactly as INPUTS.json specifies. Three strings and the false AD example are inherited byte-exact from 9a. The bundle remains 117,761 B / 000dad22, reader e3204c9d and outer 498f00e4. The caller supplies genuine actualImport evidence later; prepared actualImport, UUID, Root runtime authority and stage fields stay null/false. All four exact actual paths remain enforced by the original binder code.
+
+No stage has run. A future authorized stage uses prepareP69CarrierUpload(files), exactly one overwrite=false upload to the original bundle-hash target, followed by bindP69CarrierPreloadVerification(files, actualReturnedPath, literalUploadReceipt). Its childless readback provider is background=true/timeout=60. The upload API has no stated timeout; no combined upload/read wallclock is asserted. The readback must bind this final PLAN hash; old-plan readback cannot substitute. No payload is executed by preparation.
+
+Run remains separately unadmitted: 110 seconds total (20 + 60 + 30), 256 MiB RAM, 8 MiB NEW and 2 MiB carrier; the 10-second physical reserve stays inside the 30-second closure allowance. Existing source/signature/UUID/catalog/protection/peer/OS/identity/one-use predicates and unchanged native/physical/outer bytes remain. No new acceptance gate, deadline extension, retry or successor is introduced. The original 9a and consumed import receipts remain immutable.
+
+SOURCE.forward.patch and SOURCE.inverse.patch cover the exact byte delta. SOURCE-PROOF.json records full hashes and raw inverse recovery. Preparation performs no Mac operation or native test.
