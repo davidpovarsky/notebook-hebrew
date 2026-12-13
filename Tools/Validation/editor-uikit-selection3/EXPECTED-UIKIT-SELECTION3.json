@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "sourceSHA": "df5fdbae15ae625c54a4e2a2c3e42edab298e666",
+  "count": 3,
+  "target": "NotebookEditorSDKNativeTests",
+  "fixtures": [
+    {
+      "class": "EditorSDKUIKitHostIdentityTests",
+      "path": "source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+      "sha256": "03ed2cfb28e41f89d38251b2f9f396e4a0d5dd38643e15921cf7f1dfe2e29afc",
+      "selectedMethods": [
+        "testUIKitTableSelectionPreservesNativeWritingDirection",
+        "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+        "testUIKitTableSelectionTracksWrappedNativeLines"
+      ],
+      "allDeclaredMethods": [
+        "testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+        "testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+        "testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+        "testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping",
+        "testSamePositionReplacementMountsNewOriginalUIKitEditor",
+        "testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo",
+        "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+        "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+        "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft",
+        "testUIKitTableCaretUsesRequestedPositionWithoutChangingSelection",
+        "testUIKitTableCaretKeepsGridGeometryWhileTextIsSelected",
+        "testUIKitTableArrowsEnterTheVisibleRichCellEdge",
+        "testUIKitTableSelectionPreservesNativeWritingDirection",
+        "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+        "testUIKitTableSelectionTracksWrappedNativeLines"
+      ]
+    }
+  ],
+  "caseIdentifiers": [
+    "EditorSDKUIKitHostIdentityTests/testUIKitTableSelectionPreservesNativeWritingDirection",
+    "EditorSDKUIKitHostIdentityTests/testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+    "EditorSDKUIKitHostIdentityTests/testUIKitTableSelectionTracksWrappedNativeLines"
+  ],
+  "invocations": [
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitTableSelectionPreservesNativeWritingDirection",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitTableSelectionTracksWrappedNativeLines"
+  ],
+  "preservedFixtures": [
+    {
+      "path": "source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadUITests.swift",
+      "sha256": "2e95a8d8be17e440440c8d05bc0a97596d2ace05aaecf6a8375061a600130783",
+      "selected": false
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/RichTableLayoutTests.swift",
+      "sha256": "439fde94525346d8488c856c70b864b60f9881cc67244dabdf7b2f4d9ef701d1",
+      "selected": false
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/FileOpenerTests.swift",
+      "sha256": "21d8bcf9848280037aad8f5ef6c8ac3b465ef44f45354c89e6a933da4cf5e6aa",
+      "selected": false
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/RichTextDirectionTests.swift",
+      "sha256": "24e382ef8e3d2fb4020ab985b3aa82a2e9b43647bfa8a5ed83884f07731e07eb",
+      "selected": false
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/FolderAccessTests.swift",
+      "sha256": "c3f7c0cc9f0a53e007c4e3afe7705af2d4b2439934e5f72fe4cc32f1042a5b12",
+      "selected": false
+    }
+  ],
+  "preservedOriginalHostFixture": {
+    "path": "source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+    "startMarker": "\n    private func assertNativeTableCaret",
+    "endMarker": "\n}\n\n\n@MainActor\nprivate final class SDKUIKitWeakContentProbe",
+    "addedImport": "import NotesRichImport\n",
+    "insertedSectionSHA256": "cb09e61923347b807b385f9468452475931d1d3b527bbe77c552e586fe6f761f",
+    "originalSHA256": "f92e943c98b0448b3333d5aea4d089ea056f7999d6812209ba1c265910594df1",
+    "originalDeclaredMethods": [
+      "testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+      "testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+      "testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+      "testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping",
+      "testSamePositionReplacementMountsNewOriginalUIKitEditor",
+      "testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo",
+      "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+      "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+      "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft"
+    ]
+  },
+  "acceptedCohortsNotInvoked": [
+    "UIKitTable3",
+    "FileOpener2",
+    "reloadXCUI3",
+    "serializedUIKit3",
+    "RichTableLayoutMac4",
+    "Kit141",
+    "RichTextDirection3",
+    "FolderAccess2"
+  ],
+  "nativeStatus": "NOT_RUN",
+  "separateFrozenCohortsNotInvoked": [
+    {
+      "name": "Caret3-bidi",
+      "sourceSHA": "df604230ac3c15e2ffcc1f65206211b4702bd241",
+      "runID": 49145564343
+    }
+  ],
+  "regressionReason": "All three original selection oracle cases actually failed; additive read-only geometry diagnostics preserve every assertion and tolerance to distinguish endpoint envelopes from glyph highlights.",
+  "preservedCurrentCaretSection": {
+    "parent": "df604230ac3c15e2ffcc1f65206211b4702bd241",
+    "sha256": "f8004026427077a9ad44145cbca156bf17e26099428689c474045ca0c2d20de6",
+    "selected": false
+  },
+  "previousFailedNativeCohort": {
+    "source": "20df503b2fddeda67655e65321ea084c8ef31533",
+    "runID": 49144533828,
+    "proof": "e4664fb9627cba4b01b4a7e0ca337c1f9c40500d",
+    "starts": 3,
+    "passes": 0,
+    "failed": 3
+  }
+}
