@@ -1,0 +1,157 @@
+{
+  "at": "2026-12-13T21:44:14.661037+00:00",
+  "steps": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "6c85b452857249e8438d9ab54a0826ea478dfc9c\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "6ef1923475ccd20f2ced15ebcd262b20e701d11a^"
+      ],
+      "exit": 0,
+      "stdout": "6c85b452857249e8438d9ab54a0826ea478dfc9c\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "b533771df231b81d624708a005833854b558101c^"
+      ],
+      "exit": 0,
+      "stdout": "6ef1923475ccd20f2ced15ebcd262b20e701d11a\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "cherry-pick",
+        "-x",
+        "6ef1923475ccd20f2ced15ebcd262b20e701d11a"
+      ],
+      "exit": 0,
+      "stdout": "[feat/notebook-pro01-gilad-v3-20261213 4826348b] fix(editor): scope pending UIKit scroll restoration to its request\n Date: Sun Dec 13 21:29:33 2026 +0000\n 5 files changed, 230 insertions(+), 2 deletions(-)\n create mode 100644 Documentation/Validation/UIKit-ScrollRestoration-20261213/PARSE-ONLY.json\n create mode 100644 Documentation/Validation/UIKit-ScrollRestoration-20261213/README.md\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "4826348b361be2a9107be6a2d5651fe058495829\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "cherry-pick",
+        "-x",
+        "b533771df231b81d624708a005833854b558101c"
+      ],
+      "exit": 0,
+      "stdout": "[feat/notebook-pro01-gilad-v3-20261213 a29bcaca] test(editor): require the newer scroll restoration full lifetime\n Date: Sun Dec 13 21:33:04 2026 +0000\n 3 files changed, 35 insertions(+)\n create mode 100644 Documentation/Validation/UIKit-ScrollRestoration-20261213/PARSE-FIXTURE-02.json\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "a29bcacad6fdfca0b9e7663582b020488b788d51\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "gh",
+        "api",
+        "repos/davidpovarsky/hanlin-ai/actions/runs/49166752302"
+      ],
+      "exit": 0,
+      "stdout": "ers_url\":\"https://api.github.com/users/davidpovarsky/followers\",\"following_url\":\"https://api.github.com/users/davidpovarsky/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/davidpovarsky/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/davidpovarsky/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/davidpovarsky/subscriptions\",\"organizations_url\":\"https://api.github.com/users/davidpovarsky/orgs\",\"repos_url\":\"https://api.github.com/users/davidpovarsky/repos\",\"events_url\":\"https://api.github.com/users/davidpovarsky/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/davidpovarsky/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"html_url\":\"https://github.com/davidpovarsky/hanlin-ai\",\"description\":\"A SwiftUI-based Chat App for LLMs on iOS\",\"fork\":true,\"url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai\",\"forks_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/forks\",\"keys_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/keys{/key_id}\",\"collaborators_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/collaborators{/collaborator}\",\"teams_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/teams\",\"hooks_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/hooks\",\"issue_events_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/events{/number}\",\"events_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/events\",\"assignees_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/assignees{/user}\",\"branches_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/branches{/branch}\",\"tags_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/tags\",\"blobs_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/blobs{/sha}\",\"git_tags_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/tags{/sha}\",\"git_refs_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs{/sha}\",\"trees_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees{/sha}\",\"statuses_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/statuses/{sha}\",\"languages_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/languages\",\"stargazers_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/stargazers\",\"contributors_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/contributors\",\"subscribers_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/subscribers\",\"subscription_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/subscription\",\"commits_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/commits{/sha}\",\"git_commits_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits{/sha}\",\"comments_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/comments{/number}\",\"issue_comment_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/issues/comments{/number}\",\"contents_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/contents/{+path}\",\"compare_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/compare/{base}...{head}\",\"merges_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/merges\",\"archive_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/{archive_format}{/ref}\",\"downloads_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/downloads\",\"issues_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/issues{/number}\",\"pulls_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/pulls{/number}\",\"milestones_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/milestones{/number}\",\"notifications_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/notifications{?since,all,participating}\",\"labels_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/labels{/name}\",\"releases_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/releases{/id}\",\"deployments_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/deployments\"}}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "gh",
+        "api",
+        "repos/davidpovarsky/hanlin-ai/actions/runs/49166752302/jobs?per_page=100"
+      ],
+      "exit": 0,
+      "stdout": "pos/davidpovarsky/hanlin-ai/check-runs/151248166916\",\"labels\":[\"xcode-27\"],\"runner_id\":1000033881,\"runner_name\":\"GitHub Actions 1000033881\",\"runner_group_id\":0,\"runner_group_name\":\"GitHub Actions\"},{\"id\":151248168323,\"run_id\":49166752302,\"workflow_name\":\"Build iOS 26 Unsigned IPA\",\"head_branch\":\"fix/notebook-hanlin-mcp-lifecycle-daniel-20261213\",\"run_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/49166752302\",\"run_attempt\":1,\"node_id\":\"CR_kwDOTTRem88AAAAjNxflgw\",\"head_sha\":\"245f16939b7eb95d1094e61eafdbcca6f7c01689\",\"url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/jobs/151248168323\",\"html_url\":\"https://github.com/davidpovarsky/hanlin-ai/actions/runs/49166752302/job/151248168323\",\"status\":\"completed\",\"conclusion\":\"skipped\",\"created_at\":\"2026-12-13T21:33:52Z\",\"started_at\":\"2026-12-13T21:33:52Z\",\"completed_at\":\"2026-12-13T21:33:52Z\",\"name\":\"Run split RuntimeCore bundle pipeline\",\"steps\":[],\"check_run_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/check-runs/151248168323\",\"labels\":[],\"runner_id\":null,\"runner_name\":null,\"runner_group_id\":null,\"runner_group_name\":null},{\"id\":151248168506,\"run_id\":49166752302,\"workflow_name\":\"Build iOS 26 Unsigned IPA\",\"head_branch\":\"fix/notebook-hanlin-mcp-lifecycle-daniel-20261213\",\"run_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/49166752302\",\"run_attempt\":1,\"node_id\":\"CR_kwDOTTRem88AAAAjNxfmOg\",\"head_sha\":\"245f16939b7eb95d1094e61eafdbcca6f7c01689\",\"url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/jobs/151248168506\",\"html_url\":\"https://github.com/davidpovarsky/hanlin-ai/actions/runs/49166752302/job/151248168506\",\"status\":\"completed\",\"conclusion\":\"skipped\",\"created_at\":\"2026-12-13T21:33:52Z\",\"started_at\":\"2026-12-13T21:33:52Z\",\"completed_at\":\"2026-12-13T21:33:52Z\",\"name\":\"Validate baseline, contracts, tests, and iOS compilation\",\"steps\":[],\"check_run_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/check-runs/151248168506\",\"labels\":[\"xcode-27\"],\"runner_id\":null,\"runner_name\":null,\"runner_group_id\":null,\"runner_group_name\":null},{\"id\":151248169108,\"run_id\":49166752302,\"workflow_name\":\"Build iOS 26 Unsigned IPA\",\"head_branch\":\"fix/notebook-hanlin-mcp-lifecycle-daniel-20261213\",\"run_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/49166752302\",\"run_attempt\":1,\"node_id\":\"CR_kwDOTTRem88AAAAjNxfolA\",\"head_sha\":\"245f16939b7eb95d1094e61eafdbcca6f7c01689\",\"url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/jobs/151248169108\",\"html_url\":\"https://github.com/davidpovarsky/hanlin-ai/actions/runs/49166752302/job/151248169108\",\"status\":\"completed\",\"conclusion\":\"skipped\",\"created_at\":\"2026-12-13T21:33:52Z\",\"started_at\":\"2026-12-13T21:33:52Z\",\"completed_at\":\"2026-12-13T21:33:52Z\",\"name\":\"Launch full app on iPad Simulator\",\"steps\":[],\"check_run_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/check-runs/151248169108\",\"labels\":[\"xcode-27\"],\"runner_id\":null,\"runner_name\":null,\"runner_group_id\":null,\"runner_group_name\":null},{\"id\":151248169408,\"run_id\":49166752302,\"workflow_name\":\"Build iOS 26 Unsigned IPA\",\"head_branch\":\"fix/notebook-hanlin-mcp-lifecycle-daniel-20261213\",\"run_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/49166752302\",\"run_attempt\":1,\"node_id\":\"CR_kwDOTTRem88AAAAjNxfpwA\",\"head_sha\":\"245f16939b7eb95d1094e61eafdbcca6f7c01689\",\"url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/jobs/151248169408\",\"html_url\":\"https://github.com/davidpovarsky/hanlin-ai/actions/runs/49166752302/job/151248169408\",\"status\":\"completed\",\"conclusion\":\"skipped\",\"created_at\":\"2026-12-13T21:33:53Z\",\"started_at\":\"2026-12-13T21:33:53Z\",\"completed_at\":\"2026-12-13T21:33:52Z\",\"name\":\"Verify provider conformance test summary\",\"steps\":[],\"check_run_url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/check-runs/151248169408\",\"labels\":[\"ubuntu-latest\"],\"runner_id\":null,\"runner_name\":null,\"runner_group_id\":null,\"runner_group_name\":null}]}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "add",
+        "Verification/NotebookPRO01GiladV3"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "The following paths and/or pathspecs matched paths that exist\noutside of your sparse-checkout definition, so will not be\nupdated in the index:\nVerification/NotebookPRO01GiladV3/Checkpoint-2145-Scroll-SDK-AppHost.md\nVerification/NotebookPRO01GiladV3/SCROLL3-SOURCE-CONTROL-ROOT-REVIEW-2142.json\nVerification/NotebookPRO01GiladV3/SDK245f-DISPATCH-ENTRY.json\nVerification/NotebookPRO01GiladV3/SDK245f-DISPATCH-RESULT.json\nVerification/NotebookPRO01GiladV3/SDK245f-ROOT-QUALIFICATION.json\nVerification/NotebookPRO01GiladV3/SDK245f-ROOT-RESULT.json\nVerification/NotebookPRO01GiladV3/SDK245f-WATCHER-01-ENTRY.json\nhint: If you intend to update such entries, try one of the following:\nhint: * Use the --sparse option.\nhint: * Disable or modify the sparsity rules.\nhint: Disable this message with \"git config advice.updateSparsePath false\"\n"
+    }
+  ],
+  "status": "STOPPED_FOR_READBACK",
+  "productCommit": "4826348b361be2a9107be6a2d5651fe058495829",
+  "fixtureCommit": "a29bcacad6fdfca0b9e7663582b020488b788d51",
+  "sdkCurrent": {
+    "id": 49166752302,
+    "head_sha": "245f16939b7eb95d1094e61eafdbcca6f7c01689",
+    "status": "in_progress",
+    "conclusion": null,
+    "updated_at": "2026-12-13T21:33:55Z",
+    "html_url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/49166752302"
+  },
+  "sdkBuild": [
+    {
+      "id": 151248166916,
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        {
+          "name": "Prepare resolved original MiniApp native dependencies",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 10,
+          "started_at": "2026-12-13T21:35:45Z",
+          "completed_at": null
+        }
+      ]
+    }
+  ],
+  "error": "RuntimeError('[\\'git\\', \\'add\\', \\'Verification/NotebookPRO01GiladV3\\']: The following paths and/or pathspecs matched paths that exist\\noutside of your sparse-checkout definition, so will not be\\nupdated in the index:\\nVerification/NotebookPRO01GiladV3/Checkpoint-2145-Scroll-SDK-AppHost.md\\nVerification/NotebookPRO01GiladV3/SCROLL3-SOURCE-CONTROL-ROOT-REVIEW-2142.json\\nVerification/NotebookPRO01GiladV3/SDK245f-DISPATCH-ENTRY.json\\nVerification/NotebookPRO01GiladV3/SDK245f-DISPATCH-RESULT.json\\nVerification/NotebookPRO01GiladV3/SDK245f-ROOT-QUALIFICATION.json\\nVerification/NotebookPRO01GiladV3/SDK245f-ROOT-RESULT.json\\nVerification/NotebookPRO01GiladV3/SDK245f-WATCHER-01-ENTRY.json\\nhint: If you intend to update such entries, try one of the following:\\nhint: * Use the --sparse option.\\nhint: * Disable or modify the sparsity rules.\\nhint: Disable this message with \"git config advice.updateSparsePath false\"\\n')",
+  "traceback": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d475157d27744ef6a9a504337ec122b5/script.py\", line 67, in <module>\n    command([\"git\",\"add\",\"Verification/NotebookPRO01GiladV3\"])\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d475157d27744ef6a9a504337ec122b5/script.py\", line 10, in command\n    if r.returncode:raise RuntimeError(str(args)+\": \"+r.stderr.decode())\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: ['git', 'add', 'Verification/NotebookPRO01GiladV3']: The following paths and/or pathspecs matched paths that exist\noutside of your sparse-checkout definition, so will not be\nupdated in the index:\nVerification/NotebookPRO01GiladV3/Checkpoint-2145-Scroll-SDK-AppHost.md\nVerification/NotebookPRO01GiladV3/SCROLL3-SOURCE-CONTROL-ROOT-REVIEW-2142.json\nVerification/NotebookPRO01GiladV3/SDK245f-DISPATCH-ENTRY.json\nVerification/NotebookPRO01GiladV3/SDK245f-DISPATCH-RESULT.json\nVerification/NotebookPRO01GiladV3/SDK245f-ROOT-QUALIFICATION.json\nVerification/NotebookPRO01GiladV3/SDK245f-ROOT-RESULT.json\nVerification/NotebookPRO01GiladV3/SDK245f-WATCHER-01-ENTRY.json\nhint: If you intend to update such entries, try one of the following:\nhint: * Use the --sparse option.\nhint: * Disable or modify the sparsity rules.\nhint: Disable this message with \"git config advice.updateSparsePath false\"\n\n"
+}
