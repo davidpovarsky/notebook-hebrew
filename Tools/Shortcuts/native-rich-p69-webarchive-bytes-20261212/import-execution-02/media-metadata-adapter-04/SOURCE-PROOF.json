@@ -1,0 +1,189 @@
+{
+  "schema": "NotebookP69StructuredMediaAdapterSourceProof.v1",
+  "sourceOnly": true,
+  "hostExecution": false,
+  "mediaToolInvoked": false,
+  "imageEmitted": false,
+  "visualReviewPerformed": false,
+  "PythonExecution": false,
+  "runtimeAuthority": null,
+  "baseline": {
+    "commit": "d73528bdc028f74bf0797e68de402d97e0a252db",
+    "path": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-02/instrumented-transport-03/OBSERVE-TO-IMAGE.js",
+    "bytes": 12300,
+    "sha256": "8fee6538ac92f809b322afc7ad6c9074011df114a8a2fb6d6379ab5d8881665e"
+  },
+  "corrected": {
+    "path": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-02/media-metadata-adapter-04/OBSERVE-TO-IMAGE.js",
+    "bytes": 12856,
+    "sha256": "7dcdd7e9bce9b4508da64e8f2c57cb5aaa7e46896354c1deaaf643a0db5e38eb"
+  },
+  "delta": {
+    "insertedLines": 7,
+    "deletedLines": 0,
+    "onlyMetadataSelectionChanges": true,
+    "forwardSHA256": "172420935f9059c08aa63610b622d2befa01a8a434ef77a49f83d9926b3025be",
+    "inverseSHA256": "0c672a137d04a29a7cf4ea34d131c5a25d85c15dbff98dc5bd6bfebefbc0251a",
+    "forwardAppliedExact": true,
+    "inverseAppliedExact": true
+  },
+  "actualAnchors": [
+    {
+      "commit": "f9052a34aff2bd222abe6d35a7baddbe4aa0a796",
+      "path": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-02/instrumented-transport-03/actual-window-02/MEDIA-RESPONSE.raw.json",
+      "bytes": 88931,
+      "sha256": "aa39e47743f745b731d05f37a92ce82c7a13ef0b0ce3ee5fae1c3f48a2f90dff"
+    },
+    {
+      "commit": "f9052a34aff2bd222abe6d35a7baddbe4aa0a796",
+      "path": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-02/instrumented-transport-03/actual-window-02/MEDIA-PREDICATE.json",
+      "bytes": 2810,
+      "sha256": "53defef983c43a1c9109d7cf3f4009563902399b71e441236c1ad461924596f8"
+    },
+    {
+      "commit": "f9052a34aff2bd222abe6d35a7baddbe4aa0a796",
+      "path": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-02/instrumented-transport-03/actual-window-02/IMPORT-OBSERVATION.mac-raw.json",
+      "bytes": 4642,
+      "sha256": "acb0830b8d276f038235b61900cb7a158aff6fb752b0b6eb8ea4b64551cdca73"
+    },
+    {
+      "commit": "f9052a34aff2bd222abe6d35a7baddbe4aa0a796",
+      "path": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-02/instrumented-transport-03/actual-window-02/OBSERVE-RESULT.mac-raw.json",
+      "bytes": 6139,
+      "sha256": "89dcbca39efee8e8f319375935691380c66a6ce69cedc327b4c0b902571d4a3a"
+    },
+    {
+      "commit": "f9052a34aff2bd222abe6d35a7baddbe4aa0a796",
+      "path": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-02/instrumented-transport-03/actual-window-02/OBSERVE-TERMINAL.raw.json",
+      "bytes": 1513,
+      "sha256": "43cd4e9ba7b4ed415eb1b99627828fcb7c888fde8f56dfe8a2da31f009ac03c8"
+    },
+    {
+      "commit": "f9052a34aff2bd222abe6d35a7baddbe4aa0a796",
+      "path": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-02/instrumented-transport-03/actual-window-02/TIMING.json",
+      "bytes": 6210,
+      "sha256": "092453b0118869bd018d8c8036872f069cc6ffbd3bf4ce2a4ac9a234e94071a1"
+    },
+    {
+      "commit": "f9052a34aff2bd222abe6d35a7baddbe4aa0a796",
+      "path": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-02/instrumented-transport-03/actual-window-02/CUSTODY.json",
+      "bytes": 4190,
+      "sha256": "64cb4dc5bf3619d02843aedeaf9da28f225a6cebfca12cd6b389c26f5d486492"
+    }
+  ],
+  "actualDiagnosis": {
+    "jobID": "job_1ca9587ca19a",
+    "nativeOutcome": "PREVIEW_READY_FOR_REVIEW",
+    "clientOutcome": "STOP_NO_ADD",
+    "originalJSONTextMetadataCount": 0,
+    "imageBlocks": 1,
+    "originalTextKind": "human caption",
+    "actualStructuredMetadata": true,
+    "imageBytes": 66038,
+    "imageSHA256": "6148ef3149a1c17bfc1897d7a3bdf75c3f3156da914db3ab4093fd52012ab07f",
+    "actualImageWasNotEmitted": true,
+    "AddDispatches": 0
+  },
+  "selection": {
+    "structuredContent": "Require a non-null non-array object with ok=true and kind=image; validate every original exact predicate afterward",
+    "JSONTextFallback": "Only one parsed JSON text value is permitted when structuredContent is absent; it must satisfy the original image-metadata predicates",
+    "dualMetadata": "At most one parsed JSON text value; require full canonical equality to genuine structuredContent or refuse",
+    "humanCaption": "Retained in original response; not interpreted as metadata"
+  },
+  "retainedActualShapeVerification": {
+    "execution": "Pure JavaScript only, retained response object and derived metadata-only variants; no tool or image emission",
+    "original": "Error: Actual media path/hash/type mismatch",
+    "correctedActual": {
+      "bytes": 66038,
+      "sha256": "6148ef3149a1c17bfc1897d7a3bdf75c3f3156da914db3ab4093fd52012ab07f"
+    },
+    "compatibleJSONFallback": {
+      "bytes": 66038,
+      "sha256": "6148ef3149a1c17bfc1897d7a3bdf75c3f3156da914db3ab4093fd52012ab07f"
+    },
+    "agreeingDualMetadata": {
+      "bytes": 66038,
+      "sha256": "6148ef3149a1c17bfc1897d7a3bdf75c3f3156da914db3ab4093fd52012ab07f"
+    },
+    "disagreeingDualMetadata": "Error: Media text/structured disagreement",
+    "ambiguousJSONText": "Error: Unambiguous media metadata required"
+  },
+  "preserved": {
+    "originalPathHostHashSizePNGPredicatesByteExact": true,
+    "originalBase64DecoderAndByteHashByteExact": true,
+    "originalProviderClosureChecksByteExact": true,
+    "originalBinderPin": "440a894912facc5407ff616313888825733fba2cb1333e28b7f29212fd473d96",
+    "nativeOperatorSHA256": "036e188537854bfb9dd165324b3cc24f68916280bb5a3f2a9f885806b4726fd3",
+    "nativeSupervisorSHA256": "fc5f2945db57379b26e2298053fd40ba0589fccdb51b287a2e0b9a06f1c21e33",
+    "nativePhysicalSHA256": "da1dd57f222f40d7ca73b462f46caad6c6853a7a27143c51a5581e2473067ef1",
+    "nativePlanSHA256": "1ac6b6b81be8257d44de1a7c734df2a230df4c3df4a30376ffc0c01cfe264c91",
+    "shortBootstrapUnchanged": true,
+    "actualNativeSourceBytesUnaffectedByClientPatch": true,
+    "startBySeconds": 10,
+    "wholeSeconds": 60,
+    "operationSeconds": 40,
+    "closureSeconds": 20,
+    "minimumAddRemainingSeconds": 18,
+    "oneUseStateKey": "notebook-p69-import02-instrumented-observe-03",
+    "stateKeyAndRefusalUnchanged": true,
+    "maximumOpen": 1,
+    "maximumAddShortcut": 1,
+    "automaticAdd": false,
+    "automaticRetry": false,
+    "visualReviewRequired": true
+  },
+  "existingPreview": {
+    "window": {
+      "number": 6084,
+      "pid": 79088,
+      "owner": "Shortcuts",
+      "name": "",
+      "layer": 0,
+      "bounds": {
+        "X": 750,
+        "Height": 652,
+        "Y": 113,
+        "Width": 420
+      },
+      "onScreen": true
+    },
+    "createdAtUTC": "2026-12-13T02:23:04.506+00:00",
+    "operationDeadlineUTC": "2026-12-13T02:23:44.506+00:00",
+    "absoluteDeadlineUTC": "2026-12-13T02:24:04.506+00:00",
+    "latestAddEntryUTC": "2026-12-13T02:23:26.506Z",
+    "oldDeadlineExpired": true,
+    "reuseUnderFreshOriginalAdmission": false,
+    "reason": "Original Add requires the persisted ENTRY operation/whole deadlines and exact persisted admission/provider chain plus at least18 seconds. A fresh admission cannot extend the completed observation. Original observe requires a window number absent from its pre-Open snapshot.",
+    "sourceEvidence": [
+      {
+        "file": "IMPORT.template.py",
+        "sha256": "036e188537854bfb9dd165324b3cc24f68916280bb5a3f2a9f885806b4726fd3",
+        "lines": [
+          219,
+          254,
+          231,
+          237,
+          240
+        ]
+      },
+      {
+        "file": "DIRECT-SUPERVISOR.template.py",
+        "sha256": "fc5f2945db57379b26e2298053fd40ba0589fccdb51b287a2e0b9a06f1c21e33",
+        "lines": [
+          28,
+          41,
+          180,
+          186,
+          198,
+          200,
+          201
+        ]
+      }
+    ],
+    "futureRoute": "Separately authorized owned-preview closure and a fresh exclusive observation binding preserving original clocks/new-window predicate; this packet creates neither.",
+    "closeInvoked": false,
+    "newWindowOrUUIDAssumed": false
+  },
+  "preparedAdmission": false,
+  "automaticSuccessor": false
+}

@@ -1,0 +1,16 @@
+--- b/OBSERVE-TO-IMAGE.js
++++ a/OBSERVE-TO-IMAGE.js
+@@ -88,13 +88,6 @@
+   state.mediaResponse=media;state.mediaReturnedAtUTC=utc(Date.now());persist();
+   const images=(media.content||[]).filter(b=>b.type==="image"),metadata=[];
+   for(const b of media.content||[])if(b.type==="text"){try{metadata.push(JSON.parse(b.text));}catch{}}
+-  if(media.structuredContent!==undefined){
+-   const structured=media.structuredContent;
+-   if(!structured||typeof structured!=="object"||Array.isArray(structured)||structured.ok!==true||structured.kind!=="image")throw Error("Invalid structured media metadata");
+-   if(metadata.length>1||metadata.some(x=>JSON.stringify(canonical(x))!==JSON.stringify(canonical(structured))))throw Error("Media text/structured disagreement");
+-   metadata.splice(0,metadata.length,structured);
+-  }
+-  if(metadata.length!==1)throw Error("Unambiguous media metadata required");
+   const m=metadata.filter(x=>x&&x.ok===true&&x.kind==="image");
+   if(images.length!==1||m.length!==1||m[0].path!==preview.screenshot.path||m[0].host_id!==plan.hostID||m[0].sha256!==preview.screenshot.sha256||m[0].size!==preview.screenshot.bytes||m[0].mime_type!=="image/png"||images[0].mimeType!=="image/png")throw Error("Actual media path/hash/type mismatch");
+   const bytes=p69DecodeImageBase64(images[0].data);
