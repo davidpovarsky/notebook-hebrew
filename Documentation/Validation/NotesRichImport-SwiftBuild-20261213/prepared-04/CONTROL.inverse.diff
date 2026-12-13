@@ -1,0 +1,175 @@
+--- a/CONTROL.py
++++ b/CONTROL.py
+@@ -3,13 +3,12 @@
+ import os, json, time, datetime, hashlib, stat, resource, socket, subprocess, select, signal, ctypes, re, shutil, traceback, errno, grp
+ from pathlib import Path
+ 
+-ROOT = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-04')
+-WORK_ROOT = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03')
++ROOT = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03')
+ WORK = Path('/mnt/development/projects/notebook-rich-import-layout-fidelity-20261213-3ffe18bd')
+ OLD = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-compile43-3ffe18bd')
+ RUNTIME = Path('/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02')
+ BIN = RUNTIME / 'expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin'
+-UNIT = 'notebook-richimport-tests43-3ffe18bd-04.service'
++UNIT = 'notebook-richimport-tests43-3ffe18bd-03.service'
+ SOURCE = '43d15a35ad0ccd773c73b8f75cd3dba18da3c852'
+ PIN = '8397a860c6955924b584c50c5265c6aac0970015'
+ CAP = 1073741824
+@@ -22,7 +21,7 @@
+ ACTIVE = AD['activeEpoch']
+ PLAN = json.loads((ROOT / 'PLAN.json').read_bytes())
+ ROLE = sys.argv[1]
+-assert AD['sourceCommit'] == SOURCE and AD['authority'] == 'ROOT-GCP-NOTESRICHIMPORT-TESTS43-04'
++assert AD['sourceCommit'] == SOURCE and AD['authority'] == 'ROOT-GCP-NOTESRICHIMPORT-TESTS43-03'
+ assert isinstance(AD['rootBroadcastReceipt'],str) and AD['rootBroadcastReceipt']
+ assert abs(END-AD['admittedEpoch']-600)<0.001 and abs(ACTIVE-AD['admittedEpoch']-540)<0.001
+ assert AD['ownRAMBytes']==2415919104 and AD['newBytesCap']==CAP
+@@ -73,7 +72,7 @@
+ 
+ def footprint():
+     cutoff = time.monotonic() + min(1.0, max(0.0, END - time.time()))
+-    mutable = WORK_ROOT / 'build/out'
++    mutable = ROOT / 'build/out'
+     def check_time():
+         assert time.monotonic() < cutoff and time.time() < END, 'Complete allocation accounting deadline exhausted'
+     def walk_error(error):
+@@ -82,15 +81,14 @@
+         total = 0
+         try:
+             check_time()
+-            for owned_root in (ROOT, WORK_ROOT):
+-                for path, dirs, names in os.walk(owned_root, followlinks=False, onerror=walk_error):
++            for path, dirs, names in os.walk(ROOT, followlinks=False, onerror=walk_error):
++                check_time()
++                total += os.lstat(path).st_blocks * 512
++                for name in names + dirs:
+                     check_time()
+-                    total += os.lstat(path).st_blocks * 512
+-                    for name in names + dirs:
+-                        check_time()
+-                        s = os.lstat(Path(path) / name)
+-                        if not stat.S_ISDIR(s.st_mode):
+-                            total += s.st_blocks * 512
++                    s = os.lstat(Path(path) / name)
++                    if not stat.S_ISDIR(s.st_mode):
++                        total += s.st_blocks * 512
+             check_time()
+             return total
+         except FileNotFoundError as error:
+@@ -433,19 +431,6 @@
+             rows.append({'relative':str(q.relative_to(dst)), 'original':before, 'copy':leaf(q)})
+     return rows
+ 
+-def prior_evidence_check():
+-    rows = PLAN['continuation']['priorEvidenceFiles']
+-    names = {row['path'] for row in rows}
+-    assert len(names) == len(rows) and all('/' not in name and name not in ('.','..') for name in names)
+-    actual = set()
+-    for entry in os.scandir(WORK_ROOT):
+-        s = os.lstat(entry.path)
+-        if not stat.S_ISDIR(s.st_mode):
+-            assert stat.S_ISREG(s.st_mode) and not stat.S_ISLNK(s.st_mode), 'Prior evidence contains an unexpected leaf type'
+-            actual.add(entry.name)
+-    assert actual == names, 'Prior03 evidence membership changed'
+-    return [leaf(WORK_ROOT / row['path'], row['sha256'], row['bytes']) for row in rows]
+-
+ def worker():
+     subreaper()
+     assert os.getuid() == 999 and os.getgid() == 1003
+@@ -463,12 +448,11 @@
+     admitted = json.loads((ROOT / 'UNIT-ADMITTED.json').read_bytes())
+     assert admitted['cgroup'] == cg and admitted['workerPID'] == os.getpid() and admitted['controllerSHA256'] == AD['controllerSHA256']
+     result = {'schema':'NotebookRichImportSixOriginalTests.v1','outcome':'FAILED','tests':'NOT_RUN','testsDispatched':False,'sourceCommit':SOURCE,'testProduct':'NotesRichImportTests','sourceEdited':False,'MacCalls':0,'dependencyAcquisitionAllowed':False,'startedAt':NOW(),'cgroup':cg}
+-    package = WORK_ROOT / 'source/NotesSyncKit'
++    package = ROOT / 'source/NotesSyncKit'
+     env = os.environ.copy()
+-    env.update({'TMPDIR':str(ROOT/'tmp'),'XDG_CACHE_HOME':str(WORK_ROOT/'spm-cache'),'CLANG_MODULE_CACHE_PATH':str(WORK_ROOT/'module-cache'),'SWIFTPM_MODULECACHE_OVERRIDE':str(WORK_ROOT/'module-cache'),'GIT_OPTIONAL_LOCKS':'0','GIT_ALLOW_PROTOCOL':'file','PYTHONDONTWRITEBYTECODE':'1','SWIFT_EXEC':str(BIN/'swiftc')})
++    env.update({'TMPDIR':str(ROOT/'tmp'),'XDG_CACHE_HOME':str(ROOT/'spm-cache'),'CLANG_MODULE_CACHE_PATH':str(ROOT/'module-cache'),'SWIFTPM_MODULECACHE_OVERRIDE':str(ROOT/'module-cache'),'GIT_OPTIONAL_LOCKS':'0','GIT_ALLOW_PROTOCOL':'file','PYTHONDONTWRITEBYTECODE':'1','SWIFT_EXEC':str(BIN/'swiftc')})
+     result['swiftExecConfiguredPath'] = env['SWIFT_EXEC']
+     runtime_before = None
+-    prior_evidence = None
+     family = {}
+     monitor_at = 0.0
+     history = (ROOT / 'SERVICE-FAMILY.jsonl').open('xb', buffering=0)
+@@ -491,21 +475,23 @@
+         runtime_before = runtime_check()
+         record('RUNTIME-BEFORE.json', runtime_before)
+         result['swiftExecIdentity'] = runtime_before['swiftc']
+-        for path in [WORK_ROOT, WORK_ROOT/'source', package, WORK_ROOT/'build', WORK_ROOT/'spm-cache', WORK_ROOT/'config', WORK_ROOT/'security', WORK_ROOT/'module-cache']:
+-            st = os.lstat(path)
+-            assert stat.S_ISDIR(st.st_mode) and st.st_uid == 999 and not stat.S_ISLNK(st.st_mode), 'Unsafe retained work directory'
+-        prior_evidence = prior_evidence_check()
+-        record('PRIOR03-EVIDENCE-BEFORE.json', prior_evidence)
+-        reuse = PLAN['continuation']
+-        build_before = {'pif':leaf(WORK_ROOT/reuse['pif']['relative'],reuse['pif']['sha256'],reuse['pif']['bytes']),'testLibrary':leaf(WORK_ROOT/reuse['testLibrary']['relative'],reuse['testLibrary']['sha256'],reuse['testLibrary']['bytes'])}
+-        record('RETAINED-BUILD-BEFORE.json', build_before)
+-        result['retainedWorkRoot'] = str(WORK_ROOT)
+-        result['combinedAllocationIncludesFullRetainedWork'] = True
+         a,_=run('worker-001-source-head',git_args(WORK)+['rev-parse','HEAD'],5,env,monitor=monitor)
+         assert a.decode().strip()==SOURCE
+         a,_=run('worker-002-source-clean',git_args(WORK)+['status','--porcelain=v1','--untracked-files=all'],5,env,monitor=monitor)
+         assert a==b''
+         source_check(package,True)
++        package.mkdir(parents=True,mode=0o700)
++        for row in PLAN['sourceFiles']:
++            p=WORK/row['path'];before,b=leaf(p,row['sha256'],row['bytes'],True)
++            q=package/row['relative'];q.parent.mkdir(parents=True,exist_ok=True)
++            fd=os.open(q,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o755 if row['mode']=='100755' else 0o644)
++            try:
++                v=memoryview(b)
++                while v:
++                    n=os.write(fd,v);v=v[n:]
++                os.fsync(fd)
++            finally:os.close(fd)
++            assert leaf(p)==before
+         source_check(package)
+         olddep=OLD/'build/checkouts/SwiftSoup'
+         a,_=run('worker-003-retained-dependency-head',git_args(olddep)+['rev-parse','HEAD'],5,env,monitor=monitor)
+@@ -516,25 +502,18 @@
+         repos=OLD/'spm-cache/repositories'
+         entries=list(repos.iterdir());assert len(entries)==1 and entries[0].name.lower().startswith('swiftsoup-')
+         for e in entries:assert e.is_dir() and not e.is_symlink()
+-        _,cache_raw=leaf(WORK_ROOT/'REUSED-DEPENDENCY-CACHE.json',maximum=LOG_CAP,raw=True)
+-        cache_rows=json.loads(cache_raw)
+-        for row in cache_rows:assert leaf(Path(row['original']['path']))==row['original']
++        cache_rows=copy_regular_tree(repos,ROOT/'spm-cache/repositories')
+         record('REUSED-DEPENDENCY-CACHE.json',cache_rows)
+-        opts=['--package-path',str(package),'--scratch-path',str(WORK_ROOT/'build'),'--cache-path',str(WORK_ROOT/'spm-cache'),'--config-path',str(WORK_ROOT/'config'),'--security-path',str(WORK_ROOT/'security'),'--manifest-cache','local','--force-resolved-versions','--skip-update']
+-        deps=list((WORK_ROOT/'build/checkouts').iterdir());assert len(deps)==1 and deps[0].name.lower()=='swiftsoup'
++        opts=['--package-path',str(package),'--scratch-path',str(ROOT/'build'),'--cache-path',str(ROOT/'spm-cache'),'--config-path',str(ROOT/'config'),'--security-path',str(ROOT/'security'),'--manifest-cache','local','--force-resolved-versions','--skip-update']
++        run('worker-005-resolve-retained',[str(BIN/'swift'),'package']+opts+['resolve'],min(90,left()-30),env,monitor=monitor)
++        deps=list((ROOT/'build/checkouts').iterdir());assert len(deps)==1 and deps[0].name.lower()=='swiftsoup'
+         dep=deps[0]
+         a,_=run('worker-006-dependency-head',git_args(dep)+['rev-parse','HEAD'],5,env,monitor=monitor);assert a.decode().strip()==PIN
+         a,_=run('worker-007-dependency-clean',git_args(dep)+['status','--porcelain=v1','--untracked-files=all'],5,env,monitor=monitor);assert a==b''
+         leaf(dep/'Package.swift','4490fa0b80195045fbea15b1d903b37deb622e179a3b0025fb04e6c99b7cff29',761)
+         source_check(package)
+         record('DEPENDENCY-BEFORE.json',{'revision':PIN,'path':str(dep),'clean':True,'remoteProtocolsDisabled':True})
+-        prepare=[str(BIN/'swift'),'build','--build-system','swiftbuild','--target','NotesRichImportTests-test-runner']+opts+['--jobs','2','--enable-xctest','--disable-swift-testing']
+-        run('worker-007a-build-original-runner',prepare,max(1,left()-20),env,monitor=monitor)
+-        runner=leaf(WORK_ROOT/'build/out/Products/Debug-linux/NotesRichImportTests-test-runner',maximum=268435456)
+-        assert runner['uid']==999 and runner['mode'] & 0o100, 'Original runner is not an owned executable'
+-        record('RETAINED-BUILD-AFTER.json',{'runner':runner,'pif':leaf(WORK_ROOT/reuse['pif']['relative'],maximum=16777216),'testLibrary':leaf(WORK_ROOT/reuse['testLibrary']['relative'],maximum=268435456),'target':'NotesRichImportTests-test-runner'})
+-        result['originalRunnerPrepared']=True
+-        args=[str(BIN/'swift'),'test','--build-system','swiftbuild','--skip-build','--test-product','NotesRichImportTests']+opts+['--jobs','2','--enable-xctest','--disable-swift-testing']
++        args=[str(BIN/'swift'),'test','--build-system','swiftbuild','--test-product','NotesRichImportTests']+opts+['--jobs','2','--enable-xctest','--disable-swift-testing']
+         for selector in PLAN['selectors']:
+             args+=['--filter','^'+re.escape(selector)+'$']
+         result['testsDispatched']=True
+@@ -562,15 +541,6 @@
+     except BaseException as e:
+         result.update(error=type(e).__name__+': '+str(e)[:6000],traceback=traceback.format_exc(limit=8)[-8000:])
+     finally:
+-        if prior_evidence is not None:
+-            try:
+-                prior_after=prior_evidence_check()
+-                record('PRIOR03-EVIDENCE-AFTER.json',prior_after)
+-                assert prior_after==prior_evidence, 'Prior03 evidence identity or bytes changed'
+-                result['prior03EvidenceUnchanged']=True
+-            except BaseException as preservation_error:
+-                result.update(outcome='FAILED',prior03EvidenceUnchanged=False,prior03EvidencePreservationError=type(preservation_error).__name__+': '+str(preservation_error)[:2000])
+-                if not result.get('error'):result['error']=result['prior03EvidencePreservationError']
+         history.close()
+         reaping=reap_all(min(END-15,time.time()+8))
+         final_cgroup=cg_values(cg)

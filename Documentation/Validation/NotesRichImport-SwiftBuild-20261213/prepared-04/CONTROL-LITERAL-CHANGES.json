@@ -1,0 +1,82 @@
+[
+  {
+    "label": "Separate control/evidence04 from retained work03",
+    "old": "ROOT = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03')",
+    "new": "ROOT = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-04')\nWORK_ROOT = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03')"
+  },
+  {
+    "label": "Unique04 service",
+    "old": "UNIT = 'notebook-richimport-tests43-3ffe18bd-03.service'",
+    "new": "UNIT = 'notebook-richimport-tests43-3ffe18bd-04.service'"
+  },
+  {
+    "label": "One-use04 authority",
+    "old": "AD['authority'] == 'ROOT-GCP-NOTESRICHIMPORT-TESTS43-03'",
+    "new": "AD['authority'] == 'ROOT-GCP-NOTESRICHIMPORT-TESTS43-04'"
+  },
+  {
+    "label": "Full combined count; unchanged bounded restart over reused03 build/out",
+    "old": "def footprint():\n    cutoff = time.monotonic() + min(1.0, max(0.0, END - time.time()))\n    mutable = ROOT / 'build/out'\n    def check_time():\n        assert time.monotonic() < cutoff and time.time() < END, 'Complete allocation accounting deadline exhausted'\n    def walk_error(error):\n        raise error\n    for attempt in range(1, 4):\n        total = 0\n        try:\n            check_time()\n            for path, dirs, names in os.walk(ROOT, followlinks=False, onerror=walk_error):\n                check_time()\n                total += os.lstat(path).st_blocks * 512\n                for name in names + dirs:\n                    check_time()\n                    s = os.lstat(Path(path) / name)\n                    if not stat.S_ISDIR(s.st_mode):\n                        total += s.st_blocks * 512\n            check_time()\n            return total\n        except FileNotFoundError as error:\n            missing = Path(error.filename) if isinstance(error.filename, str) else None\n            if error.errno != errno.ENOENT or missing is None or not missing.is_absolute():\n                raise\n            try:\n                relative = missing.relative_to(mutable)\n            except ValueError:\n                raise error\n            if '..' in relative.parts:\n                raise error\n            event = {'event':'ACCOUNTING_RESCAN','role':ROLE,'at':NOW(),'attempt':attempt,'errno':error.errno,'path':str(missing),'partialBytesDiscarded':total,'completePassRequired':True,'accountingIsSampledNotAtomic':True}\n            assert len(ACCOUNTING_RESCANS) < 32 and len((json.dumps(event, sort_keys=True)+'\\n').encode()) <= 1024, 'Allocation accounting retry metadata bound exhausted'\n            ACCOUNTING_RESCANS.append(event)\n            if ROLE != 'observer':\n                emit(event)\n            if attempt == 3 or time.monotonic() >= cutoff or time.time() >= END:\n                raise RuntimeError('Complete allocation accounting unavailable after bounded transient disappearance') from error\n    raise RuntimeError('Complete allocation accounting unavailable')\n",
+    "new": "def footprint():\n    cutoff = time.monotonic() + min(1.0, max(0.0, END - time.time()))\n    mutable = WORK_ROOT / 'build/out'\n    def check_time():\n        assert time.monotonic() < cutoff and time.time() < END, 'Complete allocation accounting deadline exhausted'\n    def walk_error(error):\n        raise error\n    for attempt in range(1, 4):\n        total = 0\n        try:\n            check_time()\n            for owned_root in (ROOT, WORK_ROOT):\n                for path, dirs, names in os.walk(owned_root, followlinks=False, onerror=walk_error):\n                    check_time()\n                    total += os.lstat(path).st_blocks * 512\n                    for name in names + dirs:\n                        check_time()\n                        s = os.lstat(Path(path) / name)\n                        if not stat.S_ISDIR(s.st_mode):\n                            total += s.st_blocks * 512\n            check_time()\n            return total\n        except FileNotFoundError as error:\n            missing = Path(error.filename) if isinstance(error.filename, str) else None\n            if error.errno != errno.ENOENT or missing is None or not missing.is_absolute():\n                raise\n            try:\n                relative = missing.relative_to(mutable)\n            except ValueError:\n                raise error\n            if '..' in relative.parts:\n                raise error\n            event = {'event':'ACCOUNTING_RESCAN','role':ROLE,'at':NOW(),'attempt':attempt,'errno':error.errno,'path':str(missing),'partialBytesDiscarded':total,'completePassRequired':True,'accountingIsSampledNotAtomic':True}\n            assert len(ACCOUNTING_RESCANS) < 32 and len((json.dumps(event, sort_keys=True)+'\\n').encode()) <= 1024, 'Allocation accounting retry metadata bound exhausted'\n            ACCOUNTING_RESCANS.append(event)\n            if ROLE != 'observer':\n                emit(event)\n            if attempt == 3 or time.monotonic() >= cutoff or time.time() >= END:\n                raise RuntimeError('Complete allocation accounting unavailable after bounded transient disappearance') from error\n    raise RuntimeError('Complete allocation accounting unavailable')\n"
+  },
+  {
+    "label": "Authenticate complete immutable03 top-level receipt membership",
+    "old": "def worker():",
+    "new": "def prior_evidence_check():\n    rows = PLAN['continuation']['priorEvidenceFiles']\n    names = {row['path'] for row in rows}\n    assert len(names) == len(rows) and all('/' not in name and name not in ('.','..') for name in names)\n    actual = set()\n    for entry in os.scandir(WORK_ROOT):\n        s = os.lstat(entry.path)\n        if not stat.S_ISDIR(s.st_mode):\n            assert stat.S_ISREG(s.st_mode) and not stat.S_ISLNK(s.st_mode), 'Prior evidence contains an unexpected leaf type'\n            actual.add(entry.name)\n    assert actual == names, 'Prior03 evidence membership changed'\n    return [leaf(WORK_ROOT / row['path'], row['sha256'], row['bytes']) for row in rows]\n\ndef worker():"
+  },
+  {
+    "label": "Reuse original staged source path",
+    "old": "    package = ROOT / 'source/NotesSyncKit'",
+    "new": "    package = WORK_ROOT / 'source/NotesSyncKit'"
+  },
+  {
+    "label": "Reuse owned caches; keep new temporary work and logs in04",
+    "old": "    env.update({'TMPDIR':str(ROOT/'tmp'),'XDG_CACHE_HOME':str(ROOT/'spm-cache'),'CLANG_MODULE_CACHE_PATH':str(ROOT/'module-cache'),'SWIFTPM_MODULECACHE_OVERRIDE':str(ROOT/'module-cache'),'GIT_OPTIONAL_LOCKS':'0','GIT_ALLOW_PROTOCOL':'file','PYTHONDONTWRITEBYTECODE':'1','SWIFT_EXEC':str(BIN/'swiftc')})",
+    "new": "    env.update({'TMPDIR':str(ROOT/'tmp'),'XDG_CACHE_HOME':str(WORK_ROOT/'spm-cache'),'CLANG_MODULE_CACHE_PATH':str(WORK_ROOT/'module-cache'),'SWIFTPM_MODULECACHE_OVERRIDE':str(WORK_ROOT/'module-cache'),'GIT_OPTIONAL_LOCKS':'0','GIT_ALLOW_PROTOCOL':'file','PYTHONDONTWRITEBYTECODE':'1','SWIFT_EXEC':str(BIN/'swiftc')})"
+  },
+  {
+    "label": "Initialize prior evidence qualification",
+    "old": "    runtime_before = None\n    family = {}",
+    "new": "    runtime_before = None\n    prior_evidence = None\n    family = {}"
+  },
+  {
+    "label": "Bind actual03 work/PIF/library before any Swift child",
+    "old": "        result['swiftExecIdentity'] = runtime_before['swiftc']\n",
+    "new": "        result['swiftExecIdentity'] = runtime_before['swiftc']\n        for path in [WORK_ROOT, WORK_ROOT/'source', package, WORK_ROOT/'build', WORK_ROOT/'spm-cache', WORK_ROOT/'config', WORK_ROOT/'security', WORK_ROOT/'module-cache']:\n            st = os.lstat(path)\n            assert stat.S_ISDIR(st.st_mode) and st.st_uid == 999 and not stat.S_ISLNK(st.st_mode), 'Unsafe retained work directory'\n        prior_evidence = prior_evidence_check()\n        record('PRIOR03-EVIDENCE-BEFORE.json', prior_evidence)\n        reuse = PLAN['continuation']\n        build_before = {'pif':leaf(WORK_ROOT/reuse['pif']['relative'],reuse['pif']['sha256'],reuse['pif']['bytes']),'testLibrary':leaf(WORK_ROOT/reuse['testLibrary']['relative'],reuse['testLibrary']['sha256'],reuse['testLibrary']['bytes'])}\n        record('RETAINED-BUILD-BEFORE.json', build_before)\n        result['retainedWorkRoot'] = str(WORK_ROOT)\n        result['combinedAllocationIncludesFullRetainedWork'] = True\n"
+  },
+  {
+    "label": "Reuse exact source35 without recopy",
+    "old": "        package.mkdir(parents=True,mode=0o700)\n        for row in PLAN['sourceFiles']:\n            p=WORK/row['path'];before,b=leaf(p,row['sha256'],row['bytes'],True)\n            q=package/row['relative'];q.parent.mkdir(parents=True,exist_ok=True)\n            fd=os.open(q,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o755 if row['mode']=='100755' else 0o644)\n            try:\n                v=memoryview(b)\n                while v:\n                    n=os.write(fd,v);v=v[n:]\n                os.fsync(fd)\n            finally:os.close(fd)\n            assert leaf(p)==before\n",
+    "new": ""
+  },
+  {
+    "label": "Reuse prior dependency cache custody without copying or acquiring",
+    "old": "        cache_rows=copy_regular_tree(repos,ROOT/'spm-cache/repositories')\n        record('REUSED-DEPENDENCY-CACHE.json',cache_rows)",
+    "new": "        _,cache_raw=leaf(WORK_ROOT/'REUSED-DEPENDENCY-CACHE.json',maximum=LOG_CAP,raw=True)\n        cache_rows=json.loads(cache_raw)\n        for row in cache_rows:assert leaf(Path(row['original']['path']))==row['original']\n        record('REUSED-DEPENDENCY-CACHE.json',cache_rows)"
+  },
+  {
+    "label": "Original SwiftPM paths use retained03 work only",
+    "old": "        opts=['--package-path',str(package),'--scratch-path',str(ROOT/'build'),'--cache-path',str(ROOT/'spm-cache'),'--config-path',str(ROOT/'config'),'--security-path',str(ROOT/'security'),'--manifest-cache','local','--force-resolved-versions','--skip-update']",
+    "new": "        opts=['--package-path',str(package),'--scratch-path',str(WORK_ROOT/'build'),'--cache-path',str(WORK_ROOT/'spm-cache'),'--config-path',str(WORK_ROOT/'config'),'--security-path',str(WORK_ROOT/'security'),'--manifest-cache','local','--force-resolved-versions','--skip-update']"
+  },
+  {
+    "label": "No repeated explicit dependency resolve",
+    "old": "        run('worker-005-resolve-retained',[str(BIN/'swift'),'package']+opts+['resolve'],min(90,left()-30),env,monitor=monitor)\n",
+    "new": ""
+  },
+  {
+    "label": "Read existing exact dependency checkout",
+    "old": "        deps=list((ROOT/'build/checkouts').iterdir());assert len(deps)==1 and deps[0].name.lower()=='swiftsoup'",
+    "new": "        deps=list((WORK_ROOT/'build/checkouts').iterdir());assert len(deps)==1 and deps[0].name.lower()=='swiftsoup'"
+  },
+  {
+    "label": "Build only original generated runner, then skip-build original six selectors",
+    "old": "        args=[str(BIN/'swift'),'test','--build-system','swiftbuild','--test-product','NotesRichImportTests']+opts+['--jobs','2','--enable-xctest','--disable-swift-testing']",
+    "new": "        prepare=[str(BIN/'swift'),'build','--build-system','swiftbuild','--target','NotesRichImportTests-test-runner']+opts+['--jobs','2','--enable-xctest','--disable-swift-testing']\n        run('worker-007a-build-original-runner',prepare,max(1,left()-20),env,monitor=monitor)\n        runner=leaf(WORK_ROOT/'build/out/Products/Debug-linux/NotesRichImportTests-test-runner',maximum=268435456)\n        assert runner['uid']==999 and runner['mode'] & 0o100, 'Original runner is not an owned executable'\n        record('RETAINED-BUILD-AFTER.json',{'runner':runner,'pif':leaf(WORK_ROOT/reuse['pif']['relative'],maximum=16777216),'testLibrary':leaf(WORK_ROOT/reuse['testLibrary']['relative'],maximum=268435456),'target':'NotesRichImportTests-test-runner'})\n        result['originalRunnerPrepared']=True\n        args=[str(BIN/'swift'),'test','--build-system','swiftbuild','--skip-build','--test-product','NotesRichImportTests']+opts+['--jobs','2','--enable-xctest','--disable-swift-testing']"
+  },
+  {
+    "label": "Always report prior03 evidence preservation without overwriting first failure",
+    "old": "    finally:\n        history.close()\n",
+    "new": "    finally:\n        if prior_evidence is not None:\n            try:\n                prior_after=prior_evidence_check()\n                record('PRIOR03-EVIDENCE-AFTER.json',prior_after)\n                assert prior_after==prior_evidence, 'Prior03 evidence identity or bytes changed'\n                result['prior03EvidenceUnchanged']=True\n            except BaseException as preservation_error:\n                result.update(outcome='FAILED',prior03EvidenceUnchanged=False,prior03EvidencePreservationError=type(preservation_error).__name__+': '+str(preservation_error)[:2000])\n                if not result.get('error'):result['error']=result['prior03EvidencePreservationError']\n        history.close()\n"
+  }
+]

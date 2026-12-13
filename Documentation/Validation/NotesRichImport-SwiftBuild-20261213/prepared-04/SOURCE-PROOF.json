@@ -1,0 +1,199 @@
+{
+  "schema": "NotebookSwiftBuildOriginalRunnerContinuationSource.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "productSource": "43d15a35ad0ccd773c73b8f75cd3dba18da3c852",
+  "baselinePreparedCommit": "5622a787b6281f0fbfcd3b7f6bd4c7715cd4e878",
+  "parentActualCommit": "7394ff8e69985fd1f679ddf1984466f0d05a1a05",
+  "diagnosis": {
+    "actualBuildReportedCompleteSeconds": 74.81,
+    "originalExpectedRunnerAbsent": true,
+    "actualProductsMetadataSHA256": "57839d20b4c73d65f7cd9ba890b46aca1fc0efe5626e58861fa8c9cd0e06414d",
+    "testLibrarySHA256": "7e56687c713c9e2ed4d7e1b6f69ef19832090c3958f35a468747c5701c4e1224",
+    "retainedPIFSHA256": "03493e1da66f5ce88653ecc2c43ffe699fb46ac5d04e6c494fe92e52ae81c545",
+    "actualPIFTarget": "NotesRichImportTests-test-runner",
+    "runnerDependsOnProduct": true,
+    "productDoesNotDependOnRunner": true,
+    "ET_DYNDoesNotProveStandaloneRunner": true,
+    "tests": "NOT_RUN"
+  },
+  "changes": {
+    "controlLiteralChanges": [
+      "Separate control/evidence04 from retained work03",
+      "Unique04 service",
+      "One-use04 authority",
+      "Full combined count; unchanged bounded restart over reused03 build/out",
+      "Authenticate complete immutable03 top-level receipt membership",
+      "Reuse original staged source path",
+      "Reuse owned caches; keep new temporary work and logs in04",
+      "Initialize prior evidence qualification",
+      "Bind actual03 work/PIF/library before any Swift child",
+      "Reuse exact source35 without recopy",
+      "Reuse prior dependency cache custody without copying or acquiring",
+      "Original SwiftPM paths use retained03 work only",
+      "No repeated explicit dependency resolve",
+      "Read existing exact dependency checkout",
+      "Build only original generated runner, then skip-build original six selectors",
+      "Always report prior03 evidence preservation without overwriting first failure"
+    ],
+    "modifiedOriginalHelpers": [
+      "footprint",
+      "worker"
+    ],
+    "retainedOriginalHelpers": [
+      "emit",
+      "left",
+      "ident",
+      "leaf",
+      "save",
+      "record",
+      "proc",
+      "cgroup_match",
+      "scoped_proc",
+      "subreaper",
+      "reap_all",
+      "memory_available",
+      "administrative_capacity",
+      "assert_capacity",
+      "outside_memory",
+      "cg_values",
+      "stop_child",
+      "run",
+      "git_args",
+      "source_check",
+      "runtime_check",
+      "copy_regular_tree",
+      "parse_show",
+      "duration_us",
+      "show_unit",
+      "observer",
+      "controller"
+    ],
+    "newHelper": "prior_evidence_check",
+    "originalSourceRecopyRemoved": true,
+    "explicitDependencyResolveRemoved": true,
+    "runnerPreparationCommand": [
+      "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift",
+      "build",
+      "--build-system",
+      "swiftbuild",
+      "--target",
+      "NotesRichImportTests-test-runner",
+      "--package-path",
+      "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/source/NotesSyncKit",
+      "--scratch-path",
+      "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/build",
+      "--cache-path",
+      "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/spm-cache",
+      "--config-path",
+      "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/config",
+      "--security-path",
+      "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/security",
+      "--manifest-cache",
+      "local",
+      "--force-resolved-versions",
+      "--skip-update",
+      "--jobs",
+      "2",
+      "--enable-xctest",
+      "--disable-swift-testing"
+    ],
+    "originalSelectorsUnchanged": true,
+    "testCommandAddsSkipBuild": true,
+    "priorRawFilesPinned": 139
+  },
+  "accounting": {
+    "wholeSeconds": 600,
+    "workSeconds": 540,
+    "closureSeconds": 60,
+    "hardServiceRAMBytes": 2147483648,
+    "outsideRAMBytes": 268435456,
+    "combinedAllocatedCapBytes": 1073741824,
+    "reserveBytes": 2097152,
+    "fullRoots": [
+      "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-04",
+      "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03"
+    ],
+    "retainedBaselineNotFreed": 119701504,
+    "noBaselineSubtraction": true,
+    "existingBoundedRestartPolicyUnchanged": true,
+    "mutablePath": "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/build/out"
+  },
+  "officialEvidence": {
+    "readBy": "Root in exact pinned official source; no duplicate upstream research or backend execution by this preparation",
+    "sources": [
+      {
+        "file": "SwiftTestCommand.swift",
+        "repository": "swiftlang/swift-package-manager",
+        "ref": "swift-6.3.3-RELEASE",
+        "scope": "1584-1622: product-specific test build"
+      },
+      {
+        "file": "Sources/SwiftBuildSupport/BuildSystem.swift",
+        "repository": "swiftlang/swift-package-manager",
+        "ref": "swift-6.3.3-RELEASE",
+        "blob": "859959f4",
+        "scope": "Product maps to product target; target preserves literal target name"
+      },
+      {
+        "file": "PackagePIFProjectBuilder+Products.swift",
+        "repository": "swiftlang/swift-package-manager",
+        "ref": "swift-6.3.3-RELEASE",
+        "blob": "fa0531521968ec5eb347599defd691b7404272435",
+        "scope": "543-545 and1035-1135: separate generated runner depends on unit-test target"
+      },
+      {
+        "file": "BuildParameters.swift",
+        "repository": "swiftlang/swift-package-manager",
+        "ref": "swift-6.3.3-RELEASE",
+        "blob": "6339198dd0276ac5e57a0676befd00e12bb45ec0",
+        "scope": "290-293 pifManifest;338-358 expected runner path"
+      },
+      {
+        "file": "SwiftBuildCommand.swift",
+        "repository": "swiftlang/swift-package-manager",
+        "ref": "swift-6.3.3-RELEASE",
+        "blob": "5c3660902248117ba15c9272d0b171d4e5ea2287",
+        "scope": "50-70 target subset;186-203 createBuildSystem and unchanged subset"
+      },
+      {
+        "file": "SwiftCommandState.swift",
+        "repository": "swiftlang/swift-package-manager",
+        "ref": "swift-6.3.3-RELEASE",
+        "blob": "f1dcf39157de59404c387219733174d6e0a3e19b",
+        "scope": "527-528 and1208-1217: swiftbuild always requests multiple per-test products, independent of build/test entry"
+      },
+      {
+        "file": "BuildSystemSupport.swift",
+        "repository": "swiftlang/swift-package-manager",
+        "ref": "swift-6.3.3-RELEASE",
+        "blob": "b579d11c3feb18ab5236b47e0f4c6cb2cba4bf02",
+        "scope": "109-132 ordinary graph loader with explicitProduct; no aggregate override"
+      }
+    ]
+  },
+  "existingHelp": {
+    "buildHelpSource": "Previously captured original Swift6.3.3 build help",
+    "targetOptionSupported": true,
+    "enableXCTestAndDisableSwiftTestingSupported": true
+  },
+  "preserved": {
+    "source35": true,
+    "sourcePin": true,
+    "dependency8397": true,
+    "runtimeIdentity": true,
+    "selectors": true,
+    "containment": true,
+    "originalThreeFailures": true,
+    "raw03Receipts": true,
+    "noMac": true,
+    "noRunnerSurrogate": true,
+    "noBackendSwitch": true
+  },
+  "runtime": {
+    "admitted": false,
+    "freshREADY": null,
+    "courier": null,
+    "runnerBuild": null,
+    "sixTestResult": null
+  }
+}

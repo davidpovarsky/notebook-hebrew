@@ -1,0 +1,92 @@
+--- a/ADMISSION.example.json
++++ b/ADMISSION.example.json
+@@ -1,9 +1,9 @@
+ {
+   "admitted": false,
+-  "authority": "ROOT-GCP-NOTESRICHIMPORT-TESTS43-03",
++  "authority": "ROOT-GCP-NOTESRICHIMPORT-TESTS43-04",
+   "sourceCommit": "43d15a35ad0ccd773c73b8f75cd3dba18da3c852",
+-  "controllerSHA256": "5e3f1d31f2548d27dbd6f337f8c528ffbe6e7c4a33a4e6b85359c26a84344f84",
+-  "planSHA256": "0d21209102fc04ccf41b57ca5c7d5878a683802555253277f30f3a7c134189d3",
++  "controllerSHA256": "dc4e6ac2d9659b352ef416603aba84883fa324fde7eaff16c8d9a494b39769ae",
++  "planSHA256": "8e198feb114c27cc9713b0ac3380a5e9cac29f66a78dd1416088af8ca687f189",
+   "preflightSHA256": "e939b1012795d66dba6067642012f364b0d41345d3f32850f178888f23426179",
+   "rootBroadcastReceipt": null,
+   "admittedEpoch": null,
+@@ -15,40 +15,56 @@
+   "OSDiskBytes": 4294967296,
+   "ordinaryRAMBytes": 536870912,
+   "ordinaryDiskBytes": 134217728,
+-  "peerRAMBytes": 2550136832,
+-  "peerDiskBytes": 2231369728,
++  "peerRAMBytes": 4563402752,
++  "peerDiskBytes": 3305111552,
+   "peers": {
++    "disposition": "Source-only future forecast from Root at09:14; no actual04 allocation or current capacity evidence",
+     "OSRAMBytes": 1610612736,
+     "OSDiskBytes": 4294967296,
+     "ordinaryRAMBytes": 536870912,
+     "ordinaryDiskBytes": 134217728,
+     "ownRAMBytes": 2415919104,
+     "ownNewBytes": 1073741824,
++    "Nadav": {
++      "ram": 1610612736,
++      "newBytes": 1073741824,
++      "status": "New source-only tmpfs/copy notice; includes1GiB tmpfs in1.5GiB RAM; actual terminal not held"
++    },
++    "Yonatan": {
++      "ram": 536870912,
++      "newBytes": 67108864,
++      "status": "Separate forecast retained; entry not held"
++    },
++    "Shortcuts": {
++      "ram": 2147483648,
++      "newBytes": 2147483648,
++      "status": "Conservative maximum of serial source.25/64 then TS2/2 proposals; no new actual entry held"
++    },
+     "old902": {
+       "ram": 268435456,
+       "newBytes": 16777216,
+-      "status": "Unknown retained; unchanged"
++      "status": "Historical unknown retained"
+     },
+-    "shortcutsInstall": {
+-      "ram": 2147483648,
+-      "newBytes": 2147483648,
+-      "status": "Owner reports returned; conservative full reservation retained for this gate"
++    "CoreAST": {
++      "ram": 0,
++      "newBytes": 0,
++      "status": "Qualified returned de8f215c09:13:51; not charged again"
+     },
+-    "shortcutsStage": {
+-      "ram": 134217728,
+-      "newBytes": 67108864,
+-      "status": "Final return pending; retained"
++    "Transit": {
++      "ram": 0,
++      "newBytes": 0,
++      "status": "Qualified returned9437974d09:11:16; no current phase held"
+     },
+-    "peerRAMBytes": 2550136832,
+-    "peerDiskBytes": 2231369728,
+-    "requiredRAMBytes": 7113539584,
+-    "requiredDiskBytes": 7734296576,
+-    "freshMeasured": {
+-      "freeDisk": 41372004352,
+-      "memAvailable": 12699619328,
+-      "requiredDisk": 7734296576,
+-      "requiredRAM": 7113539584
++    "priorNadav": {
++      "ram": 0,
++      "newBytes": 0,
++      "status": "Old Go3/2/source scopes returned; replaced, not double charged"
+     },
++    "peerRAMBytes": 4563402752,
++    "peerDiskBytes": 3305111552,
++    "requiredRAMBytes": 9126805504,
++    "requiredDiskBytes": 8808038400,
++    "conservativePreservedRAMFloor": 9529458688,
+     "actualAdmission": null
+   }
+ }
