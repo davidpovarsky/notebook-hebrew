@@ -15,9 +15,11 @@ extension NotebookNativeManagedEditor {
 
     /// Read the original rich styles and complete native window under the
     /// current child, signed document identity and existing native owner.
-    /// The selected epoch is supplied by the original document/renderer.
+    /// An explicit epoch stays bound to the original document/renderer. Omitting
+    /// it uses only the native reader's locked sole-active-epoch discovery;
+    /// this method never creates or activates an epoch.
     public func readExportRichDocument(
-        in document: UnifiedDocumentReference, epochCID: String
+        in document: UnifiedDocumentReference, epochCID: String? = nil
     ) async throws -> AnyStructuralRichReadObservation {
         try requireExportScope(document)
         return try await operations.withOperation { adapter, _ in
@@ -37,19 +39,22 @@ extension NotebookNativeManagedEditor {
     @discardableResult
     public func stageRichExport(
         in document: UnifiedDocumentReference,
-        epochCID: String,
+        epochCID: String? = nil,
         stageWindow: @escaping @Sendable (
             AnyStructuralRichReadObservation, AnyStructuralManagedAssetReferenceRead
         ) async throws -> Void,
         stageAsset: @escaping @Sendable (AnyStructuralManagedAssetReferenceReadRow, Data) async throws -> Void
     ) async throws -> AnyStructuralRichReadObservation {
         let rich = try await readExportRichDocument(in: document, epochCID: epochCID)
-        _ = try await stageStructuralExport(in: document, epochCID: epochCID,
+        // Discovery occurs only in the first original read. Every later read
+        // must use that returned epoch, even if the active epoch changes.
+        let selectedEpoch = rich.window.editor.epochCID
+        _ = try await stageStructuralExport(in: document, epochCID: selectedEpoch,
             stageWindow: { assets in
                 try rich.requireSameWindow(assets.window)
                 try await stageWindow(rich, assets)
             }, stageAsset: stageAsset)
-        let current = try await readExportRichDocument(in: document, epochCID: epochCID)
+        let current = try await readExportRichDocument(in: document, epochCID: selectedEpoch)
         try rich.requireSameWindow(current)
         return rich
     }
