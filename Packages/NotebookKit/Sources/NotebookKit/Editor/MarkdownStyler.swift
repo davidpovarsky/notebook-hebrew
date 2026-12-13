@@ -124,7 +124,7 @@ enum MarkdownStyler {
         style.baseWritingDirection = literal ? .leftToRight : NoteTextDirection.paragraph(line, in: text)
         style.alignment = literal ? .left : .natural
         if !literal, let rich = RichStyleRenderer.paragraphStyle(in: line.spans, fallbackToFirstRun: true) {
-            RichStyleRenderer.paragraph(rich, into: style)
+            RichStyleRenderer.paragraph(rich, into: style, automaticDirection: style.baseWritingDirection)
         }
         storage.addAttribute(.paragraphStyle, value: style, range: line.fullRange)
     }
