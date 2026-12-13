@@ -1,0 +1,84 @@
+{
+  "schema": "NotebookP69Continuation02ExistingReceiptTransport.v1",
+  "initialRequests": [
+    "OBSERVE-RESULT.json",
+    "OBSERVE-PHYSICAL.mac-raw.json",
+    "OBSERVE-PROVIDER-CLOSURE.json",
+    "IMPORT-OBSERVATION.json",
+    "EXISTING-PREVIEW-IDENTITY.json",
+    "ADD-RESULT.json",
+    "ADD-PHYSICAL.mac-raw.json",
+    "ADD-PROVIDER-CLOSURE.json",
+    "NATIVE-IMPORTED-IDENTITY.json",
+    "ADD-ACTION-RESULT.json",
+    "ADD-INTENT.json",
+    "POST-ADD-IDENTITY-RAW.json"
+  ],
+  "initialFailures": [
+    {
+      "name": "OBSERVE-RESULT.json",
+      "error": "Incomplete/unknown original receipt response"
+    },
+    {
+      "name": "IMPORT-OBSERVATION.json",
+      "error": "Incomplete/unknown original receipt response"
+    },
+    {
+      "name": "EXISTING-PREVIEW-IDENTITY.json",
+      "error": "Incomplete/unknown original receipt response"
+    },
+    {
+      "name": "ADD-RESULT.json",
+      "error": "Incomplete/unknown original receipt response"
+    },
+    {
+      "name": "ADD-PHYSICAL.mac-raw.json",
+      "error": "Incomplete/unknown original receipt response"
+    },
+    {
+      "name": "NATIVE-IMPORTED-IDENTITY.json",
+      "error": "Incomplete/unknown original receipt response"
+    },
+    {
+      "name": "ADD-ACTION-RESULT.json",
+      "error": "Incomplete/unknown original receipt response"
+    }
+  ],
+  "retryBatches": [
+    {
+      "atUTC": "2026-12-13T11:44:33.552Z",
+      "names": [
+        "ADD-RESULT.json",
+        "ADD-PHYSICAL.mac-raw.json"
+      ],
+      "requests": 2
+    },
+    {
+      "atUTC": "2026-12-13T11:45:21.756Z",
+      "names": [
+        "OBSERVE-RESULT.json",
+        "NATIVE-IMPORTED-IDENTITY.json",
+        "ADD-ACTION-RESULT.json"
+      ],
+      "requests": 3
+    }
+  ],
+  "remainingExactFileReads": [
+    "IMPORT-OBSERVATION.json",
+    "EXISTING-PREVIEW-IDENTITY.json",
+    "observe-PROTECTED-BEFORE.json",
+    "observe-PROTECTED-AFTER.json",
+    "add-PROTECTED-BEFORE.json",
+    "add-PROTECTED-AFTER.json",
+    "observe-OLD-SHORTCUTS-BEFORE.json",
+    "observe-OLD-SHORTCUTS-AFTER.json",
+    "add-OLD-SHORTCUTS-BEFORE.json",
+    "add-OLD-SHORTCUTS-AFTER.json"
+  ],
+  "totalReadCalls": 27,
+  "uniqueNativeReceipts": 20,
+  "meaning": "Connector Internal errors affected receipt retrieval only. Later calls read those exact existing files; no source/worker/UI operation was replayed.",
+  "MacOperationReplays": 0,
+  "additionalReadDuringThisPublication": 0,
+  "actualNativeProviderResultsUnchanged": true
+}
