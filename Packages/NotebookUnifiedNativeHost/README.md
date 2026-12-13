@@ -73,6 +73,36 @@ composition still require integration and acceptance. A signed local outcome is
 not a remote/global acknowledgement. Notebook schema2 and sharedWrites=false
 remain unchanged.
 
+## Ordinary managed asset import
+
+`attachImportedAsset` uploads one image, PDF or other supported attachment
+through the original `ManagedDocumentsAdapter.attachAsset`. Pass the selected
+original snapshot/CAS, the existing import operation UUID, the retained source
+file and the actual consent value. The original uploader owns protected journal
+reservation, reconciliation and native content verification.
+
+The host's `retainOutcome` callback receives the original verified
+`AnyManagedAssetReference`. It must durably retain that exact receipt under the
+same import operation before returning. The callback runs inside the original
+workspace operation, before the Notebook child's final admission check. It must
+finish its awaited work without closing or draining that owner.
+
+These boundaries have different meanings:
+
+| Observation | Meaning for the caller |
+|---|---|
+| `retainOutcome` receives a verified receipt | The original uploader returned its verified outcome; durable retention still depends on the callback succeeding. |
+| The callback succeeds, then the child is revoked | The retained outcome survives, but method delivery is refused by the final child fence. |
+| The method returns successfully | Original upload, awaited retention and final child admission all succeeded. This is one asset outcome. |
+| The method throws or no callback was received | A native write may already have occurred. Preserve the operation, captured snapshot and source file for the original recovery flow. |
+
+A failure does not authorize a fresh mutation ID or prove that a repeated upload
+is safe. This consumer does not expose a new asset status/recovery endpoint or
+replace the producer's captured CAS. The host still composes all document and
+asset outcomes through its existing durable importer ledger before publishing
+an item or batch acknowledgement. Ordinary attachment import does not provide
+atomic rich-document import or enable structural/shared writes.
+
 ## Rich snapshot, images and attachments
 
 `readExportSnapshot` returns the original native snapshot to the host's existing
@@ -160,9 +190,23 @@ Apple compilation and actual mounted execution require the coordinated native
 phase. Historical native21/native31/serialized UIKit3 results retain their
 original sources and scopes; they do not qualify this new binding.
 
-Linux Swift 6.3.3 syntax receipts are retained under `Verification/` with exact
-input hashes and commands. Syntax parsing does not resolve imports, type-check
-modules, link native artifacts or establish a passing XCTest method.
+Syntax receipts are retained under `Verification/` with their exact input
+hashes, commands and toolchain versions. The initial receipts use Linux Swift
+6.3.3; later consumer additions record Swift 6.4.3. Syntax parsing does not
+resolve imports, type-check modules, link native artifacts or establish a
+passing XCTest method.
+
+The separate `--fixture managed-assets` successor exercises
+`attachImportedAsset` and the three ordinary export methods using original PNG
+and PDF bytes. Its PDF callback durably retains the original receipt and then
+revokes the child. The method must refuse delivery with `ownerRevoked`; a new
+child reads the same attachment without another upload. The callback's private
+fixture journal does not qualify the production importer or batch ledger.
+[The managed asset acceptance scenario](Validation/ManagedAssets/ACCEPTANCE.md)
+and [the separate host02 receipt](Verification/ManagedAssetsHost02/README.md)
+record the exact candidate and preparation scope. Apple typecheck and this
+XCTest remain **NOT_RUN**; the earlier managed-editor fixture and source39 host
+receipts retain their original inputs.
 
 ## Source identity inspection
 
