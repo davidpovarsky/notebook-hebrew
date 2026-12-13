@@ -1,0 +1,85 @@
+{
+  "at": "2026-12-13T22:09:07.517189+00:00",
+  "scope": "ROOT_FAILED_RUN_PROOF_AND_RETAINED_PRODUCTS_QUALIFICATION",
+  "sharedMacAllocation": 0,
+  "nativeReruns": 0,
+  "results": [
+    {
+      "proof": "f0c4eda38158f1c2d23bf79257908d172fa945f4",
+      "deliveryFiles": 59,
+      "originalReceipts": 33,
+      "artifactMembersCRCAndBytes": 34,
+      "originalResolveExit": 0,
+      "buildStarts": 0,
+      "nativeStarts": 0,
+      "reason": "Original direct checkout-origin assertion after resolve; exact failing origin and workspace-state absent/unknown",
+      "physicalClosureSHA256": "533989cd08b4f4fc5ce467ab6605c5d424e92859ee58babb6555587e8d4a81d2"
+    },
+    {
+      "proof": "0f4f8b25d35e618f44f01ff19bb48e9811f7d6be",
+      "deliveryFiles": 114,
+      "originalReceipts": 94,
+      "artifactMembersCRCAndBytes": 96,
+      "productsFiles": 319,
+      "productsLogicalBytes": 254323609,
+      "allProductModeSizeSHAAndCRCVerified": true,
+      "buildStatus": "PASS_BFT_SIGNATURES_RESOURCES",
+      "nativeStatus": "NOT_RUN_ZERO_STARTS_ORIGINAL_360_TIMEOUT",
+      "phaseClosures": [
+        {
+          "path": "uikit-build/OWNED-PHASE-EXIT-build.json",
+          "phase": "build",
+          "pid": 2172,
+          "returncode": 0,
+          "timedOut": false
+        },
+        {
+          "path": "uikit-build/OWNED-PHASE-EXIT-resolve.json",
+          "phase": "resolve",
+          "pid": 1482,
+          "returncode": 0,
+          "timedOut": false
+        },
+        {
+          "path": "uikit-test/OWNED-PHASE-EXIT-boot.json",
+          "phase": "boot",
+          "pid": 15691,
+          "returncode": 0,
+          "timedOut": false
+        },
+        {
+          "path": "uikit-test/OWNED-PHASE-EXIT-bootstatus.json",
+          "phase": "bootstatus",
+          "pid": 15884,
+          "returncode": 0,
+          "timedOut": false
+        },
+        {
+          "path": "uikit-test/OWNED-PHASE-EXIT-diagnostic-sample.json",
+          "phase": "diagnostic-sample",
+          "pid": 16567,
+          "returncode": -15,
+          "timedOut": true
+        },
+        {
+          "path": "uikit-test/OWNED-PHASE-EXIT-shutdown.json",
+          "phase": "shutdown",
+          "pid": 16693,
+          "returncode": 0,
+          "timedOut": false
+        },
+        {
+          "path": "uikit-test/OWNED-PHASE-EXIT-test.json",
+          "phase": "test",
+          "pid": 16177,
+          "returncode": -15,
+          "timedOut": true
+        }
+      ],
+      "diagnosticActualSeconds": 16.262249792000034,
+      "diagnosticDeclaredSeconds": 15,
+      "physicalClosureSHA256": "0dc1c29bf3b1ad55ec1f9c6cf5b0dddd691153719cec4ddbf368f036c8ca8701"
+    }
+  ],
+  "seconds": 5.866340663997107
+}

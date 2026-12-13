@@ -1,0 +1,124 @@
+{
+  "at": "2026-12-13T22:12:13.972352+00:00",
+  "status": "ROOT_NATIVE4_EXACT_PASS_AND_PHYSICAL_CLOSURE_QUALIFIED",
+  "source": "da7e7ef2c1d76240a8fb0082cead699d3595707b",
+  "control": "b08cc8eb010634802a7b03f4bd07540e028ca83f",
+  "proof": "b3c06bbc907836c0eb0e45518a76d733b825e58d",
+  "run": 49169086429,
+  "job": 151255416319,
+  "deliveryFiles": 155,
+  "originalRawFiles": 136,
+  "artifactID": 16699696209,
+  "artifactBytes": 85044613,
+  "artifactSHA256": "6b9d247b5a853dcd4582be7998081828c0a99a8271366eae39b15b7b027ba7b9",
+  "everyArtifactReceiptHashAndCRCVerified": true,
+  "productsFiles": 319,
+  "productsLogicalBytes": 254604790,
+  "everyProductModeSizeSHAAndCRCVerified": true,
+  "frozenControlHashesMatched": 13,
+  "strictOriginalQualifier": {
+    "exactCaseCount": 4,
+    "cases": [
+      {
+        "identity": "EditorSDKUIKitHostIdentityTests/testUIKitWorkspaceBackRestoresOnlyItsCurrentDocument()",
+        "case": "EditorSDKUIKitHostIdentityTests/testUIKitWorkspaceBackRestoresOnlyItsCurrentDocument",
+        "result": "Passed"
+      },
+      {
+        "identity": "EditorSDKUIKitHostIdentityTests/testUIKitWorkspaceClosingBeforeDeferredBackRetiresRestorationWithoutAnotherLoad()",
+        "case": "EditorSDKUIKitHostIdentityTests/testUIKitWorkspaceClosingBeforeDeferredBackRetiresRestorationWithoutAnotherLoad",
+        "result": "Passed"
+      },
+      {
+        "identity": "EditorSDKUIKitHostIdentityTests/testUIKitWorkspaceDeferredBackCannotRestoreAnotherDocument()",
+        "case": "EditorSDKUIKitHostIdentityTests/testUIKitWorkspaceDeferredBackCannotRestoreAnotherDocument",
+        "result": "Passed"
+      },
+      {
+        "identity": "EditorSDKUIKitHostIdentityTests/testUIKitWorkspaceDeferredBackCannotRestoreAnotherLoadOfTheSameDocument()",
+        "case": "EditorSDKUIKitHostIdentityTests/testUIKitWorkspaceDeferredBackCannotRestoreAnotherLoadOfTheSameDocument",
+        "result": "Passed"
+      }
+    ],
+    "startedExactlyOnce": true,
+    "passedExactlyOnce": true,
+    "skipped": 0,
+    "unexpectedCases": [],
+    "testCaseLines": [
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testUIKitWorkspaceBackRestoresOnlyItsCurrentDocument]' started.",
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testUIKitWorkspaceBackRestoresOnlyItsCurrentDocument]' passed (1.469 seconds).",
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testUIKitWorkspaceClosingBeforeDeferredBackRetiresRestorationWithoutAnotherLoad]' started.",
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testUIKitWorkspaceClosingBeforeDeferredBackRetiresRestorationWithoutAnotherLoad]' passed (0.210 seconds).",
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testUIKitWorkspaceDeferredBackCannotRestoreAnotherDocument]' started.",
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testUIKitWorkspaceDeferredBackCannotRestoreAnotherDocument]' passed (0.361 seconds).",
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testUIKitWorkspaceDeferredBackCannotRestoreAnotherLoadOfTheSameDocument]' started.",
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testUIKitWorkspaceDeferredBackCannotRestoreAnotherLoadOfTheSameDocument]' passed (0.318 seconds)."
+    ]
+  },
+  "rawWarningsPreserved": {
+    "appearance": 11,
+    "hapticMissingLibraryLines": 0,
+    "CoreUICatalogLines": 2
+  },
+  "phaseClosures": [
+    {
+      "phase": "build",
+      "pid": 1853,
+      "seconds": 298.599666834,
+      "returncode": 0,
+      "timedOut": false
+    },
+    {
+      "phase": "resolve",
+      "pid": 1468,
+      "seconds": 18.162761625,
+      "returncode": 0,
+      "timedOut": false
+    },
+    {
+      "phase": "boot",
+      "pid": 12312,
+      "seconds": 4.737145291000047,
+      "returncode": 0,
+      "timedOut": false
+    },
+    {
+      "phase": "bootstatus",
+      "pid": 12378,
+      "seconds": 55.512908041,
+      "returncode": 0,
+      "timedOut": false
+    },
+    {
+      "phase": "extract-summary",
+      "pid": 13877,
+      "seconds": 5.933270624999977,
+      "returncode": 0,
+      "timedOut": false
+    },
+    {
+      "phase": "extract-tests",
+      "pid": 14160,
+      "seconds": 0.12671691699995336,
+      "returncode": 0,
+      "timedOut": false
+    },
+    {
+      "phase": "shutdown",
+      "pid": 14161,
+      "seconds": 4.735994208000079,
+      "returncode": 0,
+      "timedOut": false
+    },
+    {
+      "phase": "test",
+      "pid": 12664,
+      "seconds": 153.38371716599994,
+      "returncode": 0,
+      "timedOut": false
+    }
+  ],
+  "physicalClosureSHA256": "a51bae05192a839160582e1b6fa35f0e829b6b0129643675ce92de0ed005db9c",
+  "scope": "Exactly four new original UIKit Workspace methods: successful Back restore to current document, newer navigation, public reload of same document, and Close without another load. Real NoteDocument/open/goBack/closeFile/original host/main queue barrier, visibleTop and original0.5 tolerance. All17 prior host methods byte preserved and not selected. No full navigation/Sidebar or device claim.",
+  "seconds": 6.003094754007179
+}
