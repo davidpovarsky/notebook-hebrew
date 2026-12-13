@@ -1,0 +1,79 @@
+name: Notebook carrier for original Anytype rich read-only Host9 and SDK3
+
+on:
+  push:
+    branches:
+      - test/notebook-rich-readonly12-carrier-daniel-20261213
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: notebook-rich-readonly12-carrier-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  original-rich-readonly12-carrier:
+    if: github.ref == 'refs/heads/test/notebook-rich-readonly12-carrier-daniel-20261213' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the reviewed Notebook carrier control
+        id: carrier
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Tools/Validation/NotebookRichReadOnly12Carrier/
+            /.github/workflows/notebook-rich-readonly12-carrier.yml
+
+      - name: Check out the exact original Anytype source and frozen controls
+        id: original
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: davidpovarsky/anytype-swift
+          ref: f988149c523168442acfe8d7ea389fd6be235814
+          path: original-rich74af
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Modules/PinkhaAnyEngine/
+            /Modules/PinkhaAnyHost/
+            /Modules/PinkhaAnyIntegration/
+            /Modules/PinkhaKit/
+            /Modules/UnifiedDocumentsSDK/
+            /Tools/Validation/NotebookRichReadOnly12/
+            /.github/workflows/notebook-rich-readonly12.yml
+
+      - name: Admit only an absent original run and execute the twelve original cases
+        timeout-minutes: 22
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B Tools/Validation/NotebookRichReadOnly12Carrier/ci.py run
+
+      - name: Independently verify own process return and original source custody
+        timeout-minutes: 2
+        if: always() && steps.carrier.outcome == 'success' && steps.original.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B Tools/Validation/NotebookRichReadOnly12Carrier/ci.py close
+
+      - name: Retain original inputs, streams, sealed bundles and route observations
+        if: always() && steps.carrier.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: notebook-rich-readonly12-carrier-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/notebook-rich-readonly12-74af11991e59-${{ github.run_id }}-${{ github.run_attempt }}/
+            !${{ runner.temp }}/notebook-rich-readonly12-74af11991e59-${{ github.run_id }}-${{ github.run_attempt }}/private-cache/**
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 1
+          compression-level: 0
