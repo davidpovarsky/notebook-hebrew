@@ -1,0 +1,13 @@
+--- a/READBACK.template.py
++++ b/READBACK.template.py
+@@ -133,8 +133,8 @@
+ result={"schema":"NotebookP69OwnedPreviewReadbackResult.v1","status":"HANDOFF_REQUIRED","closeDispatchAttempts":0,"newChildren":0,"controllerFilesystemWrites":False,"signalsSent":False,"AXCalls":0,"Open":0,"Add":0,"Run":0,"NotesCalls":0,"NotebookActions":0,"automaticRetry":False,"automaticSuccessor":False,"globalClosureQualified":False,"originalCloseOutcomeUnchanged":True,"postWindowSamples":[],"providerNaturalTerminalRequired":True}
+ try:
+  assert sys.platform=="darwin" and os.getuid()==os.geteuid()==0 and socket.gethostname()==PLAN["hostname"],"Host/caller mismatch"
+- assert PLAN["phase"]=="p69-owned-preview-close-readback-01" and PLAN["target"]["pid"]==79088 and PLAN["target"]["number"]==6047
+- assert PLAN["target"]["birth"]==[1796928405,190489] and PLAN["closeAttempt"]["jobID"]=="job_af8427583ca5" and PLAN["closeAttempt"]["closeDispatchAttempts"]==1 and PLAN["closeAttempt"]["AXPressReturn"]==0
++ assert PLAN["phase"]=="p69-owned-preview-close-readback-02" and PLAN["target"]["pid"]==79088 and PLAN["target"]["number"]==6084
++ assert PLAN["target"]["birth"]==[1796928405,190489] and PLAN["closeAttempt"]["jobID"]=="job_e306b8fc16e3" and PLAN["closeAttempt"]["closeDispatchAttempts"]==1 and PLAN["closeAttempt"]["AXPressReturn"]==0
+  assert PLAN["maximumCloseActions"]==0 and PLAN["maximumAXActions"]==0 and PLAN["AXUsed"] is False
+  assert AD["authorized"] is True and AD["limitedProfileRootAccepted"] is True and isinstance(AD["rootAuthority"],str) and AD["rootAuthority"]
+  assert AD["phase"]==PLAN["phase"] and AD["planCanonicalSHA256"]==hashlib.sha256(json.dumps(PLAN,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode("utf-8")).hexdigest()

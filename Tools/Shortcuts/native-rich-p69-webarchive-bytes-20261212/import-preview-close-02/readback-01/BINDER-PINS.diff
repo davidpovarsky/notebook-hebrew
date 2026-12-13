@@ -1,0 +1,13 @@
+--- a/DIRECT-DISPATCH.js
++++ b/DIRECT-DISPATCH.js
+@@ -9,8 +9,8 @@
+  return H.map(x=>x.toString(16).padStart(8,"0")).join("");
+ }
+ const fixed={
+-  "READBACK.template.py": "ec7a892f27d8aba0aa5376638fc8acf775241e1fa97b087f01e9688f68e69572",
+-  "PLAN.readback.json": "d0082f4ed3223778cf040ca5856ad5803d3182d040b9b75919932a9d564605c6"
++  "READBACK.template.py": "4d558801de3855f82545c4b9d23472fe3c6fbce750099cce2a0de767455ca5b5",
++  "PLAN.readback.json": "f7ee08c1d4d229a9f16bb502fe856502a94e3b7816b08fcbad17a0e895da517c"
+ };
+ const byteLength=s=>{let n=0;for(const c of s){const p=c.codePointAt(0);n+=p<128?1:p<2048?2:p<65536?3:4;}return n;};
+ const sorted=v=>Array.isArray(v)?v.map(sorted):v&&typeof v==="object"?Object.fromEntries(Object.keys(v).sort().map(k=>[k,sorted(v[k])])):v;

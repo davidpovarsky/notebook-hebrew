@@ -1,0 +1,198 @@
+{
+  "schema": "NotebookOwned6084ActualBoundReadbackSourceProof.v1",
+  "sourceOnly": true,
+  "noPythonOrHostExecution": true,
+  "original": {
+    "commit": "aa960a54ef8bc8130c8693874c4ad0ba0ad5e067",
+    "directory": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-preview-close-01/readback-01",
+    "workerSHA256": "ec7a892f27d8aba0aa5376638fc8acf775241e1fa97b087f01e9688f68e69572",
+    "planSHA256": "d0082f4ed3223778cf040ca5856ad5803d3182d040b9b75919932a9d564605c6",
+    "binderSHA256": "c2e0e305c8f8d1ce46b1c542a56db73ce2a7c393d703df740841344fa9258d8d"
+  },
+  "preparedRecipeCommit": "53b7b9fce2e838db981c46f4fbdc6e57c6fb7b80",
+  "workerLiteralChanges": [
+    [
+      "PLAN[\"phase\"]==\"p69-owned-preview-close-readback-01\"",
+      "PLAN[\"phase\"]==\"p69-owned-preview-close-readback-02\""
+    ],
+    [
+      "PLAN[\"target\"][\"number\"]==6047",
+      "PLAN[\"target\"][\"number\"]==6084"
+    ],
+    [
+      "PLAN[\"closeAttempt\"][\"jobID\"]==\"job_af8427583ca5\"",
+      "PLAN[\"closeAttempt\"][\"jobID\"]==\"job_e306b8fc16e3\""
+    ]
+  ],
+  "targetBirthLiteralUnchangedBecauseNewIntentAuthenticatesSameProcess": true,
+  "all8HelperBodiesExact": [
+    {
+      "name": "emit",
+      "exact": true
+    },
+    {
+      "name": "remaining",
+      "exact": true
+    },
+    {
+      "name": "identity",
+      "exact": true
+    },
+    {
+      "name": "same_identity",
+      "exact": true
+    },
+    {
+      "name": "read_observation",
+      "exact": true
+    },
+    {
+      "name": "exact_window",
+      "exact": true
+    },
+    {
+      "name": "assert_target_sample",
+      "exact": true
+    },
+    {
+      "name": "disk_and_rss",
+      "exact": true
+    }
+  ],
+  "CGOnlyAndBSDDefinitionsExact": true,
+  "fourPairs": [
+    {
+      "file": "READBACK.template.py",
+      "forward": true,
+      "inverse": true
+    },
+    {
+      "file": "PLAN.readback.json",
+      "forward": true,
+      "inverse": true
+    },
+    {
+      "file": "DIRECT-DISPATCH.js",
+      "forward": true,
+      "inverse": true
+    },
+    {
+      "file": "ADMISSION.readback.example.json",
+      "forward": true,
+      "inverse": true
+    }
+  ],
+  "actualClose": {
+    "commit": "b08a9cdc32f7c89141a050a210a7b7584c79afa2",
+    "directory": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-preview-close-02/actual-01",
+    "jobID": "job_e306b8fc16e3",
+    "provider": {
+      "name": "PROVIDER-TERMINAL.raw.json",
+      "bytes": 10005,
+      "sha256": "7c9e6f49fe05c37a46f65db66d557c0f1ef2af762307420d3a660cde7befed58"
+    },
+    "terminal": {
+      "name": "TERMINAL.raw.json",
+      "bytes": 5521,
+      "sha256": "6dcf9ec9b239712b8ed325280cc2fe335aa54eb11a42de9a241ad9259e16531b"
+    },
+    "intent": {
+      "name": "INTENT.raw.json",
+      "bytes": 1324,
+      "sha256": "fae61398c3354c9387c26b88dd7a00aa5298219299776a8e7519dfc82cebd6c1"
+    },
+    "actual": {
+      "name": "ACTUAL.json",
+      "bytes": 2964,
+      "sha256": "9f3a35f914ce0a953798b257273a81455c0acff2425878c8319db651ac781ecc"
+    },
+    "sourceSHA256": "e75732b9377bb453d008e9c99cfb9a28cfa89ab10eab864f18ead843164f59c8",
+    "oneClose": 1,
+    "AXPressReturn": 0,
+    "status": "UNCERTAIN_DO_NOT_RETRY_CLOSE",
+    "immediateCount": 1,
+    "freshTargetBirth": [
+      1796928405,
+      190489
+    ],
+    "originalOutcomeUnchanged": true
+  },
+  "actualReceiptJoin": {
+    "ref": "b08a9cdc32f7c89141a050a210a7b7584c79afa2",
+    "checks": {
+      "sixRawPins": true,
+      "naturalFailed1": true,
+      "oneEachEvent": true,
+      "terminalRawLine": true,
+      "intentRawLine": true,
+      "derivedResultHonest": true,
+      "sourceExact": true,
+      "bootstrapCommandExact": true,
+      "actualOneClose": true,
+      "uncertain": true,
+      "onePresentSample": true,
+      "targetExact": true,
+      "newObservation": true,
+      "exactHeading": true,
+      "noOtherActions": true,
+      "withinOriginalClock": true,
+      "oldOutcomeUnchanged": true
+    },
+    "count": 17,
+    "jobID": "job_e306b8fc16e3",
+    "sourceReconstructedOnly": true,
+    "noHostOrRuntime": true,
+    "result": "UNCERTAIN_DO_NOT_RETRY_CLOSE"
+  },
+  "oldEventLineTerminator": "Published raw event JSON is exactly the corresponding provider output line without its newline separator.",
+  "PLAN": {
+    "sha256": "f7ee08c1d4d229a9f16bb502fe856502a94e3b7816b08fcbad17a0e895da517c",
+    "canonicalSHA256": "aaaf1eff9ce52ac1ab52af217facdbb4e805cf048093d3a82e0891aadcd2b2d8",
+    "actualPriorCloseBound": true,
+    "futureRuntimeAuthority": null
+  },
+  "pins": {
+    "READBACK.template.py": {
+      "bytes": 12801,
+      "sha256": "4d558801de3855f82545c4b9d23472fe3c6fbce750099cce2a0de767455ca5b5"
+    },
+    "PLAN.readback.json": {
+      "bytes": 5683,
+      "sha256": "f7ee08c1d4d229a9f16bb502fe856502a94e3b7816b08fcbad17a0e895da517c"
+    },
+    "DIRECT-DISPATCH.js": {
+      "bytes": 5900,
+      "sha256": "f463d7a760873a40eec7cb8523c04240c541b1158fd0ff7129dad6cd76825323"
+    },
+    "ADMISSION.readback.example.json": {
+      "bytes": 531,
+      "sha256": "6cecaf1b3d32961cd2ccdb5f27b5808e79cb4005931e41519148ae79e2bc3eac"
+    }
+  },
+  "inputsSHA256": "66e8247883bca7af798cc33f49cfdb10d6adffc25c71a0695fb644e34128dd77",
+  "staticOnly": {
+    "falseAdmissionRefusal": "Error: Separate Root authority is not set",
+    "expiredExample": true,
+    "argumentBytes": {
+      "source": 18831,
+      "python": 20591,
+      "shell": 20704
+    },
+    "allUnder131072": true,
+    "noProviderCall": true
+  },
+  "semantics": {
+    "original60_40_20_10Unchanged": true,
+    "originalLimitedProfileUnchanged": true,
+    "twoCompleteExactWindowSamples": true,
+    "originalObservationBeforeAfterExact": true,
+    "currentBirthOrESRCH": true,
+    "noAXOrCloseOrOpenOrAdd": true,
+    "noFilesystemWritesOrChildren": true,
+    "unknownDoesNotMeanAbsent": true,
+    "naturalCompleteProviderRequired": true,
+    "oldCloseRemainsUncertain": true,
+    "noNativeImportOrNotebookAcceptance": true
+  },
+  "actualReadback": null
+}
