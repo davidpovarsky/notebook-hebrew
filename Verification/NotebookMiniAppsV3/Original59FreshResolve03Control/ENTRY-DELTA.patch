@@ -1,0 +1,63 @@
+--- original-entry03
++++ fresh-entry04
+@@ -4 +4 @@
+-H=Path('/Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6');SDK=Path('/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6');E=H/'entry-resolve-v3-03';EV=H/'original59-resolve-02';C=H/'control/run_union10_native_host.py';V=H/'control/physical_close.py'
++H=Path('/Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6');SDK=Path('/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6');E=H/'entry-resolve-v3-04';EV=H/'original59-resolve-03';C=H/'control/run_union10_native_host.no-maintenance-v3.py';V=H/'control/physical_close.no-maintenance-v3.py'
+@@ -7,2 +7,4 @@
+-assert sha(C)=='7337fc607b1d34851d8bb2a9102066dc14d5a680760e95c3a4f71cdac7a058bc' and sha(V)=='48656beb1635c24d24be29851627e13d50e4d65d5122b9b095800ea3312b089f'
+-sp=importlib.util.spec_from_file_location('original_custody_resolve_entry',SDK/'original-control-f871/run_union10_native_host.py');m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m)
++assert sha(C)=='42786b97ba36ea0b41441c3cf02bf7b4dc8bd353636c74a6d500d234a5713026' and sha(V)=='34501118f5a272e7ceca93acadf6cc21dfb5f34729c9cc479c4a24e076cb5db6'
++sp=importlib.util.spec_from_file_location('original_custody_resolve_entry',C);m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m)
++# Original prepare remains valid; old resolved graph is not reused because all
++# three original managed-cache paths are absent in current readback.
+@@ -10,5 +12,2 @@
+-('/Users/m1/builds/pinkha-v3-ayala-ui-49d39a71-36d7adfc/ui-build-validation/PHYSICAL_CLOSURE.json','c74def2161664f602d352cc70f81b0011cafe663dd0e00c38112bdde7cda833b'),
+-('/Users/m1/builds/pinkha-docx-current-lilach-49d39a71-mac2/candidate/evidence/original20-current-attempt02/INDEPENDENT-CLOSURE.json','60fa49776225a4ea5dab8a1a2f68e12b1c9255fb2babaec9b6539c36276f65d0'),
+-('/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/mac-install-attempt02/CLOSURE.json','0d8432e60354be7f2bee8fdfdec11ec5f06391dcfef2f2fcc90a3703d4d0ef91'),
+-('/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/native-artifact03/CLOSURE.json','7c9dc8f8e429fc1fcf07ca44c56973b5000a8f3b28b3d84f424f4ca69d9812f5')]
+-closures.append(('/Users/m1/builds/pinkha-shira-v3-49d39a71/bft-attempt09/INDEPENDENT_RETURN_1630.json','18ba5e0e6637889ea3840076461643105d986047234770c9c71813b510a3f147'))
++('/Users/m1/builds/pinkha-shira-v3-49d39a71/bft-attempt15/INDEPENDENT-RETURN.json','efeff63fedc7cde447fc947fe88e914cb0be896f38c4de1acd7a8c66e8d78601'),
++('/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/mac-check-attempt01/CLOSURE.json','5d88a0c3d690777ebb737f16f1edc55dfdfad4f7bdf604d6bd26620f4b09ca75')]
+@@ -17,2 +16,11 @@
+-assert sha(H/'original59-resolve-01/PHYSICAL-CLOSURE.json')=='e0d84f6bf086e6babe50660563346eb0eed81663fc3944478eb3eeb56e57ca70'
+-assert sha(H/'entry-resolve-v3-02/OUTER-PHYSICAL-READBACK.json')=='55bb4a3137883663db53464150743d89f4a61fd8026894730e1bd03b6ef117a5'
++assert sha(H/'original59-resolve-02/PHYSICAL-CLOSURE-LATE-V3-01.json')=='75ad413983c84872376f07ea68df451e9845ecdd28434be72c6de1e509dd7b94'
++assert sha(H/'entry-late-return-v3-01/OUTER-PHYSICAL-READBACK.json')=='eedb3c5898a19ad0054afe37acf3039406e50dabb2043915a583e884c8652874'
++assert sha('/Users/m1/.local/share/mac-storage/mac_storage.py')=='612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9'
++assert sha(H/'control/submit_gui_job.py')=='14a1b02176d8cfeaab8f7cad00691ac52f6c89ff1a9c0334a29745b8780c95ca'
++for name,h in {'mac_storage612.original.py':'612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9','mac_storage_no_maintenance.py':'a8fb86bf909080d85d1616b6dea26d544e61554fdf5eae979559fcad3bf91495','storage_pressure_v4.py':'6444822d29833c700ef25d8cc73c9afc474d589a6b66851bee5d1f237f3218c3','storage_retire_v4.py':'7119ab0db1026d2537d855b16d807d01a6b8705549080dd605ef530ec33eb15a'}.items():assert sha(H/'control/managed-storage-no-maintenance13dc'/name)==h
++oldplan=H/'original59-resolve-02/MANAGED-PLAN.json'
++assert sha(oldplan)=='5347e99eb78650f84a61e7e62d80cdc2859855278c3ea2a3594fc80388c32a09'
++oldpaths=json.loads(oldplan.read_text())
++for key in ['derived','sources','packages']:
++ assert not os.path.lexists(oldpaths[key]), ('Expected absent historical cache; do not borrow a replacement',key,oldpaths[key])
++
+@@ -33 +41 @@
+-joined=[];unknown=[];sqc_count=0;shira_active=0;ayala_active=0
++joined=[];unknown=[];sqc_count=0;shira_active=0;ayala_active=0;daniel_active=0
+@@ -42 +50 @@
+- if cwd=='/Users/m1/builds/pinkha-shira-v3-49d39a71/source':label='Shira actual successor, original maximum aggregateRSS2.5GiB and8GiBNEW';forecast=2.5;shira_active+=1
++ if cwd=='/Users/m1/builds/pinkha-shira-v3-49d39a71/source':label='Shira actual successor, current bounded2.5GiB RSS and4GiBNEW';forecast=2.5;shira_active+=1
+@@ -44 +52 @@
+- elif cwd.startswith('/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c'):label='Daniel actual source03; full2GiB/3NEW held until qualified return';forecast=2
++ elif cwd.startswith('/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c'):label='Daniel observed current family; reserve2GiB/3NEW until qualified return';forecast=2;daniel_active+=1
+@@ -51 +59 @@
+-peerRAM=.5+2+.5+2.5*max(1,sqc_count)+2.5*shira_active+2*ayala_active;peerNEW=15+8*shira_active+2*ayala_active
++peerRAM=.5+2.5*max(1,sqc_count)+2.5*shira_active+2*ayala_active+2*daniel_active;peerNEW=.5+3*max(1,sqc_count)+4*shira_active+2*ayala_active+3*daniel_active
+@@ -53 +61 @@
+-required=(2.5+.75+peerRAM)*1024**3;diskRequired=(4+2+peerNEW)*1024**3
++required=(2.5+1+peerRAM)*1024**3;diskRequired=(4+4+peerNEW)*1024**3
+@@ -57 +65 @@
+-ad={'phase':'resolve','agent':'agent-01487939bbb644a78cd91b7d62ec829b','createdAtUnix':now,'startByUnix':now+120,'osRAMGiB':2.5,'osDiskGiB':4,'ownRAMGiB':.75,'ownNewGiB':2,'peerRAMGiB':peerRAM,'peerNewGiB':peerNEW,'forecastBasis':'Original cold APP20 resolver .75RAM/2NEW; original240s resolve/360s whole. New observed16:38 condition: only1 SQC Swift family, prior3 families absent from live census; original Shira09 independent18ba5e0e genuinely returned and source10 proposal is not a standing reservation per msg-d94459d. PeerRAM ordinary.5+Daniel source03 full2 (actualENTRY1644f748; terminal alone not release)+Lilach archive.5+SQC2.5 per observed family, minimumone while sequential tests continue. Any actual Shira successor adds2.5, any actual Ayala UI family adds2. No original gate/metric changed. PeerNEW15=oldOtz6+Cherri2+Daniel3+SQC3+ordinary.5+Lilach.5; any actual Shira adds8/Ayala adds2. Proposed future tasks require their own fresh admission and receive ours on entry. Prior source prepare and peer returns exact; original source/controller/lock/pins preserved.','sourceCustodyReceipt':str(H/'original59-prepare-01/PHYSICAL-CLOSURE.json'),'sourceCustodyReceiptSHA256':sha(H/'original59-prepare-01/PHYSICAL-CLOSURE.json'),'swiftpmMirrorConfig':None,'swiftpmMirrorSHA256':None,'joinedPeerRoots':joined,'actualCensusAt':m.utc(),'actualPreflightMemory':mem,'actualPreflightDiskBytes':free,'qualifiedPeerClosures':[{'path':p,'sha256':h} for p,h in closures],'queue':'P2 Archive separate; no build/native successor reservation'}
++ad={'phase':'resolve','agent':'agent-01487939bbb644a78cd91b7d62ec829b','createdAtUnix':now,'startByUnix':now+120,'osRAMGiB':2.5,'osDiskGiB':4,'ownRAMGiB':1,'ownNewGiB':4,'peerRAMGiB':peerRAM,'peerNewGiB':peerNEW,'forecastBasis':'Fresh original20-pin resolver after observed absence of all original managed paths; no warm or foreign-cache credit. Original phase240/whole360/jobs2/guards remain. Cold forecast1GiB RAM/4GiB NEW exceeds original minima. Original memory_state (physical*memory_pressure freePercent) is unchanged; supplemental vm_stat queues are not substituted. OS2.5RAM/4NEW. PeerRAM ordinary.5 plus SQC2.5 per observed family with minimumone still held; no SQC return assumed. PeerNEW ordinary.5+SQC3 per family minimumone. Shira15 returnefeff and Danielcheck5d88 are exact; any currently observed successor adds Shira2.5/4, Ayala2/2, Daniel2/3. Unknown heavy roots refuse. Historical Otz6 futureNEW was qualified separately by root f56dcfd7 preboot receipt and Cherri2 was an unentered forecast, not standing; neither is silently transferred or freed. All retained data and foreign leases unchanged. Fresh current census is required again by original worker. This is one resolve only; BFT/Native/mounted14 each need separate original admission','sourceCustodyReceipt':str(H/'original59-prepare-01/PHYSICAL-CLOSURE.json'),'sourceCustodyReceiptSHA256':sha(H/'original59-prepare-01/PHYSICAL-CLOSURE.json'),'swiftpmMirrorConfig':None,'swiftpmMirrorSHA256':None,'joinedPeerRoots':joined,'actualCensusAt':m.utc(),'actualPreflightMemory':mem,'actualPreflightDiskBytes':free,'qualifiedPeerClosures':[{'path':p,'sha256':h} for p,h in closures],'queue':'P2 Archive separate; no build/native successor reservation'}
+@@ -59,2 +67,2 @@
+-name='original13dc-resolve-v3-03';label='com.notebook.qa.1e6.'+name
+-args=['/opt/homebrew/bin/python3.12','-B',str(C),'resolve','--attempt','2','--preparation-attempt','1','--admission',str(ap),'--admission-sha256',sha(ap),'--installation-binding',str(bp),'--installation-binding-sha256',sha(bp),'--gui-label',label]
++name='original13dc-resolve-v3-04';label='com.notebook.qa.1e6.'+name
++args=['/opt/homebrew/bin/python3.12','-B',str(C),'resolve','--attempt','3','--preparation-attempt','1','--admission',str(ap),'--admission-sha256',sha(ap),'--installation-binding',str(bp),'--installation-binding-sha256',sha(bp),'--gui-label',label]
+@@ -62 +70 @@
+-r={'state':'ENTERED','at':m.utc(),'phase':'resolve','native':False,'build':False,'ownRAMGiB':.75,'ownNEWGiB':2,'commands':[],'guiLabel':label,'admissionSHA256':sha(ap),'wholeDeadlineSeconds':360};m.save('ENTRY.json',r)
++r={'state':'ENTERED','at':m.utc(),'phase':'resolve','native':False,'build':False,'ownRAMGiB':1,'ownNEWGiB':4,'commands':[],'guiLabel':label,'admissionSHA256':sha(ap),'wholeDeadlineSeconds':360};m.save('ENTRY.json',r)
+@@ -74 +82 @@
+- rc,cl=m.run_owned(['/opt/homebrew/bin/python3.12','-B',str(V),'resolve','--attempt','2'],H,m.ENV,timeout=min(30,remaining),phase='original-independent-close');r['commands'].append({'phase':'original-independent-close','exitCode':rc,'closure':cl})
++ rc,cl=m.run_owned(['/opt/homebrew/bin/python3.12','-B',str(V),'resolve','--attempt','3'],H,m.ENV,timeout=min(30,remaining),phase='original-independent-close');r['commands'].append({'phase':'original-independent-close','exitCode':rc,'closure':cl})
