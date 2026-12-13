@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "sourceSHA": "41c47fdaecb66a513794702750836f3eda049fc3",
+  "sourceParentSHA": "a89e8de50b897b8d058d87317d9889412979907f",
+  "originalController": "b048276d5139c55c25d377d537e0b43c4a4a16be",
+  "originalControllerPath": "Tools/Validation/editor-uikit-arrow-affinity1",
+  "sourceFiles": 450,
+  "sourceBytes": 9054547,
+  "originalUnitDriverSHA256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+  "originalUnitDriverByteExact": true,
+  "originalBuildWorkerByteExact": true,
+  "originalDiagnosticByteExact": true,
+  "hostOriginalMethodsPreserved": 15,
+  "originalNineMethodReconstructionSHA256": "f92e943c98b0448b3333d5aea4d089ea056f7999d6812209ba1c265910594df1",
+  "sourceLockFiles": [
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "gitMode": "100644",
+      "gitBlob": "6654dd6f0833ac4973586af0843e9b899c9b305f",
+      "bytes": 1203,
+      "sha256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+      "mode": "0644"
+    },
+    {
+      "path": "Packages/NotebookKit/Package.resolved",
+      "gitMode": "100644",
+      "gitBlob": "6654dd6f0833ac4973586af0843e9b899c9b305f",
+      "bytes": 1203,
+      "sha256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+      "mode": "0644"
+    },
+    {
+      "path": "Packages/NotesSyncKit/Package.resolved",
+      "gitMode": "100644",
+      "gitBlob": "e2c583a0bca964ef26a95ae8af445e13d6494c0d",
+      "bytes": 387,
+      "sha256": "521ee438e82c44c1862f5be51d3b106c0188478dfb7ef235e6843abfb57a1e77",
+      "mode": "0644"
+    }
+  ],
+  "originalPackageDependencyPins": [
+    {
+      "identity": "beautiful-mermaid-swift",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/lukilabs/beautiful-mermaid-swift",
+      "state": {
+        "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+        "version": "1.0.4"
+      }
+    },
+    {
+      "identity": "elk-swift",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/lukilabs/elk-swift",
+      "state": {
+        "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+        "version": "1.0.2"
+      }
+    },
+    {
+      "identity": "swiftmath",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/mgriebling/SwiftMath",
+      "state": {
+        "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+        "version": "1.7.3"
+      }
+    },
+    {
+      "identity": "swiftsoup",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/scinfu/SwiftSoup.git",
+      "state": {
+        "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+        "version": "2.14.4"
+      }
+    }
+  ],
+  "newSelectors": [
+    "NotebookEditorSDKNativeTests/AttachmentPickerTests/testOverlappingPickersKeepTheirOwnEditorAndCompleteOnce",
+    "NotebookEditorSDKNativeTests/AttachmentPickerTests/testReloadAndCancellationCannotRetargetLateCallbacks"
+  ],
+  "newExpectedTestCount": 2,
+  "freshBuildRequired": true,
+  "retainedProductsUsed": false,
+  "onlyControlAdaptations": "Source SHA/parent/file manifests, path/profile/agent/trigger namespace, exact fixture/class/count 2; original build/host/signature/resource/process/GUI/simulator guards remain",
+  "deadlines": {
+    "resolve": 240,
+    "build": 900,
+    "boot": 60,
+    "bootstatus": 180,
+    "test": 360,
+    "extractEach": 60,
+    "shutdown": 60
+  },
+  "resourceForecast": {
+    "workRAMGiB": 2,
+    "additionalTestDiagnosticBytes": 134217728,
+    "separateRAMReserveBytes": 536870912,
+    "sharedMacAllocation": 0
+  },
+  "knownDiagnosticLimitation": "The preserved independent diagnostic can exceed its declared15s wall measurement; no native timeout or outcome is relaxed, and actual receipts must be retained",
+  "native": "NOT_RUN",
+  "CI": "NOT_TRIGGERED",
+  "controllerFiles": {
+    "ci_binding.py": "f5082f8067cbbbd11d1dfe3385962d8edabc086346479b49656a9de38fb60089",
+    "ci_support.py": "d66bb1801beefffe0ca91c885c4c6eca9163433c5bac5c9af0ae59ebf61769bc",
+    "build_only.py": "0807b89c81520a978c7d7a289a93c47bfb9aa89ba3ee843047735a68ef5c61ea",
+    "test_only.py": "e5206415026bab27abf96c6a56e3a33f3e054c4fc25ac5a9dc033abf49ca6c84",
+    "coordinator.py": "7d082e753da1ceada502f60655e0fc4f1abd6d4c14de70daa7274b9669e14e96",
+    "original_uikit.py": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "unit_acceptance.py": "34def5f81fea083038a52c29f5f4c0367298b7d0bdec7d8e860ad1c2455f7eb5",
+    "startup_diagnostic.py": "d69412c0b8cd723bc5aaad95e92721cad90330b4d07c218b389d01343be34c4e",
+    "submit_gui_job.py": "312dab0769118bd1bb54957ebc4dc04dbcbfe30087421730367dceee44b598c4"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "sourceSHA": "41c47fdaecb66a513794702750836f3eda049fc3",
+  "at": "2026-12-13T20:24:04.862084+00:00",
+  "originalSourceVerifier": {
+    "function": "original_uikit.source_snapshot via unit_acceptance.verify_source",
+    "driverSHA256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "entryCount": 450,
+    "mismatches": []
+  },
+  "originalExpectedLedger": {
+    "count": 2,
+    "selectors": [
+      "NotebookEditorSDKNativeTests/AttachmentPickerTests/testOverlappingPickersKeepTheirOwnEditorAndCompleteOnce",
+      "NotebookEditorSDKNativeTests/AttachmentPickerTests/testReloadAndCancellationCannotRetargetLateCallbacks"
+    ],
+    "currentOriginalHostMethods": 15,
+    "reconstructedOriginalHostSHA256": "f92e943c98b0448b3333d5aea4d089ea056f7999d6812209ba1c265910594df1"
+  },
+  "strictQualifierDataChecks": {
+    "runtimeEvidence": false,
+    "syntheticHappyCaseCount": 2,
+    "negativeCases": [
+      {
+        "case": "missing xcresult case",
+        "rejected": true
+      },
+      {
+        "case": "duplicate xcresult case",
+        "rejected": true
+      },
+      {
+        "case": "foreign original cohort",
+        "rejected": true
+      },
+      {
+        "case": "raw pass missing",
+        "rejected": true
+      },
+      {
+        "case": "raw duplicate",
+        "rejected": true
+      },
+      {
+        "case": "failed result",
+        "rejected": true
+      },
+      {
+        "case": "skipped result",
+        "rejected": true
+      }
+    ]
+  },
+  "pythonAST": [
+    {
+      "path": "build_only.py",
+      "sha256": "0807b89c81520a978c7d7a289a93c47bfb9aa89ba3ee843047735a68ef5c61ea"
+    },
+    {
+      "path": "ci_binding.py",
+      "sha256": "f5082f8067cbbbd11d1dfe3385962d8edabc086346479b49656a9de38fb60089"
+    },
+    {
+      "path": "ci_support.py",
+      "sha256": "d66bb1801beefffe0ca91c885c4c6eca9163433c5bac5c9af0ae59ebf61769bc"
+    },
+    {
+      "path": "coordinator.py",
+      "sha256": "7d082e753da1ceada502f60655e0fc4f1abd6d4c14de70daa7274b9669e14e96"
+    },
+    {
+      "path": "original_uikit.py",
+      "sha256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4"
+    },
+    {
+      "path": "startup_diagnostic.py",
+      "sha256": "d69412c0b8cd723bc5aaad95e92721cad90330b4d07c218b389d01343be34c4e"
+    },
+    {
+      "path": "submit_gui_job.py",
+      "sha256": "312dab0769118bd1bb54957ebc4dc04dbcbfe30087421730367dceee44b598c4"
+    },
+    {
+      "path": "test_only.py",
+      "sha256": "e5206415026bab27abf96c6a56e3a33f3e054c4fc25ac5a9dc033abf49ca6c84"
+    },
+    {
+      "path": "unit_acceptance.py",
+      "sha256": "34def5f81fea083038a52c29f5f4c0367298b7d0bdec7d8e860ad1c2455f7eb5"
+    }
+  ],
+  "yaml": "PASS exact single trigger, existing xcode-27 runner",
+  "diffCheck": "PASS",
+  "native": "NOT_RUN",
+  "appleBuild": "NOT_RUN",
+  "dispatch": "NOT_TRIGGERED"
+}
