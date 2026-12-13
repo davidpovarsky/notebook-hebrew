@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "sourceSHA": "b533771df231b81d624708a005833854b558101c",
+  "sourceParent": "6ef1923475ccd20f2ced15ebcd262b20e701d11a",
+  "sourceFiles": 450,
+  "sourceBytes": 9066379,
+  "originalUnitDriver": {
+    "commit": "b8b10bafcfd68a5f8003a26c9d2c1fad9fd8cb96",
+    "path": "Documentation/Validation/UIKit-Rich3-20261211/run_uikit3.py",
+    "SHA256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "byteIdentical": true
+  },
+  "controllerBasis": {
+    "immediateFreshController": "ca7fe2ce6cf14d66e2339cde7288ca7fe122e599",
+    "freshBuildSHA256": "0807b89c81520a978c7d7a289a93c47bfb9aa89ba3ee843047735a68ef5c61ea",
+    "diagnosticSHA256": "d69412c0b8cd723bc5aaad95e92721cad90330b4d07c218b389d01343be34c4e",
+    "nativeWaitAndDeadlinesUnchanged": true,
+    "qualifierAdaptation": "Same strict raw/xcresult exact-once acceptance; three explicit methods in one original class; exact reconstruction of all15 prior host methods."
+  },
+  "cohort": [
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitNewLoadRetiresPendingScrollRestoration",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitNewerScrollRestorationSurvivesEarlierTimeout",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping"
+  ],
+  "freshBFTRequired": true,
+  "retainedProductsUsed": false,
+  "deadlines": {
+    "resolve": 240,
+    "build": 900,
+    "boot": 60,
+    "bootstatus": 180,
+    "test": 360,
+    "extractEach": 60,
+    "shutdown": 60,
+    "termGrace": 10,
+    "killGrace": 10
+  },
+  "resourceForecast": {
+    "sourceBytes": 9066379,
+    "buildJobs": 1,
+    "workRAMGiB": 2,
+    "additionalTestDiagnosticBytes": 134217728,
+    "separateRAMReserveBytes": 536870912,
+    "sharedMacAllocation": 0
+  },
+  "diagnostic": {
+    "byteIdenticalToB4": true,
+    "noOutputThresholdSeconds": 180,
+    "sampleSeconds": 1,
+    "sampleDeadlineSeconds": 15,
+    "noNativeWaitCallback": true,
+    "failureAffectsAcceptance": false,
+    "knownObservedBudgetLimitation": "Prior sampler phases exceeded the declared15s despite separate termination/reap; actual durations and empty results remain recorded. This adaptation does not revise the original diagnostic or native360s."
+  },
+  "sourceReview": "Parent accepted focused Native3; Daniel source review accepted product and requested actual own expiry>=0.8, now added in b533. Native NOT_RUN.",
+  "coverage": [
+    "Same-byte and different public load retire pending scroll before actual inset update",
+    "Newer and identical repeated restoration keep own original0.8s expiry and viewport",
+    "Original unchanged reentrant load cannot restore superseded scroll mapping"
+  ],
+  "limitations": [
+    "No full navigation/Sidebar/physical device acceptance",
+    "Shared Mac allocation remains0; only actual native execution can accept this source"
+  ],
+  "acceptedCohortsNotInvoked": [
+    "NativeCaret9",
+    "AttachmentPicker2",
+    "reloadXCUI3",
+    "serializedUIKit3",
+    "FileOpener2",
+    "FolderAccessDelegate2",
+    "FolderWindow2",
+    "RichTableLayoutMac4",
+    "Kit141"
+  ],
+  "nativeStatus": "NOT_RUN",
+  "CIStatus": "NOT_TRIGGERED",
+  "guiBindings": {
+    "labelPrefix": "com.notebook.qa.editor-uikit-scroll-restoration3.",
+    "programDirectory": "Tools/Validation/editor-uikit-scroll-restoration3",
+    "submitSHA256": "31364ec291c42bce398c720ea57b785cd2664d7d9e6523af02a026715c605dd8",
+    "labelMatchesCoordinator": true,
+    "bothProgramFilesPresentAndInSparseCheckout": true
+  },
+  "runtimeHashes": {
+    "ci_binding.py": "6ac8e1582e33f877e7f98312c22ed1d2b399405a1150c33dc751304dbf013aa2",
+    "test_only.py": "408b07ee573d252eb076d442774c1697985e994a59e6f6214e698c9c4c2702b8",
+    "original_uikit.py": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "coordinator.py": "3b6c41ad33c34f2504a999a645360df6003befda8de747b23b511ef7a8c82465",
+    "startup_diagnostic.py": "d69412c0b8cd723bc5aaad95e92721cad90330b4d07c218b389d01343be34c4e",
+    "submit_gui_job.py": "31364ec291c42bce398c720ea57b785cd2664d7d9e6523af02a026715c605dd8",
+    "build_only.py": "0807b89c81520a978c7d7a289a93c47bfb9aa89ba3ee843047735a68ef5c61ea",
+    "ci_support.py": "f8dc6c4050f8e26ec816988367fe49654dd21452c01129f65e4670b70af37650",
+    "unit_acceptance.py": "c2e7c6cf5c6c25806fc4a3ec9a9adc71e71050d6917cf84019060accb6320e61"
+  }
+}
