@@ -17,6 +17,12 @@ public struct RichMarkdownStyle: Codable, Equatable, Sendable {
     public var spacingAfter: Double?
     public var paragraph: Bool?
     public var tableHeaderless: Bool?
+    /// Physical cell insets in points. They affect the native table box, not text runs.
+    public var cellPaddingTop: Double?
+    public var cellPaddingRight: Double?
+    public var cellPaddingBottom: Double?
+    public var cellPaddingLeft: Double?
+    public var cellVerticalAlignment: String?
     public init() {}
 
     public static let prefix = "<span data-nb-style=\""
@@ -32,6 +38,9 @@ public struct RichMarkdownStyle: Codable, Equatable, Sendable {
               fontFamily.map({ $0.utf8.count <= 128 && !$0.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains) }) ?? true,
               direction.map({ ["rtl", "ltr", "auto"].contains($0) }) ?? true,
               alignment.map({ ["left", "right", "center", "justify", "start", "end"].contains($0) }) ?? true,
+              [cellPaddingTop, cellPaddingRight, cellPaddingBottom, cellPaddingLeft].compactMap({ $0 })
+                .allSatisfy({ $0.isFinite && (0...96).contains($0) }),
+              cellVerticalAlignment.map({ ["top", "middle", "bottom"].contains($0) }) ?? true,
               [foreground, background].compactMap({ $0 }).allSatisfy(Self.validColor) else { return nil }
         return self
     }
