@@ -1,0 +1,70 @@
+--- a/PHYSICAL.template.py
++++ b/PHYSICAL.template.py
+@@ -1,4 +1,4 @@
+-"""NEW independent scoped return for the frozen57 diagnostic/repair; no source mutation."""
++"""Existing independent materialization return bound to one read-only private-cache inventory."""
+ import sys
+ sys.dont_write_bytecode=True
+ from pathlib import Path
+@@ -86,14 +86,14 @@
+  q["lease"]=lease();q["complete"]=True;q["finishedAtUTC"]=now()
+  q["emptyAndFree"]=all(x["absent"] for x in q["pids"]) and all(x["empty"] for x in q["groups"]) and all(x["free"] for x in q["locks"])
+  return q
+-record={"schema":"NotebookFrozen57MaterializationIndependentReturn.v1","outcome":"HANDOFF_REQUIRED","sourceSHA":PLAN["sourceSHA"],"observations":[],"sourceQualified":False,"diagnosticComplete":False,"sourceWritesByObserver":0,"originalArchiveFullQualified":False,"globalClosureClaim":False,"budgetsReleased":False,"providerNaturalTerminalRequired":True,"newChildren":0}
++record={"schema":"NotebookFrozen57PrivateCacheInventoryIndependentReturn.v1","outcome":"HANDOFF_REQUIRED","sourceSHA":PLAN["sourceSHA"],"observations":[],"sourceQualified":False,"inspectionComplete":False,"sourceWritesByObserver":0,"originalArchiveFullQualified":False,"globalClosureClaim":False,"budgetsReleased":False,"providerNaturalTerminalRequired":True,"newChildren":0}
+ try:
+  assert os.getuid()==0 and sys.platform=="darwin" and socket.gethostname()==PLAN["hostname"]
+  assert REQUEST["workerTerminalObserved"] is True and type(REQUEST["workerReturncode"]) is int
+- assert REQUEST["mode"] in ("diagnose","repair")
++ assert REQUEST["mode"]=="inspect-cache"
+  ev=Path(PLAN["evidencePaths"][REQUEST["mode"]]);raw=read(ev/"RESULT.json",PLAN["bounds"]["reportBytes"])
+  assert hashlib.sha256(raw).hexdigest()==REQUEST["resultSHA256"];r=json.loads(raw)
+- assert r["schema"]=="NotebookFrozen57MaterializationResult.v1" and r["sourceSHA"]==PLAN["sourceSHA"] and r["sourceManifestSHA256"]==PLAN["manifest"]["sha256"] and r["mode"]==REQUEST["mode"]
++ assert r["schema"]=="NotebookFrozen57PrivateCacheInventoryResult.v1" and r["sourceSHA"]==PLAN["sourceSHA"] and r["sourceManifestSHA256"]==PLAN["manifest"]["sha256"] and r["mode"]==REQUEST["mode"]
+  assert r["controllerPID"]==REQUEST["controllerPID"] and r["controllerPGID"]==REQUEST["controllerPGID"]
+  pids={r["controllerPID"],REQUEST["launcherPID"]};groups={r["controllerPGID"],REQUEST["launcherPGID"]}
+  for child in r["children"]:
+@@ -101,7 +101,24 @@
+   pids.add(child["pid"]);groups.add(child["pgid"])
+  assert all(type(x) is int and x>1 for x in pids|groups)
+  assert r["buildInvoked"] is False and r["ArchiveInvoked"] is False and r["GitIndexConfigSparseRefWrites"] is False and r["sourceDeletion"] is False
+- assert REQUEST["mode"]!="diagnose" or r["sourceWrites"]==0
++ assert r["sourceWrites"]==r["cacheWrites"]==r["sourceFilesScanned"]==0 and r["createdPaths"]==[]
++ inventory_qualified=False
++ if r["inspectionComplete"]:
++  assert r["outcome"]=="READ_ONLY_CACHE_INVENTORY_COMPLETE" and r["copyReceiptUnchanged"] and r["expectedInventoryUnchanged"] and r["originalFailureUnchanged"] and r["existingGitControlsUnchanged"]
++  documents={}
++  for key,name in (("expectedRowsReceipt","EXPECTED-ROWS.json"),("actualRowsReceipt","ACTUAL-ROWS.json"),("differenceReceipt","DIFFERENCE.json")):
++   receipt=r[key];assert receipt["path"]==str(ev/name)
++   body=read(ev/name,PLAN["bounds"]["reportBytes"])
++   assert len(body)==receipt["bytes"] and hashlib.sha256(body).hexdigest()==receipt["sha256"]
++   documents[name]=json.loads(body)
++  expected=documents["EXPECTED-ROWS.json"];actual=documents["ACTUAL-ROWS.json"];difference=documents["DIFFERENCE.json"]
++  assert expected["sourceManifestSHA256"]==PLAN["cacheInventory"]["sha256"]
++  assert expected["root"]==actual["root"]==difference["root"]==PLAN["cachePlan"]["sources"]
++  assert len(expected["rows"])==r["expectedRows"]==difference["expectedRows"] and len(actual["rows"])==r["actualRows"]==difference["actualRows"]
++  assert difference["originalListEqual"]==r["cacheMatchesExpected"]==(expected["rows"]==actual["rows"])
++  assert len(difference["missing"])==r["missingCount"] and len(difference["extra"])==r["extraCount"] and len(difference["changed"])==r["changedCount"]
++  assert difference["rowOrderOnlyDifference"]==r["rowOrderOnlyDifference"] and difference["repairAuthorized"] is False
++  inventory_qualified=True
+  assert ctypes.sizeof(ProcBSDInfo)==136
+  lib=ctypes.CDLL("/usr/lib/libproc.dylib",use_errno=True)
+  lib.proc_pidinfo.argtypes=[ctypes.c_int,ctypes.c_int,ctypes.c_uint64,ctypes.c_void_p,ctypes.c_int];lib.proc_pidinfo.restype=ctypes.c_int
+@@ -114,7 +131,7 @@
+  left()
+  complete=all(x["complete"] and x["emptyAndFree"] for x in record["observations"])
+  assert record["observations"][0]["lease"]==record["observations"][1]["lease"],"Lease changed during independent observations"
+- record.update(outcome="FULL_KNOWN_OPERATION_RETURN" if complete else "HANDOFF_REQUIRED",resultSHA256=REQUEST["resultSHA256"],workerReturncode=REQUEST["workerReturncode"],completeRecordedInventory=True,recordedPIDs=sorted(pids),recordedPGIDs=sorted(groups),workerOutcome=r["outcome"],diagnosticComplete=r["diagnosticComplete"],sourceQualified=bool(complete and REQUEST["workerReturncode"]==0 and r["materializationPass"]),sourceWrites=r["sourceWrites"],observerIdentity=me)
++ record.update(outcome="FULL_KNOWN_OPERATION_RETURN" if complete else "HANDOFF_REQUIRED",resultSHA256=REQUEST["resultSHA256"],workerReturncode=REQUEST["workerReturncode"],completeRecordedInventory=True,recordedPIDs=sorted(pids),recordedPGIDs=sorted(groups),workerOutcome=r["outcome"],inspectionComplete=bool(complete and REQUEST["workerReturncode"]==0 and inventory_qualified),sourceQualified=False,cacheQualified=False,sourceWrites=0,cacheWrites=0,observerIdentity=me)
+ except BaseException as exc:record["error"]={"type":type(exc).__name__,"detail":str(exc)[:1000]}
+ record["atUTC"]=now()
+ raw=(json.dumps(record,indent=2,sort_keys=True)+"\n").encode();assert len(raw)<=131072
+@@ -127,7 +144,7 @@
+  with os.fdopen(fd,"wb") as f:os.fchown(f.fileno(),501,20);f.write(raw);f.flush();os.fsync(f.fileno())
+  path=str(p)
+ except BaseException as exc:
+- record.update(outcome="HANDOFF_REQUIRED",persistenceError=type(exc).__name__+": "+str(exc)[:500],sourceQualified=False)
++ record.update(outcome="HANDOFF_REQUIRED",persistenceError=type(exc).__name__+": "+str(exc)[:500],sourceQualified=False,inspectionComplete=False)
+  raw=(json.dumps(record,indent=2,sort_keys=True)+"\n").encode()
+ print(json.dumps({"phase":"MATERIALIZATION_PHYSICAL_TERMINAL","outcome":record["outcome"],"path":path,"sha256":hashlib.sha256(raw).hexdigest() if path else None,"rawPhysicalBase64":base64.b64encode(raw).decode(),"budgetsReleased":False,"providerNaturalTerminalRequired":True}),flush=True)
+ sys.exit(0 if record["outcome"]=="FULL_KNOWN_OPERATION_RETURN" and path else 1)

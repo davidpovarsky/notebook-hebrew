@@ -1,0 +1,250 @@
+--- a/MATERIALIZE.template.py
++++ b/MATERIALIZE.template.py
+@@ -1,4 +1,6 @@
+-"""One read-only inventory/diff of the exact frozen57 private cache; no repair or build."""
++"""NEW frozen57 materialization diagnostic and separately admitted missing-only restoration.
++No checkout, reset, sparse/index/config/ref mutation, build, resolver, app, Notes or publication.
++"""
+ import sys
+ sys.dont_write_bytecode=True
+ from pathlib import Path, PurePosixPath
+@@ -154,6 +156,47 @@
+   emit({"phase":"CHILD_TERMINAL","pid":row["pid"],"exitCode":row["exitCode"],"naturalTerminalObserved":row["naturalTerminalObserved"],"endedAtUTC":row["endedAtUTC"]})
+ def git(*args,limit=65536):
+  return run(["/usr/bin/git","--no-optional-locks","-c","gc.auto=0","-C",PLAN["sourcePath"],*args],PLAN["bounds"]["catFileSeconds"] if args[0]=="cat-file" else 4,limit)
++def parent_fd(relative):
++ parts=PurePosixPath(relative).parts
++ assert parts and all(x not in ("",".","..") for x in parts) and not relative.startswith("/") and parts[0]!=".git"
++ fd=os.dup(root_fd)
++ try:
++  for part in parts[:-1]:
++   new=os.open(part,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=fd)
++   os.close(fd);fd=new
++  return fd,parts[-1]
++ except BaseException:os.close(fd);raise
++def scan():
++ rows=[]
++ for item in manifest["files"]:
++  alive();row={"path":item["path"],"expected":{k:item[k] for k in ("bytes","sha256","gitBlob","mode")},"status":"UNKNOWN"}
++  rows.append(row);pfd=None;fd=None
++  try:
++   try:pfd,leaf=parent_fd(item["path"])
++   except FileNotFoundError:row.update(status="MISSING_PARENT",repairEligible=False);continue
++   except OSError as exc:row.update(status="PARENT_CONFLICT",error=type(exc).__name__,errno=exc.errno,repairEligible=False);continue
++   try:s=os.stat(leaf,dir_fd=pfd,follow_symlinks=False)
++   except FileNotFoundError:row.update(status="MISSING",repairEligible=True);continue
++   row["identity"]=ident(s)
++   if stat.S_ISLNK(s.st_mode):row.update(status="SYMLINK_CONFLICT",repairEligible=False);continue
++   if not stat.S_ISREG(s.st_mode):row.update(status="TYPE_CONFLICT",repairEligible=False);continue
++   fd=os.open(leaf,os.O_RDONLY|os.O_NOFOLLOW,dir_fd=pfd);assert same(s,os.fstat(fd)),"Leaf changed before read"
++   h=hashlib.sha256();g=hashlib.sha1(("blob %d\0"%s.st_size).encode());n=0
++   while True:
++    alive();b=os.read(fd,1024*1024)
++    if not b:break
++    h.update(b);g.update(b);n+=len(b)
++   assert same(s,os.fstat(fd)) and same(s,os.stat(leaf,dir_fd=pfd,follow_symlinks=False)) and n==s.st_size,"Leaf changed during read"
++   row.update(actualSHA256=h.hexdigest(),actualGitBlob=g.hexdigest())
++   checks={"bytes":n==item["bytes"],"mode":stat.S_IMODE(s.st_mode)==int(item["mode"][-3:],8),"sha256":h.hexdigest()==item["sha256"],"gitBlob":g.hexdigest()==item["gitBlob"]}
++   row.update(status="MATCH" if all(checks.values()) else "EXISTING_MISMATCH",checks=checks,repairEligible=False)
++  except (OSError,AssertionError) as exc:
++   row.update(status="READ_OR_IDENTITY_CONFLICT",error=type(exc).__name__+": "+str(exc)[:300],repairEligible=False)
++  finally:
++   if fd is not None:os.close(fd)
++   if pfd is not None:os.close(pfd)
++ assert len(rows)==710
++ return {"complete":True,"files":710,"rows":rows,"missingPaths":[x["path"] for x in rows if x["status"]=="MISSING"],"missingParentPaths":[x["path"] for x in rows if x["status"]=="MISSING_PARENT"],"conflicts":[x["path"] for x in rows if x["status"] not in ("MATCH","MISSING")],"allMatch":all(x["status"]=="MATCH" for x in rows)}
+ def git_controls():
+  g=safe_absolute_directory(Path(PLAN["sourcePath"])/".git");rows={}
+  for relative in PLAN["sourceGitControls"]:
+@@ -194,40 +237,8 @@
+  requiredRAM=PLAN["bounds"]["operatingRAMBytes"]+AD["peerAdditionalRAMBytes"]+PLAN["bounds"]["ownRAMBytes"]
+  assert pressure!=4 and available>=requiredRAM and free>requiredDisk,"Fresh original operating floors plus actual peers do not fit"
+  return {"atUTC":now(),"freeBytes":free,"requiredDiskBytes":requiredDisk,"availableRAMRoundedBytes":available,"requiredRAMBytes":requiredRAM,"pressure":pressure}
+-def digest(path, deadline=None):
+-    h = hashlib.sha256()
+-    with Path(path).open("rb") as f:
+-        while True:
+-            if deadline is not None:
+-                bounded_timeout(deadline, 1)
+-            b = f.read(1024 * 1024)
+-            if not b:
+-                break
+-            h.update(b)
+-    return h.hexdigest()
+-
+-def tree_manifest(base, deadline):
+-    rows = []
+-    if not base.exists():
+-        return rows
+-    for p in sorted(base.rglob("*")):
+-        bounded_timeout(deadline, 1)
+-        s = p.lstat()
+-        item = {"path":str(p.relative_to(base)), "mode":stat.S_IMODE(s.st_mode)}
+-        if stat.S_ISLNK(s.st_mode):
+-            item.update(kind="symlink",target=os.readlink(p))
+-            assert not os.path.isabs(item["target"]) and (p.parent / item["target"]).resolve().is_relative_to(base.resolve()), "External product/cache symlink"
+-        elif stat.S_ISREG(s.st_mode):
+-            item.update(kind="file",bytes=s.st_size,sha256=digest(p,deadline))
+-        elif stat.S_ISDIR(s.st_mode):
+-            item["kind"] = "directory"
+-        else:
+-            raise AssertionError("Unsupported product/cache entry")
+-        rows.append(item)
+-    return rows
+-
+-R={"schema":"NotebookFrozen57PrivateCacheInventoryResult.v1","outcome":"FAILED","sourceSHA":PLAN["sourceSHA"],"sourceManifestSHA256":PLAN["manifest"]["sha256"],"mode":AD.get("mode"),"startedAtUTC":now(),"controllerPID":os.getpid(),"controllerPPID":os.getppid(),"controllerPGID":os.getpgrp(),"inspectionComplete":False,"cacheMatchesExpected":False,"sourceWrites":0,"cacheWrites":0,"sourceFilesScanned":0,"buildInvoked":False,"ArchiveInvoked":False,"appInvoked":False,"GitIndexConfigSparseRefWrites":False,"sourceDeletion":False,"automaticRetry":False,"automaticSuccessor":False,"budgetsReleased":False,"physicalClosureRequired":True}
+-ev=None;hard_end=None;work_end=None;root_fd=None;child=None;locks=[];children=[];created=[];new_cap=0
++R={"schema":"NotebookFrozen57MaterializationResult.v1","outcome":"FAILED","sourceSHA":PLAN["sourceSHA"],"sourceManifestSHA256":PLAN["manifest"]["sha256"],"mode":AD.get("mode"),"startedAtUTC":now(),"controllerPID":os.getpid(),"controllerPPID":os.getppid(),"controllerPGID":os.getpgrp(),"diagnosticComplete":False,"materializationPass":False,"sourceWrites":0,"all710VerifiedAfterRepair":False,"buildInvoked":False,"ArchiveInvoked":False,"appInvoked":False,"GitIndexConfigSparseRefWrites":False,"sourceDeletion":False,"automaticRetry":False,"automaticSuccessor":False,"budgetsReleased":False,"physicalClosureRequired":True}
++ev=None;hard_end=None;work_end=None;root_fd=None;child=None;locks=[];children=[];created=[];manifest=None;new_cap=0
+ env=dict(os.environ,PYTHONDONTWRITEBYTECODE="1",GIT_OPTIONAL_LOCKS="0",GIT_TERMINAL_PROMPT="0",GIT_NO_REPLACE_OBJECTS="1")
+ emit({"phase":"MATERIALIZATION_PROVIDER_ENTRY","atUTC":now(),"pid":os.getpid(),"ppid":os.getppid(),"pgid":os.getpgrp(),"childDispatched":False})
+ try:
+@@ -236,69 +247,87 @@
+  if os.getpgrp()!=os.getpid():os.setsid()
+  R.update(controllerPGID=os.getpgrp(),controllerIdentity=process_identity(os.getpid()))
+  emit({"phase":"MATERIALIZATION_ENTRY","atUTC":now(),"identity":R["controllerIdentity"],"mode":AD.get("mode")})
+- assert AD["authorized"] is True and AD["rootAuthority"]==PLAN["requiredRootAuthority"] and AD["sourceReviewReference"] and AD["MainWindowReference"]
++ assert AD["authorized"] is True and AD["rootAuthority"] and AD["sourceReviewReference"] and AD["MainWindowReference"]
+  assert AD["owner"]==PLAN["owner"]=="/root/apple_notes_sync" and AD["sourceSHA"]==PLAN["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+  assert AD["planSHA256"]==hashlib.sha256(json.dumps(PLAN,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+- assert AD["mode"]=="inspect-cache" and PLAN["runtimeAdmission"] is False
+- scope=AD["priorKnownScopeReturn"];assert scope["acceptedByRootReference"]
+- assert all(scope.get(k)==v for k,v in PLAN["acceptedArchive03Return"].items() if k in ("jobID","resultSHA256","physicalSHA256","aggregateSHA256","providerSHA256"))
+- start=dt.datetime.fromisoformat(AD["createdAtUTC"]);end=dt.datetime.fromisoformat(AD["absoluteDeadlineUTC"]);current=dt.datetime.now(dt.timezone.utc);window_end=dt.datetime.fromisoformat(AD["MainWindowDeadlineUTC"])
+- assert start.tzinfo and end.tzinfo and window_end.tzinfo and (end-start).total_seconds()==120 and 20<(end-current).total_seconds()<=120 and end<=window_end
++ assert AD["mode"] in ("diagnose","repair") and PLAN["runtimeAdmission"] is False
++ assert AD["priorKnownScopeReturn"]["acceptedByRootReference"] and re.fullmatch("[0-9a-f]{64}",AD["priorKnownScopeReturn"]["resultSHA256"]) and re.fullmatch("[0-9a-f]{64}",AD["priorKnownScopeReturn"]["providerSHA256"])
++ assert AD["priorKnownScopeReturn"]["recordedPIDs"]==[89931,89936,89975,90007,90018,90271] and AD["priorKnownScopeReturn"]["recordedPGIDs"]==[89936,89975,90007,90271]
++ start=dt.datetime.fromisoformat(AD["createdAtUTC"]);end=dt.datetime.fromisoformat(AD["absoluteDeadlineUTC"]);current=dt.datetime.now(dt.timezone.utc)
++ assert start.tzinfo and end.tzinfo and (end-start).total_seconds()==120 and 20<(end-current).total_seconds()<=120
+  hard_end=time.monotonic()+(end-current).total_seconds();work_end=hard_end-20
+  for k in ("peerAdditionalBudgetBytes","peerAdditionalRAMBytes"):assert type(AD[k]) is int and AD[k]>=536870912
+  assert AD["peerJoinReference"] and isinstance(AD["peerScopes"],list)
+- new_cap=PLAN["bounds"]["diagnosticNEWBytes"];assert new_cap==16777216
++ new_cap=PLAN["bounds"]["diagnosticNEWBytes"] if AD["mode"]=="diagnose" else PLAN["bounds"]["repairNEWBytes"]
+  source=safe_absolute_directory(PLAN["sourcePath"]);base=safe_absolute_directory(PLAN["stageRoot"])
+  root_fd=os.open(str(source),os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW);R["sourceRootIdentity"]=ident(os.fstat(root_fd))
+  assert R["sourceRootIdentity"]["uid"]==501 and R["sourceRootIdentity"]["gid"]==20
+  safe_absolute_directory(source/".git")
++ b,_=raw_leaf(PLAN["manifest"]["path"],PLAN["manifest"]["bytes"]);assert len(b)==235475 and hashlib.sha256(b).hexdigest()==PLAN["manifest"]["sha256"]
++ manifest=json.loads(b);assert manifest["sourceSHA"]==PLAN["sourceSHA"] and manifest["sourceTree"]==PLAN["sourceTree"] and len(manifest["files"])==710
++ assert len({x["path"] for x in manifest["files"]})==710 and sum(x["bytes"] for x in manifest["files"])==21030363
++ assert all(x["mode"] in ("100644","100755") and 0<=x["bytes"]<=1530797 and re.fullmatch("[0-9a-f]{64}",x["sha256"]) and re.fullmatch("[0-9a-f]{40}",x["gitBlob"]) for x in manifest["files"])
++ failure,_=raw_leaf(PLAN["failure"]["resultPath"],262144);assert hashlib.sha256(failure).hexdigest()==PLAN["failure"]["resultSHA256"] and json.loads(failure)["archiveDispatched"] is False
+  R["freshCapacity"]=capacity()
+  target_ev=Path(PLAN["evidencePaths"][AD["mode"]]);safe_absolute_directory(target_ev.parent);assert not os.path.lexists(target_ev)
+  target_ev.mkdir(mode=0o700);ev=target_ev;save("ADMISSION.json",AD);save("PLAN.json",PLAN)
+  lock_all();R["leaseBefore"]=lease_snapshot();R["gitControlsBefore"]=git_controls()
+  assert git("rev-parse","--verify","HEAD").decode().strip()==PLAN["sourceSHA"]
+- failure,failure_identity=raw_leaf(PLAN["failure"]["resultPath"],262144)
+- assert hashlib.sha256(failure).hexdigest()==PLAN["failure"]["resultSHA256"]
+- failed=json.loads(failure);assert failed["archiveDispatched"] is False and failed["error"]=="Prepared private cache changed"
+- copy_raw,copy_identity=raw_leaf(PLAN["cacheReceipt"]["path"],262144)
+- assert hashlib.sha256(copy_raw).hexdigest()==PLAN["cacheReceipt"]["sha256"]
+- cr=json.loads(copy_raw)
+- assert cr["outcome"]=="PASS" and cr["destination"]==PLAN["cachePlan"]["sources"] and cr["sourceSHA"]==PLAN["sourceSHA"]
+- assert cr["sourceUnchanged"] and cr["independentFileInodes"] and cr["alternateTargetsOwned"]
+- assert cr["manifestPath"]==PLAN["cacheInventory"]["path"] and cr["manifestSHA256"]==PLAN["cacheInventory"]["sha256"]
+- expected_raw,expected_identity=raw_leaf(cr["manifestPath"],PLAN["bounds"]["metadataBytes"])
+- assert hashlib.sha256(expected_raw).hexdigest()==cr["manifestSHA256"]
+- expected=json.loads(expected_raw)["destinationAfter"];assert isinstance(expected,list)
+- expected_by_path={x["path"]:x for x in expected};assert len(expected_by_path)==len(expected)
+- cache_root=Path(PLAN["cachePlan"]["sources"]);safe_absolute_directory(cache_root.parent)
+- root_before=None
+- try:
+-  s=cache_root.lstat();assert stat.S_ISDIR(s.st_mode) and not stat.S_ISLNK(s.st_mode)
+-  root_before=ident(s);assert s.st_uid==501 and s.st_gid==20
+- except FileNotFoundError:pass
+- R["expectedInventory"]={"path":cr["manifestPath"],"bytes":len(expected_raw),"sha256":cr["manifestSHA256"],"identity":expected_identity,"rowCount":len(expected),"acceptedCopyEntryCount":cr["entryCount"]}
+- R["expectedRowsReceipt"]=save("EXPECTED-ROWS.json",{"sourceManifestSHA256":cr["manifestSHA256"],"root":str(cache_root),"rows":expected})
+- actual=tree_manifest(cache_root,work_end)
+- alive();actual_by_path={x["path"]:x for x in actual};assert len(actual_by_path)==len(actual)
+- if root_before is None:
+-  assert not os.path.lexists(cache_root)
++ before=scan();R["before"]=before;R["diagnosticComplete"]=True
++ if AD["mode"]=="diagnose":
++  assert AD["repairDiagnostic"] is None and AD["missingPaths"] is None
++  R["outcome"]="DIAGNOSTIC_COMPLETED";R["materializationPass"]=before["allMatch"]
+  else:
+-  s=cache_root.lstat();assert stat.S_ISDIR(s.st_mode) and not stat.S_ISLNK(s.st_mode) and ident(s)==root_before
+- missing=sorted(set(expected_by_path)-set(actual_by_path));extra=sorted(set(actual_by_path)-set(expected_by_path))
+- changed=[{"path":p,"expected":expected_by_path[p],"actual":actual_by_path[p],"differingFields":[k for k in sorted(set(expected_by_path[p])|set(actual_by_path[p])) if expected_by_path[p].get(k)!=actual_by_path[p].get(k)]} for p in sorted(set(expected_by_path)&set(actual_by_path)) if expected_by_path[p]!=actual_by_path[p]]
+- difference={"schema":"NotebookExactPrivateCacheDifference.v1","root":str(cache_root),"expectedRows":len(expected),"actualRows":len(actual),"expectedRowsSHA256":R["expectedRowsReceipt"]["sha256"],"originalListEqual":actual==expected,"missing":[expected_by_path[p] for p in missing],"extra":[actual_by_path[p] for p in extra],"changed":changed,"rowOrderOnlyDifference":not missing and not extra and not changed and actual!=expected,"cause":"NOT_ESTABLISHED","repairAuthorized":False}
+- R["actualRowsReceipt"]=save("ACTUAL-ROWS.json",{"root":str(cache_root),"originalInventoryImplementation":"c263.tree_manifest","rows":actual})
+- R["differenceReceipt"]=save("DIFFERENCE.json",difference)
+- after_raw,after_identity=raw_leaf(cr["manifestPath"],PLAN["bounds"]["metadataBytes"]);assert after_raw==expected_raw and after_identity==expected_identity
+- after_copy,after_copy_identity=raw_leaf(PLAN["cacheReceipt"]["path"],262144);assert after_copy==copy_raw and after_copy_identity==copy_identity
+- after_failure,after_failure_identity=raw_leaf(PLAN["failure"]["resultPath"],262144);assert after_failure==failure and after_failure_identity==failure_identity
++  assert AD["repairDiagnostic"] and isinstance(AD["missingPaths"],list) and AD["missingPaths"]
++  d=AD["repairDiagnostic"];assert d["path"]==PLAN["evidencePaths"]["diagnose"]+"/RESULT.json"
++  raw,_=raw_leaf(d["path"],PLAN["bounds"]["reportBytes"]);assert hashlib.sha256(raw).hexdigest()==d["sha256"]
++  old=json.loads(raw);assert old["outcome"]=="DIAGNOSTIC_COMPLETED" and old["diagnosticComplete"] and old["mode"]=="diagnose" and old["sourceSHA"]==PLAN["sourceSHA"] and old["sourceManifestSHA256"]==PLAN["manifest"]["sha256"]
++  assert old["before"]["complete"] and old["before"]["files"]==710 and not old["before"]["conflicts"]
++  assert not before["conflicts"] and before["missingPaths"]==old["before"]["missingPaths"]==AD["missingPaths"],"Only the exact diagnosed and currently missing leaves are eligible"
++  wanted={x["path"]:x for x in manifest["files"]};units=os.statvfs(source).f_frsize
++  assert 0<units<=65536
++  forecast=sum(((wanted[x]["bytes"]+units-1)//units+1)*units for x in AD["missingPaths"])+PLAN["bounds"]["metadataBytes"]
++  assert forecast<=new_cap,"Actual missing-set allocation cannot fit"
++  R["repairForecastBytes"]=forecast;save("REPAIR-INTENT.json",{"sourceSHA":PLAN["sourceSHA"],"diagnostic":d,"missingPaths":AD["missingPaths"],"forecastBytes":forecast,"overwrite":False})
++  for path in AD["missingPaths"]:
++   alive();item=wanted[path]
++   payload=git("cat-file","blob",PLAN["sourceSHA"]+":"+path,limit=item["bytes"])
++   assert len(payload)==item["bytes"] and hashlib.sha256(payload).hexdigest()==item["sha256"] and hashlib.sha1(("blob %d\0"%len(payload)).encode()+payload).hexdigest()==item["gitBlob"]
++   pfd,leaf=parent_fd(path)
++   try:
++    try:os.stat(leaf,dir_fd=pfd,follow_symlinks=False)
++    except FileNotFoundError:pass
++    else:raise AssertionError("Target is no longer missing; no overwrite")
++    fd2,leaf2=parent_fd(path)
++    try:assert (os.fstat(fd2).st_dev,os.fstat(fd2).st_ino)==(os.fstat(pfd).st_dev,os.fstat(pfd).st_ino) and leaf2==leaf
++    finally:os.close(fd2)
++    save("RESTORE-%03d-INTENT.json"%(len(created)+1),{"atUTC":now(),"path":path,"gitBlob":item["gitBlob"],"sha256":item["sha256"],"bytes":item["bytes"],"mode":item["mode"],"exclusiveMissingLeaf":True})
++    fd=os.open(leaf,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,int(item["mode"][-3:],8),dir_fd=pfd)
++    created.append(str(source/path));R["sourceWrites"]=len(created)
++    try:
++     offset=0
++     while offset<len(payload):
++      alive();offset+=os.write(fd,payload[offset:offset+65536])
++     os.fchmod(fd,int(item["mode"][-3:],8));os.fsync(fd)
++     s=os.fstat(fd);assert s.st_uid==501 and s.st_gid==20 and s.st_nlink==1 and s.st_size==item["bytes"]
++    finally:os.close(fd)
++    os.fsync(pfd)
++   finally:os.close(pfd)
++   assert allocation()<=new_cap
++   v=os.statvfs(base);assert v.f_bavail*v.f_frsize>PLAN["bounds"]["operatingDiskBytes"]+AD["peerAdditionalBudgetBytes"]+max(0,new_cap-allocation())
++  after=scan();R["after"]=after;assert after["allMatch"],"Full original710 source guard still fails"
++  old_rows={x["path"]:x for x in before["rows"] if x["status"]=="MATCH"}
++  assert all(row==old_rows[row["path"]] for row in after["rows"] if row["path"] in old_rows),"Existing exact files changed"
++  R.update(outcome="MISSING_ONLY_RESTORED_AND_ALL710_VERIFIED",materializationPass=True,all710VerifiedAfterRepair=True)
+  R["gitControlsAfter"]=git_controls();assert R["gitControlsAfter"]==R["gitControlsBefore"]
+  assert git("rev-parse","--verify","HEAD").decode().strip()==PLAN["sourceSHA"]
+  R["leaseAfter"]=lease_snapshot();assert R["leaseAfter"]==R["leaseBefore"]
+- assert ident(os.fstat(root_fd))==R["sourceRootIdentity"] and same(os.fstat(root_fd),source.lstat())
+- R.update(outcome="READ_ONLY_CACHE_INVENTORY_COMPLETE",inspectionComplete=True,cacheMatchesExpected=actual==expected,expectedRows=len(expected),actualRows=len(actual),missingCount=len(missing),extraCount=len(extra),changedCount=len(changed),rowOrderOnlyDifference=difference["rowOrderOnlyDifference"],cacheRoot=str(cache_root),cacheRootIdentity=root_before,cacheRootAbsent=root_before is None,copyReceiptUnchanged=True,expectedInventoryUnchanged=True,existingGitControlsUnchanged=True,sourceRootUnchanged=True,originalFailureUnchanged=True,ownedAllocatedBytes=allocation(),noCauseInferred=True)
++ assert same(os.fstat(root_fd),Path(PLAN["sourcePath"]).lstat())
++ assert hashlib.sha256(raw_leaf(PLAN["manifest"]["path"],235475)[0]).hexdigest()==PLAN["manifest"]["sha256"]
++ assert hashlib.sha256(raw_leaf(PLAN["failure"]["resultPath"],262144)[0]).hexdigest()==PLAN["failure"]["resultSHA256"]
++ R.update(existingGitControlsUnchanged=True,originalFailureUnchanged=True,manifestUnchanged=True,ownedAllocatedBytes=allocation())
+ except BaseException as exc:
+- R.update(outcome="FAILED",inspectionComplete=False,error={"type":type(exc).__name__,"detail":str(exc)[:1500]},automaticRepairRetry=False)
++ R.update(outcome="FAILED",materializationPass=False,error={"type":type(exc).__name__,"detail":str(exc)[:1500]},partialNewLeavesPreserved=created,automaticRepairRetry=False)
+ finally:
+  if child is not None and child.poll() is None:
+   try:R["finalOwnedStop"]=terminate_owned(child,child.pid,min(hard_end-10,time.monotonic()+10))
+@@ -312,11 +341,11 @@
+   finally:os.close(fd)
+  if root_fd is not None:os.close(root_fd)
+  R.update(endedAtUTC=now(),children=children,locksReleased=release,createdPaths=created,ownMaxRSSBytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,maximumReapedChildRSSBytes=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,maximumRSSIsSampledNotContinuous=True)
+- if any(not x["released"] for x in release) or any(x["exitCode"] is None for x in children):R.update(outcome="HANDOFF_REQUIRED",inspectionComplete=False)
+- if hard_end is not None and time.monotonic()>=hard_end:R.update(outcome="HANDOFF_REQUIRED",inspectionComplete=False,wholeDeadlineExceeded=True)
++ if any(not x["released"] for x in release) or any(x["exitCode"] is None for x in children):R.update(outcome="HANDOFF_REQUIRED",materializationPass=False)
++ if hard_end is not None and time.monotonic()>=hard_end:R.update(outcome="HANDOFF_REQUIRED",materializationPass=False,wholeDeadlineExceeded=True)
+  receipt=None
+  if ev is not None:
+   try:receipt=save("RESULT.json",R)
+-  except BaseException as exc:R.update(outcome="HANDOFF_REQUIRED",inspectionComplete=False,persistenceError=str(exc)[:500])
+- emit({"phase":"MATERIALIZATION_TERMINAL","outcome":R["outcome"],"mode":R["mode"],"identity":R.get("controllerIdentity"),"controllerPID":R["controllerPID"],"controllerPGID":R["controllerPGID"],"result":receipt,"sourceWrites":0,"cacheWrites":0,"inspectionComplete":R["inspectionComplete"],"physicalClosureRequired":True,"budgetsReleased":False,"error":R.get("error")})
+-sys.exit(0 if R["outcome"]=="READ_ONLY_CACHE_INVENTORY_COMPLETE" else 1)
++  except BaseException as exc:R.update(outcome="HANDOFF_REQUIRED",materializationPass=False,persistenceError=str(exc)[:500])
++ emit({"phase":"MATERIALIZATION_TERMINAL","outcome":R["outcome"],"mode":R["mode"],"identity":R.get("controllerIdentity"),"controllerPID":R["controllerPID"],"controllerPGID":R["controllerPGID"],"result":receipt,"sourceWrites":R["sourceWrites"],"materializationPass":R["materializationPass"],"physicalClosureRequired":True,"budgetsReleased":False,"error":R.get("error")})
++sys.exit(0 if R["outcome"] in ("DIAGNOSTIC_COMPLETED","MISSING_ONLY_RESTORED_AND_ALL710_VERIFIED") else 1)

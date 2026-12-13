@@ -1,0 +1,49 @@
+--- a/DIRECT-SUPERVISOR.template.py
++++ b/DIRECT-SUPERVISOR.template.py
+@@ -1,4 +1,4 @@
+-"""NEW finite direct caller for one diagnose-only or separately admitted repair operation."""
++"""Existing finite direct materialization caller bound only to one read-only private-cache inventory."""
+ import sys
+ sys.dont_write_bytecode=True
+ from pathlib import Path
+@@ -104,11 +104,11 @@
+  return {"pgid":pgid,"returnBytes":n,"errno":err,"empty":n==0,"atUTC":now()}
+ end=dt.datetime.fromisoformat(AD["absoluteDeadlineUTC"]).timestamp()
+ procs=[];failures=[];physical=None;raw_physical=None;terminal=None;observations=[];error=None;worker_entry=None
+-aggregate={"schema":"NotebookFrozen57MaterializationDirectClosure.v1","outcome":"HANDOFF_REQUIRED","budgetsReleased":False,"sourceQualified":False,"diagnosticComplete":False,"originalArchiveFullQualified":False,"automaticRetry":False,"automaticSuccessor":False,"providerNaturalTerminalRequired":True}
++aggregate={"schema":"NotebookFrozen57PrivateCacheInventoryDirectClosure.v1","outcome":"HANDOFF_REQUIRED","budgetsReleased":False,"sourceQualified":False,"inspectionComplete":False,"originalArchiveFullQualified":False,"automaticRetry":False,"automaticSuccessor":False,"providerNaturalTerminalRequired":True}
+ try:
+  assert os.getuid()==0 and sys.platform=="darwin" and socket.gethostname()==PLAN["hostname"]
+- assert AD["authorized"] is True and AD["mode"] in ("diagnose","repair") and AD["rootAuthority"]
+- assert 0<end-time.time()<=120 and end-dt.datetime.fromisoformat(AD["createdAtUTC"]).timestamp()==120
++ assert AD["authorized"] is True and AD["mode"]=="inspect-cache" and AD["rootAuthority"]==PLAN["requiredRootAuthority"]
++ assert 0<end-time.time()<=120 and end-dt.datetime.fromisoformat(AD["createdAtUTC"]).timestamp()==120 and end<=dt.datetime.fromisoformat(AD["MainWindowDeadlineUTC"]).timestamp()
+  if os.getpgrp()!=os.getpid():os.setsid()
+  aggregate["providerIdentity"]=process_identity(os.getpid())
+  print(compact({"phase":"DIRECT_MATERIALIZATION_PROVIDER_ENTRY","identity":aggregate["providerIdentity"],"atUTC":now(),"absoluteDeadlineUTC":AD["absoluteDeadlineUTC"]}),flush=True)
+@@ -145,21 +145,21 @@
+   rows=[empty_group(x.pid) for x in procs];observations.append({"atUTC":now(),"groups":rows,"directChildrenReaped":all(x.poll() is not None for x in procs)})
+   if i==0:time.sleep(min(.25,max(0,end-time.time())))
+  full=pq.returncode==0 and physical["outcome"]=="FULL_KNOWN_OPERATION_RETURN" and len(observations)==2 and all(o["directChildrenReaped"] and all(r["empty"] for r in o["groups"]) for o in observations)
+- aggregate.update(outcome="FULL" if full else "HANDOFF_REQUIRED",sourceQualified=bool(full and physical["sourceQualified"]),diagnosticComplete=bool(full and physical["diagnosticComplete"]))
++ aggregate.update(outcome="FULL" if full else "HANDOFF_REQUIRED",sourceQualified=False,inspectionComplete=bool(full and physical["inspectionComplete"]))
+ except BaseException as exc:error={"type":type(exc).__name__,"detail":str(exc)[:1000]}
+ finally:
+  for proc in procs:
+   if proc.poll() is None:
+    try:failures.append({"finalOwnedStop":stop(proc),"pid":proc.pid})
+    except BaseException as exc:failures.append({"finalOwnedStopError":str(exc)})
+- if error is not None:aggregate.update(outcome="HANDOFF_REQUIRED",error=error,sourceQualified=False)
++ if error is not None:aggregate.update(outcome="HANDOFF_REQUIRED",error=error,sourceQualified=False,inspectionComplete=False)
+  aggregate.update(atUTC=now(),observations=observations,failures=failures,wholeDeadlineUTC=AD["absoluteDeadlineUTC"],withinWholeDeadline=time.time()<end,ownMaxRSSBytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+- if not aggregate["withinWholeDeadline"] or failures:aggregate.update(outcome="HANDOFF_REQUIRED",sourceQualified=False)
++ if not aggregate["withinWholeDeadline"] or failures:aggregate.update(outcome="HANDOFF_REQUIRED",sourceQualified=False,inspectionComplete=False)
+  if terminal and physical:
+   assert resource.getrusage(resource.RUSAGE_SELF).ru_maxrss<=PLAN["bounds"]["ownRAMBytes"]
+  raw=(json.dumps(aggregate,indent=2,sort_keys=True)+"\n").encode();receipt=None
+  try:receipt=save("DIRECT-CLOSURE.json",raw)
+  except BaseException as exc:
+-  aggregate.update(outcome="HANDOFF_REQUIRED",sourceQualified=False,persistenceError=str(exc)[:500]);raw=(json.dumps(aggregate,indent=2,sort_keys=True)+"\n").encode()
++  aggregate.update(outcome="HANDOFF_REQUIRED",sourceQualified=False,inspectionComplete=False,persistenceError=str(exc)[:500]);raw=(json.dumps(aggregate,indent=2,sort_keys=True)+"\n").encode()
+  print(compact({"phase":"DIRECT_MATERIALIZATION_TERMINAL","outcome":aggregate["outcome"],"receipt":receipt,"rawAggregateBase64":base64.b64encode(raw).decode(),"providerNaturalTerminalRequired":True,"budgetsReleased":False}),flush=True)
+ sys.exit(0 if aggregate["outcome"]=="FULL" else 1)
