@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "at": "2026-12-13T21:52:27.096218+00:00",
+  "status": "SOURCE_PROVENANCE_FIXTURES_PASS",
+  "sourceSHA": "bd550698e0cb80ffe3c5aeb39471cce46cb95c3d",
+  "xcodeSupportSHA256": "0adc645e6a3afaafe10481eae967bd806860a800e9f94a2faedce96aec5fd873",
+  "originalUIKitSHA256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+  "sourceFixtureScope": "Actual production functions with mocked bounded read-only Git outputs and real private fixture paths/workspace JSON; no Git network/Apple build/Native execution",
+  "fixtures": [
+    {
+      "name": "01-original-private-source-bare-route",
+      "status": "PASS",
+      "detail": {
+        "expected": "VERIFIED",
+        "actual": "VERIFIED",
+        "error": null,
+        "queryCount": 460,
+        "all23CheckoutsAndBoth23BareInventoriesCaptured": true,
+        "workspaceRawExact": true,
+        "capture": "01-original-private-source-bare-route/DEPENDENCY-PROVENANCE-1322919-1797198743423635373.json",
+        "captureSHA256": "f71dc9785c036ddab3262004168ef031126f4b8344ecf42548a113a90d88725e",
+        "validation": "01-original-private-source-bare-route/DEPENDENCY-VALIDATION-1322919-1797198743423635373.json",
+        "validationSHA256": "089a23c76c4bd272f6387965ff4de5cac39273081d6fde2a5b31630b17ab54b1",
+        "stableAcrossRepeatedSnapshots": true
+      }
+    },
+    {
+      "name": "02-original-direct-remote-route",
+      "status": "PASS",
+      "detail": {
+        "expected": "VERIFIED",
+        "actual": "VERIFIED",
+        "error": null,
+        "queryCount": 230,
+        "all23CheckoutsAndBoth23BareInventoriesCaptured": true,
+        "workspaceRawExact": true,
+        "capture": "02-original-direct-remote-route/DEPENDENCY-PROVENANCE-1322919-1797198743932248151.json",
+        "captureSHA256": "026c36240ed33bf81b0bf11703f9fc9fd4b4e49ab9b9b8c07eb6f85e0b34752b",
+        "validation": "02-original-direct-remote-route/DEPENDENCY-VALIDATION-1322919-1797198743932248151.json",
+        "validationSHA256": "ab5cf1d2dd89f32318edc7e3b515d4801f32ec63ab8bf5ce996a185b51c9bb55",
+        "stableAcrossRepeatedSnapshots": false
+      }
+    },
+    {
+      "name": "03-private-source-bare-to-package-bare",
+      "status": "PASS",
+      "detail": {
+        "expected": "VERIFIED",
+        "actual": "VERIFIED",
+        "error": null,
+        "queryCount": 230,
+        "all23CheckoutsAndBoth23BareInventoriesCaptured": true,
+        "workspaceRawExact": true,
+        "capture": "03-private-source-bare-to-package-bare/DEPENDENCY-PROVENANCE-1322919-1797198744346641952.json",
+        "captureSHA256": "291c49438c091d9ef2a0c335cc98cd5324a659c4cdcb33f70a1b1a3ebf88df92",
+        "validation": "03-private-source-bare-to-package-bare/DEPENDENCY-VALIDATION-1322919-1797198744346641952.json",
+        "validationSHA256": "acd48c00262a152fc832d921fa7b16d511309fa4e53bb1f7db20b3b61648901e",
+        "stableAcrossRepeatedSnapshots": false
+      }
+    },
+    {
+      "name": "04-first-url-mismatch-captures-all23",
+      "status": "PASS",
+      "detail": {
+        "expected": "UNQUALIFIED",
+        "actual": "UNQUALIFIED",
+        "error": "AssertionError(('Unexpected/duplicate package repository', {'path': '/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/ACTION5-CONTROL03-FIXTURES01/04-first-url-mismatch-captures-all23/packages/repositories/a2ui-c35193c9', 'name': 'a2ui-c35193c9', 'git': {'bare': {'command': ['/usr/bin/env', 'GIT_NO_LAZY_FETCH=1', 'GIT_OPTIONAL_LOCKS=0', '/usr/bin/git', '--no-optional-locks', '-C', '/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/ACTION5-CONTROL03-FIXTURES01/04-first-url-mismatch-captures-all23/packages/repositories/a2ui-c35193c9', 'rev-parse', '--is-bare-repository'], 'stdout': 'true\\n', 'exitCode': 0}, 'origin': {'command': ['/usr/bin/env', 'GIT_NO_LAZY_FETCH=1', 'GIT_OPTIONAL_LOCKS=0', '/usr/bin/git', '--no-optional-locks', '-C', '/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/ACTION5-CONTROL03-FIXTURES01/04-first-url-mismatch-captures-all23/packages/repositories/a2ui-c35193c9', 'config', '--get', 'remote.origin.url'], 'stdout': 'https://example.invalid/foreign.git\\n', 'exitCode': 0}}, 'candidateIdentity': None}))",
+        "queryCount": 229,
+        "all23CheckoutsAndBoth23BareInventoriesCaptured": true,
+        "workspaceRawExact": true,
+        "capture": "04-first-url-mismatch-captures-all23/DEPENDENCY-PROVENANCE-1322919-1797198744603286427.json",
+        "captureSHA256": "7c7681296f1c16c66e3d04f51c813f5532f16aec25e9d719eeccffb2ca0394dc",
+        "validation": "04-first-url-mismatch-captures-all23/DEPENDENCY-VALIDATION-1322919-1797198744603286427.json",
+        "validationSHA256": "59f98afd5c4f2e8e59a846da51735daa2927244fa509a768c1f49fa110320d48",
+        "stableAcrossRepeatedSnapshots": false
+      }
+    },
+    {
+      "name": "05-foreign-checkout-path-refused",
+      "status": "PASS",
+      "detail": {
+        "expected": "UNQUALIFIED",
+        "actual": "UNQUALIFIED",
+        "error": "AssertionError(('Checkout origin escaped original source repository', 'a2ui', '/foreign/cache/repositories/a2ui'))",
+        "queryCount": 230,
+        "all23CheckoutsAndBoth23BareInventoriesCaptured": true,
+        "workspaceRawExact": true,
+        "capture": "05-foreign-checkout-path-refused/DEPENDENCY-PROVENANCE-1322919-1797198744885281252.json",
+        "captureSHA256": "4c9162dad1f5c334e3bd18efbddef5d1cfd02a8fbe9082671318560a6df52b31",
+        "validation": "05-foreign-checkout-path-refused/DEPENDENCY-VALIDATION-1322919-1797198744885281252.json",
+        "validationSHA256": "fad21458a0cc3550b80664fdd2457419e9848979c3231b12eaad708e85e87314",
+        "stableAcrossRepeatedSnapshots": false
+      }
+    },
+    {
+      "name": "06-wrong-pinned-head-refused",
+      "status": "PASS",
+      "detail": {
+        "expected": "UNQUALIFIED",
+        "actual": "UNQUALIFIED",
+        "error": "AssertionError(('a2ui', '0000000000000000000000000000000000000000', ''))",
+        "queryCount": 230,
+        "all23CheckoutsAndBoth23BareInventoriesCaptured": true,
+        "workspaceRawExact": true,
+        "capture": "06-wrong-pinned-head-refused/DEPENDENCY-PROVENANCE-1322919-1797198745127463978.json",
+        "captureSHA256": "a80e91c54c1a25a7977eae96fd729022c59f861cbfe098b8e717269a2462df07",
+        "validation": "06-wrong-pinned-head-refused/DEPENDENCY-VALIDATION-1322919-1797198745127463978.json",
+        "validationSHA256": "72cf082db75cd750edce6f62aa3b9440455d3d8d4c1e70529be13be34691343f",
+        "stableAcrossRepeatedSnapshots": false
+      }
+    },
+    {
+      "name": "07-dirty-checkout-refused",
+      "status": "PASS",
+      "detail": {
+        "expected": "UNQUALIFIED",
+        "actual": "UNQUALIFIED",
+        "error": "AssertionError(('a2ui', '3ed9601862ecc78027e20ac80ad8b1b98a5d9079', ' M Package.swift\\n'))",
+        "queryCount": 230,
+        "all23CheckoutsAndBoth23BareInventoriesCaptured": true,
+        "workspaceRawExact": true,
+        "capture": "07-dirty-checkout-refused/DEPENDENCY-PROVENANCE-1322919-1797198745393012102.json",
+        "captureSHA256": "561671525c4674e0a00e66073431092181b4823b987e6edc2eb5fa63e4f47b8a",
+        "validation": "07-dirty-checkout-refused/DEPENDENCY-VALIDATION-1322919-1797198745393012102.json",
+        "validationSHA256": "d27c33243ad455a6ee6824f0066f50fab8e9d389ac0768cdc911dc0c6e88cdf8",
+        "stableAcrossRepeatedSnapshots": false
+      }
+    },
+    {
+      "name": "08-nonbare-cache-refused",
+      "status": "PASS",
+      "detail": {
+        "expected": "UNQUALIFIED",
+        "actual": "UNQUALIFIED",
+        "error": "AssertionError(('Non-bare source repository', {'path': '/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/ACTION5-CONTROL03-FIXTURES01/08-nonbare-cache-refused/sources/repositories/a2ui-c35193c9', 'name': 'a2ui-c35193c9', 'git': {'bare': {'command': ['/usr/bin/env', 'GIT_NO_LAZY_FETCH=1', 'GIT_OPTIONAL_LOCKS=0', '/usr/bin/git', '--no-optional-locks', '-C', '/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/ACTION5-CONTROL03-FIXTURES01/08-nonbare-cache-refused/sources/repositories/a2ui-c35193c9', 'rev-parse', '--is-bare-repository'], 'stdout': 'false\\n', 'exitCode': 0}, 'origin': {'command': ['/usr/bin/env', 'GIT_NO_LAZY_FETCH=1', 'GIT_OPTIONAL_LOCKS=0', '/usr/bin/git', '--no-optional-locks', '-C', '/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/ACTION5-CONTROL03-FIXTURES01/08-nonbare-cache-refused/sources/repositories/a2ui-c35193c9', 'config', '--get', 'remote.origin.url'], 'stdout': 'https://github.com/a2ui-project/a2ui\\n', 'exitCode': 0}, 'commit': {'command': ['/usr/bin/env', 'GIT_NO_LAZY_FETCH=1', 'GIT_OPTIONAL_LOCKS=0', '/usr/bin/git', '--no-optional-locks', '-C', '/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/ACTION5-CONTROL03-FIXTURES01/08-nonbare-cache-refused/sources/repositories/a2ui-c35193c9', 'cat-file', '-e', '3ed9601862ecc78027e20ac80ad8b1b98a5d9079^{commit}'], 'stdout': '', 'exitCode': 0}}, 'candidateIdentity': 'a2ui'}))",
+        "queryCount": 230,
+        "all23CheckoutsAndBoth23BareInventoriesCaptured": true,
+        "workspaceRawExact": true,
+        "capture": "08-nonbare-cache-refused/DEPENDENCY-PROVENANCE-1322919-1797198745660439399.json",
+        "captureSHA256": "9bd6cbd18a902b2435698498de6b0d88407d92effcfd408004eb2a66597906c0",
+        "validation": "08-nonbare-cache-refused/DEPENDENCY-VALIDATION-1322919-1797198745660439399.json",
+        "validationSHA256": "a09384acdc20c0eb2b2a15ad5951548266e62d2d5900f032e858843b19c4850d",
+        "stableAcrossRepeatedSnapshots": false
+      }
+    },
+    {
+      "name": "09-wrong-workspace-pin-refused",
+      "status": "PASS",
+      "detail": {
+        "expected": "UNQUALIFIED",
+        "actual": "UNQUALIFIED",
+        "error": "AssertionError(('Workspace revision/state mismatch', 'a2ui'))",
+        "queryCount": 230,
+        "all23CheckoutsAndBoth23BareInventoriesCaptured": true,
+        "workspaceRawExact": true,
+        "capture": "09-wrong-workspace-pin-refused/DEPENDENCY-PROVENANCE-1322919-1797198745883858981.json",
+        "captureSHA256": "a7d46c3a70fc1634f3493ca56ee175a862352eeb179dbd01e88261b108a640db",
+        "validation": "09-wrong-workspace-pin-refused/DEPENDENCY-VALIDATION-1322919-1797198745883858981.json",
+        "validationSHA256": "96f36bbf79ec8f6a2109293f5eb34ff030c3401a6d250e6d0c6a0e2d080cc7b9",
+        "stableAcrossRepeatedSnapshots": false
+      }
+    },
+    {
+      "name": "10-duplicate-identity-refused",
+      "status": "PASS",
+      "detail": {
+        "expected": "UNQUALIFIED",
+        "actual": "UNQUALIFIED",
+        "error": "AssertionError(('Unexpected/duplicate workspace dependency', 'a2ui'))",
+        "queryCount": 230,
+        "all23CheckoutsAndBoth23BareInventoriesCaptured": true,
+        "workspaceRawExact": true,
+        "capture": "10-duplicate-identity-refused/DEPENDENCY-PROVENANCE-1322919-1797198746098044037.json",
+        "captureSHA256": "b120481f882245c6c893a59988479295a908d39833bf9a23ae00e1617feb8676",
+        "validation": "10-duplicate-identity-refused/DEPENDENCY-VALIDATION-1322919-1797198746098044037.json",
+        "validationSHA256": "125057616f20bed1dde47e17b236f964093b6ec363ada48b585cc6d0f3ddd184",
+        "stableAcrossRepeatedSnapshots": false
+      }
+    },
+    {
+      "name": "11-query-failure-still-captures-all23",
+      "status": "PASS",
+      "detail": {
+        "expected": "UNQUALIFIED",
+        "actual": "UNQUALIFIED",
+        "error": "AssertionError(('Incomplete dependency observations', 'DEPENDENCY-PROVENANCE-1322919-1797198746300903078.json', [{'path': '/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/ACTION5-CONTROL03-FIXTURES01/11-query-failure-still-captures-all23/sources/checkouts/a2ui', 'query': 'origin', 'error': \"CalledProcessError(1, ['git', 'config'])\"}]))",
+        "queryCount": 230,
+        "all23CheckoutsAndBoth23BareInventoriesCaptured": true,
+        "workspaceRawExact": true,
+        "capture": "11-query-failure-still-captures-all23/DEPENDENCY-PROVENANCE-1322919-1797198746300903078.json",
+        "captureSHA256": "8b6527711a01ce484674f619cc3ad1ccb134594e3f851033daa26f472dc81946",
+        "validation": "11-query-failure-still-captures-all23/DEPENDENCY-VALIDATION-1322919-1797198746300903078.json",
+        "validationSHA256": "f0b5e549d6d22dc6c6e980accb3f3f2c599b3b20869897661dc05ba8ea18414b",
+        "stableAcrossRepeatedSnapshots": false
+      }
+    },
+    {
+      "name": "12-symlink-origin-alias-refused",
+      "status": "PASS",
+      "detail": {
+        "expected": "UNQUALIFIED",
+        "actual": "UNQUALIFIED",
+        "error": "AssertionError(('Checkout origin escaped original source repository', 'a2ui', '/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/ACTION5-CONTROL03-FIXTURES01/12-symlink-origin-alias-refused/foreign-alias'))",
+        "queryCount": 230,
+        "all23CheckoutsAndBoth23BareInventoriesCaptured": true,
+        "workspaceRawExact": true,
+        "capture": "12-symlink-origin-alias-refused/DEPENDENCY-PROVENANCE-1322919-1797198746513992712.json",
+        "captureSHA256": "7f1b7c710cf4e484e2f4e8b1deea3927161806d23997739d2fa8d5620475ed25",
+        "validation": "12-symlink-origin-alias-refused/DEPENDENCY-VALIDATION-1322919-1797198746513992712.json",
+        "validationSHA256": "8e0a4494d1204a24ef73bc3eeadac3cd21da6aeedf03f21a68504ee329b1839b",
+        "stableAcrossRepeatedSnapshots": false
+      }
+    },
+    {
+      "name": "13-symlink-bare-directory-refused",
+      "status": "PASS",
+      "detail": {
+        "expected": "UNQUALIFIED",
+        "actual": "UNQUALIFIED",
+        "error": "AssertionError(('Incomplete dependency observations', 'DEPENDENCY-PROVENANCE-1322919-1797198746740489869.json', [{'path': '/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/ACTION5-CONTROL03-FIXTURES01/13-symlink-bare-directory-refused/sources/repositories/a2ui-c35193c9', 'error': 'Dependency path is not a direct private directory'}]))",
+        "queryCount": 227,
+        "all23CheckoutsAndBoth23BareInventoriesCaptured": true,
+        "workspaceRawExact": true,
+        "capture": "13-symlink-bare-directory-refused/DEPENDENCY-PROVENANCE-1322919-1797198746740489869.json",
+        "captureSHA256": "3998549a788c02f1647ecc81c4d3d183e5da20f15c3331e16147424c6c6b3828",
+        "validation": "13-symlink-bare-directory-refused/DEPENDENCY-VALIDATION-1322919-1797198746740489869.json",
+        "validationSHA256": "9e4b9e034ed5e963445428b84b9556391b6871b5b9c54d5be8d8fc43f8c98daf",
+        "stableAcrossRepeatedSnapshots": false
+      }
+    },
+    {
+      "name": "14-original-unchanged-source-and-custody-bindings",
+      "status": "PASS",
+      "detail": {
+        "unchangedXcodeDefinitions": [
+          "case_method",
+          "decode_build_settings",
+          "descriptor_layout",
+          "observed_cases",
+          "qualify_xcresult",
+          "seed_metadata",
+          "validate_build_settings",
+          "verify_built_host",
+          "xcode_command"
+        ],
+        "unchangedControlFiles": [
+          "app_process.py",
+          "build_only.py",
+          "test_only.py",
+          "coordinator.py",
+          "submit_gui_job.py",
+          "product_retention.py",
+          "manifest.json",
+          "original-Package.resolved"
+        ],
+        "locationKeyByteExactOriginal": true,
+        "source2151PinsTestsDeadlinesUnchanged": true
+      }
+    }
+  ],
+  "AppleBuild": "NOT_RUN",
+  "NativeTests": "NOT_RUN",
+  "sourceOrPinsMutated": false
+}
