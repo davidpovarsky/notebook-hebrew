@@ -303,7 +303,7 @@ fileprivate final class NotebookMiniAppLibraryPresentation: Identifiable {
 /// the same instance twice. Normal dismissal waits for native persistence ACK;
 /// an explicit return after insertion leaves recovery with the original note.
 @MainActor @Observable
-fileprivate final class NotebookMiniAppComposer: Identifiable {
+final class NotebookMiniAppComposer: Identifiable {
     let id = UUID()
     var title = String(localized: "Mini App", bundle: .module)
     var document: HanlinRichDocument {
@@ -317,6 +317,8 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
     @ObservationIgnored private weak var workspace: Workspace?
     @ObservationIgnored private weak var note: NoteDocument?
     @ObservationIgnored private let binding: NotebookWorkspaceEditBinding
+    @ObservationIgnored private let editorLoad: Int
+    @ObservationIgnored private var isRetired = false
     #if canImport(UIKit)
     @ObservationIgnored private weak var host: NotebookMiniAppsHost?
     private var library: NotebookMiniAppLibraryPresentation?
@@ -328,6 +330,7 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
         self.workspace = workspace
         self.note = note
         self.binding = binding
+        editorLoad = workspace.editor.loadCount
         #if canImport(UIKit)
         self.host = host
         #endif
@@ -341,6 +344,8 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
     }
 
     func retire() {
+        guard !isRetired else { return }
+        isRetired = true
         actions.retire()
         binding.invalidate()
         #if canImport(UIKit)
@@ -385,7 +390,7 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
         library = NotebookMiniAppLibraryPresentation(id: id, view: view)
     }
 
-    func libraryBinding() -> Binding<NotebookMiniAppLibraryPresentation?> {
+    fileprivate func libraryBinding() -> Binding<NotebookMiniAppLibraryPresentation?> {
         let captured = library
         return Binding(get: { [weak self, weak captured] in
             guard let self, let captured, self.library === captured else { return nil }
@@ -396,7 +401,7 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
         })
     }
 
-    func closeLibrary(_ presentation: NotebookMiniAppLibraryPresentation) {
+    fileprivate func closeLibrary(_ presentation: NotebookMiniAppLibraryPresentation) {
         guard library === presentation, !isSaving else { return }
         library = nil
     }
@@ -435,10 +440,12 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
                 payload: NotebookTextStudioInstanceAccess.initialPayload(),
                 payloadFormat: .textStudioState)
             try insert(content, in: workspace)
+            _ = try requireCurrentWorkspace()
             try await workspace.flushEmbeddedContent()
+            _ = try requireCurrentWorkspace()
             showsSaveError = false
         } catch {
-            showsSaveError = true
+            if !isRetired { showsSaveError = true }
             // An applied native insertion belongs to the existing note draft.
             // Return to its original retry/recovery controls without reinsertion.
             if inserted, library?.id == libraryID { library = nil }
@@ -446,6 +453,17 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
         }
     }
     #endif
+
+    /// An inserted draft has consumed its one-use selection binding. Retain the
+    /// original native note/load lifetime for its subsequent flush and retry;
+    /// another load of the same NoteDocument is a different editor owner.
+    private func requireCurrentWorkspace() throws -> Workspace {
+        guard !isRetired, let workspace, let note, workspace.note === note,
+              workspace.editor.loadCount == editorLoad else {
+            throw NotebookWorkspaceEditError.staleSelection
+        }
+        return workspace
+    }
 
     private func insert(_ content: NotebookEmbeddedContent, in workspace: Workspace) throws {
         try binding.validate()
@@ -459,7 +477,7 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
     }
 
     func save() async -> Bool {
-        guard !isSaving else { return false }
+        guard !isRetired, !isSaving else { return false }
         isSaving = true
         actions.invalidate()
         defer { isSaving = false }
@@ -478,11 +496,13 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
             }
             // This awaits the original renderer frontier and native coordinated
             // write; a staged change alone does not dismiss the authoring sheet.
+            _ = try requireCurrentWorkspace()
             try await workspace.flushEmbeddedContent()
+            _ = try requireCurrentWorkspace()
             showsSaveError = false
             return true
         } catch {
-            showsSaveError = true
+            if !isRetired { showsSaveError = true }
             return false
         }
     }
@@ -490,14 +510,14 @@ fileprivate final class NotebookMiniAppComposer: Identifiable {
     func returnToNote() -> Bool {
         // The payload already belongs to the original native draft. This exit
         // permits its existing conflict/recovery UI; it is not a durability ACK.
-        inserted && !isSaving
+        !isRetired && inserted && !isSaving
     }
 
     @discardableResult
     func discard() -> Bool {
         // Once inserted, the existing native note owns the draft and recovery.
         // There is no second delete/rollback path in this consumer.
-        guard !inserted, !isSaving else { return false }
+        guard !isRetired, !inserted, !isSaving else { return false }
         actions.invalidate()
         binding.invalidate()
         return true
