@@ -45,10 +45,15 @@ rich/shared writes; that path needs the actual producer cohort and acceptance.
 | PinkhaKit/Package.swift | 17e64253dcb65f8f231f565511424edc6c2785ae |
 | PinkhaAnyHanlin/Package.swift | 4cc64486c1ff3b9959a278471282dbdfc83db040 |
 
-All four use the original absolute `TORAH_INSPECTOR_KIT_ROOT` override and the
-same fallback revision
-`fc4b0aca347e6ad9f9172231b3f06d0fba184fea`.
+PinkhaAnyNative, PinkhaAnyUI and PinkhaAnyHanlin support the original absolute
+`TORAH_INSPECTOR_KIT_ROOT` override. PinkhaKit instead retains its URL dependency
+without that environment override. All four select
+`fc4b0aca347e6ad9f9172231b3f06d0fba184fea` by default.
+An exact clean fc4 checkout is available at
+`/mnt/development/projects/notebook-torah-fc4-consumer-daniel`;
+its Package.swift blob is `5ec0de7727f3e99768c8f49d95734c74d90c1571`.
 The historical Native96c94-versus-Kitfc4 mismatch is not a current e16 blocker.
+Actual resolution must still prove one package identity for path and URL edges.
 
 Native/UI/Hanlin packages require `../../Dependencies/Hanlin`. That physical
 root must join the same qualified Hanlin SDK as the Notebook app. The current
@@ -75,3 +80,27 @@ The historical d527/managed artifact cannot be assumed to contain later
 source-v1 or complete-rich capabilities. A build must record the actual
 qualified profile, binary/source receipt, resources and original hosted
 entitlements. This review performs no artifact copying or Apple job.
+
+
+## Independent original native-host SDK profile
+
+The actual e16 `Tools/Hanlin/application-source.json` already declares the
+original `application-v1` profile at Hanlin
+`73ff7415a09fa4884ac7dc7447e9a76a6b5c8548`. Its 16 products exactly equal the
+union requested by PinkhaAnyNative, PinkhaAnyUI and PinkhaAnyHanlin. It does not
+supply current NotebookApp H6 tool preparation or M05bc TextStudio instances.
+
+The unchanged e16 preparation wrapper delegates to its exact original
+installer SHA256
+`783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076`
+and native helper
+`3be7bccbde64f269d837713740a4edbca9a2868118755fd78393b51f0a614a66`.
+It verifies the committed producer graph, selected products, original API
+source, actual native installation and full physical inventory. This profile
+is being installed in a separate owned GCP root; prepared controls and the
+unchanged contract are under `Verification/SDK73ff/`. A preparation record is
+not an install or native PASS.
+
+Direct Mac inspection also confirmed that Lilach's accepted R129 Native52
+ran the PinkhaKit component with fc4, without Hanlin/PinkhaAnyNative. Its result
+is retained in that exact scope and is not the full native-host closure.
