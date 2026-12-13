@@ -1,0 +1,70 @@
+--- original/native_common.py
++++ native_common.py
+@@ -4,23 +4,23 @@
+ from pathlib import Path
+ import subprocess, json, hashlib, os, time, datetime, shutil, signal, traceback, fcntl
+ 
+-ROOT = Path("/Users/m1/builds/notebook-current-mounted-miniapps-5d1c1ec6")
++ROOT = Path("/Users/m1/builds/notebook-mounted14-13dc-yoav-v3-3ebed39c")
+ SRC = ROOT / "source"
+-PROJECT = SRC / "Verification/NotebookCurrentMountedMiniAppsB318/NotebookMountedMiniAppsNativeHost.xcodeproj"
++PROJECT = SRC / "Verification/NotebookCurrentMountedMiniApps13DCV3/NotebookMountedMiniAppsNativeHost.xcodeproj"
+ LOCK = PROJECT / "project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+ SCHEME = "NotebookMountedMiniAppsNativeHost"
+ TARGET = "NotebookMountedMiniAppsNativeTests"
+-NOTEBOOK_SHA = "0d3892b1ff5149685481bbb9155431460bf29cf0"
+-HANLIN_SHA = "b3184a0beeb9af105ab4f574cb175165d9bf9e92"
++NOTEBOOK_SHA = "a84def779c90a5d6f1009c2e44ef8959e2757a15"
++HANLIN_SHA = "13dcbbf42c4d30126716c17632b8866a6dc2ccee"
+ LOCK_SHA = "1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108"
+-MANIFEST_SHA = "5012ed25e82ae7f96e983c136d590b880cd9c38deb992ed7fceefdf9321220f6"
+-assert hashlib.sha256((ROOT / "RESOLVE-STORAGE-PLAN.json").read_bytes()).hexdigest() == 'b68736322c73633b3d0a197b33c3050dd695b70600b1b644362bdf3e8862665e'
++MANIFEST_SHA = "9eabcbc11b6d9d0c0728dfcc3684fab198b295bbba6f089ba4795cf61124420d"
++assert hashlib.sha256((ROOT / "RESOLVE-STORAGE-PLAN.json").read_bytes()).hexdigest() == '15606ce4b11a557d9aa36f5c2a804c44f74db8b54766990c26c74239f8d911e6'
+ PLAN = json.loads((ROOT / "RESOLVE-STORAGE-PLAN.json").read_text())
+ DERIVED, SOURCES, PACKAGES = (Path(PLAN[x]) for x in ("derived", "sources", "packages"))
+-assert PLAN["job_key"] == "f333882f629eaa5eba964509"
++assert PLAN["job_key"] == "4cf105aaefd46276d4e14471"
+ assert PLAN["package_key"] == "384e31e70e439aa2cde56b91"
+ ENV = dict(os.environ, DEVELOPER_DIR="/Applications/Xcode.app/Contents/Developer")
+-SDK = Path("/Users/m1/builds/notebook-hanlin-appb318-5d1c1ec6/Vendor/HanlinSDK")
++SDK = Path("/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK")
+ SDK_OPERATION = SDK.parent.parent / "operation.lock"
+ ENV["NOTEBOOK_HANLIN_SDK_ROOT"] = str(SDK)
+ # The selected original union20 graph has no legacy UIM transport override.
+@@ -28,7 +28,7 @@
+     ENV.pop(key, None)
+ ENV["GIT_OPTIONAL_LOCKS"] = "0"
+ ALLOCATION = ["--workspace", str(SRC), "--project", "NotebookMountedMiniApps",
+-              "--profile", "ios-mounted14-sdk-b318-xcode27.0-5d1c1ec6",
++              "--profile", "ios-mounted14-sdk-13dc-xcode27.0-yoav3ebed39c",
+               "--dependency-file", str(LOCK)]
+ STRICT = ["-project", str(PROJECT), "-scheme", SCHEME, "-configuration", "Debug",
+           "-destination", "generic/platform=iOS Simulator", "-skipPackageUpdates",
+@@ -61,7 +61,7 @@
+             changed.append(row["path"])
+     assert len(manifest["files"]) == 466
+     selected_path = ROOT / "SELECTED-SOURCE-736.json"
+-    assert sha(selected_path) == "4a7e499edd2e2cd37f38781204ee8882a792313bb9f8a9ef169af4faaecc332f"
++    assert sha(selected_path) == "c2701b9f0f54aad51554be159bc7e1583d80f9e37963f7b8c2569af9fee472c6"
+     selected = json.loads(selected_path.read_text())
+     assert selected["revision"] == HANLIN_SHA and len(selected["records"]) == 736
+     expected_paths = {row["path"] for row in selected["records"]}
+@@ -81,13 +81,13 @@
+                 or (p.stat().st_mode & 0o777) != row["mode"]):
+             changed.append("SDK/" + row["path"])
+     fixed = {
+-        SDK.parent.parent / "HanlinSDK.lock.json": "407178ca68c7afaec62d505ce52cdcc0ccad8264ddf3be9fd041f99654d40725",
+-        SDK / ".hanlin-sdk/installation.json": "bcbcd0a26a7acf2a65e1c9df90a853ae3f18b05b3ead7ace5e23b5e60d2fcd99",
++        SDK.parent.parent / "union-profile-13dc-v3-01/source-inputs/HanlinSDK13DC.lock.json": "a8d121e6433b11f220aa82d55b3702c72eea4f836cb0041590ce4ad14e74e4be",
++        SDK / ".hanlin-sdk/installation.json": "ec423f7e3fac45a505b261b6bea5fa0b9909c638881f10341de31df9fb6fcdc4",
+         SDK / "Package.swift": "8e7b2c94dd8d4a32baaba1148bc570f028fffe23a2c866d6eba7fa97b3d6bc52",
+         SDK / "docs/agent-sdk/unified-package-manifest.json": "927bedfe188e7b74e41c5ac348dbde584f477c77b58f103d32fc7d33bf7bc64f",
+-        PROJECT.parent / "INPUTS.json": "4ab2900aa2be4e7e9dc4b15e22527274a312f03e7612311d55612bdd556e9fc1",
++        PROJECT.parent / "INPUTS.json": "baf50e2bbd918d30a802698e5a2cbd865ccb1d34d0622e46ac9d53f1e5958d43",
+         PROJECT.parent / "EXPECTED.json": "c05a256253b91885467869fd64e838303f244b25ad3b5d73d3eeb7a4136141af",
+-        PROJECT / "project.pbxproj": "75389dcea065b77a163cdb5d75d8652736e82bc3c048362d562857abe7f857a4",
++        PROJECT / "project.pbxproj": "f94e2eb4bdd348f035566faa50aaccadc86e3ae274fd7fc5f08cd72ea9bfa351",
+         PROJECT / "xcshareddata/xcschemes/NotebookMountedMiniAppsNativeHost.xcscheme": "95e585df1d5d2b190afa54d206c4d8c3c1838fa0f5554c3abd9887e5dbea146d",
+     }
+     for path, expected in fixed.items():

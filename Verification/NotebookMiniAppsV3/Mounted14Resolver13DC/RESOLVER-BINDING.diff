@@ -1,0 +1,11 @@
+--- original/RESOLVE.py
++++ RESOLVE.py
+@@ -2,7 +2,7 @@
+ import sys
+ 
+ def main():
+-    ev = ROOT / "evidence-resolve-sdk-b318-01"
++    ev = ROOT / "evidence-resolve-sdk-13dc-01"
+     ev.mkdir(exist_ok=False)
+     need, margin = map(float, sys.argv[1:3])
+     result = {"status": "NOT_RUN", "notebookSHA": NOTEBOOK_SHA, "hanlinSHA": HANLIN_SHA,
