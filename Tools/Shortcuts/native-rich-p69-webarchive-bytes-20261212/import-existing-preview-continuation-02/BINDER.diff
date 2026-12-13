@@ -1,0 +1,20 @@
+--- a/PRELOADED-DISPATCH.js
++++ b/PRELOADED-DISPATCH.js
+@@ -31,7 +31,7 @@
+   "EXACT-FILE-SIGNING.json": "b5c14ea6353a9bb1cb9dc4e7b2c403863756899d6ffeca2ff03937e3e42457df",
+   "SIGNED.base64.json": "c5871613144a4c0742c2b4be2d3955fd16206511954d6847fb80bf0d0c58987e",
+   "DIRECT-SUPERVISOR.template.py": "fc5f2945db57379b26e2298053fd40ba0589fccdb51b287a2e0b9a06f1c21e33",
+-  "PLAN.import.json": "3be98e81d31d011fe3343de399a7aa4e5c732823c635bb2e2ff713283c0be200"
++  "PLAN.import.json": "e8abeddbe7c85fb7348f113a71c79774eba2d9b190c6c057720cb7914512ca3a"
+ };
+  for(const [name,want] of Object.entries(fixed))if(typeof files[name]!=="string"||hash256(files[name])!==want)throw Error("Reviewed source/input mismatch "+name);
+  const plan=JSON.parse(files["PLAN.import.json"]);
+@@ -94,7 +94,7 @@
+ }
+ 
+ function p69PreloadInputs(files) {
+- const fixed={"PRELOAD-PLAN.json":"ed9dd39d4301afbdd061e652bc1647db9748f29c948108b052ff2137d47ac67c","PRELOAD-READER.py":"961c32860533f93ac74bf78cd6f71655a8a536bad69225f9cd1b774f007ae624","OBSERVE-PREPARED.expired.py":"c9ed1586f6045a164e8ef5dbe552497478d957aca91db87de021820d02e42272"};
++ const fixed={"PRELOAD-PLAN.json":"3d58634148a27f782cff90ce42f70e3fd6c4e5e43b39e3d05788e5d214e8e410","PRELOAD-READER.py":"961c32860533f93ac74bf78cd6f71655a8a536bad69225f9cd1b774f007ae624","OBSERVE-PREPARED.expired.py":"1b78ed0934d257956a641cba57a99f7e0506e0ebbe4479a80e426f3a9ed75de7"};
+  for(const [name,want] of Object.entries(fixed))if(typeof files[name]!=="string"||hash256(files[name])!==want)throw Error("Exact preload input required "+name);
+  const p=JSON.parse(files["PRELOAD-PLAN.json"]);
+  if(p.sourceOnly!==true||p.actualUploadPath!==null||p.actualStageVerification!==null||p.uploadRuntimeAuthority!==null||p.importRuntimeAuthority!==null)throw Error("Prepared transport only");

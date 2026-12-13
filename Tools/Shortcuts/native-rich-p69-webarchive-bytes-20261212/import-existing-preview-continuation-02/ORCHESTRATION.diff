@@ -1,0 +1,17 @@
+--- a/OBSERVE-TO-IMAGE.js
++++ b/OBSERVE-TO-IMAGE.js
+@@ -46,11 +46,11 @@
+ }
+ 
+ async function observeP69UntilImage(files,admissionFacts,stageProviderRaw,previousPreviewObservationProviderRaw=null) {
+- const stateKey="notebook-p69-existing-preview-continuation01-observe-01";
++ const stateKey="notebook-p69-existing-preview-continuation02-observe-01";
+  if(load(stateKey)!==undefined)throw Error("Observe orchestration already attempted; never replay");
+- if(hash256(files["PRELOADED-DISPATCH.js"])!=="6be54415329a46f503f6433cebc1530817f20af2a2a462b06b94004acea07046")throw Error("Reviewed preload binder required");
++ if(hash256(files["PRELOADED-DISPATCH.js"])!=="6eb0eb1c50c603162a97150dc808f88f214e308edf32d206f290fde334b2d488")throw Error("Reviewed preload binder required");
+  const plan=JSON.parse(files["PLAN.import.json"]);
+- if(plan.phase!=="p69-carrier-existing-preview-continuation-01"||plan.controlRoot!==plan.cohortRoot+"/carrier-import-existing-control-01"||plan.evidenceRoot!==plan.cohortRoot+"/carrier-import-existing-01")throw Error("Exclusive existing-preview continuation namespace required");
++ if(plan.phase!=="p69-carrier-existing-preview-continuation-02"||plan.controlRoot!==plan.cohortRoot+"/carrier-import-existing-control-02"||plan.evidenceRoot!==plan.cohortRoot+"/carrier-import-existing-02")throw Error("Exclusive existing-preview continuation namespace required");
+  for(const k of ["createdAtUTC","startByUTC","operationDeadlineUTC","absoluteDeadlineUTC"])if(admissionFacts[k]!==null)throw Error("Do not reset an existing admission");
+  p69PreloadInputs(files);
+  const priorPreviewObservation=p69AcceptedExistingPreview(previousPreviewObservationProviderRaw,admissionFacts,plan);
