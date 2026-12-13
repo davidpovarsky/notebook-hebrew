@@ -518,6 +518,10 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
             try await until("The later request must still expire through the original timer") {
                 editor.pendingPlace == nil
             }
+            let expiredAfter = ProcessInfo.processInfo.systemUptime - secondRequested
+            XCTAssertGreaterThanOrEqual(expiredAfter, 0.8,
+                                        "The later request must keep its own full original lifetime")
+            print("[scroll-restoration-expired] case=\(number) secondElapsed=\(expiredAfter)")
         }
     }
 
