@@ -32,11 +32,11 @@ APP_LOCK_SHA = "eaff266c5d9f37a388e8923c22011a2f990285eb0845957d2785f462e3c32a4c
 MOUNTED_SOURCE = "Verification/NotebookMountedMiniAppsNativeHost/NotebookMountedEditorMiniAppsTests.swift"
 LOCK_SHA = "819ab3a6376679e1264ed11ad0a462455a6e0889705b99f0b9b1d06685477b0f"
 TEST_SHA = "74182c6ff5ee00bd7b0af0d93eb1fc329167ba1756af7f1cbeb8bdec04f3df76"
-SDK_LOCK_SHA = "407178ca68c7afaec62d505ce52cdcc0ccad8264ddf3be9fd041f99654d40725"
-SDK_RECEIPT_SHA = "bcbcd0a26a7acf2a65e1c9df90a853ae3f18b05b3ead7ace5e23b5e60d2fcd99"
+SDK_LOCK_SHA = "a8d121e6433b11f220aa82d55b3702c72eea4f836cb0041590ce4ad14e74e4be"
+SDK_RECEIPT_SHA = "ec423f7e3fac45a505b261b6bea5fa0b9909c638881f10341de31df9fb6fcdc4"
 SDK_APP_LOCK_SHA = "1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108"
 MOUNTED_SHA = "0000a9f2ca1332c8c659b8d9b529b44ded60519874cb12452d7e43a9f74fc631"
-# Original 617/921dac helpers are byte-identical at selected b318.
+# Original 617/921dac helpers are byte-identical at selected13dc (canonical Git blobs verified).
 ORIGINAL_HELPERS = {
     "Scripts/CI/IntegrationValidation/project_graph.py": "a80e03c068c6b54a2a53cd6ac1b6aaf5489004f2f436c83aaa726e6586ff4310",
     "Scripts/CI/IntegrationValidation/extract_target.py": "5842d5b3004d266bd40607cfe4bd44a9a076908efae42534d385554b6eddecf3",
@@ -326,7 +326,7 @@ def generate(sdk_root=None, sdk_lock=None, hanlin_source=None, resolved_lock=Non
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sdk-root", type=Path, help="Existing original installed HanlinSDK root; never regenerated here.")
-    parser.add_argument("--sdk-lock", type=Path, help="Exact original b318 HanlinSDK.lock.json.")
+    parser.add_argument("--sdk-lock", type=Path, help="Exact original13dc HanlinSDK.lock.json.")
     parser.add_argument("--hanlin-source", type=Path, help="Original immutable parser/render/Composer helper source root.")
     parser.add_argument("--resolved-lock", type=Path, help="Unmodified original app20 Package.resolved receipt used only as seed.")
     parser.add_argument("--output", type=Path, help="Fresh sibling directory under this checkout's Verification.")
