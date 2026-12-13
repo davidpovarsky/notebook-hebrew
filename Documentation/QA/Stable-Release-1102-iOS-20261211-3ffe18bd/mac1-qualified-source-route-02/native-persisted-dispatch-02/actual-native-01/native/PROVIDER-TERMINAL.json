@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_030878986d7a",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1797057828.5857081,
+    "started_at": "2026-12-12T06:43:48.604964+00:00",
+    "finished_at": "2026-12-12T06:45:39.272493+00:00",
+    "duration_s": 110.67,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 1510,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"event\": \"GCP_CORRECTED_NATIVE2_DISPATCH\", \"at\": \"2026-12-12T06:43:48.710374+00:00\", \"pid\": 1611253, \"pgid\": 1611252, \"admissionPath\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/root-control-recovery-2312/MAC1-NATIVE2-CORRECTED-ADMISSION-20261212T064348710374Z.json\", \"admissionSHA256\": \"fc26e1b1b772e912464bf38d9ace9ae9e2c0b9a2a642659fa866647d91149d8b\", \"absoluteDeadlineUTC\": \"2026-12-12T07:08:48.710374+00:00\", \"sourceCommit\": \"21eb6df231e060f457a1d78d337d89fd3fdefd22\", \"evidenceRoot\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac1-callback-native-02-dispatch02\", \"macEntry\": \"NOT_YET_OBSERVED\"}\n{\"GCPKnownChildren\": [{\"alive\": [], \"at\": \"2026-12-12T06:45:39.156597+00:00\"}, {\"alive\": [], \"at\": \"2026-12-12T06:45:39.256816+00:00\"}], \"actualNativeTests\": {\"devicesAndConfigurations\": [{\"device\": {\"architecture\": \"arm64\", \"deviceId\": \"35DB48BE-186C-4889-A87E-44A3B8519E8B\", \"deviceName\": \"Notebook-1102-Callbacks-iPhone-Mac1-source03-3ffe18bd-02\", \"modelName\": \"iPhone 18 Pro\", \"osBuildNumber\": \"24A434\", \"osVersion\": \"27.0\", \"platform\": \"iOS Simulator\"}, \"expectedFailures\": 0, \"failedTests\": 0, \"passedTests\": 2, \"skippedTests\": 0, \"testPlanConfiguration\": {\"configurationId\": \"1\", \"configurationName\": \"Test Scheme Action\"}}], \"environmentDescription\": \"NotebookKit-Package \\u00b7 Built with macOS 27.0\", \"expectedFailures\": 0, \"failedTests\": 0, \"finishTime\": 1797057905.192, \"passedTests\": 2, \"result\": \"Passed\", \"runtimeWarnings\": [], \"skippedTests\": 0, \"startTime\": 1797057880.686, \"statistics\": [], \"testFailures\": [], \"title\": \"Test - NotebookKit-Package\", \"topInsights\": [], \"totalTestCount\": 2}, \"children\": [{\"at\": \"2026-12-12T06:43:48.775298+00:00\", \"exitCode\": 0, \"finishedAt\": \"2026-12-12T06:45:32.191673+00:00\", \"label\": \"entry\", \"naturalTerminal\": true, \"pgid\": 1611269, \"pid\": 1611269, \"remoteSHA256\": \"b34f26eaffff1257be49275edbe2f539efe232a1944a5357833cd35e6de26e40\"}, {\"at\": \"2026-12-12T06:45:32.207180+00:00\", \"exitCode\": 0, \"finishedAt\": \"2026-12-12T06:45:39.143006+00:00\", \"label\": \"physical\", \"naturalTerminal\": true, \"pgid\": 1611546, \"pid\": 1611546, \"remoteSHA256\": \"08b5131d01a5c2e453f4a5dccbc99ae3ffaafaa385d34a936cf13ebea289a1e6\"}], \"elapsedSeconds\": 110.48954054701608, \"endedUTC\": \"2026-12-12T06:45:39.256863+00:00\", \"freeBytes\": 5699604480, \"nativeOutcome\": \"PASS\", \"noAutomaticRetry\": true, \"noAutomaticSuccessor\": true, \"originalClosureSeconds\": 60, \"originalNativeControlsUnchanged\": true, \"originalWholeSeconds\": 1500, \"outcome\": \"NATIVE_AND_PHYSICAL_RETURNED\", \"outerProviderNaturalTerminalStillRequired\": true, \"physicalClosureConfirmed\": true, \"physicalSHA256\": \"66cec883b68735e3f8e9ce284ac7497d40556cea69f6c29449eda54d19f8f332\", \"providerMeaning\": \"Physical providerJob explicitly identifies natural SSH native-entry transport; outer GCP Sentinel provider terminal remains separate.\", \"resultSHA256\": \"1f9961ad53684231dcac5e7380aa38c9bc3f31afc6adc020b5881361e225fdda\", \"runtimeExecuted\": true, \"schema\": \"NotebookOriginalNativePersistedDispatch.v1\", \"startedUTC\": \"2026-12-12T06:43:48.767340+00:00\", \"withinOriginalWholeDeadline\": true}"
+  }
+}

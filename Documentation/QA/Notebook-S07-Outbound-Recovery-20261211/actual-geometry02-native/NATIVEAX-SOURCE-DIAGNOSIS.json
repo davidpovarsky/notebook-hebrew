@@ -1,0 +1,61 @@
+{
+  "classification": "SOURCE_BINDINGS_CONSISTENT_NO_CONCRETE_BINDING_BUG_FOUND",
+  "scope": "Source and retained actual receipts only; no additional native focus query or input",
+  "inputSHA256": "8f8c6bb762981b5c391efe5fb00c94e68ae3870c7d3a4a89a34279466b69616b",
+  "observerSHA256": "ca4909d5047adad02aeeb58b36c119c4b3654b1d9f3d7c96ac9d2c811c4d4e39",
+  "nativeHelper": {
+    "sourcePath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/save61-attempt03-helper03/PICKER-HELPER-03.py",
+    "sha256": "8014333c6454fe843137799dad6e4b6e43a29a5afd3bf92beaa56050385e3aa0"
+  },
+  "checks": [
+    {
+      "item": "System-wide object",
+      "source": "UI-INPUT.py:41,45",
+      "finding": "Calls AXUIElementCreateSystemWide() with no arguments and c_void_p result. It does not call AXUIElementCreateApplication(0)."
+    },
+    {
+      "item": "Attribute copy ABI",
+      "source": "PICKER-HELPER-03.py:26,77-82",
+      "finding": "Arguments are c_void_p element, c_void_p CFString, POINTER(c_void_p) output; result c_int. The call passes byref(c_void_p()), checks the actual AXError, then holds out.value."
+    },
+    {
+      "item": "Attribute and object lifetime",
+      "source": "PICKER-HELPER-03.py:54-65",
+      "finding": "CFString uses UTF-8 encoding; created/copy-owned references are retained until context exit and then CFReleased. No early release or integer pointer truncation is apparent."
+    },
+    {
+      "item": "Messaging timeout",
+      "source": "PICKER-HELPER-03.py:25,67-70",
+      "finding": "SetMessagingTimeout takes c_void_p and c_float, returns c_int; original timeout remains min(1.0, remaining-.05). Setting the system-wide timeout is a documented process-local API operation, not a permission change."
+    },
+    {
+      "item": "Actual refusal",
+      "source": "UI-INPUT.py:53-58,71",
+      "finding": "AXIsProcessTrusted, own AXFrontmost and SetMessagingTimeout returned successfully; the subsequent system-wide AXFocusedApplication copy returned -25204 before the secure-role or direct-hit checks and before any input intent."
+    }
+  ],
+  "primaryDocumentation": [
+    {
+      "url": "https://developer.apple.com/documentation/applicationservices/1462095-axuielementcreatesystemwide",
+      "supports": "System-wide object constructor and return type."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/applicationservices/1462085-axuielementcopyattributevalue",
+      "supports": "CFTypeRef output pointer and AXError result; CannotComplete may reflect messaging failure."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/applicationservices/1459345-axuielementsetmessagingtimeout",
+      "supports": "Float timeout and valid system-wide-object use."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/applicationservices/axerror/kaxerrorcannotcomplete",
+      "supports": "Numeric status -25204."
+    }
+  ],
+  "limits": [
+    "No exact cause of the API failure is established.",
+    "The foreign authentication overlay is retained as a separate fact, not a proven cause.",
+    "No focus/secure/occlusion guard was removed; no timeout or trust change was attempted.",
+    "Settings recovery remains unaccepted; claimed operation must not be consumed or reset automatically."
+  ]
+}

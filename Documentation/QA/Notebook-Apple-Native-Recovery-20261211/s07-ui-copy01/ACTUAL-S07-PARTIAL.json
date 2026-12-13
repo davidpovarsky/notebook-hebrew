@@ -48,7 +48,7 @@
   ],
   "stopReason": "Original270-second observation deadline reached before actual Advanced offscreen navigation and queue; no direction or queue input",
   "uiDoneTiming": "Truthful PARTIAL UI-DONE was recorded at15:33:14.731Z after the controller had naturally entered deadline closure; it did not cause an early completion or extend the phase.",
-  "remainingUIBlocker": "Settings Advanced lies below current viewport; actual AX tree exposed no scrollbar. Continue same note using normal own-scroll gesture and fresh observed target.",
+  "remainingUIBlocker": "Advanced Y939 lay below the visible Settings scroll area endingY786 and the original observation deadline elapsed. Raw AX includes a scrollbar at[0,0,7]; the brief observer projection omitted this unlabelled control.",
   "noShortcutRun": true,
   "noAppIntentCall": true,
   "noNativeAppleNotesWrite": true,
@@ -65,5 +65,49 @@
     "STAGE-PHYSICAL-CLOSURE.json": "cbf07b5ba84d625f6b393c4d2016a0cf0b29aa9fb116c65d6fd9c47eac8b435b",
     "STAGED-COMPLETE-INPUTS.json": "70443cffbf7d005e8dd2ebccdd7b04387eeb7f540a821bdcc45a445470564768",
     "MIRROR-MANIFEST.json": "4d12bcd620950227e3a6dc532ad48d73c96f521fe96dd8a78895d527fb02b431"
+  },
+  "evidenceWordingCorrection": {
+    "priorReportSHA256": "24678f5f33a79623a939e4e91a0223b51094cd1c951a4fd2f773f00c7b85aab5",
+    "incorrectPriorStatement": "Actual AX tree exposed no scrollbar",
+    "correction": "Raw retained observation07 includes AXScrollBar; only the brief projection omitted it. No app or macOS missing-scrollbar defect was established.",
+    "rawObservationSHA256": "b7d10e5bc4e46a87cec544366ba5f4bca719d3cb3e32ee4bcd9cf8b468c7b77c",
+    "actualScrollbar": {
+      "path": [
+        0,
+        0,
+        7
+      ],
+      "role": "AXScrollBar",
+      "subrole": null,
+      "title": null,
+      "description": null,
+      "identifier": null,
+      "document": null,
+      "AXEnabled": true,
+      "AXSelected": null,
+      "AXExpanded": null,
+      "AXDisclosing": null,
+      "AXFocused": false,
+      "bounds": {
+        "X": 1212.0,
+        "Y": 325.0,
+        "Width": 19.0,
+        "Height": 454.5
+      }
+    },
+    "actualAdvancedBounds": {
+      "X": 720.0,
+      "Y": 939.0,
+      "Width": 480.0,
+      "Height": 24.0
+    },
+    "actualViewportBounds": {
+      "X": 690.0,
+      "Y": 326.0,
+      "Width": 540.0,
+      "Height": 460.0
+    },
+    "partialOutcomeUnchanged": true,
+    "noNewMacObservation": true
   }
 }

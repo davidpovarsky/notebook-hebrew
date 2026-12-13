@@ -1,0 +1,243 @@
+{
+  "outcome": "PASS",
+  "role": "import",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "startedAt": "2026-12-11T23:42:48.254487+00:00",
+  "controllerPID": 70726,
+  "controllerPGID": 70725,
+  "groups": [
+    {
+      "pid": 70727,
+      "pgid": 70727,
+      "argv": [
+        "/bin/launchctl",
+        "managername"
+      ]
+    },
+    {
+      "pid": 70730,
+      "pgid": 70730,
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ]
+    },
+    {
+      "pid": 70731,
+      "pgid": 70731,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xcodebuild"
+      ]
+    },
+    {
+      "pid": 70732,
+      "pgid": 70732,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swift-frontend"
+      ]
+    },
+    {
+      "pid": 70733,
+      "pgid": 70733,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "clang"
+      ]
+    },
+    {
+      "pid": 70734,
+      "pgid": 70734,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xctest"
+      ]
+    },
+    {
+      "pid": 70757,
+      "pgid": 70757,
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/products/Debug-iphonesimulator/Notebook.app"
+      ]
+    },
+    {
+      "pid": 70758,
+      "pgid": 70758,
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/products/Debug-iphonesimulator/NotebookUITests-Runner.app"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/bin/launchctl",
+        "managername"
+      ],
+      "pid": 70727,
+      "pgid": 70727,
+      "exit": 0,
+      "stdout": "Aqua\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "pid": 70730,
+      "pgid": 70730,
+      "exit": 0,
+      "stdout": "17179869184\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xcodebuild"
+      ],
+      "pid": 70731,
+      "pgid": 70731,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swift-frontend"
+      ],
+      "pid": 70732,
+      "pgid": 70732,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "clang"
+      ],
+      "pid": 70733,
+      "pgid": 70733,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xctest"
+      ],
+      "pid": 70734,
+      "pgid": 70734,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/products/Debug-iphonesimulator/Notebook.app"
+      ],
+      "pid": 70757,
+      "pgid": 70757,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/products/Debug-iphonesimulator/NotebookUITests-Runner.app"
+      ],
+      "pid": 70758,
+      "pgid": 70758,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "absoluteDeadlineUTC": "2026-12-11T23:44:46.278472+00:00",
+  "noBuildOrAppOrResolve": true,
+  "consumerSourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "new1102Acceptance": false,
+  "automaticRetry": false,
+  "physicalClosureRequired": true,
+  "budgetsReleased": false,
+  "entryResources": {
+    "at": "2026-12-11T23:42:48.438257+00:00",
+    "freeDiskBytes": 12930199552,
+    "memory": {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 57%\n",
+      "sysctl": "vm.swapusage: total = 2048.00M  used = 1124.06M  free = 923.94M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+      "at": "2026-12-11T23:42:48.264685+00:00",
+      "available": true,
+      "freePercent": 57,
+      "pressure": 1,
+      "swapUsedMiB": 1124.06,
+      "memoryCapacityIsRoundedEstimate": true
+    },
+    "physicalRAMBytes": 17179869184,
+    "requiredDiskBytes": 7197425664,
+    "requiredRAMBytes": 3892314112,
+    "joinedProducerCensus": {}
+  },
+  "transitManifestSHA256": "3416386d8059c9ae473aaabc2b8d56bc76d6b65b947778131dc590d63157e64e",
+  "wireBytes": 149217280,
+  "wireSHA256": "131293ab049b6ab8b6f49b0d3afeecbaaebfa11774b8ece3199736cb7de3dcf1",
+  "productFileCount": 180,
+  "productLogicalBytes": 148766108,
+  "productCustodySHA256": "37aef3abaea81be704a46de6a86ebfba98fe3b68c457b8f254d361e22e586aa4",
+  "productCustodyPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/evidence/products-transfer-01/PRODUCT-CUSTODY.json",
+  "acceptedProducts": {
+    "APP-FILES.json": {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/accepted-products/APP-FILES.json",
+      "sha256": "7c8733cef2d00f6870d68f814a4eb6ae3b9c966d89e5f9673a1e0cadab4aa0d6",
+      "product": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/products/Debug-iphonesimulator/Notebook.app",
+      "fileCount": 172
+    },
+    "UITEST-RUNNER-FILES.json": {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/accepted-products/UITEST-RUNNER-FILES.json",
+      "sha256": "b6428da8cf5d2a67238ac5ea5c2ad8fe0400f0b39f773e0fed4ae58575e06ba7",
+      "product": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/products/Debug-iphonesimulator/NotebookUITests-Runner.app",
+      "fileCount": 8
+    }
+  },
+  "descriptorPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/products/NotebookUITests_iphonesimulator27.0-arm64-x86_64.xctestrun",
+  "descriptorSHA256": "4e8162ad20921d86d00bf78fbf8c99659a997917bc55f421f6b131eadd5f3137",
+  "allocatedOwnedBytes": 156946432,
+  "noResidentSourceArchive": true,
+  "endedAt": "2026-12-11T23:43:01.726122+00:00",
+  "elapsedSeconds": 13.472275917,
+  "lockPaths": [
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-03/evidence/products-transfer-01/operation.lock"
+  ],
+  "selfPeakRSSBytes": 29638656,
+  "freeBytesAfter": 12771241984
+}

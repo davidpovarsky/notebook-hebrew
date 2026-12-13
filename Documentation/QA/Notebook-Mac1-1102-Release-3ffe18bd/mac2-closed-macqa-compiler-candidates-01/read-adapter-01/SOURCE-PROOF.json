@@ -1,0 +1,104 @@
+{
+  "MacCalls": 0,
+  "automaticPhysicalAfterTerminal": true,
+  "closureAllocation": "The original20s closure reserve allows at most8s supervisor return before the GCP transport cutoff; independent physical and local two observations must finish within the original60s whole deadline.",
+  "files": {
+    "ADMISSION.example.json": {
+      "bytes": 787,
+      "sha256": "0557574454f679d01830f58f2510d6f3e8fb823188d6524b9818fd19b809fe63"
+    },
+    "EXECUTION-BINDING.json": {
+      "bytes": 2019,
+      "sha256": "e5c5aeedae3c2883f9b729c1db460ce23e4b08a2054acb9fe9261e89771ffe67"
+    },
+    "FIVE-ROOT-READ.diff": {
+      "bytes": 45980,
+      "sha256": "cfb36419378621e3106bd4ada393f0669a29ba554ec5c6059dfc101c84fe62e7"
+    },
+    "FIVE-ROOT-READ.inverse.diff": {
+      "bytes": 45980,
+      "sha256": "6f477ae6078dccea9b0a0e06a89c70538cd14eedf6d0c9c5cfd5830d62bef32a"
+    },
+    "OPERATOR.template.py": {
+      "bytes": 6030,
+      "sha256": "772eb47b5de568ccde2c5bf9a346913a4fb9c484a7050245d24738e5256e7b50"
+    },
+    "PHYSICAL.template.py": {
+      "bytes": 4551,
+      "sha256": "831d235744b616ad381b2d320d37b71e620470ecf060319acf448aab04cfc001"
+    },
+    "PLAN.prepared.json": {
+      "bytes": 4079,
+      "sha256": "e36eddba252408e7a9691318fef5ede4ee4416bd0bccf0efd0d2a3e891f57853"
+    },
+    "RUN-READ.prepared.py": {
+      "bytes": 10645,
+      "sha256": "40151d081cfa3a7412e2565dbad8aff6ea72d166e36fb10d138c00249ad35780"
+    },
+    "WORKER-TERMINAL-RESERVE.diff": {
+      "bytes": 747,
+      "sha256": "d3cde28a4e0640312ef468747c216a674b7d0e526642e31f3c8c5b8339c863f2"
+    },
+    "WORKER-TERMINAL-RESERVE.inverse.diff": {
+      "bytes": 747,
+      "sha256": "0f787fba7cede78174552f185c3db01628e2a4ed7be118c8d6e0b38c9abb2c8b"
+    },
+    "WORKER.before-terminal-reserve.py": {
+      "bytes": 10532,
+      "sha256": "f2ced71df2c6bad6d18800993a2866af8a6b6e810dc30cee901f6702eafe2319"
+    },
+    "WORKER.py": {
+      "bytes": 10691,
+      "sha256": "689c6e29cdf6738b6eb84b669cbddc3d50dd7c22220db216cdc969ab101db63f"
+    }
+  },
+  "freshADRequired": true,
+  "nativeTestsRun": 0,
+  "nativeWorkDeadlineUnchanged": "absolute whole deadline minus20s; aggregate across all five roots",
+  "noDeletionAuthority": true,
+  "noRuntimeGrant": true,
+  "originals": {
+    "automaticOuter": {
+      "acceptedPublication": "722aec914f2b384386a91882ce9244fc02ea5df1",
+      "path": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/execution-control-01/RUN-FILE-STAGE.prepared.py",
+      "sha256": "8481383f4169c67aabd9e2fea8b14ee1a23075e122e51e3a5750418cfcf0e28a"
+    },
+    "embeddedWorker": {
+      "extractedBy": "ast.literal_eval only; never executed",
+      "sha256": "80c03115d39a310490326297fe329e19b1f9ec2efac68327f04c82903e806b38"
+    },
+    "operator": {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-macqa-intermediates-read-01/OPERATOR.actual.py",
+      "sha256": "2c7f3c95b60052e259f4618d6199c5a84eb7dc09bad3edcf2f28a6cd0961208e"
+    },
+    "physical": {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-macqa-intermediates-read-01/PHYSICAL.actual.py",
+      "sha256": "ee67737f7f1d2882d58ed8d6498f4b71fc5ca6c40a772eef87e1cf5c2574763f"
+    }
+  },
+  "outerFunctionsByteASTEqual": [
+    "used",
+    "save",
+    "persist",
+    "remaining",
+    "sshargv",
+    "jsonlines",
+    "stop_local"
+  ],
+  "outerFunctionsChanged": [],
+  "parentPublication": "644f6c1c7ff6e2e73c35c2c14e38a7e111307515",
+  "preparedAtUTC": "2026-12-12T07:17:40.774331+00:00",
+  "productsSourcePinsLedgersUntouchedByCode": true,
+  "schema": "NotebookTypedCacheReadSourceProof.v1",
+  "scope": "New narrow five-root adapter plus explicitly adapted automatic outer. Historical originals remain intact; no claim that an original automatic inventory outer was recovered.",
+  "unknownMissingWorkerTerminalOrPhysicalNaturalExitRequiresHandoff": true,
+  "workerFunctionsByteASTEqual": [
+    "left",
+    "run",
+    "read_receipt"
+  ],
+  "workerFunctionsChanged": [
+    "put"
+  ],
+  "workerTerminalReserve": "64KiB reserved inside unchanged aggregate14MiB worker cap; an inventory-cap refusal can still persist bounded RESULT and retain known-child inventory for physical closure."
+}

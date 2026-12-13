@@ -1,0 +1,1493 @@
+{
+  "entry": {
+    "at": "2026-12-12T03:21:15.628198+00:00",
+    "owner": "/root/asana_quality_storage",
+    "host": "Mac1",
+    "pid": 23044,
+    "pgid": 23043,
+    "scope": "Exact failed7395 donor and same four qualified a91/e4c pin witnesses",
+    "workSeconds": 90,
+    "wholeSeconds": 120,
+    "closureReserveSeconds": 30,
+    "readOnlyInputs": true
+  },
+  "outcome": "READ_ONLY_DIAGNOSIS_COMPLETE",
+  "repoWrites": false,
+  "sourceWrites": false,
+  "cacheCopies": 0,
+  "networkCalls": 0,
+  "probes": [
+    {
+      "name": "bootstrap",
+      "pid": 23045,
+      "pgid": 23045,
+      "argv": [
+        "/bin/launchctl",
+        "managername"
+      ],
+      "at": "2026-12-12T03:21:15.630314+00:00",
+      "exitCode": 0,
+      "stdout": "Aqua\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:15.633537+00:00"
+    },
+    {
+      "name": "producer-xcodebuild",
+      "pid": 23046,
+      "pgid": 23046,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xcodebuild"
+      ],
+      "at": "2026-12-12T03:21:15.635067+00:00",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:15.681387+00:00"
+    },
+    {
+      "name": "producer-swift-build",
+      "pid": 23047,
+      "pgid": 23047,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swift-build"
+      ],
+      "at": "2026-12-12T03:21:15.682967+00:00",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:15.730035+00:00"
+    },
+    {
+      "name": "producer-swift-frontend",
+      "pid": 23048,
+      "pgid": 23048,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swift-frontend"
+      ],
+      "at": "2026-12-12T03:21:15.731839+00:00",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:15.778411+00:00"
+    },
+    {
+      "name": "producer-swiftc",
+      "pid": 23049,
+      "pgid": 23049,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swiftc"
+      ],
+      "at": "2026-12-12T03:21:15.779944+00:00",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:15.824943+00:00"
+    },
+    {
+      "name": "producer-clang",
+      "pid": 23050,
+      "pgid": 23050,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "clang"
+      ],
+      "at": "2026-12-12T03:21:15.826474+00:00",
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:15.872484+00:00"
+    },
+    {
+      "name": "source-bare-0",
+      "pid": 23053,
+      "pgid": 23053,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/beautiful-mermaid-swift-b33dfee2",
+        "config",
+        "--local",
+        "--get",
+        "core.bare"
+      ],
+      "at": "2026-12-12T03:21:15.889348+00:00",
+      "exitCode": 0,
+      "stdout": "true\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:15.900059+00:00"
+    },
+    {
+      "name": "source-commit-0",
+      "pid": 23054,
+      "pgid": 23054,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/beautiful-mermaid-swift-b33dfee2",
+        "cat-file",
+        "-e",
+        "6a23a29e91af8f5b3e9fc09945332ca193bd69ec^{commit}"
+      ],
+      "at": "2026-12-12T03:21:15.901420+00:00",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:15.911292+00:00"
+    },
+    {
+      "name": "source-tree-0",
+      "pid": 23055,
+      "pgid": 23055,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/beautiful-mermaid-swift-b33dfee2",
+        "rev-parse",
+        "6a23a29e91af8f5b3e9fc09945332ca193bd69ec^{tree}"
+      ],
+      "at": "2026-12-12T03:21:15.912610+00:00",
+      "exitCode": 0,
+      "stdout": "22349f8a12ed44b7106ca0eee08e4cca5721cf07\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:15.921639+00:00"
+    },
+    {
+      "name": "shared-bare-0",
+      "pid": 23056,
+      "pgid": 23056,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/beautiful-mermaid-swift-b33dfee2",
+        "config",
+        "--local",
+        "--get",
+        "core.bare"
+      ],
+      "at": "2026-12-12T03:21:15.923457+00:00",
+      "exitCode": 0,
+      "stdout": "true\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:15.931904+00:00"
+    },
+    {
+      "name": "shared-commit-0",
+      "pid": 23057,
+      "pgid": 23057,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/beautiful-mermaid-swift-b33dfee2",
+        "cat-file",
+        "-e",
+        "6a23a29e91af8f5b3e9fc09945332ca193bd69ec^{commit}"
+      ],
+      "at": "2026-12-12T03:21:15.933298+00:00",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:15.942739+00:00"
+    },
+    {
+      "name": "shared-tree-0",
+      "pid": 23058,
+      "pgid": 23058,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/beautiful-mermaid-swift-b33dfee2",
+        "rev-parse",
+        "6a23a29e91af8f5b3e9fc09945332ca193bd69ec^{tree}"
+      ],
+      "at": "2026-12-12T03:21:15.944072+00:00",
+      "exitCode": 0,
+      "stdout": "22349f8a12ed44b7106ca0eee08e4cca5721cf07\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:15.952983+00:00"
+    },
+    {
+      "name": "checkout-head-0",
+      "pid": 23059,
+      "pgid": 23059,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/checkouts/beautiful-mermaid-swift",
+        "rev-parse",
+        "HEAD"
+      ],
+      "at": "2026-12-12T03:21:15.954160+00:00",
+      "exitCode": 0,
+      "stdout": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:15.966009+00:00"
+    },
+    {
+      "name": "checkout-clean-0",
+      "pid": 23060,
+      "pgid": 23060,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/checkouts/beautiful-mermaid-swift",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "at": "2026-12-12T03:21:15.967397+00:00",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.017547+00:00"
+    },
+    {
+      "name": "source-bare-1",
+      "pid": 23061,
+      "pgid": 23061,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/elk-swift-c0e11bee",
+        "config",
+        "--local",
+        "--get",
+        "core.bare"
+      ],
+      "at": "2026-12-12T03:21:16.019860+00:00",
+      "exitCode": 0,
+      "stdout": "true\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.029423+00:00"
+    },
+    {
+      "name": "source-commit-1",
+      "pid": 23062,
+      "pgid": 23062,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/elk-swift-c0e11bee",
+        "cat-file",
+        "-e",
+        "32f8042e3509a4819f00ff9cd46e829ec2b26da0^{commit}"
+      ],
+      "at": "2026-12-12T03:21:16.030791+00:00",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.040358+00:00"
+    },
+    {
+      "name": "source-tree-1",
+      "pid": 23063,
+      "pgid": 23063,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/elk-swift-c0e11bee",
+        "rev-parse",
+        "32f8042e3509a4819f00ff9cd46e829ec2b26da0^{tree}"
+      ],
+      "at": "2026-12-12T03:21:16.041831+00:00",
+      "exitCode": 0,
+      "stdout": "1053c1c0b80c7246063b23fe2ea570ed593c3d60\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.050665+00:00"
+    },
+    {
+      "name": "shared-bare-1",
+      "pid": 23064,
+      "pgid": 23064,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/elk-swift-c0e11bee",
+        "config",
+        "--local",
+        "--get",
+        "core.bare"
+      ],
+      "at": "2026-12-12T03:21:16.052432+00:00",
+      "exitCode": 0,
+      "stdout": "true\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.060593+00:00"
+    },
+    {
+      "name": "shared-commit-1",
+      "pid": 23065,
+      "pgid": 23065,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/elk-swift-c0e11bee",
+        "cat-file",
+        "-e",
+        "32f8042e3509a4819f00ff9cd46e829ec2b26da0^{commit}"
+      ],
+      "at": "2026-12-12T03:21:16.062277+00:00",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.072750+00:00"
+    },
+    {
+      "name": "shared-tree-1",
+      "pid": 23066,
+      "pgid": 23066,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/elk-swift-c0e11bee",
+        "rev-parse",
+        "32f8042e3509a4819f00ff9cd46e829ec2b26da0^{tree}"
+      ],
+      "at": "2026-12-12T03:21:16.074602+00:00",
+      "exitCode": 0,
+      "stdout": "1053c1c0b80c7246063b23fe2ea570ed593c3d60\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.084548+00:00"
+    },
+    {
+      "name": "checkout-head-1",
+      "pid": 23067,
+      "pgid": 23067,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/checkouts/elk-swift",
+        "rev-parse",
+        "HEAD"
+      ],
+      "at": "2026-12-12T03:21:16.085897+00:00",
+      "exitCode": 0,
+      "stdout": "32f8042e3509a4819f00ff9cd46e829ec2b26da0\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.095871+00:00"
+    },
+    {
+      "name": "checkout-clean-1",
+      "pid": 23068,
+      "pgid": 23068,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/checkouts/elk-swift",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "at": "2026-12-12T03:21:16.097355+00:00",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.192060+00:00"
+    },
+    {
+      "name": "source-bare-2",
+      "pid": 23069,
+      "pgid": 23069,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftMath-843ed1ef",
+        "config",
+        "--local",
+        "--get",
+        "core.bare"
+      ],
+      "at": "2026-12-12T03:21:16.194682+00:00",
+      "exitCode": 0,
+      "stdout": "true\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.203763+00:00"
+    },
+    {
+      "name": "source-commit-2",
+      "pid": 23070,
+      "pgid": 23070,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftMath-843ed1ef",
+        "cat-file",
+        "-e",
+        "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7^{commit}"
+      ],
+      "at": "2026-12-12T03:21:16.204963+00:00",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.217967+00:00"
+    },
+    {
+      "name": "source-tree-2",
+      "pid": 23071,
+      "pgid": 23071,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftMath-843ed1ef",
+        "rev-parse",
+        "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7^{tree}"
+      ],
+      "at": "2026-12-12T03:21:16.219334+00:00",
+      "exitCode": 0,
+      "stdout": "587746b227bc83da886bb65018497282d1fc0616\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.228327+00:00"
+    },
+    {
+      "name": "shared-bare-2",
+      "pid": 23072,
+      "pgid": 23072,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftMath-843ed1ef",
+        "config",
+        "--local",
+        "--get",
+        "core.bare"
+      ],
+      "at": "2026-12-12T03:21:16.230335+00:00",
+      "exitCode": 0,
+      "stdout": "true\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.238204+00:00"
+    },
+    {
+      "name": "shared-commit-2",
+      "pid": 23073,
+      "pgid": 23073,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftMath-843ed1ef",
+        "cat-file",
+        "-e",
+        "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7^{commit}"
+      ],
+      "at": "2026-12-12T03:21:16.239603+00:00",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.250078+00:00"
+    },
+    {
+      "name": "shared-tree-2",
+      "pid": 23074,
+      "pgid": 23074,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftMath-843ed1ef",
+        "rev-parse",
+        "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7^{tree}"
+      ],
+      "at": "2026-12-12T03:21:16.251302+00:00",
+      "exitCode": 0,
+      "stdout": "587746b227bc83da886bb65018497282d1fc0616\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.260435+00:00"
+    },
+    {
+      "name": "checkout-head-2",
+      "pid": 23075,
+      "pgid": 23075,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/checkouts/SwiftMath",
+        "rev-parse",
+        "HEAD"
+      ],
+      "at": "2026-12-12T03:21:16.261782+00:00",
+      "exitCode": 0,
+      "stdout": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.270840+00:00"
+    },
+    {
+      "name": "checkout-clean-2",
+      "pid": 23076,
+      "pgid": 23076,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/checkouts/SwiftMath",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "at": "2026-12-12T03:21:16.272042+00:00",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.338895+00:00"
+    },
+    {
+      "name": "source-bare-3",
+      "pid": 23077,
+      "pgid": 23077,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftSoup-04d4e63a",
+        "config",
+        "--local",
+        "--get",
+        "core.bare"
+      ],
+      "at": "2026-12-12T03:21:16.341256+00:00",
+      "exitCode": 0,
+      "stdout": "true\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.350658+00:00"
+    },
+    {
+      "name": "source-commit-3",
+      "pid": 23079,
+      "pgid": 23079,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftSoup-04d4e63a",
+        "cat-file",
+        "-e",
+        "8397a860c6955924b584c50c5265c6aac0970015^{commit}"
+      ],
+      "at": "2026-12-12T03:21:16.351926+00:00",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.362479+00:00"
+    },
+    {
+      "name": "source-tree-3",
+      "pid": 23080,
+      "pgid": 23080,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftSoup-04d4e63a",
+        "rev-parse",
+        "8397a860c6955924b584c50c5265c6aac0970015^{tree}"
+      ],
+      "at": "2026-12-12T03:21:16.363861+00:00",
+      "exitCode": 0,
+      "stdout": "b4255d59e38959e7f7cb1316206490e79912656a\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.372302+00:00"
+    },
+    {
+      "name": "shared-bare-3",
+      "pid": 23081,
+      "pgid": 23081,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftSoup-04d4e63a",
+        "config",
+        "--local",
+        "--get",
+        "core.bare"
+      ],
+      "at": "2026-12-12T03:21:16.374152+00:00",
+      "exitCode": 0,
+      "stdout": "true\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.382488+00:00"
+    },
+    {
+      "name": "shared-commit-3",
+      "pid": 23082,
+      "pgid": 23082,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftSoup-04d4e63a",
+        "cat-file",
+        "-e",
+        "8397a860c6955924b584c50c5265c6aac0970015^{commit}"
+      ],
+      "at": "2026-12-12T03:21:16.383878+00:00",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.393796+00:00"
+    },
+    {
+      "name": "shared-tree-3",
+      "pid": 23083,
+      "pgid": 23083,
+      "argv": [
+        "/usr/bin/git",
+        "--git-dir",
+        "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftSoup-04d4e63a",
+        "rev-parse",
+        "8397a860c6955924b584c50c5265c6aac0970015^{tree}"
+      ],
+      "at": "2026-12-12T03:21:16.395188+00:00",
+      "exitCode": 0,
+      "stdout": "b4255d59e38959e7f7cb1316206490e79912656a\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.405082+00:00"
+    },
+    {
+      "name": "checkout-head-3",
+      "pid": 23084,
+      "pgid": 23084,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/checkouts/SwiftSoup",
+        "rev-parse",
+        "HEAD"
+      ],
+      "at": "2026-12-12T03:21:16.406467+00:00",
+      "exitCode": 0,
+      "stdout": "8397a860c6955924b584c50c5265c6aac0970015\n",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.419221+00:00"
+    },
+    {
+      "name": "checkout-clean-3",
+      "pid": 23085,
+      "pgid": 23085,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/checkouts/SwiftSoup",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "at": "2026-12-12T03:21:16.420721+00:00",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "endedAt": "2026-12-12T03:21:16.516889+00:00"
+    }
+  ],
+  "entryResources": {
+    "freeBytes": 8503164928,
+    "memory": {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 48%\n",
+      "sysctl": "vm.swapusage: total = 5632.00M  used = 4903.81M  free = 728.19M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+      "at": "2026-12-12T03:21:15.879471+00:00",
+      "available": true,
+      "freePercent": 48,
+      "pressure": 1,
+      "swapUsedMiB": 4903.81,
+      "memoryCapacityIsRoundedEstimate": true
+    },
+    "requiredDiskBytes": 4848615424,
+    "requiredRAMBytes": 3489660928,
+    "producerCensus": {
+      "xcodebuild": [],
+      "swift-build": [],
+      "swift-frontend": [],
+      "swiftc": [],
+      "clang": []
+    }
+  },
+  "donorRoots": [
+    {
+      "path": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8",
+      "exists": false
+    },
+    {
+      "path": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8/repositories",
+      "exists": false
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3",
+      "exists": true,
+      "kind": "directory",
+      "device": 16777232,
+      "inode": 149463937,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o755",
+      "nlink": 4,
+      "bytes": 128
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories",
+      "exists": true,
+      "kind": "directory",
+      "device": 16777232,
+      "inode": 149465372,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o755",
+      "nlink": 7,
+      "bytes": 224
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/checkouts",
+      "exists": true,
+      "kind": "directory",
+      "device": 16777232,
+      "inode": 149463938,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o755",
+      "nlink": 7,
+      "bytes": 224
+    },
+    {
+      "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+      "exists": true,
+      "kind": "directory",
+      "device": 16777232,
+      "inode": 149537682,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o755",
+      "nlink": 4,
+      "bytes": 128
+    },
+    {
+      "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories",
+      "exists": true,
+      "kind": "directory",
+      "device": 16777232,
+      "inode": 149537683,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o755",
+      "nlink": 6,
+      "bytes": 192
+    }
+  ],
+  "pins": [
+    {
+      "identity": "beautiful-mermaid-swift",
+      "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "repository": "beautiful-mermaid-swift-b33dfee2",
+      "packageDonor": {
+        "path": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8/repositories/beautiful-mermaid-swift-b33dfee2",
+        "exists": false
+      },
+      "sourceRepo": {
+        "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/beautiful-mermaid-swift-b33dfee2",
+        "exists": true,
+        "kind": "directory",
+        "device": 16777232,
+        "inode": 149465435,
+        "uid": 501,
+        "gid": 20,
+        "mode": "0o755",
+        "nlink": 10,
+        "bytes": 320
+      },
+      "sourceCheckout": {
+        "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/checkouts/beautiful-mermaid-swift",
+        "exists": true,
+        "kind": "directory",
+        "device": 16777232,
+        "inode": 149465158,
+        "uid": 501,
+        "gid": 20,
+        "mode": "0o755",
+        "nlink": 13,
+        "bytes": 416
+      },
+      "sharedRepo": {
+        "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/beautiful-mermaid-swift-b33dfee2",
+        "exists": true,
+        "kind": "directory",
+        "device": 16777232,
+        "inode": 149537686,
+        "uid": 501,
+        "gid": 20,
+        "mode": "0o755",
+        "nlink": 10,
+        "bytes": 320
+      },
+      "repositoryMarkers": {
+        "source": {
+          "HEAD": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/beautiful-mermaid-swift-b33dfee2/HEAD",
+            "exists": true,
+            "kind": "regular",
+            "device": 16777232,
+            "inode": 149465443,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 21
+          },
+          "config": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/beautiful-mermaid-swift-b33dfee2/config",
+            "exists": true,
+            "kind": "regular",
+            "device": 16777232,
+            "inode": 149465436,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 301
+          },
+          "objects": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/beautiful-mermaid-swift-b33dfee2/objects",
+            "exists": true,
+            "kind": "directory",
+            "device": 16777232,
+            "inode": 149465437,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o755",
+            "nlink": 4,
+            "bytes": 128
+          },
+          "refs": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/beautiful-mermaid-swift-b33dfee2/refs",
+            "exists": true,
+            "kind": "directory",
+            "device": 16777232,
+            "inode": 149465462,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o755",
+            "nlink": 4,
+            "bytes": 128
+          },
+          "objects/info/alternates": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/beautiful-mermaid-swift-b33dfee2/objects/info/alternates",
+            "exists": false
+          },
+          "HEADSafeValue": "ref: refs/heads/main",
+          "bareConfig": "true"
+        },
+        "shared": {
+          "HEAD": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/beautiful-mermaid-swift-b33dfee2/HEAD",
+            "exists": true,
+            "kind": "regular",
+            "device": 16777232,
+            "inode": 149537694,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 21
+          },
+          "config": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/beautiful-mermaid-swift-b33dfee2/config",
+            "exists": true,
+            "kind": "regular",
+            "device": 16777232,
+            "inode": 149537687,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 301
+          },
+          "objects": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/beautiful-mermaid-swift-b33dfee2/objects",
+            "exists": true,
+            "kind": "directory",
+            "device": 16777232,
+            "inode": 149537688,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o755",
+            "nlink": 4,
+            "bytes": 128
+          },
+          "refs": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/beautiful-mermaid-swift-b33dfee2/refs",
+            "exists": true,
+            "kind": "directory",
+            "device": 16777232,
+            "inode": 149537713,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o755",
+            "nlink": 4,
+            "bytes": 128
+          },
+          "objects/info/alternates": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/beautiful-mermaid-swift-b33dfee2/objects/info/alternates",
+            "exists": false
+          },
+          "HEADSafeValue": "ref: refs/heads/main",
+          "bareConfig": "true"
+        }
+      },
+      "sourcePinTree": "22349f8a12ed44b7106ca0eee08e4cca5721cf07",
+      "sharedPinTree": "22349f8a12ed44b7106ca0eee08e4cca5721cf07",
+      "checkoutHEAD": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "checkoutTrackedStatus": "",
+      "checkoutAlternateMetadata": {
+        "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/checkouts/beautiful-mermaid-swift/.git/objects/info/alternates",
+        "exists": true,
+        "kind": "regular",
+        "device": 16777232,
+        "inode": 149465313,
+        "uid": 501,
+        "gid": 20,
+        "mode": "0o444",
+        "nlink": 1,
+        "bytes": 112
+      },
+      "checkoutAlternate": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/beautiful-mermaid-swift-b33dfee2/objects"
+    },
+    {
+      "identity": "elk-swift",
+      "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "repository": "elk-swift-c0e11bee",
+      "packageDonor": {
+        "path": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8/repositories/elk-swift-c0e11bee",
+        "exists": false
+      },
+      "sourceRepo": {
+        "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/elk-swift-c0e11bee",
+        "exists": true,
+        "kind": "directory",
+        "device": 16777232,
+        "inode": 149465373,
+        "uid": 501,
+        "gid": 20,
+        "mode": "0o755",
+        "nlink": 10,
+        "bytes": 320
+      },
+      "sourceCheckout": {
+        "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/checkouts/elk-swift",
+        "exists": true,
+        "kind": "directory",
+        "device": 16777232,
+        "inode": 149464452,
+        "uid": 501,
+        "gid": 20,
+        "mode": "0o755",
+        "nlink": 10,
+        "bytes": 320
+      },
+      "sharedRepo": {
+        "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/elk-swift-c0e11bee",
+        "exists": true,
+        "kind": "directory",
+        "device": 16777232,
+        "inode": 149537959,
+        "uid": 501,
+        "gid": 20,
+        "mode": "0o755",
+        "nlink": 10,
+        "bytes": 320
+      },
+      "repositoryMarkers": {
+        "source": {
+          "HEAD": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/elk-swift-c0e11bee/HEAD",
+            "exists": true,
+            "kind": "regular",
+            "device": 16777232,
+            "inode": 149465381,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 21
+          },
+          "config": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/elk-swift-c0e11bee/config",
+            "exists": true,
+            "kind": "regular",
+            "device": 16777232,
+            "inode": 149465374,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 287
+          },
+          "objects": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/elk-swift-c0e11bee/objects",
+            "exists": true,
+            "kind": "directory",
+            "device": 16777232,
+            "inode": 149465375,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o755",
+            "nlink": 4,
+            "bytes": 128
+          },
+          "refs": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/elk-swift-c0e11bee/refs",
+            "exists": true,
+            "kind": "directory",
+            "device": 16777232,
+            "inode": 149465400,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o755",
+            "nlink": 4,
+            "bytes": 128
+          },
+          "objects/info/alternates": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/elk-swift-c0e11bee/objects/info/alternates",
+            "exists": false
+          },
+          "HEADSafeValue": "ref: refs/heads/main",
+          "bareConfig": "true"
+        },
+        "shared": {
+          "HEAD": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/elk-swift-c0e11bee/HEAD",
+            "exists": true,
+            "kind": "regular",
+            "device": 16777232,
+            "inode": 149537967,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 21
+          },
+          "config": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/elk-swift-c0e11bee/config",
+            "exists": true,
+            "kind": "regular",
+            "device": 16777232,
+            "inode": 149537960,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 287
+          },
+          "objects": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/elk-swift-c0e11bee/objects",
+            "exists": true,
+            "kind": "directory",
+            "device": 16777232,
+            "inode": 149537961,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o755",
+            "nlink": 4,
+            "bytes": 128
+          },
+          "refs": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/elk-swift-c0e11bee/refs",
+            "exists": true,
+            "kind": "directory",
+            "device": 16777232,
+            "inode": 149537986,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o755",
+            "nlink": 4,
+            "bytes": 128
+          },
+          "objects/info/alternates": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/elk-swift-c0e11bee/objects/info/alternates",
+            "exists": false
+          },
+          "HEADSafeValue": "ref: refs/heads/main",
+          "bareConfig": "true"
+        }
+      },
+      "sourcePinTree": "1053c1c0b80c7246063b23fe2ea570ed593c3d60",
+      "sharedPinTree": "1053c1c0b80c7246063b23fe2ea570ed593c3d60",
+      "checkoutHEAD": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "checkoutTrackedStatus": "",
+      "checkoutAlternateMetadata": {
+        "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/checkouts/elk-swift/.git/objects/info/alternates",
+        "exists": true,
+        "kind": "regular",
+        "device": 16777232,
+        "inode": 149464958,
+        "uid": 501,
+        "gid": 20,
+        "mode": "0o444",
+        "nlink": 1,
+        "bytes": 98
+      },
+      "checkoutAlternate": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/elk-swift-c0e11bee/objects"
+    },
+    {
+      "identity": "swiftmath",
+      "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "repository": "SwiftMath-843ed1ef",
+      "packageDonor": {
+        "path": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8/repositories/SwiftMath-843ed1ef",
+        "exists": false
+      },
+      "sourceRepo": {
+        "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftMath-843ed1ef",
+        "exists": true,
+        "kind": "directory",
+        "device": 16777232,
+        "inode": 149465497,
+        "uid": 501,
+        "gid": 20,
+        "mode": "0o755",
+        "nlink": 10,
+        "bytes": 320
+      },
+      "sourceCheckout": {
+        "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/checkouts/SwiftMath",
+        "exists": true,
+        "kind": "directory",
+        "device": 16777232,
+        "inode": 149464997,
+        "uid": 501,
+        "gid": 20,
+        "mode": "0o755",
+        "nlink": 12,
+        "bytes": 384
+      },
+      "sharedRepo": {
+        "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftMath-843ed1ef",
+        "exists": true,
+        "kind": "directory",
+        "device": 16777232,
+        "inode": 149538563,
+        "uid": 501,
+        "gid": 20,
+        "mode": "0o755",
+        "nlink": 10,
+        "bytes": 320
+      },
+      "repositoryMarkers": {
+        "source": {
+          "HEAD": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftMath-843ed1ef/HEAD",
+            "exists": true,
+            "kind": "regular",
+            "device": 16777232,
+            "inode": 149465505,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 21
+          },
+          "config": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftMath-843ed1ef/config",
+            "exists": true,
+            "kind": "regular",
+            "device": 16777232,
+            "inode": 149465498,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 289
+          },
+          "objects": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftMath-843ed1ef/objects",
+            "exists": true,
+            "kind": "directory",
+            "device": 16777232,
+            "inode": 149465499,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o755",
+            "nlink": 4,
+            "bytes": 128
+          },
+          "refs": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftMath-843ed1ef/refs",
+            "exists": true,
+            "kind": "directory",
+            "device": 16777232,
+            "inode": 149465524,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o755",
+            "nlink": 4,
+            "bytes": 128
+          },
+          "objects/info/alternates": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftMath-843ed1ef/objects/info/alternates",
+            "exists": false
+          },
+          "HEADSafeValue": "ref: refs/heads/main",
+          "bareConfig": "true"
+        },
+        "shared": {
+          "HEAD": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftMath-843ed1ef/HEAD",
+            "exists": true,
+            "kind": "regular",
+            "device": 16777232,
+            "inode": 149538571,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 21
+          },
+          "config": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftMath-843ed1ef/config",
+            "exists": true,
+            "kind": "regular",
+            "device": 16777232,
+            "inode": 149538564,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 289
+          },
+          "objects": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftMath-843ed1ef/objects",
+            "exists": true,
+            "kind": "directory",
+            "device": 16777232,
+            "inode": 149538565,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o755",
+            "nlink": 4,
+            "bytes": 128
+          },
+          "refs": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftMath-843ed1ef/refs",
+            "exists": true,
+            "kind": "directory",
+            "device": 16777232,
+            "inode": 149538590,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o755",
+            "nlink": 4,
+            "bytes": 128
+          },
+          "objects/info/alternates": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftMath-843ed1ef/objects/info/alternates",
+            "exists": false
+          },
+          "HEADSafeValue": "ref: refs/heads/main",
+          "bareConfig": "true"
+        }
+      },
+      "sourcePinTree": "587746b227bc83da886bb65018497282d1fc0616",
+      "sharedPinTree": "587746b227bc83da886bb65018497282d1fc0616",
+      "checkoutHEAD": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "checkoutTrackedStatus": "",
+      "checkoutAlternateMetadata": {
+        "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/checkouts/SwiftMath/.git/objects/info/alternates",
+        "exists": true,
+        "kind": "regular",
+        "device": 16777232,
+        "inode": 149465119,
+        "uid": 501,
+        "gid": 20,
+        "mode": "0o444",
+        "nlink": 1,
+        "bytes": 98
+      },
+      "checkoutAlternate": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftMath-843ed1ef/objects"
+    },
+    {
+      "identity": "swiftsoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "repository": "SwiftSoup-04d4e63a",
+      "packageDonor": {
+        "path": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8/repositories/SwiftSoup-04d4e63a",
+        "exists": false
+      },
+      "sourceRepo": {
+        "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftSoup-04d4e63a",
+        "exists": true,
+        "kind": "directory",
+        "device": 16777232,
+        "inode": 149465466,
+        "uid": 501,
+        "gid": 20,
+        "mode": "0o755",
+        "nlink": 10,
+        "bytes": 320
+      },
+      "sourceCheckout": {
+        "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/checkouts/SwiftSoup",
+        "exists": true,
+        "kind": "directory",
+        "device": 16777232,
+        "inode": 149464050,
+        "uid": 501,
+        "gid": 20,
+        "mode": "0o755",
+        "nlink": 25,
+        "bytes": 800
+      },
+      "sharedRepo": {
+        "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftSoup-04d4e63a",
+        "exists": true,
+        "kind": "directory",
+        "device": 16777232,
+        "inode": 149538783,
+        "uid": 501,
+        "gid": 20,
+        "mode": "0o755",
+        "nlink": 10,
+        "bytes": 320
+      },
+      "repositoryMarkers": {
+        "source": {
+          "HEAD": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftSoup-04d4e63a/HEAD",
+            "exists": true,
+            "kind": "regular",
+            "device": 16777232,
+            "inode": 149465474,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 23
+          },
+          "config": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftSoup-04d4e63a/config",
+            "exists": true,
+            "kind": "regular",
+            "device": 16777232,
+            "inode": 149465467,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 285
+          },
+          "objects": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftSoup-04d4e63a/objects",
+            "exists": true,
+            "kind": "directory",
+            "device": 16777232,
+            "inode": 149465468,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o755",
+            "nlink": 4,
+            "bytes": 128
+          },
+          "refs": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftSoup-04d4e63a/refs",
+            "exists": true,
+            "kind": "directory",
+            "device": 16777232,
+            "inode": 149465493,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o755",
+            "nlink": 4,
+            "bytes": 128
+          },
+          "objects/info/alternates": {
+            "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftSoup-04d4e63a/objects/info/alternates",
+            "exists": false
+          },
+          "HEADSafeValue": "ref: refs/heads/master",
+          "bareConfig": "true"
+        },
+        "shared": {
+          "HEAD": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftSoup-04d4e63a/HEAD",
+            "exists": true,
+            "kind": "regular",
+            "device": 16777232,
+            "inode": 149538791,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 23
+          },
+          "config": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftSoup-04d4e63a/config",
+            "exists": true,
+            "kind": "regular",
+            "device": 16777232,
+            "inode": 149538784,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o644",
+            "nlink": 1,
+            "bytes": 289
+          },
+          "objects": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftSoup-04d4e63a/objects",
+            "exists": true,
+            "kind": "directory",
+            "device": 16777232,
+            "inode": 149538785,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o755",
+            "nlink": 4,
+            "bytes": 128
+          },
+          "refs": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftSoup-04d4e63a/refs",
+            "exists": true,
+            "kind": "directory",
+            "device": 16777232,
+            "inode": 149538810,
+            "uid": 501,
+            "gid": 20,
+            "mode": "0o755",
+            "nlink": 4,
+            "bytes": 128
+          },
+          "objects/info/alternates": {
+            "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db/repositories/SwiftSoup-04d4e63a/objects/info/alternates",
+            "exists": false
+          },
+          "HEADSafeValue": "ref: refs/heads/master",
+          "bareConfig": "true"
+        }
+      },
+      "sourcePinTree": "b4255d59e38959e7f7cb1316206490e79912656a",
+      "sharedPinTree": "b4255d59e38959e7f7cb1316206490e79912656a",
+      "checkoutHEAD": "8397a860c6955924b584c50c5265c6aac0970015",
+      "checkoutTrackedStatus": "",
+      "checkoutAlternateMetadata": {
+        "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/checkouts/SwiftSoup/.git/objects/info/alternates",
+        "exists": true,
+        "kind": "regular",
+        "device": 16777232,
+        "inode": 149464410,
+        "uid": 501,
+        "gid": 20,
+        "mode": "0o444",
+        "nlink": 1,
+        "bytes": 98
+      },
+      "checkoutAlternate": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/repositories/SwiftSoup-04d4e63a/objects"
+    }
+  ],
+  "priorGitError": {
+    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-01/owned-pin-tree-0.stderr",
+    "sha256": "da6f41ea47f2ddca02d8612dacbc0dcdd6e5ec748ea641f3973325f2aee9806a",
+    "text": "fatal: not a git repository: '/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8/repositories/beautiful-mermaid-swift-b33dfee2'\n"
+  },
+  "newTargetAbsences": {
+    "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750": true,
+    "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750": true
+  },
+  "endedAt": "2026-12-12T03:21:16.517490+00:00",
+  "elapsedSeconds": 0.890862333,
+  "peakRSSBytes": 18694144,
+  "requiresExternalPhysicalClosure": true
+}

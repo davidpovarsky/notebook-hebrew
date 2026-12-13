@@ -1,0 +1,160 @@
+{
+  "atUTC": "2026-12-11T16:12:39.588671+00:00",
+  "status": "PARTIAL_UI_ROUTE_ONLY_NO_QUEUE",
+  "scope": "Continue the one already-created97B UI note; no creation or text replay.",
+  "nativeProvider": {
+    "jobID": "job_4847cf35ae01",
+    "exitCode": 0,
+    "exitMeaning": "Controller reached original PHASE_DEADLINE and normally closed the owned app; not positive queue acceptance."
+  },
+  "phase": {
+    "atUTC": "2026-12-11T16:05:46.992870+00:00",
+    "reason": "PHASE_DEADLINE",
+    "appPID": 26197,
+    "closureTargetPID": 26197,
+    "appAbsent": true,
+    "closureError": null,
+    "actualQAApplications": [],
+    "elapsedSeconds": 270.516,
+    "maxMeasuredAppAndControllerRSSBytes": 204455936,
+    "measurementScope": "Only app and controller sampled; transient helpers covered by separate64MiB forecast, not measured aggregate",
+    "phaseRSSForecastBytes": 1073741824,
+    "maxObservedOwnStateGrowthBytes": 1352269,
+    "noShortcutRun": true,
+    "noAppIntentCall": true,
+    "noManualRegistryOrCacheMutation": true,
+    "normalOpenMayUpdateOSRegistration": true,
+    "physicalIndependentClosureStillRequired": true,
+    "resourceReleaseClaim": false,
+    "notesPreservationError": null,
+    "notesPreserved": true,
+    "uiAcceptance": "EXTERNAL: actual normal UI new-note creation, direction selection and single queue receipt required; no Apple Notes native send or ACK claim.",
+    "permittedStateDelta": "One original UI enqueue plus direction both; completed session, all existing receipt maps and8managed files remain exact."
+  },
+  "launch": {
+    "atUTC": "2026-12-11T16:01:16.834222+00:00",
+    "appPID": 26197,
+    "appPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app",
+    "controllerPID": 26175,
+    "controllerPGID": 26174,
+    "deadlineUTC": "2026-12-11T16:05:46.477716+00:00",
+    "actualApplication": {
+      "pid": 26197,
+      "bundle": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app"
+    }
+  },
+  "actualInputActions": [
+    "selectExistingNote",
+    "settings",
+    "scrollSettings",
+    "advanced"
+  ],
+  "actualInputCount": 4,
+  "observations": 5,
+  "savedByteCheckpointSHA256": "4e568ad6bce50edb49e95117ae79c9675570f23f527d24d4abda0ab6838a3a87",
+  "actualSavedNote": {
+    "name": "Inbox/NBQ S07 edd324e7 20261211 copy 01.md",
+    "bytes": 97,
+    "sha256": "3aad06cc98b60c777ba25f34d6a5f8a49da33e6ba289ffcea4c389fe9d5072f2"
+  },
+  "originalSessionSHA256": "2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067",
+  "originalStateSHA256": "5abc5f8e56bb059ef24a2a96222dc06786ff47ca541959372c6fdb5e7db50a0b",
+  "configurationDirection": "importOnly",
+  "managedFilesPreserved": 8,
+  "queueOperations": 0,
+  "newNoteOrTextInputs": 0,
+  "nativeAppleNotesWrites": 0,
+  "ShortcutOrAppIntentRuns": 0,
+  "wholePrivateInventoryPreserved": true,
+  "actualAttachedSheet": {
+    "observationSHA256": "d4e370ad0a21414481bde0261810c452562dd53d9942ec6d5949b937cf523265",
+    "screenshotSHA256": "4c283c42c5dde633cfe1f9d9d5f5dd7342a041124f566329054897beba39dc92",
+    "parentCG": {
+      "number": 5840,
+      "pid": 26197,
+      "owner": "Notebook Sync QA d2f85ca0",
+      "name": "Apple Notes Sync",
+      "layer": 0,
+      "bounds": {
+        "X": 690,
+        "Height": 548,
+        "Y": 238,
+        "Width": 540
+      }
+    },
+    "AXSheet": {
+      "path": [
+        6
+      ],
+      "role": "AXSheet",
+      "subrole": null,
+      "title": null,
+      "description": null,
+      "identifier": null,
+      "document": null,
+      "AXEnabled": null,
+      "AXSelected": null,
+      "AXExpanded": null,
+      "AXDisclosing": null,
+      "AXFocused": true,
+      "bounds": {
+        "X": 690.0,
+        "Y": 326.0,
+        "Width": 540.0,
+        "Height": 575.0
+      }
+    },
+    "focusedRoot": {
+      "path": [],
+      "role": "AXSheet",
+      "subrole": null,
+      "title": null,
+      "description": null,
+      "identifier": null,
+      "document": null,
+      "AXEnabled": null,
+      "AXSelected": null,
+      "AXExpanded": null,
+      "AXDisclosing": null,
+      "AXFocused": true,
+      "bounds": {
+        "X": 690.0,
+        "Y": 326.0,
+        "Width": 540.0,
+        "Height": 575.0
+      }
+    },
+    "distinctOwnCG": {
+      "CG": {
+        "number": 5848,
+        "pid": 26197,
+        "owner": "Notebook Sync QA d2f85ca0",
+        "name": "",
+        "layer": 0,
+        "bounds": {
+          "X": 690,
+          "Height": 575,
+          "Y": 326,
+          "Width": 540
+        }
+      },
+      "matchingAXWindows": 0,
+      "noInput": true
+    }
+  },
+  "causalScope": "The actual Advanced sheet was observed. Before attempting directionPicker, a source inspection established that the old parent-only higher-window and containment predicates would reject this own attached sheet. No directionPicker call/intent or runtime assertion was generated. Parent approved a narrow correction; insufficient original time remained for all guarded queue steps, so no new mutation was begun.",
+  "partialReasonSHA256": "ea6877bb49ba807bfec08bf2562a7976b4984438ea605bb63eadacdf2c5e1d5f",
+  "physicalSHA256": "bdfed190332643449ed77c6cb554e25c04f9737645252c57cc63d0e0daa90cb5",
+  "extraMetadataHelperPhysicalSHA256": "128932eb175979f65edaa835947241961535094c7cd92dda1ec553042fe9bcfd",
+  "lockedSHA256": "f3f5b6cf1198073f68dcbc1bc12ecfc68f1de52c6b4e752ba9925e60a89824a4",
+  "noUIDoneOrFunctionalPASS": true,
+  "noActiveScopeOrAutomaticSuccessor": true,
+  "nextPreparedSource": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation02-preparation",
+    "planSHA256": "c9bc215f1860017e074cc47537699fc6a82051a5282b97ec08e4bf5135df918d",
+    "inputSHA256": "8711019fdc2950cb36b89d4edc5d3be733bf120eb626a1e45844b63062277c08",
+    "diffSHA256": "47df76691cba7a0ab9e99076baa4719906b0ea7ccca4fd01b30d53e33dc36891",
+    "runtimeNotRun": true
+  }
+}

@@ -1,0 +1,16 @@
+--- before
++++ corrected
+@@ -14,10 +14,11 @@
+ ib=subprocess.run(["/usr/bin/python3",str(C/"inbox.py"),str(peer["maxCreatedAt"])],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=15)
+ assert ib.returncode==0,(ib.returncode,ib.stderr.decode()[-1000:])
+ latest=json.loads(ib.stdout)
+-assert latest["messages"]==[],("New authenticated messages require pre-entry reconciliation",latest)
++known={m["id"]:m for m in peer["authenticMessages"]}
++assert all(m["id"] in known and m==known[m["id"]] for m in latest["messages"]),("New or changed authenticated messages require pre-entry reconciliation",latest)
+ peer["immediatePreDispatchInboxUTC"]=datetime.datetime.now(datetime.timezone.utc).isoformat()
+ peer["immediatePreDispatchInboxSHA256"]=sha(ib.stdout)
+-peer["immediatePreDispatchMessages"]=[]
++peer["immediatePreDispatchMessages"]=latest["messages"]
+ A=json.loads((Q/"ADMISSION.prepared.json").read_bytes())
+ t=datetime.datetime.now(datetime.timezone.utc);end=t+datetime.timedelta(seconds=60)
+ A.update(atUTC=t.isoformat(),startByUTC=(t+datetime.timedelta(seconds=30)).isoformat(),hardDeadlineUTC=end.isoformat(),absoluteDeadlineUTC=end.isoformat(),authorizedByRoot=True,authorizeRetirement=True,authorizeExactCurrent0721Retirement=True,authorizeArchive=False,rootAllocationConfirmed=True,rootConfirmsNoCurrent0721Writer=True,rootConfirmsNoSelectedCacheConsumer=True,rootAdmissionReference="ROOT-ONE-SDK267-CE8E-20261212T0858Z",planSHA256=sha(pb),sourceCommit="ce8e57b1ccad23d17719be59567da8b2b9a2c2c2",gcpPeerAdditionalBudgetBytes=20*1024**2,peerAdditionalBudgetBytes=536870912,peerAdditionalRAMBytes=536870912,peerNewDiskBytes=536870912,peerRAMBytes=536870912,joinedProducerPIDs=[],knownForeignScopes=[])

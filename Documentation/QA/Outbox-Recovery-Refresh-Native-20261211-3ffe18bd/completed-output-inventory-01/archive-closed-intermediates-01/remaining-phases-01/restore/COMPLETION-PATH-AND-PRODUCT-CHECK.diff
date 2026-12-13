@@ -1,0 +1,72 @@
+--- RESTORE-CONTROL.initial-b663.py
++++ RESTORE-CONTROL.py
+@@ -15,6 +15,7 @@
+ EV=ROOT/'archive-closed-intermediates-01'
+ TARGET=pathlib.Path('/Users/m1/caches/managed/derived/65b99a3474ec5f2c7087f26a/out/Intermediates.noindex')
+ CN=EV/'transfer-only-01'
++COMPLETION=EV/'metadata-get-only-01'
+ RN=EV/'restore-only-01'
+ def sha(p):
+  h=hashlib.sha256()
+@@ -113,18 +114,18 @@
+  return {'sourceFiles':710,'fourPins':pins,'retainedOutsideTargetEntries':7627,'allProductsLocal':True,'leaseEvidenceUnchanged':True}
+ 
+ assert os.getuid()==501 and sys.platform=='darwin'
+-assert isinstance(CFG['transferResultSHA256'],str) and sha(CN/'OFFLOAD-AND-FRESH-RESTORE.json')==CFG['transferResultSHA256']
+-assert isinstance(CFG['transferFullSHA256'],str) and sha(CN/'TRANSFER-PHYSICAL-CLOSURE.json')==CFG['transferFullSHA256']
+-transfer=json.loads((CN/'OFFLOAD-AND-FRESH-RESTORE.json').read_text())
+-prior_full=json.loads((CN/'TRANSFER-PHYSICAL-CLOSURE.json').read_text())
++assert isinstance(CFG['transferResultSHA256'],str) and sha(COMPLETION/'OFFLOAD-AND-FRESH-RESTORE.json')==CFG['transferResultSHA256']
++assert isinstance(CFG['transferFullSHA256'],str) and sha(COMPLETION/'PHYSICAL-CLOSURE.json')==CFG['transferFullSHA256']
++transfer=json.loads((COMPLETION/'OFFLOAD-AND-FRESH-RESTORE.json').read_text())
++prior_full=json.loads((COMPLETION/'PHYSICAL-CLOSURE.json').read_text())
+ assert transfer['status']=='VERIFIED_ENCRYPTED_OBJECTS_AND_FRESH_BYTE_RESTORE'
+-assert prior_full['outcome']=='FULL_RETURN_TRANSFER_ONLY' and prior_full['normalLocksReleased'] and prior_full['nextPhaseAllocation']==0
++assert prior_full['outcome']=='FULL_RETURN_METADATA_GET_ONLY' and prior_full['normalLocksReleased'] and prior_full['nextPhaseAllocation']==0
+ assert len(transfer['archiveObjects'])==2 and {x['kind'] for x in transfer['archiveObjects']}=={'intermediates','rootmetadata'}
+ assert all(x['put']['status']=='VERIFIED_OFFLOAD_OK' and x['get']['status']=='VERIFIED_RESTORE_OK' and x['freshRestoreByteIdentical'] for x in transfer['archiveObjects'])
+ for x in transfer['archiveObjects']:assert sha(x['source'])==sha(x['restored'])==x['sha256']
+ ad=json.loads((EV/'ADMISSION.json').read_text())
+ assert sha(EV/'ADMISSION.json')=='7d9ae8e9c662419bfb8b6cedd77a24d9798019dbe5eabca12d29622519ad17f3'
+-previous_continuation_deadline=json.loads((CN/'TRANSFER-ADMISSION.json').read_text())['wholeArchiveDeadlineEpoch']
++previous_continuation_deadline=json.loads((COMPLETION/'TRANSFER-ADMISSION.json').read_text())['wholeDeadlineEpoch']
+ assert sha(EV/'PACK-PHYSICAL-CLOSURE.json')=='286e14f4eb5873917a8d2dc7d8c1b3134ab08b5b8d38fcb3e5313939dfa597f6'
+ paths=[pathlib.Path(x['path']) for x in ad['normalLocks']]
+ assert not RN.exists() and not RN.is_symlink()
+@@ -148,13 +149,13 @@
+  heavy=[x for x in cmd(['/bin/ps','-axo','pid=,ppid=,pgid=,comm=']).splitlines() if any(k in x for k in ['/xcodebuild','/swift-frontend','/XCTRunner','/xctest'])]
+  assert not heavy,heavy
+  metadata=json.loads((EV/'SOURCE-METADATA.json').read_text());assert sha(EV/'SOURCE-METADATA.json')=='3d4bc08e200c7646d5b33061c0a06c1aaad8e3b0cc8445f221b8c88958a168a9'
+- sidecar=json.loads((CN/'FreshArchiveRestore/RESTORE-METADATA.json').read_text());assert sidecar['sourceMetadata']==metadata
++ sidecar=json.loads((COMPLETION/'FreshArchiveRestore/RESTORE-METADATA.json').read_text());assert sidecar['sourceMetadata']==metadata
+  future=sum(x.get('bytes',0) for x in metadata['entries'].values())+128*1024**2;assert future<=int(1.125*1024**3)
+  verify_preserved()
+  assert GRANT['distinctPhaseAfterClosedTransfer'] and time.time()+140<deadline
+  assert time.time()+140 < deadline,('Original deadline leaves no full restore and cleanup allowance',utc(),deadline)
+  identity=m.process_identity(os.getpid());assert identity['pid']==identity['pgid']
+- entry={'at':utc(),'identity':identity,'freeDiskBytes':free,'availableRAMBytes':available,'pressure':pressure,'ownRAMGiB':.5,'ownNEWGiB':1.125,'requiredDiskBytes':int((4+.5+1.125+PEER_NEW_GIB)*1024**3),'requiredRAMBytes':int((2.5+.5+.5+PEER_RAM_GIB)*1024**3),'measuredFutureUpperBytes':future,'wholeDeadlineEpoch':deadline,'distinctRestoreOnlyContinuation':True,'priorContinuationDeadlineEpoch':previous_continuation_deadline,'initialArchiveDeadlineEpoch':ad['wholeArchiveDeadlineEpoch'],'priorTransferPhysicalSHA256':sha(CN/'TRANSFER-PHYSICAL-CLOSURE.json'),'peerEvidence':GRANT['peerScopeEvidence'],'distinctRootGrant':GRANT,'initialPACKPeerJoinAccepted':False,'heavy':heavy}
++ entry={'at':utc(),'identity':identity,'freeDiskBytes':free,'availableRAMBytes':available,'pressure':pressure,'ownRAMGiB':.5,'ownNEWGiB':1.125,'requiredDiskBytes':int((4+.5+1.125+PEER_NEW_GIB)*1024**3),'requiredRAMBytes':int((2.5+.5+.5+PEER_RAM_GIB)*1024**3),'measuredFutureUpperBytes':future,'wholeDeadlineEpoch':deadline,'distinctRestoreOnlyContinuation':True,'priorContinuationDeadlineEpoch':previous_continuation_deadline,'initialArchiveDeadlineEpoch':ad['wholeArchiveDeadlineEpoch'],'priorTransferPhysicalSHA256':sha(COMPLETION/'PHYSICAL-CLOSURE.json'),'peerEvidence':GRANT['peerScopeEvidence'],'distinctRootGrant':GRANT,'initialPACKPeerJoinAccepted':False,'heavy':heavy}
+  RN.mkdir(mode=0o755)
+  write('RESTORE-ADMISSION.json',entry);(RN/'RESTORE-CONTROL.py').write_bytes(pathlib.Path(__file__).read_bytes());print(json.dumps({'restoreEntered':entry}),flush=True)
+  fresh=RN/'FreshIntermediates';assert not fresh.exists();fresh.mkdir()
+@@ -190,17 +191,17 @@
+    os.utime(q,ns=(s0.st_atime_ns,expected_row['mtimeNS']),follow_symlinks=False)
+    assert q.lstat().st_mtime_ns==expected_row['mtimeNS']
+    changes.append({'path':k,'beforeMtimeNS':s0.st_mtime_ns,'restoredMtimeNS':expected_row['mtimeNS']})
+- write('FRESH-MTIME-RESTORATION.json',{'sidecarSHA256':sha(CN/'FreshArchiveRestore/RESTORE-METADATA.json'),'sourceMetadataSHA256':sha(EV/'SOURCE-METADATA.json'),'freshRoot':str(restored),'onlyFreshTreeMutated':True,'changes':changes})
++ write('FRESH-MTIME-RESTORATION.json',{'sidecarSHA256':sha(COMPLETION/'FreshArchiveRestore/RESTORE-METADATA.json'),'sourceMetadataSHA256':sha(EV/'SOURCE-METADATA.json'),'freshRoot':str(restored),'onlyFreshTreeMutated':True,'changes':changes})
+  owned(['/usr/bin/python3',str(reader),str(restored),str(RN/'INTERMEDIATES-RESTORED-FINAL-METADATA.json')],'restored-out-metadata',60)
+  restoredmeta=json.loads((RN/'INTERMEDIATES-RESTORED-FINAL-METADATA.json').read_text());assert restoredmeta['entries']==metadata['entries'],'Restored complete metadata mismatch'
+  owned(['/usr/bin/python3',str(reader),str(TARGET),str(RN/'INTERMEDIATES-SOURCE-AFTER-RESTORE-METADATA.json')],'source-out-final-metadata',60)
+  after=json.loads((RN/'INTERMEDIATES-SOURCE-AFTER-RESTORE-METADATA.json').read_text());assert after['entries']==metadata['entries'],'Original out changed'
+  # This archive contains compiler intermediates only; no signed test product is moved.
+- assert not any('.xctest' in pathlib.PurePosixPath(k).parts or k.startswith('Products/') for k in metadata['entries'])
++ assert not any(any(part.endswith('.xctest') for part in pathlib.PurePosixPath(k).parts) or k.startswith('Products/') for k in metadata['entries'])
+  signatures=[]
+  for p,h in ad['inputReceipts'].items():assert sha(p)==h,p
+  preserved=verify_preserved()
+- res.update(status='VERIFIED_COMPLETE_FILESYSTEM_FRESH_RESTORE',preservedC846Contract=preserved,sourceRoot=str(TARGET),restoredRoot=str(restored),sourceEntries=len(metadata['entries']),sourceMetadataSHA256=sha(EV/'SOURCE-METADATA.json'),restoredMetadataSHA256=sha(RN/'INTERMEDIATES-RESTORED-FINAL-METADATA.json'),sourceAfterMetadataSHA256=sha(RN/'INTERMEDIATES-SOURCE-AFTER-RESTORE-METADATA.json'),archivedSignedTestBundles=signatures,allTestProductsKeptLocalAndHashExact=True,mtimeNSRestoredOnlyOnFreshTree=True,mtimeNSIncludedInStrictFinalComparison=True,rootSidecarAppliedOnlyToFreshRoot=True,archiveSHA256='269da358af36c0e1ef10ebba65887b4c327e374e563b8ec0f8247f447ab6d419',transferResultSHA256=sha(CN/'OFFLOAD-AND-FRESH-RESTORE.json'))
++ res.update(status='VERIFIED_COMPLETE_FILESYSTEM_FRESH_RESTORE',preservedC846Contract=preserved,sourceRoot=str(TARGET),restoredRoot=str(restored),sourceEntries=len(metadata['entries']),sourceMetadataSHA256=sha(EV/'SOURCE-METADATA.json'),restoredMetadataSHA256=sha(RN/'INTERMEDIATES-RESTORED-FINAL-METADATA.json'),sourceAfterMetadataSHA256=sha(RN/'INTERMEDIATES-SOURCE-AFTER-RESTORE-METADATA.json'),archivedSignedTestBundles=signatures,allTestProductsKeptLocalAndHashExact=True,mtimeNSRestoredOnlyOnFreshTree=True,mtimeNSIncludedInStrictFinalComparison=True,rootSidecarAppliedOnlyToFreshRoot=True,archiveSHA256='269da358af36c0e1ef10ebba65887b4c327e374e563b8ec0f8247f447ab6d419',transferResultSHA256=sha(COMPLETION/'OFFLOAD-AND-FRESH-RESTORE.json'))
+ except BaseException as e:
+  res.update(status='FAILED_NO_AUTOMATIC_RETRY',error=repr(e),traceback=traceback.format_exc());raise
+ finally:

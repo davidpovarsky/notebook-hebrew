@@ -1,0 +1,46 @@
+{
+  "MacCalls": 0,
+  "all5OriginalFunctionsASTEqual": true,
+  "appLaunched": false,
+  "atUTC": "2026-12-11T17:10:27.747131+00:00",
+  "diffSHA256": "8594520be6748cc75402ad091a5555423a9f5cbd91cafd79b6f33352d9c136d7",
+  "exactReplacementCount": 6,
+  "inputAppPathAndReceiptFieldsUnbound": true,
+  "inverseRestoresOriginalBytes": true,
+  "literalResourceChecksPreserved": true,
+  "newWrapper": false,
+  "originalResourcePlanSHA256": "d40eb1a4b4ad4d056dbdf9dfcb50d145ebeb4faa488f36c404268500d03a5316",
+  "originalSHA256": "811cb7cab273831cca644afc333fc7cd86c331ec2410c86ef994c1e26aa9c750",
+  "preparedSHA256": "c08e769722c012b4340488e24473a42d86ecf86b84a6391a5187eb3982d47d3e",
+  "replacements": [
+    {
+      "from": "ROOT=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0')",
+      "to": "ROOT=pathlib.Path('/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd')"
+    },
+    {
+      "from": "SRC=ROOT/'mac-qa-artifact-from-mac2-01/verified/Notebook.app'",
+      "to": "SRC=None  # Bind only the actual qualified1102 build app path before sealing this source."
+    },
+    {
+      "from": "OUT=ROOT/'qa-team-signature-01'",
+      "to": "OUT=ROOT/'mac-qa-team-signature-01'"
+    },
+    {
+      "from": "SOURCE='f0b1de974750e5430bdfc747a3568e60aaba4f57'",
+      "to": "SOURCE='57f8ff693807700e6dc9f177a845c5f1ebc38a91'"
+    },
+    {
+      "from": "str(info['CFBundleVersion'])=='2026120702'",
+      "to": "str(info['CFBundleVersion'])=='2026121102'"
+    },
+    {
+      "from": "'version':'1.5.2/2026120702'",
+      "to": "'version':'1.5.2/2026121102'"
+    }
+  ],
+  "schema": "Notebook1102MacQASignerSourceRebind.v1",
+  "signingOperations": 0,
+  "sourceOnly": true,
+  "testsExecuted": 0,
+  "versionAssignmentsIntroduced": false
+}

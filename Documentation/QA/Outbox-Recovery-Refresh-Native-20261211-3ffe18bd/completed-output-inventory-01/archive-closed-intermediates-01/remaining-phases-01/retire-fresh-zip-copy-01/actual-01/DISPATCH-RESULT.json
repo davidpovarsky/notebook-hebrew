@@ -1,0 +1,73 @@
+{
+  "GCPKnownChildren": [
+    {
+      "alive": [],
+      "at": "2026-12-12T07:57:20.834853+00:00"
+    },
+    {
+      "alive": [],
+      "at": "2026-12-12T07:57:20.935085+00:00"
+    }
+  ],
+  "children": [
+    {
+      "at": "2026-12-12T07:57:06.550513+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-12-12T07:57:13.580690+00:00",
+      "label": "entry",
+      "naturalTerminal": true,
+      "pgid": 1628930,
+      "pid": 1628930,
+      "remoteSHA256": "f93678c750aa67712d5e9f187e921fe41a657e4716c1cfe312caf8cd94851a72"
+    },
+    {
+      "at": "2026-12-12T07:57:13.595244+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-12-12T07:57:20.831048+00:00",
+      "label": "physical",
+      "naturalTerminal": true,
+      "pgid": 1628932,
+      "pid": 1628932,
+      "remoteSHA256": "b196c9fff9c2ad6d9ec2fad4f4ba586cdcc51b24c70128a1705ef438948653c3"
+    }
+  ],
+  "elapsedSeconds": 14.295767449075356,
+  "endedUTC": "2026-12-12T07:57:20.834786+00:00",
+  "noAutomaticRetry": true,
+  "noAutomaticSuccessor": true,
+  "originalActiveSeconds": 40,
+  "originalClosureSeconds": 20,
+  "originalWholeSeconds": 60,
+  "outcome": "WORKER_AND_PHYSICAL_RETURNED",
+  "outerProviderNaturalTerminalStillRequired": true,
+  "physical": {
+    "files": {
+      "ADMISSION.actual.json": {
+        "bytes": 2729,
+        "sha256": "2afed1904f8609356ecf8518be7b2a4442dca96bd6003f2b8df4c8a4537f728c"
+      },
+      "ENTRY.json": {
+        "bytes": 4147,
+        "sha256": "5b0f21806562c192a0ddc462b41c235866033927cb70def72f00dbfbef806f17"
+      },
+      "PHYSICAL-CLOSURE.json": {
+        "bytes": 6166,
+        "sha256": "5d412631d6300ac35dbe9b18dd8d0be391faff9d6e59d4d3b445ef1e2f914622"
+      }
+    },
+    "freeBytes": 5747699712,
+    "partialRequiresRootReconciliation": false,
+    "physicalObserverReadOnly": true,
+    "physicalPath": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/control-c846-fresh-zip-duplicate-retirement-01/PHYSICAL-CLOSURE.json",
+    "physicalSHA256": "5d412631d6300ac35dbe9b18dd8d0be391faff9d6e59d4d3b445ef1e2f914622",
+    "retirementCompleted": true
+  },
+  "physicalClosureConfirmed": true,
+  "providerKind": "natural SSH entry and physical transports; outer provider still required",
+  "resultSHA256": "585236500c74a6c5fb981b01feee66ec2a7fa8c57f6bd2448e8c3349fb146c6e",
+  "retirementCompleted": true,
+  "schema": "NotebookC846FreshZipCopyPersistedDispatch.v1",
+  "startedUTC": "2026-12-12T07:57:06.539050+00:00",
+  "withinOriginalWholeDeadline": true,
+  "workerOutcome": "EXACT_FRESH_ZIP_DUPLICATE_RETIRED"
+}

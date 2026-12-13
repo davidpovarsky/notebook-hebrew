@@ -1,0 +1,115 @@
+{
+  "status": "VERIFIED_ENCRYPTED_OBJECTS_AND_FRESH_BYTE_RESTORE",
+  "archiveObjects": [
+    {
+      "kind": "intermediates",
+      "source": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/archive-closed-intermediates-01/C846-INTERMEDIATES.zip",
+      "remote": "dev_archive_crypt:evidence/Notebook/c8468208-3ffe18bd/closed-intermediates-01/C846-INTERMEDIATES.zip",
+      "restored": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/archive-closed-intermediates-01/transfer-only-01/FreshArchiveRestore/C846-INTERMEDIATES.zip",
+      "bytes": 92603273,
+      "sha256": "269da358af36c0e1ef10ebba65887b4c327e374e563b8ec0f8247f447ab6d419",
+      "put": {
+        "schema": 1,
+        "at": "2026-12-12T02:33:50.118610+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_OFFLOAD_OK",
+        "source": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/archive-closed-intermediates-01/C846-INTERMEDIATES.zip",
+        "remote": "dev_archive_crypt:evidence/Notebook/c8468208-3ffe18bd/closed-intermediates-01/C846-INTERMEDIATES.zip",
+        "bytes": 92603273,
+        "sha256": "269da358af36c0e1ef10ebba65887b4c327e374e563b8ec0f8247f447ab6d419",
+        "local_deleted": false
+      },
+      "get": {
+        "schema": 1,
+        "at": "2026-12-12T02:33:57.661458+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_RESTORE_OK",
+        "remote": "dev_archive_crypt:evidence/Notebook/c8468208-3ffe18bd/closed-intermediates-01/C846-INTERMEDIATES.zip",
+        "destination": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/archive-closed-intermediates-01/transfer-only-01/FreshArchiveRestore/C846-INTERMEDIATES.zip",
+        "bytes": 92603273,
+        "sha256": "269da358af36c0e1ef10ebba65887b4c327e374e563b8ec0f8247f447ab6d419"
+      },
+      "freshRestoreByteIdentical": true
+    },
+    {
+      "kind": "rootmetadata",
+      "source": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/archive-closed-intermediates-01/RESTORE-METADATA.json",
+      "remote": "dev_archive_crypt:evidence/Notebook/c8468208-3ffe18bd/closed-intermediates-01/RESTORE-METADATA.json",
+      "restored": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/archive-closed-intermediates-01/metadata-get-only-01/FreshArchiveRestore/RESTORE-METADATA.json",
+      "bytes": 2284744,
+      "sha256": "50ef74471b84ddd1508bc4d9c1e245678d297b73fc2fb1a746cf4a3236c1b7be",
+      "put": {
+        "schema": 1,
+        "at": "2026-12-12T02:34:42.589146+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_OFFLOAD_OK",
+        "source": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/archive-closed-intermediates-01/RESTORE-METADATA.json",
+        "remote": "dev_archive_crypt:evidence/Notebook/c8468208-3ffe18bd/closed-intermediates-01/RESTORE-METADATA.json",
+        "bytes": 2284744,
+        "sha256": "50ef74471b84ddd1508bc4d9c1e245678d297b73fc2fb1a746cf4a3236c1b7be",
+        "local_deleted": false
+      },
+      "get": {
+        "schema": 1,
+        "at": "2026-12-12T02:42:44.729886+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_RESTORE_OK",
+        "remote": "dev_archive_crypt:evidence/Notebook/c8468208-3ffe18bd/closed-intermediates-01/RESTORE-METADATA.json",
+        "destination": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/archive-closed-intermediates-01/metadata-get-only-01/FreshArchiveRestore/RESTORE-METADATA.json",
+        "bytes": 2284744,
+        "sha256": "50ef74471b84ddd1508bc4d9c1e245678d297b73fc2fb1a746cf4a3236c1b7be"
+      },
+      "freshRestoreByteIdentical": true,
+      "putReusedFromPriorClosedCommand": true
+    }
+  ],
+  "nativeCases": 0,
+  "sourceOrProductsDeleted": false,
+  "wholeArchiveDeadlineEpoch": 1797043893.056467,
+  "priorFailurePreservedSHA256": "d32be58d4db8036660d0fd2f99b11123fa222124014183c41f00d6176ceb0486",
+  "priorPhysicalSHA256": "80ccb3ae75e6f71f0caa73f70462e05f65cd4e0ef3891120ad02546811b2aa1f",
+  "metadataPutReconciledFromExactRawLogSHA256": "9526d7c24c4965ce0cfd7e56e72674012e2669f6135c9435058b67a5b7b25e6d",
+  "newNetworkCommands": [
+    "get-rootmetadata"
+  ],
+  "repeatedPUTOrZIPGET": false,
+  "preservedC846Contract": {
+    "sourceFiles": 710,
+    "fourPins": [
+      {
+        "identity": "beautiful-mermaid-swift",
+        "path": "/Users/m1/caches/managed/derived/65b99a3474ec5f2c7087f26a/checkouts/beautiful-mermaid-swift",
+        "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+        "trackedAndUntrackedClean": true
+      },
+      {
+        "identity": "elk-swift",
+        "path": "/Users/m1/caches/managed/derived/65b99a3474ec5f2c7087f26a/checkouts/elk-swift",
+        "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+        "trackedAndUntrackedClean": true
+      },
+      {
+        "identity": "swiftmath",
+        "path": "/Users/m1/caches/managed/derived/65b99a3474ec5f2c7087f26a/checkouts/SwiftMath",
+        "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+        "trackedAndUntrackedClean": true
+      },
+      {
+        "identity": "swiftsoup",
+        "path": "/Users/m1/caches/managed/derived/65b99a3474ec5f2c7087f26a/checkouts/SwiftSoup",
+        "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+        "trackedAndUntrackedClean": true
+      }
+    ],
+    "retainedOutsideTargetEntries": 7627,
+    "allProductsLocal": true,
+    "leaseEvidenceUnchanged": true
+  },
+  "sourceMetadataSHA256": "3d4bc08e200c7646d5b33061c0a06c1aaad8e3b0cc8445f221b8c88958a168a9",
+  "normalLocksReleased": true,
+  "finishedAt": "2026-12-12T02:42:48.989751+00:00",
+  "nextPhaseAllocation": 0,
+  "ownRAMGiB": 0.5,
+  "ownFutureNEWGiB": 0.3125,
+  "freeBytesAfter": 8024211456
+}

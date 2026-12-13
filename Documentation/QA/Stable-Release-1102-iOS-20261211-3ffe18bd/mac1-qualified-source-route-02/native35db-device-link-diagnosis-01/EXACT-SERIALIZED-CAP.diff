@@ -1,0 +1,11 @@
+--- before/diagnose_completed_device_links.py
++++ after/diagnose_completed_device_links.py
+@@ -265,7 +265,7 @@
+  finally:
+   if fd is not None:os.close(fd)
+  diagnostic["rejectedSymlinkCount"]=sum(x["rejectedByRetirementPredicate"] for x in diagnostic["symlinks"])
+- assert len(json.dumps(diagnostic,ensure_ascii=False).encode())<=P["diagnosisLimits"]["outputBytes"],"Bounded diagnostic metadata output"
++ assert len((json.dumps(diagnostic,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode())<=P["diagnosisLimits"]["outputBytes"],"Bounded diagnostic metadata output"
+  return diagnostic
+ result={"schema":"NotebookCompletedDeviceLinkDiagnosis.v1","outcome":"REFUSED","diagnosisCompleted":False,"retirementCompleted":False,
+  "deleteDispatched":False,"deletedDeviceCount":0,"otherDeviceWrites":0,"protectedWrites":0,"futureOperationFitClaimed":False,

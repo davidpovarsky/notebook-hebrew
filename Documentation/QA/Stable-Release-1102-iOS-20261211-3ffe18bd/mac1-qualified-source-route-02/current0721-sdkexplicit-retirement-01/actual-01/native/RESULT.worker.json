@@ -1,0 +1,769 @@
+{
+  "actualReclaimClaimed": false,
+  "actualVolumeDeltaBytes": 211329024,
+  "actualVolumeDeltaIsExclusiveReclaim": false,
+  "admissionSHA256": "b8ad1ee11525554aa213d07a3329cd3c1c9c87529e8a22a790f74689ccfab49b",
+  "archiveAuthorized": false,
+  "budgetsReleased": false,
+  "children": [
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501"
+      ],
+      "pgid": 10300,
+      "pid": 10300,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "pgid": 10302,
+      "pid": 10302,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "pgid": 10304,
+      "pid": 10304,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "kern.memorystatus_vm_pressure_level"
+      ],
+      "pgid": 10305,
+      "pid": 10305,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,pgid=,uid=,comm="
+      ],
+      "pgid": 10306,
+      "pid": 10306,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/lsof",
+        "-n",
+        "-P",
+        "+D",
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/SDKExplicitPrecompiledModules"
+      ],
+      "pgid": 10307,
+      "pid": 10307,
+      "returncode": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "pgid": 10309,
+      "pid": 10309,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "pgid": 10310,
+      "pid": 10310,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/beautiful-mermaid-swift",
+        "rev-parse",
+        "HEAD"
+      ],
+      "pgid": 10311,
+      "pid": 10311,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/beautiful-mermaid-swift",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "pgid": 10312,
+      "pid": 10312,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/elk-swift",
+        "rev-parse",
+        "HEAD"
+      ],
+      "pgid": 10313,
+      "pid": 10313,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/elk-swift",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "pgid": 10315,
+      "pid": 10315,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftMath",
+        "rev-parse",
+        "HEAD"
+      ],
+      "pgid": 10317,
+      "pid": 10317,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftMath",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "pgid": 10318,
+      "pid": 10318,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftSoup",
+        "rev-parse",
+        "HEAD"
+      ],
+      "pgid": 10319,
+      "pid": 10319,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftSoup",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "pgid": 10320,
+      "pid": 10320,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,pgid=,uid=,comm="
+      ],
+      "pgid": 10321,
+      "pid": 10321,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/lsof",
+        "-n",
+        "-P",
+        "+D",
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/SDKExplicitPrecompiledModules"
+      ],
+      "pgid": 10322,
+      "pid": 10322,
+      "returncode": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "pgid": 10324,
+      "pid": 10324,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "pgid": 10325,
+      "pid": 10325,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/beautiful-mermaid-swift",
+        "rev-parse",
+        "HEAD"
+      ],
+      "pgid": 10326,
+      "pid": 10326,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/beautiful-mermaid-swift",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "pgid": 10327,
+      "pid": 10327,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/elk-swift",
+        "rev-parse",
+        "HEAD"
+      ],
+      "pgid": 10328,
+      "pid": 10328,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/elk-swift",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "pgid": 10329,
+      "pid": 10329,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftMath",
+        "rev-parse",
+        "HEAD"
+      ],
+      "pgid": 10330,
+      "pid": 10330,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftMath",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "pgid": 10331,
+      "pid": 10331,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftSoup",
+        "rev-parse",
+        "HEAD"
+      ],
+      "pgid": 10332,
+      "pid": 10332,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftSoup",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "pgid": 10333,
+      "pid": 10333,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,pgid=,uid=,comm="
+      ],
+      "pgid": 10334,
+      "pid": 10334,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/lsof",
+        "-n",
+        "-P",
+        "+D",
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/SDKExplicitPrecompiledModules"
+      ],
+      "pgid": 10335,
+      "pid": 10335,
+      "returncode": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "pgid": 10339,
+      "pid": 10339,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "pgid": 10341,
+      "pid": 10341,
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "kern.memorystatus_vm_pressure_level"
+      ],
+      "pgid": 10342,
+      "pid": 10342,
+      "returncode": 0
+    }
+  ],
+  "controllerPGID": 10298,
+  "controllerPID": 10299,
+  "decision": "Exact267 completed SDK compiler-cache files only; directory retained; no future-fit claim",
+  "deletedDirectories": 0,
+  "deletedFiles": 267,
+  "deletionAuthorized": true,
+  "deletionStarted": true,
+  "elapsedSeconds": 3.464054666,
+  "encryptedCustodyClaimed": false,
+  "endedUTC": "2026-12-12T09:03:10.752190+00:00",
+  "entryResources": {
+    "availableRAMBytes": 8074538516,
+    "freeDiskBytes": 7097294848,
+    "ownPeakRSSBytes": 15826944,
+    "pressure": 1
+  },
+  "excludedCacheWrites": 0,
+  "excludedGeneratedRootsRetained": 0,
+  "excludedRootIdentitiesAfter": [],
+  "excludedRootIdentitiesBefore": [],
+  "finalResources": {
+    "availableRAMBytes": 8074538516,
+    "freeDiskBytes": 7308623872,
+    "ownPeakRSSBytes": 24936448,
+    "pressure": 1
+  },
+  "finishedLeaseUnchanged": true,
+  "futureOperationFitClaimed": false,
+  "leaseSHA256": "f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8",
+  "locks": [
+    {
+      "allocatedBytes": 0,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 143041510,
+      "logicalBytes": 0,
+      "mode": 420,
+      "mtimeNS": 1796916265658518504,
+      "nlink": 1,
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/notebookkit.operation.lock",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "allocatedBytes": 0,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 149862715,
+      "logicalBytes": 0,
+      "mode": 420,
+      "mtimeNS": 1797045225624735613,
+      "nlink": 1,
+      "path": "/Users/m1/.local/state/mac-storage/locks/0dd3a18084e38571f15567f7.workspace.lock",
+      "type": "file",
+      "uid": 501
+    },
+    {
+      "allocatedBytes": 0,
+      "device": 16777232,
+      "gid": 20,
+      "inode": 149466688,
+      "logicalBytes": 0,
+      "mode": 420,
+      "mtimeNS": 1797014292916606257,
+      "nlink": 1,
+      "path": "/Users/m1/.local/state/mac-storage/locks/bba6792006962f1e03fb4d80.workspace.lock",
+      "type": "file",
+      "uid": 501
+    }
+  ],
+  "native167RetentionVerified": true,
+  "nativePreservationAfterSHA256": "d8a67212ef7736959c0329e04d364967ccbcbfb0ee0520c596884497635ddf2e",
+  "nativePreservationBefore": {
+    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/current0721-sdkexplicit-retirement-01/NATIVE-PRESERVATION-BEFORE.json",
+    "sha256": "d8a67212ef7736959c0329e04d364967ccbcbfb0ee0520c596884497635ddf2e"
+  },
+  "openHandlesAfter": {
+    "argv": [
+      "/usr/sbin/lsof",
+      "-n",
+      "-P",
+      "+D",
+      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/SDKExplicitPrecompiledModules"
+    ],
+    "exit": 1,
+    "stderr": "",
+    "stdout": ""
+  },
+  "openHandlesAtMutation": {
+    "argv": [
+      "/usr/sbin/lsof",
+      "-n",
+      "-P",
+      "+D",
+      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/SDKExplicitPrecompiledModules"
+    ],
+    "exit": 1,
+    "stderr": "",
+    "stdout": ""
+  },
+  "openHandlesBefore": {
+    "argv": [
+      "/usr/sbin/lsof",
+      "-n",
+      "-P",
+      "+D",
+      "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/SDKExplicitPrecompiledModules"
+    ],
+    "exit": 1,
+    "stderr": "",
+    "stdout": ""
+  },
+  "outcome": "EXACT_CURRENT_TYPED_CACHE_FILES_RETIRED",
+  "ownLocksReleased": true,
+  "pinsAfter": [
+    {
+      "HEAD": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "alternates": {
+        "allocatedBytes": 4096,
+        "device": 16777232,
+        "gid": 20,
+        "inode": 149868453,
+        "logicalBytes": 112,
+        "mode": 292,
+        "mtimeNS": 1797047068367150681,
+        "nlink": 1,
+        "path": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/beautiful-mermaid-swift/.git/objects/info/alternates",
+        "type": "file",
+        "uid": 501
+      },
+      "alternatesSHA256": "1d017d3cc0148b847027a70cb58e60bc924881ea65d85a6ea534a72cf411848b",
+      "path": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/beautiful-mermaid-swift",
+      "target": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/repositories/beautiful-mermaid-swift-b33dfee2/objects",
+      "trackedAndUntrackedClean": true
+    },
+    {
+      "HEAD": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "alternates": {
+        "allocatedBytes": 4096,
+        "device": 16777232,
+        "gid": 20,
+        "inode": 149868906,
+        "logicalBytes": 98,
+        "mode": 292,
+        "mtimeNS": 1797047068439525559,
+        "nlink": 1,
+        "path": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/elk-swift/.git/objects/info/alternates",
+        "type": "file",
+        "uid": 501
+      },
+      "alternatesSHA256": "4705c7af0eb8bbf3b173f28f48a48c1a7d5f87578634b2addea767005a05390c",
+      "path": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/elk-swift",
+      "target": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/repositories/elk-swift-c0e11bee/objects",
+      "trackedAndUntrackedClean": true
+    },
+    {
+      "HEAD": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "alternates": {
+        "allocatedBytes": 4096,
+        "device": 16777232,
+        "gid": 20,
+        "inode": 149868452,
+        "logicalBytes": 98,
+        "mode": 292,
+        "mtimeNS": 1797047068367165223,
+        "nlink": 1,
+        "path": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftMath/.git/objects/info/alternates",
+        "type": "file",
+        "uid": 501
+      },
+      "alternatesSHA256": "b2619b01a7702277b137493e761ee0d856b35f16bd4bc113bc5b8f35870acfbd",
+      "path": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftMath",
+      "target": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/repositories/SwiftMath-843ed1ef/objects",
+      "trackedAndUntrackedClean": true
+    },
+    {
+      "HEAD": "8397a860c6955924b584c50c5265c6aac0970015",
+      "alternates": {
+        "allocatedBytes": 4096,
+        "device": 16777232,
+        "gid": 20,
+        "inode": 149868667,
+        "logicalBytes": 98,
+        "mode": 292,
+        "mtimeNS": 1797047068405595219,
+        "nlink": 1,
+        "path": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftSoup/.git/objects/info/alternates",
+        "type": "file",
+        "uid": 501
+      },
+      "alternatesSHA256": "d356dde59f42fa2065c92d2368e9bda83f2748708bb8faf0105bd25381e7197c",
+      "path": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftSoup",
+      "target": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/repositories/SwiftSoup-04d4e63a/objects",
+      "trackedAndUntrackedClean": true
+    }
+  ],
+  "pinsBefore": [
+    {
+      "HEAD": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "alternates": {
+        "allocatedBytes": 4096,
+        "device": 16777232,
+        "gid": 20,
+        "inode": 149868453,
+        "logicalBytes": 112,
+        "mode": 292,
+        "mtimeNS": 1797047068367150681,
+        "nlink": 1,
+        "path": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/beautiful-mermaid-swift/.git/objects/info/alternates",
+        "type": "file",
+        "uid": 501
+      },
+      "alternatesSHA256": "1d017d3cc0148b847027a70cb58e60bc924881ea65d85a6ea534a72cf411848b",
+      "path": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/beautiful-mermaid-swift",
+      "target": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/repositories/beautiful-mermaid-swift-b33dfee2/objects",
+      "trackedAndUntrackedClean": true
+    },
+    {
+      "HEAD": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "alternates": {
+        "allocatedBytes": 4096,
+        "device": 16777232,
+        "gid": 20,
+        "inode": 149868906,
+        "logicalBytes": 98,
+        "mode": 292,
+        "mtimeNS": 1797047068439525559,
+        "nlink": 1,
+        "path": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/elk-swift/.git/objects/info/alternates",
+        "type": "file",
+        "uid": 501
+      },
+      "alternatesSHA256": "4705c7af0eb8bbf3b173f28f48a48c1a7d5f87578634b2addea767005a05390c",
+      "path": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/elk-swift",
+      "target": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/repositories/elk-swift-c0e11bee/objects",
+      "trackedAndUntrackedClean": true
+    },
+    {
+      "HEAD": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "alternates": {
+        "allocatedBytes": 4096,
+        "device": 16777232,
+        "gid": 20,
+        "inode": 149868452,
+        "logicalBytes": 98,
+        "mode": 292,
+        "mtimeNS": 1797047068367165223,
+        "nlink": 1,
+        "path": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftMath/.git/objects/info/alternates",
+        "type": "file",
+        "uid": 501
+      },
+      "alternatesSHA256": "b2619b01a7702277b137493e761ee0d856b35f16bd4bc113bc5b8f35870acfbd",
+      "path": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftMath",
+      "target": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/repositories/SwiftMath-843ed1ef/objects",
+      "trackedAndUntrackedClean": true
+    },
+    {
+      "HEAD": "8397a860c6955924b584c50c5265c6aac0970015",
+      "alternates": {
+        "allocatedBytes": 4096,
+        "device": 16777232,
+        "gid": 20,
+        "inode": 149868667,
+        "logicalBytes": 98,
+        "mode": 292,
+        "mtimeNS": 1797047068405595219,
+        "nlink": 1,
+        "path": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftSoup/.git/objects/info/alternates",
+        "type": "file",
+        "uid": 501
+      },
+      "alternatesSHA256": "d356dde59f42fa2065c92d2368e9bda83f2748708bb8faf0105bd25381e7197c",
+      "path": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftSoup",
+      "target": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/repositories/SwiftSoup-04d4e63a/objects",
+      "trackedAndUntrackedClean": true
+    }
+  ],
+  "planSHA256": "d8323d5507a3f68650ec17e926beefe5c126f0f03219f3f48907baad49f4aee4",
+  "preservationBefore": {
+    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/current0721-sdkexplicit-retirement-01/PRESERVATION-BEFORE.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "producer": "exact SDK267 derivative of reviewed500678 and036f",
+  "producerCensusAfter": {
+    "exit": 0,
+    "matchingProducers": []
+  },
+  "producerCensusAtMutation": {
+    "exit": 0,
+    "matchingProducers": []
+  },
+  "producerCensusBefore": {
+    "exit": 0,
+    "matchingProducers": []
+  },
+  "productsAfter": [
+    {
+      "allBytesModesAndPathsExact": true,
+      "entriesChecked": 260,
+      "manifestSHA256": "74890416edbf080a3d8331cfd4f564c53eba70ff863411c133adfe61149adf8d",
+      "path": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products"
+    },
+    {
+      "allBytesModesAndPathsExact": true,
+      "entriesChecked": 260,
+      "manifestSHA256": "74890416edbf080a3d8331cfd4f564c53eba70ff863411c133adfe61149adf8d",
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-qualification-mac1-02/preserved-products"
+    }
+  ],
+  "productsBefore": [
+    {
+      "allBytesModesAndPathsExact": true,
+      "entriesChecked": 260,
+      "manifestSHA256": "74890416edbf080a3d8331cfd4f564c53eba70ff863411c133adfe61149adf8d",
+      "path": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products"
+    },
+    {
+      "allBytesModesAndPathsExact": true,
+      "entriesChecked": 260,
+      "manifestSHA256": "74890416edbf080a3d8331cfd4f564c53eba70ff863411c133adfe61149adf8d",
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-qualification-mac1-02/preserved-products"
+    }
+  ],
+  "protectedExactFilesStable": true,
+  "protectedNonselectedFiles": 0,
+  "protectedRetentionVerified": true,
+  "protectedTopRootsStable": true,
+  "protectedWrites": 0,
+  "requiresExternalPhysicalClosure": true,
+  "retirementCompleted": true,
+  "schema": "NotebookCurrent0721SDKRetirement.v1",
+  "selectedAllocatedBytesNotReclaim": 211652608,
+  "selectedDirectories": 0,
+  "selectedFiles": 267,
+  "selectedFilesAbsent": 267,
+  "selectedMetadataSHA256": "03107ef17b6ce7b8c330bfcc50854d7269031fdf46e4dba9424b4cc780c54afe",
+  "sourceAfter": {
+    "filesExact": 710,
+    "genuineGitHEAD": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "modesExact": true,
+    "noSelectedCacheInodeAlias": true,
+    "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "trackedClean": true
+  },
+  "sourceBefore": {
+    "filesExact": 710,
+    "genuineGitHEAD": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "modesExact": true,
+    "noSelectedCacheInodeAlias": true,
+    "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "trackedClean": true
+  },
+  "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+  "startedUTC": "2026-12-12T09:03:07.382085+00:00",
+  "typedCacheMembershipAfter": {
+    "currentFileCount": 0,
+    "currentOriginalFileCount": 267,
+    "directoriesPreserved": 1,
+    "inventorySHA256": "ea0a5bbf6e7719ae60670251f70be2a0a2abb3f2079fea16051b01a760f592ec",
+    "protectedNonselectedFiles": 0,
+    "selectedAbsentPhase": true,
+    "selectedFiles": 267
+  },
+  "typedCacheMembershipBefore": {
+    "currentFileCount": 267,
+    "currentOriginalFileCount": 267,
+    "directoriesPreserved": 1,
+    "inventorySHA256": "ea0a5bbf6e7719ae60670251f70be2a0a2abb3f2079fea16051b01a760f592ec",
+    "protectedNonselectedFiles": 0,
+    "selectedAbsentPhase": false,
+    "selectedFiles": 267
+  }
+}

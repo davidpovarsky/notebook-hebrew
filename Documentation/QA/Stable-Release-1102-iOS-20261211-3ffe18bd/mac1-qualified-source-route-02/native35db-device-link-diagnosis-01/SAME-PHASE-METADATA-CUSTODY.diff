@@ -1,0 +1,74 @@
+--- before/PHYSICAL.prepared.py
++++ after/PHYSICAL.prepared.py
+@@ -62,17 +62,24 @@
+ for x in records:
+  assert type(x["pid"]) is int and x["pid"]>1 and type(x["pgid"]) is int and x["pgid"]>1
+  known.add(x["pid"]);groups.add(x["pgid"])
+-DIAGNOSED=R is not None and R["diagnosisCompleted"] is True
++metadata=None;metadata_raw=None;metadata_custody=False;metadata_error=None
++DIAGNOSED=False
+ if R is not None and R.get("metadataRecorded"):
+- assert R["metadataPath"]==str(E/"DEVICE-LINK-METADATA.json")
+- metadata_raw=raw_file(E/"DEVICE-LINK-METADATA.json",P["diagnosisLimits"]["outputBytes"])
+- assert sha(metadata_raw)==R["metadataSHA256"]
+- metadata=json.loads(metadata_raw)
+- assert metadata["udid"]==P["udid"] and metadata["targetContentsRead"] is False and metadata["symlinkTargetsFollowed"] is False
+-if DIAGNOSED:
+- assert R["outcome"]=="DIAGNOSED" and R["completeTraversal"] is True and metadata["completeTraversal"] is True
++ try:
++  assert R["metadataPath"]==str(E/"DEVICE-LINK-METADATA.json")
++  candidate=raw_file(E/"DEVICE-LINK-METADATA.json",P["diagnosisLimits"]["outputBytes"])
++  assert sha(candidate)==R["metadataSHA256"]
++  value=json.loads(candidate)
++  assert value["udid"]==P["udid"] and value["targetContentsRead"] is False and value["symlinkTargetsFollowed"] is False
++  metadata=value;metadata_raw=candidate;metadata_custody=True
++ except BaseException as exc:
++  metadata_error=type(exc).__name__+": "+str(exc)
++if R is not None and R["diagnosisCompleted"] is True:
++ assert R["outcome"]=="DIAGNOSED" and R["completeTraversal"] is True
+  assert R["deviceUnchanged"] is True and R["eligibilityClaimed"] is False
+  assert R["finishedLeaseSHA256"]==P["finishedLease"]["sha256"]
++ DIAGNOSED=metadata_custody and metadata["completeTraversal"] is True
++ if not DIAGNOSED and metadata_error is None:metadata_error="Worker diagnosis reported complete, but exact complete metadata custody is unavailable"
+ lease=Path(P["finishedLease"]["path"]);lease_raw=raw_file(lease)
+ assert sha(lease_raw)==P["finishedLease"]["sha256"]=="f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8"
+ lj=json.loads(lease_raw);assert lj["state"]=="finished" and lj["exit_code"]==0 and lj["job_key"]=="0721da7b4bbcb2bb428dd750"
+@@ -115,9 +122,9 @@
+ if result_raw is not None and (E/"RESULT.json").is_file():assert raw_file(E/"RESULT.json")==result_raw
+ complete=not unknown and all(not x["matches"] for x in samples) and ACTUAL["providerNaturalTerminal"] is True and time.monotonic()<=deadline
+ s=os.statvfs("/System/Volumes/Data")
+-F={"schema":"NotebookExactDeviceLinkDiagnosisPhysical.v1","at":H.now(),"owner":P["owner"],"udid":P["udid"],"outcome":R["outcome"] if R is not None else "HANDOFF_REQUIRED_MISSING_WORKER_RESULT","physicalClosureConfirmed":complete,"unknownWorkerCommandInventory":unknown,"resultOrigin":result_origin,"resultSHA256":sha(result_raw) if result_raw else None,"retirementCompleted":False,"diagnosisCompleted":DIAGNOSED and complete,"deletedDeviceCountFromWorker":R.get("deletedDeviceCount") if R else None,"protectedRetentionVerifiedFromWorker":R.get("protectedRetentionVerified",False) if R else False,"externalFullProductRehashClaimed":False,"nativeReceiptRetention":receipt_rows,"recordedPIDs":sorted(known),"recordedPGIDs":sorted(groups),"durableStartRecordCount":len(starts),"samples":samples,"finishedLeaseSHA256":P["finishedLease"]["sha256"],"ownedDeviceObserved":observed,"deviceAbsentObserved":not observed,"deviceDirectoryAbsentObserved":not os.path.lexists(P["devicePath"]),"deviceProbe":{"pid":probe.pid,"pgid":probe.pid,"exitCode":0,"stdoutBytes":len(out),"stdoutSHA256":sha(out)},"wholeDeadlineUTC":A["absoluteDeadlineUTC"],"withinOriginalWholeDeadline":time.monotonic()<=original,"elapsedSeconds":time.monotonic()-started,"freeBytes":s.f_bavail*s.f_frsize,"noAutomaticRetry":True,"noAutomaticSuccessor":True,"futureOperationFitClaimed":False,"budgetReturned":{"RAMBytes":P["ownRAMForecastBytes"],"futureNEWBytes":P["newDiskForecastBytes"]} if complete else None,"entryTransportNaturalTerminal":ACTUAL["providerNaturalTerminal"],"entryTransportFinishedAt":ACTUAL.get("providerFinishedAt"),"physicalObserverPID":os.getpid(),"physicalObserverPGID":os.getpgrp(),"physicalObserverProviderTerminalStillRequired":True}
++F={"schema":"NotebookExactDeviceLinkDiagnosisPhysical.v1","at":H.now(),"owner":P["owner"],"udid":P["udid"],"outcome":R["outcome"] if R is not None else "HANDOFF_REQUIRED_MISSING_WORKER_RESULT","physicalClosureConfirmed":complete,"unknownWorkerCommandInventory":unknown,"resultOrigin":result_origin,"resultSHA256":sha(result_raw) if result_raw else None,"retirementCompleted":False,"diagnosisCompleted":DIAGNOSED and complete,"diagnosisMetadataCustodyVerified":metadata_custody,"diagnosisMetadataSHA256":sha(metadata_raw) if metadata_raw is not None else None,"diagnosisMetadataExpectedSHA256":R.get("metadataSHA256") if R else None,"metadataCustodyError":metadata_error,"deletedDeviceCountFromWorker":R.get("deletedDeviceCount") if R else None,"protectedRetentionVerifiedFromWorker":R.get("protectedRetentionVerified",False) if R else False,"externalFullProductRehashClaimed":False,"nativeReceiptRetention":receipt_rows,"recordedPIDs":sorted(known),"recordedPGIDs":sorted(groups),"durableStartRecordCount":len(starts),"samples":samples,"finishedLeaseSHA256":P["finishedLease"]["sha256"],"ownedDeviceObserved":observed,"deviceAbsentObserved":not observed,"deviceDirectoryAbsentObserved":not os.path.lexists(P["devicePath"]),"deviceProbe":{"pid":probe.pid,"pgid":probe.pid,"exitCode":0,"stdoutBytes":len(out),"stdoutSHA256":sha(out)},"wholeDeadlineUTC":A["absoluteDeadlineUTC"],"withinOriginalWholeDeadline":time.monotonic()<=original,"elapsedSeconds":time.monotonic()-started,"freeBytes":s.f_bavail*s.f_frsize,"noAutomaticRetry":True,"noAutomaticSuccessor":True,"futureOperationFitClaimed":False,"budgetReturned":{"RAMBytes":P["ownRAMForecastBytes"],"futureNEWBytes":P["newDiskForecastBytes"]} if complete else None,"entryTransportNaturalTerminal":ACTUAL["providerNaturalTerminal"],"entryTransportFinishedAt":ACTUAL.get("providerFinishedAt"),"physicalObserverPID":os.getpid(),"physicalObserverPGID":os.getpgrp(),"physicalObserverProviderTerminalStillRequired":True}
+ raw=(json.dumps(F,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode();path=C/"PHYSICAL-CLOSURE.json"
+ with path.open("xb") as f:f.write(raw);f.flush();os.fsync(f.fileno())
+ os.chown(path,501,20);os.chmod(path,0o644)
+-print(json.dumps({"physicalSHA256":sha(raw),"physicalPath":str(path),"physical":F,"workerResultRaw":result_raw.decode() if result_raw is not None else None},ensure_ascii=False,sort_keys=True),flush=True)
++print(json.dumps({"physicalSHA256":sha(raw),"physicalPath":str(path),"physical":F,"workerResultRaw":result_raw.decode() if result_raw is not None else None,"diagnosticMetadataRaw":metadata_raw.decode() if metadata_raw is not None else None,"diagnosticMetadataSHA256":sha(metadata_raw) if metadata_raw is not None else None},ensure_ascii=False,sort_keys=True),flush=True)
+ sys.exit(0 if complete else 1)
+--- before/RUN-DEVICE-LINK-DIAGNOSIS.prepared.py
++++ after/RUN-DEVICE-LINK-DIAGNOSIS.prepared.py
+@@ -166,10 +166,23 @@
+    result_ref=persist("RESULT.mac-raw.json",recovered,terminal=True)
+    R.update(workerResultKnown=True,resultSHA256=result_ref["sha256"],workerOutcome=result["outcome"])
+   else:assert recovered==result_raw
++ diagnostic_mirrored=False
++ try:
++  if physical_result.get("diagnosticMetadataRaw") is not None:
++   diagnostic_raw=physical_result["diagnosticMetadataRaw"].encode()
++   assert len(diagnostic_raw)<=P["diagnosisLimits"]["outputBytes"]
++   assert sha(diagnostic_raw)==physical_result["diagnosticMetadataSHA256"]==F["diagnosisMetadataSHA256"]==F["diagnosisMetadataExpectedSHA256"]
++   diagnostic_ref=persist("DEVICE-LINK-METADATA.mac-raw.json",diagnostic_raw,terminal=True)
++   R["diagnosticMetadata"]=diagnostic_ref
++   diagnostic_mirrored=True
++  elif F["diagnosisCompleted"]:raise RuntimeError("Complete diagnosis requires exact metadata custody")
++ except BaseException as exc:
++  R["diagnosisMetadataCustodyError"]={"type":type(exc).__name__,"message":str(exc)}
++ R["diagnosticMetadataMirrored"]=diagnostic_mirrored
+  R["physical"]={"path":physical_result["physicalPath"],"sha256":full_ref["sha256"],"receipt":F}
+  assert closed["naturalTerminal"] and closed["exitCode"]==0 and F["physicalClosureConfirmed"] is True
+  assert entry_terminal and entry_terminal["naturalTerminal"] and entry_terminal["exitCode"] in (0,1)
+- R.update(outcome="WORKER_AND_PHYSICAL_RETURNED",retirementCompleted=False,diagnosisCompleted=F["diagnosisCompleted"],
++ R.update(outcome="WORKER_AND_PHYSICAL_RETURNED",retirementCompleted=False,diagnosisCompleted=F["diagnosisCompleted"] and diagnostic_mirrored,
+           workerOutcome=F["outcome"],resultSHA256=F["resultSHA256"],
+           physicalClosureConfirmed=True,providerKind="natural SSH entry and physical transports; outer provider still required")
+ except BaseException as exc:

@@ -1,0 +1,58 @@
+{
+  "schema": "NotebookOriginalSigningPreflightCustody.v1",
+  "sourceCommit": "88dd7a22bb2220391cd390c566eec194a8932410",
+  "freshAdmissionSHA256": "1b88f8131683c89faec557a175b04505f9265a721208f02699b29f2bf850c10d",
+  "nativeEvidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/signing-preflight-mac1-01",
+  "resultSHA256": "90f55d69419189814572c9b9e83d84e5a365ecc3f8940a2507befe188d1b8fd0",
+  "wrapperSHA256": "d520fa33930b328e70cf90ebb1daf98695b1277da125617070676719a7484a57",
+  "physicalSHA256": "2fabed03411b105feb4cb646d1b91db913a3f1fa331a9920207bae27e8fa46d3",
+  "canonicalReceiptSHA256": "76d9b7e15adc7e5ef6dc9bff63803cb5e7aaa3428a089c52266227fec57470fc",
+  "custodyMethod": "Complete actual provider dictionaries re-encoded with the unchanged original writers json.dumps(indent=2)+newline. Result and canonical bytes match their native reported hashes; the independent Mac physical helper also read and hash-validated both RESULT and WRAPPER against these exact hashes. Physical bytes match the helper-reported native hash. No new Mac read.",
+  "files": {
+    "native/RESULT.json": {
+      "bytes": 14593,
+      "sha256": "90f55d69419189814572c9b9e83d84e5a365ecc3f8940a2507befe188d1b8fd0"
+    },
+    "native/WRAPPER-RESULT.json": {
+      "bytes": 16165,
+      "sha256": "d520fa33930b328e70cf90ebb1daf98695b1277da125617070676719a7484a57"
+    },
+    "native/PHYSICAL-CLOSURE.json": {
+      "bytes": 1424,
+      "sha256": "2fabed03411b105feb4cb646d1b91db913a3f1fa331a9920207bae27e8fa46d3"
+    },
+    "native/signing-preflight.json": {
+      "bytes": 1581,
+      "sha256": "76d9b7e15adc7e5ef6dc9bff63803cb5e7aaa3428a089c52266227fec57470fc"
+    },
+    "execution-control/ENTRY.provider-record.json": {
+      "bytes": 510,
+      "sha256": "e498f24c90979108a5ee1848036aae5d2df1871ed1ff46d07bf67c2a99a8bfde"
+    },
+    "execution-control/PROVIDER-TERMINAL.json": {
+      "bytes": 13685,
+      "sha256": "22599a0b890082f6e74d866f80a32e819b3b07922104b606eee1e5f15f593cfe"
+    },
+    "execution-control/PHYSICAL-PROVIDER-TERMINAL.json": {
+      "bytes": 1729,
+      "sha256": "9a462f188e904275afa7f5021b22f87d9a7f232f98909e1a92388c11cfe1e5e0"
+    },
+    "execution-control/PHYSICAL-REQUEST.json": {
+      "bytes": 374,
+      "sha256": "aada50db0ba0513327b6b06f8e34f092c803e0ac8753a7184122dd0d31230579"
+    },
+    "execution-control/OPERATOR.actual.py": {
+      "bytes": 41258,
+      "sha256": "cd1aa10bdab73a1ec41313b81a1e1d7b5d8a0b267e0982fa7b484fbe72bfd441"
+    },
+    "execution-control/PHYSICAL.actual.py": {
+      "bytes": 3249,
+      "sha256": "9032e91c105339a6769a1c79fc460f54ad6f04b6ce83fa19bcd25182086bc2e7"
+    }
+  },
+  "expired5454AdmissionUnconsumed": true,
+  "actualPreflightInvocations": 1,
+  "noSignExportArchiveUpload": true,
+  "noRawIdentityListProfilePayloadOrEnvironmentValues": true,
+  "MacCallsForMirror": 0
+}

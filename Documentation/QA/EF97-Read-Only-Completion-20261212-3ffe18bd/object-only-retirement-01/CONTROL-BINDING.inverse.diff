@@ -1,0 +1,332 @@
+--- object-only-retirement-01/ENTRY-ENVELOPE.prepared.py
++++ readonly0f2a/ENTRY-ENVELOPE.prepared.py
+@@ -1,4 +1,4 @@
+-"""Exact1872-object retirement entry; retains original3e2 finite guards and5d0 supervision."""
++"""ef97 read-only entry derived from executed0392; original finite observer and launcher supervision."""
+ import os,sys,json,hashlib,datetime as dt,time,socket,subprocess,types,pathlib,shutil,stat,base64
+ sys.dont_write_bytecode=True
+ BOUND=json.loads("__BOUND_INPUTS_JSON__")
+@@ -8,9 +8,8 @@
+ sha=lambda b:hashlib.sha256(b).hexdigest()
+ assert os.getuid()==0 and socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ assert AUTH["rootAllocationConfirmed"] is True and AUTH["rootAdmissionReference"]
+-assert AUTH["authorizedByRoot"] is True and AUTH["authorizeExactEf97Retirement"] is True
+-assert AUTH["authorizeRetirement"] is True and AUTH["authorizeArchive"] is False
+-assert AUTH["optionalA58Authorized"] is False
++assert AUTH["authorizedByRoot"] is True and AUTH["authorizeReadOnlyQualification"] is True
++assert AUTH["authorizeRetirement"] is False and AUTH["authorizeArchive"] is False
+ assert AUTH["rootConfirmsNoCurrentOrFutureEf97Consumer"] is True and AUTH["currentConsumerEvidence"]
+ assert AUTH["owner"]=="/root/native_quality" and AUTH["currentPeerEvidence"]
+ assert START<=dt.datetime.fromisoformat(AUTH["startByUTC"])
+@@ -20,7 +19,7 @@
+  assert sha(b)==BOUND["files"][n]["sha256"] and len(b)==BOUND["files"][n]["bytes"]
+ P=json.loads(FILES["PLAN.prepared.json"])
+ assert sha(FILES["PLAN.prepared.json"])==AUTH["planSHA256"]
+-assert set(FILES)=={"PLAN.prepared.json","retire_ef97_objects.py","INPUTS.json","finite_observer.py","small_phase_launcher.py"}
++assert set(FILES)=={"PLAN.prepared.json","qualify_ef97_readonly.py","INPUTS.json","finite_observer.py","small_phase_launcher.py"}
+ assert P["controllerSHA256"]==P["helperSHA256"]==sha(FILES[P["controllerFile"]])
+ assert sha(FILES["INPUTS.json"])==P["inputsSHA256"] and len(FILES["INPUTS.json"])==P["inputsBytes"]
+ assert sum(map(len,FILES.values()))==BOUND["totalBytes"]<P["newDiskForecastBytes"]
+@@ -28,9 +27,9 @@
+ assert P["launcherSHA256"]==sha(FILES["small_phase_launcher.py"])
+ assert P["sourceSHA"]==AUTH["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+ assert P["hostname"]==socket.gethostname() and P["wallSeconds"]==60 and P["closureReserveSeconds"]==20
+-ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-ef97-object-only-retirement-01"
++ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-ef97-readonly-completion-01"
+ assert ROOT.is_dir() and not ROOT.is_symlink() and ROOT.stat().st_uid==501
+-assert not os.path.lexists(BASE),"ef97 object-retirement control namespace must be absent"
++assert not os.path.lexists(BASE),"ef97 read-control namespace must be absent"
+ s=ROOT.parent.lstat();assert stat.S_ISDIR(s.st_mode) and s.st_uid==501 and not ROOT.parent.is_symlink()
+ for p in ROOT.parent.parents:assert not p.is_symlink(),str(p)
+ H=types.ModuleType("original_finite_observer");exec(compile(FILES["finite_observer.py"],"finite_observer.py","exec"),H.__dict__)
+@@ -103,5 +102,5 @@
+  p=BASE/n
+  with p.open("x") as f:f.write(json.dumps(value,indent=2)+"\n")
+  os.chown(p,501,20);os.chmod(p,0o644)
+-print(json.dumps({"state":"ENTERED_EF97_OBJECT_ONLY_RETIREMENT","root":str(ROOT),"entry":FACT,"controllerSHA256":P["controllerSHA256"],"planSHA256":AD["planSHA256"]}),flush=True)
++print(json.dumps({"state":"ENTERED_EF97_READ_ONLY_COMPLETION","root":str(ROOT),"entry":FACT,"controllerSHA256":P["controllerSHA256"],"planSHA256":AD["planSHA256"]}),flush=True)
+ os.execv("/usr/bin/python3",["/usr/bin/python3",str(BASE/"small_phase_launcher.py"),str(BASE/"PLAN.prepared.json"),str(BASE/"ADMISSION.actual.json")])
+--- object-only-retirement-01/PHYSICAL.prepared.py
++++ readonly0f2a/PHYSICAL.prepared.py
+@@ -1,10 +1,10 @@
+-"""Close the exact object-retirement processes/locks; partial retirement never gains success credit."""
++"""Observe only ef97 read processes and its two original exact locks; no retirement."""
+ from pathlib import Path
+ import os,sys,json,time,datetime as dt,hashlib,fcntl,subprocess,importlib.util,stat
+ sys.dont_write_bytecode=True
+ ACTUAL=json.loads("__ACTUAL_RESULT_AND_LAUNCHER_JSON__")
+ ROOT=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03")
+-C=ROOT/"control-ef97-object-only-retirement-01";E=ROOT/"evidence/ef97-object-only-retirement-01"
++C=ROOT/"control-ef97-readonly-completion-01";E=ROOT/"evidence/ef97-readonly-completion-01"
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert ACTUAL["providerNaturalTerminal"] is True and ACTUAL["providerFinishedAt"]
+ RESULT_PATH=E/"RESULT.json"
+@@ -13,30 +13,12 @@
+  R=json.loads(RESULT_PATH.read_bytes());RESULT_ORIGIN="worker evidence file"
+ else:
+  raw=ACTUAL["workerResultRaw"].encode();assert len(raw)<16*1024**2 and hashlib.sha256(raw).hexdigest()==ACTUAL["resultSHA256"]
+- R=json.loads(raw);assert R["outcome"] in ("REFUSED","PARTIAL_REQUIRES_ROOT_RECONCILIATION") and R["retirementCompleted"] is False
++ R=json.loads(raw);assert R["outcome"]=="INCOMPLETE" and R["eligibility"]=="NOT_QUALIFIED"
+  RESULT_ORIGIN="actual final worker stdout after natural terminal; worker result file absent"
+ A=json.loads((C/"ADMISSION.actual.json").read_bytes());ENTRY=json.loads((C/"ENTRY.json").read_bytes());P=json.loads((C/"PLAN.prepared.json").read_bytes())
+ assert sha(C/"PLAN.prepared.json")==A["planSHA256"]
+ assert R["controllerPID"]==ACTUAL["actualWorkerPID"] and R["controllerPGID"]==ACTUAL["actualWorkerPGID"]
+-assert R["deletionAuthorized"] is True and R["archiveAuthorized"] is False
+-assert R["protectedWrites"]==R["excludedCacheWrites"]==R["deletedDirectories"]==0
+-assert R["futureOperationFitClaimed"] is False and R["encryptedCustodyClaimed"] is False
+-assert A["authorizeExactEf97Retirement"] is True and A["authorizeRetirement"] is True
+-assert R["outcome"] in ("REFUSED","PARTIAL_REQUIRES_ROOT_RECONCILIATION","EXACT_OBJECT_ONLY_SCOPE_RETIRED")
+-SUCCESS=R["outcome"]=="EXACT_OBJECT_ONLY_SCOPE_RETIRED"
+-if SUCCESS:
+- assert R["retirementCompleted"] is True and R["protectedRetentionVerified"] is True
+- assert R["deletedFiles"]==R["selectedFiles"]==R["selectedFilesAbsent"]==1872
+- assert R["protectedNonObjectFiles"]==3894 and R["excludedCacheRootsRetained"]==5
+- assert R["productsBefore"]==R["productsAfter"] and all(x["entriesChecked"]==260 for x in R["productsAfter"])
+- assert R["sourceBefore"]==R["sourceAfter"] and R["sourceAfter"]["filesExact"]==710
+- assert R["pinsBefore"]==R["pinsAfter"] and len(R["pinsAfter"])==5
+- assert R["excludedCacheRootsBefore"]==R["excludedCacheRootsAfter"] and R["finishedLeaseUnchanged"] is True
+-else:
+- assert R["retirementCompleted"] is False
+-assert 0<=R["deletedFiles"]<=1872
+-# On a partial stop, the closed process/result/journal is custody; missing selected files
+-# cannot be required to match their pre-unlink metadata. No retry or retirement credit follows.
++assert R["deletionAuthorized"] is False and R["archiveAuthorized"] is False and R["protectedWrites"]==0
+ assert sha(C/"finite_observer.py")=="6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+ spec=importlib.util.spec_from_file_location("original_finite",C/"finite_observer.py");H=importlib.util.module_from_spec(spec);spec.loader.exec_module(H)
+ deadline=time.monotonic()+(dt.datetime.fromisoformat(A["absoluteDeadlineUTC"])-dt.datetime.now(dt.timezone.utc)).total_seconds()
+@@ -66,7 +48,7 @@
+  finally:fcntl.flock(fd,fcntl.LOCK_UN);os.close(fd)
+ if RESULT_PATH.is_file():assert sha(RESULT_PATH)==ACTUAL["resultSHA256"]
+ s=os.statvfs("/System/Volumes/Data")
+-F={"at":H.now(),"owner":"/root/native_quality","status":"PHYSICALLY_CLOSED","outcome":R["outcome"],"resultSHA256":ACTUAL["resultSHA256"],"resultOrigin":RESULT_ORIGIN,"retirementCompleted":SUCCESS,"protectedRetentionVerified":R["protectedRetentionVerified"],"deletedFilesReportedByWorker":R["deletedFiles"],"deletedDirectories":R["deletedDirectories"],"partialRequiresRootReconciliation":R["outcome"]=="PARTIAL_REQUIRES_ROOT_RECONCILIATION","futureOperationFitClaimed":False,"excludedCacheRootsRetained":R.get("excludedCacheRootsRetained"),"journalRetained":str(E/"PATH-OUTCOMES.jsonl"),"physicalClosureConfirmed":True,"providerNaturalTerminal":True,"providerFinishedAt":ACTUAL["providerFinishedAt"],"planSHA256":sha(C/"PLAN.prepared.json"),"recordedPIDs":sorted(known),"recordedPGIDs":sorted(groups),"samples":samples,"locks":lock_rows,"wholeDeadlineUTC":A["absoluteDeadlineUTC"],"withinOriginalWholeDeadline":time.monotonic()<=deadline,"freeBytes":s.f_bavail*s.f_frsize,"noAutomaticSuccessor":True,"budgetReturned":{"RAMBytes":268435456,"futureNEWBytes":16777216},"physicalObserverPID":os.getpid(),"physicalObserverProviderTerminalStillRequired":True}
++F={"at":H.now(),"owner":"/root/native_quality","status":"PHYSICALLY_CLOSED","outcome":R["outcome"],"resultSHA256":ACTUAL["resultSHA256"],"resultOrigin":RESULT_ORIGIN,"readOnlyQualificationPassed":R["outcome"]=="READ_ONLY_QUALIFICATION_PASS","physicalClosureConfirmed":True,"providerNaturalTerminal":True,"providerFinishedAt":ACTUAL["providerFinishedAt"],"planSHA256":sha(C/"PLAN.prepared.json"),"recordedPIDs":sorted(known),"recordedPGIDs":sorted(groups),"samples":samples,"locks":lock_rows,"wholeDeadlineUTC":A["absoluteDeadlineUTC"],"withinOriginalWholeDeadline":time.monotonic()<=deadline,"freeBytes":s.f_bavail*s.f_frsize,"noAutomaticSuccessor":True,"budgetReturned":{"RAMBytes":268435456,"futureNEWBytes":16777216},"physicalObserverPID":os.getpid(),"physicalObserverProviderTerminalStillRequired":True}
+ p=C/"PHYSICAL-CLOSURE.json"
+ with p.open("x") as f:f.write(json.dumps(F,indent=2)+"\n")
+ os.chown(p,501,20);os.chmod(p,0o644)
+@@ -74,4 +56,4 @@
+ for n in ("ENTRY.json","ADMISSION.actual.json","PHYSICAL-CLOSURE.json"):
+  p=C/n
+  if p.is_file():files[n]={"bytes":p.stat().st_size,"sha256":sha(p)}
+-print(json.dumps({"files":files,"physicalSHA256":sha(C/"PHYSICAL-CLOSURE.json"),"physicalPath":str(C/"PHYSICAL-CLOSURE.json"),"freeBytes":F["freeBytes"],"physicalObserverReadOnly":True,"retirementCompleted":SUCCESS,"partialRequiresRootReconciliation":R["outcome"]=="PARTIAL_REQUIRES_ROOT_RECONCILIATION"}))
++print(json.dumps({"files":files,"physicalSHA256":sha(C/"PHYSICAL-CLOSURE.json"),"physicalPath":str(C/"PHYSICAL-CLOSURE.json"),"freeBytes":F["freeBytes"],"metadataOnly":True,"deletionAuthorized":False}))
+--- object-only-retirement-01/PLAN.prepared.json
++++ readonly0f2a/PLAN.prepared.json
+@@ -2,9 +2,9 @@
+   "activeSeconds": 40,
+   "closureReserveSeconds": 20,
+   "closureSeconds": 20,
+-  "controlPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-object-only-retirement-01",
+-  "controllerFile": "retire_ef97_objects.py",
+-  "controllerSHA256": "2afed51c0d12a9d116f0ed646177c567b89b2e33f083a5248d8ec35b18e875b2",
++  "controlPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-readonly-completion-01",
++  "controllerFile": "qualify_ef97_readonly.py",
++  "controllerSHA256": "fb8ef57c39800ac2fc784edb84597f639168da5bd4260113741cf3fd53478410",
+   "currentPins": {
+     "alternateMap": {
+       "SwiftMath": "SwiftMath-843ed1ef",
+@@ -56,9 +56,9 @@
+     "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+     "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+   },
+-  "entryContract": "Original3e2 finite entry/5d0 supervisor/exact6b57 observer; authorization and fresh namespaces rebound for exactly1872 object-only conditional retirement. One full qualification immediately followed by conditional unlink; no separate repeated qualification. Whole60/work40/closure20, fresh root grant/census/peer/consumer disposition. No automatic successor.",
+-  "entrySHA256": "b3e22624e4faa91037a288aa95eec36b83cf4686d8d1cdf6c1be9221f7ec178e",
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-object-only-retirement-01",
++  "entryContract": "Complete0392-derived entry +6c01 argv-only supervisor + exact6b57 observer, with7dfa-derived independent closure. Whole60/work40/closure20, fresh actual root grant/census/peers/consumer disposition. Controls and hashed2455542B INPUTS are exclusively staged in the absent owned control namespace. Worker fb8 remains byte-exact. No automatic successor.",
++  "entrySHA256": "3e2ae1125d9b469aa833a1c1ae24ec28bdbad462ed0cf7c15477daacb13b5cb4",
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-readonly-completion-01",
+   "finishedLease": {
+     "fullBytesEqualInventory": true,
+     "path": "/Users/m1/.local/state/mac-storage/leases/ef97e46173f1b841d8f5e040.json",
+@@ -67,15 +67,13 @@
+     "sha256": "b6ba4d754f9f532cfd00d9f4d2faa3f4ba014b1ace29f18e0c97cfcc730938bf"
+   },
+   "freshFields": {
+-    "actualVolumeDelta": null,
+     "currentOwnerAndConsumerDisposition": null,
+     "externalPhysical": null,
+     "peerEvidence": null,
+-    "retirementResult": null,
+     "rootAdmissionReference": null,
+     "workerResult": null
+   },
+-  "helperSHA256": "2afed51c0d12a9d116f0ed646177c567b89b2e33f083a5248d8ec35b18e875b2",
++  "helperSHA256": "fb8ef57c39800ac2fc784edb84597f639168da5bd4260113741cf3fd53478410",
+   "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "immutableReceipts": {
+     "currentSourcePhysical": {
+@@ -85,22 +83,6 @@
+     "currentSourceResult": {
+       "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/RESULT.json",
+       "sha256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a"
+-    },
+-    "priorCandidateDiagnosticPhysical": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-candidate-diagnostic-01/PHYSICAL-CLOSURE.json",
+-      "sha256": "65fc4b86d8197e822093066f4f031d7a8340e913e7d0f7ad5c651dffa6f36d2b"
+-    },
+-    "priorCandidateDiagnosticResult": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-candidate-diagnostic-01/RESULT.json",
+-      "sha256": "e555685c6117e1f2a6ceab148407deadf549389f21360b7c9931483173d713e9"
+-    },
+-    "priorFailedReadPhysical": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-readonly-completion-01/PHYSICAL-CLOSURE.json",
+-      "sha256": "106cb06fe58c4d8395f45b62a5fe1830fa6538cce2886262837e948088bac3ea"
+-    },
+-    "priorFailedReadResult": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-readonly-completion-01/RESULT.json",
+-      "sha256": "ffadd7f49851ee1ac88e1525535fecf663b84766ea00647e0de68bb7114caaf6"
+     }
+   },
+   "inputsBytes": 2455542,
+@@ -129,27 +111,17 @@
+   ],
+   "newDiskForecastBytes": 16777216,
+   "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+-  "obsoleteFutureNeedMetric": {
+-    "historicalCombinedMacBuildAndSignerBytes": 12348030976,
+-    "reason": "Both historical Macbuild and signer completed; no future native or Archive fit is inferred from this retirement",
+-    "usedByThisPhase": false
+-  },
+   "operatingMarginBytes": 4294967296,
+   "operatingRAMBytes": 2684354560,
+-  "originalPreparedMutation": {
+-    "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/owned-cache-retirement-1102/retire_exact_ef97.py",
+-    "sha256": "036f30740ad65efcb99627a11e8f02386d0cae10f827fad6a88a1562cbc22d6c",
+-    "status": "Prepared newer helper, not authenticated missing11:57 executable"
+-  },
+   "osDiskReserveBytes": 4294967296,
+   "osRAMReserveBytes": 2684354560,
+   "ownNewDiskBytes": 16777216,
+   "ownRAMForecastBytes": 268435456,
+   "ownRSSBytes": 268435456,
+   "owner": "/root/native_quality",
+-  "phase": "conditional-ef97-object-only-retirement",
+-  "physicalReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-object-only-retirement-01/PHYSICAL-CLOSURE.json",
+-  "physicalSHA256": "b523d9594de1626269d89a93bf33992d6b4093e869ccf451c7ce97dd05fa6123",
++  "phase": "read-only-ef97-retention-completion",
++  "physicalReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-readonly-completion-01/PHYSICAL-CLOSURE.json",
++  "physicalSHA256": "27bf1f3a47d95c11cebe5bac92b291032d4e083eeb7e543f97abe7be051c287f",
+   "priorAudit": {
+     "physicalSHA256": "7ab0e518d94f97a197ed9a8fe6653605efa2ef87d0d25a738c796f372daf22d9",
+     "resultSHA256": "b4e8078237a4a72b23f4a058ce5c11e04a97e1faa2fb5e7c45917fb56541e99d",
+@@ -157,56 +129,28 @@
+     "sourceSHA256": "a849bcd51e7b5d4ac6d09cf93ff46da282e047b8e67b11ea307a3f50f9cec886",
+     "status": "INCOMPLETE; products/handles/nonobjects/current710 unqualified"
+   },
+-  "priorCandidateDiagnostic": {
+-    "disposition": "Index aggregate timestamp mismatch; caches excluded, no tolerance or altered comparison for any selected object",
+-    "physical": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-candidate-diagnostic-01/PHYSICAL-CLOSURE.json",
+-      "sha256": "65fc4b86d8197e822093066f4f031d7a8340e913e7d0f7ad5c651dffa6f36d2b"
+-    },
+-    "result": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-candidate-diagnostic-01/RESULT.json",
+-      "sha256": "e555685c6117e1f2a6ceab148407deadf549389f21360b7c9931483173d713e9"
+-    }
+-  },
+-  "priorFailedRead": {
+-    "disposition": "INCOMPLETE/NOT_QUALIFIED; immutable and not replayed",
+-    "physical": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-ef97-readonly-completion-01/PHYSICAL-CLOSURE.json",
+-      "sha256": "106cb06fe58c4d8395f45b62a5fe1830fa6538cce2886262837e948088bac3ea"
+-    },
+-    "result": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-readonly-completion-01/RESULT.json",
+-      "sha256": "ffadd7f49851ee1ac88e1525535fecf663b84766ea00647e0de68bb7114caaf6"
+-    }
+-  },
+   "retention": {
+     "archiveAuthorized": false,
+     "deletionAuthorized": false,
+     "encryptedArchiveVerified": false,
+     "freshFilesystemRestoreVerified": false,
+     "noAutomaticSuccessor": true,
+-    "originalContract": "Narrowed original036f conditional retirement: only exact1872 reproducible .o leaves. Allfive cache trees stay local/outside eligibility; all3894 nonobjects,both260-entry Products copies,current710/fivepins,lease/raw remain local. No encrypted-archive claim or added prerequisite.",
+-    "partialPolicy": "Any mismatch/deadline stops unlink; preserve intent/journal/raw/partial; retirementCompleted=false; physical resource closure independent of retirement success; no automatic retry",
+-    "phasePermitsRetirementOnlyAfterFreshRootGrant": true,
+-    "successRequires": "All1872 selected leaves absent; no directory/cache writes; protected before/after exact; finishedlease; external physical closure"
++    "originalContract": "Exact disposable .o and five generated cache roots only; both complete Products trees, all3894 nonobjects, source/pins/raw evidence remain local. The original reproducible-cache retirement plan does not assert encrypted backup of these selected leaves."
+   },
+   "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03",
+   "rootAllocationConfirmed": false,
+-  "schema": "NotebookEf97ObjectOnlyRetirementPlan.v1",
++  "schema": "NotebookEf97ReadOnlyCompletionPlan.v1",
+   "scratch": "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040",
+   "selection": {
+-    "cacheRootCount": 0,
+-    "cacheRoots": [],
+-    "cacheRootsAuthorized": false,
+-    "excludedCacheRoots": [
++    "cacheRootCount": 5,
++    "cacheRoots": [
+       "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040/Index.noindex",
+       "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040/SDKExplicitPrecompiledModules",
+       "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040/ModuleCache.noindex",
+       "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040/SDKStatCaches.noindex",
+       "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040/CompilationCache.noindex"
+     ],
+-    "historicalAllocatedBytesNotCurrentReclaim": 543199232,
+-    "historicalLogicalBytes": 539377952,
++    "historicalAllocatedBytesNotCurrentReclaim": 920354816,
+     "inventorySHA256": "9996df4f55ef3353eb2f9ffb5ab40c19e36df878dc72d0ded2445f8eae700087",
+     "objectFiles": 1872,
+     "objectPathManifestSHA256": "f954cfc3c727d37f2175fce4e58055cc764c9cb29d37359f67018a396c7f4adb",
+@@ -215,13 +159,11 @@
+     "productsSHA256": "81907ef7a4880e934d04c041c5849e27190ef09bdfd4cc93c4783caea71915bf",
+     "protectedNonObjectFiles": 3894,
+     "root": "/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040",
+-    "selectedDirectories": 0,
+-    "selectedRegularFiles": 1872,
+-    "selectionBasis": "Only the1872 exact objectFiles rows in original9996 inventory; no cache descendant is selected or enumerated",
++    "selectedRegularFiles": 9816,
+     "wholeIntermediatesAuthorized": false
+   },
+   "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+-  "sourcePreparationHEAD": "db9c672f47f548604da14a254501bfba475b4aa2",
++  "sourcePreparationHEAD": "ed5bf17d7f88b08a9b182c5e3f2a424b9ac0226c",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "status": "SOURCE_ONLY_NOT_ADMITTED_NOT_RUN",
+   "wallSeconds": 60,
+@@ -230,7 +172,7 @@
+   "workerArgv": [
+     "/usr/bin/python3",
+     "-B",
+-    "<owned staged>/retire_ef97_objects.py",
++    "<owned staged>/qualify_ef97_readonly.py",
+     "<owned staged>/INPUTS.json",
+     "<owned staged>/PLAN.prepared.json",
+     "<owned staged>/ADMISSION.actual.json",
+--- object-only-retirement-01/ADMISSION.prepared.json
++++ readonly0f2a/ADMISSION.prepared.json
+@@ -3,7 +3,6 @@
+   "atUTC": null,
+   "authenticatedReturnedScopes": null,
+   "authorizeArchive": false,
+-  "authorizeExactEf97Retirement": false,
+   "authorizeReadOnlyQualification": false,
+   "authorizeRetirement": false,
+   "authorizedByRoot": false,
+@@ -12,7 +11,6 @@
+   "hardDeadlineUTC": null,
+   "joinedProducerPIDs": null,
+   "knownForeignScopes": null,
+-  "optionalA58Authorized": false,
+   "osDiskReserveBytes": 4294967296,
+   "osRAMReserveBytes": 2684354560,
+   "owner": "/root/native_quality",
+@@ -20,13 +18,13 @@
+   "peerAdditionalRAMBytes": null,
+   "peerNewDiskBytes": null,
+   "peerRAMBytes": null,
+-  "phase": "conditional-ef97-object-only-retirement",
+-  "planSHA256": "fed1813d369f06dc54ca23bcdb0ab3fc37cc5078b9526fd7ae9c336abc2b676d",
++  "phase": "read-only-ef97-retention-completion",
++  "planSHA256": "abdbb70b5dae064c3ad4bc649ff6cfc0c6b96d0acf7e6a51f19cdbcdfdde4c9a",
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "rootConfirmsNoCurrentOrFutureEf97Consumer": false,
+   "rootConversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+-  "schema": "NotebookEf97ObjectOnlyRetirementAdmission.v1",
++  "schema": "NotebookEf97ReadOnlyAdmission.v1",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "startByUTC": null
+ }

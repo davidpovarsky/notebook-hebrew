@@ -1,0 +1,18 @@
+--- accepted-Mac1/sign-qa-copy.prepared.py
++++ source-qualified-Mac2/sign-qa-copy.prepared.py
+@@ -1,5 +1,5 @@
+ import os, pathlib, json, plistlib, subprocess, hashlib, datetime, time, signal, stat, re, resource
+-ROOT=pathlib.Path('/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd')
++ROOT=pathlib.Path('/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03')
+ SRC=None  # Bind only the actual qualified1102 build app path before sealing this source.
+ OUT=ROOT/'mac-qa-team-signature-01'
+ APP=OUT/'Notebook.app'
+@@ -29,7 +29,7 @@
+ def entitlements(p):
+     a,b=call(['/usr/bin/codesign','--display','--entitlements','-','--xml',str(p)])
+     return plistlib.loads(a.encode()) if a.strip() else {}
+-assert os.getuid()==501 and os.uname().nodename=='109bcd84-6a7a-475f-9c53-0cf427912d04'
++assert os.getuid()==501 and os.uname().nodename=='b9c3396a-d75c-4700-870e-9cb7387c97ae'
+ identity=os.environ.get('APPLE_CODESIGN_SHA1','')
+ assert re.fullmatch('[0-9a-fA-F]{40}',identity),'Existing identity variable not available'
+ processes=[]

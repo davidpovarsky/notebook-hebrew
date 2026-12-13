@@ -1,0 +1,67 @@
+{
+  "atUTC": "2026-12-11T18:18:13.835156+00:00",
+  "argv": [
+    "/bin/launchctl",
+    "asuser",
+    "501",
+    "/usr/bin/sudo",
+    "-n",
+    "-u",
+    "m1",
+    "/usr/bin/shortcuts",
+    "run",
+    "Notebook-QA-edd324e7-S07-DC2C-outbound-v1",
+    "--output-path",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/CLI-OUTPUT.txt",
+    "--output-type",
+    "public.plain-text"
+  ],
+  "nativeUUID": "241817C7-606E-405A-A9FE-6C273E9E14FB",
+  "maximumInvocations": 1,
+  "maxClaimInvocations": 1,
+  "maxNativeCreate": 1,
+  "maxAppend": 0,
+  "maxRetries": 0,
+  "operationID": "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5",
+  "nativeSeconds": 60,
+  "activeWorkSeconds": 80,
+  "wholeSeconds": 120,
+  "sourceScope": {
+    "folderID": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICFolder/p41",
+    "folderName": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7",
+    "wholeFolderCount": 3,
+    "folderNoteIDs": [
+      "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICNote/p46",
+      "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICNote/p45",
+      "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICNote/p43"
+    ],
+    "notes": [
+      {
+        "id": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICNote/p43",
+        "title": "NBQ edd324e7 01 English table"
+      },
+      {
+        "id": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICNote/p45",
+        "title": "NBQ edd324e7 02 עברית ותמונה"
+      },
+      {
+        "id": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICNote/p46",
+        "title": "NBQ edd324e7 03 PDF"
+      }
+    ],
+    "candidatePredicate": {
+      "field": "Name",
+      "operation": "contains",
+      "value": "NBQ S07 edd324e7 20261211 copy 01"
+    },
+    "candidateCount": 0,
+    "candidates": [],
+    "bodyReads": 0,
+    "mutations": 0
+  },
+  "appPID": 64280,
+  "expectedWrites": "Original QA pendingChanges claims only DC2C; one native Notes Create from exact title/full97B/marker; original returned-note Body is read once and must contain full97B plus complete marker before original ACK53. Existing completed incoming session, eight managed files and97B source stay unchanged. Any uncertain result retains actual note/claim without automatic retry or recovery.",
+  "nativeNotesCreateAuthorized": true,
+  "noProductionWorkflow": true,
+  "noAutomaticRetry": true
+}

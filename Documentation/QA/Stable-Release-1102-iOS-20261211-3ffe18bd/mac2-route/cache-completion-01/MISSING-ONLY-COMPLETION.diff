@@ -1,0 +1,313 @@
+--- source-transit-03/source_cache_completion.py
++++ cache-completion-01/source_cache_completion.py
+@@ -9,7 +9,7 @@
+ remaining=datetime.datetime.fromisoformat(ad["absoluteDeadlineUTC"]).timestamp()-time.time()
+ assert 20<remaining<=120
+ hard_end=start+remaining;active_end=hard_end-20
+-base=Path(cfg["root"]);ev=base/"evidence/source-stage-01"
++base=Path(cfg["root"]);ev=base/"evidence/cache-completion-01"
+ groups=[];commands=[];held=[];child=None;result=None;cache_end=None
+ env=dict(os.environ,PYTHONDONTWRITEBYTECODE="1",GIT_OPTIONAL_LOCKS="0",GIT_TERMINAL_PROMPT="0",GIT_NO_LAZY_FETCH="1")
+ def left(cap=5):
+@@ -204,7 +204,7 @@
+  cache_end=min(active_end,time.monotonic()+54)
+  B=Path("/Users/m1/caches/managed");S=Path(managed["sources"]);PK=Path(managed["packages"])
+  assert S.parent==B/"sources" and S.name==managed["job_key"] and PK==B/"packages/7395facf8adaf75d2e6598e8"
+- assert not os.path.lexists(S) and not os.path.lexists(PK) and not os.path.lexists(managed["derived"])
++ assert S.is_dir() and PK.is_dir() and not os.path.lexists(managed["derived"])
+  ancestors(S);ancestors(PK)
+  result["cacheLeases"]=validate_leases([S,PK,Path(managed["derived"]),Path(managed["workspace"])])
+  oldsource="sources/8e53126f8ff60a0ba4da64cf"
+@@ -228,9 +228,11 @@
+    assert member.mode==int(item["mode"],8) and (member.isdir() if item["kind"]=="directory" else member.isfile())
+    if item["kind"]=="file":assert member.size==item["bytes"]
+    target(name)
++  retained_ids=verify_partial_cache(expected,target,S,PK)
+   put("CACHE-TRANSFER-MANIFEST.json",manifest)
+   for name,item in expected.items():
+    left();p=target(name)
++   if os.path.lexists(p):continue
+    if item["kind"]=="directory":p.mkdir(parents=True,exist_ok=True)
+    else:
+     p.parent.mkdir(parents=True,exist_ok=True);h=hashlib.sha256();count=0
+@@ -243,8 +245,12 @@
+     assert count==item["bytes"] and h.hexdigest()==item["sha256"],name
+     p.chmod(int(item["mode"],8))
+    restored.append({"originalPath":name,"path":str(p),"kind":item["kind"]})
++  for name in plan["modeFinalizationPaths"]:
++   left();p=target(name);item=expected[name];s=owned(p,item["kind"])
++   assert (s.st_dev,s.st_ino)==retained_ids[name]
++   p.chmod(int(item["mode"],8))
+   for name,item in sorted(expected.items(),key=lambda x:len(x[0]),reverse=True):
+-   if item["kind"]=="directory":target(name).chmod(int(item["mode"],8))
++   if item["kind"]=="directory" and stat.S_IMODE(target(name).stat().st_mode)!=int(item["mode"],8):target(name).chmod(int(item["mode"],8))
+  # Preserve every imported byte first; only the five owned absolute alternate paths change.
+  for pin in manifest["pins"]:
+   p=S/"checkouts"/pin["checkout"]/".git/objects/info/alternates";s=owned(p,"file")
+@@ -259,6 +265,7 @@
+  altered={x["path"]:x for x in alternates};inodes=set()
+  for name,item in expected.items():
+   left();p=target(name);s=owned(p,item["kind"])
++  if name in retained_ids:assert (s.st_dev,s.st_ino)==retained_ids[name],"Retained inode changed"
+   assert stat.S_IMODE(s.st_mode)==int(item["mode"],8),name
+   if item["kind"]=="file":
+    assert (s.st_dev,s.st_ino) not in inodes;inodes.add((s.st_dev,s.st_ino))
+@@ -278,6 +285,7 @@
+  assert allocated+packet.stat().st_size+8388608<134217728
+  cache_end=None
+  copy={"outcome":"PASS","sourcePacketSHA256":plan["packetSHA256"],"manifestSHA256":plan["cacheManifestSHA256"],"target":str(S),"packages":str(PK),"restoredEntryCount":1743,"selectedDirectoryCount":15,"internalAlternatesOnly":alternates,"pins":plan["pins"],"independentInodes":len(inodes),"allocatedCacheBytes":allocated,"compiledProductsCopied":False,"workspaceStateCopied":False,"noPeerObjectDependency":True,"allOtherBytesAndModesExact":True}
++ copy.update(newlyRestoredEntryCount=len(restored),retainedEntryCount=len(retained_ids),priorPartialFingerprint=plan["partialFingerprintSHA256"],retainedContentAndInodesPreservedExceptOriginalFiveAlternates=True)
+  result["cacheSourceCopySHA256"]=put("CACHE-SOURCE-COPY.json",copy);result["cacheSourceCopyPath"]=str(ev/"CACHE-SOURCE-COPY.json")
+  return S,PK
+ def receive():
+@@ -352,8 +360,77 @@
+   left();assert not p.is_symlink();total+=p.lstat().st_blocks*512
+  assert total<=cfg["newDiskForecastBytes"],total
+  result.update(outcome="PASS",genuineGitHEAD=plan["sourceSHA"],trackedClean=True,inputCount=710,sourceManifestSHA256=plan["sourceManifestSHA256"],wireBytes=wire.total,wireSHA256=wire.h.hexdigest(),allocatedOwnedBytes=total,noResidentSourceArchive=True,noDependencyDownload=True,originalConnectivityFsckPassed=True)
++def verify_partial_cache(expected,target,S,PK):
++ rows=[];retained={};present_paths=set();missing=[];mode_differences=[]
++ for name,item in expected.items():
++  left();p=target(name);present=os.path.lexists(p)
++  row={"originalPath":name,"present":present,"expectedKind":item["kind"]}
++  if present:
++   s=owned(p,item["kind"]);retained[name]=(s.st_dev,s.st_ino);present_paths.add(p)
++   row.update(uid=s.st_uid,gid=s.st_gid,mode=stat.S_IMODE(s.st_mode),bytes=s.st_size,device=s.st_dev,inode=s.st_ino,nlink=s.st_nlink)
++   if item["kind"]=="file":
++    row["sha256"]=digest(p)
++    assert s.st_size==item["bytes"] and row["sha256"]==item["sha256"],"Existing cache bytes differ"
++   if row["mode"]!=int(item["mode"],8):mode_differences.append(name)
++  else:missing.append(name)
++  rows.append(row)
++ assert hashlib.sha256(json.dumps(rows,sort_keys=True,separators=(",",":")).encode()).hexdigest()==plan["partialFingerprintSHA256"],"Partial cache identity changed"
++ assert missing==plan["missingCacheEntries"] and mode_differences==plan["modeFinalizationPaths"]
++ allowed=set(present_paths)
++ for p in list(present_paths):
++  for q in p.parents:
++   if q==S or q==PK:allowed.add(q);break
++   allowed.add(q)
++ actual=set()
++ for root in [S,PK]:
++  for p in [root,*root.rglob("*")]:
++   left();assert not p.is_symlink();actual.add(p)
++ assert actual==allowed,"Unexpected cache path; preserve and stop"
++ put("BEFORE-CACHE-COMPLETION.json",{"partialFingerprintSHA256":plan["partialFingerprintSHA256"],"retainedEntries":len(retained),"missingEntries":missing,"modeFinalizationPaths":mode_differences,"allPresentFileBytesExact":True})
++ return retained
++
++def complete_received_source():
++ assert role=="import"
++ root=base;prior=root/"evidence/source-stage-01"
++ old_result=prior/"RESULT.json";old_full=prior/"PHYSICAL-CLOSURE.json"
++ assert digest(old_result)==plan["priorImportResultSHA256"] and digest(old_full)==plan["priorImportPhysicalSHA256"]
++ old=json.loads(old_result.read_bytes());full=json.loads(old_full.read_bytes())
++ assert old["outcome"]=="FAILED" and old["sourceSHA"]==plan["sourceSHA"] and old["error"]=="TimeoutError: No positive remaining operation budget"
++ assert full["outcome"]=="FULL_PHYSICAL_RETURN" and full["resultSHA256"]==plan["priorImportResultSHA256"]
++ src=root/"source";owned(src,"directory")
++ mpath=prior/"MANAGED-PLAN.json";assert digest(mpath)==plan["retainedManagedPlanSHA256"]
++ managed=json.loads(mpath.read_bytes())
++ assert managed["workspace"]==str(src) and managed["job_key"]=="1c27976098a9f84a2c9d9f4a" and managed["package_key"]=="7395facf8adaf75d2e6598e8"
++ lock(Path("/Users/m1/.local/state/mac-storage/locks")/managed["workspace_lock_key"])
++ lock(Path(plan["packageWriterLock"]))
++ result["cacheLeases"]=validate_leases([src,Path(managed["sources"]),Path(managed["packages"]),Path(managed["derived"])])
++ tp=prior/"TRANSIT-MANIFEST.json";assert digest(tp)==plan["retainedTransitManifestSHA256"]
++ index=json.loads(tp.read_bytes());assert index["sourceSHA"]==plan["sourceSHA"] and index["sourceManifestSHA256"]==plan["sourceManifestSHA256"]
++ entries=index["entries"];assert len({r["path"] for r in entries})==len(entries)
++ manifest_path=root/"inputs/SOURCE-57f8ff69.json";assert digest(manifest_path)==plan["sourceManifestSHA256"]
++ manifest=json.loads(manifest_path.read_bytes());verify_source(src,manifest)
++ for row in entries:
++  left();assert row_for(root/row["path"],row["path"])==row,"Retained source/packet byte or mode changed"
++ fsck=["/usr/bin/git","-C",str(src),"fsck","--connectivity-only","--no-reflogs"]
++ assert any(c["argv"]==fsck and c["exit"]==0 for c in old["commands"]),"Original actual connectivity qualification missing"
++ assert digest(Path(plan["managedToolPath"]))==plan["managedToolSHA256"] and digest(Path(plan["managedToolImplementation"]))==plan["managedToolImplementationSHA256"]
++ observed=json.loads(command([plan["managedToolPath"],"plan","--workspace",str(src),"--project","Notebook","--profile",plan["profile"],"--dependency-file",str(src/plan["dependencyLockRelativePath"])],10))
++ assert observed==managed,"Managed identity changed"
++ result["managedPlanSHA256"]=plan["retainedManagedPlanSHA256"];result["managedPlanPath"]=str(mpath)
++ print(json.dumps({"phase":"FRESH_FIT_READY_FOR_CACHE_COMPLETION","at":now(),"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"absoluteDeadlineUTC":ad["absoluteDeadlineUTC"],"sourcePayloadBytes":0}),flush=True)
++ S,PK=cache_restore(root/"inputs/five-pins15.tar.gz",managed)
++ verify_source(src,manifest)
++ for row in entries:
++  left();assert row_for(root/row["path"],row["path"])==row,"Retained byte/mode custody changed"
++ assert digest(old_result)==plan["priorImportResultSHA256"] and digest(old_full)==plan["priorImportPhysicalSHA256"]
++ total=0
++ for p in [root,*root.rglob("*"),S,*S.rglob("*"),PK,*PK.rglob("*")]:
++  left();assert not p.is_symlink();total+=p.lstat().st_blocks*512
++ assert total<=plan["retainedAllocationCapBytes"]
++ result.update(outcome="PASS",genuineGitHEAD=plan["sourceSHA"],trackedClean=True,inputCount=710,sourceManifestSHA256=plan["sourceManifestSHA256"],wireBytes=0,wireSHA256=None,priorWireBytes=447201280,priorWireSHA256="c3348abbd6290e92e80292acfacadc0edd8252656f6833870c8cfeb744ab7a00",allocatedOwnedBytes=total,noResidentSourceArchive=True,noDependencyDownload=True,originalConnectivityFsckPassed=True,originalConnectivityQualificationReusedWithCurrentByteIdentity=True,priorFailedResultPreserved=plan["priorImportResultSHA256"])
++
+ try:
+- assert role in ["export","import"] and os.getuid()==501 and os.getgid()==20 and socket.gethostname()==cfg["hostname"]
++ assert role=="import" and os.getuid()==501 and os.getgid()==20 and socket.gethostname()==cfg["hostname"]
+  assert ad["rootAllocationConfirmed"] is True and ad["sourceSHA"]==plan["sourceSHA"] and ad["owner"]=="/root/asana_quality_storage"
+  assert digest(P)==ad["planSHA256"] and digest(Path(__file__))==plan["controllerSHA256"]
+  assert digest(P.parent/"finite_observer.py")==plan["observerSHA256"]
+@@ -364,8 +441,7 @@
+  assert command(["/bin/launchctl","managername"]).decode().strip()=="Aqua"
+  assert digest(Path("/Applications/Xcode.app/Contents/version.plist"))==plan["exactToolchainVersionPlistSHA256"]
+  result["entryResources"]=current_fit();put("ENTRY.json",result)
+- if role=="export":export()
+- else:receive()
++ complete_received_source()
+ except BaseException as exc:
+  if result is None:result={"outcome":"FAILED","role":role,"sourceSHA":plan["sourceSHA"],"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"physicalClosureRequired":True,"budgetsReleased":False}
+  result["error"]=type(exc).__name__+": "+str(exc);result["partialMustBeReconciledBeforeAnyNewAttempt"]=True
+--- source-transit-03/PHYSICAL.prepared.py
++++ cache-completion-01/PHYSICAL.prepared.py
+@@ -7,7 +7,7 @@
+ def remaining(cap=3):
+  r=end-time.time();assert r>0,"Closure deadline exhausted";return min(r,cap)
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+-ev=P/"evidence/source-stage-01";rp=ev/"RESULT.json"
++ev=P/"evidence/cache-completion-01";rp=ev/"RESULT.json"
+ result=json.loads(rp.read_bytes());assert sha(rp)==REQUEST["resultSHA256"]
+ pids={result["controllerPID"],REQUEST["launcherPID"],REQUEST["childPID"]}
+ groups={result["controllerPGID"],REQUEST["launcherPGID"],REQUEST["childPGID"]}
+--- source-transit-03/REMOTE-ENVELOPE.prepared.py
++++ cache-completion-01/REMOTE-ENVELOPE.prepared.py
+@@ -2,7 +2,7 @@
+ import pathlib,os,sys,json,hashlib,base64,socket,datetime,time
+ AD=ROOT_FILL_FRESH_ADMISSION
+ FILES=ROOT_FILL_SMALL_FILES
+-PLAN_NAME="PLAN.source-transit.prepared.json"
++PLAN_NAME="PLAN.cache-completion.prepared.json"
+ planbytes=base64.b64decode(FILES[PLAN_NAME]["base64"],validate=True)
+ assert hashlib.sha256(planbytes).hexdigest()==AD["planSHA256"]
+ plan=json.loads(planbytes);cfg=plan["hosts"][AD["role"]];base=pathlib.Path(cfg["root"])
+@@ -11,27 +11,17 @@
+ assert AD["sourceSHA"]==plan["sourceSHA"] and AD["rootAdmissionReference"]
+ deadline=datetime.datetime.fromisoformat(AD["absoluteDeadlineUTC"]).timestamp()
+ assert 20<deadline-time.time()<=120 and datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(AD["startByUTC"])
+-assert not os.path.lexists(base),"Existing transit namespace must be reconciled, never overwritten"
+-for p in [base.parent,*base.parent.parents]:assert p.is_dir() and not p.is_symlink()
+-assert base.parent.stat().st_uid==501 and base.parent.stat().st_gid==20
+-# Both failed receivers remain intact. Require exact failed02/full02 before a new sibling root.
+-if AD["role"]=="import":
+- prior=cfg["priorReceiver"]
+- prior_root=pathlib.Path(prior["root"])
+- assert prior_root.parent==base.parent and prior_root.name=="candidate-source-02" and base.name=="candidate-source-03"
+- assert prior_root.is_dir() and not prior_root.is_symlink() and prior_root.stat().st_uid==501 and prior_root.stat().st_gid==20
+- result_path=prior_root/"evidence/source-stage-01/RESULT.json"
+- full_path=prior_root/"evidence/source-stage-01/PHYSICAL-CLOSURE.json"
+- for p in [result_path,full_path]:
+-  assert p.is_file() and not p.is_symlink() and p.stat().st_uid==501
+- assert hashlib.sha256(result_path.read_bytes()).hexdigest()==prior["resultSHA256"]
+- assert hashlib.sha256(full_path.read_bytes()).hexdigest()==prior["physicalSHA256"]
+- result=json.loads(result_path.read_bytes());full=json.loads(full_path.read_bytes())
+- assert result["outcome"]=="FAILED" and result["role"]=="import" and result["sourceSHA"]==plan["sourceSHA"]
+- assert result["error"]=="ReadError: empty file"
+- assert full["outcome"]=="FULL_PHYSICAL_RETURN" and full["resultSHA256"]==prior["resultSHA256"]
+- assert not os.path.lexists(base.parent/"source") and not os.path.lexists(base.parent/"inputs")
+- assert not os.path.lexists(prior_root/"source") and not os.path.lexists(prior_root/"inputs")
++assert AD["role"]=="import" and base.is_dir() and not base.is_symlink()
++for p in [base,*base.parents]:assert p.is_dir() and not p.is_symlink()
++assert base.stat().st_uid==501 and base.stat().st_gid==20
++prior=base/"evidence/source-stage-01"
++for name,want in [("RESULT.json",plan["priorImportResultSHA256"]),("PHYSICAL-CLOSURE.json",plan["priorImportPhysicalSHA256"]),("MANAGED-PLAN.json",plan["retainedManagedPlanSHA256"])]:
++ p=prior/name;assert p.is_file() and not p.is_symlink() and p.stat().st_uid==501
++ assert hashlib.sha256(p.read_bytes()).hexdigest()==want
++result=json.loads((prior/"RESULT.json").read_bytes());full=json.loads((prior/"PHYSICAL-CLOSURE.json").read_bytes())
++assert result["outcome"]=="FAILED" and result["sourceSHA"]==plan["sourceSHA"] and result["error"]=="TimeoutError: No positive remaining operation budget"
++assert full["outcome"]=="FULL_PHYSICAL_RETURN" and full["resultSHA256"]==plan["priorImportResultSHA256"]
++assert not os.path.lexists(base/"control-cache-completion-01") and not os.path.lexists(base/"evidence/cache-completion-01")
+ expected={plan["controllerFile"]:plan["controllerSHA256"],"finite_observer.py":plan["observerSHA256"],"transit_launcher.py":plan["launcherSHA256"],PLAN_NAME:AD["planSHA256"]}
+ assert set(FILES)==set(expected)
+ data={}
+@@ -40,8 +30,7 @@
+  assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==expected[n]
+  data[n]=b
+ assert sum(map(len,data.values()))<131072
+-base.mkdir(mode=0o755);os.chown(base,501,20)
+-ctrl=base/"control-source-01";ctrl.mkdir(mode=0o755);os.chown(ctrl,501,20)
++ctrl=base/"control-cache-completion-01";ctrl.mkdir(mode=0o755);os.chown(ctrl,501,20)
+ for name,b in data.items():
+  f=ctrl/name
+  with f.open("xb") as out:out.write(b);out.flush();os.fsync(out.fileno())
+--- source-transit-03/RUN-COMPLETION.prepared.py
++++ cache-completion-01/RUN-COMPLETION.prepared.py
+@@ -1,8 +1,8 @@
+-"""Finite GCP relay of authenticated Mac1 tar stdout to Mac2 stdin; no resident source archive."""
++"""Original finite single-receiver continuation; no donor, source stream or resident archive."""
+ from pathlib import Path
+ import os,sys,json,hashlib,time,datetime,subprocess,shlex,select,base64,signal,shutil,concurrent.futures
+ Q=Path(__file__).resolve().parent;ap,ev=map(Path,sys.argv[1:3])
+-planpath=Q/"PLAN.source-transit.prepared.json";plan=json.loads(planpath.read_bytes());ad=json.loads(ap.read_bytes())
++planpath=Q/"PLAN.cache-completion.prepared.json";plan=json.loads(planpath.read_bytes());ad=json.loads(ap.read_bytes())
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+ assert ad["rootAllocationConfirmed"] is True and ad["planSHA256"]==sha(planpath) and ad["owner"]=="/root/asana_quality_storage"
+@@ -57,55 +57,21 @@
+ result={"outcome":"FAILED","at":now(),"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"automaticRetry":False,"noResidentSourceArchive":True,"physicalClosureRequired":True}
+ sent=0;readbytes=0;wirehash=hashlib.sha256();ready=False;buf=bytearray();eof=False;closed_stdin=False
+ try:
+- receiver=spawn("import");pending=b""
+- while not ready:
+-  rd,_,_=select.select([receiver.stdout.fileno()],[],[],allowance())
+-  if not rd:assert receiver.poll() is None,"Receiver exited before fresh admission";continue
+-  b=os.read(receiver.stdout.fileno(),65536);assert b,"Receiver ended before fresh admission"
+-  out.write(b);pending+=b;assert len(pending)<1048576
+-  while b"\n" in pending:
+-   line,pending=pending.split(b"\n",1)
+-   try:row=json.loads(line)
+-   except (UnicodeDecodeError,json.JSONDecodeError):continue
+-   if row.get("phase")=="FRESH_FIT_READY_FOR_SOURCE_STREAM":
+-    assert row["absoluteDeadlineUTC"]==ad["absoluteDeadlineUTC"] and row["wireCapBytes"]==plan["wireCapBytes"]
+-    ready=True;result["receiverFreshFit"]=row
+- donor=spawn("export")
+- donorfd=donor.stdout.fileno();receiverout=receiver.stdout.fileno();receiverin=receiver.stdin.fileno()
+- receiver_eof=False;lastdisk=0
+- while not(eof and not buf and receiver_eof and donor.poll() is not None and receiver.poll() is not None):
++ receiver=spawn("import");receiver.stdin.close();ready=True;receiver_eof=False;lastdisk=0
++ while not (receiver_eof and receiver.poll() is not None):
+   seconds=allowance()
+   if time.monotonic()-lastdisk>1:disk_guard();lastdisk=time.monotonic()
+-  if donor.poll() not in (None,0):raise RuntimeError("Source exporter failed; preserve partial target")
+-  if receiver.poll() not in (None,0):raise RuntimeError("Source receiver failed; preserve partial target")
+-  reads=[]
+-  if not eof and len(buf)<1048576:reads.append(donorfd)
+-  if not receiver_eof:reads.append(receiverout)
+-  writes=[receiverin] if buf and not closed_stdin else []
+-  rd,wr,_=select.select(reads,writes,[],seconds)
+-  if donorfd in rd:
+-   b=os.read(donorfd,min(65536,1048576-len(buf)))
+-   if b:buf.extend(b);readbytes+=len(b);wirehash.update(b);assert readbytes<=plan["wireCapBytes"]
+-   else:eof=True
+-  if receiverout in rd:
+-   b=os.read(receiverout,65536)
++  rd,_,_=select.select([] if receiver_eof else [receiver.stdout.fileno()],[],[],seconds)
++  if rd:
++   b=os.read(receiver.stdout.fileno(),65536)
+    if b:out.write(b)
+    else:receiver_eof=True
+-  if receiverin in wr:
+-   try:n=os.write(receiverin,buf[:65536])
+-   except BlockingIOError:n=0
+-   if n:del buf[:n];sent+=n
+-  if eof and not buf and not closed_stdin:
+-   receiver.stdin.close();closed_stdin=True
+- assert sent==readbytes and sent>0
+- for role,p in procs.items():
+-  assert p.returncode==0,(role,p.returncode)
+-  rows=jsonlines(ev/(role+"-STDERR.log"))
+-  ts=[r for r in rows if r.get("phase")=="TRANSIT_TERMINAL"];ls=[r for r in rows if r.get("phase")=="REMOTE_LAUNCHER"]
+-  assert len(ts)==len(ls)==1 and ts[0]["outcome"]=="PASS"
+-  assert ts[0]["wireBytes"]==sent and ts[0]["wireSHA256"]==wirehash.hexdigest()
+-  terminal[role]=ts[0];entries[role].update(ls[0])
+- result.update(outcome="TRANSFER_AND_BOTH_QUALIFICATIONS_PASS",sentBytes=sent,wireSHA256=wirehash.hexdigest(),remoteTerminal=terminal)
++ assert receiver.returncode==0,("import",receiver.returncode)
++ rows=jsonlines(ev/"import-STDERR.log")
++ ts=[r for r in rows if r.get("phase")=="TRANSIT_TERMINAL"];ls=[r for r in rows if r.get("phase")=="REMOTE_LAUNCHER"]
++ assert len(ts)==len(ls)==1 and ts[0]["outcome"]=="PASS" and ts[0]["wireBytes"]==0
++ terminal["import"]=ts[0];entries["import"].update(ls[0])
++ result.update(outcome="CACHE_COMPLETION_AND_QUALIFICATION_PASS",sentBytes=0,readBytes=0,remoteTerminal=terminal)
+ except BaseException as exc:
+  result.update(error=type(exc).__name__+": "+str(exc),sentBytes=sent,readBytes=readbytes,remoteMutationUnknown=ready)
+ finally:
+@@ -162,8 +128,8 @@
+  local.append({"at":now(),"available":q.returncode==0,"remainingRecordedOwnedRows":ownedrows})
+  if iteration==0:
+   assert end-time.time()>1;time.sleep(.5)
+-full=all(x.get("receipt",{}).get("outcome")=="FULL_PHYSICAL_RETURN" for x in closures.values()) and len(closures)==2 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in local)
++full=all(x.get("receipt",{}).get("outcome")=="FULL_PHYSICAL_RETURN" for x in closures.values()) and len(closures)==1 and all(x["available"] and not x["remainingRecordedOwnedRows"] for x in local)
+ physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","remote":closures,"GCPKnownChildObservations":local,"GCPControllerRequiresProviderNaturalTerminal":True,"futureBudgetsReleasedByRootOnly":True,"retainedBytesNotFreed":True}
+ persist("PHYSICAL-CLOSURE.json",physical)
+ print(json.dumps({"outcome":result["outcome"],"physical":physical["outcome"],"transportResultSHA256":sha(ev/"TRANSPORT-RESULT.json"),"physicalSHA256":sha(ev/"PHYSICAL-CLOSURE.json"),"evidence":str(ev)}),flush=True)
+-sys.exit(0 if result["outcome"]=="TRANSFER_AND_BOTH_QUALIFICATIONS_PASS" and full else 1)
++sys.exit(0 if result["outcome"]=="CACHE_COMPLETION_AND_QUALIFICATION_PASS" and full else 1)

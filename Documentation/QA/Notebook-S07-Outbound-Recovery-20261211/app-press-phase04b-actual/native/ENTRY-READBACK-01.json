@@ -1,0 +1,122 @@
+{
+  "atUTC": "2026-12-11T23:06:26.994963+00:00",
+  "readerPID": 50264,
+  "readerPGID": 50263,
+  "records": {
+    "PHASE-ADMISSION.json": {
+      "sha256": "3316932a4fa97bc807303a9cf2270d4ef8b20ae76996cbec36db9857acedc30b",
+      "value": {
+        "atUTC": "2026-12-11T23:06:17.137720+00:00",
+        "phase": "qa-s07-outbound-claim-recovery-04b",
+        "authorizedByRoot": true,
+        "rootConversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+        "rootGrant": "root SOURCE GO3000e117, conditional coldFULL satisfied; one explicit app-owned AXPress04b Settings recovery only; startBy 2026-12-11T23:20:00Z",
+        "exclusiveNativeGUI": true,
+        "maxSeconds": 300,
+        "ownMaxRSSBytes": 1073741824,
+        "ownMaxNewDiskBytes": 134217728,
+        "osDiskReserveBytes": 4294967296,
+        "osRAMReserveBytes": 2684354560,
+        "peerFutureNewDiskBytes": 553648128,
+        "peerFutureRAMBytes": 805306368,
+        "peerJoin": {
+          "ordinaryRAMBytes": 536870912,
+          "ordinaryNewDiskBytes": 536870912,
+          "storageTenFileReadRAMBytes": 268435456,
+          "storageTenFileReadNewDiskBytes": 16777216,
+          "storageActualJob": "job_c59e80cc2d30",
+          "storageDeadlineUTC": "2026-12-11T23:06:30.785923+00:00",
+          "coldFullSHA256": "b6dd8f4052cce3cef8d9b859e0c81c775b0b4c5e1727ed6714b59bbe976a9c64",
+          "coldLockedSHA256": "5b1f24b4ac68f2f3a06827e0ab391837d0662b70488d633ffc4f2f127b4a9080",
+          "coldProviderNaturalExit": 0
+        },
+        "runnerSHA256": "a2ec27c7fb56776a2be7b1776f3c28f9aff1b3562a0858977c501cc3cbaa9d29",
+        "planSHA256": "b04a1537093237753c3ec48fbfa73137ee36d65f59a3f6e6db44be70135f1607",
+        "freshCapacity": {
+          "freeDiskBytes": 7272325120,
+          "memoryFreePercent": 51,
+          "availableRAMBytes": 8761733283,
+          "pressure": 1
+        },
+        "unknownProducerRows": [],
+        "explicitAppOwnedAXPressMethod": true,
+        "noGlobalKeyboardMouseScrollOrSystemWide": true,
+        "originalPhase03FailuresPreserved": true,
+        "reviewed04bMethodAndBoundsUnchanged": true,
+        "freshGuardHelperPIDs": [
+          50188,
+          50189,
+          50190,
+          50191,
+          50192
+        ],
+        "dispatcherPID": 50187,
+        "dispatcherPGID": 50186,
+        "onlyOriginalSettingsRecovery": true,
+        "noAutomaticSuccessor": true
+      }
+    },
+    "LAUNCH-INTENT.json": {
+      "sha256": "062eeb62baf5beb1ce84c51bd6aa4f23367f895cc7161437108c8716ba7d7172",
+      "value": {
+        "atUTC": "2026-12-11T23:06:17.656942+00:00",
+        "argv": [
+          "/bin/launchctl",
+          "asuser",
+          "501",
+          "/usr/bin/sudo",
+          "-n",
+          "-u",
+          "m1",
+          "/usr/bin/open",
+          "-n",
+          "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/restored/Notebook.app",
+          "--args",
+          "-NotebookLibrary",
+          "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/library",
+          "-NotebookDemo",
+          "NO",
+          "-NotebookDemoExport",
+          "NO"
+        ],
+        "maximumLaunches": 1,
+        "phaseWallBudgetSeconds": 300,
+        "appObservationMaxSeconds": 270,
+        "normalClosureBudgetSeconds": 30,
+        "configuration": {
+          "automatically": false,
+          "destinationName": "Apple Notes",
+          "managedDestinationName": "Apple Notes",
+          "enabled": true,
+          "identifier": "edd324e7-2d29-453a-8f02-740d0aff92e7",
+          "sourceName": "",
+          "lastSync": 818689856.360385,
+          "destinationIdentifiers": {
+            "/users/m1/library/application support/com.davidpovarsky.notebookhebrew.qa.d2f85ca0/imported notes/apple notes": "edd324e7-2d29-453a-8f02-740d0aff92e7"
+          }
+        },
+        "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+        "noShortcutRun": true,
+        "noAppIntentCall": true,
+        "noIncomingResumeSyncOrSyncNow": true,
+        "onlyOriginalOutgoingClaimRecoveryUI": true
+      }
+    },
+    "LAUNCH-PROCESS.json": {
+      "sha256": "4ac4e0ea6a8c677adcb1956d63c77abf6de71883d21dc7988e4201ebb89e45f1",
+      "value": {
+        "atUTC": "2026-12-11T23:06:18.018332+00:00",
+        "appPID": 50209,
+        "appPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/restored/Notebook.app",
+        "controllerPID": 50187,
+        "controllerPGID": 50186,
+        "deadlineUTC": "2026-12-11T23:10:47.656935+00:00",
+        "actualApplication": {
+          "pid": 50209,
+          "bundle": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+          "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/restored/Notebook.app"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "atUTC": "2026-12-11T23:02:36.200210+00:00",
+  "phase": "qa-managed-notes-ui-1102-cold-01",
+  "appPID": 48377,
+  "completedOriginalNormalUIObservations": true,
+  "observations": [
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-cold-01/UI-OBSERVATION-01.json",
+      "sha256": "cffab2d84429a7634087ba83ab8e77e8c6d48d64fd8613c75f0766761f01a114"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-cold-01/UI-OBSERVATION-02.json",
+      "sha256": "f64330e8484cdd8c0b37d7037a0c27394c880e6dd08d27788154b1ae2d7ea4cf"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-cold-01/UI-OBSERVATION-03.json",
+      "sha256": "19aadf284a1befacffa09905e78745ce27eb6116ba6f6c1c1359c110c1e39e67"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-cold-01/UI-OBSERVATION-04.json",
+      "sha256": "d7ec044946dab004a549accc150293a57df8fd351cde12cf473913be3c4bf733"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-cold-01/UI-INPUT-01-RESULT.json",
+      "sha256": "86e54d028e2b7c057d831b47ed7cbe3dc8fe61cf8d102a6b173346a7eba1a854"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-cold-01/UI-INPUT-02-RESULT.json",
+      "sha256": "2601fd931526e45acd8b3bdb95491a587429f730dad12b74090c61c4c52ca074"
+    },
+    {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-cold-01/UI-INPUT-03-RESULT.json",
+      "sha256": "68b430a25d2815f8719c6a03cced96fba3eea16d6b6af75d0d182294b2eeae75"
+    }
+  ],
+  "observed": [
+    "Cold automatic Apple Notes destination and all three note rows before any Settings/ShowImported or other input",
+    "Cold initial folder already expanded; exactly three existing PDF,English,Hebrew note selections only",
+    "PDF screenshot shows four distinct readable fixture.pdf chips without overlap",
+    "English screenshot shows2x2 table with multiline firstcell and bold/italic/underline/blue link",
+    "Hebrew note opens with right-aligned mixedHebrew/English text; two tinyfixture placements remain tiny and fontweight differences are not claimedfixed"
+  ],
+  "noSettingsOrShowImported": true,
+  "noContentEdit": true,
+  "noShortcutOrAppIntent": true,
+  "noOutboxMutation": true,
+  "requiresLockedPreservationAndPhysicalClosure": true,
+  "notRun": [
+    "PDFattachmentOpen",
+    "postACKLiveRefresh",
+    "unsavedDraftPreservation",
+    "physicalIPad"
+  ]
+}

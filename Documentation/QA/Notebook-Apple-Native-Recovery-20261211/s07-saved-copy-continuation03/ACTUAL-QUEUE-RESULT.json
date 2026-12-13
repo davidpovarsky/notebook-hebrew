@@ -1,0 +1,155 @@
+{
+  "recordedAtUTC": "2026-12-11T17:26:42.161192+00:00",
+  "scope": "Actual original Notebook UI -> durable outgoing queue, one new operation; Apple Notes consumption/ACK NOT_RUN",
+  "phase": "qa-s07-saved-copy-continuation-03",
+  "source": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "app": "QA 1.5.2/2026121001, bundle com.davidpovarsky.NotebookHebrew.QA.d2f85ca0, unchanged134members",
+  "providerJob": "job_cea91507fa71",
+  "controllerPID": 45219,
+  "controllerPGID": 45218,
+  "appPID": 45240,
+  "entryAtUTC": "2026-12-11T17:09:04.426499+00:00",
+  "normalCloseAtUTC": "2026-12-11T17:11:02.052490+00:00",
+  "originalObservationDeadlineUTC": "2026-12-11T17:13:34.992546+00:00",
+  "originalWholeDeadlineUTC": "2026-12-11T17:14:04.992546+00:00",
+  "actualInputs": [
+    {
+      "action": "selectExistingNote",
+      "atUTC": "2026-12-11T17:09:37.629378+00:00",
+      "intent": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-03/UI-INPUT-01-INTENT.json",
+      "intentSHA256": "9a19ac8d878c4ab13620a8e7ad9f56a5d97a88a49c6074d9aeae1dce1a3619c7",
+      "resultSHA256": "887fd98e36e74d1dc385238eb538fda016fbb08463cf4486f0a1e0be0d012f34"
+    },
+    {
+      "action": "fileMenu",
+      "atUTC": "2026-12-11T17:09:55.394793+00:00",
+      "intent": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-03/UI-INPUT-02-INTENT.json",
+      "intentSHA256": "b3b2549083eb8729642fd10dd7a83495b8c9391e9aee1fd9927a9090563741bc",
+      "resultSHA256": "508a9785abe9cf187058c5ee148756d0fea58af54a8e94359164dd4b8cdc0cfe"
+    },
+    {
+      "action": "appleNotesMenu",
+      "atUTC": "2026-12-11T17:10:10.170520+00:00",
+      "intent": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-03/UI-INPUT-03-INTENT.json",
+      "intentSHA256": "8b120a97d5297e150231aef746ccd5c8e424657b0dc92f913dbb66563aeff9eb",
+      "resultSHA256": "178d73d7a8513d60e052955f0f8e217ba4b5516d49e9a2d8b67c83ba9d472959"
+    },
+    {
+      "action": "queueCopy",
+      "atUTC": "2026-12-11T17:10:29.598132+00:00",
+      "intent": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-03/UI-INPUT-04-INTENT.json",
+      "intentSHA256": "b5d8247c85add8d39ea79bed4a9f821bb02201715836c02e8b47c6f1bea8bb9b",
+      "resultSHA256": "2fdee4199d10c5ba12d58f154951c8b0264b26b70fd790fab910c9927fb84dca"
+    }
+  ],
+  "inputCount": 4,
+  "observationCount": 5,
+  "samePriorNoteNoCreationOrTypingReplay": true,
+  "normalSaveEvidence": "Prior original UI-created97B note plus two exact stable persisted-byte reads at least0.6s apart before the File menu; no Cmd+S handler claimed.",
+  "queueOperation": {
+    "id": "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5",
+    "kind": "create",
+    "markdown": "Notebook S07 outgoing copy.\nשלום ממחברת Notebook.\nQA S07 edd324e7 20261211 UI copy 01.\n",
+    "title": "NBQ S07 edd324e7 20261211 copy 01"
+  },
+  "marker": "[notebook-sync:DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5]",
+  "newStateSHA256": "e9a7b5276efdaa8f57b5c6b3c27df5c74584368b73247ff86634313dd06ef302",
+  "preservedSessionSHA256": "2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067",
+  "preservedManagedFiles": [
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/6c8295e2c6b3d9b7-0001-fixture.pdf",
+      "bytes": 677,
+      "sha256": "6c8295e2c6b3d9b7aa0f10ce69d022f61917ca46387a6f03f7232c09f69f87ad"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/91591cfa16b12d91-source.webarchive",
+      "bytes": 1894,
+      "sha256": "91591cfa16b12d915eda383b9f6fef0ad52eddf3a2446544acee011699faee20"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/a524cbae9f6d8d00-source.webarchive",
+      "bytes": 2900,
+      "sha256": "a524cbae9f6d8d00a3344f3c0534648afab7e1b4e262910f25772f4c2a3d8787"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/e3a5bdde9625acef-0001-fixture.png",
+      "bytes": 81,
+      "sha256": "e3a5bdde9625acef6e340e9c288cd4c1d51717d1b14ada32dac765e092bb0f69"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/e4bb1b034f65de39-source.webarchive",
+      "bytes": 2883,
+      "sha256": "e4bb1b034f65de39de5a2f74ec7498ab9709936441d6202bf423710a75767355"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 01 English table.md",
+      "bytes": 3432,
+      "sha256": "9c84709fd485049aa126fe57e13c2c381e62a644b814253603b94993a34fd1d8"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 02 עברית ותמונה.md",
+      "bytes": 4364,
+      "sha256": "374e7dd426bbb6a893d5debd5e5b5a92b8927e930336f30f30e7504d54f788c1"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 03 PDF.md",
+      "bytes": 1343,
+      "sha256": "4a0714f7da14494d3dcce5ac8d4f8560648d59e61a84fb384837291af4626efa"
+    }
+  ],
+  "preservedLocalFiles": [
+    {
+      "name": "Inbox/NBQ S07 edd324e7 20261211 copy 01.md",
+      "bytes": 97,
+      "sha256": "3aad06cc98b60c777ba25f34d6a5f8a49da33e6ba289ffcea4c389fe9d5072f2"
+    }
+  ],
+  "configuration": {
+    "configuration": {
+      "automatically": false,
+      "destinationName": "Apple Notes",
+      "managedDestinationName": "Apple Notes",
+      "enabled": true,
+      "identifier": "edd324e7-2d29-453a-8f02-740d0aff92e7",
+      "sourceName": "",
+      "lastSync": 818689856.360385,
+      "destinationIdentifiers": {
+        "/users/m1/library/application support/com.davidpovarsky.notebookhebrew.qa.d2f85ca0/imported notes/apple notes": "edd324e7-2d29-453a-8f02-740d0aff92e7"
+      }
+    },
+    "direction": "both",
+    "batchSize": 1
+  },
+  "allPriorReceiptsAndContentPreserved": true,
+  "actualVisibleConfirmation": "Apple Notes Sync / Queued for the next sync.",
+  "screenshot": "UI-OBSERVATION-05-WINDOW-00.png",
+  "physical": {
+    "sha256": "811406f11b031f18228879f0fe01ecb32080399d223e3a5b8e82dc9b481459ee",
+    "pids": 39,
+    "groups": 38,
+    "samples": [
+      {
+        "atUTC": "2026-12-11T17:11:19.323949+00:00",
+        "remainingRecordedOwnedRows": []
+      },
+      {
+        "atUTC": "2026-12-11T17:11:24.454155+00:00",
+        "remainingRecordedOwnedRows": []
+      }
+    ]
+  },
+  "lockedReadbackSHA256": "22b9ec7ac6cc1d078c20f8404b9213636dc0963911dc227d50099a2fa37b00c8",
+  "noNativeAppleNotesWriteOrACKYet": true,
+  "outgoingClaimAbsent": true,
+  "maxGrantedInputsObservationsCalls": [
+    16,
+    24,
+    48
+  ],
+  "phaseWholeSeconds": 300,
+  "noAutomaticSuccessor": true,
+  "allRawFilesMirrored": 62,
+  "rawBytes": 1291622,
+  "mirrorManifestSHA256": "5e84f067db51c511b5caacc9237ee02e0b14fc3929a4b6c19e68effadd1a5646",
+  "acceptanceQualification": "OUT01 remains partial. This proves real normal UI creation/persistence from prior phases and one real original enqueue. It does not prove native Create, full-body readback, durable outgoing ACK, original production Sync172/174, or physical-device acceptance."
+}

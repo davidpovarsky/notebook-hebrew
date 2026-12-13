@@ -1,0 +1,87 @@
+--- cache-completion-01/RUN-COMPLETION.prepared.py
++++ archive-five-pin-copy-01/RUN-CACHE-COPY.prepared.py
+@@ -1,8 +1,8 @@
+-"""Original finite single-receiver continuation; no donor, source stream or resident archive."""
++"""Retained finite single-host operator for the explicitly new Archive cache-copy adapter."""
+ from pathlib import Path
+ import os,sys,json,hashlib,time,datetime,subprocess,shlex,select,base64,signal,shutil,concurrent.futures
+ Q=Path(__file__).resolve().parent;ap,ev=map(Path,sys.argv[1:3])
+-planpath=Q/"PLAN.cache-completion.prepared.json";plan=json.loads(planpath.read_bytes());ad=json.loads(ap.read_bytes())
++planpath=Q/"PLAN.archive-cache-copy.prepared.json";plan=json.loads(planpath.read_bytes());ad=json.loads(ap.read_bytes())
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+ assert ad["rootAllocationConfirmed"] is True and ad["planSHA256"]==sha(planpath) and ad["owner"]=="/root/asana_quality_storage"
+@@ -71,7 +71,7 @@
+  ts=[r for r in rows if r.get("phase")=="TRANSIT_TERMINAL"];ls=[r for r in rows if r.get("phase")=="REMOTE_LAUNCHER"]
+  assert len(ts)==len(ls)==1 and ts[0]["outcome"]=="PASS" and ts[0]["wireBytes"]==0
+  terminal["import"]=ts[0];entries["import"].update(ls[0])
+- result.update(outcome="CACHE_COMPLETION_AND_QUALIFICATION_PASS",sentBytes=0,readBytes=0,remoteTerminal=terminal)
++ result.update(outcome="CACHE_COPY_AND_QUALIFICATION_PASS",sentBytes=0,readBytes=0,remoteTerminal=terminal)
+ except BaseException as exc:
+  result.update(error=type(exc).__name__+": "+str(exc),sentBytes=sent,readBytes=readbytes,remoteMutationUnknown=ready)
+ finally:
+@@ -132,4 +132,4 @@
+ physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","remote":closures,"GCPKnownChildObservations":local,"GCPControllerRequiresProviderNaturalTerminal":True,"futureBudgetsReleasedByRootOnly":True,"retainedBytesNotFreed":True}
+ persist("PHYSICAL-CLOSURE.json",physical)
+ print(json.dumps({"outcome":result["outcome"],"physical":physical["outcome"],"transportResultSHA256":sha(ev/"TRANSPORT-RESULT.json"),"physicalSHA256":sha(ev/"PHYSICAL-CLOSURE.json"),"evidence":str(ev)}),flush=True)
+-sys.exit(0 if result["outcome"]=="CACHE_COMPLETION_AND_QUALIFICATION_PASS" and full else 1)
++sys.exit(0 if result["outcome"]=="CACHE_COPY_AND_QUALIFICATION_PASS" and full else 1)
+--- cache-completion-01/REMOTE-ENVELOPE.prepared.py
++++ archive-five-pin-copy-01/REMOTE-ENVELOPE.prepared.py
+@@ -2,7 +2,7 @@
+ import pathlib,os,sys,json,hashlib,base64,socket,datetime,time
+ AD=ROOT_FILL_FRESH_ADMISSION
+ FILES=ROOT_FILL_SMALL_FILES
+-PLAN_NAME="PLAN.cache-completion.prepared.json"
++PLAN_NAME="PLAN.archive-cache-copy.prepared.json"
+ planbytes=base64.b64decode(FILES[PLAN_NAME]["base64"],validate=True)
+ assert hashlib.sha256(planbytes).hexdigest()==AD["planSHA256"]
+ plan=json.loads(planbytes);cfg=plan["hosts"][AD["role"]];base=pathlib.Path(cfg["root"])
+@@ -14,14 +14,19 @@
+ assert AD["role"]=="import" and base.is_dir() and not base.is_symlink()
+ for p in [base,*base.parents]:assert p.is_dir() and not p.is_symlink()
+ assert base.stat().st_uid==501 and base.stat().st_gid==20
+-prior=base/"evidence/source-stage-01"
+-for name,want in [("RESULT.json",plan["priorImportResultSHA256"]),("PHYSICAL-CLOSURE.json",plan["priorImportPhysicalSHA256"]),("MANAGED-PLAN.json",plan["retainedManagedPlanSHA256"])]:
+- p=prior/name;assert p.is_file() and not p.is_symlink() and p.stat().st_uid==501
+- assert hashlib.sha256(p.read_bytes()).hexdigest()==want
+-result=json.loads((prior/"RESULT.json").read_bytes());full=json.loads((prior/"PHYSICAL-CLOSURE.json").read_bytes())
+-assert result["outcome"]=="FAILED" and result["sourceSHA"]==plan["sourceSHA"] and result["error"]=="TimeoutError: No positive remaining operation budget"
+-assert full["outcome"]=="FULL_PHYSICAL_RETURN" and full["resultSHA256"]==plan["priorImportResultSHA256"]
+-assert not os.path.lexists(base/"control-cache-completion-01") and not os.path.lexists(base/"evidence/cache-completion-01")
++previous={}
++for key in ["sourceStageResult","sourceStageFull","archiveProfileRead","archiveProfileFull","archiveManagedPlan"]:
++ binding=plan[key];p=pathlib.Path(binding["path"])
++ assert p.is_file() and not p.is_symlink() and p.stat().st_uid==501 and p.stat().st_size<2097152
++ assert all(not parent.is_symlink() for parent in p.parents)
++ b=p.read_bytes();assert hashlib.sha256(b).hexdigest()==binding["sha256"]
++ previous[key]=json.loads(b)
++assert previous["sourceStageResult"]["outcome"]=="PASS" and previous["sourceStageResult"]["sourceSHA"]==plan["sourceSHA"]
++assert previous["sourceStageFull"]["outcome"]=="FULL_PHYSICAL_RETURN" and previous["sourceStageFull"]["resultSHA256"]==plan["sourceStageResult"]["sha256"]
++assert previous["archiveProfileFull"]["outcome"]=="FULL_PHYSICAL_RETURN" and previous["archiveProfileFull"]["resultSHA256"]==plan["archiveProfileRead"]["sha256"]
++assert previous["archiveManagedPlan"]==plan["cachePlan"]
++assert not os.path.lexists(base/"control-archive-cache-copy-01") and not os.path.lexists(plan["evidenceRoot"])
++assert not os.path.lexists(plan["destination"])
+ expected={plan["controllerFile"]:plan["controllerSHA256"],"finite_observer.py":plan["observerSHA256"],"transit_launcher.py":plan["launcherSHA256"],PLAN_NAME:AD["planSHA256"]}
+ assert set(FILES)==set(expected)
+ data={}
+@@ -30,7 +35,7 @@
+  assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==expected[n]
+  data[n]=b
+ assert sum(map(len,data.values()))<131072
+-ctrl=base/"control-cache-completion-01";ctrl.mkdir(mode=0o755);os.chown(ctrl,501,20)
++ctrl=base/"control-archive-cache-copy-01";ctrl.mkdir(mode=0o755);os.chown(ctrl,501,20)
+ for name,b in data.items():
+  f=ctrl/name
+  with f.open("xb") as out:out.write(b);out.flush();os.fsync(out.fileno())
+--- products-transfer/PHYSICAL.prepared.py
++++ archive-five-pin-copy-01/PHYSICAL.prepared.py
+@@ -7,7 +7,7 @@
+ def remaining(cap=3):
+  r=end-time.time();assert r>0,"Closure deadline exhausted";return min(r,cap)
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+-ev=P/"evidence/products-transfer-01";rp=ev/"RESULT.json"
++ev=P/"ios-cache-source-stage-01";rp=ev/"RESULT.json"
+ result=json.loads(rp.read_bytes());assert sha(rp)==REQUEST["resultSHA256"]
+ pids={result["controllerPID"],REQUEST["launcherPID"],REQUEST["childPID"]}
+ groups={result["controllerPGID"],REQUEST["launcherPGID"],REQUEST["childPGID"]}

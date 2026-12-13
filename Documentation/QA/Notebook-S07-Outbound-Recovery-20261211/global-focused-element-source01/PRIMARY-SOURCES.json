@@ -1,0 +1,43 @@
+{
+  "status": "PRIMARY_APPLE_DOCUMENTATION_ONLY",
+  "sources": [
+    {
+      "url": "https://developer.apple.com/documentation/applicationservices/1462095-axuielementcreatesystemwide",
+      "officialJSON": "https://developer.apple.com/tutorials/data/documentation/applicationservices/1462095-axuielementcreatesystemwide.json",
+      "officialResponseSHA256": "73369dcc4ffb7bb20637f17291a69d58e81cbed04d1e37ab3b38d58755c975eb",
+      "finding": "The system-wide accessibility object supports finding the focused object independently of the active application."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/applicationservices/kaxfocusedapplicationattribute",
+      "officialJSON": "https://developer.apple.com/tutorials/data/documentation/applicationservices/kaxfocusedapplicationattribute.json",
+      "officialResponseSHA256": "6c8f370110d76c391be6b535e26c4a23c3a357f38096b4baebc17b0e169e21db",
+      "finding": "The old attribute identifies the application accepting keyboard input; the new predicate derives that owner from the actual global focused element and checks the app-local focused element as well."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/applicationservices/kaxfocuseduielementattribute",
+      "officialJSON": "https://developer.apple.com/tutorials/data/documentation/applicationservices/kaxfocuseduielementattribute.json",
+      "officialResponseSHA256": "4f04977207b6fa4fa2ca77d8ad2c69bdccb0a4cc74a7e4ad71271372719b512e",
+      "finding": "Public AX focused-element attribute. This page is declaration-only; global semantics are supported by the SystemWide API discussion, not an invented guarantee on this declaration page."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/appkit/nsworkspace/frontmostapplication",
+      "officialJSON": "https://developer.apple.com/tutorials/data/documentation/appkit/nsworkspace/frontmostapplication.json",
+      "officialResponseSHA256": "e69f7a9f023e8e521650f4f29ec414646a1af5d860543c41dacee7a53d002b7c",
+      "finding": "Provides frontmost application identity, retained through the existing observer; it is not used as a fallback when global AX focus is unavailable."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/appkit/nsnonactivatingpanelmask",
+      "finding": "Apple documents keyboard input by a panel without activating its owning app. The candidate therefore retains a mandatory global focused-element owner check."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/appkit/nspanel/becomeskeyonlyifneeded",
+      "finding": "Nonactivating panels can acquire keyboard focus. Disjoint visible geometry and own-app focus alone are insufficient to exclude this case."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/applicationservices/1462077-axuielementcopyelementatposition",
+      "officialJSON": "https://developer.apple.com/tutorials/data/documentation/applicationservices/1462077-axuielementcopyelementatposition.json",
+      "officialResponseSHA256": "ec3f0b4a4d1ba15b3d9d28e7ab1682c7fb477ad2f5d99a45641bc763030c8c31",
+      "finding": "System-wide hit testing follows topmost window z-order without restricting the search to the QA application; its original implementation is byte-unchanged."
+    }
+  ]
+}

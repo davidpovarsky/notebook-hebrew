@@ -1,0 +1,173 @@
+--- original/WORKER.py
++++ mac1/WORKER.py
+@@ -33,6 +33,34 @@
+  commands.append({"argv":argv,"pid":p.pid,"pgid":p.pid,"exit":p.returncode})
+  assert p.returncode in allowed,(argv,p.returncode,b.decode(errors="replace")[-500:])
+  return a.decode()
++def lease_snapshot(path):
++ left();p=Path(path);out={"path":str(p),"exists":os.path.lexists(p)}
++ if not out["exists"]:return out
++ for parent in p.parents:assert parent.is_dir() and not parent.is_symlink()
++ s=p.lstat();assert stat.S_ISREG(s.st_mode) and not stat.S_ISLNK(s.st_mode)
++ assert (s.st_uid,s.st_gid,s.st_nlink)==(501,20,1) and s.st_size<131072
++ fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)
++ try:
++  a=os.fstat(fd);identity=lambda x:(x.st_dev,x.st_ino,x.st_mode,x.st_uid,x.st_gid,x.st_nlink,x.st_size,x.st_mtime_ns)
++  assert identity(a)==identity(s)
++  with os.fdopen(fd,"rb",closefd=False) as f:raw=f.read(131073)
++  assert len(raw)==a.st_size and identity(os.fstat(fd))==identity(a) and identity(p.lstat())==identity(a)
++ finally:os.close(fd)
++ doc=json.loads(raw);assert isinstance(doc,dict)
++ out.update(sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw),device=s.st_dev,inode=s.st_ino,mode=oct(stat.S_IMODE(s.st_mode)),uid=s.st_uid,gid=s.st_gid,nlink=s.st_nlink)
++ out["fields"]={k:doc[k] for k in ("state","exit_code","workspace","sources","derived","packages","pid","child_pid","project","profile","job_key","workspace_lock_key","package_key") if k in doc}
++ return out
++def verify_source(top):
++ src=Path(top["sourcePath"]);mp=src.parent/"inputs/SOURCE-57f8ff69.json"
++ assert digest(mp)==top["sourceManifestSHA256"]
++ manifest=json.loads(mp.read_bytes());assert manifest["sourceSHA"]==top["sourceSHA"] and len(manifest["files"])==710
++ for item in manifest["files"]:
++  left();p=src/item["path"];s=p.lstat()
++  assert stat.S_ISREG(s.st_mode) and not stat.S_ISLNK(s.st_mode) and s.st_size==item["bytes"]
++  assert stat.S_IMODE(s.st_mode)==int(item["mode"][-3:],8) and digest(p)==item["sha256"]
++ assert run(["/usr/bin/git","-C",str(src),"rev-parse","HEAD"]).strip()==top["sourceSHA"]
++ assert not run(["/usr/bin/git","-C",str(src),"status","--porcelain","--untracked-files=no"]).strip()
++ return {"sourceSHA":top["sourceSHA"],"sourceManifestPath":str(mp),"manifestSHA256":top["sourceManifestSHA256"],"files":710,"trackedClean":True}
+ result={"outcome":"REFUSED","controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"startedAt":now(),"sourceSHA":cfg["top"]["sourceSHA"],"readOnlyExceptOwnedEvidence":True,"buildCopySignUnlockCalls":0}
+ try:
+  assert os.getuid()==501 and os.getgid()==20
+@@ -42,9 +70,14 @@
+  total=int(run(["/usr/sbin/sysctl","-n","hw.memsize"]).strip())
+  percent=int(re.search(r"System-wide memory free percentage:\s*(\d+)%",mem).group(1))
+  level=int(pressure.strip().rsplit(":",1)[1]);free=os.statvfs(ev).f_bavail*os.statvfs(ev).f_frsize
+- disk_need=6442450944+536870912+16777216+16777216
+- ram_need=2684354560+536870912+268435456+268435456
+- result["entryResources"]={"freeBytes":free,"diskNeedBytes":disk_need,"RAMCapacityBytes":total,"availableRAMRoundedPercent":percent,"RAMNeedBytes":ram_need,"pressure":level,"peerScope":"Root grant: ordinary.5GiB/.5GiB plus conservatively retained Hanlin typedhelperC .25GiB RAM/16MiB NEW; no heavy release entry known"}
++ ad=cfg["admission"]
++ assert ad["rootAllocationConfirmed"] is True and ad["owner"]=="/root/apple_notes_sync" and ad["rootAdmissionReference"] and ad["currentPeerEvidenceReference"]
++ for key in ("operatingDiskMarginBytes","operatingRAMMarginBytes","peerAdditionalBudgetBytes","peerAdditionalRAMBytes"):assert type(ad[key]) is int and ad[key]>=0
++ assert ad["operatingDiskMarginBytes"]>=4294967296 and ad["operatingRAMMarginBytes"]>=2684354560
++ assert ad["peerAdditionalBudgetBytes"]>=536870912 and ad["peerAdditionalRAMBytes"]>=536870912
++ disk_need=ad["operatingDiskMarginBytes"]+ad["peerAdditionalBudgetBytes"]+16777216
++ ram_need=ad["operatingRAMMarginBytes"]+ad["peerAdditionalRAMBytes"]+268435456
++ result["entryResources"]={"freeBytes":free,"diskNeedBytes":disk_need,"RAMCapacityBytes":total,"availableRAMRoundedPercent":percent,"RAMNeedBytes":ram_need,"pressure":level,"peerScope":ad["currentPeerEvidenceReference"]}
+  assert level<4 and free>=disk_need and total*percent/100>=ram_need,result["entryResources"]
+  live={}
+  for name in ["xcodebuild","swift-frontend","clang","xctest"]:
+@@ -52,27 +85,39 @@
+   if values:live[name]=[int(x) for x in values]
+  assert not live,("Unjoined producer",live)
+  result["producerCensus"]=live
+- lockp=Path("/Users/m1/.local/state/mac-storage/locks/89cc359ad5c3bda068dc0182.workspace.lock")
++ lockp=Path(cfg["step"]["workspaceLockPath"])
+  assert lockp.is_file() and not lockp.is_symlink() and lockp.stat().st_uid==501 and lockp.stat().st_gid==20
+  f=lockp.open("rb");fcntl.flock(f,fcntl.LOCK_SH|fcntl.LOCK_NB);locks.append(f);result["lockPaths"]=[str(lockp)]
+  top=cfg["top"];src=Path(top["sourcePath"]);base=src.parent
+- assert digest(base/"inputs/SOURCE-57f8ff69.json")==top["sourceManifestSHA256"]
+  assert digest(top["sourceStageResultPath"])==top["sourceStageResultSHA256"]
+  assert digest(Path(top["sourceStageResultPath"]).with_name("PHYSICAL-CLOSURE.json"))==top["sourceStageClosureSHA256"]
+- assert run(["/usr/bin/git","-C",str(src),"rev-parse","HEAD"]).strip()==top["sourceSHA"]
+- assert not run(["/usr/bin/git","-C",str(src),"status","--porcelain","--untracked-files=no"]).strip()
++ sr=json.loads(Path(top["sourceStageResultPath"]).read_bytes())
++ sf=json.loads(Path(top["sourceStageResultPath"]).with_name("PHYSICAL-CLOSURE.json").read_bytes())
++ assert sr["outcome"]=="PASS" and sr["sourceSHA"]==top["sourceSHA"] and sf["outcome"]=="FULL_PHYSICAL_RETURN" and sf["resultSHA256"]==top["sourceStageResultSHA256"]
++ source_before=verify_source(top);result["sourceBefore"]=source_before
+  step=cfg["step"];tool=step["managedTool"]
+  assert digest(tool["path"])==tool["sha256"] and digest(tool["implementation"])==tool["implementationSHA256"]
++ donor_before=lease_snapshot(step["donorLeasePath"]);result["donorLeaseBefore"]=donor_before
+  raw=run(step["command"],10);managed=json.loads(raw)
+  assert set(managed)==set(step["expectedManagedKeys"])
+  assert managed["workspace"]==str(src) and managed["profile"]==step["expectedProfile"] and managed["package_key"]==step["expectedPackageKey"] and managed["project"]=="Notebook"
+  assert re.fullmatch("[0-9a-f]{24}",managed["job_key"])
+  assert managed["sources"]=="/Users/m1/caches/managed/sources/"+managed["job_key"]
+  assert managed["derived"]=="/Users/m1/caches/managed/derived/"+managed["job_key"]
++ assert managed["workspace_lock_key"]==Path(step["workspaceLockPath"]).name
++ assert managed["packages"]=="/Users/m1/caches/managed/packages/"+step["expectedPackageKey"]
++ assert managed["job_key"]!="a91c58bffefd76a0164b27c3","Archive plan must not reuse MacQA donor key"
+  save("MANAGED-PLAN.json",managed)
+  result["managedPlanSHA256"]=digest(ev/"MANAGED-PLAN.json");result["managedPlanPath"]=str(ev/"MANAGED-PLAN.json");result["managedPlan"]=managed
+  result["expectedLeasePath"]="/Users/m1/.local/state/mac-storage/leases/"+managed["job_key"]+".json"
++ result["archiveLease"]=lease_snapshot(result["expectedLeasePath"])
+  result["buildLeaseCreatedByThisPhase"]=False
++ result["expectedEffectiveXcodeArgv"]=["/usr/bin/xcodebuild"]+step["archiveArgsAfterSeparator"]+["-derivedDataPath",managed["derived"],"-clonedSourcePackagesDirPath",managed["sources"],"-packageCachePath",managed["packages"]]
++ result["effectiveArgvClassification"]="Derived from observed plan and hash-bound original run_build; no xcodebuild process was dispatched or observed"
++ result["donorRepositoryNames"]=sorted(x.name for x in (Path(step["donorSourcePath"])/"repositories").iterdir())
++ result["donorRepositoryNamesMatchHistoricalExpected"]=result["donorRepositoryNames"]==step["exactDonorRepositoryNames"]
++ result["donorCheckoutNames"]=sorted(x.name for x in (Path(step["donorSourcePath"])/"checkouts").iterdir())
++ result["sharedPackageRoot"]={"path":managed["packages"],"exists":os.path.lexists(managed["packages"]),"repositoriesExists":os.path.lexists(Path(managed["packages"])/"repositories"),"metadataOnlyNoByteCustodyClaim":True}
+  result["newArchiveSourceCacheAbsent"]=not os.path.lexists(managed["sources"]);result["newArchiveDerivedAbsent"]=not os.path.lexists(managed["derived"])
+  rows=[]
+  for item in step["extraExactReadOnlyInputs"]:
+@@ -81,10 +126,16 @@
+    s=p.lstat();row.update(regularFile=stat.S_ISREG(s.st_mode),symlink=stat.S_ISLNK(s.st_mode),uid=s.st_uid,gid=s.st_gid,mode=oct(stat.S_IMODE(s.st_mode)),bytes=s.st_size,device=s.st_dev,inode=s.st_ino,nlink=s.st_nlink)
+    if stat.S_ISREG(s.st_mode) and not stat.S_ISLNK(s.st_mode):row["sha256"]=digest(p)
+   rows.append(row)
++ for row,item in zip(rows,step["extraExactReadOnlyInputs"]):
++  expected=item["expectedMetadata"]
++  assert all(row.get(k)==v for k,v in expected.items()),"Previously qualified signing input metadata changed: "+row["path"]
+  result["signingInputMetadata"]=rows;result["existenceOnly"]=[{"path":x,"exists":os.path.lexists(x)} for x in step["additionalExistenceOnlyPaths"]]
+  missing=[x["path"] for x in rows if not x["exists"] or not x.get("regularFile") or x.get("symlink")]
+  result["missingOrUnusableExistingInputs"]=missing
+  result["outcome"]="READ_ONLY_COMPLETE_WITH_MISSING_INPUTS" if missing else "READ_ONLY_METADATA_PASS"
++ assert lease_snapshot(step["donorLeasePath"])==donor_before,"Donor lease changed during read"
++ assert verify_source(top)==source_before,"Source changed during read"
++ result["sourceUnchanged"]=True;result["donorLeaseUnchanged"]=True
+  result["credentialsOrProfilePayloadPrinted"]=False
+  result["ownPeakRSSBytes"]=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+  assert result["ownPeakRSSBytes"]<=268435456
+--- original/OPERATOR.prepared.py
++++ mac1/OPERATOR.prepared.py
+@@ -3,7 +3,7 @@
+ AD=ROOT_FILL_FRESH_ADMISSION
+ FILES=ROOT_FILL_SMALL_FILES
+ assert os.getuid()==0 and socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-assert AD["rootAllocationConfirmed"] is True and AD["owner"]=="/root/asana_quality_storage" and AD["rootAdmissionReference"]
++assert AD["rootAllocationConfirmed"] is True and AD["owner"]=="/root/apple_notes_sync" and AD["rootAdmissionReference"]
+ now=datetime.datetime.now(datetime.timezone.utc)
+ assert now<=datetime.datetime.fromisoformat(AD["startByUTC"])
+ end=datetime.datetime.fromisoformat(AD["absoluteDeadlineUTC"]).timestamp();assert 20<end-time.time()<=60
+@@ -23,7 +23,7 @@
+ for n,b in raw.items():
+  with (ev/n).open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
+  os.chown(ev/n,501,20)
+-cfg={"top":{k:plan[k] for k in ["historicalReleaseSourceSHA","consumerSourceSHA","historicalPreflightReference"]},"step":{k:plan[k] for k in ["extraExactReadOnlyInputs","additionalExistenceOnlyPaths"]},"admission":AD}
++cfg={"top":plan["top"],"step":plan["step"],"admission":AD}
+ def put(n,j):
+  b=(json.dumps(j,indent=2)+"\n").encode()
+  with (ev/n).open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())
+--- original/PHYSICAL.prepared.py
++++ mac1/PHYSICAL.prepared.py
+@@ -1,8 +1,8 @@
+ from pathlib import Path
+-import os,socket,json,hashlib,datetime,time,subprocess
++import os,socket,json,hashlib,datetime,time,subprocess,fcntl
+ REQ=ROOT_FILL_EXACT_TERMINAL_RECEIPTS
+ assert os.getuid()==0 and socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-ev=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/signing-inputs-read-01")
++ev=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/archive-profile-mac1-read-01")
+ def read(n,expected):
+  p=ev/n;assert p.is_file() and not p.is_symlink()
+  b=p.read_bytes();assert len(b)<1048576 and hashlib.sha256(b).hexdigest()==expected
+@@ -15,6 +15,7 @@
+ pids={entry["controllerPID"],entry["workerPID"],r["controllerPID"]}
+ pgs={entry["controllerPGID"],entry["workerPGID"],r["controllerPGID"]}
+ for x in r["groups"]:pids.add(x["pid"]);pgs.add(x["pgid"])
++assert r.get("lockPaths",[]) in ([],['/Users/m1/.local/state/mac-storage/locks/bba6792006962f1e03fb4d80.workspace.lock'])
+ samples=[]
+ for i in range(2):
+  remaining=end-time.time();assert remaining>1
+@@ -23,7 +24,14 @@
+  for line in cp.stdout.splitlines():
+   f=line.split(None,3)
+   if len(f)==4 and (int(f[0]) in pids or int(f[2]) in pgs):rows.append(line.strip())
+- samples.append({"atUTC":datetime.datetime.now(datetime.timezone.utc).isoformat(),"knownPIDAndPGRows":rows})
++ lock_rows=[]
++ for name in r.get("lockPaths",[]):
++  path=Path(name);assert path.is_file() and not path.is_symlink() and path.stat().st_uid==501
++  with path.open("rb") as f:
++   fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
++   lock_rows.append({"path":name,"free":True})
++   fcntl.flock(f,fcntl.LOCK_UN)
++ samples.append({"atUTC":datetime.datetime.now(datetime.timezone.utc).isoformat(),"knownPIDAndPGRows":rows,"locks":lock_rows})
+  if i==0:time.sleep(1)
+ full=all(not s["knownPIDAndPGRows"] for s in samples)
+ out={"outcome":"FULL_PHYSICAL_RETURN" if full else "OWNED_SCOPE_NOT_PROVEN_CLOSED","atUTC":datetime.datetime.now(datetime.timezone.utc).isoformat(),"resultSHA256":REQ["resultSHA256"],"wrapperSHA256":REQ["wrapperSHA256"],"observations":samples,"knownPIDs":sorted(pids),"knownPGIDs":sorted(pgs),"providerNaturalExit":REQ["providerNaturalExit"],"providerFinishedAt":REQ["providerFinishedAt"],"withinOriginalWholeDeadline":time.time()<=end,"profilePayloadPrinted":False,"noSignalsOrExistingFileWrites":True,"freeBytes":os.statvfs(ev).f_bavail*os.statvfs(ev).f_frsize}

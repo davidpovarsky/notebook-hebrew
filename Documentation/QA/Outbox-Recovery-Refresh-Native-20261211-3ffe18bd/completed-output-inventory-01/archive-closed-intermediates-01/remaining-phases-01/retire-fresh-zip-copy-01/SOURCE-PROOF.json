@@ -1,0 +1,77 @@
+{
+  "actualC846PreservationWorker": {
+    "path": "originals/actual87a18-RETIREMENT-CONTROL.py",
+    "sha256": "87a18ae463f037bc028d7cccbe2d96b02f1c274099cf8e7d25e0138d42695aab"
+  },
+  "actualStageFileBytes": 48586,
+  "anyDeletion": false,
+  "anyMacCall": false,
+  "currentAllocatedBytes": null,
+  "currentFinishedLeaseBinding": {
+    "allExecutableBytesUnchanged": true,
+    "baselinePublication": "c0d29d91f1f0d7f340cb1854f7b5131ff18d623c",
+    "forwardSHA256": "1474df31d9c1eb49e5eff3335a297a8e865566cc9279860fa1690c6ed59fd2b0",
+    "inverseSHA256": "615ceebc9753c74df758835e209268cb75a7940b50974b71a9c418c00d8df79c",
+    "proofPath": "native2-finished-lease-binding-01/BINDING-PROOF.json",
+    "proofSHA256": "02f9d2ea54ea354cd66728585da8abcea5aa8524967fedf9e0b5ebb4980d08df"
+  },
+  "dispatcherSHA256": "6d71222fe17d540aeed594aa13bdfe03b073e374139bb1ee242f5decf6ffc4af",
+  "entrySHA256": "4483764205c0ba8a2c73f3a8432bd03632cf9ceae26d18bb6127d76bcd499d98",
+  "exactC846Functions": [
+    "lease_snapshot",
+    "verify_source",
+    "verify_pins",
+    "protected_snapshot"
+  ],
+  "exactLeafFunctions": [
+    "now",
+    "left",
+    "require_time",
+    "sha_bytes",
+    "sha_file",
+    "metadata",
+    "same_file",
+    "run",
+    "resources",
+    "producer_census",
+    "write_json",
+    "checkpoint",
+    "unlink_exact",
+    "bound_receipt"
+  ],
+  "forwardSHA256": "9c31db1baebc8ccf57371da2ed6519e94385fa068d84b2886462cf3892b88ab7",
+  "inverseSHA256": "0414527c0c4257d323805c65e3a8d86f44c241fa09c6117da14b943caa772749",
+  "newExactRuntimeGrantRequired": true,
+  "onlyC846PreservationFunctionDelta": "--- original87a/verify_preserved\n+++ new/verify_preserved\n@@ -1,7 +1,7 @@\n def verify_preserved(require_out=True):\n  for path,expected in ad['inputReceipts'].items():assert sha(path)==expected,path\n  source=verify_source();pins=verify_pins()\n- assert lease_snapshot()==ad['leaseEvidence'],'Finished source/cache leases changed'\n+ assert lease_snapshot()==CFG['expectedFinishedMatchingLeases'],'Current finished source/cache leases changed'\n  baseline=json.loads((EV/'PRESERVED-DERIVED-OUTSIDE-INTERMEDIATES.json').read_text())\n  assert baseline['root']==str(D) and len(baseline['files'])==7627\n  assert protected_snapshot()==baseline['files'],'Local Products/source/checkouts/repositories changed'\n",
+  "originalConditionalLeafWorker": {
+    "path": "originals/reviewed9d096-retire_ef97_objects.py",
+    "sha256": "9d096cc7842f12bf7b4d68335778f3d318a19c6f47731514da9309d5472e14d1"
+  },
+  "originalControls": {
+    "originals/current472-ENTRY.py": "c4e8a0d3e10ce22626256e790d47493cf0dc9d636a84ab726117eaeb10d47bc3",
+    "originals/current472-PHYSICAL.py": "aead9d83f74f0d06fe54153c9093731a18a515677c1398e5630c5f636b94bb1d",
+    "originals/current472-RUN.py": "90ffd0ff04f30b32970b9f289d4304b173fd4bdda8cedafc7e791581b94ee29c"
+  },
+  "originalPACKPeerJoinAccepted": false,
+  "physicalSHA256": "3098603ea62d99efea8e2e8dc87c1104bdb3aa99346ba8849b8158d0f66932be",
+  "planSHA256": "d485573cd80d27ab9cf06e91e7aef81023464aa6c20d9089ce1bcb8889e42408",
+  "priorRetirementRetainedBothZIPs": true,
+  "productTestsExecuted": false,
+  "reclaimBytes": null,
+  "schema": "NotebookC846FreshZipCopySourceProof.v1",
+  "selection": {
+    "archiveBytes": 92603273,
+    "archiveSHA256": "269da358af36c0e1ef10ebba65887b4c327e374e563b8ec0f8247f447ab6d419",
+    "directoryRemovalAuthorized": false,
+    "fileCount": 1,
+    "historicalAllocatedBytes": null,
+    "originalLocalCopyPreserved": true,
+    "paths": [
+      "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/archive-closed-intermediates-01/transfer-only-01/FreshArchiveRestore/C846-INTERMEDIATES.zip"
+    ]
+  },
+  "sourceCompatibilitySHA256": "e1710c25ef898f5f9604e3df83aa72c470cf540239606ab9942dea991f92fbfe",
+  "status": "SOURCE_ONLY_NOT_ADMITTED_NOT_RUN",
+  "successorFit": null,
+  "workerSHA256": "a8bcf4e0fa841fa5172224a170a420e807b3777fd55dcc33a7389a6e3991cf7a"
+}

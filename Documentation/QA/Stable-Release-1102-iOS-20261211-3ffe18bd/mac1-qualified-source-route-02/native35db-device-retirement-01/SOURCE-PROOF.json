@@ -1,0 +1,346 @@
+{
+  "actualFinishedLeaseGCPPath": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/native-persisted-dispatch-02/actual-native-01/native/LEASE-0721.finished.json",
+  "actualFinishedLeaseSHA256": "f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8",
+  "adaptationExplicit": true,
+  "closureContract": "Known ENTRY reaches persisted independent physical even without worker stdout. Durable WORKER-ENTRY/all START records supplement terminal inventory. Missing terminal worker inventory remains HANDOFF. Physical/provider natural terminal both required.",
+  "deviceLifecyclePredicatesMatchActual": true,
+  "diffs": [
+    {
+      "bytes": 27069,
+      "file": "WORKER.diff",
+      "sha256": "7f5efc396199e207c2d5fb17a8ba2f952b588e9bd793765b6a8a6d9207e3ac80"
+    },
+    {
+      "bytes": 27069,
+      "file": "WORKER.inverse.diff",
+      "sha256": "bb228b14fd4bc79fe49e74ba005d99820f101ff9cc6e812059efb5703a8fca54"
+    },
+    {
+      "bytes": 6646,
+      "file": "ENTRY.diff",
+      "sha256": "328042365623012c69084daaa16eaa469673537f710dd2f8c4f6bd18ba235da7"
+    },
+    {
+      "bytes": 6646,
+      "file": "ENTRY.inverse.diff",
+      "sha256": "99627171d47c60daa7fe6bc1639d211c47fb70c02637f1abbe5a374adfe3bb2d"
+    },
+    {
+      "bytes": 17420,
+      "file": "PHYSICAL.diff",
+      "sha256": "1ea3b881d6bde777bedb08ebcf1337723cf2be601f7e6248fe53bf19b6c6e982"
+    },
+    {
+      "bytes": 17322,
+      "file": "PHYSICAL.inverse.diff",
+      "sha256": "e39406386a2f96463af5ad8bdcd94f83a2c751e00ecdff364143f9f4337fe3d2"
+    },
+    {
+      "bytes": 10455,
+      "file": "PERSISTED-CALLER.diff",
+      "sha256": "aa2315940dc45710dc9845c8e1c9e3e743637cb770bb010b4d38b6147c7d5cb7"
+    },
+    {
+      "bytes": 10455,
+      "file": "PERSISTED-CALLER.inverse.diff",
+      "sha256": "053ccc32bbfbb53e310785e87f9a46a3ceebb17abd0bde57fdb046a31725d34d"
+    }
+  ],
+  "files": {
+    "ADMISSION.prepared.json": {
+      "bytes": 1309,
+      "sha256": "ab6621b3626247fb8439d072a023d093f1f8ed71fe86da73c97aadd8bbc32c6e"
+    },
+    "ENTRY-ENVELOPE.prepared.py": {
+      "bytes": 8233,
+      "sha256": "96124e78382518a0ab686268e485283096eb47ee0492237db05cb88c8df391a1"
+    },
+    "INPUTS.json": {
+      "bytes": 1074,
+      "sha256": "71907035e3634ddff1ec5f875aaad01f4835ac0838a6ca43541c925c0347aec1"
+    },
+    "PHYSICAL.prepared.py": {
+      "bytes": 10352,
+      "sha256": "3188d4081970cc6dc0543852efd97162fc0bc84d317d37e0b8569589d9b1bf10"
+    },
+    "PLAN.prepared.json": {
+      "bytes": 13927,
+      "sha256": "4e867d2e072d1490a94b15f32cdeda05acf8a669c4b6758bddf946fa88b36c49"
+    },
+    "RUN-COMPLETED-DEVICE.prepared.py": {
+      "bytes": 11465,
+      "sha256": "197aef36758c2ae49636ecaa5604279dcee800c7e73662c0b369a2ad291fa961"
+    },
+    "finite_observer.py": {
+      "bytes": 8311,
+      "sha256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+    },
+    "retire_exact_completed_device.py": {
+      "bytes": 19750,
+      "sha256": "3a73b34f197ef278211b2e1f4defcad6dfee13adb25eb10ad5ad6db33875cab4"
+    },
+    "small_phase_launcher.py": {
+      "bytes": 2028,
+      "sha256": "5d0c0e480c1645118b7a44b13e30d71984aeddd46976d8aa07c5aebe2ccb1d41"
+    }
+  },
+  "literalConsumedFieldsVerified": {
+    "ENTRY-ENVELOPE.prepared.py": {
+      "AUTH": [
+        "authenticatedReturnedScopes",
+        "authorizeArchive",
+        "authorizeExactCompletedDevice",
+        "authorizeRetirement",
+        "authorizedByRoot",
+        "currentConsumerEvidence",
+        "currentPeerEvidence",
+        "hardDeadlineUTC",
+        "joinedProducerPIDs",
+        "knownForeignScopes",
+        "owner",
+        "peerAdditionalBudgetBytes",
+        "peerAdditionalRAMBytes",
+        "planSHA256",
+        "rootAdmissionReference",
+        "rootAllocationConfirmed",
+        "rootConfirmsNoCurrent0721Writer",
+        "rootConfirmsNoLaterDeviceConsumer",
+        "sourceSHA",
+        "startByUTC"
+      ],
+      "P": [
+        "closureReserveSeconds",
+        "controllerFile",
+        "controllerSHA256",
+        "currentPins",
+        "helperSHA256",
+        "hostname",
+        "immutableReceipts",
+        "inputsBytes",
+        "inputsSHA256",
+        "launcherSHA256",
+        "newDiskForecastBytes",
+        "observerSHA256",
+        "operatingMarginBytes",
+        "operatingRAMBytes",
+        "ownRAMForecastBytes",
+        "owner",
+        "phase",
+        "root",
+        "scratch",
+        "sourcePath",
+        "sourceSHA",
+        "wallSeconds"
+      ]
+    },
+    "PHYSICAL.prepared.py": {
+      "A": [
+        "absoluteDeadlineUTC",
+        "authorizeExactCompletedDevice",
+        "planSHA256"
+      ],
+      "ACTUAL": [
+        "launcherChildPGID",
+        "launcherChildPID",
+        "physicalTemplateSHA256",
+        "providerNaturalTerminal",
+        "resultSHA256",
+        "workerResultRaw"
+      ],
+      "P": [
+        "closureSHA256",
+        "devicePath",
+        "finishedLease",
+        "immutableReceipts",
+        "locks",
+        "newDiskForecastBytes",
+        "ownRAMForecastBytes",
+        "owner",
+        "passSHA256",
+        "physicalSHA256",
+        "udid"
+      ]
+    },
+    "RUN-COMPLETED-DEVICE.prepared.py": {
+      "A": [
+        "authorizeExactCompletedDevice",
+        "authorizeRetirement",
+        "authorizedByRoot",
+        "gcpPeerAdditionalBudgetBytes",
+        "hardDeadlineUTC",
+        "owner",
+        "planSHA256",
+        "rootAdmissionReference",
+        "startByUTC"
+      ],
+      "P": [
+        "controllerFile",
+        "entrySHA256",
+        "owner",
+        "physicalReceiptPath",
+        "physicalSHA256"
+      ]
+    },
+    "retire_exact_completed_device.py": {
+      "A": [
+        "absoluteDeadlineUTC",
+        "authorizeExactCompletedDevice",
+        "authorizeRetirement",
+        "authorizedByRoot",
+        "currentConsumerEvidence",
+        "currentPeerEvidence",
+        "joinedProducerPIDs",
+        "peerAdditionalBudgetBytes",
+        "peerAdditionalRAMBytes",
+        "planSHA256",
+        "rootAdmissionReference",
+        "rootConfirmsNoCurrent0721Writer",
+        "rootConfirmsNoLaterDeviceConsumer"
+      ],
+      "P": [
+        "closureReserveSeconds",
+        "closureSHA256",
+        "currentPins",
+        "descriptor",
+        "deviceLogCopyMaximumBytes",
+        "deviceLogPath",
+        "devicePath",
+        "evidenceRoot",
+        "finishedLease",
+        "lockPaths",
+        "locks",
+        "nativeReceipts",
+        "newDiskForecastBytes",
+        "operatingMarginBytes",
+        "operatingRAMBytes",
+        "originalEvidence",
+        "ownRAMForecastBytes",
+        "owner",
+        "passSHA256",
+        "productManifest",
+        "productRoots",
+        "protectedExactFiles",
+        "protectedTopRoots",
+        "sourceManifestPath",
+        "sourceManifestSHA256",
+        "sourcePath",
+        "toolSource",
+        "udid"
+      ]
+    },
+    "small_phase_launcher.py": {
+      "admission": [
+        "absoluteDeadlineUTC",
+        "planSHA256",
+        "rootAllocationConfirmed"
+      ],
+      "plan": [
+        "controllerFile",
+        "controllerSHA256",
+        "observerSHA256"
+      ]
+    }
+  },
+  "nativeReceiptsRehashed": [
+    {
+      "bytes": 22226,
+      "gcpPath": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/native-persisted-dispatch-02/actual-native-01/native/RESULT.json",
+      "name": "RESULT.json",
+      "sha256": "1f9961ad53684231dcac5e7380aa38c9bc3f31afc6adc020b5881361e225fdda"
+    },
+    {
+      "bytes": 17630,
+      "gcpPath": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/native-persisted-dispatch-02/actual-native-01/native/PHYSICAL-CLOSURE.json",
+      "name": "PHYSICAL-CLOSURE.json",
+      "sha256": "66cec883b68735e3f8e9ce284ac7497d40556cea69f6c29449eda54d19f8f332"
+    },
+    {
+      "bytes": 2695,
+      "gcpPath": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/native-persisted-dispatch-02/actual-native-01/native/ADMISSION.json",
+      "name": "ADMISSION.json",
+      "sha256": "fc26e1b1b772e912464bf38d9ace9ae9e2c0b9a2a642659fa866647d91149d8b"
+    },
+    {
+      "bytes": 290,
+      "gcpPath": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/native-persisted-dispatch-02/actual-native-01/native/DEVICE-CREATE-DISPATCH.json",
+      "name": "DEVICE-CREATE-DISPATCH.json",
+      "sha256": "61d36f564c5a4070b5d0008a0f2bd07f42f8923019d39bf18c5fd4955bdf53b3"
+    },
+    {
+      "bytes": 363,
+      "gcpPath": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/native-persisted-dispatch-02/actual-native-01/native/DEVICE-OWNERSHIP.json",
+      "name": "DEVICE-OWNERSHIP.json",
+      "sha256": "d1e250ae18781e4a43cff2e085cb6b402762b072ce9a900b26e30f186d341278"
+    },
+    {
+      "bytes": 170,
+      "gcpPath": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/native-persisted-dispatch-02/actual-native-01/native/DEVICE-SHUTDOWN.json",
+      "name": "DEVICE-SHUTDOWN.json",
+      "sha256": "403ae6e1d81f72afc331097400d7dfbeef0ddd9225c77a81504f60a5605e8f44"
+    },
+    {
+      "bytes": 1159,
+      "gcpPath": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/native-persisted-dispatch-02/actual-native-01/native/OWNERSHIP.json",
+      "name": "OWNERSHIP.json",
+      "sha256": "3d4473830acb7af345daf0c2a9795096466399d4b6e4c4b9510c1f8953dc1e07"
+    },
+    {
+      "bytes": 4173,
+      "gcpPath": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/native-persisted-dispatch-02/actual-native-01/native/PREFLIGHT.json",
+      "name": "PREFLIGHT.json",
+      "sha256": "c899f6db6171b2432b64d2f7600b5e0c6b678a53f7c0246addd5c3c12f087c20"
+    },
+    {
+      "bytes": 509,
+      "gcpPath": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/native-persisted-dispatch-02/actual-native-01/native/POST-NATIVE-PINS.json",
+      "name": "PRE-NATIVE-PINS.json",
+      "sha256": "2287d0243cf6fdd1ac27c8f30a737436b4a94ccc76c2500c18bb4865740aa84e"
+    },
+    {
+      "bytes": 509,
+      "gcpPath": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/native-persisted-dispatch-02/actual-native-01/native/POST-NATIVE-PINS.json",
+      "name": "POST-NATIVE-PINS.json",
+      "sha256": "2287d0243cf6fdd1ac27c8f30a737436b4a94ccc76c2500c18bb4865740aa84e"
+    },
+    {
+      "bytes": 1582,
+      "gcpPath": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/native-persisted-dispatch-02/actual-native-01/native/TEST-RUN.json",
+      "name": "TEST-RUN.json",
+      "sha256": "50e78c3ee6aebd1e7d3c3e229ce1f2b14e11bc2ceccbf90bb99a6238cb8acf31"
+    },
+    {
+      "bytes": 1020,
+      "gcpPath": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/native-persisted-dispatch-02/actual-native-01/native/TEST-SUMMARY.json",
+      "name": "TEST-SUMMARY.json",
+      "sha256": "aeaf6ced3b5b7281fa6513a0005436526298611801106a6dabea176ad9ec082b"
+    },
+    {
+      "bytes": 3724,
+      "gcpPath": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/native-persisted-dispatch-02/actual-native-01/native/test.log",
+      "name": "test.log",
+      "sha256": "b4a49b02010df4f64fa1e263179bcd0fbc47251de7f3d0edcaa139e74b0e744c"
+    }
+  ],
+  "noMacCallTestsOrDeletionBySourceVerification": true,
+  "originalCoreFunctionsByteExact": [
+    "successful",
+    "inventory",
+    "resources"
+  ],
+  "originalDeviceWorker": "26c2acee66cc8780f3a83bf87593b1b76e6e4985cc1f9416f45ffe6d93b69ba4",
+  "originalDispatch": "89930d5c2eea65bbb54e9beeb0a240b506f71d7b04869bb7457568909427c391",
+  "originalLauncherObserverByteExact": true,
+  "originalPersistedHelpersByteExact": [
+    "budget",
+    "invoke",
+    "left",
+    "persist",
+    "sshargv"
+  ],
+  "preparedAdmissionAllAuthorityFalse": true,
+  "priorSimctlSizeNotReclaimProof": true,
+  "protectedEvidenceContract": "Complete actual native evidence/xcresult, both260Products, source710/four pins, descriptor, LinkFileLists, ProfileData/Logs and f645 remain. Current logs must exist, have no holders twice and be preserved outside the deletion root before the one delete.",
+  "schema": "NotebookExactCompletedDeviceSourceProof.v1",
+  "singleExactUUID": "35DB48BE-186C-4889-A87E-44A3B8519E8B",
+  "status": "SOURCE_ONLY_NOT_ADMITTED_NOT_RUN"
+}

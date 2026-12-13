@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "at": "2026-12-12T04:32:08.790205+00:00",
+  "status": "ACTUAL_TWO_REVERSIBLE_WORKING_COPY_EXCLUSIONS",
+  "frozenProductSource": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "operations": [
+    {
+      "worktree": "notebook-ios-qa-recovery-3ffe18bd",
+      "HEAD": "21031c3f6ef877674a305d7271abcd6521f70281",
+      "scope": "Documentation/QA",
+      "trackedBefore": 1206,
+      "absent": 1182,
+      "trackedRetainedByteExact": 24,
+      "originalAbsentAllocatedBytes": 32956416,
+      "firstFailure": "851a no mutation: Git executable bit must not be confused with fullfilepermissions",
+      "secondFailure": "1cdab sparse applied once then incorrect whole-directory-absence assertion; reconciled without retry"
+    },
+    {
+      "worktree": "notebook-sync-release-3ffe18bd",
+      "HEAD": "d43a2cb19e1017aae58e6bbdcbc12052212bc49a",
+      "scope": "Documentation/QA/Notebook-Apple-Native-Recovery-20261211",
+      "verifiedTracked": 3218,
+      "absent": 3218,
+      "originalAbsentUniqueAllocatedBytes": 58302464,
+      "exactDuplicateStillRetained": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-Apple-Native-Recovery-20261211"
+    }
+  ],
+  "GitObjectsAndRemoteCommitsPreserved": true,
+  "liveSourceReleaseControlsUserLedgerUnaffected": true,
+  "neverRepeatUnknownAppleNotesWrites": true,
+  "notMutated": [
+    "notebook-ios-test-platforms-3ffe18bd",
+    "notebook-native-soak-3ffe18bd/Design",
+    "notebook-webarchive-carrier-3ffe18bd/Design"
+  ],
+  "DesignCandidateRejected": "90MB logical images had28-40links; only221184B combinedtrueunique, no sparse change performed",
+  "restore": "Use each receipt prior sparse pattern; retain Design exclusions, verify Gitblobs and restore actual modesuidgidmtime. Newinode/ctime expected. No sparse-checkout disable on lowdisk.",
+  "files": [
+    {
+      "path": "GCP-notebook-ios-qa-recovery-3ffe18bd-QA-RESTORE-METADATA-01.json",
+      "bytes": 357754,
+      "sha256": "8c0e6867aec8030b8ff99006575da30efeb8367b456e3c8ef152e215f6f0cdc7"
+    },
+    {
+      "path": "GCP-CLOSED-QA-SPARSE-RECONCILIATION-01.json",
+      "bytes": 9350,
+      "sha256": "8bcef892bdfa21965fd2711a822e17bc681c344406236766cedd8025d938d696"
+    },
+    {
+      "path": "GCP-ROOT-APPLE-QA-SPARSE-RESTORE-01.json",
+      "bytes": 1912110,
+      "sha256": "b25e06377791f3c7bd0458696a01eed097ba9f5fb3dc78bc271b3f1706f673ad"
+    },
+    {
+      "path": "GCP-ROOT-APPLE-QA-SPARSE-RESULT-01.json",
+      "bytes": 637,
+      "sha256": "6c2f3554f4a30b0378295d0716d94a97888bc50ed815857d5e09b7c0ef9c012e"
+    }
+  ],
+  "freeAfterSecondOperation": 191717376,
+  "capacityAttribution": "Only exactabsentallocatedset attributed toscope; totalvolumechangeincludespeers"
+}

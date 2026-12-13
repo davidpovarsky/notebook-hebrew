@@ -1,0 +1,29 @@
+{
+  "atUTC": "2026-12-11T20:00:50.155940+00:00",
+  "PID": 94119,
+  "PGID": 94118,
+  "childPID": 94120,
+  "childPGID": 94120,
+  "argv": [
+    "/bin/launchctl",
+    "asuser",
+    "501",
+    "/usr/bin/sudo",
+    "-n",
+    "-u",
+    "m1",
+    "/usr/bin/osascript",
+    "-l",
+    "JavaScript",
+    "-e",
+    "ObjC.import('AppKit');var x=$.NSRunningApplication.runningApplicationWithProcessIdentifier(92661);if(!x||ObjC.unwrap(x.bundleIdentifier)!==\"com.davidpovarsky.NotebookHebrew.QA.d2f85ca0\"||ObjC.unwrap(x.bundleURL.path)!==\"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app\")throw Error('Own exact path or PID changed');JSON.stringify({pid:92661,path:\"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app\",normalTerminateRequested:Boolean(x.terminate)});"
+  ],
+  "exitCode": 0,
+  "stdout": "{\"pid\":92661,\"path\":\"/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app\",\"normalTerminateRequested\":true}\n",
+  "stderr": "",
+  "intent": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/OPERATOR-STOP-NO-INPUT.json",
+    "sha256": "be7f7cefbe6260ea39bb501f611b16f2d78d07b068389ba586d34e7158c1c1dc",
+    "bytes": 357
+  }
+}

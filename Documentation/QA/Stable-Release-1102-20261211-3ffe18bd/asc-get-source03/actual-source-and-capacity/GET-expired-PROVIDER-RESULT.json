@@ -1,0 +1,24 @@
+{
+  "id": "job_18e12a38c249",
+  "type": "job_result",
+  "source": "script_run@host_d9371d7904a92eba",
+  "severity": "warning",
+  "tool": "script_run",
+  "host": "host_d9371d7904a92eba",
+  "status": "failed",
+  "exit_code": 1,
+  "created_at": 1797014775.583615,
+  "started_at": "2026-12-11T18:46:15.614635+00:00",
+  "finished_at": "2026-12-11T18:46:15.875801+00:00",
+  "duration_s": 0.26,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 120,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a8f89007ebf54c97a60a87887a37e720/notebook-original-get1102-source03-entry.py\", line 4, in <module>\n    assert now<datetime.datetime.fromisoformat(\"2026-12-11T18:46:00+00:00\"),\"Root start-by expired before entry\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Root start-by expired before entry"
+}

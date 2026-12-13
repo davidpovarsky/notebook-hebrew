@@ -1,0 +1,325 @@
+--- original/PLAN.archive.prepared.json
++++ source-binding-01/PLAN.archive.prepared.json
+@@ -4,20 +4,20 @@
+   "automaticSuccessor": false,
+   "cacheFilesSHA256": null,
+   "cachePlan": null,
+-  "cacheStageReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/ios-cache-source-stage-01/RESULT.json",
++  "cacheStageReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/ios-cache-source-stage-mac1-01/RESULT.json",
+   "cacheStageReceiptSHA256": null,
+   "closureReserveSeconds": 180,
+   "command": [
+     "/Users/m1/.local/bin/mac-storage",
+     "build",
+     "--workspace",
+-    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source",
++    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+     "--project",
+     "Notebook",
+     "--profile",
+     "ios-appstore-release-2026121102-3ffe18bd",
+     "--dependency-file",
+-    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
++    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+     "--need-gib",
+     "5",
+     "--margin-gib",
+@@ -26,7 +26,7 @@
+     "-quiet",
+     "-hideShellScriptEnvironment",
+     "-project",
+-    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Notebook.xcodeproj",
++    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Notebook.xcodeproj",
+     "-scheme",
+     "Notebook",
+     "-configuration",
+@@ -41,7 +41,7 @@
+     "-jobs",
+     "2",
+     "-resultBundlePath",
+-    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-01/result.xcresult",
++    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac1-01/result.xcresult",
+     "-showBuildTimingSummary",
+     "CODE_SIGNING_ALLOWED=NO",
+     "CODE_SIGNING_REQUIRED=NO",
+@@ -61,7 +61,7 @@
+     "GIT_TERMINAL_PROMPT": "0",
+     "PYTHONDONTWRITEBYTECODE": "1"
+   },
+-  "evidencePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-01",
++  "evidencePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac1-01",
+   "export": false,
+   "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "managedLeasePath": null,
+@@ -69,13 +69,13 @@
+     "/Users/m1/.local/bin/mac-storage",
+     "plan",
+     "--workspace",
+-    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source",
++    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+     "--project",
+     "Notebook",
+     "--profile",
+     "ios-appstore-release-2026121102-3ffe18bd",
+     "--dependency-file",
+-    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
++    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+   ],
+   "managedTool": {
+     "implementation": "/Users/m1/.local/share/mac-storage/mac_storage.py",
+@@ -118,16 +118,16 @@
+     }
+   ],
+   "predecessorBindingAuthority": "Root pre-grant source/cache and duplicate-build coordination; the unchanged original controller enforces source710, cache-stage schema, cache manifest and managed keys. Mac/native acceptance belongs to publication qualification, not a newly invented unsigned-Archive gate.",
+-  "preparedRecipePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/control-ios-release-01/UNSIGNED-ARCHIVE.actual.json",
++  "preparedRecipePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/control-ios-release-mac1-01/UNSIGNED-ARCHIVE.actual.json",
+   "preparedRecipeSHA256": null,
+   "registeredActionsAuditSHA256": "4bc6de514ccf4c0bb856c2808c96c3cf2d03151b591a8498222d368a1d71f84a",
+   "requiredPredecessors": {
+     "GETClosureSHA256": null,
+-    "sourceStageClosurePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/evidence/source-stage-01/PHYSICAL-CLOSURE.json",
+-    "sourceStageClosureSHA256": null,
+-    "sourceStageResultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/evidence/source-stage-01/RESULT.json",
+-    "sourceStageResultSHA256": null,
+-    "unusedBuildGETPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/evidence/asc-get-01/stdout.json",
++    "sourceStageClosurePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/PHYSICAL-CLOSURE.json",
++    "sourceStageClosureSHA256": "af151a019b66a7d8e67e736db5c49204f26554173a5eb9a0d854ae821d17c628",
++    "sourceStageResultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/RESULT.json",
++    "sourceStageResultSHA256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a",
++    "unusedBuildGETPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/evidence/asc-get-mac1-release-01/stdout.json",
+     "unusedBuildGETSHA256": null
+   },
+   "schema": "NotebookUnsignedArchiveExecution.v1",
+@@ -161,7 +161,7 @@
+   "signing": false,
+   "sourceManifestPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/inputs/SOURCE-57f8ff69.json",
+   "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+-  "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source",
++  "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "stageRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd",
+   "state": "PREPARED_UNBOUND_NOT_ADMITTED_NOT_RUN",
+--- original/UNSIGNED-ARCHIVE.prepared.json
++++ source-binding-01/UNSIGNED-ARCHIVE.prepared.json
+@@ -21,7 +21,7 @@
+       "manifestPath",
+       "manifestSHA256"
+     ],
+-    "source": null,
++    "source": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3",
+     "unchangedSharedPackageKey": "7395facf8adaf75d2e6598e8"
+   },
+   "cacheFilesSHA256": null,
+@@ -32,13 +32,13 @@
+     "/Users/m1/.local/bin/mac-storage",
+     "build",
+     "--workspace",
+-    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source",
++    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+     "--project",
+     "Notebook",
+     "--profile",
+     "ios-appstore-release-2026121102-3ffe18bd",
+     "--dependency-file",
+-    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
++    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+     "--need-gib",
+     "5",
+     "--margin-gib",
+@@ -47,7 +47,7 @@
+     "-quiet",
+     "-hideShellScriptEnvironment",
+     "-project",
+-    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Notebook.xcodeproj",
++    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Notebook.xcodeproj",
+     "-scheme",
+     "Notebook",
+     "-configuration",
+@@ -62,7 +62,7 @@
+     "-jobs",
+     "2",
+     "-resultBundlePath",
+-    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-01/result.xcresult",
++    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac1-01/result.xcresult",
+     "-showBuildTimingSummary",
+     "CODE_SIGNING_ALLOWED=NO",
+     "CODE_SIGNING_REQUIRED=NO",
+@@ -157,9 +157,9 @@
+     }
+   ],
+   "signing": false,
+-  "sourceCustodyReceiptSHA256": null,
++  "sourceCustodyReceiptSHA256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a",
+   "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+-  "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source",
++  "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "state": "PREPARED_UNBOUND_NOT_ADMITTED_NOT_RUN",
+   "testsOrArchiveDispatchesByPreparation": 0,
+--- original/PLAN.sign-export.prepared.json
++++ source-binding-01/PLAN.sign-export.prepared.json
+@@ -1,6 +1,6 @@
+ {
+   "activeSeconds": 900,
+-  "archiveManifestPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-01/ARCHIVE-FILES.json",
++  "archiveManifestPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac1-01/ARCHIVE-FILES.json",
+   "archiveManifestSHA256": null,
+   "automaticSuccessor": false,
+   "bundleIDs": [
+@@ -14,7 +14,7 @@
+   "closureReserveSeconds": 180,
+   "controllerFile": "post_archive_execution.py",
+   "controllerSHA256": "1571e65bb418ae8811acd0af9d831d36c8231e872af402fa554a9b6e14e89ce2",
+-  "evidencePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/sign-export-01",
++  "evidencePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/sign-export-mac1-01",
+   "exportPath": "/Users/m1/builds/notebook-hebrew-release-20261127/export/57f8ff693807",
+   "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "newDiskForecastBytes": 2147483648,
+@@ -28,7 +28,7 @@
+   "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+   "operatingDiskMarginBytes": 4294967296,
+   "operatingRAMMarginBytes": 2147483648,
+-  "originalArchiveController": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/control-ios-release-01/archive_execution.py",
++  "originalArchiveController": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/control-ios-release-mac1-01/archive_execution.py",
+   "originalArchiveControllerSHA256": "018ceea08e63a390585bb77a88fb8ca85292274d6748169cd7846ca40956c34f",
+   "originalUnsignedArchive": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/archives/57f8ff693807/NotebookUnsigned.xcarchive",
+   "ownRAMForecastBytes": 805306368,
+@@ -36,9 +36,9 @@
+   "physicalRAMBytes": 17179869184,
+   "releaseRoot": "/Users/m1/builds/notebook-hebrew-release-20261127",
+   "requiredPredecessors": {
+-    "archivePhysicalClosurePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-01/PHYSICAL-CLOSURE.json",
++    "archivePhysicalClosurePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac1-01/PHYSICAL-CLOSURE.json",
+     "archivePhysicalClosureSHA256": null,
+-    "archiveResultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-01/RESULT.json",
++    "archiveResultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/unsigned-archive-mac1-01/RESULT.json",
+     "archiveResultSHA256": null,
+     "rootAcceptanceQualificationReference": null,
+     "signingPreflightPath": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/57f8ff693807/signing-preflight.json",
+@@ -49,7 +49,7 @@
+   "signedArchive": "/Users/m1/builds/notebook-hebrew-release-20261127/archives/57f8ff693807/NotebookSigned.xcarchive",
+   "sourceManifestPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/inputs/SOURCE-57f8ff69.json",
+   "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+-  "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source",
++  "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "state": "PREPARED_UNBOUND_NOT_ADMITTED_NOT_RUN",
+   "steps": [
+--- original/PLAN.publication.prepared.json
++++ source-binding-01/PLAN.publication.prepared.json
+@@ -5,11 +5,11 @@
+       "sha256": null
+     },
+     {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/sign-export-01/RESULT.json",
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/sign-export-mac1-01/RESULT.json",
+       "sha256": null
+     },
+     {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/sign-export-01/PHYSICAL-CLOSURE.json",
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/sign-export-mac1-01/PHYSICAL-CLOSURE.json",
+       "sha256": null
+     },
+     {
+@@ -32,7 +32,7 @@
+   "closureReserveSeconds": 180,
+   "controllerFile": "publication_execution.py",
+   "controllerSHA256": "7ec71433c262f4c933faaa253afa12c355e90280c7a1810c303627aef714a7f0",
+-  "evidencePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/publication-01",
++  "evidencePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/publication-mac1-01",
+   "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "newDiskForecastBytes": 536870912,
+   "noAutomaticRetry": true,
+@@ -69,7 +69,7 @@
+     "NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence"
+   ],
+   "sourceManifestPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/inputs/SOURCE-57f8ff69.json",
+-  "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source",
++  "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "state": "PREPARED_UNBOUND_NOT_ADMITTED_NOT_EXECUTED",
+   "validationPath": "/Users/m1/builds/notebook-hebrew-release-20261127/validation/57f8ff693807",
+--- original/PLAN.publication.original.prepared.json
++++ source-binding-01/PLAN.publication.original.prepared.json
+@@ -29,7 +29,7 @@
+     "build": "2026121102",
+     "command": [
+       "/Users/m1/builds/notebook-connection-icloud-20261206/release-candidate-1207/asc-tools-venv/bin/python",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Tools/Release/Notebook/observe_release_build.py",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Tools/Release/Notebook/observe_release_build.py",
+       "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+     ],
+     "conditionalRelationshipMutation": "Only if necessary and root admitted: attach this exact new build to the existing internal group; no unrelated tester/group edits",
+@@ -78,7 +78,7 @@
+     "DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer",
+     "/bin/zsh",
+     "-c",
+-    "source /Users/m1/.config/apple-signing/env.sh && export NOTEBOOK_RELEASE_ROOT=/Users/m1/builds/notebook-hebrew-release-20261127 && exec /Users/m1/builds/notebook-connection-icloud-20261206/release-candidate-1207/asc-tools-venv/bin/python /Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Tools/Release/Notebook/validate_verified_ipa.py 57f8ff693807700e6dc9f177a845c5f1ebc38a91"
++    "source /Users/m1/.config/apple-signing/env.sh && export NOTEBOOK_RELEASE_ROOT=/Users/m1/builds/notebook-hebrew-release-20261127 && exec /Users/m1/builds/notebook-connection-icloud-20261206/release-candidate-1207/asc-tools-venv/bin/python /Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Tools/Release/Notebook/validate_verified_ipa.py 57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+   ],
+   "originalLegacyLocalizationAudit": {
+     "path": "/Users/m1/builds/notebook-hebrew-release-20261127/audit_app_bundle.py",
+--- original/SIGNING-PREFLIGHT.prepared.json
++++ source-binding-01/SIGNING-PREFLIGHT.prepared.json
+@@ -14,7 +14,7 @@
+     "DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer",
+     "/bin/zsh",
+     "-c",
+-    "source /Users/m1/.config/apple-signing/env.sh && export NOTEBOOK_RELEASE_ROOT=/Users/m1/builds/notebook-hebrew-release-20261127 && exec /usr/bin/python3 /Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Tools/Release/Notebook/release_preflight.py 57f8ff693807700e6dc9f177a845c5f1ebc38a91"
++    "source /Users/m1/.config/apple-signing/env.sh && export NOTEBOOK_RELEASE_ROOT=/Users/m1/builds/notebook-hebrew-release-20261127 && exec /usr/bin/python3 /Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Tools/Release/Notebook/release_preflight.py 57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+   ],
+   "existingLaneLockCustody": null,
+   "maxActiveCommandSeconds": 90,
+@@ -35,7 +35,7 @@
+   "resultSHA256": null,
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+-  "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source",
++  "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "state": "PREPARED_NOT_ADMITTED_NOT_RUN",
+   "unlockOrCredentialChange": false,
+--- original/ASC-POSTCHECK.prepared.json
++++ source-binding-01/ASC-POSTCHECK.prepared.json
+@@ -9,7 +9,7 @@
+     "build": "2026121102",
+     "command": [
+       "/Users/m1/builds/notebook-connection-icloud-20261206/release-candidate-1207/asc-tools-venv/bin/python",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Tools/Release/Notebook/observe_release_build.py",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Tools/Release/Notebook/observe_release_build.py",
+       "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+     ],
+     "conditionalRelationshipMutation": "Only if necessary and root admitted: attach this exact new build to the existing internal group; no unrelated tester/group edits",
+--- original/ADMISSION.archive.example.json
++++ source-binding-01/ADMISSION.archive.example.json
+@@ -7,7 +7,7 @@
+   "peerJoinReference": null,
+   "peerScopes": [],
+   "phase": "unsigned-archive",
+-  "planSHA256": "b19016ab2ab9b7ddacd19628587e4925c7e3fb203a5e77072df9b82769836d11",
++  "planSHA256": "4cf4de305dd474248b58b1af22ee57229430c2e3b3a3599af1f5b54ea1fcc506",
+   "preparedPlanHashOnly": true,
+   "requiresResealAfterActualReceiptBindings": true,
+   "rootAdmissionReference": null,
+--- original/ADMISSION.sign-export.example.json
++++ source-binding-01/ADMISSION.sign-export.example.json
+@@ -8,7 +8,7 @@
+   "peerAdditionalRAMBytes": null,
+   "peerScopes": [],
+   "phase": "original-sign-export-01",
+-  "planSHA256": "99d06358a7ab7aef5cd15e8b0363a0f300ba750cf02b60f6eae6d61af28e4767",
++  "planSHA256": "b0f2048ce9b6ea390714f1df4f97d8fc2499c3bca39fdc5951b3bee2cfeb70ef",
+   "preparedPlanHashOnly": true,
+   "requiresResealAfterActualReceiptBindings": true,
+   "rootAdmissionReference": null,
+--- original/ADMISSION.publication.example.json
++++ source-binding-01/ADMISSION.publication.example.json
+@@ -14,7 +14,7 @@
+   },
+   "peerAdditionalBudgetBytes": null,
+   "peerAdditionalRAMBytes": null,
+-  "planSHA256": "6a24acd4279e00a719f5cd84246aed9ad9e0de0eea5677598df356c64b1cc616",
++  "planSHA256": "5c39f081ce0b88cbf0a81c59f3fac2d601fa0297b9a1c76b32176175158a70c1",
+   "preparedPlanHashOnly": true,
+   "requiresResealAfterActualReceiptBindings": true,
+   "rootAdmissionReference": null,

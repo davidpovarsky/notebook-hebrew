@@ -1,0 +1,29 @@
+--- original-run01/CONSENT-DRIVER.py
++++ future-unbound/CONSENT-DRIVER.py
+@@ -175,6 +175,15 @@
+ notes_prompt='Allow “'+NAME+'” to run actions from “Notes”?'
+ notes_allow=collections.Counter(['Privacy',notes_prompt,notes_prompt,'Don’t Allow','Allow'])
+ notes_once=collections.Counter(['Privacy',notes_prompt,notes_prompt,'Don’t Allow','Allow Once','Always Allow'])
++# Actual first-run Notes-access prompt; exact live workflow name and recorded raw/image proof.
++access_proof=B/'notes-evidence/qa-s07-outbound-dc2c86-run01/CONSENT-PROMPT-02.json'
++assert hashlib.sha256(access_proof.read_bytes()).hexdigest()=='83ae195802013ba0708af6301caa10b975eed2581cb0b3584803fb4b194586bf'
++known_access=json.loads(access_proof.read_text())
++assert known_access['screenshot']['sha256']=='1e99eea9ede563678254e012f89f5d2ac06568e5c3f36a47c435a7303f556206'
++assert known_access['nativeRunProcess']['argv'][9]==NAME
++access_prompt='Allow “'+NAME+'” to access “Notes”?'
++notes_access=collections.Counter(['Privacy',access_prompt,access_prompt,'Don’t Allow','Allow Once','Always Allow'])
++assert collections.Counter(known_access['text'])==notes_access
+ sealed=fresh['sealedPriorState']
+ OPERATION_ID='DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5'
+ assert sealed['sha256']==admission['priorSessionSHA256']=='2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067'
+@@ -299,6 +308,10 @@
+     act(ax,root,w,texts,pending,'Allow Once' if collections.Counter(texts)==notes_once else 'Allow',
+         'Same exact standard run-actions grammar with declared native Notes recipient; actual86 graph, sole claimed DC2C Create/full97B/marker, current workflow/window and native app bound')
+     continue
++   if collections.Counter(texts)==notes_access:
++    assert read_locked_current()['phase']=='CLAIMED'
++    act(ax,root,w,texts,pending,'Allow Once','Actual first-run Notes-access grammar bound to exact86 workflow/soleDC2C/full97B and current claimed state; retained83ae raw and1e99 image reviewed')
++    continue
+    if exact_output_ack(texts):
+     act(ax,root,w,texts,pending,'Allow Once','Actual observed one-text output grammar, exact original ACK reply and locked soleDC2C acknowledgement to this owned CLI output path')
+     continue

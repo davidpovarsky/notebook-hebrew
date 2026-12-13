@@ -1,0 +1,94 @@
+{
+  "phase": "metadata-only-source-plan-completion",
+  "sourceSHA": "c84682089f25ce6381a93765da13bb0c55dea557",
+  "donorSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "startedAt": "2026-12-12T00:30:30.547249+00:00",
+  "controllerPID": 72996,
+  "controllerPGID": 72995,
+  "outcome": "PASS",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "pid": 72997,
+      "pgid": 72997,
+      "at": "2026-12-12T00:30:31.090746+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T00:30:31.105710+00:00",
+      "stdoutBytes": 41,
+      "stderrBytes": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "pid": 72998,
+      "pgid": 72998,
+      "at": "2026-12-12T00:30:31.107250+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T00:30:31.149620+00:00",
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "argv": [
+        "/Users/m1/.local/bin/mac-storage",
+        "plan",
+        "--workspace",
+        "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/source/Packages/NotebookKit",
+        "--project",
+        "Notebook",
+        "--profile",
+        "macOS-outbox-refresh-c8468208",
+        "--dependency-file",
+        "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/source/Packages/NotebookKit/Package.resolved"
+      ],
+      "pid": 72999,
+      "pgid": 72999,
+      "at": "2026-12-12T00:30:31.152207+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T00:30:31.415199+00:00",
+      "stdoutBytes": 565,
+      "stderrBytes": 0
+    }
+  ],
+  "filesCreated": 0,
+  "sourceRepresentation": "710-file snapshot, not a new Git checkout",
+  "rootAdmissionReference": "root-one-source-plan-completion-after-7f6c-20261212T0028",
+  "resolverInvoked": false,
+  "compilerInvoked": false,
+  "appLaunched": false,
+  "sourceWrites": 0,
+  "priorFailurePreserved": true,
+  "sourceVerified": 710,
+  "donorVerifiedAfter": 710,
+  "sourcePath": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/source",
+  "manifestSHA256": "224f176b46cbd9194f48ee75a55dd69411f38bede27fb6967b5c42933f43a507",
+  "sourceLogicalBytes": 21042404,
+  "managedPlan": {
+    "workspace": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/source/Packages/NotebookKit",
+    "workspace_lock_key": "42c74909af83b91c360bedc2.workspace.lock",
+    "project": "Notebook",
+    "profile": "macOS-outbox-refresh-c8468208",
+    "job_key": "65b99a3474ec5f2c7087f26a",
+    "package_key": "e4c21eb7ee12213e52f381db",
+    "derived": "/Users/m1/caches/managed/derived/65b99a3474ec5f2c7087f26a",
+    "sources": "/Users/m1/caches/managed/sources/65b99a3474ec5f2c7087f26a",
+    "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"
+  },
+  "managedPlanSHA256": "d419dd65dd8f456097c00395e027d09d83af66d34c762058361c877e187b5d54",
+  "allocatedNewControlBytes": 45056,
+  "retainedSnapshotAllocatedBytes": 23683072,
+  "endedAt": "2026-12-12T00:30:31.600870+00:00",
+  "secondsRemainingForExternalClosure": 58.130134500000004
+}

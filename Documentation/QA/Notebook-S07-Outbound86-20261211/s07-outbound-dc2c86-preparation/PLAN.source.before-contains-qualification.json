@@ -1,0 +1,129 @@
+{
+  "preparedAtUTC": "2026-12-11T17:23:58.461958+00:00",
+  "phase": "qa-s07-outbound-dc2c-v1",
+  "status": "SOURCE_ONLY_NOT_COMPILED_NOT_IMPORTED_NOT_RUN",
+  "rootConversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+  "originalS07PlanSHA256": "9c7cb2708e3c26ad6b9ffaf3406fb5f3ffd6d60b63e6e80ce01852e85269dfc3",
+  "source": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-dc2c86-preparation/Notebook-QA-edd324e7-S07-DC2C-outbound-v1.cherri",
+    "sha256": "a1e24c2c3ad219aedb8a44db76f056b51fb63b4dd63f6c89cdb83f4fa58b33b1",
+    "bytes": 79530
+  },
+  "expectedGraph": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-dc2c86-preparation/EXPECTED-GRAPH.json",
+    "sha256": "391d000510695024e3cfdfd4747f9878099daeb1119ac70b3e3584d0b4449867",
+    "bytes": 49539
+  },
+  "newCount": 86,
+  "nativeName": "Notebook-QA-edd324e7-S07-DC2C-outbound-v1",
+  "nativeUUID": null,
+  "signedSHA256": null,
+  "unsignedSHA256": null,
+  "operation": {
+    "id": "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5",
+    "kind": "create",
+    "markdown": "Notebook S07 outgoing copy.\nשלום ממחברת Notebook.\nQA S07 edd324e7 20261211 UI copy 01.\n",
+    "title": "NBQ S07 edd324e7 20261211 copy 01"
+  },
+  "expectedMarker": "[notebook-sync:DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5]",
+  "onlyOriginalCreateBranchEligible": true,
+  "preflightRequired": [
+    "Current exact QA1001 source/signature and imported exact86 graph",
+    "No app or other owned/foreign Notes workflow active",
+    "Physical811406 and current locked e9a7/2f26/BOTH/batch1/one unclaimed DC2C create; no lease, no pending or claim",
+    "Exact local97B and all8 managed files/3 completed receipts unchanged",
+    "Read-only original Notes query for exact complete S07 title proves zero prior matching note before the sole invocation",
+    "Fresh full root resource/GUIscope/admission, no unknown producer",
+    "One durable dispatch intent before sole pendingChanges/workflow invocation"
+  ],
+  "actualNativeRoute": [
+    {
+      "candidateIndex": 0,
+      "operation": "Original QA AppIntent pendingChanges durably claims eligible operations; exact-one preflight essential, inbound batchSize1 does not bound this API."
+    },
+    {
+      "candidateIndex": 2,
+      "operation": "Before any Notes query/write, require the complete returned six-string JSON array to match this actual sole DC2C Create record; mismatch Stop retains claim without ACK."
+    },
+    {
+      "candidateIndex": 25,
+      "operation": "Original native Notes Find constrained to only the complete unique S07 title; preflight must independently prove zero prior matches."
+    },
+    {
+      "candidateIndex": 47,
+      "operation": "One original Notes CreateNoteLinkAction receives exact title, full Markdown, full SDK marker; no folder/account override invented."
+    },
+    {
+      "candidateIndex": 49,
+      "operation": "Actual returned native note Body converted to Markdown once."
+    },
+    {
+      "candidateIndex": 50,
+      "operation": "Full SDK marker substring required on that actual returned body."
+    },
+    {
+      "candidateIndex": 51,
+      "operation": "Full original97-byte Markdown substring required on the same actual returned body."
+    },
+    {
+      "candidateIndex": 53,
+      "operation": "Original QA acknowledgeChanges receives only the claimed id after both native body predicates."
+    }
+  ],
+  "unreachableBranchesQualification": "Original existing-marker ACK and Append branches are preserved, not removed. The phase must independently prove zero existing matching Notes and exactly one kind=create before claiming; any unexpected existing note/state refuses before invocation. No automatic retry after native write uncertainty.",
+  "readbackQualification": "Full source Markdown and marker are strict native string containment predicates; no whitespace/Unicode/Markdown normalization is invented. If Apple native body representation changes and a predicate fails, retain the actual create/readback, do not ACK or retry Create.",
+  "guardFailureBehavior": "Original explicit write-not-verified text and Stop/Output; no successful ACK branch reached.",
+  "maxNativeCreate": 1,
+  "maxAppend": 0,
+  "maxClaimInvocations": 1,
+  "maxWorkflowInvocations": 1,
+  "maxRetries": 0,
+  "nativeSeconds": 60,
+  "activeSeconds": 80,
+  "closureSeconds": 40,
+  "wholeSeconds": 120,
+  "maxNewDiskBytes": 134217728,
+  "maxRSSBytes": 1073741824,
+  "temporaryImportPhaseSeparate": {
+    "maxWholeSeconds": 300,
+    "maxNewDiskBytes": 33554432,
+    "maxRSSBytes": 268435456,
+    "maxAdd": 1,
+    "maxCopy": 1,
+    "noWorkflowRun": true
+  },
+  "originalCompilerSource": "174bddee87313445c3ce16e2e27af696bbe118f5",
+  "originalCompilerBinary": "a30caee10b12b76ad98edcea31e7a50e2bc75cb288ce8834fdd07c7db64261e7",
+  "immutableProtected": [
+    "Unknown17F/F97",
+    "Append67",
+    "shippingSync172",
+    "shippingResume4",
+    "production174catalog",
+    "completed3-note session and all managed content",
+    "existing S07 local note"
+  ],
+  "runtimeDriverStatus": "Reuse existing bounded trusted controller and ordinary permission operator, pending native import identity; no new framework",
+  "acceptanceScope": "QA original outbound slice only. Does not establish full production main shortcut OUT01 acceptance.",
+  "returnedClaimGuard": {
+    "expectedPendingReturnSHA256": "e80f7afa99e3985e55823437190dc76c839a8db6da4530fe91833ad0ecb7d9ee",
+    "exactRecord": {
+      "id": "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5",
+      "kind": "create",
+      "markdown": "Notebook S07 outgoing copy.\nשלום ממחברת Notebook.\nQA S07 edd324e7 20261211 UI copy 01.\n",
+      "title": "NBQ S07 edd324e7 20261211 copy 01",
+      "sourceNoteID": "",
+      "marker": "[notebook-sync:DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5]"
+    },
+    "noNormalizeOrFallback": true,
+    "onMismatch": "Preserve durable claim; stop before Notes query/write/ACK."
+  },
+  "SDKACKContract": {
+    "payload": "[\"DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5\"]",
+    "reply": "{\"acknowledged\":1}",
+    "noExposedDestinationOrGenerationFence": true,
+    "requiredStableQAConfigAndDestination": true,
+    "unknownWriteRecovery": "No automatic recovery. Preserve claim/outbox; only original explicitly confirmed resumeInterruptedSend(expectedClaim:) could later release after actual termination/readback, not resumeSync/Resume4 or time expiry."
+  },
+  "scopeChanges": "Original V7 Cherri source: four QA routes; exact-title Notes predicate; four pre-native claim guard actions; complete marker condition plus five full97B pre-ACK guard actions. All original77 IDs/control order retained; actual86 count is explicit."
+}

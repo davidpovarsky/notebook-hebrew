@@ -1,0 +1,100 @@
+{
+  "schema": "Notebook1102WarmActualAcceptance.v1",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "sourceInputCount": 710,
+  "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+  "version": "1.5.2",
+  "build": "2026121102",
+  "appPID": 35460,
+  "controllerPID": 35432,
+  "providerJob": "job_b728f0e636df",
+  "providerNaturalExit": 0,
+  "providerFinishedAtUTC": "2026-12-11T22:21:55.828130+00:00",
+  "nativeResultSHA256": "a9f146752d726e6cf793bb4e92b09c92afa0ee677817c61399c85c25a25c0362",
+  "physicalSHA256": "accc8885ebecaf7f728145a1fcd3394bc52b7e6801b4c09942d24476a4fb770f",
+  "lockedSHA256": "6b965b8e1e01de87b56b92e9fcb587df075471314aa1ae945c8657ea3259ccc0",
+  "rootAcceptanceRequired": true,
+  "scope": "One original warm launch; no cold or live incoming/outgoing operation",
+  "observedCases": {
+    "automaticDestinationBeforeAnySettings": {
+      "status": "PASS_OBSERVED",
+      "observation": "UI-OBSERVATION-01.json",
+      "screenshot": "UI-OBSERVATION-01-WINDOW-00.png",
+      "screenshotSHA256": "dcfd17f9616d35bee4a57c32b1b9019cf6b6956977d8119f96e16be23453152b"
+    },
+    "threeExistingNotesAccessible": {
+      "status": "PASS_OBSERVED",
+      "inputs": [
+        "expandFolder",
+        "selectPDF",
+        "selectEnglish",
+        "selectHebrew"
+      ],
+      "inputCount": 4,
+      "settingsOrShowImportedInputs": 0
+    },
+    "fourPDFChips": {
+      "status": "PASS_OBSERVED",
+      "observation": "UI-OBSERVATION-03.json",
+      "screenshot": "UI-OBSERVATION-03-WINDOW-00.png",
+      "screenshotSHA256": "d040c84dcb2b191e3ac4df266be91a224bcd24b371bd6de9deb2eaa6f37644c5",
+      "description": "Four distinct readable fixture.pdf chips; unchanged original four references; native attachment opening not exercised"
+    },
+    "englishRendering": {
+      "status": "PASS_OBSERVED_SCOPED",
+      "observation": "UI-OBSERVATION-04.json",
+      "screenshot": "UI-OBSERVATION-04-WINDOW-00.png",
+      "screenshotSHA256": "7130d04fb2c2b12dfd7658fc673f67be1035595f8969681185946f8371caeac1",
+      "description": "2x2 table, multiline first cell, bold/italic/underline/blue link visually rendered"
+    },
+    "hebrewRendering": {
+      "status": "OBSERVED_WITH_EXISTING_LIMITS",
+      "observation": "UI-OBSERVATION-05.json",
+      "screenshot": "UI-OBSERVATION-05-WINDOW-00.png",
+      "screenshotSHA256": "fc4f9429ef174845a39708ccdea67fd9d996e335c75ff21ab1cbbdfa4230811f",
+      "description": "Existing Hebrew note opens with right-aligned mixed Hebrew/English content; tiny fixture placements remain tiny. No claim that font-weight or full-size image fidelity issues are fixed."
+    },
+    "protectedNotesState": {
+      "status": "PASS_EXACT",
+      "sessionSHA256": "2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067",
+      "stateSHA256": "1e092fe3fae8569c942a9949fbe23b43125e4fa3dacefedb5ab36be4db99e93b",
+      "managedFileCount": 8,
+      "privateFileBytes": 97,
+      "currentOutboundClaimUnchanged": true,
+      "configurationUnchanged": true
+    }
+  },
+  "timing": {
+    "originalWholeSeconds": 300,
+    "originalObservationSeconds": 270,
+    "originalNormalCloseSeconds": 30,
+    "nativeLaunchIntentUTC": "2026-12-11T22:18:19.530513+00:00",
+    "nativeResultUTC": "2026-12-11T22:21:55.818727+00:00",
+    "nativeElapsedSeconds": 216.289,
+    "nominalWholeDeadlineUTC": "2026-12-11T22:23:19.530513+00:00",
+    "independentPhysicalObservationUTC": "2026-12-11T22:23:57.583888+00:00",
+    "independentPhysicalProofBeforeWholeDeadline": false,
+    "externalProofLateSeconds": 38.053375,
+    "interpretation": "Native app/controller completed normally inside the300s limit. Independent external FULL was observed later; no claim that closure had been independently proved by the nominal deadline."
+  },
+  "resources": {
+    "originalRAMForecastBytes": 1073741824,
+    "originalNEWCapBytes": 134217728,
+    "maxMeasuredAppAndControllerRSSBytes": 180027392,
+    "transientHelperForecastBytes": 67108864,
+    "notMeasuredAggregateRSS": true,
+    "maxObservedOwnStateGrowthBytes": 1131036,
+    "allRecordedPIDCount": 38,
+    "allRecordedPrivatePGCount": 37,
+    "noForeignSignals": true,
+    "futureScopesReturned": true
+  },
+  "notRun": [
+    "cold automatic destination/reopen",
+    "PDF attachment native open",
+    "real post-ACK event refresh",
+    "unsaved draft/save across event",
+    "physical iPad/background/locked"
+  ],
+  "noProductOrPlanMutation": true
+}

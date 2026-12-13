@@ -1,0 +1,67 @@
+{
+  "schema": "NotebookArchiveRead02SpecificEvidenceWriteCorrection.v1",
+  "originalWorkerSHA256": "937faccd5e8d3d22e7ed62584293743d68eac07322cccf50539d548d270d072a",
+  "workerSHA256": "836bd8bf3afaa668230c0f557ada0fb9e349e6825a33b81af0f276d01c99c14a",
+  "originalOperatorSHA256": "fb1ee3aba3457edea5ce3eedbfe76caaf4807a90d442ccb4509c21b1a77d2b44",
+  "operatorSHA256": "ec50d355f93f0d403868b3bdcd79ef67d027a7a17200ad8a39c28a916f9dc840",
+  "diffSHA256": "5940c9b39962901051589ac94bbb4ef3f4630ebc8280b27c8c2fe8b150ae2f81",
+  "strictInverseRestoresBothOriginals": true,
+  "soleWorkerBehaviorChange": "One open mode w\u2192wb for already encoded bytes",
+  "operatorChanges": [
+    "Fresh archive-profile-read-02 namespace and corresponding output-path metadata",
+    "Exact failed01 ENTRY/STDERR and genuine FULL4781 binding; no old file overwritten"
+  ],
+  "otherEvidenceWritesReviewed": [
+    {
+      "source": "worker",
+      "line": 10,
+      "text": "with (ev/name).open(\"wb\") as f:f.write(b);f.flush();os.fsync(f.fileno())"
+    },
+    {
+      "source": "worker",
+      "line": 13,
+      "text": "with Path(p).open(\"rb\") as f:"
+    },
+    {
+      "source": "worker",
+      "line": 57,
+      "text": "f=lockp.open(\"rb\");fcntl.flock(f,fcntl.LOCK_SH|fcntl.LOCK_NB);locks.append(f);result[\"lockPaths\"]=[str(lockp)]"
+    },
+    {
+      "source": "operator",
+      "line": 20,
+      "text": "with p.open(\"xb\") as f:f.write(b);f.flush();os.fsync(f.fileno())"
+    },
+    {
+      "source": "operator",
+      "line": 23,
+      "text": "(ev/\"ADMISSION.json\").write_text(json.dumps(ad,indent=2)+\"\\n\");os.chown(ev/\"ADMISSION.json\",501,20)"
+    },
+    {
+      "source": "operator",
+      "line": 28,
+      "text": "(ev/\"ENTRY.json\").write_text(json.dumps(entry,indent=2)+\"\\n\");os.chown(ev/\"ENTRY.json\",501,20);print(json.dumps(entry),flush=True)"
+    },
+    {
+      "source": "operator",
+      "line": 41,
+      "text": "(ev/n).write_bytes(data);os.chown(ev/n,501,20)"
+    },
+    {
+      "source": "operator",
+      "line": 44,
+      "text": "(ev/\"WRAPPER-RESULT.json\").write_text(json.dumps(result,indent=2)+\"\\n\");os.chown(ev/\"WRAPPER-RESULT.json\",501,20)"
+    }
+  ],
+  "writeInspection": "All other write_text operands are strings and write_bytes/binary-open operands are bytes. No second instance of this bytes/text mismatch found.",
+  "sourceStepSHA256": "5703725df0bbba270d793116f826826cd3349ceb7698b29487a9c84ab6778c70",
+  "boundsUnchanged": {
+    "whole": 60,
+    "active": 40,
+    "closure": 20,
+    "RAM": 268435456,
+    "NEW": 16777216
+  },
+  "MacRetry": false,
+  "sourceReviewOnly": true
+}

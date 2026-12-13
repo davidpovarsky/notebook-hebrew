@@ -1,0 +1,120 @@
+{
+  "at": "2026-12-11T20:40:50.769878+00:00",
+  "launcherPID": 34472,
+  "launcherPGID": 34472,
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "planSHA256": "c4c173a2dfb2a597f38b0cdfda88e294af34524f561c5d1768cfc84a79a2fa14",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xcodebuild"
+      ],
+      "pid": 34473,
+      "pgid": 34473,
+      "exitCode": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swift-frontend"
+      ],
+      "pid": 34474,
+      "pgid": 34474,
+      "exitCode": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "clang"
+      ],
+      "pid": 34475,
+      "pgid": 34475,
+      "exitCode": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swiftc"
+      ],
+      "pid": 34476,
+      "pgid": 34476,
+      "exitCode": 1
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xctest"
+      ],
+      "pid": 34477,
+      "pgid": 34477,
+      "exitCode": 1
+    },
+    {
+      "argv": [
+        "/bin/df",
+        "-k",
+        "/System/Volumes/Data"
+      ],
+      "pid": 34478,
+      "pgid": 34478,
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "pid": 34479,
+      "pgid": 34479,
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "kern.memorystatus_vm_pressure_level"
+      ],
+      "pid": 34480,
+      "pgid": 34480,
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "pid": 34481,
+      "pgid": 34481,
+      "exitCode": 0
+    }
+  ],
+  "compilerInvoked": false,
+  "freshResources": {
+    "freeBytes": 10909483008,
+    "requiredDiskBytes": 10536091648,
+    "memoryFreePercent": 60,
+    "availableRAMBytes": 10307921510,
+    "requiredRAMBytes": 4831838208,
+    "pressure": 1,
+    "census": {
+      "xcodebuild": [],
+      "swift-frontend": [],
+      "clang": [],
+      "swiftc": [],
+      "xctest": []
+    }
+  },
+  "outcome": "ADMITTED_ORIGINAL_LAUNCHER",
+  "admissionPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-mac-qa-build-01/ADMISSION.mac-qa.actual.json",
+  "admissionSHA256": "e5eb89e589527971ae0e28108497852fd4c2e309fc96e42da502e8f3b9225630",
+  "absoluteDeadlineUTC": "2026-12-11T21:06:50.769878+00:00",
+  "controllerSHA256": "5bcaa451a0b74cb71789cad488fc7d7143c8e7224f6a63222e96d7f019dc013b",
+  "launcherSHA256": "bcbb460f07fff23da0588f419ec6328b7e6ecb08829a90c67101275d65529d68"
+}

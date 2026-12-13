@@ -1,0 +1,42 @@
+{
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "sourceFiles": {
+    "Editor/EditorController+Pasteboard.swift": {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Pasteboard.swift",
+      "sha256": "08fb3ee26cfd121aa2ec61a2b11bb293667213197183fff04c179a3cc1054df0"
+    },
+    "Editor/EditorController+Reading.swift": {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Reading.swift",
+      "sha256": "05e7fdbd8ed7bd02db264538c607ccdc3378e310cf399eb950dc19a725dbd5d4"
+    },
+    "Editor/MarkdownStyler.swift": {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownStyler.swift",
+      "sha256": "395c6f9fef0bc63b33d225b5fe3b0cb4fd8d72575dd8183925685a1ef1450737"
+    },
+    "UI/NotebookScene.swift": {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NotebookScene.swift",
+      "sha256": "94c3debbdf89c46cced0ef2e44a66e1bbd746ac6c52677016f830d1d939931fb"
+    },
+    "Files/AppleNotesSyncService.swift": {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncService.swift",
+      "sha256": "501d4667d2c0b23e58d67ad808ea350edb0f9761f52c19cbc6f79c2820ac68f6"
+    }
+  },
+  "lifecycle": {
+    "mount": "UI/NotebookScene.swift after original onAppear",
+    "launch": "AppleNotesSyncService.swift773-783 calls showDestination; showDestination233-242 registers an existing destination only",
+    "activation": "784-790 invokes saveAll/showDestination/refresh; actual unsaved-draft outcome is not established by launch",
+    "incomingEvent": "792-795 observes appleNotesSyncDidChange and refreshes existingworkspace; genuine event required",
+    "autoSyncGuard": "396-400 remains automatically/source/running/throttle gated; currentautomaticallyfalse unchanged"
+  },
+  "PDF": {
+    "fixtureMarkdownSHA256": "4a0714f7da14494d3dcce5ac8d4f8560648d59e61a84fb384837291af4626efa",
+    "originalReferences": 4,
+    "originalAltLabel": "fixture.pdf",
+    "sameAssetBytes": 677,
+    "sameAssetSHA256": "6c8295e2c6b3d9b7aa0f10ce69d022f61917ca46387a6f03f7232c09f69f87ad",
+    "presentationChange": "inline nonimage attachment uses existing chip with file LinkTarget",
+    "retainedSemantics": "Pasteboard whole-file target and empty-alt accessibility branch changed in same leaf; no source Markdown rewrite or deduplication",
+    "noNativeAcceptanceFromSource": true
+  }
+}

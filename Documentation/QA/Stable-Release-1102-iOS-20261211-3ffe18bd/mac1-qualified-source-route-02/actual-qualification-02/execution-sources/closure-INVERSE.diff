@@ -1,0 +1,41 @@
+--- qualifier-physical
++++ original-c173
+@@ -3,25 +3,19 @@
+ started=time.monotonic();end=started+40
+ now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+ assert os.getuid()==0 and socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-ev=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-qualification-mac1-02")
++ev=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-02")
+ result_raw=(ev/"RESULT.json").read_bytes()
+ assert hashlib.sha256(result_raw).hexdigest()=="ROOT_FILL_ACTUAL_RESULT_SHA256"
+ r=json.loads(result_raw);o=json.loads((ev/"OWNERSHIP.json").read_text());li=json.loads((ev/"LAUNCH-INTENT.json").read_text());lr=json.loads((ev/"LAUNCH-RESULT.json").read_text())
+ assert r["outcome"] in ["PASS","FAILED","HANDOFF_REQUIRED","FAILED_OPERATION_BOUND_EXCEEDED"] and lr["state"]=="WRAPPER_TERMINAL" and lr["exitCode"]==ROOT_FILL_PROVIDER_EXIT_CODE
+ assert not r["sourceMismatchesAfter"] and not r["appProductMismatchesAfter"] and r["runtimeExecuted"] is False
+ assert r["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+-assert r["admission"]["planSHA256"]=="53e9a5799d49d15936b30cb811243242ba35c25da2f7f205fb1a276026c66a2e"
++assert r["admission"]["planSHA256"]=="0faed907434904e9d96d15d71cce33e880b5aced828079f7f71e8262a920cc31"
+ absolute=datetime.datetime.fromisoformat(r["admission"]["absoluteDeadlineUTC"])
+ end=min(end,started+(absolute-datetime.datetime.now(datetime.timezone.utc)).total_seconds())
+ assert time.monotonic()<end
+-built=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-02")
+-build_raw=(built/"BUILD-RESULT.json").read_bytes();build=json.loads(build_raw)
+-assert hashlib.sha256(build_raw).hexdigest()=="ea272be89aee89fea2183df315bf14a4bc27adedb74690ce0dfc6c45239432c4"
+-build_run=json.loads((built/"BUILD-RUN.json").read_text())
+-assert not (ev/"BUILD-RUN.json").exists() and not (ev/"BUILD-RESULT.json").exists()
+-if r["outcome"]=="PASS":
+- assert r["compilerRanThisPhase"] is False and r["compilationReusedFrom"]==str(built)
+- assert r["priorBuildResultSHA256"]==hashlib.sha256(build_raw).hexdigest()
++build_raw=(ev/"BUILD-RESULT.json").read_bytes();build=json.loads(build_raw)
++build_run=json.loads((ev/"BUILD-RUN.json").read_text())
+ cache=o["cachePlan"];assert cache==r["cachePlan"]==json.loads((ev/"MANAGED-PLAN.json").read_text())
+ assert cache["job_key"]=="0721da7b4bbcb2bb428dd750" and cache["package_key"]=="e4c21eb7ee12213e52f381db"
+ lease_path=Path("/Users/m1/.local/state/mac-storage/leases")/(cache["job_key"]+".json")
+@@ -94,7 +88,7 @@
+ assert (current_lease_stat.st_dev,current_lease_stat.st_ino)==(lease_stat.st_dev,lease_stat.st_ino)
+ assert time.monotonic()<end
+ s=os.statvfs("/System/Volumes/Data")
+-out={"schema":"NotebookCallback.ExternalPhysicalClosure.v1","owner":"/root/asana_quality_storage","at":now(),"host":"Mac1","sourceSHA":r["sourceSHA"],"providerJob":"ROOT_FILL_ACTUAL_PROVIDER_JOB","providerNaturalTerminal":{"exitCode":ROOT_FILL_PROVIDER_EXIT_CODE,"finishedAt":"ROOT_FILL_PROVIDER_FINISHED_AT"},"resultSHA256":hashlib.sha256(result_raw).hexdigest(),"launchResultSHA256":hashlib.sha256((ev/"LAUNCH-RESULT.json").read_bytes()).hexdigest(),"outcome":"FULL_RECORDED_PROCESS_RETURN","physicalClosureConfirmed":True,"recordedPIDs":sorted(pids),"recordedPGIDs":sorted(groups),"samples":samples,"managedLease":{"path":str(lease_path),"sha256":hashlib.sha256(lease_raw).hexdigest(),"value":lease,"unchangedAcrossClosure":True},"artifactLinks":artifact_links,"nativeCommandAbsences":native_absences,"sourceMismatchesAfterFromResult":[],"appProductMismatchesAfterFromResult":[],"compilerInvoked":False,"cacheCopyInvoked":False,"nativeInvoked":False,"freeBytes":s.f_bavail*s.f_frsize,"observerPID":os.getpid(),"observerPGID":os.getpgrp(),"observerReturnRequiresProviderNaturalTerminal":True,"elapsedSeconds":time.monotonic()-started,"originalFailed01EvidencePreserved":True,"originalFailedBFT02EvidencePreserved":True,"actualResultOutcome":r["outcome"],"buildResultSHA256":hashlib.sha256(build_raw).hexdigest(),"originalAbsoluteDeadlineUTC":absolute.isoformat()}
++out={"schema":"NotebookCallback.ExternalPhysicalClosure.v1","owner":"/root/asana_quality_storage","at":now(),"host":"Mac1","sourceSHA":r["sourceSHA"],"providerJob":"job_813f3bdede57","providerNaturalTerminal":{"exitCode":ROOT_FILL_PROVIDER_EXIT_CODE,"finishedAt":"ROOT_FILL_PROVIDER_FINISHED_AT"},"resultSHA256":hashlib.sha256(result_raw).hexdigest(),"launchResultSHA256":hashlib.sha256((ev/"LAUNCH-RESULT.json").read_bytes()).hexdigest(),"outcome":"FULL_RECORDED_PROCESS_RETURN","physicalClosureConfirmed":True,"recordedPIDs":sorted(pids),"recordedPGIDs":sorted(groups),"samples":samples,"managedLease":{"path":str(lease_path),"sha256":hashlib.sha256(lease_raw).hexdigest(),"value":lease,"unchangedAcrossClosure":True},"artifactLinks":artifact_links,"nativeCommandAbsences":native_absences,"sourceMismatchesAfterFromResult":[],"appProductMismatchesAfterFromResult":[],"compilerInvoked":True,"cacheCopyInvoked":True,"nativeInvoked":False,"freeBytes":s.f_bavail*s.f_frsize,"observerPID":os.getpid(),"observerPGID":os.getpgrp(),"observerReturnRequiresProviderNaturalTerminal":True,"elapsedSeconds":time.monotonic()-started,"originalFailed01EvidencePreserved":True,"actualResultOutcome":r["outcome"],"buildResultSHA256":hashlib.sha256(build_raw).hexdigest(),"originalAbsoluteDeadlineUTC":absolute.isoformat()}
+ b=(json.dumps(out,indent=2)+"\n").encode()
+ p=ev/"PHYSICAL-CLOSURE.json"
+ with p.open("xb") as f:f.write(b);f.flush();os.fsync(f.fileno())

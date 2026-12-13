@@ -1,0 +1,106 @@
+--- bd210/WORKER.py
++++ logical-custody/WORKER.py
+@@ -140,11 +140,14 @@
+  step=cfg["step"];top=cfg["top"];src=Path(top["sourcePath"])
+  assert step["originalStandaloneOuterBodyRecovered"] is False and step["maximumInvocations"]==1
+  custody=step["existingLaneLockCustody"]
+- assert isinstance(custody,dict) and custody["path"] and custody["authorityReference"],"Exact existing release-lane lock remains unbound"
+- assert custody["path"]!=step["workspaceLockPath"],"Release-lane lock cannot be silently substituted"
+- lock_before=ordinary(custody["path"]);assert custody["expectedMetadata"]=={"device":lock_before.st_dev,"inode":lock_before.st_ino,"mode":oct(stat.S_IMODE(lock_before.st_mode)),"uid":lock_before.st_uid,"gid":lock_before.st_gid,"nlink":lock_before.st_nlink,"bytes":lock_before.st_size,"sha256":digest(custody["path"])}
+- acquire(custody["path"],True);acquire(step["workspaceLockPath"],False)
+- assert digest(custody["path"])==custody["expectedMetadata"]["sha256"]
++ assert custody["kind"]=="CURRENT_LOGICAL_RELEASE_CUSTODY" and custody["owner"]=="/root"
++ assert custody["soleOwnerAcknowledgement"]=="msg-3a02c87f05ca486b89dbaa3cd79f5f87"
++ assert custody["existingReleaseLaneLockHeld"] is True and custody["coordinationAssertionOnly"] is True
++ assert custody["heldFileDescriptorClaim"] is False and custody["filesystemLockClaim"] is False
++ assert custody["P2ArchiveOrSignScopeActive"] is False and custody["PRO01ArchiveOrSignScopeActive"] is False
++ assert ad["existingReleaseLaneLockHeld"] is True and ad["currentLogicalReleaseCustody"]==custody
++ result["currentLogicalReleaseCustody"]=custody
++ acquire(step["workspaceLockPath"],False)
+  for item in step["predecessors"]:
+   ordinary(item["path"]);assert digest(item["path"])==item["sha256"]
+  assert digest(top["sourceStageResultPath"])==top["sourceStageResultSHA256"]
+@@ -168,8 +171,7 @@
+  preflight_once(step["workerCommand"])
+  assert [metadata(x) for x in step["signingInputs"]]==inputs_before,"Signing inputs changed"
+  assert verify_source(top)==source_before,"Source changed"
+- assert digest(custody["path"])==custody["expectedMetadata"]["sha256"]
+- result.update(outcome="PASS",sourceUnchanged=True,signingInputsUnchanged=True,releaseLaneLockBytesUnchanged=True,credentialsOrProfilePayloadPrinted=False,globalKeychainChanges=False,unlockExecuted=False,buildSignExportUploadInvocations=0)
++ result.update(outcome="PASS",sourceUnchanged=True,signingInputsUnchanged=True,logicalReleaseCustodyRecorded=True,credentialsOrProfilePayloadPrinted=False,globalKeychainChanges=False,unlockExecuted=False,buildSignExportUploadInvocations=0)
+  result["ownPeakRSSBytes"]=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+  result["maxChildRSSBytes"]=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+  assert result["ownPeakRSSBytes"]<=268435456 and result["maxChildRSSBytes"]<=268435456
+--- bd210/PHYSICAL.prepared.py
++++ logical-custody/PHYSICAL.prepared.py
+@@ -16,9 +16,8 @@
+ pgs={entry["controllerPGID"],entry["workerPGID"],r["controllerPGID"]}
+ for x in r["groups"]:pids.add(x["pid"]);pgs.add(x["pgid"])
+ plan=read("PLAN.prepared.json",entry["planSHA256"])
+-custody=plan["step"]["existingLaneLockCustody"]
+-expected=[] if custody is None else [custody["path"],plan["step"]["workspaceLockPath"]]
+-assert r.get("lockPaths",[]) in ([],expected[:1],expected)
++expected=[plan["step"]["workspaceLockPath"]]
++assert r.get("lockPaths",[]) in ([],expected)
+ samples=[]
+ for i in range(2):
+  remaining=end-time.time();assert remaining>1
+--- bd210/PLAN.prepared.json
++++ logical-custody/PLAN.prepared.json
+@@ -13,16 +13,16 @@
+   "operatorSHA256": "6771a01a0ef0446d74df01ae136edeee557b3fb163b54dee034e9a82c92b76ad",
+   "ownRAMForecastBytes": 268435456,
+   "owner": "/root/apple_notes_sync",
+-  "physicalSHA256": "56aa451a2f64bec9b14b43a5ad3b7b70ae9de101da759a3d2aa6e22bbdd2ed7d",
++  "physicalSHA256": "9659221dfab5ef0181fae5a166a9bc3bdaf3b15a47f6175d471144d60d918138",
+   "provenance": {
+-    "existingLaneLock": "Historical AD records held=true without a path. This candidate refuses before invoking preflight until actual original custody is bound. No substitute lock is inferred.",
++    "existingLaneLock": "Original AD899b contains only a coordination boolean; PREPARED2c1f88 requires the root release execution join. No distinct filesystem lock is evidenced. Current logical custody is explicitly bound to sole-owner ACK3a02c87 and must be reaffirmed by fresh admission; no held FD/path/inode is claimed.",
+     "historicalAdmissionSHA256": "899b2454f7b74ecd2bfb9c906eb89dffe96bb1c993f996460161220c8cb5f794",
+     "historicalResultSHA256": "1ba5b3860d84fb937e984114e957b08926719929558c793f50b75ab4c32ced1a",
+     "source": "Derived use of existing02ec/eac3/2fd8 finite metadata controls; invokes unchanged original release_preflight bdebc2 once. Historical standalone outer body is not recovered."
+   },
+   "rootAllocationConfirmed": false,
+   "schema": "NotebookOriginalSigningPreflightAdapter.v1",
+-  "status": "SOURCE_PREPARED_LOCK_UNBOUND_NOT_ADMITTED_NOT_RUN",
++  "status": "SOURCE_PREPARED_NOT_ADMITTED_NOT_RUN",
+   "step": {
+     "archiveCacheManifest": {
+       "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/ios-cache-source-stage-mac1-01/CACHE-FILES.json",
+@@ -37,7 +37,18 @@
+       "com.davidpovarsky.NotebookHebrew.Widgets"
+     ],
+     "environmentLoader": "/Users/m1/.config/apple-signing/env.sh",
+-    "existingLaneLockCustody": null,
++    "existingLaneLockCustody": {
++      "P2ArchiveOrSignScopeActive": false,
++      "PRO01ArchiveOrSignScopeActive": false,
++      "admissionMustReaffirmCurrentCustody": true,
++      "coordinationAssertionOnly": true,
++      "existingReleaseLaneLockHeld": true,
++      "filesystemLockClaim": false,
++      "heldFileDescriptorClaim": false,
++      "kind": "CURRENT_LOGICAL_RELEASE_CUSTODY",
++      "owner": "/root",
++      "soleOwnerAcknowledgement": "msg-3a02c87f05ca486b89dbaa3cd79f5f87"
++    },
+     "id": "original-signing-preflight-mac1-01",
+     "installedInputWritesAllowed": false,
+     "installedKeychain": "/Users/m1/Library/Keychains/apple-signing.keychain-db",
+@@ -283,5 +294,5 @@
+     "sourceStageResultSHA256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a"
+   },
+   "wholeSeconds": 120,
+-  "workerSHA256": "cd2693991be6caf71ede0c6472a2aa4c32c571962ef8318b28340203c919cebb"
++  "workerSHA256": "dd848d23e3532d172c3374f44eab98a8725e858979afc3c9d83aab17ae22228e"
+ }
+--- bd210/README.md
++++ logical-custody/README.md
+@@ -2,7 +2,7 @@
+ 
+ This packet invokes unchanged frozen57 release_preflight.py bdebc2 and release_config.py8b38 once. Its canonical release root, existing env.sh, command and normal Aqua501 context are original. The outer is an explicit derivation of the already-used02ec/eac3/2fd8 finite metadata controls. The historical1101 standalone outer executable has not been recovered.
+ 
+-The original release-lane lock custody remains null. Historical AD899b records held=true without a path; the retained signing folder has receipts only. This candidate refuses before invoking preflight until the original path, metadata and authority are bound. The known bba source lock is not substituted for it; no lock is created or chmodded.
++Historical AD899b records existingReleaseLaneLockHeld=true but no path, FD, inode or acquisition API. Original bdebc2/8b38 have no lock calls, and PREPARED2c1f88 requires a root release execution join. The prior distinct filesystem-lock requirement was an added interpretation and is removed. CURRENT LOGICAL release custody is explicitly bound to root sole-owner ACK msg-3a02c87f05ca486b89dbaa3cd79f5f87 and current P2/PRO01 no-Archive/sign scopes; fresh admission must reaffirm this exact custody and the original boolean coordination assertion. No held FD or filesystem lock is claimed. The existing bba shared source-preservation lock remains unchanged; no lock is created or chmodded.
+ 
+ Current read337d/FULLa1 and COPY800d/FULL33bd are bound. Source710 and the ten qualified installed files are checked before and after the one original command. The canonical SHA-scoped diagnostic must be absent initially. Existing installed identity, profiles and entitlements are read; there is no unlock, search-list, trust/TCC change, signing, build, export or upload.
+ 

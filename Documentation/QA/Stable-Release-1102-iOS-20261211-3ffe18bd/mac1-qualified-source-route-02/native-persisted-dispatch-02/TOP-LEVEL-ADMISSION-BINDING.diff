@@ -1,0 +1,47 @@
+--- native-persisted-dispatch-01/RUN-NATIVE2.prepared.py
++++ native-persisted-dispatch-02/RUN-NATIVE2.prepared.py
+@@ -93,9 +93,9 @@
+ try:
+  entry=(Q/"NATIVE-ENTRY.prepared.py").read_text()
+  assert entry.count('raw="ROOT_FILL_NATIVE_ADMISSION_JSON".encode("utf-8")')==1
+- assert entry.count('admission_sha="ROOT_FILL_FRESH_ADMISSION_SHA256"')==1
++ assert entry.splitlines().count('admission_sha="ROOT_FILL_FRESH_ADMISSION_SHA256"')==1
+  entry=entry.replace('raw="ROOT_FILL_NATIVE_ADMISSION_JSON".encode("utf-8")',"raw="+repr(raw_ad.decode())+'.encode("utf-8")')
+- entry=entry.replace('admission_sha="ROOT_FILL_FRESH_ADMISSION_SHA256"',"admission_sha="+repr(sha(raw_ad)))
++ entry=entry.replace('\nadmission_sha="ROOT_FILL_FRESH_ADMISSION_SHA256"\n',"\nadmission_sha="+repr(sha(raw_ad))+"\n")
+  assert 'assert admission_sha!="ROOT_FILL_FRESH_ADMISSION_SHA256"' in entry
+  persist("ADMISSION.native.actual.json",raw_ad);persist("NATIVE-ENTRY.actual.py",entry.encode())
+  # Original native controller owns its60-second reserve; no earlier outer timeout is added.
+--- native-persisted-dispatch-01/PLAN.dispatch.prepared.json
++++ native-persisted-dispatch-02/PLAN.dispatch.prepared.json
+@@ -35,8 +35,8 @@
+       "sha256": "ab3c83bebec344b3fa160d644afd157f8c6125fc248819a316906dda46884a10"
+     },
+     "RUN-NATIVE2.prepared.py": {
+-      "bytes": 10765,
+-      "sha256": "fe77efa2de410a21d19ca78f7db431706c63a2998fe742efe797c7ce687f48fa"
++      "bytes": 10789,
++      "sha256": "4eea7b9a3ce0b6142091282ccf99b053ebab8de2ee6674e9926dae25e4b6c44a"
+     }
+   },
+   "gcpMinimumPeerBytes": 16777216,
+@@ -73,7 +73,7 @@
+     "Second SSH process reads only exact terminal RESULT/ADMISSION/LAUNCH-RESULT with bounded fd identity custody, then executes unchanged boundab3c physical body in that SAME process.",
+     "Persist exact raw RESULT/FULL; prove both owned GCP SSH groups absent twice; outer Sentinel natural terminal still separately required."
+   ],
+-  "sourcePreparationHEAD": "0310c90bfb44c1664b9fa18ada5cdb9ea5e786b7",
++  "sourcePreparationHEAD": "e4d98ed8953c7b9d6545ccb3bb05dcebcebac96f",
+   "status": "SOURCE_ONLY_NOT_ADMITTED_NOT_RUN",
+   "stderrMaximumBytesPerTransport": 65536,
+   "stdoutMaximumBytesPerTransport": 2097152
+--- native-persisted-dispatch-01/ADMISSION.native-dispatch.prepared.json
++++ native-persisted-dispatch-02/ADMISSION.native-dispatch.prepared.json
+@@ -21,7 +21,7 @@
+   "currentActualPeerFutureDiskBytes": null,
+   "currentActualPeerFutureRAMBytes": null,
+   "currentPeerEvidenceReference": null,
+-  "dispatchPlanSHA256": "92859916926085f2519975c2c6bf2e63256f4c2531a6af7cacf1e8496f09884c",
++  "dispatchPlanSHA256": "6de2c03be4d1befca90a385d226a51c47e6caf948c9476d0956843b899ee7686",
+   "gcpPeerAdditionalBudgetBytes": 16777216,
+   "owner": "/root/asana_quality_storage",
+   "peerAdditionalBudgetBytes": 3758096384,

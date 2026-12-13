@@ -1,0 +1,25 @@
+{
+  "schema": "NotebookPrivateSigningInputCustodyCorrection.v1",
+  "priorCommit": "f1866f4611af603bf21029660d7ce6a713c335db",
+  "oldWorkerSHA256": "01ae82560f2934d8e537b07bd8db86d5b783cdea72c35dae253d650abd8b0622",
+  "newWorkerSHA256": "6eae88fa1ae5a0cb054ff50ae6d756b1a96fbd4f8178bd7f19c105ca77950518",
+  "newPlanSHA256": "e6d122df6daa99c66d909ad2bf6fddcb35fe07f84b3d1b3b47aa752db0e95554",
+  "diffSHA256": "64e5c9a7040ce593eca304a01cec817b91ac75a139576b2ef1daa5b64ca411d0",
+  "workerExactInverseSHA256": "01ae82560f2934d8e537b07bd8db86d5b783cdea72c35dae253d650abd8b0622",
+  "onlyBehavior": [
+    "Bind opened regular descriptor to checked leaf identity and complete manifest metadata",
+    "Require stable descriptor and current leaf after read",
+    "Reject group/other writable owned destination parents before READY and each creation; never change existing modes"
+  ],
+  "unchanged": [
+    "Ten original inputs and exact hashes",
+    "O_EXCL/O_NOFOLLOW target creation",
+    "Source content hash checks",
+    "60/40/20 bounds and all resource caps",
+    "No profile payload evidence or resident archive",
+    "Both-host independent closure and provider terminal"
+  ],
+  "testsRun": 0,
+  "MacCalls": 0,
+  "ASTParseOnly": true
+}

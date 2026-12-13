@@ -1,0 +1,331 @@
+--- RUN-CURRENT472.prepared.py
++++ RUN-NATIVE2.prepared.py
+@@ -1,31 +1,34 @@
+ #!/usr/bin/env python3
+-"""Persisted single-host sequencing of reviewed ENTRY -> natural SSH terminal -> independent PHYSICAL.
+-No second worker, retry, altered selection, or native successor. Original 60/40/20 and16MiB caps apply.
++"""Persist unchanged original native ENTRY -> natural terminal -> exact RESULT binding -> independent PHYSICAL.
++No new tests, retry, device recovery, producer policy, or native acceptance. Original1500/60 remains.
+ """
+ import base64,datetime as dt,hashlib,json,os,resource,shlex,signal,stat,subprocess,sys,time
+ from pathlib import Path
+ sys.dont_write_bytecode=True
+ Q=Path(__file__).resolve().parent
+-assert len(sys.argv)==4,"operator ADMISSION.json ADMISSION_SHA256 absent_GCP_evidence"
++assert len(sys.argv)==4,"operator ADMISSION.native.json ADMISSION_SHA256 absent_GCP_evidence"
+ ad_path=Path(sys.argv[1]);raw_ad=ad_path.read_bytes()
+ sha=lambda b:hashlib.sha256(b).hexdigest()
+ assert sha(raw_ad)==sys.argv[2]
+-A=json.loads(raw_ad);P=json.loads((Q/"PLAN.prepared.json").read_bytes())
+-assert A["authorizedByRoot"] is True and A["authorizeRetirement"] is True
+-assert A["authorizeExactCurrent0721Retirement"] is True and A["rootAdmissionReference"]
++A=json.loads(raw_ad);P=json.loads((Q/"PLAN.dispatch.prepared.json").read_bytes())
++assert A["rootNativeGranted"] is True and A["rootAllocationConfirmed"] is True and A["rootAdmissionReference"]
++assert A["templateOnly"] is False and A["automaticSuccessor"] is False
+ assert A["owner"]==P["owner"]=="/root/asana_quality_storage"
+-assert sha((Q/"PLAN.prepared.json").read_bytes())==A["planSHA256"]
+-assert sha((Q/"ENTRY-ENVELOPE.prepared.py").read_bytes())==P["entrySHA256"]
+-assert sha((Q/"PHYSICAL.prepared.py").read_bytes())==P["physicalSHA256"]
++assert A["phase"]=="callback-native" and A["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
++assert A["planSHA256"]==P["nativeExecutionPlanSHA256"]=="07bd75e0f7040e7c820e0f0cfcd48f621b99d3a96d70154f211414e040625033"
++assert sha((Q/"PLAN.dispatch.prepared.json").read_bytes())==A["dispatchPlanSHA256"]
++for name,row in P["controls"].items():
++ assert Path(name).name==name and sha((Q/name).read_bytes())==row["sha256"]
++assert P["originalWholeSeconds"]==1500 and P["originalClosureSeconds"]==60
+ now=lambda:dt.datetime.now(dt.timezone.utc)
+ start=time.monotonic();start_utc=now()
+-assert start_utc<dt.datetime.fromisoformat(A["startByUTC"])
+-remaining=(dt.datetime.fromisoformat(A["hardDeadlineUTC"])-start_utc).total_seconds()
+-assert 20<remaining<=60
++assert 0<=(start_utc-dt.datetime.fromisoformat(A["at"])).total_seconds()<=300
++remaining=(dt.datetime.fromisoformat(A["absoluteDeadlineUTC"])-start_utc).total_seconds()
++assert 60<remaining<=1500
+ end=start+remaining
+ ev=Path(sys.argv[3])
+ allowed=Path("/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd")
+-assert ev.parent==allowed and ev.name.startswith("stable-release-1102-current0721-retirement-")
++assert ev.parent==allowed and ev.name.startswith("stable-release-1102-mac1-callback-native-")
+ assert not os.path.lexists(ev)
+ assert type(A["gcpPeerAdditionalBudgetBytes"]) is int and A["gcpPeerAdditionalBudgetBytes"]>=16*1024**2
+ v=os.statvfs(str(allowed));assert v.f_bavail*v.f_frsize>=96*1024**2+16*1024**2+A["gcpPeerAdditionalBudgetBytes"]
+@@ -82,56 +85,75 @@
+  b=outpath.read_bytes();e=errpath.read_bytes()
+  assert len(b)<=2*1024**2 and len(e)<=65536
+  return row,b,e
+-R={"schema":"NotebookCurrent472PersistedDispatch.v1","startedUTC":start_utc.isoformat(),
+-   "outcome":"HANDOFF_REQUIRED","retirementCompleted":False,"physicalClosureConfirmed":False,
+-   "originalWholeSeconds":60,"originalActiveSeconds":40,"originalClosureSeconds":20,
+-   "noAutomaticRetry":True,"noAutomaticSuccessor":True,"outerProviderNaturalTerminalStillRequired":True}
++R={"schema":"NotebookOriginalNativePersistedDispatch.v1","startedUTC":start_utc.isoformat(),
++   "outcome":"HANDOFF_REQUIRED","nativeOutcome":None,"physicalClosureConfirmed":False,
++   "originalWholeSeconds":1500,"originalClosureSeconds":60,
++   "originalNativeControlsUnchanged":True,"noAutomaticRetry":True,"noAutomaticSuccessor":True,
++   "outerProviderNaturalTerminalStillRequired":True}
+ try:
+- files={}
+- for n in ("PLAN.prepared.json",P["controllerFile"],"INPUTS.json","finite_observer.py","small_phase_launcher.py"):
+-  b=(Q/n).read_bytes();files[n]={"base64":base64.b64encode(b).decode(),"bytes":len(b),"sha256":sha(b)}
+- bound={"files":files,"totalBytes":sum(x["bytes"] for x in files.values())}
+- entry=(Q/"ENTRY-ENVELOPE.prepared.py").read_text()
+- entry=entry.replace('BOUND=json.loads("__BOUND_INPUTS_JSON__")',"BOUND=json.loads("+repr(json.dumps(bound))+")")
+- entry=entry.replace('AUTH=json.loads("__ROOT_ADMISSION_JSON__")',"AUTH=json.loads("+repr(json.dumps(A))+")")
+- assert "__BOUND_INPUTS_JSON__" not in entry and "__ROOT_ADMISSION_JSON__" not in entry
+- persist("ADMISSION.actual.json",raw_ad);persist("ENTRY.actual.py",entry.encode())
+- entry_terminal,stdout,stderr=invoke("entry",entry,12)
++ entry=(Q/"NATIVE-ENTRY.prepared.py").read_text()
++ assert entry.count('raw="ROOT_FILL_NATIVE_ADMISSION_JSON".encode("utf-8")')==1
++ assert entry.count('admission_sha="ROOT_FILL_FRESH_ADMISSION_SHA256"')==1
++ entry=entry.replace('raw="ROOT_FILL_NATIVE_ADMISSION_JSON".encode("utf-8")',"raw="+repr(raw_ad.decode())+'.encode("utf-8")')
++ entry=entry.replace('admission_sha="ROOT_FILL_FRESH_ADMISSION_SHA256"',"admission_sha="+repr(sha(raw_ad)))
++ assert 'assert admission_sha!="ROOT_FILL_FRESH_ADMISSION_SHA256"' in entry
++ persist("ADMISSION.native.actual.json",raw_ad);persist("NATIVE-ENTRY.actual.py",entry.encode())
++ # Original native controller owns its60-second reserve; no earlier outer timeout is added.
++ # An overrun remains HANDOFF rather than extending the original absolute deadline.
++ entry_terminal,stdout,stderr=invoke("entry",entry,0)
+  assert entry_terminal["naturalTerminal"] and entry_terminal["exitCode"] in (0,1)
+  decoded=[]
+  for line in stdout.splitlines():
+   try:decoded.append(json.loads(line))
+   except (ValueError,UnicodeDecodeError):pass
+- fact=next(x for x in decoded if x.get("state")=="ENTERED_CURRENT0721_OBJECT_ONLY_RETIREMENT")
+- launch=next(x for x in decoded if "launcherPID" in x and "childPID" in x)
+- result=next(x for x in decoded if x.get("schema")=="NotebookCurrent0721ObjectRetirement.v1")
+- terminal=next(x for x in decoded if "outerDeadlineExceeded" in x)
+- assert terminal["outerDeadlineExceeded"] is False and terminal["childExitCode"] in (0,1)
+- result_raw=(json.dumps(result,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode()
+- result_ref=persist("RESULT.worker.json",result_raw,terminal=True)
+- persist("ENTRY.mac.json",fact["entry"],terminal=True)
+- actual={"providerNaturalTerminal":True,"providerFinishedAt":entry_terminal["finishedAt"],
+-         "providerKind":"natural SSH entry transport; outer GCP provider terminal remains separate",
+-         "resultSHA256":result_ref["sha256"],"actualWorkerPID":result["controllerPID"],
+-         "actualWorkerPGID":result["controllerPGID"],"launcherChildPID":launch["childPID"],
+-         "launcherChildPGID":launch["childPGID"],"workerResultRaw":result_raw.decode()}
+- physical=(Q/"PHYSICAL.prepared.py").read_text().replace(
+-  'ACTUAL=json.loads("__ACTUAL_RESULT_AND_LAUNCHER_JSON__")',"ACTUAL=json.loads("+repr(json.dumps(actual))+")")
+- assert "__ACTUAL_RESULT_AND_LAUNCHER_JSON__" not in physical
+- persist("PHYSICAL.actual.py",physical.encode(),terminal=True)
+- closed,out,err=invoke("physical",physical,2)
++ fact=next(x for x in decoded if x.get("state")=="MAC1_NATIVE_ENTRY")
++ dispatch=next(x for x in decoded if x.get("state")=="DISPATCHED_ONCE")
++ terminal=next(x for x in decoded if x.get("state")=="WRAPPER_TERMINAL")
++ assert fact["admissionSHA256"]==sha(raw_ad)
++ assert terminal["exitCode"]==entry_terminal["exitCode"]
++ assert dispatch["wrapperPID"]==terminal["wrapperPID"] and dispatch["wrapperPGID"]==terminal["wrapperPGID"]
++ persist("ENTRY.mac.json",fact,terminal=True);persist("NATIVE-TERMINAL.mac.json",terminal,terminal=True)
++ actual={"entryNaturalTerminal":True,"entryExitCode":entry_terminal["exitCode"],
++         "wrapperPID":terminal["wrapperPID"],"wrapperPGID":terminal["wrapperPGID"],
++         "admissionSHA256":sha(raw_ad),"absoluteDeadlineUTC":A["absoluteDeadlineUTC"],
++         "entryTransportReference":"ssh-native-entry:"+str(entry_terminal["pid"])+":"+entry_terminal["at"],
++         "entryFinishedAt":entry_terminal["finishedAt"],
++         "physicalTemplateBase64":base64.b64encode((Q/"NATIVE-PHYSICAL.prepared.py").read_bytes()).decode()}
++ binder=(Q/"BIND-AND-CLOSE-NATIVE.prepared.py").read_text().replace(
++  'ACTUAL=json.loads("__ACTUAL_NATIVE_TERMINAL_JSON__")',"ACTUAL=json.loads("+repr(json.dumps(actual))+")")
++ assert "__ACTUAL_NATIVE_TERMINAL_JSON__" not in binder
++ persist("BIND-AND-CLOSE-NATIVE.actual.py",binder.encode(),terminal=True)
++ closed,out,err=invoke("physical",binder,2)
++ decoded=[]
++ for line in out.splitlines():
++  try:decoded.append(json.loads(line))
++  except (ValueError,UnicodeDecodeError):pass
++ custody=next(x for x in decoded if x.get("schema")=="NotebookNativeTerminalCustody.v1")
++ result_raw=base64.b64decode(custody.pop("resultBase64"),validate=True)
++ assert len(result_raw)==custody["resultBytes"]<=1048576 and sha(result_raw)==custody["resultSHA256"]
++ assert custody["resultPath"]==P["nativeEvidenceRoot"]+"/RESULT.json" and custody["readOnly"] is True
++ result=json.loads(result_raw);assert result["admission"]==A
++ result_ref=persist("RESULT.mac-raw.json",result_raw,terminal=True)
++ persist("TERMINAL-CUSTODY.json",custody,terminal=True)
+  assert closed["naturalTerminal"] and closed["exitCode"]==0
+- physical_result=json.loads(out)
+- assert physical_result["physicalSHA256"] and physical_result["physicalPath"]==P["physicalReceiptPath"]
+- R.update(outcome="WORKER_AND_PHYSICAL_RETURNED",retirementCompleted=result["retirementCompleted"],
+-          workerOutcome=result["outcome"],resultSHA256=result_ref["sha256"],physical=physical_result,
+-          physicalClosureConfirmed=True,providerKind="natural SSH entry and physical transports; outer provider still required")
++ physical_result=next(x for x in decoded if "physicalSHA256" in x and "physical" in x)
++ full=physical_result["physical"];full_raw=(json.dumps(full,indent=2)+"\n").encode()
++ assert sha(full_raw)==physical_result["physicalSHA256"]
++ assert physical_result["physicalPath"]==P["nativeEvidenceRoot"]+"/PHYSICAL-CLOSURE.json"
++ assert full["physicalClosureConfirmed"] is True and full["resultSHA256"]==result_ref["sha256"]
++ assert full["observerPID"]==custody["observerPID"] and full["observerPGID"]==custody["observerPGID"]
++ assert full["originalAbsoluteDeadlineUTC"]==dt.datetime.fromisoformat(A["absoluteDeadlineUTC"]).isoformat()
++ physical_ref=persist("PHYSICAL.mac-raw.json",full_raw,terminal=True)
++ R.update(outcome="NATIVE_AND_PHYSICAL_RETURNED",nativeOutcome=result["outcome"],
++          runtimeExecuted=result["runtimeExecuted"],resultSHA256=result_ref["sha256"],
++          physicalSHA256=physical_ref["sha256"],physicalClosureConfirmed=True,
++          freeBytes=full["freeBytes"],actualNativeTests=result.get("testSummary"),
++          providerMeaning="Physical providerJob explicitly identifies natural SSH native-entry transport; outer GCP Sentinel provider terminal remains separate.")
+ except BaseException as exc:
+  R["error"]={"type":type(exc).__name__,"message":str(exc)}
+ finally:
+  R.update(endedUTC=now().isoformat(),elapsedSeconds=time.monotonic()-start,
+           withinOriginalWholeDeadline=time.monotonic()<=end,children=children)
+- # Actual known GCP children only, twice; no foreign process signals.
+  observations=[]
+  for i in range(2):
+   alive=[]
+@@ -145,6 +167,7 @@
+  R["GCPKnownChildren"]=observations
+  if any(x["alive"] for x in observations) or time.monotonic()>end:
+   R["outcome"]="HANDOFF_REQUIRED";R["physicalClosureConfirmed"]=False
++ R.update(endedUTC=now().isoformat(),elapsedSeconds=time.monotonic()-start,withinOriginalWholeDeadline=time.monotonic()<=end)
+  persist("DISPATCH-RESULT.json",R,terminal=True)
+  print(json.dumps(R,sort_keys=True),flush=True)
+-sys.exit(0 if R["physicalClosureConfirmed"] and R["outcome"]=="WORKER_AND_PHYSICAL_RETURNED" else 1)
++sys.exit(0 if R["physicalClosureConfirmed"] and R["outcome"]=="NATIVE_AND_PHYSICAL_RETURNED" else 1)
+--- NEW
++++ BIND-AND-CLOSE-NATIVE.prepared.py
+@@ -0,0 +1,61 @@
++"""New bounded result-custody binding for persisted original native entry -> physical sequencing.
++This reads only the exact completed native evidence; it does not test, create devices, or accept results.
++"""
++from pathlib import Path
++import os,stat,socket,json,hashlib,base64,datetime,time
++ACTUAL=json.loads("__ACTUAL_NATIVE_TERMINAL_JSON__")
++started=time.monotonic()
++absolute=datetime.datetime.fromisoformat(ACTUAL["absoluteDeadlineUTC"])
++end=min(started+10,started+(absolute-datetime.datetime.now(datetime.timezone.utc)).total_seconds())
++assert os.getuid()==0 and socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
++ev=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02")
++assert ACTUAL["entryNaturalTerminal"] is True and ACTUAL["entryExitCode"] in (0,1)
++for p in (ev,)+tuple(ev.parents):
++ s=p.lstat();assert stat.S_ISDIR(s.st_mode) and not stat.S_ISLNK(s.st_mode)
++assert ev.lstat().st_uid==501 and ev.lstat().st_gid==20
++def read(name,cap):
++ assert time.monotonic()<end
++ p=ev/name;s=p.lstat()
++ assert stat.S_ISREG(s.st_mode) and not stat.S_ISLNK(s.st_mode)
++ assert (s.st_uid,s.st_gid,s.st_nlink)==(501,20,1) and 0<s.st_size<=cap
++ fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)
++ identity=lambda v:(v.st_dev,v.st_ino,v.st_uid,v.st_gid,v.st_mode,v.st_nlink,v.st_size,v.st_mtime_ns)
++ try:
++  f=os.fstat(fd);assert stat.S_ISREG(f.st_mode) and identity(f)==identity(s)
++  chunks=[];total=0
++  while True:
++   assert time.monotonic()<end
++   b=os.read(fd,min(65536,cap+1-total))
++   if not b:break
++   chunks.append(b);total+=len(b);assert total<=cap
++  raw=b"".join(chunks)
++  assert len(raw)==s.st_size and identity(os.fstat(fd))==identity(s) and identity(p.lstat())==identity(s)
++ finally:os.close(fd)
++ return raw
++adraw=read("ADMISSION.json",131072)
++assert hashlib.sha256(adraw).hexdigest()==ACTUAL["admissionSHA256"]
++a=json.loads(adraw);assert a["absoluteDeadlineUTC"]==ACTUAL["absoluteDeadlineUTC"]
++result=read("RESULT.json",1048576);r=json.loads(result)
++launch=read("LAUNCH-RESULT.json",131072);lr=json.loads(launch)
++assert r["admission"]==a and r["sourceSHA"]==a["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
++assert lr["state"]=="WRAPPER_TERMINAL" and lr["exitCode"]==ACTUAL["entryExitCode"]
++assert lr["wrapperPID"]==ACTUAL["wrapperPID"] and lr["wrapperPGID"]==ACTUAL["wrapperPGID"]
++assert time.monotonic()<end
++print(json.dumps({"schema":"NotebookNativeTerminalCustody.v1","resultPath":str(ev/"RESULT.json"),
++ "resultSHA256":hashlib.sha256(result).hexdigest(),"resultBytes":len(result),
++ "resultBase64":base64.b64encode(result).decode(),"launchResultSHA256":hashlib.sha256(launch).hexdigest(),
++ "workerOutcome":r["outcome"],"admissionSHA256":hashlib.sha256(adraw).hexdigest(),
++ "readOnly":True,"acceptanceClaimed":False,"observerPID":os.getpid(),"observerPGID":os.getpgrp(),
++ "elapsedSeconds":time.monotonic()-started,"wholeDeadlineUTC":ACTUAL["absoluteDeadlineUTC"]}),flush=True)
++
++# The same process now binds and runs the unchanged reviewed physical body.
++# There is no extra child, second native invocation, or unrecorded process group.
++template=base64.b64decode(ACTUAL["physicalTemplateBase64"],validate=True)
++assert hashlib.sha256(template).hexdigest()=="ab3c83bebec344b3fa160d644afd157f8c6125fc248819a316906dda46884a10"
++physical=template.decode()
++physical=physical.replace('"ROOT_FILL_ACTUAL_RESULT_SHA256"',repr(hashlib.sha256(result).hexdigest()))
++physical=physical.replace("ROOT_FILL_PROVIDER_EXIT_CODE",str(ACTUAL["entryExitCode"]))
++physical=physical.replace('"ROOT_FILL_ACTUAL_PROVIDER_JOB"',repr(ACTUAL["entryTransportReference"]))
++physical=physical.replace('"ROOT_FILL_PROVIDER_FINISHED_AT"',repr(ACTUAL["entryFinishedAt"]))
++assert "ROOT_FILL_" not in physical and time.monotonic()<end
++exec(compile(physical,"NATIVE-PHYSICAL.bound.py","exec"),{"__name__":"__main__"})
+--- NEW
++++ PLAN.dispatch.prepared.json
+@@ -0,0 +1,80 @@
++{
++  "actual": {
++    "nativeAdmissionSHA256": null,
++    "nativeResult": null,
++    "physical": null,
++    "providerTerminal": null,
++    "rootGrant": null
++  },
++  "admissionGranted": false,
++  "constraints": {
++    "elapsedWholeStartsAtOriginalAdmission": true,
++    "freshActualNativeGrantRequired": true,
++    "newTestFramework": false,
++    "noAutomaticRetry": true,
++    "noAutomaticSuccessor": true,
++    "noEarlyNativeProducerTimeoutAdded": true,
++    "originalEntryAndPhysicalByteExact": true,
++    "originalNativeAcceptanceUnchanged": "exact2PASS0FAIL0SKIP0expected plus original device/source/Products/custody gates",
++    "originalProducerOwns60SecondReserve": true,
++    "originalTestOraclesChanged": false,
++    "providerReferenceMeaning": "Physical providerJob is explicitly ssh-native-entry:<actual GCP PID>:<actual time>; its exit/time are natural original native-entry SSH transport. Outer Sentinel provider natural terminal remains a separate receipt.",
++    "unknownMissingTerminalOrReceipt": "HANDOFF_REQUIRED; never retry or infer success/closure"
++  },
++  "controls": {
++    "BIND-AND-CLOSE-NATIVE.prepared.py": {
++      "bytes": 3855,
++      "sha256": "96a8d1119d843696d253b60bb0d1e4f8076bf21f80b3e52115ea8f9e5e600537"
++    },
++    "NATIVE-ENTRY.prepared.py": {
++      "bytes": 3816,
++      "sha256": "16babf17e274c55ebf11d48bd56a6ca264c137cdb40ab7eb87347f1d6a751551"
++    },
++    "NATIVE-PHYSICAL.prepared.py": {
++      "bytes": 13023,
++      "sha256": "ab3c83bebec344b3fa160d644afd157f8c6125fc248819a316906dda46884a10"
++    },
++    "RUN-NATIVE2.prepared.py": {
++      "bytes": 10765,
++      "sha256": "fe77efa2de410a21d19ca78f7db431706c63a2998fe742efe797c7ce687f48fa"
++    }
++  },
++  "gcpMinimumPeerBytes": 16777216,
++  "gcpNEWBytes": 16777216,
++  "gcpRAMBytes": 268435456,
++  "gcpReserveBytes": 100663296,
++  "gcpTerminalReserveInsideOwnBytes": 1048576,
++  "nativeEvidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02",
++  "nativeExecutionPlanSHA256": "07bd75e0f7040e7c820e0f0cfcd48f621b99d3a96d70154f211414e040625033",
++  "originalClosureSeconds": 60,
++  "originalNativeNEWBytes": 2147483648,
++  "originalNativeRAMBytes": 3221225472,
++  "originalPhysicalHelperSeconds": 40,
++  "originalReferences": {
++    "controller9952": "9952534c942ad4466e23d81d87d8e2d089300b10a9cb06c9519ccddd68d93f39",
++    "launcher8453": "84531682c904575979e88be54735735487c676e1476915f56b6354a85585edd2",
++    "nativePlan07bd": "07bd75e0f7040e7c820e0f0cfcd48f621b99d3a96d70154f211414e040625033",
++    "observere121": "e1212ea95125d8538085ada29aecbc775a4f58bb1c2fc6e4b65e6a4e19aa88f5",
++    "originalAdmissionTemplate": "02ce6fa6ff8c2c7ba78951c903eadcfb6682116737ac23a5a9c8e44711eb1420",
++    "originalEntry": "16babf17e274c55ebf11d48bd56a6ca264c137cdb40ab7eb87347f1d6a751551",
++    "originalPhysical": "ab3c83bebec344b3fa160d644afd157f8c6125fc248819a316906dda46884a10",
++    "preparedPlanbf7b": "bf7b9911bd33aae563add6565ccfabb7b1b45d0f039080e7c52868326b5f0360",
++    "sequencerPattern": "90ffd0ff04f30b32970b9f289d4304b173fd4bdda8cedafc7e791581b94ee29c"
++  },
++  "originalTestCommandSeconds": 1080,
++  "originalWholeSeconds": 1500,
++  "owner": "/root/asana_quality_storage",
++  "resultCustodyMaximumBytes": 1048576,
++  "resultCustodyReadSeconds": 10,
++  "schema": "NotebookOriginalNativePersistedDispatchPlan.v1",
++  "sequence": [
++    "Existing original16babf entry, original8453 launcher and unchanged9952 native run once.",
++    "Wait actual natural entry SSH terminal; parse original ENTRY/DISPATCH/WRAPPER_TERMINAL bytes.",
++    "Second SSH process reads only exact terminal RESULT/ADMISSION/LAUNCH-RESULT with bounded fd identity custody, then executes unchanged boundab3c physical body in that SAME process.",
++    "Persist exact raw RESULT/FULL; prove both owned GCP SSH groups absent twice; outer Sentinel natural terminal still separately required."
++  ],
++  "sourcePreparationHEAD": "0310c90bfb44c1664b9fa18ada5cdb9ea5e786b7",
++  "status": "SOURCE_ONLY_NOT_ADMITTED_NOT_RUN",
++  "stderrMaximumBytesPerTransport": 65536,
++  "stdoutMaximumBytesPerTransport": 2097152
++}
+--- ADMISSION.native.prepared.json
++++ ADMISSION.native-dispatch.prepared.json
+@@ -21,6 +21,8 @@
+   "currentActualPeerFutureDiskBytes": null,
+   "currentActualPeerFutureRAMBytes": null,
+   "currentPeerEvidenceReference": null,
++  "dispatchPlanSHA256": "92859916926085f2519975c2c6bf2e63256f4c2531a6af7cacf1e8496f09884c",
++  "gcpPeerAdditionalBudgetBytes": 16777216,
+   "owner": "/root/asana_quality_storage",
+   "peerAdditionalBudgetBytes": 3758096384,
+   "peerAdditionalRAMBytes": 2147483648,

@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1797057512.1074696,
+    "duration_s": 0.28,
+    "error": null,
+    "exit_code": 1,
+    "finished_at": "2026-12-12T06:38:32.406268+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_d225b940175f",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"state\": \"GCP_DISPATCH_ORIGINAL_NATIVE2_ONCE\", \"at\": \"2026-12-12T06:38:32.229999+00:00\", \"pid\": 1608669, \"pgid\": 1608668, \"admissionPath\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/root-control-recovery-2312/MAC1-NATIVE2-ADMISSION-20261212T063832229999.json\", \"admissionSHA256\": \"4e8c7482245954be7245bbdbf2569c7d34d6d86a2a1381bcffd9af90ea874804\", \"absoluteDeadlineUTC\": \"2026-12-12T07:03:32.229999+00:00\", \"gcpEvidence\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac1-callback-native-02\"}\n{\"GCPKnownChildren\": [{\"alive\": [], \"at\": \"2026-12-12T06:38:32.290377+00:00\"}, {\"alive\": [], \"at\": \"2026-12-12T06:38:32.390536+00:00\"}], \"children\": [], \"elapsedSeconds\": 0.10060982301365584, \"endedUTC\": \"2026-12-12T06:38:32.390589+00:00\", \"error\": {\"message\": \"\", \"type\": \"AssertionError\"}, \"nativeOutcome\": null, \"noAutomaticRetry\": true, \"noAutomaticSuccessor\": true, \"originalClosureSeconds\": 60, \"originalNativeControlsUnchanged\": true, \"originalWholeSeconds\": 1500, \"outcome\": \"HANDOFF_REQUIRED\", \"outerProviderNaturalTerminalStillRequired\": true, \"physicalClosureConfirmed\": false, \"schema\": \"NotebookOriginalNativePersistedDispatch.v1\", \"startedUTC\": \"2026-12-12T06:38:32.289998+00:00\", \"withinOriginalWholeDeadline\": true}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "warning",
+    "source": "script_run@host_d9371d7904a92eba",
+    "started_at": "2026-12-12T06:38:32.128707+00:00",
+    "status": "failed",
+    "timeout_s": 1510,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

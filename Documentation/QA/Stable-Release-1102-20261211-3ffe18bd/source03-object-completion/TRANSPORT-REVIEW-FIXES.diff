@@ -1,0 +1,35 @@
+--- reviewed-draft/STREAM-CONTINUATION.prepared.py
++++ STREAM-CONTINUATION.prepared.py
+@@ -71,7 +71,15 @@
+   if rd:
+    block=os.read(proc.stdout.fileno(),65536)
+    if block:out.write(block);out.flush()
+- tail=proc.stdout.read();out.write(tail);out.flush()
++ # Even an exited SSH process does not prove that every inherited pipe writer closed.
++ while True:
++  remaining=deadline-time.time()-15
++  assert remaining>0,"Terminal output drain exceeded the original finite allowance"
++  rd,_,_=select.select([proc.stdout.fileno()],[],[],min(1,remaining))
++  if not rd:continue
++  block=os.read(proc.stdout.fileno(),65536)
++  if not block:break
++  out.write(block);out.flush()
+  result.update(outcome="TRANSPORT_AND_REMOTE_EXIT_ZERO" if proc.returncode==0 else "REMOTE_NONZERO_RECONCILE",sshExit=proc.returncode,sentBytes=sent)
+ except BaseException as exc:
+  result.update(error=type(exc).__name__+": "+str(exc),sentBytes=sent,remoteOutcomeUnknown=ready)
+@@ -88,4 +96,4 @@
+  out.close();err.close()
+  (evidence_path/"TRANSPORT-RESULT.json").write_text(json.dumps(result,indent=2)+"\n")
+  print(json.dumps({"outcome":result["outcome"],"sentBytes":sent,"sshExit":proc.poll(),"resultPath":str(evidence_path/"TRANSPORT-RESULT.json"),"resultSHA256":sha(evidence_path/"TRANSPORT-RESULT.json"),"externalPairedPhysicalClosureRequired":True}),flush=True)
+-sys.exit(0 if result.get("sshExit")==0 and sent==plan["objectTransferBytes"] else 1)
++sys.exit(0 if result["outcome"]=="TRANSPORT_AND_REMOTE_EXIT_ZERO" and sent==plan["objectTransferBytes"] else 1)
+--- reviewed-draft/REMOTE-ENVELOPE.prepared.py
++++ REMOTE-ENVELOPE.prepared.py
+@@ -47,6 +47,7 @@
+ assert not live,("New compiler producer requires root join",live)
+ helper=BASE/"control-source-01/finite_observer.py"
+ assert sha(helper)=="6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
++sys.dont_write_bytecode=True
+ spec=importlib.util.spec_from_file_location("finite_observer_existing",helper);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+ memory=mod.memory_observation(time.monotonic()+6)
+ total=int(run(["/usr/sbin/sysctl","-n","hw.memsize"],3));free=shutil.disk_usage(BASE).free

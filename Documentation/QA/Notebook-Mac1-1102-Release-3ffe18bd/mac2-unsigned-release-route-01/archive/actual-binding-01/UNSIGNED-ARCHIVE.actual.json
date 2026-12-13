@@ -1,0 +1,212 @@
+{
+  "actualManagedPlan": {
+    "derived": "/Users/m1/caches/managed/derived/b6d05440205f2e8c330f237e",
+    "job_key": "b6d05440205f2e8c330f237e",
+    "package_key": "7395facf8adaf75d2e6598e8",
+    "packages": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8",
+    "profile": "ios-appstore-release-2026121102-3ffe18bd",
+    "project": "Notebook",
+    "sources": "/Users/m1/caches/managed/sources/b6d05440205f2e8c330f237e",
+    "workspace": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+    "workspace_lock_key": "89cc359ad5c3bda068dc0182.workspace.lock"
+  },
+  "actualManagedPlanSHA256": "ad671d020704091ef5115c737b44b0013dbbe6527b2031d56d796e46c271a01b",
+  "actualSigningPreflight": null,
+  "build": "2026121102",
+  "cacheCopyContract": {
+    "destination": "/Users/m1/caches/managed/sources/b6d05440205f2e8c330f237e",
+    "directories": [
+      "checkouts",
+      "repositories"
+    ],
+    "doNotReuseMacQAResultAsArchiveCacheReceipt": true,
+    "noCompiledCacheHitClaim": true,
+    "originalManifestField": "destinationAfter",
+    "originalReceiptFields": [
+      "outcome=PASS",
+      "destination",
+      "sourceUnchanged",
+      "independentFileInodes",
+      "alternateTargetsOwned",
+      "manifestPath",
+      "manifestSHA256"
+    ],
+    "source": "/Users/m1/caches/managed/sources/1c27976098a9f84a2c9d9f4a",
+    "unchangedSharedPackageKey": "7395facf8adaf75d2e6598e8"
+  },
+  "cacheFilesSHA256": "ebc5d5fcc23a9013f23ad83ca1cd210d3e2cd71fb1b84d9ba839be8abd9d86e3",
+  "cacheStageReceiptSHA256": "7825293b8223e52bf4d0d5ae7ad6d33dbf1586eff8447abdf7ec986a4bb98e1f",
+  "candidateHost": "Mac2",
+  "candidateHostID": "host_a7a5c99a2800101b",
+  "command": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+    "--project",
+    "Notebook",
+    "--profile",
+    "ios-appstore-release-2026121102-3ffe18bd",
+    "--dependency-file",
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "--need-gib",
+    "5",
+    "--margin-gib",
+    "1",
+    "--",
+    "-quiet",
+    "-hideShellScriptEnvironment",
+    "-project",
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Notebook.xcodeproj",
+    "-scheme",
+    "Notebook",
+    "-configuration",
+    "AppStore",
+    "-destination",
+    "generic/platform=iOS",
+    "-archivePath",
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/archives/57f8ff693807/NotebookUnsigned.xcarchive",
+    "-disableAutomaticPackageResolution",
+    "-onlyUsePackageVersionsFromResolvedFile",
+    "-skipPackageUpdates",
+    "-jobs",
+    "2",
+    "-resultBundlePath",
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/unsigned-archive-01/result.xcresult",
+    "-showBuildTimingSummary",
+    "CODE_SIGNING_ALLOWED=NO",
+    "CODE_SIGNING_REQUIRED=NO",
+    "CODE_SIGN_IDENTITY=",
+    "DEVELOPMENT_TEAM=NA6HPWARQ2",
+    "archive"
+  ],
+  "commandAlreadyExecuted": false,
+  "effectiveXcodeArgv": [
+    "/usr/bin/xcodebuild",
+    "-quiet",
+    "-hideShellScriptEnvironment",
+    "-project",
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Notebook.xcodeproj",
+    "-scheme",
+    "Notebook",
+    "-configuration",
+    "AppStore",
+    "-destination",
+    "generic/platform=iOS",
+    "-archivePath",
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/archives/57f8ff693807/NotebookUnsigned.xcarchive",
+    "-disableAutomaticPackageResolution",
+    "-onlyUsePackageVersionsFromResolvedFile",
+    "-skipPackageUpdates",
+    "-jobs",
+    "2",
+    "-resultBundlePath",
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/unsigned-archive-01/result.xcresult",
+    "-showBuildTimingSummary",
+    "CODE_SIGNING_ALLOWED=NO",
+    "CODE_SIGNING_REQUIRED=NO",
+    "CODE_SIGN_IDENTITY=",
+    "DEVELOPMENT_TEAM=NA6HPWARQ2",
+    "archive",
+    "-derivedDataPath",
+    "/Users/m1/caches/managed/derived/b6d05440205f2e8c330f237e",
+    "-clonedSourcePackagesDirPath",
+    "/Users/m1/caches/managed/sources/b6d05440205f2e8c330f237e",
+    "-packageCachePath",
+    "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8"
+  ],
+  "environment": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "export": false,
+  "managedTool": {
+    "implementation": "/Users/m1/.local/share/mac-storage/mac_storage.py",
+    "implementationSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+    "path": "/Users/m1/.local/bin/mac-storage",
+    "sha256": "7c44295da9f650a6cebbc9fa155c2583592bf8b5da4aaf6a76301e47c4af8530"
+  },
+  "originalRecipe": {
+    "gitCommit": "40832babf573fa723c591cccbe4e6c2e34bcc09b",
+    "gitPath": "Documentation/QA/Notebook-Acceptance-20261210/release-candidate-2026121101/archive-execution/UNSIGNED-ARCHIVE-PREPARED.json",
+    "sha256": "91ac2b1b0450a356098785424ea520f71ff53e5d9708285457800b20aa629a25"
+  },
+  "pins": [
+    {
+      "HEAD": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "identity": "beautiful-mermaid-swift",
+      "path": "checkouts/beautiful-mermaid-swift"
+    },
+    {
+      "HEAD": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "identity": "elk-swift",
+      "path": "checkouts/elk-swift"
+    },
+    {
+      "HEAD": "927141c25475f99a0f2a5e1b4e2318005bc99fa1",
+      "identity": "itorahshortcutskit",
+      "path": "checkouts/iTorahShortcutsKit"
+    },
+    {
+      "HEAD": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "identity": "swiftmath",
+      "path": "checkouts/SwiftMath"
+    },
+    {
+      "HEAD": "8397a860c6955924b584c50c5265c6aac0970015",
+      "identity": "swiftsoup",
+      "path": "checkouts/SwiftSoup"
+    }
+  ],
+  "resourceProposal": {
+    "closureReserveSeconds": 180,
+    "commandLimitSeconds": 3000,
+    "controllerLimitSeconds": 3180,
+    "jobs": 2,
+    "newDiskForecastBytes": 5368709120,
+    "operatingDiskMarginBytes": 4294967296,
+    "operatingRAMMarginBytes": 2147483648,
+    "ownRAMForecastBytes": 3221225472
+  },
+  "schema": "NotebookUnsignedArchivePreparation.v1",
+  "sdk": "iphoneos27.0",
+  "shippingProducts": [
+    {
+      "bundleID": "com.davidpovarsky.NotebookHebrew",
+      "path": "Products/Applications/Notebook.app",
+      "target": "Notebook"
+    },
+    {
+      "bundleID": "com.davidpovarsky.NotebookHebrew.Widgets",
+      "path": "Products/Applications/Notebook.app/PlugIns/NotebookWidgets.appex",
+      "target": "NotebookWidgets"
+    },
+    {
+      "bundleID": "com.davidpovarsky.NotebookHebrew.Share",
+      "path": "Products/Applications/Notebook.app/PlugIns/NotebookShare.appex",
+      "target": "NotebookShare"
+    },
+    {
+      "bundleID": "com.davidpovarsky.NotebookHebrew.QuickLook",
+      "path": "Products/Applications/Notebook.app/PlugIns/NotebookQuickLook.appex",
+      "target": "NotebookQuickLook"
+    },
+    {
+      "bundleID": "com.davidpovarsky.NotebookHebrew.Thumbnail",
+      "path": "Products/Applications/Notebook.app/PlugIns/NotebookThumbnail.appex",
+      "target": "NotebookThumbnail"
+    }
+  ],
+  "signing": false,
+  "sourceCustodyReceiptSHA256": "293ed7d2eb3d64f54c95c1f74d30a184702418044c071f4aaf9dfb747a687b62",
+  "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+  "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "state": "ACTUAL_CACHE_BOUND_NOT_ADMITTED_ARCHIVE_NOT_RUN",
+  "testsOrArchiveDispatchesByPreparation": 0,
+  "toolchain": "Xcode 27.0\nBuild version 27A266a",
+  "upload": false,
+  "version": "1.5.2"
+}

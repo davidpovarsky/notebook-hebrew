@@ -120,6 +120,42 @@ final class FileChangeTests: XCTestCase {
         field.insertText(name, replacementRange: field.selectedRange())
         field.doCommand(by: #selector(NSResponder.insertNewline(_:)))
     }
+
+    /// Holds the real serialized file-change queue, rather than replacing rename or its failure result.
+    /// A taken destination is rejected before NotebookSlowWrites, so a write delay cannot hold that outcome.
+    private func holdRenames(in workspace: Workspace, sidebar: SidebarController) -> AsyncStream<Void>.Continuation {
+        let gate = AsyncStream<Void>.makeStream()
+        let held = workspace.changeFiles { _ in for await _ in gate.stream {} }
+        addTeardownBlock { @MainActor in
+            if let editor = sidebar.outline.window?.firstResponder as? NSTextView {
+                editor.doCommand(by: #selector(NSResponder.cancelOperation(_:)))
+            }
+            gate.continuation.finish()
+            await held.value
+            await workspace.changeFiles { _ in }.value
+            await workspace.linksFollowed()
+            await NoteDocument.allWritten()
+        }
+        return gate.continuation
+    }
+
+    /// Starts an actual field-editor session and leaves the typed name uncommitted.
+    private func editingName(_ name: String, for fileName: String, in sidebar: SidebarController) throws -> (field: NSTextField, editor: NSTextView) {
+        let row = try XCTUnwrap(row(fileName, in: sidebar))
+        sidebar.outline.scrollRowToVisible(row)
+        sidebar.beginRenaming(try XCTUnwrap((sidebar.outline.item(atRow: row) as? FileNode)?.url))
+        let field = try XCTUnwrap((sidebar.outline.view(atColumn: 0, row: row, makeIfNecessary: false) as? SidebarFileCell)?.label)
+        let editor = try XCTUnwrap(field.currentEditor() as? NSTextView)
+        editor.insertText(name, replacementRange: editor.selectedRange())
+        return (field, editor)
+    }
+
+    private func renameCompletions(in workspace: Workspace) async throws {
+        await workspace.changeFiles { _ in }.value
+        // Observe a UI turn after the real result. This delay does not join the separate field completion;
+        // the same regression cases also run against the pre-fix Sidebar to expose that completion's effect.
+        try await Task.sleep(for: .milliseconds(50))
+    }
     #endif
 
     private func assertNothingOnTheMainThread(file: StaticString = #filePath, line: UInt = #line) {
@@ -164,6 +200,142 @@ final class FileChangeTests: XCTestCase {
         XCTAssertEqual(names(under: papers, in: sidebar), ["Draft", "Other"])
         XCTAssertTrue(exists(draft))
         XCTAssertEqual(try String(contentsOf: other, encoding: .utf8), "# Other\n")
+        assertNothingOnTheMainThread()
+    }
+
+
+    /// The rejected name returns while the same row is already being edited again. The newer draft and its
+    /// subsequent real rename must both survive the older failure.
+    func testAFailedSidebarRenameCannotReplaceANewerEdit() async throws {
+        let (workspace, sidebar) = try await makeSidebar()
+        _ = showEditor(of: workspace)
+        let gate = holdRenames(in: workspace, sidebar: sidebar)
+        let first = try editingName("Other", for: "Draft.md", in: sidebar)
+        first.editor.doCommand(by: #selector(NSResponder.insertNewline(_:)))
+        let next = try editingName("Plan revised", for: "Draft.md", in: sidebar)
+        XCTAssertTrue(next.field === first.field, "the newer edit must exercise the same actual field")
+        let valueWhileEditing = next.field.stringValue
+
+        gate.finish()
+        try await renameCompletions(in: workspace)
+        XCTAssertTrue(workspace.newNames.isEmpty, "the original failed rename has not completed")
+        XCTAssertTrue(next.field.currentEditor() === next.editor)
+        XCTAssertEqual(next.editor.string, "Plan revised", "the older failure replaced the active draft")
+        XCTAssertEqual(next.field.stringValue, valueWhileEditing, "the older completion rewrote the newer field")
+        XCTAssertTrue(exists(draft))
+        XCTAssertEqual(try String(contentsOf: other, encoding: .utf8), "# Other\n")
+
+        next.editor.doCommand(by: #selector(NSResponder.insertNewline(_:)))
+        try await renameCompletions(in: workspace)
+        let renamed = papers.appendingPathComponent("Plan revised.md")
+        XCTAssertEqual(try String(contentsOf: renamed, encoding: .utf8), "# Draft\n\n![Chart](.assets/chart.png)\n")
+        XCTAssertFalse(exists(draft))
+        XCTAssertNotNil(row("Plan revised.md", in: sidebar))
+        assertNothingOnTheMainThread()
+    }
+
+    /// AppKit recycles the rejected rename's real cell for a different document while its queue is held.
+    /// The late completion must not write the old basename onto that document.
+    func testAFailedSidebarRenameCannotReplaceAReusedRow() async throws {
+        for index in 0..<32 {
+            try "# Archive \(index)\n".write(to: archive.appendingPathComponent(String(format: "Entry %02d.md", index)),
+                                         atomically: true, encoding: .utf8)
+        }
+        let (workspace, sidebar) = try await makeSidebar()
+        _ = showEditor(of: workspace)
+        let window = try XCTUnwrap(sidebar.outline.window)
+        window.makeKeyAndOrderFront(nil)
+        window.layoutIfNeeded()
+        guard window.isVisible else { return XCTFail("reuse requires the actual visible sidebar window") }
+        let papersNode = try XCTUnwrap(workspace.node(for: papers, reading: false))
+        let archiveNode = try XCTUnwrap(workspace.node(for: archive, reading: false))
+        sidebar.outline.collapseItem(archiveNode)
+        sidebar.outline.layoutSubtreeIfNeeded()
+        let gate = holdRenames(in: workspace, sidebar: sidebar)
+        let first = try editingName("Other", for: "Draft.md", in: sidebar)
+        first.editor.doCommand(by: #selector(NSResponder.insertNewline(_:)))
+        sidebar.outline.deselectAll(nil)
+        guard first.field.currentEditor() == nil, sidebar.outline.selectedRowIndexes.isEmpty else {
+            return XCTFail("Return must end editing and ordinary deselection must release the original row")
+        }
+        // Visible, selected or edited cells remain in use. Release those real AppKit conditions first.
+        // This one original patience budget covers detachment and reuse; no extra wait or retry is added.
+        let reuseDeadline = Date().addingTimeInterval(TestRun.patience)
+        sidebar.outline.collapseItem(papersNode)
+        try await until("the collapsed rename field left the real outline", seconds: max(0, reuseDeadline.timeIntervalSinceNow)) {
+            sidebar.outline.layoutSubtreeIfNeeded()
+            return sidebar.outline.row(for: first.field) < 0
+        }
+        guard sidebar.outline.row(for: first.field) < 0 else {
+            return XCTFail("the original field is still attached, so it is not a reuse candidate")
+        }
+        sidebar.outline.expandItem(archiveNode)
+        let archiveRows = (0..<sidebar.outline.numberOfRows).filter {
+            guard let node = sidebar.outline.item(atRow: $0) as? FileNode else { return false }
+            return FileNode.samePath(node.url.deletingLastPathComponent(), archive)
+        }
+        let firstArchiveRow = try XCTUnwrap(archiveRows.first)
+        let lastArchiveRow = try XCTUnwrap(archiveRows.last)
+        // One fixed end-to-start viewport turnover requests actual row reuse; AppKit chooses the instance.
+        sidebar.outline.scrollRowToVisible(lastArchiveRow)
+        sidebar.outline.layoutSubtreeIfNeeded()
+        sidebar.outline.scrollRowToVisible(firstArchiveRow)
+        sidebar.outline.layoutSubtreeIfNeeded()
+
+        var reused: FileNode?
+        try await until("the original field was reused for an Archive document", seconds: max(0, reuseDeadline.timeIntervalSinceNow)) {
+            sidebar.outline.layoutSubtreeIfNeeded()
+            for row in 0..<sidebar.outline.numberOfRows {
+                guard let node = sidebar.outline.item(atRow: row) as? FileNode,
+                      FileNode.samePath(node.url.deletingLastPathComponent(), self.archive),
+                      let cell = sidebar.outline.view(atColumn: 0, row: row, makeIfNecessary: false) as? SidebarFileCell,
+                      cell.label === first.field else { continue }
+                reused = node
+                return true
+            }
+            return false
+        }
+        let current = try XCTUnwrap(reused, "the regression requires observed reuse, not an assumed row index; "
+            + "visibleRows=\(sidebar.outline.rows(in: sidebar.outline.visibleRect)), "
+            + "selectedRows=\(sidebar.outline.selectedRowIndexes), fieldRow=\(sidebar.outline.row(for: first.field)), "
+            + "editing=\(first.field.currentEditor() != nil)")
+        let expectedName = current.name
+        let expectedContents = try String(contentsOf: current.url, encoding: .utf8)
+        XCTAssertEqual(first.field.stringValue, expectedName)
+
+        gate.finish()
+        try await renameCompletions(in: workspace)
+        XCTAssertTrue(workspace.newNames.isEmpty)
+        let currentRow = sidebar.outline.row(for: first.field)
+        guard currentRow >= 0 else { return XCTFail("the reused field left the outline before verification") }
+        XCTAssertTrue((sidebar.outline.item(atRow: currentRow) as? FileNode) === current)
+        XCTAssertEqual(first.field.stringValue, expectedName, "the failed rename wrote onto the recycled field")
+        XCTAssertEqual(try String(contentsOf: current.url, encoding: .utf8), expectedContents)
+        XCTAssertTrue(exists(draft))
+        XCTAssertEqual(try String(contentsOf: other, encoding: .utf8), "# Other\n")
+        assertNothingOnTheMainThread()
+    }
+
+    /// A failure postponed while another row is edited is shown once that edit ends. Cancelling the second draft
+    /// changes neither file and does not leave the first row's rejected name on screen.
+    func testAFailedSidebarRenameRefreshesAfterAnotherEditEnds() async throws {
+        let (workspace, sidebar) = try await makeSidebar()
+        _ = showEditor(of: workspace)
+        let gate = holdRenames(in: workspace, sidebar: sidebar)
+        try typeName("Other", for: "Draft.md", in: sidebar)
+        let next = try editingName("Still editing", for: "Other.md", in: sidebar)
+
+        gate.finish()
+        try await renameCompletions(in: workspace)
+        XCTAssertTrue(workspace.newNames.isEmpty)
+        XCTAssertEqual(next.editor.string, "Still editing")
+        XCTAssertTrue(next.field.currentEditor() === next.editor)
+        next.editor.doCommand(by: #selector(NSResponder.cancelOperation(_:)))
+        try await renameCompletions(in: workspace)
+        XCTAssertEqual(names(under: papers, in: sidebar), ["Draft", "Other"])
+        XCTAssertEqual(try String(contentsOf: draft, encoding: .utf8), "# Draft\n\n![Chart](.assets/chart.png)\n")
+        XCTAssertEqual(try String(contentsOf: other, encoding: .utf8), "# Other\n")
+        XCTAssertFalse(exists(papers.appendingPathComponent("Still editing.md")))
         assertNothingOnTheMainThread()
     }
 

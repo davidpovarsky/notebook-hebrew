@@ -1,0 +1,365 @@
+--- original/archive_cache_copy.py
++++ mac1/archive_cache_copy.py
+@@ -67,7 +67,7 @@
+     return rows
+ assert plan["schema"]=="NotebookArchiveFivePinSourceCopy.v1"
+ assert plan["sourceSHA"]==ad["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+-assert plan["owner"]==ad["owner"]=="/root/asana_quality_storage"
++assert plan["owner"]==ad["owner"]=="/root/apple_notes_sync"
+ assert ad["rootAllocationConfirmed"] is True and ad["rootAdmissionReference"]
+ assert ad["role"]=="import" and ad["planSHA256"]==digest(plan_path)
+ assert digest(__file__)==plan["controllerSHA256"]
+@@ -203,28 +203,37 @@
+     producers=[{"pid":int(x.split(None,1)[0]),"executable":x.split(None,1)[1]} for x in census if len(x.split(None,1))==2 and Path(x.split(None,1)[1]).name in producer_names]
+     assert all(p["pid"] in ad["joinedProducerPIDs"] for p in producers),("Unjoined producer",producers)
+     write(ev/"FRESH-ADMISSION.json",{"at":now(),"memory":fresh,"freeBytes":shutil.disk_usage(src).free,"requiredDiskBytes":needdisk,"requiredRAMBytes":needram,"producers":producers,"peerReference":ad["currentPeerEvidenceReference"]})
+-    for binding in [plan["sourceStageResult"],plan["sourceStageFull"],plan["archiveProfileRead"],plan["archiveProfileFull"],plan["archiveManagedPlan"],plan["donorManagedLease"]]:receipt(binding)
++    for binding in [plan["sourceStageResult"],plan["sourceStageFull"],plan["archiveProfileRead"],plan["archiveProfileFull"],plan["archiveManagedPlan"]]:receipt(binding)
+     sr=receipt(plan["sourceStageResult"]);sf=receipt(plan["sourceStageFull"])
+     assert sr["outcome"]=="PASS" and sr["sourceSHA"]==plan["sourceSHA"]
+     assert sf["outcome"]=="FULL_PHYSICAL_RETURN" and sf["resultSHA256"]==plan["sourceStageResult"]["sha256"]
+     pf=receipt(plan["archiveProfileFull"]);assert pf["outcome"]=="FULL_PHYSICAL_RETURN" and pf["resultSHA256"]==plan["archiveProfileRead"]["sha256"]
+     assert receipt(plan["archiveManagedPlan"])==plan["cachePlan"]
+-    lease=receipt(plan["donorManagedLease"])
+-    assert lease["state"]=="finished" and lease["exit_code"]==0 and lease["sources"]==str(donor) and lease["workspace"]==str(src)
++    observed=receipt(plan["archiveProfileRead"])
++    assert observed["outcome"]=="READ_ONLY_METADATA_PASS" and observed["sourceSHA"]==plan["sourceSHA"]
++    assert observed["sourceUnchanged"] is True and observed["donorLeaseUnchanged"] is True
++    assert observed["donorLeaseBefore"]==plan["observedDonorLease"]=={"path":"/Users/m1/.local/state/mac-storage/leases/a91c58bffefd76a0164b27c3.json","exists":False}
++    assert observed["sharedPackageRoot"]==plan["observedPackageRoot"]
++    assert plan["observedPackageRoot"]=={"path":"/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8","exists":False,"repositoriesExists":False,"metadataOnlyNoByteCustodyClaim":True}
++    assert observed["archiveLease"]=={"path":plan["newManagedLeasePath"],"exists":False}
++    assert observed["newArchiveSourceCacheAbsent"] is True and observed["newArchiveDerivedAbsent"] is True
++    assert observed["donorRepositoryNames"]==plan["repositoryNames"]
++    assert not os.path.lexists(plan["observedDonorLease"]["path"]),"Observed-absent donor lease appeared before locks"
+     assert not os.path.lexists(plan["newManagedLeasePath"]) and not os.path.lexists(dest)
+     ordinary(dest.parent);ordinary(donor);ordinary(src)
+     for name in plan["locks"]:
+         p=Path(name);ordinary(p,"file")
+         f=p.open("rb");fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);locks.append(f);result["lockPaths"].append(name)
+     # Recheck protected proof/lease bytes after locks, before new cache creation.
+-    assert digest(Path(plan["donorManagedLease"]["path"]),work_deadline)==plan["donorManagedLease"]["sha256"]
++    assert not os.path.lexists(plan["observedDonorLease"]["path"]),"Observed-absent donor lease appeared"
+     source_before=source_identity("source-before")
+     assert digest(src/plan["dependencyLockRelativePath"],work_deadline)==plan["dependencyLockSHA256"]
+     assert sorted(p.name for p in (donor/"checkouts").iterdir())==sorted(Path(p["path"]).name for p in plan["pins"])
+     assert sorted(p.name for p in (donor/"repositories").iterdir())==sorted(plan["repositoryNames"])
+     donor_before=tree_manifest(donor,work_deadline);check_owners(donor,donor_before)
+-    package=Path(cache["packages"])/"repositories";ordinary(package)
+-    package_before=tree_manifest(package,work_deadline)
++    package_root=Path(cache["packages"])
++    assert str(package_root)==plan["observedPackageRoot"]["path"]
++    assert not os.path.lexists(package_root),"Observed-absent shared package root appeared before copy"
+     cache["sources"]=str(donor)
+     pins_before=verify_pins("pins-before",work_deadline);clean_all(donor/"checkouts","all-clean-before")
+     selected=[x for x in donor_before if x["path"].split("/",1)[0] in ("checkouts","repositories")]
+@@ -268,16 +277,16 @@
+             a=(donor/item["path"]).lstat();b=(dest/item["path"]).lstat()
+             assert (a.st_dev,a.st_ino)!=(b.st_dev,b.st_ino) and b.st_nlink==1
+     assert tree_manifest(donor,work_deadline)==donor_before,"Donor cache changed"
+-    assert tree_manifest(package,work_deadline)==package_before,"Package cache changed"
++    assert not os.path.lexists(package_root),"Observed-absent shared package root appeared"
+     assert source_identity("source-after")==source_before
+-    assert digest(Path(plan["donorManagedLease"]["path"]),work_deadline)==plan["donorManagedLease"]["sha256"]
++    assert not os.path.lexists(plan["observedDonorLease"]["path"]),"Observed-absent donor lease appeared"
+     assert not os.path.lexists(plan["newManagedLeasePath"])
+     manifest={"source":str(donor),"sourceBefore":donor_before,"destination":str(dest),"destinationAfter":after,"alternateRebindings":[{k:v for k,v in x.items() if k!="newBytes"} for x in alternates]}
+     mp=ev/"CACHE-FILES.json";mh=write(mp,manifest)
+     allocated_now=allocated(dest)+allocated(ev)+allocated(plan_path.parent)
+     assert allocated_now<=plan["newDiskForecastBytes"],"Actual copied allocation exceeds original128MiB"
+     guard()
+-    result.update(outcome="PASS",manifestPath=str(mp),manifestSHA256=mh,sourceUnchanged=True,packageCacheUnchanged=True,
++    result.update(outcome="PASS",manifestPath=str(mp),manifestSHA256=mh,sourceUnchanged=True,packageCacheUnchanged=True,packageCacheAbsencePreserved=True,donorLeaseAbsencePreserved=True,
+                   independentFileInodes=True,alternateTargetsOwned=True,pinsBefore=pins_before,pinsAfter=pins_after,
+                   allocatedBytes=allocated_now,forecastAllocatedBytes=forecast,entryCount=len(after),copyOperation="Independent file bytes, then exactly five owned alternates")
+ except BaseException as exc:
+--- original/REMOTE-ENVELOPE.prepared.py
++++ mac1/REMOTE-ENVELOPE.prepared.py
+@@ -7,7 +7,7 @@
+ assert hashlib.sha256(planbytes).hexdigest()==AD["planSHA256"]
+ plan=json.loads(planbytes);cfg=plan["hosts"][AD["role"]];base=pathlib.Path(cfg["root"])
+ assert os.getuid()==0 and socket.gethostname()==cfg["hostname"]
+-assert AD["rootAllocationConfirmed"] is True and AD["owner"]=="/root/asana_quality_storage"
++assert AD["rootAllocationConfirmed"] is True and AD["owner"]=="/root/apple_notes_sync"
+ assert AD["sourceSHA"]==plan["sourceSHA"] and AD["rootAdmissionReference"]
+ deadline=datetime.datetime.fromisoformat(AD["absoluteDeadlineUTC"]).timestamp()
+ assert 20<deadline-time.time()<=120 and datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(AD["startByUTC"])
+@@ -25,7 +25,7 @@
+ assert previous["sourceStageFull"]["outcome"]=="FULL_PHYSICAL_RETURN" and previous["sourceStageFull"]["resultSHA256"]==plan["sourceStageResult"]["sha256"]
+ assert previous["archiveProfileFull"]["outcome"]=="FULL_PHYSICAL_RETURN" and previous["archiveProfileFull"]["resultSHA256"]==plan["archiveProfileRead"]["sha256"]
+ assert previous["archiveManagedPlan"]==plan["cachePlan"]
+-assert not os.path.lexists(base/"control-archive-cache-copy-01") and not os.path.lexists(plan["evidenceRoot"])
++assert not os.path.lexists(base/"control-archive-cache-copy-mac1-01") and not os.path.lexists(plan["evidenceRoot"])
+ assert not os.path.lexists(plan["destination"])
+ expected={plan["controllerFile"]:plan["controllerSHA256"],"finite_observer.py":plan["observerSHA256"],"transit_launcher.py":plan["launcherSHA256"],PLAN_NAME:AD["planSHA256"]}
+ assert set(FILES)==set(expected)
+@@ -35,7 +35,7 @@
+  assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==expected[n]
+  data[n]=b
+ assert sum(map(len,data.values()))<131072
+-ctrl=base/"control-archive-cache-copy-01";ctrl.mkdir(mode=0o755);os.chown(ctrl,501,20)
++ctrl=base/"control-archive-cache-copy-mac1-01";ctrl.mkdir(mode=0o755);os.chown(ctrl,501,20)
+ for name,b in data.items():
+  f=ctrl/name
+  with f.open("xb") as out:out.write(b);out.flush();os.fsync(out.fileno())
+--- original/PHYSICAL.prepared.py
++++ mac1/PHYSICAL.prepared.py
+@@ -7,7 +7,7 @@
+ def remaining(cap=3):
+  r=end-time.time();assert r>0,"Closure deadline exhausted";return min(r,cap)
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+-ev=P/"ios-cache-source-stage-01";rp=ev/"RESULT.json"
++ev=P/"ios-cache-source-stage-mac1-01";rp=ev/"RESULT.json"
+ result=json.loads(rp.read_bytes());assert sha(rp)==REQUEST["resultSHA256"]
+ pids={result["controllerPID"],REQUEST["launcherPID"],REQUEST["childPID"]}
+ groups={result["controllerPGID"],REQUEST["launcherPGID"],REQUEST["childPGID"]}
+--- original/PLAN.archive-cache-copy.prepared.json
++++ mac1/PLAN.archive-cache-copy.prepared.json
+@@ -1,14 +1,87 @@
+ {
+-  "schema": "NotebookArchiveFivePinSourceCopy.v1",
+-  "status": "PREPARED_NOT_ADMITTED",
+-  "owner": "/root/asana_quality_storage",
+-  "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+-  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+-  "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+-  "sourceManifestPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/SOURCE-57f8ff69.json",
+-  "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
++  "GCPNewDiskForecastBytes": 16777216,
++  "GCPRAMForecastBytes": 268435456,
++  "GCPReserveBytes": 100663296,
++  "activeSeconds": 100,
++  "actualCacheFilesSHA256": null,
++  "actualCopyPhysicalSHA256": null,
++  "actualCopyResultSHA256": null,
++  "alternateMap": {
++    "SwiftMath": "SwiftMath-843ed1ef",
++    "SwiftSoup": "SwiftSoup-04d4e63a",
++    "beautiful-mermaid-swift": "beautiful-mermaid-swift-b33dfee2",
++    "elk-swift": "elk-swift-c0e11bee",
++    "iTorahShortcutsKit": "iTorahShortcutsKit-66b07a33"
++  },
++  "archiveDispatched": false,
++  "archiveManagedPlan": {
++    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/archive-profile-mac1-read-01/MANAGED-PLAN.json",
++    "sha256": "c014371bc07a902e9f542ae4354d3b94e6ace58c24375ebe35d56a6715aace3d"
++  },
++  "archiveProfileFull": {
++    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/archive-profile-mac1-read-01/PHYSICAL-CLOSURE.json",
++    "sha256": "a1e619cd0e287f68b266c7f6b2c2f44e943bc776be4852de8610bf5285a27414"
++  },
++  "archiveProfileRead": {
++    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/archive-profile-mac1-read-01/RESULT.json",
++    "sha256": "337d3072b0ac5b44f459082eb8f1ca6bb788b0432a7f83d8f721e8440977a35c"
++  },
++  "automaticRetry": false,
++  "automaticSuccessor": false,
++  "cachePlan": {
++    "derived": "/Users/m1/caches/managed/derived/37b47c9d37c6f6a27957eb43",
++    "job_key": "37b47c9d37c6f6a27957eb43",
++    "package_key": "7395facf8adaf75d2e6598e8",
++    "packages": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8",
++    "profile": "ios-appstore-release-2026121102-3ffe18bd",
++    "project": "Notebook",
++    "sources": "/Users/m1/caches/managed/sources/37b47c9d37c6f6a27957eb43",
++    "workspace": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
++    "workspace_lock_key": "bba6792006962f1e03fb4d80.workspace.lock"
++  },
++  "closureReserveSeconds": 20,
++  "controllerFile": "archive_cache_copy.py",
++  "controllerSHA256": "d6d751cf34ff6df2f6e37d90a4c89fb53b203db010ace14056ecc866bf1ae7c2",
+   "dependencyLockRelativePath": "Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+   "dependencyLockSHA256": "b72ff2f3099c6b4b8ace60565deaa68753fa6a30a8449c8c474a549f9ca56732",
++  "destination": "/Users/m1/caches/managed/sources/37b47c9d37c6f6a27957eb43",
++  "evidenceAllowanceBytes": 16777216,
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/ios-cache-source-stage-mac1-01",
++  "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
++  "hosts": {
++    "import": {
++      "RAMForecastBytes": 268435456,
++      "hostID": "host_4b47bdb65d00e49d",
++      "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
++      "linkID": "link_6b05f2866b80819186b74f8c85154eac",
++      "newDiskForecastBytes": 134217728,
++      "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd"
++    }
++  },
++  "launcherSHA256": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a",
++  "locks": [
++    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/notebookkit.operation.lock",
++    "/Users/m1/.local/state/mac-storage/locks/bba6792006962f1e03fb4d80.workspace.lock",
++    "/Users/m1/.local/state/mac-storage/locks/0dd3a18084e38571f15567f7.workspace.lock"
++  ],
++  "newDiskForecastBytes": 134217728,
++  "newManagedLeasePath": "/Users/m1/.local/state/mac-storage/leases/37b47c9d37c6f6a27957eb43.json",
++  "observedDonorLease": {
++    "exists": false,
++    "path": "/Users/m1/.local/state/mac-storage/leases/a91c58bffefd76a0164b27c3.json"
++  },
++  "observedPackageRoot": {
++    "exists": false,
++    "metadataOnlyNoByteCustodyClaim": true,
++    "path": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8",
++    "repositoriesExists": false
++  },
++  "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
++  "operatingDiskMarginBytes": 4294967296,
++  "operatingRAMMarginBytes": 2684354560,
++  "ownRAMForecastBytes": 268435456,
++  "owner": "/root/apple_notes_sync",
++  "packageCacheCopiedOrModified": false,
+   "pins": [
+     {
+       "HEAD": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+@@ -36,111 +109,54 @@
+       "path": "checkouts/SwiftSoup"
+     }
+   ],
+-  "source": "/Users/m1/caches/managed/sources/1c27976098a9f84a2c9d9f4a",
+-  "destination": "/Users/m1/caches/managed/sources/b6d05440205f2e8c330f237e",
+-  "cachePlan": {
+-    "workspace": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+-    "workspace_lock_key": "89cc359ad5c3bda068dc0182.workspace.lock",
+-    "project": "Notebook",
+-    "profile": "ios-appstore-release-2026121102-3ffe18bd",
+-    "job_key": "b6d05440205f2e8c330f237e",
+-    "package_key": "7395facf8adaf75d2e6598e8",
+-    "derived": "/Users/m1/caches/managed/derived/b6d05440205f2e8c330f237e",
+-    "sources": "/Users/m1/caches/managed/sources/b6d05440205f2e8c330f237e",
+-    "packages": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8"
++  "provenance": {
++    "GCPForecastInterpretation": "Inherited upper bounds retained; no old GCP stream operator included or allocation acquired.",
++    "actualMac1ReadFullSHA256": "a1e619cd0e287f68b266c7f6b2c2f44e943bc776be4852de8610bf5285a27414",
++    "actualMac1ReadResultSHA256": "337d3072b0ac5b44f459082eb8f1ca6bb788b0432a7f83d8f721e8440977a35c",
++    "adapter120secondEnvelopeIsExplicitProposal": true,
++    "archiveConsumerSHA256": "018ceea08e63a390585bb77a88fb8ca85292274d6748169cd7846ca40956c34f",
++    "donorLeaseNoCreation": true,
++    "existingAdapterSHA256": "b155fafe5c9ce489f3eb62599d81958c5c2d4d84b37eb8a04b416bb5fd17433a",
++    "explicitlyNewAdapter": true,
++    "historicalCopyManifestSHA256": "8e0459a90c34059da5775bd383086c5a0b0217014b9cce40e4d68887c2bcfa89",
++    "historicalCopyReceiptSHA256": "088773c838b735644b3cf4050d917ade6e88976d4fb05c12e1387e8cb74a1e0c",
++    "newScope": "Actual Mac1/source/receipt/normal-lock bindings plus exact observed-absent donor lease and7395 cases. Independent copy algorithm and five alternates unchanged.",
++    "operatingMarginsBinding": "Original Mac1 OS4GiB disk/current2.5GiB RAM; Mac2 6GiB disk value not transplanted.",
++    "original128MiBAllocationPreserved": true,
++    "originalStandaloneCopyBodyRecovered": false,
++    "packageRootNoCreation": true
+   },
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-source-stage-01",
+-  "sourceStageResult": {
+-    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/cache-completion-01/RESULT.json",
+-    "sha256": "293ed7d2eb3d64f54c95c1f74d30a184702418044c071f4aaf9dfb747a687b62"
+-  },
+-  "sourceStageFull": {
+-    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/cache-completion-01/PHYSICAL-CLOSURE.json",
+-    "sha256": "5b4df12d19014ce0ce04d86645ad709e955bfec13584ece2bebadcbc8b62664c"
+-  },
+-  "archiveProfileRead": {
+-    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/archive-profile-read-02/RESULT.json",
+-    "sha256": "e27bb6480e8f7224641f8c187247acff932028c206340f7a1e0ce209a6f01a2f"
+-  },
+-  "archiveProfileFull": {
+-    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/archive-profile-read-02/PHYSICAL-CLOSURE.json",
+-    "sha256": "bbd1c3b7a2b3d7f103f71c6e1397c7c43c9a05b7e4686564b457cc23fe5c0358"
+-  },
+-  "archiveManagedPlan": {
+-    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/archive-profile-read-02/MANAGED-PLAN.json",
+-    "sha256": "ad671d020704091ef5115c737b44b0013dbbe6527b2031d56d796e46c271a01b"
+-  },
+-  "donorManagedLease": {
+-    "path": "/Users/m1/.local/state/mac-storage/leases/1c27976098a9f84a2c9d9f4a.json",
+-    "sha256": "0a8d89c8462fe4ca847c3204d9c484046f18b6c352f29d2fe44afed69152485d"
+-  },
+-  "newManagedLeasePath": "/Users/m1/.local/state/mac-storage/leases/b6d05440205f2e8c330f237e.json",
+-  "locks": [
+-    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/notebookkit.operation.lock",
+-    "/Users/m1/.local/state/mac-storage/locks/7395facf8adaf75d2e6598e8.package.lock",
+-    "/Users/m1/.local/state/mac-storage/locks/89cc359ad5c3bda068dc0182.workspace.lock"
+-  ],
+   "repositoryNames": [
+     "SwiftMath-843ed1ef",
+     "SwiftSoup-04d4e63a",
+     "beautiful-mermaid-swift-b33dfee2",
+     "elk-swift-c0e11bee",
+-    "iTorahShortcutsKit-d645172c"
++    "iTorahShortcutsKit-66b07a33"
+   ],
+-  "alternateMap": {
+-    "SwiftMath": "SwiftMath-843ed1ef",
+-    "SwiftSoup": "SwiftSoup-04d4e63a",
+-    "beautiful-mermaid-swift": "beautiful-mermaid-swift-b33dfee2",
+-    "elk-swift": "elk-swift-c0e11bee",
+-    "iTorahShortcutsKit": "iTorahShortcutsKit-d645172c"
++  "requiredFutureBoundary": "Genuine BFT02 full physical return plus fresh root admission/fit; BFT owns operation and0dd3 locks. No copy entry from this source packet.",
++  "rootAllocationConfirmed": false,
++  "runtimeRoute": "Existing authenticated Mac1 Sentinel root -> unchanged finite Aqua501 launcher; no SSH fallback/GCP stream operator.",
++  "schema": "NotebookArchiveFivePinSourceCopy.v1",
++  "source": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3",
++  "sourceManifestPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/inputs/SOURCE-57f8ff69.json",
++  "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
++  "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
++  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
++  "sourceStageFull": {
++    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/PHYSICAL-CLOSURE.json",
++    "sha256": "af151a019b66a7d8e67e736db5c49204f26554173a5eb9a0d854ae821d17c628"
+   },
+-  "wholeSeconds": 120,
+-  "activeSeconds": 100,
+-  "closureReserveSeconds": 20,
+-  "newDiskForecastBytes": 134217728,
+-  "ownRAMForecastBytes": 268435456,
+-  "evidenceAllowanceBytes": 16777216,
+-  "operatingDiskMarginBytes": 6442450944,
+-  "operatingRAMMarginBytes": 2684354560,
+-  "hosts": {
+-    "import": {
+-      "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+-      "sshAlias": "scaleway-mac-2",
+-      "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03",
+-      "newDiskForecastBytes": 134217728,
+-      "RAMForecastBytes": 268435456
+-    }
++  "sourceStageResult": {
++    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/RESULT.json",
++    "sha256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a"
+   },
+-  "GCPNewDiskForecastBytes": 16777216,
+-  "GCPRAMForecastBytes": 268435456,
+-  "GCPReserveBytes": 100663296,
+-  "controllerFile": "archive_cache_copy.py",
+-  "controllerSHA256": "b155fafe5c9ce489f3eb62599d81958c5c2d4d84b37eb8a04b416bb5fd17433a",
+-  "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+-  "launcherSHA256": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a",
+-  "provenance": {
+-    "historicalCopyReceiptSHA256": "088773c838b735644b3cf4050d917ade6e88976d4fb05c12e1387e8cb74a1e0c",
+-    "historicalCopyManifestSHA256": "8e0459a90c34059da5775bd383086c5a0b0217014b9cce40e4d68887c2bcfa89",
+-    "originalStandaloneCopyBodyRecovered": false,
+-    "explicitlyNewAdapter": true,
+-    "original128MiBAllocationPreserved": true,
+-    "adapter120secondEnvelopeIsExplicitProposal": true,
+-    "archiveConsumerSHA256": "50316b6671a09962adb36d78bb11985c49fcc7e6d752f094dba40d603a29bafc"
++  "status": "SOURCE_PREPARED_NOT_ADMITTED_NOT_RUN",
++  "transportFiles": {
++    "PHYSICAL.prepared.py": "53a3711148aea7b5925cd1a9335f487d6049d541246fcf924d3983e83d6f19de",
++    "REMOTE-ENVELOPE.prepared.py": "a4d72b74169e4fd1e3b12479cb46afd5cc8307b6c67e37a7a4cc3e183f09e556",
++    "archive_cache_copy.py": "d6d751cf34ff6df2f6e37d90a4c89fb53b203db010ace14056ecc866bf1ae7c2",
++    "finite_observer.py": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
++    "transit_launcher.py": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a"
+   },
+-  "rootAllocationConfirmed": false,
+-  "actualCopyResultSHA256": null,
+-  "actualCopyPhysicalSHA256": null,
+-  "actualCacheFilesSHA256": null,
+-  "packageCacheCopiedOrModified": false,
+-  "archiveDispatched": false,
+-  "automaticRetry": false,
+-  "automaticSuccessor": false,
+-  "transportFiles": {
+-    "archive_cache_copy.py": "b155fafe5c9ce489f3eb62599d81958c5c2d4d84b37eb8a04b416bb5fd17433a",
+-    "RUN-CACHE-COPY.prepared.py": "aee01e427a5b2ad665bd0f75b5f1228ed41e487a4b80179542ccdb67ca203516",
+-    "REMOTE-ENVELOPE.prepared.py": "737a8ec9345daf86eac0aa22ff3af0b6ef226e5d9fceb4ceb77f0c783786ae71",
+-    "PHYSICAL.prepared.py": "ab47b34526879a944f4b2ca010df0660aadbd1e9f519f0d6a49b7bb2d1404319",
+-    "transit_launcher.py": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a",
+-    "finite_observer.py": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+-  }
++  "wholeSeconds": 120
+ }

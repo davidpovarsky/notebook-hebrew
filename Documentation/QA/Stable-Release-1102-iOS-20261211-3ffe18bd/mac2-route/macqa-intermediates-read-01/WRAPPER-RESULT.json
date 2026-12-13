@@ -1,0 +1,137 @@
+{
+  "at": "2026-12-11T22:54:22.908101+00:00",
+  "workerExit": 1,
+  "timedOut": false,
+  "rootExtraGroups": [],
+  "physicalClosureRequired": true,
+  "evidence": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/macqa-intermediates-read-01",
+  "resultSHA256": "95f66999f9b36dfc0a0e95ad9db15c4a6ac11b79e073b54774546a87ba047cd4",
+  "result": {
+    "outcome": "REFUSED",
+    "startedAt": "2026-12-11T22:54:22.729059+00:00",
+    "pid": 62751,
+    "pgid": 62750,
+    "target": "/Users/m1/caches/managed/derived/1c27976098a9f84a2c9d9f4a/Build/Intermediates.noindex",
+    "readOnlyExceptNewOwnedEvidence": true,
+    "deletionCalls": 0,
+    "sourceProductsLogsPinsUnmodified": true,
+    "entryResources": {
+      "freeBytes": 10096693248,
+      "diskNeedBytes": 6996099072,
+      "RAMCapacityBytes": 17179869184,
+      "availableRAMPercent": 59,
+      "RAMNeedBytes": 3489660928,
+      "pressure": 1,
+      "peer": "Root reports prior Hanlin/typed/API scopes FULL; ordinary0.5GiB NEW/RAM retained. Fresh unjoined-producer veto."
+    },
+    "producerCensus": {},
+    "lockPaths": [
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/notebookkit.operation.lock",
+      "/Users/m1/.local/state/mac-storage/locks/7395facf8adaf75d2e6598e8.package.lock",
+      "/Users/m1/.local/state/mac-storage/locks/89cc359ad5c3bda068dc0182.workspace.lock"
+    ],
+    "finishedLease": {
+      "path": "/Users/m1/.local/state/mac-storage/leases/1c27976098a9f84a2c9d9f4a.json",
+      "sha256": "0a8d89c8462fe4ca847c3204d9c484046f18b6c352f29d2fe44afed69152485d",
+      "value": {
+        "workspace": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+        "workspace_lock_key": "89cc359ad5c3bda068dc0182.workspace.lock",
+        "project": "Notebook",
+        "profile": "macos-stable-qa-2026121102-57f8ff69",
+        "job_key": "1c27976098a9f84a2c9d9f4a",
+        "package_key": "7395facf8adaf75d2e6598e8",
+        "derived": "/Users/m1/caches/managed/derived/1c27976098a9f84a2c9d9f4a",
+        "sources": "/Users/m1/caches/managed/sources/1c27976098a9f84a2c9d9f4a",
+        "packages": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8",
+        "state": "finished",
+        "pid": 34500,
+        "started": "2026-12-11T20:40:51.762098+00:00",
+        "estimate_incremental_bytes": 3556769792,
+        "before_bytes": 10909335552,
+        "ephemeral": false,
+        "child_pid": 34506,
+        "finished": "2026-12-11T20:44:39.152683+00:00",
+        "exit_code": 0,
+        "after_bytes": 10009247744
+      }
+    },
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/caches/managed/derived/1c27976098a9f84a2c9d9f4a/Build/Intermediates.noindex'",
+    "endedAt": "2026-12-11T22:54:22.903364+00:00",
+    "groups": [
+      {
+        "pid": 62752,
+        "pgid": 62752,
+        "argv": [
+          "/bin/launchctl",
+          "managername"
+        ]
+      },
+      {
+        "pid": 62753,
+        "pgid": 62753,
+        "argv": [
+          "/usr/bin/memory_pressure",
+          "-Q"
+        ]
+      },
+      {
+        "pid": 62754,
+        "pgid": 62754,
+        "argv": [
+          "/usr/sbin/sysctl",
+          "kern.memorystatus_vm_pressure_level"
+        ]
+      },
+      {
+        "pid": 62755,
+        "pgid": 62755,
+        "argv": [
+          "/usr/sbin/sysctl",
+          "-n",
+          "hw.memsize"
+        ]
+      },
+      {
+        "pid": 62756,
+        "pgid": 62756,
+        "argv": [
+          "/usr/bin/pgrep",
+          "-x",
+          "xcodebuild"
+        ]
+      },
+      {
+        "pid": 62757,
+        "pgid": 62757,
+        "argv": [
+          "/usr/bin/pgrep",
+          "-x",
+          "swift-frontend"
+        ]
+      },
+      {
+        "pid": 62758,
+        "pgid": 62758,
+        "argv": [
+          "/usr/bin/pgrep",
+          "-x",
+          "clang"
+        ]
+      },
+      {
+        "pid": 62759,
+        "pgid": 62759,
+        "argv": [
+          "/usr/bin/pgrep",
+          "-x",
+          "xctest"
+        ]
+      }
+    ],
+    "peakRSSBytes": 13697024,
+    "physicalClosureRequired": true,
+    "rootHandleObservationStillRequired": true,
+    "noDeletionEligibilityClaim": true
+  },
+  "noDeletionEligibilityClaim": true
+}

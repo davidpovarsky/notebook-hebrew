@@ -1,0 +1,23 @@
+{
+  "status": "GCP_PRE_DISPATCH_TIME_REFUSAL",
+  "scope": "Before any SSH, Mac read, source stage or native command",
+  "actualProvider": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_6a5aa0b5a1554b478aadb5847946e6f3/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_6a5aa0b5a1554b478aadb5847946e6f3/script.py\", line 4, in <module>\n    assert datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat('2026-12-11T16:19:30+00:00'),'No late stage entry'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: No late stage entry",
+    "duration": 0.24,
+    "returncode": 1,
+    "hub_request_id": "hreq_dc3a1d8fef23419e"
+  },
+  "originalEncodedStartByUTC": "2026-12-11T16:19:30+00:00",
+  "laterRefreshedGrant": "root-S07-cont02-stage-20261211T1620-refresh",
+  "noMacPhysicalClosureRequiredForThisAttempt": true
+}

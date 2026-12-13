@@ -1,0 +1,36 @@
+{
+  "atUTC": "2026-12-11T19:53:01.148512+00:00",
+  "outerContext": {
+    "uid": 0,
+    "PID": 91625,
+    "PGID": 91624,
+    "sessionID": 91624,
+    "parentPID": 91624
+  },
+  "originalAquaRoute": [
+    "/bin/launchctl",
+    "asuser",
+    "501",
+    "/usr/bin/sudo",
+    "-n",
+    "-u",
+    "m1",
+    "/usr/bin/python3",
+    "-c"
+  ],
+  "childPID": 91626,
+  "childPGID": 91626,
+  "exitCode": 0,
+  "stdout": "{\"atUTC\": \"2026-12-11T19:53:01.133655+00:00\", \"uid\": 501, \"PID\": 91627, \"PGID\": 91626, \"sessionID\": 91626, \"parentPID\": 91626, \"noAXValueRead\": true, \"noInput\": true, \"AXIsProcessTrusted\": true, \"focusQuery\": \"FAILED\", \"error\": \"AssertionError({'attribute': 'AXFocusedApplication', 'AXError': -25204})\"}\n",
+  "stderr": "",
+  "priorError": {
+    "job": "job_c7256694fc99",
+    "atUTC": "2026-12-11T19:50:52.593893Z",
+    "uid": 0,
+    "attribute": "AXFocusedApplication",
+    "AXError": -25204,
+    "beforeAdmissionOrApp": true
+  },
+  "noInputOrPermissionChange": true,
+  "namespaceAdmissionPresent": false
+}

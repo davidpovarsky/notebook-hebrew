@@ -1,0 +1,106 @@
+{
+  "absoluteDeadlineUTC": "2026-12-12T06:28:15.153084+00:00",
+  "at": "2026-12-12T06:27:17.192218+00:00",
+  "authenticatedReturnedScopes": [
+    {
+      "deletedFiles": 0,
+      "outerNaturalExitCode": 0,
+      "outerProvider": "job_88685b3b6135",
+      "physicalSHA256": "4b69ac1eec8999d90b29f2dde3c3bc0c4249b34522e23dd55df01caeb53c8978",
+      "resultSHA256": "c4f792af4540a8d62dbbd9e6914583732b4f08b9f2487fb6b1f9ab1939fa6c25",
+      "scope": "current472 refusal01"
+    },
+    {
+      "lateReconciliationClosed": true,
+      "physicalSHA256": "fbf97ef9ce74a3fd73220e7b47f4f7e1d4ce7cc8e5f0106e936a4befc366452a",
+      "scope": "current0721 prior read",
+      "timelyOriginalPhysical": false
+    }
+  ],
+  "bootstrap": "Aqua",
+  "currentTargetReferences": [],
+  "filesWritten": 0,
+  "freeBytes": 6860288000,
+  "guardCommands": [
+    {
+      "argv": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-n",
+        "-H",
+        "-u",
+        "m1",
+        "/bin/launchctl",
+        "managername"
+      ],
+      "exitCode": 0,
+      "pgid": 71082,
+      "pid": 71082
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-n",
+        "-H",
+        "-u",
+        "m1",
+        "/usr/bin/id",
+        "-u"
+      ],
+      "exitCode": 0,
+      "pgid": 71084,
+      "pid": 71084
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "exitCode": 0,
+      "pgid": 71088,
+      "pid": 71088
+    },
+    {
+      "argv": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,pgid=,rss=,comm=,args="
+      ],
+      "exitCode": 0,
+      "pgid": 71089,
+      "pid": 71089
+    }
+  ],
+  "heavyRows": [],
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "knownForeignScopes": [],
+  "matchingLeases": [
+    {
+      "finished": "2026-12-12T03:48:12.474816+00:00",
+      "path": "/Users/m1/.local/state/mac-storage/leases/0721da7b4bbcb2bb428dd750.json",
+      "sha256": "765a081b8840a553e7b284cf3ebf2919dcaf8e267531c829c052f59536e87136",
+      "state": "finished"
+    }
+  ],
+  "memory": {
+    "at": "2026-12-12T06:27:17.237503+00:00",
+    "available": true,
+    "freePercent": 47,
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 47%\n",
+    "memoryCapacityIsRoundedEstimate": true,
+    "pressure": 1,
+    "swapUsedMiB": 4823.81,
+    "sysctl": "vm.swapusage: total = 5632.00M  used = 4823.81M  free = 808.19M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n"
+  },
+  "outerPGID": 71074,
+  "outerPID": 71081,
+  "requiredDiskBytes": 4848615424,
+  "requiredRAMBytes": 3489660928,
+  "uid": 501
+}

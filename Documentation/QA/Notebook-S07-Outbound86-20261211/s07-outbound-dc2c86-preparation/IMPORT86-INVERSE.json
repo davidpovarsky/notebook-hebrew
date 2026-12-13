@@ -1,0 +1,139 @@
+{
+  "originalOperatorSHA256": "5f5758d92a44a050feded95abef9df6f72f8efa8c32bdcb225c9db91758cd3a7",
+  "newOperatorSHA256": "fe81e95d532cb20cb92e8d96c33f108642bbdde37c409e2690b5cb16ee19bfc1",
+  "exactByteInverse": true,
+  "restoredOriginalSHA256": "5f5758d92a44a050feded95abef9df6f72f8efa8c32bdcb225c9db91758cd3a7",
+  "changes": [
+    {
+      "old": "qa-manual177-materialized-01-preparation",
+      "new": "qa-s07-outbound-dc2c86-preparation",
+      "occurrences": 1
+    },
+    {
+      "old": "qa-manual177-materialized-import01",
+      "new": "qa-s07-outbound-dc2c86-import01",
+      "occurrences": 2
+    },
+    {
+      "old": "Notebook-QA-edd324e7-scoped-materialized-v3",
+      "new": "Notebook-QA-edd324e7-S07-DC2C-outbound-v1",
+      "occurrences": 8
+    },
+    {
+      "old": "0f9ebf2524d890b42063906c8ffb9dfe120e6868872ff65561c68b4a8298d789",
+      "new": "28544fd8480b318b0b154de29c58075663fae223f5606e0bac59eeff078d14e6",
+      "occurrences": 1
+    },
+    {
+      "old": "98f1c43a17fbea096420e5df1e102800fd7845fe94ce2f1e50fbc7253b16966d",
+      "new": "2647e4d1f045dfbcc5a9243f313d397a0355f07947f1f9be7ce4975cb6da9069",
+      "occurrences": 1
+    },
+    {
+      "old": "3a215e53707865353061631706abb1e9583c6223e0af0cf40ac59925e0bc00e3",
+      "new": "2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067",
+      "occurrences": 1
+    },
+    {
+      "old": "assert sha(B/'notes-evidence/qa-manual175-nextbatch-03/PHYSICAL-CLOSURE.json')=='b100e03f6f2b3cc309214a72988775eb7210b043344727806b4d3d7012944114'",
+      "new": "assert sha(B/'notes-evidence/qa-s07-saved-copy-continuation-03/PHYSICAL-CLOSURE.json')=='811406f11b031f18228879f0fe01ecb32080399d223e3a5b8e82dc9b481459ee'",
+      "occurrences": 1
+    },
+    {
+      "old": "assert sha(B/'notes-evidence/qa-manual175-nextbatch-03/LOCKED-DURABLE-RECONCILIATION.json')=='ef50fee38202df6c16359ecb3608c536b11e8447bb7028aa734b447ae8a4fa42'",
+      "new": "assert sha(B/'notes-evidence/qa-s07-saved-copy-continuation-03/LOCKED-QUEUE-RECONCILIATION.json')=='22b9ec7ac6cc1d078c20f8404b9213636dc0963911dc227d50099a2fa37b00c8'",
+      "occurrences": 1
+    },
+    {
+      "old": "def exact_session():\n fd=os.open(str(LEDGER/'sync.lock'),os.O_RDONLY|os.O_NOFOLLOW)\n try:\n  fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)\n  value=sha(LEDGER/'session-v2.json');assert value==BEFORE_SESSION,value\n  return {'sha256':value,'existingLockDevInode':[os.fstat(fd).st_dev,os.fstat(fd).st_ino],'noCreateOrProductWrite':True}\n finally:os.close(fd)\n",
+      "new": "def exact_session():\n baselineFile=P/'POST-QUEUE-BASELINE.json'\n assert sha(baselineFile)=='22b9ec7ac6cc1d078c20f8404b9213636dc0963911dc227d50099a2fa37b00c8'\n proof=json.loads(baselineFile.read_text());assert proof['stableAcrossTwoReads'] and proof['exactOneOriginalUIQueuedCopy']\n baseline=proof['samples'][0]['value'];assert all(x['guardError'] is None for x in proof['samples'])\n assert baseline['sessionSHA256']==BEFORE_SESSION and baseline['stateSHA256']=='e9a7b5276efdaa8f57b5c6b3c27df5c74584368b73247ff86634313dd06ef302'\n def inventory(root):\n  xs=sorted(root.rglob('*'));assert len(xs)<=1024 and all(not p.is_symlink() for p in xs)\n  rows=[];total=0\n  for p in xs:\n   if p.is_file():\n    b=p.read_bytes();total+=len(b);assert total<=8388608\n    rows.append({'name':str(p.relative_to(root)),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})\n  return rows\n fd=os.open(str(LEDGER/'sync.lock'),os.O_RDONLY|os.O_NOFOLLOW)\n try:\n  fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)\n  assert not (LEDGER/'session-v2.json').is_symlink() and not (LEDGER/'state.json').is_symlink()\n  value=sha(LEDGER/'session-v2.json');stateSHA=sha(LEDGER/'state.json')\n  assert value==BEFORE_SESSION and stateSHA==baseline['stateSHA256']\n  current=json.loads((LEDGER/'state.json').read_text());assert current==baseline['state']\n  assert current['outbox']==[baseline['queueOperation']] and current['unclaimedOutboxIDs']==['DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5']\n  assert not current.get('outboxLeaseIDs') and not current.get('outboxClaimGeneration')\n  assert all(not os.path.lexists(LEDGER/n) for n in ['pending.json','entry-window.json'])\n  managed=pathlib.Path('/Users/m1/Library/Application Support/com.davidpovarsky.NotebookHebrew.QA.d2f85ca0/Imported Notes/Apple Notes')\n  assert managed.is_dir() and not managed.is_symlink() and (B/'library').is_dir() and not (B/'library').is_symlink()\n  assert inventory(managed)==baseline['managedFiles'] and len(baseline['managedFiles'])==8\n  assert inventory(B/'library')==baseline['localFiles'] and len(baseline['localFiles'])==1\n  local=baseline['localFiles'][0];assert local['bytes']==97 and local['sha256']=='3aad06cc98b60c777ba25f34d6a5f8a49da33e6ba289ffcea4c389fe9d5072f2'\n  assert (B/'library'/local['name']).read_text()==baseline['queueOperation']['markdown']\n  pref=plistlib.loads(call(PRE+['/usr/bin/defaults','export','com.davidpovarsky.NotebookHebrew.QA.d2f85ca0','-'],4).encode())\n  config={'configuration':json.loads(pref['AppleNotesSync.configuration.v1']),'direction':pref['AppleNotesSync.direction.v2'],'batchSize':pref['AppleNotesSync.batchSize.v2']}\n  assert config==baseline['configuration'] and config['direction']=='both' and config['batchSize']==1\n  return {'sha256':value,'stateSHA256':stateSHA,'configuration':config,'sameEightManagedFilesAnd97BPrivateInventory':True,'soleUnclaimedOperation':'DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5','existingLockDevInode':[os.fstat(fd).st_dev,os.fstat(fd).st_ino],'noCreateOrProductWrite':True}\n finally:os.close(fd)\n",
+      "occurrences": 1
+    },
+    {
+      "old": "['Notebook Notes Sync','Notebook Notes Resume','Notebook QA edd324e7 scoped manual v2','Notebook-QA-edd324e7-recover-session6D04-v5']",
+      "new": "['Notebook Notes Sync','Notebook Notes Resume','Notebook QA edd324e7 scoped manual v2','Notebook-QA-edd324e7-recover-session6D04-v5','Notebook-QA-edd324e7-scoped-materialized-v3']",
+      "occurrences": 1
+    },
+    {
+      "old": "['actionCount']==177",
+      "new": "['actionCount']==86",
+      "occurrences": 2
+    },
+    {
+      "old": "no full177 AX scan",
+      "new": "no full86 AX scan",
+      "occurrences": 1
+    },
+    {
+      "old": "meta['itemCount']==177",
+      "new": "meta['itemCount']==86",
+      "occurrences": 1
+    },
+    {
+      "old": "n!==177",
+      "new": "n!==86",
+      "occurrences": 1
+    },
+    {
+      "old": "Owned177-item512KiB cap",
+      "new": "Owned86-item512KiB cap",
+      "occurrences": 1
+    },
+    {
+      "old": "len(actions)==177",
+      "new": "len(actions)==86",
+      "occurrences": 2
+    },
+    {
+      "old": "'actionCount':177",
+      "new": "'actionCount':86",
+      "occurrences": 1
+    },
+    {
+      "old": "i in (1,84)",
+      "new": "i in (25,)",
+      "occurrences": 1
+    },
+    {
+      "old": "len(qa)==11",
+      "new": "len(qa)==4",
+      "occurrences": 1
+    },
+    {
+      "old": "All11 QA route dictionaries",
+      "new": "All4 QA route dictionaries",
+      "occurrences": 1
+    },
+    {
+      "old": "len(sourceFrames)==33",
+      "new": "len(sourceFrames)==18",
+      "occurrences": 1
+    },
+    {
+      "old": "'all177OrderedIdentifiersAndUUIDPresenceExact'",
+      "new": "'all86OrderedIdentifiersAndUUIDPresenceExact'",
+      "occurrences": 1
+    },
+    {
+      "old": "'all11QADictionariesExact'",
+      "new": "'all4QADictionariesExact'",
+      "occurrences": 1
+    },
+    {
+      "old": "'ordered33FramesExact'",
+      "new": "'ordered18FramesExact'",
+      "occurrences": 1
+    },
+    {
+      "old": "'newEncodeDecodeAndSetNameIndices':[162,163,165]",
+      "new": "'claimFindCreateReadMarkerBodyACKIndices':[2,25,47,49,50,51,53]",
+      "occurrences": 1
+    },
+    {
+      "old": "'current177ActionsQualified'",
+      "new": "'current86ActionsQualified'",
+      "occurrences": 1
+    }
+  ],
+  "scope": "Current86 artifact/name/count/18frames/4QA/Find25 known Notes pair; current queued e9a7/2f26/config and exact managed/private inventory preservation; original300s UI/AX/Copy/time/resource/input path unchanged. No workflow execution in import."
+}

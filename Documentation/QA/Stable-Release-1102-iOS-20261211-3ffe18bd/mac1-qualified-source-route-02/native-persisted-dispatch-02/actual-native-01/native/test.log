@@ -1,0 +1,30 @@
+{"managed_build": {"workspace": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Packages/NotebookKit", "workspace_lock_key": "0dd3a18084e38571f15567f7.workspace.lock", "project": "NotebookKit", "profile": "ios-livecontrol-callbacks-3ffe18bd", "job_key": "0721da7b4bbcb2bb428dd750", "package_key": "e4c21eb7ee12213e52f381db", "derived": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750", "sources": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750", "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"}, "available_bytes": 6646857728}
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -xctestrun /Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/NotebookKit-Package_NotebookKit-Package_iphonesimulator27.0-undefined_arch.xctestrun -destination "platform=iOS Simulator,id=35DB48BE-186C-4889-A87E-44A3B8519E8B" -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 -test-timeouts-enabled YES -default-test-execution-time-allowance 240 -maximum-test-execution-time-allowance 300 -resultBundlePath /Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/result.xcresult "-only-testing:NotebookKitTests/NotesSyncLiveControlTests/testLivePauseIntentForwardsExactFenceAndPropagatesFailure" "-only-testing:NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence" test-without-building -derivedDataPath /Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750 -clonedSourcePackagesDirPath /Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750 -packageCachePath /Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db
+
+Writing result bundle at path:
+	/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/result.xcresult
+
+Test Suite 'Selected tests' started at 2026-12-12 07:45:03.918.
+Test Suite 'NotebookKitTests.xctest' started at 2026-12-12 07:45:03.920.
+Test Suite 'NotesSyncLiveControlTests' started at 2026-12-12 07:45:03.920.
+Test Case '-[NotebookKitTests.NotesSyncLiveControlTests testLiveCancelIntentOnlyForwardsRequestWithExactFence]' started.
+Test Case '-[NotebookKitTests.NotesSyncLiveControlTests testLiveCancelIntentOnlyForwardsRequestWithExactFence]' passed (0.048 seconds).
+Test Case '-[NotebookKitTests.NotesSyncLiveControlTests testLivePauseIntentForwardsExactFenceAndPropagatesFailure]' started.
+Test Case '-[NotebookKitTests.NotesSyncLiveControlTests testLivePauseIntentForwardsExactFenceAndPropagatesFailure]' passed (0.005 seconds).
+Test Suite 'NotesSyncLiveControlTests' passed at 2026-12-12 07:45:03.981.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.052 (0.061) seconds
+Test Suite 'NotebookKitTests.xctest' passed at 2026-12-12 07:45:03.982.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.052 (0.062) seconds
+Test Suite 'Selected tests' passed at 2026-12-12 07:45:03.983.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.052 (0.065) seconds
+2026-12-12 07:45:05.169 xcodebuild[75614:105819900] [MT] IDETestOperationsObserverDebug: 22.931 elapsed -- Testing started completed.
+2026-12-12 07:45:05.169 xcodebuild[75614:105819900] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-12 07:45:05.169 xcodebuild[75614:105819900] [MT] IDETestOperationsObserverDebug: 22.931 sec, +22.931 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/result.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

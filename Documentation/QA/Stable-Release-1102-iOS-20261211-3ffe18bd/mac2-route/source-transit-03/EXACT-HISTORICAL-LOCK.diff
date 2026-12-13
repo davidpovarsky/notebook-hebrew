@@ -1,0 +1,59 @@
+--- source-transit-02/source_transit.py
++++ source-transit-03/source_transit.py
+@@ -56,8 +56,16 @@
+  ancestors(p)
+  if create and not os.path.lexists(p):
+   f=Path(p).open("xb");f.close()
+- owned(p,"file")
+- f=Path(p).open("rb");fcntl.flock(f,fcntl.LOCK_SH|fcntl.LOCK_NB if shared else fcntl.LOCK_EX|fcntl.LOCK_NB)
++ historical=role=="export" and str(p)=="/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/transport-private-cache-completion-01/operation.lock"
++ if historical:
++  s=Path(p).lstat()
++  assert stat.S_ISREG(s.st_mode) and (s.st_uid,s.st_gid,stat.S_IMODE(s.st_mode),s.st_nlink,s.st_dev,s.st_ino,s.st_size)==(0,20,0o644,1,16777232,149466680,0),"Historical transport lock identity changed"
++ else:owned(p,"file")
++ f=Path(p).open("rb")
++ if historical:
++  s=os.fstat(f.fileno())
++  assert stat.S_ISREG(s.st_mode) and (s.st_uid,s.st_gid,stat.S_IMODE(s.st_mode),s.st_nlink,s.st_dev,s.st_ino,s.st_size)==(0,20,0o644,1,16777232,149466680,0),"Opened historical transport lock identity changed"
++ fcntl.flock(f,fcntl.LOCK_SH|fcntl.LOCK_NB if shared else fcntl.LOCK_EX|fcntl.LOCK_NB)
+  held.append((str(p),f));return f
+ def current_fit():
+  mem=memory_observation(min(active_end,time.monotonic()+6))
+@@ -296,7 +304,7 @@
+   assert sum(x["kind"]=="file" and x["path"].startswith("source/.git/") for x in entries)==59
+   assert sum(x["kind"]=="file" and x["path"].startswith("source/") and not x["path"].startswith("source/.git/") for x in entries)==710
+   roundbytes=sum(((x["bytes"]+4095)//4096)*4096 for x in entries if x["kind"]=="file")
+-  directory_allowance=(sum(x["kind"]=="directory" for x in entries)+320+20)*4096
++  directory_allowance=(sum(x["kind"]=="directory" for x in entries)+320+21)*4096
+   assert roundbytes+67784704+directory_allowance+16777216<=cfg["newDiskForecastBytes"]
+   put("TRANSIT-MANIFEST.json",index)
+   for member in members:
+--- source-transit-02/PHYSICAL.prepared.py
++++ source-transit-03/PHYSICAL.prepared.py
+@@ -1,6 +1,6 @@
+ # Independent post-terminal read of only the exact recorded producer identities and locks.
+ from pathlib import Path
+-import os,sys,json,time,datetime,hashlib,subprocess,fcntl,socket
++import os,sys,json,time,datetime,hashlib,subprocess,fcntl,socket,stat
+ REQUEST=ROOT_FILL_PHYSICAL_REQUEST
+ P=Path(REQUEST["root"]);end=REQUEST["deadlineEpoch"]
+ assert os.getuid()==0 and socket.gethostname()==REQUEST["hostname"]
+@@ -27,8 +27,17 @@
+  for value in sorted(groups):item["groups"].append({"id":value,"available":available,"absent":available and not any(r["pgid"]==value for r in rows)})
+  item["remainingRecordedOwnedRows"]=rows
+  for name in result.get("lockPaths",[]):
+-  p=Path(name);assert p.is_file() and not p.is_symlink() and p.stat().st_uid==501
++  p=Path(name);assert p.is_file() and not p.is_symlink()
++  historical=result.get("role")=="export" and name=="/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/transport-private-cache-completion-01/operation.lock"
++  if historical:
++   assert all(not q.is_symlink() for q in [p,*p.parents])
++   s=p.lstat()
++   assert stat.S_ISREG(s.st_mode) and (s.st_uid,s.st_gid,stat.S_IMODE(s.st_mode),s.st_nlink,s.st_dev,s.st_ino,s.st_size)==(0,20,0o644,1,16777232,149466680,0),"Historical transport lock identity changed"
++  else:assert p.stat().st_uid==501
+   with p.open("rb") as f:
++   if historical:
++    s=os.fstat(f.fileno())
++    assert stat.S_ISREG(s.st_mode) and (s.st_uid,s.st_gid,stat.S_IMODE(s.st_mode),s.st_nlink,s.st_dev,s.st_ino,s.st_size)==(0,20,0o644,1,16777232,149466680,0),"Opened historical transport lock identity changed"
+    try:fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);fcntl.flock(f,fcntl.LOCK_UN);free=True
+    except BlockingIOError:free=False
+   item["locks"].append({"path":name,"free":free})

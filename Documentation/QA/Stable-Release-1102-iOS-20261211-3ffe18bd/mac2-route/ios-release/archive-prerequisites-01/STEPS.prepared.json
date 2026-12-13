@@ -1,0 +1,341 @@
+{
+  "schema": "NotebookOriginalArchiveSmallPrerequisites.v1",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+  "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+  "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "state": "SOURCE_PREPARATION_ONLY_NO_MAC_ACTION",
+  "rootAllocationConfirmed": false,
+  "sourceStageResultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/cache-completion-01/RESULT.json",
+  "sourceStageResultSHA256": "293ed7d2eb3d64f54c95c1f74d30a184702418044c071f4aaf9dfb747a687b62",
+  "sourceStageClosureSHA256": "5b4df12d19014ce0ce04d86645ad709e955bfec13584ece2bebadcbc8b62664c",
+  "steps": [
+    {
+      "id": "archive-profile-read",
+      "classification": "READ_ONLY_SOURCE_CACHE_SIGNING_INPUT_INVENTORY_WITH_SMALL_NEW_EVIDENCE",
+      "command": [
+        "/Users/m1/.local/bin/mac-storage",
+        "plan",
+        "--workspace",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+        "--project",
+        "Notebook",
+        "--profile",
+        "ios-appstore-release-2026121102-3ffe18bd",
+        "--dependency-file",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+      ],
+      "commandTimeoutSeconds": 10,
+      "managedTool": {
+        "implementation": "/Users/m1/.local/share/mac-storage/mac_storage.py",
+        "implementationSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+        "path": "/Users/m1/.local/bin/mac-storage",
+        "sha256": "7c44295da9f650a6cebbc9fa155c2583592bf8b5da4aaf6a76301e47c4af8530"
+      },
+      "newDiskForecastBytes": 16777216,
+      "ownRAMForecastBytes": 268435456,
+      "proposedWholeSeconds": 60,
+      "activeSeconds": 40,
+      "closureReserveSeconds": 20,
+      "operatingDiskMarginBytes": 4294967296,
+      "operatingRAMMarginBytes": 2684354560,
+      "actualHigherPeerReservesRequired": true,
+      "expectedManagedKeys": [
+        "derived",
+        "job_key",
+        "package_key",
+        "packages",
+        "profile",
+        "project",
+        "sources",
+        "workspace",
+        "workspace_lock_key"
+      ],
+      "expectedProfile": "ios-appstore-release-2026121102-3ffe18bd",
+      "expectedPackageKey": "7395facf8adaf75d2e6598e8",
+      "cachePlanActual": null,
+      "actualOutputPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/archive-profile-read-01/MANAGED-PLAN.json",
+      "effectiveArgvRule": {
+        "prefix": [
+          "/usr/bin/xcodebuild"
+        ],
+        "middle": "Exact archive plan command items after --",
+        "suffixFromObservedPlan": [
+          "-derivedDataPath",
+          "<actual.derived>",
+          "-clonedSourcePackagesDirPath",
+          "<actual.sources>",
+          "-packageCachePath",
+          "<actual.packages>"
+        ],
+        "classification": "Expected managed argv from original implementation; actual build argv must still match at dispatch"
+      },
+      "leasePathRule": "/Users/m1/.local/state/mac-storage/leases/<actual.job_key>.json",
+      "leaseCreationDeferredUntilOriginalBuild": true,
+      "extraExactReadOnlyInputs": [
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.mobileprovision",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/provisioning-appstore/com.davidpovarsky.NotebookHebrew.mobileprovision",
+          "sha256": null,
+          "bytes": null,
+          "sourceCustody": "Must be observed on current Mac2; no old Mac1 or historical receipt substitution"
+        },
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.Widgets.mobileprovision",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/provisioning-appstore/com.davidpovarsky.NotebookHebrew.Widgets.mobileprovision",
+          "sha256": null,
+          "bytes": null,
+          "sourceCustody": "Must be observed on current Mac2; no old Mac1 or historical receipt substitution"
+        },
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.Share.mobileprovision",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/provisioning-appstore/com.davidpovarsky.NotebookHebrew.Share.mobileprovision",
+          "sha256": null,
+          "bytes": null,
+          "sourceCustody": "Must be observed on current Mac2; no old Mac1 or historical receipt substitution"
+        },
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.QuickLook.mobileprovision",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/provisioning-appstore/com.davidpovarsky.NotebookHebrew.QuickLook.mobileprovision",
+          "sha256": null,
+          "bytes": null,
+          "sourceCustody": "Must be observed on current Mac2; no old Mac1 or historical receipt substitution"
+        },
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.Thumbnail.mobileprovision",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/provisioning-appstore/com.davidpovarsky.NotebookHebrew.Thumbnail.mobileprovision",
+          "sha256": null,
+          "bytes": null,
+          "sourceCustody": "Must be observed on current Mac2; no old Mac1 or historical receipt substitution"
+        },
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.plist",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/required-entitlements/com.davidpovarsky.NotebookHebrew.plist",
+          "sha256": null,
+          "bytes": null
+        },
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.Widgets.plist",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/required-entitlements/com.davidpovarsky.NotebookHebrew.Widgets.plist",
+          "sha256": null,
+          "bytes": null
+        },
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.Share.plist",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/required-entitlements/com.davidpovarsky.NotebookHebrew.Share.plist",
+          "sha256": null,
+          "bytes": null
+        },
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.QuickLook.plist",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/required-entitlements/com.davidpovarsky.NotebookHebrew.QuickLook.plist",
+          "sha256": null,
+          "bytes": null
+        },
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.Thumbnail.plist",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/required-entitlements/com.davidpovarsky.NotebookHebrew.Thumbnail.plist",
+          "sha256": null,
+          "bytes": null
+        }
+      ],
+      "additionalExistenceOnlyPaths": [
+        "/Users/m1/.config/apple-signing/env.sh",
+        "/Users/m1/Library/Keychains/apple-signing.keychain-db"
+      ],
+      "credentialsOrProfilePayloadPrinted": false
+    },
+    {
+      "id": "independent-five-pin-cache-copy",
+      "classification": "NEW_CACHE_WRITES_ONLY_AFTER_ACTUAL_PROFILE_IDENTITY",
+      "source": "/Users/m1/caches/managed/sources/1c27976098a9f84a2c9d9f4a",
+      "sourceCustodyResultSHA256": "293ed7d2eb3d64f54c95c1f74d30a184702418044c071f4aaf9dfb747a687b62",
+      "sourceCustodyClosureSHA256": "5b4df12d19014ce0ce04d86645ad709e955bfec13584ece2bebadcbc8b62664c",
+      "sourceCustodyManifestSHA256": "cacb6aa38be7770b1bb2053ade683b1ed63b006a16f169844611f4904944fff3",
+      "sourceRecordedAllocatedBytes": 45993984,
+      "destinationFrom": "actual Archive managed-plan.sources, fresh absent; not MacQA1c279",
+      "onlyDirectories": [
+        "checkouts",
+        "repositories"
+      ],
+      "fivePins": [
+        {
+          "HEAD": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+          "identity": "beautiful-mermaid-swift",
+          "path": "checkouts/beautiful-mermaid-swift"
+        },
+        {
+          "HEAD": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+          "identity": "elk-swift",
+          "path": "checkouts/elk-swift"
+        },
+        {
+          "HEAD": "927141c25475f99a0f2a5e1b4e2318005bc99fa1",
+          "identity": "itorahshortcutskit",
+          "path": "checkouts/iTorahShortcutsKit"
+        },
+        {
+          "HEAD": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+          "identity": "swiftmath",
+          "path": "checkouts/SwiftMath"
+        },
+        {
+          "HEAD": "8397a860c6955924b584c50c5265c6aac0970015",
+          "identity": "swiftsoup",
+          "path": "checkouts/SwiftSoup"
+        }
+      ],
+      "originalCopyContractReceiptGitPath": "Documentation/QA/Notebook-Acceptance-20261210/release-candidate-2026121101/archive-execution/mac1-routing/cache-source-stage-01/RESULT.json",
+      "originalCopyContractReceiptSHA256": "088773c838b735644b3cf4050d917ade6e88976d4fb05c12e1387e8cb74a1e0c",
+      "originalCacheCopyExecutableRecovered": false,
+      "implementationStatus": "A small explicitly new adapter is needed; original standalone provider body was not retained. Do not claim ready execution from the historical receipt alone.",
+      "requiredOperations": [
+        "Hold the existing source workspace lock exclusively and nonblocking after its genuine full return",
+        "Verify current donor bytes/modes/owner and five exact clean checkout HEADs",
+        "Copy only checkouts and repositories into the absent observed Archive source-cache destination with independent inodes",
+        "Rebind only five owned alternates from exact donor repositories to new owned repositories; temporarily add owner write on only those five files and restore each original mode",
+        "Verify all non-alternate bytes/modes, exact five new alternate targets, five clean pins, distinct inodes and unchanged donor",
+        "Write original Archive-consumed RESULT and CACHE-FILES destinationAfter schema; preserve any partial destination and never auto-retry"
+      ],
+      "noPackageCacheWrite": true,
+      "noResolverOrDownload": true,
+      "newDiskForecastBytes": 134217728,
+      "ownRAMForecastBytes": 268435456,
+      "resourceProvenance": "Original COPY-INTENT4447 grants128MiB NEW under file-only metadata; worker<=.25GiB. New adapter time bound must be explicit, not invented as historical.",
+      "proposedWholeSeconds": 120,
+      "activeSeconds": 100,
+      "closureReserveSeconds": 20,
+      "actualCacheCopySHA256": null
+    },
+    {
+      "id": "private-signing-input-and-audit-custody",
+      "classification": "BOUNDED_FILE_ONLY_COPY_TO_FRESH_OWNED_PATHS_AFTER_EXACT_SOURCE_INPUT_READ",
+      "profiles": [
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.mobileprovision",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/provisioning-appstore/com.davidpovarsky.NotebookHebrew.mobileprovision",
+          "sha256": null,
+          "bytes": null,
+          "sourceCustody": "Must be observed on current Mac2; no old Mac1 or historical receipt substitution"
+        },
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.Widgets.mobileprovision",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/provisioning-appstore/com.davidpovarsky.NotebookHebrew.Widgets.mobileprovision",
+          "sha256": null,
+          "bytes": null,
+          "sourceCustody": "Must be observed on current Mac2; no old Mac1 or historical receipt substitution"
+        },
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.Share.mobileprovision",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/provisioning-appstore/com.davidpovarsky.NotebookHebrew.Share.mobileprovision",
+          "sha256": null,
+          "bytes": null,
+          "sourceCustody": "Must be observed on current Mac2; no old Mac1 or historical receipt substitution"
+        },
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.QuickLook.mobileprovision",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/provisioning-appstore/com.davidpovarsky.NotebookHebrew.QuickLook.mobileprovision",
+          "sha256": null,
+          "bytes": null,
+          "sourceCustody": "Must be observed on current Mac2; no old Mac1 or historical receipt substitution"
+        },
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/provisioning-appstore/com.davidpovarsky.NotebookHebrew.Thumbnail.mobileprovision",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/provisioning-appstore/com.davidpovarsky.NotebookHebrew.Thumbnail.mobileprovision",
+          "sha256": null,
+          "bytes": null,
+          "sourceCustody": "Must be observed on current Mac2; no old Mac1 or historical receipt substitution"
+        }
+      ],
+      "requiredEntitlements": [
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.plist",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/required-entitlements/com.davidpovarsky.NotebookHebrew.plist",
+          "sha256": null,
+          "bytes": null
+        },
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.Widgets.plist",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/required-entitlements/com.davidpovarsky.NotebookHebrew.Widgets.plist",
+          "sha256": null,
+          "bytes": null
+        },
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.Share.plist",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/required-entitlements/com.davidpovarsky.NotebookHebrew.Share.plist",
+          "sha256": null,
+          "bytes": null
+        },
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.QuickLook.plist",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/required-entitlements/com.davidpovarsky.NotebookHebrew.QuickLook.plist",
+          "sha256": null,
+          "bytes": null
+        },
+        {
+          "source": "/Users/m1/builds/notebook-hebrew-release-20261127/required-entitlements/com.davidpovarsky.NotebookHebrew.Thumbnail.plist",
+          "destination": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/required-entitlements/com.davidpovarsky.NotebookHebrew.Thumbnail.plist",
+          "sha256": null,
+          "bytes": null
+        }
+      ],
+      "auditSourceLocal": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac2-route/ios-release/legacy-audit-compatibility-01/audit_app_bundle.py",
+      "auditSHA256": "a96c0b941a6b9be248bdfb6ba89dc01afd53b5f11e232f8059004c691fe96a34",
+      "auditOriginalSHA256": "587b6c8c56a1d65d0ed857c1fe55b639aa7cf06810081aeb521ca85b249fc48f",
+      "auditTarget": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/audit_app_bundle.py",
+      "auditCompatibilityCommit": "a570ba0daa4b5b49ad0bfe8ff59b8dd1e301ee78",
+      "newDiskForecastBytes": 16777216,
+      "ownRAMForecastBytes": 268435456,
+      "proposedWholeSeconds": 60,
+      "activeSeconds": 40,
+      "closureReserveSeconds": 20,
+      "noKeychainCredentialOrProfileModification": true,
+      "actualSourceInventorySHA256": null,
+      "actualCustodySHA256": null,
+      "ifAnyLegacyInputAbsent": "Report exact missing existing input. No download, new profile, keychain change or cross-host custody substitution."
+    },
+    {
+      "id": "original-signing-preflight",
+      "classification": "ORIGINAL_READ_ONLY_SIGNING_CHECK_PLUS_OWNED_VALIDATION_RECEIPT",
+      "command": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-n",
+        "-H",
+        "-u",
+        "m1",
+        "/usr/bin/env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "GIT_OPTIONAL_LOCKS=0",
+        "DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer",
+        "/bin/zsh",
+        "-c",
+        "source /Users/m1/.config/apple-signing/env.sh && export NOTEBOOK_RELEASE_ROOT=/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release && exec /usr/bin/python3 /Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Tools/Release/Notebook/release_preflight.py 57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+      ],
+      "toolSHA256": "bdebc2f7b6ddd5db0579fb4f038711c9fc05d10e0c268ee7a9147b08cffa207a",
+      "maxActiveCommandSeconds": 90,
+      "maxWholeSeconds": 120,
+      "maxNewDiskBytes": 67108864,
+      "maxRSSBytes": 268435456,
+      "operatingDiskMarginBytes": 4294967296,
+      "operatingRAMMarginBytes": 2147483648,
+      "actualHigherPeerReservesRequired": true,
+      "originalAdmissionSHA256": "899b2454f7b74ecd2bfb9c906eb89dffe96bb1c993f996460161220c8cb5f794",
+      "requiredBefore": "Exact new-root five profiles and five required-entitlement inputs, normal501/Aqua/current existing signing identity, fresh root admission and source710",
+      "noUnlockSignBuildExportUpload": true,
+      "maximumInvocations": 1,
+      "actualResultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-release/validation/57f8ff693807/signing-preflight.json",
+      "actualResultSHA256": null,
+      "actualPhysicalClosureSHA256": null
+    }
+  ],
+  "notIncluded": [
+    "Original Archive3000command3180whole180closure5GiBNEW3GiBRAM needs separate fresh grant",
+    "Original sign/export900active1200whole180closure2GiBNEW.75GiBRAM needs separate grant",
+    "validate_verified_ipa.py uploads; no validation-only invocation",
+    "Callback BFT/native grants are separate and unchanged"
+  ],
+  "automaticSuccessor": false
+}

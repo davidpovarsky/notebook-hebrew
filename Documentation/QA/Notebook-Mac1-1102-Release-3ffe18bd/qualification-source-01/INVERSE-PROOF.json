@@ -1,0 +1,99 @@
+{
+  "ASTOnly": true,
+  "MacCalls": 0,
+  "entries": [
+    {
+      "candidateSHA256": "02ec18eec1f9e1218f4f24ad776f353f14d58b3bf034d95613a919821d1984d7",
+      "exact": true,
+      "file": "WORKER.py",
+      "inverseSHA256": "836bd8bf3afaa668230c0f557ada0fb9e349e6825a33b81af0f276d01c99c14a",
+      "originalSHA256": "836bd8bf3afaa668230c0f557ada0fb9e349e6825a33b81af0f276d01c99c14a",
+      "replacements": [
+        {
+          "after": "def lease_snapshot(path):\n left();p=Path(path);out={\"path\":str(p),\"exists\":os.path.lexists(p)}\n if not out[\"exists\"]:return out\n for parent in p.parents:assert parent.is_dir() and not parent.is_symlink()\n s=p.lstat();assert stat.S_ISREG(s.st_mode) and not stat.S_ISLNK(s.st_mode)\n assert (s.st_uid,s.st_gid,s.st_nlink)==(501,20,1) and s.st_size<131072\n fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)\n try:\n  a=os.fstat(fd);identity=lambda x:(x.st_dev,x.st_ino,x.st_mode,x.st_uid,x.st_gid,x.st_nlink,x.st_size,x.st_mtime_ns)\n  assert identity(a)==identity(s)\n  with os.fdopen(fd,\"rb\",closefd=False) as f:raw=f.read(131073)\n  assert len(raw)==a.st_size and identity(os.fstat(fd))==identity(a) and identity(p.lstat())==identity(a)\n finally:os.close(fd)\n doc=json.loads(raw);assert isinstance(doc,dict)\n out.update(sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw),device=s.st_dev,inode=s.st_ino,mode=oct(stat.S_IMODE(s.st_mode)),uid=s.st_uid,gid=s.st_gid,nlink=s.st_nlink)\n out[\"fields\"]={k:doc[k] for k in (\"state\",\"exit_code\",\"workspace\",\"sources\",\"derived\",\"packages\",\"pid\",\"child_pid\",\"project\",\"profile\",\"job_key\",\"workspace_lock_key\",\"package_key\") if k in doc}\n return out\ndef verify_source(top):\n src=Path(top[\"sourcePath\"]);mp=src.parent/\"inputs/SOURCE-57f8ff69.json\"\n assert digest(mp)==top[\"sourceManifestSHA256\"]\n manifest=json.loads(mp.read_bytes());assert manifest[\"sourceSHA\"]==top[\"sourceSHA\"] and len(manifest[\"files\"])==710\n for item in manifest[\"files\"]:\n  left();p=src/item[\"path\"];s=p.lstat()\n  assert stat.S_ISREG(s.st_mode) and not stat.S_ISLNK(s.st_mode) and s.st_size==item[\"bytes\"]\n  assert stat.S_IMODE(s.st_mode)==int(item[\"mode\"][-3:],8) and digest(p)==item[\"sha256\"]\n assert run([\"/usr/bin/git\",\"-C\",str(src),\"rev-parse\",\"HEAD\"]).strip()==top[\"sourceSHA\"]\n assert not run([\"/usr/bin/git\",\"-C\",str(src),\"status\",\"--porcelain\",\"--untracked-files=no\"]).strip()\n return {\"sourceSHA\":top[\"sourceSHA\"],\"sourceManifestPath\":str(mp),\"manifestSHA256\":top[\"sourceManifestSHA256\"],\"files\":710,\"trackedClean\":True}\nresult={\"outcome\":\"REFUSED\"",
+          "before": "result={\"outcome\":\"REFUSED\""
+        },
+        {
+          "after": " ad=cfg[\"admission\"]\n assert ad[\"rootAllocationConfirmed\"] is True and ad[\"owner\"]==\"/root/apple_notes_sync\" and ad[\"rootAdmissionReference\"] and ad[\"currentPeerEvidenceReference\"]\n for key in (\"operatingDiskMarginBytes\",\"operatingRAMMarginBytes\",\"peerAdditionalBudgetBytes\",\"peerAdditionalRAMBytes\"):assert type(ad[key]) is int and ad[key]>=0\n assert ad[\"operatingDiskMarginBytes\"]>=4294967296 and ad[\"operatingRAMMarginBytes\"]>=2684354560\n assert ad[\"peerAdditionalBudgetBytes\"]>=536870912 and ad[\"peerAdditionalRAMBytes\"]>=536870912\n disk_need=ad[\"operatingDiskMarginBytes\"]+ad[\"peerAdditionalBudgetBytes\"]+16777216\n ram_need=ad[\"operatingRAMMarginBytes\"]+ad[\"peerAdditionalRAMBytes\"]+268435456\n",
+          "before": " disk_need=6442450944+536870912+16777216+16777216\n ram_need=2684354560+536870912+268435456+268435456\n"
+        },
+        {
+          "after": "\"peerScope\":ad[\"currentPeerEvidenceReference\"]",
+          "before": "\"peerScope\":\"Root grant: ordinary.5GiB/.5GiB plus conservatively retained Hanlin typedhelperC .25GiB RAM/16MiB NEW; no heavy release entry known\""
+        },
+        {
+          "after": "lockp=Path(cfg[\"step\"][\"workspaceLockPath\"])",
+          "before": "lockp=Path(\"/Users/m1/.local/state/mac-storage/locks/89cc359ad5c3bda068dc0182.workspace.lock\")"
+        },
+        {
+          "after": " assert digest(top[\"sourceStageResultPath\"])==top[\"sourceStageResultSHA256\"]\n assert digest(Path(top[\"sourceStageResultPath\"]).with_name(\"PHYSICAL-CLOSURE.json\"))==top[\"sourceStageClosureSHA256\"]\n sr=json.loads(Path(top[\"sourceStageResultPath\"]).read_bytes())\n sf=json.loads(Path(top[\"sourceStageResultPath\"]).with_name(\"PHYSICAL-CLOSURE.json\").read_bytes())\n assert sr[\"outcome\"]==\"PASS\" and sr[\"sourceSHA\"]==top[\"sourceSHA\"] and sf[\"outcome\"]==\"FULL_PHYSICAL_RETURN\" and sf[\"resultSHA256\"]==top[\"sourceStageResultSHA256\"]\n source_before=verify_source(top);result[\"sourceBefore\"]=source_before\n",
+          "before": " assert digest(base/\"inputs/SOURCE-57f8ff69.json\")==top[\"sourceManifestSHA256\"]\n assert digest(top[\"sourceStageResultPath\"])==top[\"sourceStageResultSHA256\"]\n assert digest(Path(top[\"sourceStageResultPath\"]).with_name(\"PHYSICAL-CLOSURE.json\"))==top[\"sourceStageClosureSHA256\"]\n assert run([\"/usr/bin/git\",\"-C\",str(src),\"rev-parse\",\"HEAD\"]).strip()==top[\"sourceSHA\"]\n assert not run([\"/usr/bin/git\",\"-C\",str(src),\"status\",\"--porcelain\",\"--untracked-files=no\"]).strip()\n"
+        },
+        {
+          "after": " donor_before=lease_snapshot(step[\"donorLeasePath\"]);result[\"donorLeaseBefore\"]=donor_before\n raw=run(step[\"command\"],10);managed=json.loads(raw)",
+          "before": " raw=run(step[\"command\"],10);managed=json.loads(raw)"
+        },
+        {
+          "after": " assert managed[\"workspace_lock_key\"]==Path(step[\"workspaceLockPath\"]).name\n assert managed[\"packages\"]==\"/Users/m1/caches/managed/packages/\"+step[\"expectedPackageKey\"]\n assert managed[\"job_key\"]!=\"a91c58bffefd76a0164b27c3\",\"Archive plan must not reuse MacQA donor key\"\n save(\"MANAGED-PLAN.json\",managed)",
+          "before": " save(\"MANAGED-PLAN.json\",managed)"
+        },
+        {
+          "after": " result[\"archiveLease\"]=lease_snapshot(result[\"expectedLeasePath\"])\n result[\"buildLeaseCreatedByThisPhase\"]=False\n result[\"expectedEffectiveXcodeArgv\"]=[\"/usr/bin/xcodebuild\"]+step[\"archiveArgsAfterSeparator\"]+[\"-derivedDataPath\",managed[\"derived\"],\"-clonedSourcePackagesDirPath\",managed[\"sources\"],\"-packageCachePath\",managed[\"packages\"]]\n result[\"effectiveArgvClassification\"]=\"Derived from observed plan and hash-bound original run_build; no xcodebuild process was dispatched or observed\"\n result[\"donorRepositoryNames\"]=sorted(x.name for x in (Path(step[\"donorSourcePath\"])/\"repositories\").iterdir())\n result[\"donorRepositoryNamesMatchHistoricalExpected\"]=result[\"donorRepositoryNames\"]==step[\"exactDonorRepositoryNames\"]\n result[\"donorCheckoutNames\"]=sorted(x.name for x in (Path(step[\"donorSourcePath\"])/\"checkouts\").iterdir())\n result[\"sharedPackageRoot\"]={\"path\":managed[\"packages\"],\"exists\":os.path.lexists(managed[\"packages\"]),\"repositoriesExists\":os.path.lexists(Path(managed[\"packages\"])/\"repositories\"),\"metadataOnlyNoByteCustodyClaim\":True}",
+          "before": " result[\"buildLeaseCreatedByThisPhase\"]=False"
+        },
+        {
+          "after": " for row,item in zip(rows,step[\"extraExactReadOnlyInputs\"]):\n  expected=item[\"expectedMetadata\"]\n  assert all(row.get(k)==v for k,v in expected.items()),\"Previously qualified signing input metadata changed: \"+row[\"path\"]\n result[\"signingInputMetadata\"]=rows;result[\"existenceOnly\"]=",
+          "before": " result[\"signingInputMetadata\"]=rows;result[\"existenceOnly\"]="
+        },
+        {
+          "after": " assert lease_snapshot(step[\"donorLeasePath\"])==donor_before,\"Donor lease changed during read\"\n assert verify_source(top)==source_before,\"Source changed during read\"\n result[\"sourceUnchanged\"]=True;result[\"donorLeaseUnchanged\"]=True\n result[\"credentialsOrProfilePayloadPrinted\"]=False",
+          "before": " result[\"credentialsOrProfilePayloadPrinted\"]=False"
+        }
+      ]
+    },
+    {
+      "candidateSHA256": "eac39efc7fc0a6a817f71f45228bd5525b1038a663fb24f13925ed4d2421310c",
+      "exact": true,
+      "file": "OPERATOR.prepared.py",
+      "inverseSHA256": "2d5ffc9fe1cb9a861ff689dbe25ad8c581c990aeb3d89fe26cdececf3f89fb84",
+      "originalSHA256": "2d5ffc9fe1cb9a861ff689dbe25ad8c581c990aeb3d89fe26cdececf3f89fb84",
+      "replacements": [
+        {
+          "after": "AD[\"owner\"]==\"/root/apple_notes_sync\"",
+          "before": "AD[\"owner\"]==\"/root/asana_quality_storage\""
+        },
+        {
+          "after": "cfg={\"top\":plan[\"top\"],\"step\":plan[\"step\"],\"admission\":AD}",
+          "before": "cfg={\"top\":{k:plan[k] for k in [\"historicalReleaseSourceSHA\",\"consumerSourceSHA\",\"historicalPreflightReference\"]},\"step\":{k:plan[k] for k in [\"extraExactReadOnlyInputs\",\"additionalExistenceOnlyPaths\"]},\"admission\":AD}"
+        }
+      ]
+    },
+    {
+      "candidateSHA256": "2fd884dbbc019c61c55e28db05a464f28e324fc1f6c1ca6b74e51416052321a6",
+      "exact": true,
+      "file": "PHYSICAL.prepared.py",
+      "inverseSHA256": "339b7ea1994510825ba26b7e29bbff088c859283ca605960d30b6b921dbef93e",
+      "originalSHA256": "339b7ea1994510825ba26b7e29bbff088c859283ca605960d30b6b921dbef93e",
+      "replacements": [
+        {
+          "after": "import os,socket,json,hashlib,datetime,time,subprocess,fcntl",
+          "before": "import os,socket,json,hashlib,datetime,time,subprocess"
+        },
+        {
+          "after": "/evidence/archive-profile-mac1-read-01",
+          "before": "/evidence/signing-inputs-read-01"
+        },
+        {
+          "after": "assert r.get(\"lockPaths\",[]) in ([],['/Users/m1/.local/state/mac-storage/locks/bba6792006962f1e03fb4d80.workspace.lock'])\nsamples=[]",
+          "before": "samples=[]"
+        },
+        {
+          "after": " lock_rows=[]\n for name in r.get(\"lockPaths\",[]):\n  path=Path(name);assert path.is_file() and not path.is_symlink() and path.stat().st_uid==501\n  with path.open(\"rb\") as f:\n   fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)\n   lock_rows.append({\"path\":name,\"free\":True})\n   fcntl.flock(f,fcntl.LOCK_UN)\n samples.append({\"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"knownPIDAndPGRows\":rows,\"locks\":lock_rows})",
+          "before": " samples.append({\"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"knownPIDAndPGRows\":rows})"
+        }
+      ]
+    }
+  ],
+  "schema": "NotebookMac1ArchiveReadInverse.v1",
+  "testsRun": 0
+}

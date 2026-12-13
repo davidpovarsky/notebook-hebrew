@@ -1,0 +1,135 @@
+--- archive-five-pin-copy-01/archive_cache_copy.py
++++ archive-five-pin-copy-02/archive_cache_copy.py
+@@ -203,12 +203,16 @@
+     producers=[{"pid":int(x.split(None,1)[0]),"executable":x.split(None,1)[1]} for x in census if len(x.split(None,1))==2 and Path(x.split(None,1)[1]).name in producer_names]
+     assert all(p["pid"] in ad["joinedProducerPIDs"] for p in producers),("Unjoined producer",producers)
+     write(ev/"FRESH-ADMISSION.json",{"at":now(),"memory":fresh,"freeBytes":shutil.disk_usage(src).free,"requiredDiskBytes":needdisk,"requiredRAMBytes":needram,"producers":producers,"peerReference":ad["currentPeerEvidenceReference"]})
+-    for binding in [plan["sourceStageResult"],plan["sourceStageFull"],plan["archiveProfileRead"],plan["archiveProfileFull"],plan["archiveManagedPlan"],plan["donorManagedLease"]]:receipt(binding)
++    for binding in [plan["sourceStageResult"],plan["sourceStageFull"],plan["archiveProfileRead"],plan["archiveProfileFull"],plan["archiveManagedPlan"],plan["donorManagedLease"],plan["priorCopyResult"],plan["priorCopyFull"]]:receipt(binding)
+     sr=receipt(plan["sourceStageResult"]);sf=receipt(plan["sourceStageFull"])
+     assert sr["outcome"]=="PASS" and sr["sourceSHA"]==plan["sourceSHA"]
+     assert sf["outcome"]=="FULL_PHYSICAL_RETURN" and sf["resultSHA256"]==plan["sourceStageResult"]["sha256"]
+     pf=receipt(plan["archiveProfileFull"]);assert pf["outcome"]=="FULL_PHYSICAL_RETURN" and pf["resultSHA256"]==plan["archiveProfileRead"]["sha256"]
+     assert receipt(plan["archiveManagedPlan"])==plan["cachePlan"]
++    prior=receipt(plan["priorCopyResult"]);prior_full=receipt(plan["priorCopyFull"])
++    assert prior["outcome"]=="FAILED" and prior["sourceSHA"]==plan["sourceSHA"] and prior["source"]==str(donor) and prior["destination"]==str(dest)
++    assert prior["cacheCopyStarted"] is False and prior["partialDestinationPreserved"] is False and prior["resolverInvoked"] is False and prior["archiveDispatched"] is False
++    assert prior_full["outcome"]=="FULL_PHYSICAL_RETURN" and prior_full["resultSHA256"]==plan["priorCopyResult"]["sha256"]
+     lease=receipt(plan["donorManagedLease"])
+     assert lease["state"]=="finished" and lease["exit_code"]==0 and lease["sources"]==str(donor) and lease["workspace"]==str(src)
+     assert not os.path.lexists(plan["newManagedLeasePath"]) and not os.path.lexists(dest)
+--- archive-five-pin-copy-01/REMOTE-ENVELOPE.prepared.py
++++ archive-five-pin-copy-02/REMOTE-ENVELOPE.prepared.py
+@@ -15,7 +15,7 @@
+ for p in [base,*base.parents]:assert p.is_dir() and not p.is_symlink()
+ assert base.stat().st_uid==501 and base.stat().st_gid==20
+ previous={}
+-for key in ["sourceStageResult","sourceStageFull","archiveProfileRead","archiveProfileFull","archiveManagedPlan"]:
++for key in ["sourceStageResult","sourceStageFull","archiveProfileRead","archiveProfileFull","archiveManagedPlan","priorCopyResult","priorCopyFull"]:
+  binding=plan[key];p=pathlib.Path(binding["path"])
+  assert p.is_file() and not p.is_symlink() and p.stat().st_uid==501 and p.stat().st_size<2097152
+  assert all(not parent.is_symlink() for parent in p.parents)
+@@ -25,7 +25,11 @@
+ assert previous["sourceStageFull"]["outcome"]=="FULL_PHYSICAL_RETURN" and previous["sourceStageFull"]["resultSHA256"]==plan["sourceStageResult"]["sha256"]
+ assert previous["archiveProfileFull"]["outcome"]=="FULL_PHYSICAL_RETURN" and previous["archiveProfileFull"]["resultSHA256"]==plan["archiveProfileRead"]["sha256"]
+ assert previous["archiveManagedPlan"]==plan["cachePlan"]
+-assert not os.path.lexists(base/"control-archive-cache-copy-01") and not os.path.lexists(plan["evidenceRoot"])
++prior=previous["priorCopyResult"];prior_full=previous["priorCopyFull"]
++assert prior["outcome"]=="FAILED" and prior["sourceSHA"]==plan["sourceSHA"] and prior["source"]==plan["source"] and prior["destination"]==plan["destination"]
++assert prior["cacheCopyStarted"] is False and prior["partialDestinationPreserved"] is False and prior["resolverInvoked"] is False and prior["archiveDispatched"] is False
++assert prior_full["outcome"]=="FULL_PHYSICAL_RETURN" and prior_full["resultSHA256"]==plan["priorCopyResult"]["sha256"]
++assert not os.path.lexists(base/"control-archive-cache-copy-02") and not os.path.lexists(plan["evidenceRoot"])
+ assert not os.path.lexists(plan["destination"])
+ expected={plan["controllerFile"]:plan["controllerSHA256"],"finite_observer.py":plan["observerSHA256"],"transit_launcher.py":plan["launcherSHA256"],PLAN_NAME:AD["planSHA256"]}
+ assert set(FILES)==set(expected)
+@@ -35,7 +39,7 @@
+  assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==expected[n]
+  data[n]=b
+ assert sum(map(len,data.values()))<131072
+-ctrl=base/"control-archive-cache-copy-01";ctrl.mkdir(mode=0o755);os.chown(ctrl,501,20)
++ctrl=base/"control-archive-cache-copy-02";ctrl.mkdir(mode=0o755);os.chown(ctrl,501,20)
+ for name,b in data.items():
+  f=ctrl/name
+  with f.open("xb") as out:out.write(b);out.flush();os.fsync(out.fileno())
+--- archive-five-pin-copy-01/PHYSICAL.prepared.py
++++ archive-five-pin-copy-02/PHYSICAL.prepared.py
+@@ -7,7 +7,7 @@
+ def remaining(cap=3):
+  r=end-time.time();assert r>0,"Closure deadline exhausted";return min(r,cap)
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+-ev=P/"ios-cache-source-stage-01";rp=ev/"RESULT.json"
++ev=P/"ios-cache-source-stage-02";rp=ev/"RESULT.json"
+ result=json.loads(rp.read_bytes());assert sha(rp)==REQUEST["resultSHA256"]
+ pids={result["controllerPID"],REQUEST["launcherPID"],REQUEST["childPID"]}
+ groups={result["controllerPGID"],REQUEST["launcherPGID"],REQUEST["childPGID"]}
+--- archive-five-pin-copy-01/PLAN.archive-cache-copy.prepared.json
++++ archive-five-pin-copy-02/PLAN.archive-cache-copy.prepared.json
+@@ -49,7 +49,7 @@
+     "sources": "/Users/m1/caches/managed/sources/b6d05440205f2e8c330f237e",
+     "packages": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8"
+   },
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-source-stage-01",
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-source-stage-02",
+   "sourceStageResult": {
+     "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/cache-completion-01/RESULT.json",
+     "sha256": "293ed7d2eb3d64f54c95c1f74d30a184702418044c071f4aaf9dfb747a687b62"
+@@ -85,6 +85,7 @@
+     "SwiftSoup-04d4e63a",
+     "beautiful-mermaid-swift-b33dfee2",
+     "elk-swift-c0e11bee",
++    "iTorahShortcutsKit-66b07a33",
+     "iTorahShortcutsKit-d645172c"
+   ],
+   "alternateMap": {
+@@ -115,7 +116,7 @@
+   "GCPRAMForecastBytes": 268435456,
+   "GCPReserveBytes": 100663296,
+   "controllerFile": "archive_cache_copy.py",
+-  "controllerSHA256": "b155fafe5c9ce489f3eb62599d81958c5c2d4d84b37eb8a04b416bb5fd17433a",
++  "controllerSHA256": "9ea62bf4d01e3de9cb8c5e5157fa01be7ada4f775fb68c56be7688fc2f38c9a6",
+   "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+   "launcherSHA256": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a",
+   "provenance": {
+@@ -136,11 +137,28 @@
+   "automaticRetry": false,
+   "automaticSuccessor": false,
+   "transportFiles": {
+-    "archive_cache_copy.py": "b155fafe5c9ce489f3eb62599d81958c5c2d4d84b37eb8a04b416bb5fd17433a",
++    "archive_cache_copy.py": "9ea62bf4d01e3de9cb8c5e5157fa01be7ada4f775fb68c56be7688fc2f38c9a6",
+     "RUN-CACHE-COPY.prepared.py": "aee01e427a5b2ad665bd0f75b5f1228ed41e487a4b80179542ccdb67ca203516",
+-    "REMOTE-ENVELOPE.prepared.py": "737a8ec9345daf86eac0aa22ff3af0b6ef226e5d9fceb4ceb77f0c783786ae71",
+-    "PHYSICAL.prepared.py": "ab47b34526879a944f4b2ca010df0660aadbd1e9f519f0d6a49b7bb2d1404319",
++    "REMOTE-ENVELOPE.prepared.py": "b06dba67fc8cb938fcc45e4a8b6e18fc2d47331c4f82c02cac900b75653f744b",
++    "PHYSICAL.prepared.py": "f472a10daaf36e2eb10b39b65884759fca7d1ea4fabbb75382233ff9b0cf1a0d",
+     "transit_launcher.py": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a",
+     "finite_observer.py": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
++  },
++  "priorCopyResult": {
++    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-source-stage-01/RESULT.json",
++    "sha256": "c9e5c1853021810298180ab4fed08784149da3a95fb81d7adf82178ecfa35d7f"
++  },
++  "priorCopyFull": {
++    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-source-stage-01/PHYSICAL-CLOSURE.json",
++    "sha256": "632664762a01313621570cc92d9df47c33ee801942d17148fd2ef9e519935982"
++  },
++  "repositoryListQualification": {
++    "path": "ARCHIVE01-EXACT-READ-DIAGNOSIS.json",
++    "sha256": "695f114144a3691b6dfa0da748e5cbdb56d8aa767d02a629749e423f78c25ed5",
++    "exactKnownRepositoryNamesOnly": true,
++    "extraRepositoryPreexistedFailedPhase": true,
++    "extraRepositoryObservedModifiedAtUTC": "2026-12-11T20:04:20+00:00",
++    "activeFiveAlternateMappingsUnchanged": true,
++    "bothCompleteTreesCopied": true
+   }
+ }
+--- archive-five-pin-copy-01/ADMISSION.example.json
++++ archive-five-pin-copy-02/ADMISSION.example.json
+@@ -2,7 +2,7 @@
+   "rootAllocationConfirmed": false,
+   "owner": "/root/asana_quality_storage",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+-  "planSHA256": "05fb25afadd72a50549cb79b1b4031f9ab76c2b841b981501ff807e2a2582ec5",
++  "planSHA256": "d05d57ce33fe26397e731c4e6131a625c014b5568053453a15b87432e166c001",
+   "rootAdmissionReference": null,
+   "startByUTC": null,
+   "absoluteDeadlineUTC": null,

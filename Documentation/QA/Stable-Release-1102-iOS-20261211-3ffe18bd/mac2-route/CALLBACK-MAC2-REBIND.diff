@@ -1,0 +1,1078 @@
+--- callback-build/PLAN.callbacks.prepared.json
++++ mac2-route/callback-build/PLAN.callbacks.prepared.json
+@@ -7,13 +7,13 @@
+       "/Users/m1/.local/bin/mac-storage",
+       "build",
+       "--workspace",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit",
+       "--project",
+       "NotebookKit",
+       "--profile",
+       "ios-livecontrol-callbacks-3ffe18bd",
+       "--dependency-file",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit/Package.resolved",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit/Package.resolved",
+       "--need-gib",
+       "3",
+       "--margin-gib",
+@@ -31,13 +31,13 @@
+       "-jobs",
+       "2",
+       "-resultBundlePath",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-bft-01/result.xcresult",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-bft-01/result.xcresult",
+       "-showBuildTimingSummary",
+       "build-for-testing"
+     ],
+     "commandLimitSeconds": 1500,
+     "diskOperatingMarginBytes": 1073741824,
+-    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-bft-01",
++    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-bft-01",
+     "newDiskForecastBytes": 3221225472,
+     "phase": "callback-bft",
+     "products": "actual managed-plan derived path / Build/Products; fresh scoped xctestrun containing actual NotebookKitTests target",
+@@ -56,44 +56,33 @@
+   "cache": {
+     "appProductsAreNotCallbackTestProducts": true,
+     "compiledCacheHitClaimed": false,
+-    "copyPolicy": "Copy only four exact immutable owned checkouts and their four self-contained source repositories to new managed source paths. Reuse the existing exact-four-pin shared package repositories after receipt, ownership, finished-lease/lock, pinned-tree and before/after readback qualification; never overwrite or reclone them. Preserve all existing products/manifests/refs.",
++    "copyPolicy": "Original3c3452f5 fresh-absent12-tree copy: four exact checkouts, four self-contained source repositories and four self-contained package repositories from the qualified Mac2 five-pin subset. All three new managed roots must be absent; no overwrite, shared-cache merge, resolver or download. Original inode/byte/mode/alternate checks and67,784,704B upper bound remain.",
+     "currentManagedPlanObserved": false,
+-    "dependencyFile": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit/Package.resolved",
++    "dependencyFile": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit/Package.resolved",
++    "existingMac1FourPinReceiptsDoNotQualifyMac2": true,
+     "foreignCacheWrites": false,
+     "newKeyValues": null,
+     "newMaterializationUpperBoundBytes": 67784704,
++    "originalCopyControllerSHA256": "3c3452f54eb55af904cc25649eb6b6a52cc950bfb92f268e875321efee36cd61",
+     "originalOwnedPackages": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8",
+-    "originalOwnedSources": "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf",
++    "originalOwnedSources": "/Users/m1/caches/managed/sources/1c27976098a9f84a2c9d9f4a",
++    "originalOwnedWorkspaceLock": "/Users/m1/.local/state/mac-storage/locks/89cc359ad5c3bda068dc0182.workspace.lock",
+     "planCommand": [
+       "/Users/m1/.local/bin/mac-storage",
+       "plan",
+       "--workspace",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit",
+       "--project",
+       "NotebookKit",
+       "--profile",
+       "ios-livecontrol-callbacks-3ffe18bd",
+       "--dependency-file",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit/Package.resolved"
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit/Package.resolved"
+     ],
+     "profile": "ios-livecontrol-callbacks-3ffe18bd",
+     "project": "NotebookKit",
+-    "reconciledSharedPackage": {
+-      "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+-      "priorOwner": "Historical finished owner40468 and receipts are retained as provenance only. Current exact four-pin objects, uid501:20, finished leases, recorded PIDs, workspace locks and unchanged trees must pass the original live qualification before reuse.",
+-      "receipts": [
+-        {
+-          "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-01/CACHE-COMPATIBILITY-READONLY.json",
+-          "sha256": "a4aa9ee1f86afb246b2a3fe29fc8553fd062afe1d24b355109fb2aac5c7bfac8"
+-        },
+-        {
+-          "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-01/CACHE-REUSE-AND-LEASES-READONLY.json",
+-          "sha256": "47962c263ff5b95a4746628da03628bf437c0ff7089ad7193c65eb877a966c56"
+-        }
+-      ]
+-    },
+     "sourceCachePreparationIncludedWithinBftBudget": true,
+-    "workspace": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit"
++    "workspace": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit"
+   },
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+   "coordination": {
+@@ -111,7 +100,7 @@
+     ]
+   },
+   "historicalIOSPackageRunOrHardTimeoutEstablished": true,
+-  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
++  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+   "managedLauncherSHA256": "7c44295da9f650a6cebbc9fa155c2583592bf8b5da4aaf6a76301e47c4af8530",
+   "managedToolSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+   "native": {
+@@ -121,13 +110,13 @@
+       "/Users/m1/.local/bin/mac-storage",
+       "build",
+       "--workspace",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit",
+       "--project",
+       "NotebookKit",
+       "--profile",
+       "ios-livecontrol-callbacks-3ffe18bd",
+       "--dependency-file",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit/Package.resolved",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit/Package.resolved",
+       "--need-gib",
+       "2",
+       "--margin-gib",
+@@ -148,7 +137,7 @@
+       "-maximum-test-execution-time-allowance",
+       "300",
+       "-resultBundlePath",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-native-01/result.xcresult",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-native-01/result.xcresult",
+       "-only-testing:NotebookKitTests/NotesSyncLiveControlTests/testLivePauseIntentForwardsExactFenceAndPropagatesFailure",
+       "-only-testing:NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence",
+       "test-without-building"
+@@ -166,7 +155,7 @@
+       "The original four app UI cases",
+       "TestFlight release"
+     ],
+-    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-native-01",
++    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-native-01",
+     "maximumTestTimeoutSeconds": 300,
+     "newDiskForecastBytes": 2147483648,
+     "phase": "callback-native",
+@@ -198,10 +187,36 @@
+     "Packages/NotebookKit/Tests/NotebookTestSupport/TestRun.m": "d267528ec85d86cbcf2c0446aaa322cbd620aabc2db2abbf5f245a97e4457654",
+     "Packages/NotebookKit/Tests/NotebookTestSupport/include/NotebookTestSupport.h": "4c0f23b6d2c6da1f652ec7970ebf696a4e9e1778f0697147aad8cde1410a4410"
+   },
++  "ownedSourceReceipts": [
++    {
++      "outcome": "PASS",
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/cache-completion-01/RESULT.json",
++      "sha256": "293ed7d2eb3d64f54c95c1f74d30a184702418044c071f4aaf9dfb747a687b62",
++      "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
++    },
++    {
++      "outcome": "FULL_PHYSICAL_RETURN",
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/cache-completion-01/PHYSICAL-CLOSURE.json",
++      "resultSHA256": "293ed7d2eb3d64f54c95c1f74d30a184702418044c071f4aaf9dfb747a687b62",
++      "sha256": "5b4df12d19014ce0ce04d86645ad709e955bfec13584ece2bebadcbc8b62664c"
++    },
++    {
++      "outcome": "PASS",
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/app-macos-qa-build-01/RESULT.json",
++      "sha256": "c142a38ef4f3ce672a7da28336cea956cdd58d4ad8d47508ce0320e19ca5324e",
++      "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
++    },
++    {
++      "outcome": "FULL_PHYSICAL_RETURN",
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/app-macos-qa-build-01/PHYSICAL-CLOSURE.json",
++      "resultSHA256": "c142a38ef4f3ce672a7da28336cea956cdd58d4ad8d47508ce0320e19ca5324e",
++      "sha256": "cd33a7e09cda056fcb02419a3ab355f1745d2dec09c8b036eaa41b719169d7cd"
++    }
++  ],
+   "owner": "/root/asana_quality_storage",
+   "packageLockSHA256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+   "packageManifestSHA256": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b",
+-  "packageRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit",
++  "packageRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit",
+   "pins": [
+     {
+       "identity": "beautiful-mermaid-swift",
+@@ -220,10 +235,29 @@
+       "revision": "8397a860c6955924b584c50c5265c6aac0970015"
+     }
+   ],
++  "preservedAppProducts": {
++    "compiledOrExecutedByFocusedCallbacks": false,
++    "descriptorSHA256": "4e8162ad20921d86d00bf78fbf8c99659a997917bc55f421f6b131eadd5f3137",
++    "historicalSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
++    "manifestRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/accepted-products",
++    "new1102Acceptance": false,
++    "originalManifestSHA256": {
++      "APP-FILES.json": "d7d9d7f940d58a9d8d29dc60689c5d2b354dd4c4378b83bf73f7dc36ff81d5fd",
++      "UITEST-RUNNER-FILES.json": "cbeb78b9c80acf30039242c89c3f2b641782f0570af583b4ca44ec0588e62733"
++    },
++    "physicalPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/evidence/products-transfer-01/PHYSICAL-CLOSURE.json",
++    "productPaths": {
++      "APP-FILES.json": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/products/Debug-iphonesimulator/Notebook.app",
++      "UITEST-RUNNER-FILES.json": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/products/Debug-iphonesimulator/NotebookUITests-Runner.app"
++    },
++    "resultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/evidence/products-transfer-01/RESULT.json",
++    "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01"
++  },
+   "productChanges": false,
+   "productOrTestChanges": false,
+   "productionScope": {
+     "actual1102RuntimeAcceptance": null,
++    "actualCodeExercised": "New57f8 NotebookKit and NotesSyncKit compiled for iOS Simulator into the newly generated NotebookKitTests target; only the original two live pause/cancel exact-fence callbacks execute. Historical f0 Notebook/UITestRunner products are retention fixtures only, not the focused test executable or1102 UI acceptance.",
+     "historical1101AcceptanceTransferred": false,
+     "newProductOrTestEditsInThisPreparation": false,
+     "sameSourceAsReleaseCandidate": true,
+@@ -242,9 +276,9 @@
+     "NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence"
+   ],
+   "sourceInputCount": 710,
+-  "sourceManifest": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/inputs/SOURCE-57f8ff69.json",
++  "sourceManifest": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/SOURCE-57f8ff69.json",
+   "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+-  "sourceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source",
++  "sourceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "sourceTestTarget": "NotebookKitTests",
+   "state": "PREPARED_UNBOUND_NOT_ADMITTED_NOT_RUN",
+--- callback-build/PLAN.callback-native.execution.json
++++ mac2-route/callback-build/PLAN.callback-native.execution.json
+@@ -1,16 +1,16 @@
+ {
+   "closureReserveSeconds": 60,
+   "controllerFile": "callback_recovery.py",
+-  "controllerSHA256": "55ede9561d6879cc0afd4de838d18739f358c441a3ae47fb54903b82530b2ffa",
++  "controllerSHA256": "5dbbdaf48d7b9d2a58f2aad210595be33c7a97e29b59d171b8dafd56208bafee",
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-native-01",
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-native-01",
+   "newDiskEstimateBytes": 2147483648,
+   "observerSHA256": "e1212ea95125d8538085ada29aecbc775a4f58bb1c2fc6e4b65e6a4e19aa88f5",
+   "operatingMarginBytes": 1073741824,
+   "ownRAMForecastBytes": 3221225472,
+   "owner": "/root/asana_quality_storage",
+   "phase": "callback-native",
+-  "preparedPlanSHA256": "821634c81602e358621de750b8485da01711ada6ec9acea7638afb41ac68e414",
++  "preparedPlanSHA256": "204ad0dc0afa36ae086d6dbe3b7b4f0595c548916d9092e3544fb99e74cd3900",
+   "schema": "NotebookCallbackExecutionPlan.v1",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "state": "PREPARED_UNBOUND_NOT_ADMITTED_NOT_RUN",
+--- callback-build/ADMISSION.callback-native.example.json
++++ mac2-route/callback-build/ADMISSION.callback-native.example.json
+@@ -11,8 +11,19 @@
+   "peerAdditionalBudgetBytes": null,
+   "peerAdditionalRAMBytes": null,
+   "phase": "callback-native",
+-  "planSHA256": "7332c570b6d28530bad4e66ff7d2d15dcc3dc98803400d05b86216332406354f",
+-  "preparedPlanSHA256": "821634c81602e358621de750b8485da01711ada6ec9acea7638afb41ac68e414",
++  "planSHA256": "fd249bbc5ce4e9c9b846c3715c57f86a2145d603081174fbd9cc280c48e876d6",
++  "preparedPlanSHA256": "204ad0dc0afa36ae086d6dbe3b7b4f0595c548916d9092e3544fb99e74cd3900",
++  "preservedAppProducts": {
++    "GCPProviderTerminalSHA256": null,
++    "bothMacPhysicalReturnsAndGCPProviderTerminalAccepted": false,
++    "exportPhysicalSHA256": null,
++    "importPhysicalSHA256": null,
++    "importResultSHA256": null,
++    "manifestSHA256": {
++      "APP-FILES.json": null,
++      "UITEST-RUNNER-FILES.json": null
++    }
++  },
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "rootNativeGranted": false,
+--- callback-build/PLAN.callback-bft.execution.json
++++ mac2-route/callback-build/PLAN.callback-bft.execution.json
+@@ -1,16 +1,16 @@
+ {
+   "closureReserveSeconds": 180,
+   "controllerFile": "callback_recovery.py",
+-  "controllerSHA256": "55ede9561d6879cc0afd4de838d18739f358c441a3ae47fb54903b82530b2ffa",
++  "controllerSHA256": "5dbbdaf48d7b9d2a58f2aad210595be33c7a97e29b59d171b8dafd56208bafee",
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-bft-01",
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-bft-01",
+   "newDiskEstimateBytes": 3221225472,
+   "observerSHA256": "e1212ea95125d8538085ada29aecbc775a4f58bb1c2fc6e4b65e6a4e19aa88f5",
+   "operatingMarginBytes": 1073741824,
+   "ownRAMForecastBytes": 3221225472,
+   "owner": "/root/asana_quality_storage",
+   "phase": "callback-bft",
+-  "preparedPlanSHA256": "821634c81602e358621de750b8485da01711ada6ec9acea7638afb41ac68e414",
++  "preparedPlanSHA256": "204ad0dc0afa36ae086d6dbe3b7b4f0595c548916d9092e3544fb99e74cd3900",
+   "schema": "NotebookCallbackExecutionPlan.v1",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "state": "PREPARED_UNBOUND_NOT_ADMITTED_NOT_RUN",
+--- callback-build/ADMISSION.callback-bft.example.json
++++ mac2-route/callback-build/ADMISSION.callback-bft.example.json
+@@ -6,8 +6,19 @@
+   "peerAdditionalBudgetBytes": null,
+   "peerAdditionalRAMBytes": null,
+   "phase": "callback-bft",
+-  "planSHA256": "a52229f507db629b062b401d67f01e3664b9da9d6b628f99f63e58c16139b7be",
+-  "preparedPlanSHA256": "821634c81602e358621de750b8485da01711ada6ec9acea7638afb41ac68e414",
++  "planSHA256": "c21e10138267c500ca84d1390b39f382653e698dacf95bfd74fcfedd8479b70d",
++  "preparedPlanSHA256": "204ad0dc0afa36ae086d6dbe3b7b4f0595c548916d9092e3544fb99e74cd3900",
++  "preservedAppProducts": {
++    "GCPProviderTerminalSHA256": null,
++    "bothMacPhysicalReturnsAndGCPProviderTerminalAccepted": false,
++    "exportPhysicalSHA256": null,
++    "importPhysicalSHA256": null,
++    "importResultSHA256": null,
++    "manifestSHA256": {
++      "APP-FILES.json": null,
++      "UITEST-RUNNER-FILES.json": null
++    }
++  },
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+--- callback-build/callback_recovery.py
++++ mac2-route/callback-build/callback_recovery.py
+@@ -7,14 +7,14 @@
+ mode = sys.argv[1]
+ stage = Path(__file__).parent
+ prepared_path = stage / "PLAN.callbacks.prepared.json"
+-prepared_sha = "821634c81602e358621de750b8485da01711ada6ec9acea7638afb41ac68e414"
++prepared_sha = "204ad0dc0afa36ae086d6dbe3b7b4f0595c548916d9092e3544fb99e74cd3900"
+ sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert sha(prepared_path) == prepared_sha
+ prepared = json.loads(prepared_path.read_text())
+ phase = prepared[mode]
+ plan_path = stage / ("PLAN.callback-" + mode + ".execution.json")
+ plan = json.loads(plan_path.read_text())
+-root = Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0")
++root = Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03")
+ src = Path(prepared["sourceRoot"])
+ package = Path(prepared["packageRoot"])
+ ev = Path(phase["evidenceRoot"])
+@@ -165,10 +165,10 @@
+     for key, parent, identity in [("derived", "derived", "job_key"), ("sources", "sources", "job_key"), ("packages", "packages", "package_key")]:
+         p = Path(value[key]); assert p == Path("/Users/m1/caches/managed") / parent / value[identity]
+         assert not p.is_symlink()
+-    assert value["job_key"] != "8e53126f8ff60a0ba4da64cf"
++    assert value["job_key"] != "1c27976098a9f84a2c9d9f4a"
+     assert value["package_key"] != "7395facf8adaf75d2e6598e8"
+     assert re.fullmatch(r"[0-9a-f]{24}\.workspace\.lock", value["workspace_lock_key"])
+-    assert value["workspace_lock_key"] != "0a88dbf37cccf3e4ac500c5a.workspace.lock"
++    assert value["workspace_lock_key"] != "89cc359ad5c3bda068dc0182.workspace.lock"
+     write("MANAGED-PLAN.json", value)
+     return value
+ 
+@@ -195,68 +195,14 @@
+         verified.append({"identity": pin["identity"], "revision": head, "trackedClean": True})
+     write(label + ".json", verified)
+ 
+-def qualify_shared_packages(existing, original_packages):
+-    qualification = prepared["cache"]["reconciledSharedPackage"]
+-    assert existing == Path(qualification["path"]) and existing.is_dir() and not existing.is_symlink()
+-    for receipt in qualification["receipts"]:
+-        assert sha(receipt["path"]) == receipt["sha256"], "Shared-cache qualification receipt changed"
+-    assert set(p.name for p in existing.iterdir()) == {"manifests", "repositories"}
+-    expected_names = {PIN_DIRECTORIES[p["identity"]][1] for p in prepared["pins"]}
+-    assert set(p.name for p in (existing / "repositories").iterdir()) == expected_names
+-    for p in [existing] + list(existing.rglob("*")):
+-        bounded_timeout(deadline, 1, reserve=17)
+-        metadata = p.lstat()
+-        assert (metadata.st_uid, metadata.st_gid) == (501, 20) and not p.is_symlink()
+-    prior_leases = []
+-    for path in Path("/Users/m1/.local/state/mac-storage/leases").glob("*.json"):
+-        bounded_timeout(deadline, 1, reserve=17)
+-        lease = json.loads(path.read_text())
+-        if lease.get("package_key") != cache["package_key"]:
+-            continue
+-        assert lease["state"] == "finished", "Shared package cache has an unclosed managed lease"
+-        for key in ["pid", "child_pid"]:
+-            pid = lease.get(key)
+-            if pid is None:
+-                continue
+-            assert isinstance(pid, int) and pid > 0
+-            try:
+-                os.kill(pid, 0)
+-            except ProcessLookupError:
+-                pass
+-            else:
+-                raise AssertionError("Shared package cache still has a live recorded process")
+-        lock_path = Path("/Users/m1/.local/state/mac-storage/locks") / lease["workspace_lock_key"]
+-        assert lock_path.is_file() and not lock_path.is_symlink()
+-        with lock_path.open("rb") as handle:
+-            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+-            fcntl.flock(handle, fcntl.LOCK_UN)
+-        prior_leases.append({"path": str(path), "sha256": sha(path), "recordedProcessesAbsent": True, "workspaceLockFree": True})
+-    assert prior_leases, "No recorded shared-cache owner reconciliation"
+-    reused, pins = {}, []
+-    for index, pin in enumerate(prepared["pins"]):
+-        repository = PIN_DIRECTORIES[pin["identity"]][1]
+-        target = existing / "repositories" / repository
+-        donor = original_packages / "repositories" / repository
+-        assert not (target / "objects/info/alternates").exists()
+-        object_arg = pin["revision"] + "^{tree}"
+-        actual = probe("shared-pin-tree-" + str(index), ["/usr/bin/git", "--git-dir", str(target), "rev-parse", object_arg], 5).strip()
+-        expected = probe("owned-pin-tree-" + str(index), ["/usr/bin/git", "--git-dir", str(donor), "rev-parse", object_arg], 5).strip()
+-        assert re.fullmatch(r"[0-9a-f]{40}", actual) and actual == expected
+-        reused[str(target)] = tree(target)
+-        pins.append({"identity": pin["identity"], "revision": pin["revision"], "tree": actual,
+-                     "bareHEADNotUsedAsPin": True})
+-    write("SHARED-PACKAGE-REUSE.json", {"path": str(existing), "pins": pins, "priorLeases": prior_leases,
+-                                     "exactOwnedPinTrees": True, "stagingCacheWrites": False})
+-    return reused
+ 
+ def copy_pins():
+     original = Path(prepared["cache"]["originalOwnedSources"])
+     old_packages = Path(prepared["cache"]["originalOwnedPackages"])
+     target = Path(cache["sources"]); new_packages = Path(cache["packages"])
+-    assert not target.exists() and not Path(cache["derived"]).exists(), "Existing owned source/derived paths need reconciliation"
+-    reused = qualify_shared_packages(new_packages, old_packages)
++    assert not target.exists() and not new_packages.exists() and not Path(cache["derived"]).exists(), "Existing package paths need reconciliation"
+     assert len({p.stat().st_dev for p in [original, old_packages, target.parent, new_packages.parent]}) == 1
+-    original_lock = hold("/Users/m1/.local/state/mac-storage/locks/0a88dbf37cccf3e4ac500c5a.workspace.lock")
++    original_lock = hold("/Users/m1/.local/state/mac-storage/locks/89cc359ad5c3bda068dc0182.workspace.lock")
+     before = []; copied = []
+     try:
+         for index, pin in enumerate(prepared["pins"]):
+@@ -271,8 +217,7 @@
+                 if prefix != "checkout":
+                     assert not (source / "objects/info/alternates").exists(), "Original bare repository has external object dependency"
+                     probe("source-object-" + str(index) + "-" + prefix, ["/usr/bin/git", "--git-dir", str(source), "cat-file", "-e", pin["revision"] + "^{commit}"], 5)
+-                before.append({"source": str(source), "destination": str(destination), "entries": tree(source),
+-                               "reuseExistingPackage": prefix == "package-repository"})
++                before.append({"source": str(source), "destination": str(destination), "entries": tree(source)})
+         assert len(before) == 12
+         logical = sum(x.get("bytes", 0) for item in before for x in item["entries"])
+         allocated = sum((Path(item["source"]) / x["path"]).lstat().st_blocks * 512 for item in before for x in item["entries"])
+@@ -280,9 +225,6 @@
+         write("CACHE-COPY-PLAN.json", {"sources": before, "logicalBytes": logical, "allocatedBytes": allocated})
+         for index, item in enumerate(before):
+             source = Path(item["source"]); destination = Path(item["destination"])
+-            if item["reuseExistingPackage"]:
+-                assert tree(destination) == reused[str(destination)], "Shared package cache changed before reuse"
+-                continue
+             destination.parent.mkdir(parents=True, exist_ok=True)
+             assert not destination.exists()
+             probe("copy-" + str(index), ["/bin/cp", "-cRp", str(source), str(destination)], 15)
+@@ -306,11 +248,8 @@
+                     p.chmod(mode_bits | stat.S_IWUSR)
+                     p.write_bytes(changed); p.chmod(mode_bits)
+         verify_copied_pins("COPIED-PINS")
+-        assert len(copied) == 8 and len(reused) == 4
+-        assert all(tree(Path(path)) == entries for path, entries in reused.items()), "Shared package repositories changed during staging"
+         assert all(tree(Path(item["source"])) == item["entries"] for item in before), "Original owned cache changed"
+-        write("CACHE-COPY.json", {"copies": copied, "reusedPackageRepositories": list(reused),
+-                                  "sharedPackagesUnchangedDuringStaging": True, "sourceUnchanged": True, "pins": prepared["pins"],
++        write("CACHE-COPY.json", {"copies": copied, "sourceUnchanged": True, "pins": prepared["pins"],
+                                   "workspaceStateCopied": False, "foreignCacheWrites": False,
+                                   "compiledProductsReused": False, "sourceLogicalBytes": logical,
+                                   "sourceAllocatedBytes": allocated})
+@@ -354,7 +293,7 @@
+             "dependentProducts": dependencies, "actualTargets": targets, "selectedTarget": target}
+ 
+ def app_products_verify():
+-    old = root / "recovery-3ffe18bd/ios-bft-01"; bad = []
++    old = Path(prepared["preservedAppProducts"]["manifestRoot"]); bad = []
+     for name in ["APP-FILES.json", "UITEST-RUNNER-FILES.json"]:
+         listing = json.loads((old / name).read_text()); base = Path(listing["path"])
+         for f in listing["files"]:
+@@ -365,6 +304,35 @@
+             p = base / link["path"]
+             if not p.is_symlink() or os.readlink(p) != link["target"]: bad.append(str(p))
+     return bad
++
++def verify_owned_inputs():
++    binding = prepared["preservedAppProducts"]
++    actual = admission["preservedAppProducts"]
++    assert actual["bothMacPhysicalReturnsAndGCPProviderTerminalAccepted"] is True
++    for key in ("importResultSHA256", "importPhysicalSHA256", "exportPhysicalSHA256", "GCPProviderTerminalSHA256"):
++        assert re.fullmatch(r"[0-9a-f]{64}", actual[key]), "Actual product transfer custody remains unbound"
++    rp = Path(binding["resultPath"]); fp = Path(binding["physicalPath"])
++    assert sha(rp) == actual["importResultSHA256"] and sha(fp) == actual["importPhysicalSHA256"]
++    received = json.loads(rp.read_bytes()); full = json.loads(fp.read_bytes())
++    assert received["outcome"] == "PASS" and received["sourceSHA"] == binding["historicalSourceSHA"]
++    assert received["consumerSourceSHA"] == prepared["sourceSHA"] and received["new1102Acceptance"] is False
++    assert received["productFileCount"] == 180 and received["productLogicalBytes"] == 148766108
++    assert full["outcome"] == "FULL_PHYSICAL_RETURN" and full["resultSHA256"] == actual["importResultSHA256"]
++    for name, original_sha in binding["originalManifestSHA256"].items():
++        original_path = Path(binding["root"]) / "proofs" / ("original-" + name)
++        assert sha(original_path) == original_sha
++        original = json.loads(original_path.read_bytes())
++        rebound_path = Path(binding["manifestRoot"]) / name
++        assert sha(rebound_path) == actual["manifestSHA256"][name] == received["acceptedProducts"][name]["sha256"]
++        rebound = json.loads(rebound_path.read_bytes())
++        assert {k: v for k, v in rebound.items() if k != "path"} == {k: v for k, v in original.items() if k != "path"}
++        assert rebound["path"] == received["acceptedProducts"][name]["product"] == binding["productPaths"][name]
++    assert sha(Path(received["descriptorPath"])) == received["descriptorSHA256"] == binding["descriptorSHA256"]
++    for row in prepared["ownedSourceReceipts"]:
++        path = Path(row["path"]); assert sha(path) == row["sha256"]
++        record = json.loads(path.read_bytes()); assert record["outcome"] == row["outcome"]
++        if row.get("sourceSHA"): assert record["sourceSHA"] == row["sourceSHA"]
++        if row.get("resultSHA256"): assert record["resultSHA256"] == row["resultSHA256"]
+ 
+ try:
+     assert socket.gethostname() == prepared["host"] and os.getuid() == 501
+@@ -377,6 +345,7 @@
+     assert sha(src / "Packages/NotesSyncKit/Package.resolved") == prepared["notesSyncKitLockSHA256"]
+     assert sha("/Users/m1/.local/share/mac-storage/mac_storage.py") == prepared["managedToolSHA256"]
+     assert sha("/Users/m1/.local/bin/mac-storage") == prepared["managedLauncherSHA256"]
++    verify_owned_inputs()
+     assert not app_products_verify(), "Accepted app products changed"
+     hold(root / "notebookkit.operation.lock")
+     assert probe("bootstrap", ["/bin/launchctl", "managername"], 10).strip() == "Aqua"
+--- callback-build/callback_launcher.prepared.py
++++ mac2-route/callback-build/callback_launcher.prepared.py
+@@ -3,12 +3,12 @@
+ mode="ROOT_FILL_CALLBACK_MODE"
+ admission_sha="ROOT_FILL_FRESH_ADMISSION_SHA256"
+ assert mode in ("bft","native")
+-stage=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/control-ios-release-01/callback-build")
++stage=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-01/callback-build")
+ source=stage/"callback_recovery.py"
+ plan_path=stage/("PLAN.callback-"+mode+".execution.json")
+-expected_plans={"bft":"a52229f507db629b062b401d67f01e3664b9da9d6b628f99f63e58c16139b7be","native":"7332c570b6d28530bad4e66ff7d2d15dcc3dc98803400d05b86216332406354f"}
+-assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-assert hashlib.sha256(source.read_bytes()).hexdigest()=="55ede9561d6879cc0afd4de838d18739f358c441a3ae47fb54903b82530b2ffa"
++expected_plans={"bft":"c21e10138267c500ca84d1390b39f382653e698dacf95bfd74fcfedd8479b70d","native":"fd249bbc5ce4e9c9b846c3715c57f86a2145d603081174fbd9cc280c48e876d6"}
++assert socket.gethostname()=="b9c3396a-d75c-4700-870e-9cb7387c97ae"
++assert hashlib.sha256(source.read_bytes()).hexdigest()=="5dbbdaf48d7b9d2a58f2aad210595be33c7a97e29b59d171b8dafd56208bafee"
+ assert hashlib.sha256(plan_path.read_bytes()).hexdigest()==expected_plans[mode]
+ plan=json.loads(plan_path.read_text());ev=Path(plan["evidenceRoot"]);admission=ev/"ADMISSION.json"
+ assert hashlib.sha256(admission.read_bytes()).hexdigest()==admission_sha
+@@ -27,7 +27,7 @@
+     p=ev/name
+     with p.open("x") as out:json.dump(value,out,indent=2);out.write("\n");out.flush();os.fsync(out.fileno())
+     os.chown(p,501,20)
+-cwd="/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit"
++cwd="/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit"
+ command=["/bin/launchctl","asuser","501","/usr/bin/sudo","-n","-u","m1","/usr/bin/env","PYTHONDONTWRITEBYTECODE=1","DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer","/usr/bin/python3",str(source),mode]
+ identity={"at":now(),"owner":"/root/asana_quality_storage","phase":a["phase"],"sourceSHA":a["sourceSHA"],"admissionSHA256":admission_sha,"controllerSHA256":hashlib.sha256(source.read_bytes()).hexdigest(),"planSHA256":a["planSHA256"],"command":command,"cwd":cwd,"launcherPID":os.getpid(),"launcherPGID":os.getpgrp(),"rootReference":a["rootAdmissionReference"],"oneInvocationOnly":True,"noAutomaticSuccessor":True}
+ write("LAUNCH-INTENT.json",identity)
+--- callback-qualification/PLAN.callbacks.prepared.json
++++ mac2-route/callback-qualification/PLAN.callbacks.prepared.json
+@@ -7,13 +7,13 @@
+       "/Users/m1/.local/bin/mac-storage",
+       "build",
+       "--workspace",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit",
+       "--project",
+       "NotebookKit",
+       "--profile",
+       "ios-livecontrol-callbacks-3ffe18bd",
+       "--dependency-file",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit/Package.resolved",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit/Package.resolved",
+       "--need-gib",
+       "3",
+       "--margin-gib",
+@@ -31,14 +31,14 @@
+       "-jobs",
+       "2",
+       "-resultBundlePath",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-bft-01/result.xcresult",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-bft-01/result.xcresult",
+       "-showBuildTimingSummary",
+       "build-for-testing"
+     ],
+     "commandLimitSeconds": 180,
+-    "compiledProductsReusedFrom": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-bft-01",
++    "compiledProductsReusedFrom": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-bft-01",
+     "diskOperatingMarginBytes": 1073741824,
+-    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-qualification-01",
++    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-qualification-01",
+     "newDiskForecastBytes": 1073741824,
+     "phase": "callback-bft",
+     "products": "actual managed-plan derived path / Build/Products; fresh scoped xctestrun containing actual NotebookKitTests target",
+@@ -59,57 +59,46 @@
+     "appProductsAreNotCallbackTestProducts": true,
+     "compiledCacheHitClaimed": false,
+     "compiledCacheQualification": "Only new1102 compilation from callback-bft-01 after actual exit0, exact failure-specific artifact receipt, log/source/pins/cache and external physical closure; all actual receipt hashes are unbound here.",
+-    "copyPolicy": "Copy only four exact immutable owned checkouts and their four self-contained source repositories to new managed source paths. Reuse the existing exact-four-pin shared package repositories after receipt, ownership, finished-lease/lock, pinned-tree and before/after readback qualification; never overwrite or reclone them. Preserve all existing products/manifests/refs.",
++    "copyPolicy": "Original3c3452f5 fresh-absent12-tree copy: four exact checkouts, four self-contained source repositories and four self-contained package repositories from the qualified Mac2 five-pin subset. All three new managed roots must be absent; no overwrite, shared-cache merge, resolver or download. Original inode/byte/mode/alternate checks and67,784,704B upper bound remain.",
+     "currentManagedPlanObserved": false,
+-    "dependencyFile": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit/Package.resolved",
++    "dependencyFile": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit/Package.resolved",
++    "existingMac1FourPinReceiptsDoNotQualifyMac2": true,
+     "foreignCacheWrites": false,
+     "newKeyValues": null,
+     "newMaterializationUpperBoundBytes": 67784704,
++    "originalCopyControllerSHA256": "3c3452f54eb55af904cc25649eb6b6a52cc950bfb92f268e875321efee36cd61",
+     "originalOwnedPackages": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8",
+-    "originalOwnedSources": "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf",
++    "originalOwnedSources": "/Users/m1/caches/managed/sources/1c27976098a9f84a2c9d9f4a",
++    "originalOwnedWorkspaceLock": "/Users/m1/.local/state/mac-storage/locks/89cc359ad5c3bda068dc0182.workspace.lock",
+     "planCommand": [
+       "/Users/m1/.local/bin/mac-storage",
+       "plan",
+       "--workspace",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit",
+       "--project",
+       "NotebookKit",
+       "--profile",
+       "ios-livecontrol-callbacks-3ffe18bd",
+       "--dependency-file",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit/Package.resolved"
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit/Package.resolved"
+     ],
+     "profile": "ios-livecontrol-callbacks-3ffe18bd",
+     "project": "NotebookKit",
+-    "reconciledSharedPackage": {
+-      "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+-      "priorOwner": "Historical finished owner40468 and receipts are retained as provenance only. Current exact four-pin objects, uid501:20, finished leases, recorded PIDs, workspace locks and unchanged trees must pass the original live qualification before reuse.",
+-      "receipts": [
+-        {
+-          "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-01/CACHE-COMPATIBILITY-READONLY.json",
+-          "sha256": "a4aa9ee1f86afb246b2a3fe29fc8553fd062afe1d24b355109fb2aac5c7bfac8"
+-        },
+-        {
+-          "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-01/CACHE-REUSE-AND-LEASES-READONLY.json",
+-          "sha256": "47962c263ff5b95a4746628da03628bf437c0ff7089ad7193c65eb877a966c56"
+-        }
+-      ]
+-    },
+     "sourceCachePreparationIncludedWithinBftBudget": true,
+-    "workspace": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit"
++    "workspace": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit"
+   },
+   "completedBuildReuse": {
+     "buildCommand": [
+       "/Users/m1/.local/bin/mac-storage",
+       "build",
+       "--workspace",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit",
+       "--project",
+       "NotebookKit",
+       "--profile",
+       "ios-livecontrol-callbacks-3ffe18bd",
+       "--dependency-file",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit/Package.resolved",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit/Package.resolved",
+       "--need-gib",
+       "3",
+       "--margin-gib",
+@@ -127,11 +116,11 @@
+       "-jobs",
+       "2",
+       "-resultBundlePath",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-bft-01/result.xcresult",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-bft-01/result.xcresult",
+       "-showBuildTimingSummary",
+       "build-for-testing"
+     ],
+-    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-bft-01",
++    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-bft-01",
+     "qualification": "Original compiler exit0 is reused only after exact failed artifact RESULT, actual physical closure, source/pin/cache and log bindings; no compilation/cache copy/device action in this continuation.",
+     "receiptSHA256": {
+       "BUILD-RESULT.json": null,
+@@ -157,7 +146,7 @@
+     ]
+   },
+   "historicalIOSPackageRunOrHardTimeoutEstablished": true,
+-  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
++  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+   "managedLauncherSHA256": "7c44295da9f650a6cebbc9fa155c2583592bf8b5da4aaf6a76301e47c4af8530",
+   "managedToolSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+   "native": {
+@@ -167,13 +156,13 @@
+       "/Users/m1/.local/bin/mac-storage",
+       "build",
+       "--workspace",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit",
+       "--project",
+       "NotebookKit",
+       "--profile",
+       "ios-livecontrol-callbacks-3ffe18bd",
+       "--dependency-file",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit/Package.resolved",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit/Package.resolved",
+       "--need-gib",
+       "2",
+       "--margin-gib",
+@@ -194,7 +183,7 @@
+       "-maximum-test-execution-time-allowance",
+       "300",
+       "-resultBundlePath",
+-      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-native-01/result.xcresult",
++      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-native-01/result.xcresult",
+       "-only-testing:NotebookKitTests/NotesSyncLiveControlTests/testLivePauseIntentForwardsExactFenceAndPropagatesFailure",
+       "-only-testing:NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence",
+       "test-without-building"
+@@ -212,7 +201,7 @@
+       "The original four app UI cases",
+       "TestFlight release"
+     ],
+-    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-native-01",
++    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-native-01",
+     "maximumTestTimeoutSeconds": 300,
+     "newDiskForecastBytes": 2147483648,
+     "phase": "callback-native",
+@@ -244,10 +233,36 @@
+     "Packages/NotebookKit/Tests/NotebookTestSupport/TestRun.m": "d267528ec85d86cbcf2c0446aaa322cbd620aabc2db2abbf5f245a97e4457654",
+     "Packages/NotebookKit/Tests/NotebookTestSupport/include/NotebookTestSupport.h": "4c0f23b6d2c6da1f652ec7970ebf696a4e9e1778f0697147aad8cde1410a4410"
+   },
++  "ownedSourceReceipts": [
++    {
++      "outcome": "PASS",
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/cache-completion-01/RESULT.json",
++      "sha256": "293ed7d2eb3d64f54c95c1f74d30a184702418044c071f4aaf9dfb747a687b62",
++      "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
++    },
++    {
++      "outcome": "FULL_PHYSICAL_RETURN",
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/cache-completion-01/PHYSICAL-CLOSURE.json",
++      "resultSHA256": "293ed7d2eb3d64f54c95c1f74d30a184702418044c071f4aaf9dfb747a687b62",
++      "sha256": "5b4df12d19014ce0ce04d86645ad709e955bfec13584ece2bebadcbc8b62664c"
++    },
++    {
++      "outcome": "PASS",
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/app-macos-qa-build-01/RESULT.json",
++      "sha256": "c142a38ef4f3ce672a7da28336cea956cdd58d4ad8d47508ce0320e19ca5324e",
++      "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
++    },
++    {
++      "outcome": "FULL_PHYSICAL_RETURN",
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/app-macos-qa-build-01/PHYSICAL-CLOSURE.json",
++      "resultSHA256": "c142a38ef4f3ce672a7da28336cea956cdd58d4ad8d47508ce0320e19ca5324e",
++      "sha256": "cd33a7e09cda056fcb02419a3ab355f1745d2dec09c8b036eaa41b719169d7cd"
++    }
++  ],
+   "owner": "/root/asana_quality_storage",
+   "packageLockSHA256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+   "packageManifestSHA256": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b",
+-  "packageRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit",
++  "packageRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit",
+   "pins": [
+     {
+       "identity": "beautiful-mermaid-swift",
+@@ -266,10 +281,29 @@
+       "revision": "8397a860c6955924b584c50c5265c6aac0970015"
+     }
+   ],
++  "preservedAppProducts": {
++    "compiledOrExecutedByFocusedCallbacks": false,
++    "descriptorSHA256": "4e8162ad20921d86d00bf78fbf8c99659a997917bc55f421f6b131eadd5f3137",
++    "historicalSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
++    "manifestRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/accepted-products",
++    "new1102Acceptance": false,
++    "originalManifestSHA256": {
++      "APP-FILES.json": "d7d9d7f940d58a9d8d29dc60689c5d2b354dd4c4378b83bf73f7dc36ff81d5fd",
++      "UITEST-RUNNER-FILES.json": "cbeb78b9c80acf30039242c89c3f2b641782f0570af583b4ca44ec0588e62733"
++    },
++    "physicalPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/evidence/products-transfer-01/PHYSICAL-CLOSURE.json",
++    "productPaths": {
++      "APP-FILES.json": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/products/Debug-iphonesimulator/Notebook.app",
++      "UITEST-RUNNER-FILES.json": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/products/Debug-iphonesimulator/NotebookUITests-Runner.app"
++    },
++    "resultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01/evidence/products-transfer-01/RESULT.json",
++    "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-01"
++  },
+   "productChanges": false,
+   "productOrTestChanges": false,
+   "productionScope": {
+     "actual1102RuntimeAcceptance": null,
++    "actualCodeExercised": "New57f8 NotebookKit and NotesSyncKit compiled for iOS Simulator into the newly generated NotebookKitTests target; only the original two live pause/cancel exact-fence callbacks execute. Historical f0 Notebook/UITestRunner products are retention fixtures only, not the focused test executable or1102 UI acceptance.",
+     "historical1101AcceptanceTransferred": false,
+     "newProductOrTestEditsInThisPreparation": false,
+     "sameSourceAsReleaseCandidate": true,
+@@ -288,15 +322,15 @@
+     "NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence"
+   ],
+   "sourceInputCount": 710,
+-  "sourceManifest": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/inputs/SOURCE-57f8ff69.json",
++  "sourceManifest": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/SOURCE-57f8ff69.json",
+   "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+-  "sourceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source",
++  "sourceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "sourceTestTarget": "NotebookKitTests",
+   "state": "PREPARED_UNBOUND_NOT_ADMITTED_NOT_RUN",
+   "staticNotebookKitDependency": {
+     "descriptorValue": "__TESTROOT__/Debug-iphonesimulator/NotebookKit",
+-    "proofPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-bft-01/STATIC-LINK-READONLY.json",
++    "proofPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-bft-01/STATIC-LINK-READONLY.json",
+     "proofSHA256": null,
+     "scope": "Only an actual new1102 non-UI NotebookKitTests target with newly proved direct NotebookKit.o linkage may qualify. Old600606/2f90 evidence is not an admission. The shipping dynamic declaration and original xctestrun bytes remain unchanged.",
+     "shippingPackageLibraryType": "dynamic unchanged",
+--- callback-qualification/PLAN.callback-native.execution.json
++++ mac2-route/callback-qualification/PLAN.callback-native.execution.json
+@@ -1,16 +1,16 @@
+ {
+   "closureReserveSeconds": 60,
+   "controllerFile": "callback_recovery.py",
+-  "controllerSHA256": "64134fda157eb060798df230d978b9971b185302a580be042eb1797d2f80c911",
++  "controllerSHA256": "84810f95589ab7ec32642c9958586f0395340eaab4246f5c29728d96d9455b40",
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-native-01",
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-native-01",
+   "newDiskEstimateBytes": 2147483648,
+   "observerSHA256": "e1212ea95125d8538085ada29aecbc775a4f58bb1c2fc6e4b65e6a4e19aa88f5",
+   "operatingMarginBytes": 1073741824,
+   "ownRAMForecastBytes": 3221225472,
+   "owner": "/root/asana_quality_storage",
+   "phase": "callback-native",
+-  "preparedPlanSHA256": "5db16b169f0b2647a7653e59f3241abb59a5fad0eb68abc658283c39ebf8a8b3",
++  "preparedPlanSHA256": "30c73d442009184a9898fb3418817b0dd8bb4cbdba8f7c4f3471341fb2eba818",
+   "schema": "NotebookCallbackExecutionPlan.v1",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "state": "PREPARED_UNBOUND_NOT_ADMITTED_NOT_RUN",
+--- callback-qualification/ADMISSION.callback-native.example.json
++++ mac2-route/callback-qualification/ADMISSION.callback-native.example.json
+@@ -11,8 +11,19 @@
+   "peerAdditionalBudgetBytes": null,
+   "peerAdditionalRAMBytes": null,
+   "phase": "callback-native",
+-  "planSHA256": "372712f01bc48dba087b5413194f331198c32e745ee0b3f841a31cb7d39a21e2",
+-  "preparedPlanSHA256": "5db16b169f0b2647a7653e59f3241abb59a5fad0eb68abc658283c39ebf8a8b3",
++  "planSHA256": "f219c4f8f40195ddcd2bd1c9e37c362228979040573c148054d17b0d885160a2",
++  "preparedPlanSHA256": "30c73d442009184a9898fb3418817b0dd8bb4cbdba8f7c4f3471341fb2eba818",
++  "preservedAppProducts": {
++    "GCPProviderTerminalSHA256": null,
++    "bothMacPhysicalReturnsAndGCPProviderTerminalAccepted": false,
++    "exportPhysicalSHA256": null,
++    "importPhysicalSHA256": null,
++    "importResultSHA256": null,
++    "manifestSHA256": {
++      "APP-FILES.json": null,
++      "UITEST-RUNNER-FILES.json": null
++    }
++  },
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "rootNativeGranted": false,
+--- callback-qualification/PLAN.callback-bft.execution.json
++++ mac2-route/callback-qualification/PLAN.callback-bft.execution.json
+@@ -1,16 +1,16 @@
+ {
+   "closureReserveSeconds": 45,
+   "controllerFile": "callback_recovery.py",
+-  "controllerSHA256": "64134fda157eb060798df230d978b9971b185302a580be042eb1797d2f80c911",
++  "controllerSHA256": "84810f95589ab7ec32642c9958586f0395340eaab4246f5c29728d96d9455b40",
+   "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-qualification-01",
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/callback-qualification-01",
+   "newDiskEstimateBytes": 1073741824,
+   "observerSHA256": "e1212ea95125d8538085ada29aecbc775a4f58bb1c2fc6e4b65e6a4e19aa88f5",
+   "operatingMarginBytes": 1073741824,
+   "ownRAMForecastBytes": 536870912,
+   "owner": "/root/asana_quality_storage",
+   "phase": "callback-bft",
+-  "preparedPlanSHA256": "5db16b169f0b2647a7653e59f3241abb59a5fad0eb68abc658283c39ebf8a8b3",
++  "preparedPlanSHA256": "30c73d442009184a9898fb3418817b0dd8bb4cbdba8f7c4f3471341fb2eba818",
+   "qualificationOnly": true,
+   "schema": "NotebookCallbackExecutionPlan.v1",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+--- callback-qualification/ADMISSION.callback-bft.example.json
++++ mac2-route/callback-qualification/ADMISSION.callback-bft.example.json
+@@ -6,8 +6,19 @@
+   "peerAdditionalBudgetBytes": null,
+   "peerAdditionalRAMBytes": null,
+   "phase": "callback-bft",
+-  "planSHA256": "040460a4b4e581b4daf2374f84f8480f70df4baefcdeb74d970af09784e6c09b",
+-  "preparedPlanSHA256": "5db16b169f0b2647a7653e59f3241abb59a5fad0eb68abc658283c39ebf8a8b3",
++  "planSHA256": "5ddff59f45fbee313c4de684ab5ad67a0d172fb3df3691c443985e538920e7bc",
++  "preparedPlanSHA256": "30c73d442009184a9898fb3418817b0dd8bb4cbdba8f7c4f3471341fb2eba818",
++  "preservedAppProducts": {
++    "GCPProviderTerminalSHA256": null,
++    "bothMacPhysicalReturnsAndGCPProviderTerminalAccepted": false,
++    "exportPhysicalSHA256": null,
++    "importPhysicalSHA256": null,
++    "importResultSHA256": null,
++    "manifestSHA256": {
++      "APP-FILES.json": null,
++      "UITEST-RUNNER-FILES.json": null
++    }
++  },
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+--- callback-qualification/callback_recovery.py
++++ mac2-route/callback-qualification/callback_recovery.py
+@@ -7,14 +7,14 @@
+ mode = sys.argv[1]
+ stage = Path(__file__).parent
+ prepared_path = stage / "PLAN.callbacks.prepared.json"
+-prepared_sha = "5db16b169f0b2647a7653e59f3241abb59a5fad0eb68abc658283c39ebf8a8b3"
++prepared_sha = "30c73d442009184a9898fb3418817b0dd8bb4cbdba8f7c4f3471341fb2eba818"
+ sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert sha(prepared_path) == prepared_sha
+ prepared = json.loads(prepared_path.read_text())
+ phase = prepared[mode]
+ plan_path = stage / ("PLAN.callback-" + mode + ".execution.json")
+ plan = json.loads(plan_path.read_text())
+-root = Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0")
++root = Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03")
+ src = Path(prepared["sourceRoot"])
+ package = Path(prepared["packageRoot"])
+ ev = Path(phase["evidenceRoot"])
+@@ -165,10 +165,10 @@
+     for key, parent, identity in [("derived", "derived", "job_key"), ("sources", "sources", "job_key"), ("packages", "packages", "package_key")]:
+         p = Path(value[key]); assert p == Path("/Users/m1/caches/managed") / parent / value[identity]
+         assert not p.is_symlink()
+-    assert value["job_key"] != "8e53126f8ff60a0ba4da64cf"
++    assert value["job_key"] != "1c27976098a9f84a2c9d9f4a"
+     assert value["package_key"] != "7395facf8adaf75d2e6598e8"
+     assert re.fullmatch(r"[0-9a-f]{24}\.workspace\.lock", value["workspace_lock_key"])
+-    assert value["workspace_lock_key"] != "0a88dbf37cccf3e4ac500c5a.workspace.lock"
++    assert value["workspace_lock_key"] != "89cc359ad5c3bda068dc0182.workspace.lock"
+     write("MANAGED-PLAN.json", value)
+     return value
+ 
+@@ -195,68 +195,14 @@
+         verified.append({"identity": pin["identity"], "revision": head, "trackedClean": True})
+     write(label + ".json", verified)
+ 
+-def qualify_shared_packages(existing, original_packages):
+-    qualification = prepared["cache"]["reconciledSharedPackage"]
+-    assert existing == Path(qualification["path"]) and existing.is_dir() and not existing.is_symlink()
+-    for receipt in qualification["receipts"]:
+-        assert sha(receipt["path"]) == receipt["sha256"], "Shared-cache qualification receipt changed"
+-    assert set(p.name for p in existing.iterdir()) == {"manifests", "repositories"}
+-    expected_names = {PIN_DIRECTORIES[p["identity"]][1] for p in prepared["pins"]}
+-    assert set(p.name for p in (existing / "repositories").iterdir()) == expected_names
+-    for p in [existing] + list(existing.rglob("*")):
+-        bounded_timeout(deadline, 1, reserve=17)
+-        metadata = p.lstat()
+-        assert (metadata.st_uid, metadata.st_gid) == (501, 20) and not p.is_symlink()
+-    prior_leases = []
+-    for path in Path("/Users/m1/.local/state/mac-storage/leases").glob("*.json"):
+-        bounded_timeout(deadline, 1, reserve=17)
+-        lease = json.loads(path.read_text())
+-        if lease.get("package_key") != cache["package_key"]:
+-            continue
+-        assert lease["state"] == "finished", "Shared package cache has an unclosed managed lease"
+-        for key in ["pid", "child_pid"]:
+-            pid = lease.get(key)
+-            if pid is None:
+-                continue
+-            assert isinstance(pid, int) and pid > 0
+-            try:
+-                os.kill(pid, 0)
+-            except ProcessLookupError:
+-                pass
+-            else:
+-                raise AssertionError("Shared package cache still has a live recorded process")
+-        lock_path = Path("/Users/m1/.local/state/mac-storage/locks") / lease["workspace_lock_key"]
+-        assert lock_path.is_file() and not lock_path.is_symlink()
+-        with lock_path.open("rb") as handle:
+-            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+-            fcntl.flock(handle, fcntl.LOCK_UN)
+-        prior_leases.append({"path": str(path), "sha256": sha(path), "recordedProcessesAbsent": True, "workspaceLockFree": True})
+-    assert prior_leases, "No recorded shared-cache owner reconciliation"
+-    reused, pins = {}, []
+-    for index, pin in enumerate(prepared["pins"]):
+-        repository = PIN_DIRECTORIES[pin["identity"]][1]
+-        target = existing / "repositories" / repository
+-        donor = original_packages / "repositories" / repository
+-        assert not (target / "objects/info/alternates").exists()
+-        object_arg = pin["revision"] + "^{tree}"
+-        actual = probe("shared-pin-tree-" + str(index), ["/usr/bin/git", "--git-dir", str(target), "rev-parse", object_arg], 5).strip()
+-        expected = probe("owned-pin-tree-" + str(index), ["/usr/bin/git", "--git-dir", str(donor), "rev-parse", object_arg], 5).strip()
+-        assert re.fullmatch(r"[0-9a-f]{40}", actual) and actual == expected
+-        reused[str(target)] = tree(target)
+-        pins.append({"identity": pin["identity"], "revision": pin["revision"], "tree": actual,
+-                     "bareHEADNotUsedAsPin": True})
+-    write("SHARED-PACKAGE-REUSE.json", {"path": str(existing), "pins": pins, "priorLeases": prior_leases,
+-                                     "exactOwnedPinTrees": True, "stagingCacheWrites": False})
+-    return reused
+ 
+ def copy_pins():
+     original = Path(prepared["cache"]["originalOwnedSources"])
+     old_packages = Path(prepared["cache"]["originalOwnedPackages"])
+     target = Path(cache["sources"]); new_packages = Path(cache["packages"])
+-    assert not target.exists() and not Path(cache["derived"]).exists(), "Existing owned source/derived paths need reconciliation"
+-    reused = qualify_shared_packages(new_packages, old_packages)
++    assert not target.exists() and not new_packages.exists() and not Path(cache["derived"]).exists(), "Existing package paths need reconciliation"
+     assert len({p.stat().st_dev for p in [original, old_packages, target.parent, new_packages.parent]}) == 1
+-    original_lock = hold("/Users/m1/.local/state/mac-storage/locks/0a88dbf37cccf3e4ac500c5a.workspace.lock")
++    original_lock = hold("/Users/m1/.local/state/mac-storage/locks/89cc359ad5c3bda068dc0182.workspace.lock")
+     before = []; copied = []
+     try:
+         for index, pin in enumerate(prepared["pins"]):
+@@ -271,8 +217,7 @@
+                 if prefix != "checkout":
+                     assert not (source / "objects/info/alternates").exists(), "Original bare repository has external object dependency"
+                     probe("source-object-" + str(index) + "-" + prefix, ["/usr/bin/git", "--git-dir", str(source), "cat-file", "-e", pin["revision"] + "^{commit}"], 5)
+-                before.append({"source": str(source), "destination": str(destination), "entries": tree(source),
+-                               "reuseExistingPackage": prefix == "package-repository"})
++                before.append({"source": str(source), "destination": str(destination), "entries": tree(source)})
+         assert len(before) == 12
+         logical = sum(x.get("bytes", 0) for item in before for x in item["entries"])
+         allocated = sum((Path(item["source"]) / x["path"]).lstat().st_blocks * 512 for item in before for x in item["entries"])
+@@ -280,9 +225,6 @@
+         write("CACHE-COPY-PLAN.json", {"sources": before, "logicalBytes": logical, "allocatedBytes": allocated})
+         for index, item in enumerate(before):
+             source = Path(item["source"]); destination = Path(item["destination"])
+-            if item["reuseExistingPackage"]:
+-                assert tree(destination) == reused[str(destination)], "Shared package cache changed before reuse"
+-                continue
+             destination.parent.mkdir(parents=True, exist_ok=True)
+             assert not destination.exists()
+             probe("copy-" + str(index), ["/bin/cp", "-cRp", str(source), str(destination)], 15)
+@@ -306,11 +248,8 @@
+                     p.chmod(mode_bits | stat.S_IWUSR)
+                     p.write_bytes(changed); p.chmod(mode_bits)
+         verify_copied_pins("COPIED-PINS")
+-        assert len(copied) == 8 and len(reused) == 4
+-        assert all(tree(Path(path)) == entries for path, entries in reused.items()), "Shared package repositories changed during staging"
+         assert all(tree(Path(item["source"])) == item["entries"] for item in before), "Original owned cache changed"
+-        write("CACHE-COPY.json", {"copies": copied, "reusedPackageRepositories": list(reused),
+-                                  "sharedPackagesUnchangedDuringStaging": True, "sourceUnchanged": True, "pins": prepared["pins"],
++        write("CACHE-COPY.json", {"copies": copied, "sourceUnchanged": True, "pins": prepared["pins"],
+                                   "workspaceStateCopied": False, "foreignCacheWrites": False,
+                                   "compiledProductsReused": False, "sourceLogicalBytes": logical,
+                                   "sourceAllocatedBytes": allocated})
+@@ -398,7 +337,7 @@
+             "dependentProducts": dependencies, "staticLinkedTargetMetadata": static_metadata, "actualTargets": targets, "selectedTarget": target}
+ 
+ def app_products_verify():
+-    old = root / "recovery-3ffe18bd/ios-bft-01"; bad = []
++    old = Path(prepared["preservedAppProducts"]["manifestRoot"]); bad = []
+     for name in ["APP-FILES.json", "UITEST-RUNNER-FILES.json"]:
+         listing = json.loads((old / name).read_text()); base = Path(listing["path"])
+         for f in listing["files"]:
+@@ -409,6 +348,35 @@
+             p = base / link["path"]
+             if not p.is_symlink() or os.readlink(p) != link["target"]: bad.append(str(p))
+     return bad
++
++def verify_owned_inputs():
++    binding = prepared["preservedAppProducts"]
++    actual = admission["preservedAppProducts"]
++    assert actual["bothMacPhysicalReturnsAndGCPProviderTerminalAccepted"] is True
++    for key in ("importResultSHA256", "importPhysicalSHA256", "exportPhysicalSHA256", "GCPProviderTerminalSHA256"):
++        assert re.fullmatch(r"[0-9a-f]{64}", actual[key]), "Actual product transfer custody remains unbound"
++    rp = Path(binding["resultPath"]); fp = Path(binding["physicalPath"])
++    assert sha(rp) == actual["importResultSHA256"] and sha(fp) == actual["importPhysicalSHA256"]
++    received = json.loads(rp.read_bytes()); full = json.loads(fp.read_bytes())
++    assert received["outcome"] == "PASS" and received["sourceSHA"] == binding["historicalSourceSHA"]
++    assert received["consumerSourceSHA"] == prepared["sourceSHA"] and received["new1102Acceptance"] is False
++    assert received["productFileCount"] == 180 and received["productLogicalBytes"] == 148766108
++    assert full["outcome"] == "FULL_PHYSICAL_RETURN" and full["resultSHA256"] == actual["importResultSHA256"]
++    for name, original_sha in binding["originalManifestSHA256"].items():
++        original_path = Path(binding["root"]) / "proofs" / ("original-" + name)
++        assert sha(original_path) == original_sha
++        original = json.loads(original_path.read_bytes())
++        rebound_path = Path(binding["manifestRoot"]) / name
++        assert sha(rebound_path) == actual["manifestSHA256"][name] == received["acceptedProducts"][name]["sha256"]
++        rebound = json.loads(rebound_path.read_bytes())
++        assert {k: v for k, v in rebound.items() if k != "path"} == {k: v for k, v in original.items() if k != "path"}
++        assert rebound["path"] == received["acceptedProducts"][name]["product"] == binding["productPaths"][name]
++    assert sha(Path(received["descriptorPath"])) == received["descriptorSHA256"] == binding["descriptorSHA256"]
++    for row in prepared["ownedSourceReceipts"]:
++        path = Path(row["path"]); assert sha(path) == row["sha256"]
++        record = json.loads(path.read_bytes()); assert record["outcome"] == row["outcome"]
++        if row.get("sourceSHA"): assert record["sourceSHA"] == row["sourceSHA"]
++        if row.get("resultSHA256"): assert record["resultSHA256"] == row["resultSHA256"]
+ 
+ try:
+     assert socket.gethostname() == prepared["host"] and os.getuid() == 501
+@@ -421,6 +389,7 @@
+     assert sha(src / "Packages/NotesSyncKit/Package.resolved") == prepared["notesSyncKitLockSHA256"]
+     assert sha("/Users/m1/.local/share/mac-storage/mac_storage.py") == prepared["managedToolSHA256"]
+     assert sha("/Users/m1/.local/bin/mac-storage") == prepared["managedLauncherSHA256"]
++    verify_owned_inputs()
+     assert not app_products_verify(), "Accepted app products changed"
+     hold(root / "notebookkit.operation.lock")
+     assert probe("bootstrap", ["/bin/launchctl", "managername"], 10).strip() == "Aqua"
+--- callback-qualification/callback_launcher.prepared.py
++++ mac2-route/callback-qualification/callback_launcher.prepared.py
+@@ -3,12 +3,12 @@
+ mode="ROOT_FILL_CALLBACK_MODE"
+ admission_sha="ROOT_FILL_FRESH_ADMISSION_SHA256"
+ assert mode in ("bft","native")
+-stage=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/control-ios-release-01/callback-qualification")
++stage=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-01/callback-qualification")
+ source=stage/"callback_recovery.py"
+ plan_path=stage/("PLAN.callback-"+mode+".execution.json")
+-expected_plans={"bft":"040460a4b4e581b4daf2374f84f8480f70df4baefcdeb74d970af09784e6c09b","native":"372712f01bc48dba087b5413194f331198c32e745ee0b3f841a31cb7d39a21e2"}
+-assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+-assert hashlib.sha256(source.read_bytes()).hexdigest()=="64134fda157eb060798df230d978b9971b185302a580be042eb1797d2f80c911"
++expected_plans={"bft":"5ddff59f45fbee313c4de684ab5ad67a0d172fb3df3691c443985e538920e7bc","native":"f219c4f8f40195ddcd2bd1c9e37c362228979040573c148054d17b0d885160a2"}
++assert socket.gethostname()=="b9c3396a-d75c-4700-870e-9cb7387c97ae"
++assert hashlib.sha256(source.read_bytes()).hexdigest()=="84810f95589ab7ec32642c9958586f0395340eaab4246f5c29728d96d9455b40"
+ assert hashlib.sha256(plan_path.read_bytes()).hexdigest()==expected_plans[mode]
+ plan=json.loads(plan_path.read_text());ev=Path(plan["evidenceRoot"]);admission=ev/"ADMISSION.json"
+ assert hashlib.sha256(admission.read_bytes()).hexdigest()==admission_sha
+@@ -27,7 +27,7 @@
+     p=ev/name
+     with p.open("x") as out:json.dump(value,out,indent=2);out.write("\n");out.flush();os.fsync(out.fileno())
+     os.chown(p,501,20)
+-cwd="/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit"
++cwd="/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Packages/NotebookKit"
+ command=["/bin/launchctl","asuser","501","/usr/bin/sudo","-n","-u","m1","/usr/bin/env","PYTHONDONTWRITEBYTECODE=1","DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer","/usr/bin/python3",str(source),mode]
+ identity={"at":now(),"owner":"/root/asana_quality_storage","phase":a["phase"],"sourceSHA":a["sourceSHA"],"admissionSHA256":admission_sha,"controllerSHA256":hashlib.sha256(source.read_bytes()).hexdigest(),"planSHA256":a["planSHA256"],"command":command,"cwd":cwd,"launcherPID":os.getpid(),"launcherPGID":os.getpgrp(),"rootReference":a["rootAdmissionReference"],"oneInvocationOnly":True,"noAutomaticSuccessor":True}
+ write("LAUNCH-INTENT.json",identity)

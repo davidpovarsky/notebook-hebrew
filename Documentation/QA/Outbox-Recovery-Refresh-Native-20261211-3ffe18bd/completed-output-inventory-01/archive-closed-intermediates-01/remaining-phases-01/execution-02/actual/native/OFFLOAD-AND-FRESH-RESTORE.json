@@ -1,0 +1,46 @@
+{
+  "status": "FAILED_NO_AUTOMATIC_RETRY",
+  "archiveObjects": [
+    {
+      "kind": "intermediates",
+      "source": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/archive-closed-intermediates-01/C846-INTERMEDIATES.zip",
+      "remote": "dev_archive_crypt:evidence/Notebook/c8468208-3ffe18bd/closed-intermediates-01/C846-INTERMEDIATES.zip",
+      "restored": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/archive-closed-intermediates-01/transfer-only-01/FreshArchiveRestore/C846-INTERMEDIATES.zip",
+      "bytes": 92603273,
+      "sha256": "269da358af36c0e1ef10ebba65887b4c327e374e563b8ec0f8247f447ab6d419",
+      "put": {
+        "schema": 1,
+        "at": "2026-12-12T02:33:50.118610+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_OFFLOAD_OK",
+        "source": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/archive-closed-intermediates-01/C846-INTERMEDIATES.zip",
+        "remote": "dev_archive_crypt:evidence/Notebook/c8468208-3ffe18bd/closed-intermediates-01/C846-INTERMEDIATES.zip",
+        "bytes": 92603273,
+        "sha256": "269da358af36c0e1ef10ebba65887b4c327e374e563b8ec0f8247f447ab6d419",
+        "local_deleted": false
+      },
+      "get": {
+        "schema": 1,
+        "at": "2026-12-12T02:33:57.661458+00:00",
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "status": "VERIFIED_RESTORE_OK",
+        "remote": "dev_archive_crypt:evidence/Notebook/c8468208-3ffe18bd/closed-intermediates-01/C846-INTERMEDIATES.zip",
+        "destination": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/archive-closed-intermediates-01/transfer-only-01/FreshArchiveRestore/C846-INTERMEDIATES.zip",
+        "bytes": 92603273,
+        "sha256": "269da358af36c0e1ef10ebba65887b4c327e374e563b8ec0f8247f447ab6d419"
+      },
+      "freshRestoreByteIdentical": true
+    }
+  ],
+  "nativeCases": 0,
+  "sourceOrProductsDeleted": false,
+  "wholeArchiveDeadlineEpoch": 1797043357.1846426,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/control-archive-transfer-02/TRANSFER-CONTROL.py\", line 168, in <module>\n    put=parsed_log('put-'+kind)\n  File \"/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/control-archive-transfer-02/TRANSFER-CONTROL.py\", line 50, in parsed_log\n    value,end=json.JSONDecoder().raw_decode(text[i:]);assert not text[i+end:].strip()\nAssertionError\n",
+  "normalLocksReleased": true,
+  "finishedAt": "2026-12-12T02:34:42.670033+00:00",
+  "nextPhaseAllocation": 0,
+  "ownRAMGiB": 0.5,
+  "ownFutureNEWGiB": 0.3125,
+  "freeBytesAfter": 8118390784
+}

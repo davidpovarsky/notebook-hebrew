@@ -1,0 +1,746 @@
+{
+  "entry": {
+    "at": "2026-12-12T04:17:47.651343+00:00",
+    "owner": "/root/asana_quality_storage",
+    "host": "Mac1",
+    "pid": 38328,
+    "pgid": 38327,
+    "scope": "NEW collector: original five static-link read commands on actual0721, fresh710/four-pin custody",
+    "workSeconds": 90,
+    "wholeSeconds": 120,
+    "closureReserveSeconds": 30,
+    "readOnlyInputs": true,
+    "absoluteDeadlineUTC": "2026-12-12T04:19:47.550770+00:00",
+    "rootGrant": {
+      "schema": "NotebookRootFiniteAdmission.v1",
+      "createdAt": "2026-12-12T04:17:13.161258+00:00",
+      "owner": "/root/asana_quality_storage",
+      "phase": "callback-static-five-read",
+      "rootAllocationConfirmed": true,
+      "templateOnly": false,
+      "startByUTC": "2026-12-12T04:18:43.161258+00:00",
+      "absoluteDeadlineUTC": "2026-12-12T04:20:43.161258+00:00",
+      "wholeSeconds": 120,
+      "activeSeconds": 90,
+      "closureSeconds": 30,
+      "additionalRAMBytes": 268435456,
+      "newDiskBytes": 16777216,
+      "peerAdditionalDiskBytes": 0,
+      "peerAdditionalRAMBytes": 0,
+      "peerBasis": "Latest actual P2 BFT FULL07b464 and Archive copy FULL33bdf197; PRO01/UIKit/Inspector/Shortcuts Mac1 current0; Mac2 native12 FULL2f33. Ordinary .5GiB disk/RAM remains inside unchanged worker. Live preflight must revalidate. No assumed hold from proposals.",
+      "sourceCommit": "3808d289e56410e4248021acaa90a8bb9d2b16ca",
+      "workerSHA256": "a608e0607981da61a8c864d2223711e9b7678e8d002fb01c7ecdd58cc0007414",
+      "operatorSHA256": "8fe7617e502ecce28ca9dd49e6d61bec73d3ac1384a608350514fa8c320c109c",
+      "physicalSHA256": "a41d5b65b6b43191647a8660879272e958dc471453f6508e5fdcffe02bf730a2",
+      "planSHA256": "924f7345378464cfef66a5b6334f158ef94e2811ba3bfc6e14ddaa4bd5902f2e",
+      "rootReference": "conv-3ffe18bd91cf4ed6903e9176b701739a/current source review + Native SOURCE GO + sole release ACK msg-3a02c87f05ca486b89dbaa3cd79f5f87",
+      "singleEntry": true,
+      "readOnly": true,
+      "noAutomaticSuccessor": true,
+      "nativeAuthorized": false,
+      "qualifierAuthorized": false
+    }
+  },
+  "outcome": "STATIC_LINK_READ_COMPLETE",
+  "repoWrites": false,
+  "sourceWrites": false,
+  "cacheCopies": 0,
+  "networkCalls": 0,
+  "compilerInvocations": 0,
+  "runtimeExecuted": false,
+  "probes": [
+    {
+      "name": "bootstrap",
+      "pid": 38329,
+      "pgid": 38329,
+      "argv": [
+        "/bin/launchctl",
+        "managername"
+      ],
+      "at": "2026-12-12T04:17:47.670540+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:47.698120+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/bootstrap.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/bootstrap.stderr",
+      "stdoutSHA256": "f331546b2cd54016f45e418995000ecd8a6dbece30b5085337f3cfc897124768",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 5,
+      "stderrBytes": 0
+    },
+    {
+      "name": "producer-xcodebuild",
+      "pid": 38330,
+      "pgid": 38330,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xcodebuild"
+      ],
+      "at": "2026-12-12T04:17:47.703743+00:00",
+      "exitCode": 1,
+      "endedAt": "2026-12-12T04:17:47.825279+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/producer-xcodebuild.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/producer-xcodebuild.stderr",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "name": "producer-swift-build",
+      "pid": 38331,
+      "pgid": 38331,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swift-build"
+      ],
+      "at": "2026-12-12T04:17:47.828530+00:00",
+      "exitCode": 1,
+      "endedAt": "2026-12-12T04:17:47.891682+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/producer-swift-build.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/producer-swift-build.stderr",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "name": "producer-swift-frontend",
+      "pid": 38332,
+      "pgid": 38332,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swift-frontend"
+      ],
+      "at": "2026-12-12T04:17:47.894435+00:00",
+      "exitCode": 1,
+      "endedAt": "2026-12-12T04:17:47.957583+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/producer-swift-frontend.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/producer-swift-frontend.stderr",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "name": "producer-swiftc",
+      "pid": 38333,
+      "pgid": 38333,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swiftc"
+      ],
+      "at": "2026-12-12T04:17:47.960410+00:00",
+      "exitCode": 1,
+      "endedAt": "2026-12-12T04:17:48.077351+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/producer-swiftc.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/producer-swiftc.stderr",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "name": "producer-clang",
+      "pid": 38334,
+      "pgid": 38334,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "clang"
+      ],
+      "at": "2026-12-12T04:17:48.081133+00:00",
+      "exitCode": 1,
+      "endedAt": "2026-12-12T04:17:48.143999+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/producer-clang.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/producer-clang.stderr",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "name": "before-source-head",
+      "pid": 38337,
+      "pgid": 38337,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "at": "2026-12-12T04:17:48.165440+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:48.189642+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/before-source-head.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/before-source-head.stderr",
+      "stdoutSHA256": "4ee613ffb2ebb6c88861530a84133891084bcafaa0921e781027f383d868aa66",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 41,
+      "stderrBytes": 0
+    },
+    {
+      "name": "before-head-0",
+      "pid": 38338,
+      "pgid": 38338,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/beautiful-mermaid-swift",
+        "rev-parse",
+        "HEAD"
+      ],
+      "at": "2026-12-12T04:17:48.364946+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:48.392194+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/before-head-0.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/before-head-0.stderr",
+      "stdoutSHA256": "e863b68cbf94e3227ac9622859a54461869536ac19c5b5008864271eee16c8c6",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 41,
+      "stderrBytes": 0
+    },
+    {
+      "name": "before-clean-0",
+      "pid": 38339,
+      "pgid": 38339,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/beautiful-mermaid-swift",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "at": "2026-12-12T04:17:48.395235+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:48.509841+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/before-clean-0.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/before-clean-0.stderr",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "name": "before-head-1",
+      "pid": 38342,
+      "pgid": 38342,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/elk-swift",
+        "rev-parse",
+        "HEAD"
+      ],
+      "at": "2026-12-12T04:17:48.512883+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:48.537790+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/before-head-1.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/before-head-1.stderr",
+      "stdoutSHA256": "ba0eeafec44158a66892d879b751b5f0d20925c8cdc073d16006466f125fd8b7",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 41,
+      "stderrBytes": 0
+    },
+    {
+      "name": "before-clean-1",
+      "pid": 38343,
+      "pgid": 38343,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/elk-swift",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "at": "2026-12-12T04:17:48.540488+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:48.761543+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/before-clean-1.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/before-clean-1.stderr",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "name": "before-head-2",
+      "pid": 38347,
+      "pgid": 38347,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftMath",
+        "rev-parse",
+        "HEAD"
+      ],
+      "at": "2026-12-12T04:17:48.770537+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:48.838168+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/before-head-2.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/before-head-2.stderr",
+      "stdoutSHA256": "2cfa24cf9ac4612bf5566c456ea30c4c961ff6333dcb2db44daa3fc9515c2fea",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 41,
+      "stderrBytes": 0
+    },
+    {
+      "name": "before-clean-2",
+      "pid": 38350,
+      "pgid": 38350,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftMath",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "at": "2026-12-12T04:17:48.850323+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:48.972222+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/before-clean-2.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/before-clean-2.stderr",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "name": "before-head-3",
+      "pid": 38351,
+      "pgid": 38351,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftSoup",
+        "rev-parse",
+        "HEAD"
+      ],
+      "at": "2026-12-12T04:17:48.977608+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:49.025182+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/before-head-3.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/before-head-3.stderr",
+      "stdoutSHA256": "1667bbd1048939fe185e717b6a27e930cedf8828e93a000d941d5033481a7d06",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 41,
+      "stderrBytes": 0
+    },
+    {
+      "name": "before-clean-3",
+      "pid": 38352,
+      "pgid": 38352,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftSoup",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "at": "2026-12-12T04:17:49.031272+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:49.246526+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/before-clean-3.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/before-clean-3.stderr",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "name": "testBinaryArchitectures",
+      "pid": 38353,
+      "pgid": 38353,
+      "argv": [
+        "xcrun",
+        "lipo",
+        "-archs",
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKitTests.xctest/NotebookKitTests"
+      ],
+      "at": "2026-12-12T04:17:49.518791+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:49.635624+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/testBinaryArchitectures.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/testBinaryArchitectures.stderr",
+      "stdoutSHA256": "9cb483fd3739db2602d4c5bf672f4af954dc6dad82b36e8642b034af58f11c11",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 13,
+      "stderrBytes": 0
+    },
+    {
+      "name": "objectArchitectures",
+      "pid": 38356,
+      "pgid": 38356,
+      "argv": [
+        "xcrun",
+        "lipo",
+        "-archs",
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKit.o"
+      ],
+      "at": "2026-12-12T04:17:49.640049+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:49.672169+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/objectArchitectures.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/objectArchitectures.stderr",
+      "stdoutSHA256": "9cb483fd3739db2602d4c5bf672f4af954dc6dad82b36e8642b034af58f11c11",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 13,
+      "stderrBytes": 0
+    },
+    {
+      "name": "objectMachOHeader",
+      "pid": 38357,
+      "pgid": 38357,
+      "argv": [
+        "xcrun",
+        "otool",
+        "-hv",
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKit.o"
+      ],
+      "at": "2026-12-12T04:17:49.675898+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:49.705313+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/objectMachOHeader.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/objectMachOHeader.stderr",
+      "stdoutSHA256": "c7de08a8ec206a665b4022546eb32d20faccaa71448847e5a4c333768bb4dc29",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 625,
+      "stderrBytes": 0
+    },
+    {
+      "name": "testBinaryDynamicLoads",
+      "pid": 38359,
+      "pgid": 38359,
+      "argv": [
+        "xcrun",
+        "otool",
+        "-L",
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKitTests.xctest/NotebookKitTests"
+      ],
+      "at": "2026-12-12T04:17:49.708662+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:49.746979+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/testBinaryDynamicLoads.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/testBinaryDynamicLoads.stderr",
+      "stdoutSHA256": "be78e0166038a9c44c49c60684967c717e102289ef125290370976991f5d30c2",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 15745,
+      "stderrBytes": 0
+    },
+    {
+      "name": "testBinaryDefinedSymbols",
+      "pid": 38361,
+      "pgid": 38361,
+      "argv": [
+        "xcrun",
+        "nm",
+        "-arch",
+        "arm64",
+        "-gU",
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/Debug-iphonesimulator/NotebookKitTests.xctest/NotebookKitTests"
+      ],
+      "at": "2026-12-12T04:17:49.750637+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:50.477411+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/testBinaryDefinedSymbols.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/testBinaryDefinedSymbols.stderr",
+      "stdoutSHA256": "350d19b6e18eb825a8ccdcc6b8af26992aee0d495cefa46300cb948c9d83eac2",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 4425835,
+      "stderrBytes": 0
+    },
+    {
+      "name": "after-source-head",
+      "pid": 38365,
+      "pgid": 38365,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "at": "2026-12-12T04:17:50.636181+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:50.663430+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/after-source-head.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/after-source-head.stderr",
+      "stdoutSHA256": "4ee613ffb2ebb6c88861530a84133891084bcafaa0921e781027f383d868aa66",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 41,
+      "stderrBytes": 0
+    },
+    {
+      "name": "after-head-0",
+      "pid": 38366,
+      "pgid": 38366,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/beautiful-mermaid-swift",
+        "rev-parse",
+        "HEAD"
+      ],
+      "at": "2026-12-12T04:17:50.705666+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:50.733160+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/after-head-0.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/after-head-0.stderr",
+      "stdoutSHA256": "e863b68cbf94e3227ac9622859a54461869536ac19c5b5008864271eee16c8c6",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 41,
+      "stderrBytes": 0
+    },
+    {
+      "name": "after-clean-0",
+      "pid": 38367,
+      "pgid": 38367,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/beautiful-mermaid-swift",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "at": "2026-12-12T04:17:50.736384+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:50.829123+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/after-clean-0.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/after-clean-0.stderr",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "name": "after-head-1",
+      "pid": 38368,
+      "pgid": 38368,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/elk-swift",
+        "rev-parse",
+        "HEAD"
+      ],
+      "at": "2026-12-12T04:17:50.833600+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:50.855751+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/after-head-1.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/after-head-1.stderr",
+      "stdoutSHA256": "ba0eeafec44158a66892d879b751b5f0d20925c8cdc073d16006466f125fd8b7",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 41,
+      "stderrBytes": 0
+    },
+    {
+      "name": "after-clean-1",
+      "pid": 38369,
+      "pgid": 38369,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/elk-swift",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "at": "2026-12-12T04:17:50.859481+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:50.893957+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/after-clean-1.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/after-clean-1.stderr",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "name": "after-head-2",
+      "pid": 38370,
+      "pgid": 38370,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftMath",
+        "rev-parse",
+        "HEAD"
+      ],
+      "at": "2026-12-12T04:17:50.897269+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:50.923472+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/after-head-2.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/after-head-2.stderr",
+      "stdoutSHA256": "2cfa24cf9ac4612bf5566c456ea30c4c961ff6333dcb2db44daa3fc9515c2fea",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 41,
+      "stderrBytes": 0
+    },
+    {
+      "name": "after-clean-2",
+      "pid": 38371,
+      "pgid": 38371,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftMath",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "at": "2026-12-12T04:17:50.926709+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:50.989867+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/after-clean-2.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/after-clean-2.stderr",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "name": "after-head-3",
+      "pid": 38372,
+      "pgid": 38372,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftSoup",
+        "rev-parse",
+        "HEAD"
+      ],
+      "at": "2026-12-12T04:17:50.993715+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:51.097135+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/after-head-3.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/after-head-3.stderr",
+      "stdoutSHA256": "1667bbd1048939fe185e717b6a27e930cedf8828e93a000d941d5033481a7d06",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 41,
+      "stderrBytes": 0
+    },
+    {
+      "name": "after-clean-3",
+      "pid": 38373,
+      "pgid": 38373,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750/checkouts/SwiftSoup",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "at": "2026-12-12T04:17:51.102366+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T04:17:51.354517+00:00",
+      "stdoutPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/after-clean-3.stdout",
+      "stderrPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/after-clean-3.stderr",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    }
+  ],
+  "entryResources": {
+    "freeBytes": 6147723264,
+    "memory": {
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 48%\n",
+      "sysctl": "vm.swapusage: total = 5632.00M  used = 4871.81M  free = 760.19M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+      "at": "2026-12-12T04:17:48.154483+00:00",
+      "available": true,
+      "freePercent": 48,
+      "pressure": 1,
+      "swapUsedMiB": 4871.81,
+      "memoryCapacityIsRoundedEstimate": true
+    },
+    "requiredDiskBytes": 4848615424,
+    "requiredRAMBytes": 3489660928,
+    "producerCensus": {
+      "xcodebuild": [],
+      "swift-build": [],
+      "swift-frontend": [],
+      "swiftc": [],
+      "clang": []
+    }
+  },
+  "locks": [
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/notebookkit.operation.lock",
+    "/Users/m1/.local/state/mac-storage/locks/bba6792006962f1e03fb4d80.workspace.lock",
+    "/Users/m1/.local/state/mac-storage/locks/0dd3a18084e38571f15567f7.workspace.lock"
+  ],
+  "sourceBefore": {
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "manifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+    "matched": 710
+  },
+  "pinsBefore": [
+    {
+      "identity": "beautiful-mermaid-swift",
+      "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "trackedClean": true
+    },
+    {
+      "identity": "elk-swift",
+      "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "trackedClean": true
+    },
+    {
+      "identity": "swiftmath",
+      "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "trackedClean": true
+    },
+    {
+      "identity": "swiftsoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "trackedClean": true
+    }
+  ],
+  "sourceAfter": {
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "manifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+    "matched": 710
+  },
+  "pinsAfter": [
+    {
+      "identity": "beautiful-mermaid-swift",
+      "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "trackedClean": true
+    },
+    {
+      "identity": "elk-swift",
+      "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "trackedClean": true
+    },
+    {
+      "identity": "swiftmath",
+      "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "trackedClean": true
+    },
+    {
+      "identity": "swiftsoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "trackedClean": true
+    }
+  ],
+  "proof": {
+    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-static-five-read-01/STATIC-LINK-READONLY.json",
+    "sha256": "38734df36aa99923828eb241c052a6721e19cadb5a4b405bd9cb3e1cecaa534b",
+    "xctestrunPath": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Products/NotebookKit-Package_NotebookKit-Package_iphonesimulator27.0-undefined_arch.xctestrun",
+    "xctestrunSHA256": "7d7c6ca5ab3cc2f828cff2073d74de05dcbfee5b4d5706b22ac93961c21c2b07",
+    "staticReadCommands": 5
+  },
+  "endedAt": "2026-12-12T04:17:51.381087+00:00",
+  "elapsedSeconds": 3.730330333,
+  "peakRSSBytes": 28065792,
+  "requiresExternalPhysicalClosure": true
+}

@@ -1,0 +1,55 @@
+{
+  "changes": [
+    {
+      "after": " custody=step[\"existingLaneLockCustody\"]\n assert custody[\"kind\"]==\"CURRENT_LOGICAL_RELEASE_CUSTODY\" and custody[\"owner\"]==\"/root\"\n assert custody[\"soleOwnerAcknowledgement\"]==\"msg-3a02c87f05ca486b89dbaa3cd79f5f87\"\n assert custody[\"existingReleaseLaneLockHeld\"] is True and custody[\"coordinationAssertionOnly\"] is True\n assert custody[\"heldFileDescriptorClaim\"] is False and custody[\"filesystemLockClaim\"] is False\n assert custody[\"P2ArchiveOrSignScopeActive\"] is False and custody[\"PRO01ArchiveOrSignScopeActive\"] is False\n assert ad[\"existingReleaseLaneLockHeld\"] is True and ad[\"currentLogicalReleaseCustody\"]==custody\n result[\"currentLogicalReleaseCustody\"]=custody\n acquire(step[\"workspaceLockPath\"],False)\n",
+      "before": " custody=step[\"existingLaneLockCustody\"]\n assert isinstance(custody,dict) and custody[\"path\"] and custody[\"authorityReference\"],\"Exact existing release-lane lock remains unbound\"\n assert custody[\"path\"]!=step[\"workspaceLockPath\"],\"Release-lane lock cannot be silently substituted\"\n lock_before=ordinary(custody[\"path\"]);assert custody[\"expectedMetadata\"]=={\"device\":lock_before.st_dev,\"inode\":lock_before.st_ino,\"mode\":oct(stat.S_IMODE(lock_before.st_mode)),\"uid\":lock_before.st_uid,\"gid\":lock_before.st_gid,\"nlink\":lock_before.st_nlink,\"bytes\":lock_before.st_size,\"sha256\":digest(custody[\"path\"])}\n acquire(custody[\"path\"],True);acquire(step[\"workspaceLockPath\"],False)\n assert digest(custody[\"path\"])==custody[\"expectedMetadata\"][\"sha256\"]\n",
+      "count": 1,
+      "file": "WORKER.py"
+    },
+    {
+      "after": "",
+      "before": " assert digest(custody[\"path\"])==custody[\"expectedMetadata\"][\"sha256\"]\n",
+      "count": 1,
+      "file": "WORKER.py"
+    },
+    {
+      "after": "logicalReleaseCustodyRecorded=True",
+      "before": "releaseLaneLockBytesUnchanged=True",
+      "count": 1,
+      "file": "WORKER.py"
+    },
+    {
+      "after": "expected=[plan[\"step\"][\"workspaceLockPath\"]]\nassert r.get(\"lockPaths\",[]) in ([],expected)",
+      "before": "custody=plan[\"step\"][\"existingLaneLockCustody\"]\nexpected=[] if custody is None else [custody[\"path\"],plan[\"step\"][\"workspaceLockPath\"]]\nassert r.get(\"lockPaths\",[]) in ([],expected[:1],expected)",
+      "count": 1,
+      "file": "PHYSICAL.prepared.py"
+    }
+  ],
+  "currentLogicalCustody": {
+    "P2ArchiveOrSignScopeActive": false,
+    "PRO01ArchiveOrSignScopeActive": false,
+    "admissionMustReaffirmCurrentCustody": true,
+    "coordinationAssertionOnly": true,
+    "existingReleaseLaneLockHeld": true,
+    "filesystemLockClaim": false,
+    "heldFileDescriptorClaim": false,
+    "kind": "CURRENT_LOGICAL_RELEASE_CUSTODY",
+    "owner": "/root",
+    "soleOwnerAcknowledgement": "msg-3a02c87f05ca486b89dbaa3cd79f5f87"
+  },
+  "filesystemLockMechanismProven": false,
+  "historicalADSHA256": "899b2454f7b74ecd2bfb9c906eb89dffe96bb1c993f996460161220c8cb5f794",
+  "historicalPreparedSHA256": "2c1f88c09f3d9f0803ce4d3737523a94f4c05a4d885bacc747b5b80dac017589",
+  "inverseExact": true,
+  "newPhysicalSHA256": "9659221dfab5ef0181fae5a166a9bc3bdaf3b15a47f6175d471144d60d918138",
+  "newWorkerSHA256": "dd848d23e3532d172c3374f44eab98a8725e858979afc3c9d83aab17ae22228e",
+  "noNewMacCall": true,
+  "noRuntimeAdmission": true,
+  "oldPhysicalSHA256": "56aa451a2f64bec9b14b43a5ad3b7b70ae9de101da759a3d2aa6e22bbdd2ed7d",
+  "oldWorkerSHA256": "cd2693991be6caf71ede0c6472a2aa4c32c571962ef8318b28340203c919cebb",
+  "operatorUnchangedSHA256": "6771a01a0ef0446d74df01ae136edeee557b3fb163b54dee034e9a82c92b76ad",
+  "preservedPriorCommit": "bd210226ac11bbf69d3d3f29579c1e3862958d19",
+  "rootDecision": "Remove only the invented distinct filesystem-lock gate; retain original coordination assertion as current logical custody.",
+  "schema": "NotebookCurrentLogicalReleaseCustody.v1",
+  "soleOwnerAcknowledgement": "msg-3a02c87f05ca486b89dbaa3cd79f5f87"
+}

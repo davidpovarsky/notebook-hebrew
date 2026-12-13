@@ -1,0 +1,58 @@
+--- native35db-device-retirement-02/retire_exact_completed_device.py
++++ native35db-device-retirement-03/retire_exact_completed_device.py
+@@ -118,13 +118,27 @@
+      assert rel=="data/Library/Logs" and target==P["deviceLogPath"] and str(resolved)==P["deviceLogPath"],"Unknown external symlink"
+     # Only directory descriptors are opened; no target file contents are read.
+     # Reject symlink components in each link parent and each internal target parent.
++    dangling_parent=None
+     for parent in (p.parent,)+((resolved.parent,) if inside else ()):
+      fd=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+      try:
+       s=os.fstat(fd);assert stat.S_ISDIR(s.st_mode) and (s.st_dev,s.st_ino)==(base["device"],base["inode"])
+       for part in parent.relative_to(root).parts:
+        require_time();assert part not in ("",".","..")
+-       nf=os.open(part,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=fd)
++       try:nf=os.open(part,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=fd)
++       except FileNotFoundError:
++        # Only the actually observed dangling Preview target may end at this absent entry.
++        assert inside and parent==resolved.parent and parent!=p.parent
++        assert rel=="data/Media/PhotoData/MISC/PreviewWellImage.jpg" and part=="DCIM"
++        assert target==str(root/"data/Media/PhotoData/Thumbnails/V2/DCIM/100APPLE/IMG_0006.HEIC/5005.JPG")
++        assert parent==root/"data/Media/PhotoData/Thumbnails/V2/DCIM/100APPLE/IMG_0006.HEIC"
++        # O_NOFOLLOW checked every existing prefix; no-follow stat must prove absence,
++        # not an existing dangling symlink or another unknown object at DCIM.
++        try:os.stat(part,dir_fd=fd,follow_symlinks=False)
++        except FileNotFoundError:pass
++        else:raise AssertionError("Preview target component is not absent")
++        dangling_parent=str(root/"data/Media/PhotoData/Thumbnails/V2/DCIM")
++        break
+        os.close(fd);fd=nf
+        s=os.fstat(fd);assert stat.S_ISDIR(s.st_mode) and (s.st_dev,s.st_uid,s.st_gid)==(base["device"],501,20)
+       if parent==p.parent:
+@@ -135,6 +149,7 @@
+         if passno==0:assert os.readlink(p.name,dir_fd=fd)==target,"Observed symlink target changed: "+rel
+      finally:os.close(fd)
+     assert meta(p)==m,"Observed symlink changed during qualification: "+rel
++    if dangling_parent is not None:m=dict(m,qualifiedDanglingInternalTargetParent=dangling_parent)
+     seen.add(rel)
+    else:
+     target=os.readlink(p);resolved=pathlib.Path(os.path.normpath(str(p.parent/target)))
+@@ -250,13 +265,17 @@
+  assert successful("bootstrap",["/bin/launchctl","managername"],5).strip()=="Aqua"
+  acquire_locks()
+  previous={}
+- for key in ("priorRetirementResult","priorRetirementPhysical","linkDiagnosisResult","linkDiagnosisPhysical","linkDiagnosisMetadata"):
++ for key in ("priorRetirementResult","priorRetirementPhysical","linkDiagnosisResult","linkDiagnosisPhysical","linkDiagnosisMetadata","priorRetirement02Result","priorRetirement02Physical"):
+   item=P["immutableReceipts"][key];path=pathlib.Path(item["path"])
+   assert file(path)["sha256"]==item["sha256"],key
+   previous[key]=json.loads(path.read_bytes())
+  prior=previous["priorRetirementResult"];prior_full=previous["priorRetirementPhysical"]
+  assert prior["outcome"]=="REFUSED" and prior["deleteDispatched"] is False and prior["deletedDeviceCount"]==0 and prior["retirementCompleted"] is False
+  assert prior_full["physicalClosureConfirmed"] is True and prior_full["withinOriginalWholeDeadline"] is True and prior_full["resultSHA256"]==P["immutableReceipts"]["priorRetirementResult"]["sha256"] and prior_full["retirementCompleted"] is False
++ prior02=previous["priorRetirement02Result"];prior02_full=previous["priorRetirement02Physical"]
++ assert prior02["outcome"]=="REFUSED" and prior02["deleteDispatched"] is False and prior02["deletedDeviceCount"]==0 and prior02["retirementCompleted"] is False
++ assert prior02["error"]=="FileNotFoundError: [Errno 2] No such file or directory: 'DCIM'"
++ assert prior02_full["physicalClosureConfirmed"] is True and prior02_full["withinOriginalWholeDeadline"] is True and prior02_full["resultSHA256"]==P["immutableReceipts"]["priorRetirement02Result"]["sha256"] and prior02_full["retirementCompleted"] is False
+  diagnosis=previous["linkDiagnosisResult"];diagnosis_full=previous["linkDiagnosisPhysical"];link_metadata=previous["linkDiagnosisMetadata"]
+  assert diagnosis["outcome"]=="DIAGNOSED" and diagnosis["diagnosisCompleted"] is True and diagnosis["completeTraversal"] is True and diagnosis["deleteDispatched"] is False and diagnosis["deletedDeviceCount"]==0
+  assert diagnosis_full["physicalClosureConfirmed"] is True and diagnosis_full["withinOriginalWholeDeadline"] is True and diagnosis_full["diagnosisMetadataCustodyVerified"] is True and diagnosis_full["resultSHA256"]==P["immutableReceipts"]["linkDiagnosisResult"]["sha256"]

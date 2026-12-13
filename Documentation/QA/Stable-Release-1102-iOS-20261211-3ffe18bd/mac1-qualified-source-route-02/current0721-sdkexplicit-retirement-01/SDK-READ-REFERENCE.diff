@@ -1,0 +1,11 @@
+--- before-read-binding
++++ after-read-binding
+@@ -472,7 +472,7 @@
+     assert pf["resultSHA256"]==P["immutableReceipts"]["lastCapacityResult"]["sha256"]
+     inv=bound_receipt(P["candidateManifest"])
+     assert P["candidateManifest"]["sha256"]==INVENTORY_SHA
+-    matches=[c for c in prior["candidates"] if c["manifest"]["sha256"]==INVENTORY_SHA]
++    matches=[c for c in receipts["priorCurrentRead"]["candidates"] if c["manifest"]["sha256"]==INVENTORY_SHA]
+     assert len(matches)==1 and matches[0]["path"]==str(CACHE_ROOT) and matches[0]["candidateFileCount"]==267
+     products=receipts["products"];source_manifest=receipts["sourceManifest"]
+     assert len(products["entries"])==260 and len(source_manifest["files"])==710

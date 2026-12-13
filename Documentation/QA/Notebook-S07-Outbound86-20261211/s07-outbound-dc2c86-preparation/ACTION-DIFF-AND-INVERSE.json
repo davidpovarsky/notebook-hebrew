@@ -1,0 +1,220 @@
+{
+  "originalCount": 77,
+  "preservedSourceOnlyIntermediateCount": 82,
+  "candidateCount": 86,
+  "source": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-dc2c86-preparation/Notebook-QA-edd324e7-S07-DC2C-outbound-v1.cherri",
+    "sha256": "a1e24c2c3ad219aedb8a44db76f056b51fb63b4dd63f6c89cdb83f4fa58b33b1",
+    "bytes": 79530
+  },
+  "expectedGraph": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-dc2c86-preparation/EXPECTED-GRAPH.json",
+    "sha256": "391d000510695024e3cfdfd4747f9878099daeb1119ac70b3e3584d0b4449867",
+    "bytes": 49539
+  },
+  "originalSourceSHA256": "3ea798802a2c2abd7c7c8b3d784a36437cb3329cd18ea9d3f5af135a5e7cf113",
+  "preserved82SHA256": "55c01b9f76f8a835e51228a419b8670c677263df3bac40e7365f97b39d5a1dd2",
+  "original77ActionIDsUUIDsOrderRetained": true,
+  "changedOriginalIndices": [
+    0,
+    21,
+    37,
+    46,
+    48,
+    64
+  ],
+  "newActionIndices": [
+    2,
+    3,
+    4,
+    5,
+    51,
+    54,
+    55,
+    56,
+    57
+  ],
+  "newActions": [
+    {
+      "index": 2,
+      "dictionary": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+        "WFWorkflowActionParameters": {
+          "GroupingIdentifier": "535A080A-7449-52CB-8F9A-2C962C6E4C74",
+          "UUID": "FAAC24CC-774C-5096-867D-FE52F6A6C3D8",
+          "WFCondition": 5,
+          "WFConditionalActionString": "[{\"id\":\"DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5\",\"kind\":\"create\",\"markdown\":\"Notebook S07 outgoing copy.\\nשלום ממחברת Notebook.\\nQA S07 edd324e7 20261211 UI copy 01.\\n\",\"marker\":\"[notebook-sync:DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5]\",\"sourceNoteID\":\"\",\"title\":\"NBQ S07 edd324e7 20261211 copy 01\"}]",
+          "WFConditionalLegacyComparisonBehavior": true,
+          "WFControlFlowMode": 0,
+          "WFInput": {
+            "Type": "Variable",
+            "Variable": {
+              "Value": {
+                "OutputName": "outgoingText",
+                "OutputUUID": "0DA7CE89-51CC-4FF0-943F-B927798385B8",
+                "Type": "ActionOutput"
+              },
+              "WFSerializationType": "WFTextTokenAttachment"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 3,
+      "dictionary": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+        "WFWorkflowActionParameters": {
+          "UUID": "20C6216A-25C1-571D-BC20-3FBA8736570E",
+          "WFTextActionText": "Notebook QA: The claimed outgoing data did not exactly match the single approved DC2C Create operation. No Apple Notes write or ACK was attempted. Preserve the claim and inspect the returned data before any recovery."
+        }
+      }
+    },
+    {
+      "index": 4,
+      "dictionary": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.output",
+        "WFWorkflowActionParameters": {
+          "WFOutput": {
+            "Value": {
+              "attachmentsByRange": {
+                "{0, 1}": {
+                  "OutputName": "Claim scope mismatch",
+                  "OutputUUID": "20C6216A-25C1-571D-BC20-3FBA8736570E",
+                  "Type": "ActionOutput"
+                }
+              },
+              "string": "￼"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "UUID": "0A70926C-2488-5D9C-8483-7441A9D42CD8"
+        }
+      }
+    },
+    {
+      "index": 5,
+      "dictionary": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+        "WFWorkflowActionParameters": {
+          "GroupingIdentifier": "535A080A-7449-52CB-8F9A-2C962C6E4C74",
+          "UUID": "49E91CF5-2F0C-5123-ABC1-B5909AD72142",
+          "WFControlFlowMode": 2
+        }
+      }
+    },
+    {
+      "index": 51,
+      "dictionary": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+        "WFWorkflowActionParameters": {
+          "GroupingIdentifier": "13F73F63-17A3-50EE-82ED-CFECE9CBCE3C",
+          "UUID": "16345313-FDB8-51DA-B766-5518A3A68862",
+          "WFCondition": 99,
+          "WFConditionalActionString": {
+            "Value": {
+              "attachmentsByRange": {
+                "{0, 1}": {
+                  "OutputName": "Get markdown",
+                  "OutputUUID": "9D935EAE-A39B-5B1C-909E-CF2A68E198A7",
+                  "Type": "ActionOutput"
+                }
+              },
+              "string": "￼"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "WFConditionalLegacyComparisonBehavior": true,
+          "WFControlFlowMode": 0,
+          "WFInput": {
+            "Type": "Variable",
+            "Variable": {
+              "Value": {
+                "OutputName": "Written note body",
+                "OutputUUID": "28ADEC2A-B2BE-5F42-81EB-B58224A8EAFE",
+                "Type": "ActionOutput"
+              },
+              "WFSerializationType": "WFTextTokenAttachment"
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 54,
+      "dictionary": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+        "WFWorkflowActionParameters": {
+          "GroupingIdentifier": "13F73F63-17A3-50EE-82ED-CFECE9CBCE3C",
+          "UUID": "C0DCEF2E-4484-5B3B-9FA0-270E07427AA9",
+          "WFControlFlowMode": 1
+        }
+      }
+    },
+    {
+      "index": 55,
+      "dictionary": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+        "WFWorkflowActionParameters": {
+          "UUID": "64D9719B-0626-56BE-9167-6043722CDFCF",
+          "WFTextActionText": "Notebook: Notes write was not verified. The request was not acknowledged. Inspect the note before resuming the interrupted send."
+        }
+      }
+    },
+    {
+      "index": 56,
+      "dictionary": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.output",
+        "WFWorkflowActionParameters": {
+          "WFOutput": {
+            "Value": {
+              "attachmentsByRange": {
+                "{0, 1}": {
+                  "OutputName": "Verification failure",
+                  "OutputUUID": "64D9719B-0626-56BE-9167-6043722CDFCF",
+                  "Type": "ActionOutput"
+                }
+              },
+              "string": "￼"
+            },
+            "WFSerializationType": "WFTextTokenString"
+          },
+          "UUID": "069FA21C-C53C-575F-A8C0-F5B88F94371E"
+        }
+      }
+    },
+    {
+      "index": 57,
+      "dictionary": {
+        "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+        "WFWorkflowActionParameters": {
+          "GroupingIdentifier": "13F73F63-17A3-50EE-82ED-CFECE9CBCE3C",
+          "UUID": "9A970B9A-DDE1-5C9B-8241-49A3D31D712F",
+          "WFControlFlowMode": 2
+        }
+      }
+    }
+  ],
+  "byteInverseTo82Exact": true,
+  "byteInverseTo77Exact": true,
+  "restored77SHA256": "3ea798802a2c2abd7c7c8b3d784a36437cb3329cd18ea9d3f5af135a5e7cf113",
+  "outputReferencesAllResolve": true,
+  "references": 50,
+  "preNativeClaimGuardIndex": 2,
+  "actualNativeBodyReadIndex": 49,
+  "fullMarkerPredicateIndex": 50,
+  "full97BPredicateIndex": 51,
+  "freshCreateACKIndex": 53,
+  "nativeCreateIndex": 47,
+  "QAIntentIndices": [
+    0,
+    41,
+    53,
+    73
+  ],
+  "originalDescriptorAndFilterProvenance": "CURRENT-NATIVE-GRAPH 3e38b2ec; exact current QA descriptor and original Name predicate only",
+  "newClaimGuardPredicate": "Original native textual not-equal condition versus complete compact literal six-string pending result, then original Text+Stop+End. Exact runtime state and post-readback remain independent acceptance gates.",
+  "pendingClaimsUpTo100": true,
+  "inboundBatchSizeDoesNotRestrictOutboxClaim": true,
+  "noCompileSignImportOrNativeRun": true
+}

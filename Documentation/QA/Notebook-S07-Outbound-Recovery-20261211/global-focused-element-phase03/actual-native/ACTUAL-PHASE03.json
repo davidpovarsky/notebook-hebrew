@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "phase": "qa-s07-outbound-claim-recovery-03",
+  "result": "BLOCKED_BEFORE_INPUT",
+  "sourceCommit": "31306a94561097fa314848359bfec84bf0732ee0",
+  "nativeProviderJob": "job_90d46605bae5",
+  "actualAdmissionUTC": "2026-12-11T21:45:49.338+00:00",
+  "controller": {
+    "pid": 26762,
+    "pgid": 26761
+  },
+  "appPID": 26790,
+  "observationDeadlineUTC": "2026-12-11T21:50:20.057+00:00",
+  "wholeDeadlineUTC": "2026-12-11T21:50:50.057+00:00",
+  "observedFailure": {
+    "operation": "resizeMainWindow",
+    "beforeDurableInputIntent": true,
+    "attribute": "AXFocusedUIElement",
+    "AXError": -25204,
+    "trace": [
+      "UI-CALL.py:18",
+      "UI-INPUT.py:76 exact_keyboard_owner()",
+      "UI-INPUT.py:57 ax.copy(system, 'AXFocusedUIElement')",
+      "NativeAX.copy:81"
+    ],
+    "receipt": "mac-files/UI-TRANSPORT-ACTION-01.json",
+    "sha256": "ffae47d8d8555d1d66fde51d3fee8d9a2deea3a2b8f70677555428dabcb9f29e"
+  },
+  "counts": {
+    "normalAppLaunches": 1,
+    "observations": 1,
+    "inputAttempts": 1,
+    "inputIntents": 0,
+    "geometryActions": 0,
+    "settingsActions": 0,
+    "recoveryRequests": 0,
+    "confirmations": 0,
+    "notesActions": 0,
+    "shortcutInvocations": 0,
+    "acknowledgements": 0,
+    "foreignInput": 0
+  },
+  "ownObservation": {
+    "appPID": 26790,
+    "windowNumber": 5964,
+    "frontmostPID": 26790,
+    "ownAppAXSucceeded": true,
+    "globalFocusedElementSucceeded": false,
+    "source": "mac-files/UI-OBSERVATION-01.json",
+    "sha256": "d280259f7a095ecf0354b2be53bf5b02f997c2bebccf768ca83b668d70e9bd69",
+    "screenshot": "mac-files/UI-OBSERVATION-01-WINDOW-00.png",
+    "screenshotSHA256": "bff4da64e9d6568dd77e45fb52715464369e557d6278b8c9569d45a0e0f2dc61"
+  },
+  "closure": {
+    "normalTerminateRequestedOnce": true,
+    "appAbsent": true,
+    "providerExit": 0,
+    "providerExitIsRecoverySuccess": false,
+    "physical": "mac-files/PHYSICAL-CLOSURE.json",
+    "physicalSHA256": "2cfd42deaa9c0016b6618308d7a026a72a0149a79be68367c4a3728ee7fcb162",
+    "externalSupplement": "mac-files/PHYSICAL-EXTERNAL-SUPPLEMENT.json",
+    "externalSupplementSHA256": "5bb632f1bcde68a6f0a67846a1516981356999ae53d81ef066850048704f03a4",
+    "fullUTC": "2026-12-11T21:48:28.006675+00:00",
+    "allRecordedPIDs": 22,
+    "allRecordedProcessGroups": 19,
+    "absentObservations": 2,
+    "foreignSignals": 0,
+    "futureRAMBytes": 0,
+    "futureNewDiskBytes": 0,
+    "GUIReservation": false
+  },
+  "protectedState": {
+    "lockedReceipt": "mac-files/LOCKED-OUTGOING-RECOVERY.json",
+    "lockedSHA256": "270bf11d59bebcea3c4fd6f280674714038f3fdd4939138723ff24106ea54524",
+    "stateSHA256": "1e092fe3fae8569c942a9949fbe23b43125e4fa3dacefedb5ab36be4db99e93b",
+    "sessionSHA256": "2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067",
+    "generation": "268CA23D-A931-48DB-A74F-E21109D13706",
+    "operationID": "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5",
+    "outgoingLeaseState": "CLAIMED",
+    "released": false,
+    "managedFiles": 8,
+    "privateSourceBytes": 97,
+    "privateSourceSHA256": "3aad06cc98b60c777ba25f34d6a5f8a49da33e6ba289ffcea4c389fe9d5072f2",
+    "configurationUnchanged": true,
+    "sessionAndStateUnchanged": true,
+    "filesUnchanged": true
+  },
+  "limitations": [
+    "No Settings recovery acceptance; the first guarded input failed before dispatch.",
+    "Normal provider exit 0 records normal owned closure, not functional recovery.",
+    "No causal attribution of AXError -25204 to the foreign authentication overlay, sandbox or execution session.",
+    "App-scoped AXPress is a separate source-only proposal, not a fallback or a result of this phase."
+  ]
+}

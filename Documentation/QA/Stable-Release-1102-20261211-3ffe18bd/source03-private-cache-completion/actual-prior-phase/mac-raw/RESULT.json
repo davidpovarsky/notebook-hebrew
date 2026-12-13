@@ -1,0 +1,589 @@
+{
+  "at": "2026-12-11T18:23:53.317944+00:00",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "controllerPID": 66161,
+  "controllerPGID": 66160,
+  "outcome": "FAILED",
+  "freeBytesBefore": 7778344960,
+  "memoryAdmission": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 45%\n",
+    "sysctl": "vm.swapusage: total = 5632.00M  used = 4334.69M  free = 1297.31M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+    "at": "2026-12-11T18:23:52.806872+00:00",
+    "available": true,
+    "freePercent": 45,
+    "pressure": 1,
+    "swapUsedMiB": 4334.69,
+    "memoryCapacityIsRoundedEstimate": true
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "6f7646b1b3cd7c9e177f8d32a2b36ce95f931dc9\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/du",
+        "-sk",
+        "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/.git"
+      ],
+      "exit": 0,
+      "stdout": "123872\t/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/.git\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "exit": 0,
+      "stdout": "17179869184\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/du",
+        "-sk",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf"
+      ],
+      "exit": 0,
+      "stdout": "44916\t/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/beautiful-mermaid-swift",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/beautiful-mermaid-swift",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/elk-swift",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "32f8042e3509a4819f00ff9cd46e829ec2b26da0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/elk-swift",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/iTorahShortcutsKit",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "927141c25475f99a0f2a5e1b4e2318005bc99fa1\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/iTorahShortcutsKit",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/SwiftMath",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/SwiftMath",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/SwiftSoup",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "8397a860c6955924b584c50c5265c6aac0970015\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/SwiftSoup",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/du",
+        "-sk",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03"
+      ],
+      "exit": 0,
+      "stdout": "166088\t/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "57f8ff693807700e6dc9f177a845c5f1ebc38a91\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "fsck",
+        "--connectivity-only",
+        "--no-reflogs"
+      ],
+      "exit": 0,
+      "stdout": "dangling commit 800e9b356ab2ce56c5ef81910b66b2a0ef85e5ec\ndangling commit 3196fa8f954d63761436d5233af3726ef6123e29\ndangling tag 499d5a724f574f17212582dbc690dc8bc05361e3\ndangling tag d1c2eee85189957efd50ba629ab66a9828ba2382\ndangling commit 68c49aca99d52691843bde10a622011aaaf48738\ndangling commit 4fc9beb853a22aeebccd972474aa4d4ba32b0f8b\ndangling tag b1ccad459c98bb8528a4a150d9427186f400e2aa\ndangling commit 7a4f721882fc5237ac98514ca01fb727cc7649d3\ndangling commit 78da515f921673bc23048e56337f7c749171d1b2\ndangling tag f2e256b0b35c142375d8faac918b96f1eabd1034\ndangling commit 9ee9e3274ca9785a65a4ad5bea52889a9a69a58d\ndangling commit 3475a6c656a3f0dad284bc1bff3b13d38d436cbc\ndangling commit 3bfa7482adc7ca0c5ee4ead2aaca72254bf08dc2\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "6f7646b1b3cd7c9e177f8d32a2b36ce95f931dc9\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Users/m1/.local/bin/mac-storage",
+        "plan",
+        "--workspace",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "--project",
+        "Notebook",
+        "--profile",
+        "macos-stable-qa-2026121102-57f8ff69",
+        "--dependency-file",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"workspace\": \"/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source\",\n  \"workspace_lock_key\": \"bba6792006962f1e03fb4d80.workspace.lock\",\n  \"project\": \"Notebook\",\n  \"profile\": \"macos-stable-qa-2026121102-57f8ff69\",\n  \"job_key\": \"a91c58bffefd76a0164b27c3\",\n  \"package_key\": \"7395facf8adaf75d2e6598e8\",\n  \"derived\": \"/Users/m1/caches/managed/derived/a91c58bffefd76a0164b27c3\",\n  \"sources\": \"/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3\",\n  \"packages\": \"/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "groups": [
+    {
+      "pid": 66162,
+      "pgid": 66162,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source",
+        "rev-parse",
+        "HEAD"
+      ]
+    },
+    {
+      "pid": 66163,
+      "pgid": 66163,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ]
+    },
+    {
+      "pid": 66164,
+      "pgid": 66164,
+      "argv": [
+        "/usr/bin/du",
+        "-sk",
+        "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source/.git"
+      ]
+    },
+    {
+      "pid": 66167,
+      "pgid": 66167,
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ]
+    },
+    {
+      "pid": 66168,
+      "pgid": 66168,
+      "argv": [
+        "/usr/bin/du",
+        "-sk",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf"
+      ]
+    },
+    {
+      "pid": 66169,
+      "pgid": 66169,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/beautiful-mermaid-swift",
+        "rev-parse",
+        "HEAD"
+      ]
+    },
+    {
+      "pid": 66170,
+      "pgid": 66170,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/beautiful-mermaid-swift",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ]
+    },
+    {
+      "pid": 66171,
+      "pgid": 66171,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/elk-swift",
+        "rev-parse",
+        "HEAD"
+      ]
+    },
+    {
+      "pid": 66172,
+      "pgid": 66172,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/elk-swift",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ]
+    },
+    {
+      "pid": 66177,
+      "pgid": 66177,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/iTorahShortcutsKit",
+        "rev-parse",
+        "HEAD"
+      ]
+    },
+    {
+      "pid": 66178,
+      "pgid": 66178,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/iTorahShortcutsKit",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ]
+    },
+    {
+      "pid": 66179,
+      "pgid": 66179,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/SwiftMath",
+        "rev-parse",
+        "HEAD"
+      ]
+    },
+    {
+      "pid": 66180,
+      "pgid": 66180,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/SwiftMath",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ]
+    },
+    {
+      "pid": 66181,
+      "pgid": 66181,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/SwiftSoup",
+        "rev-parse",
+        "HEAD"
+      ]
+    },
+    {
+      "pid": 66182,
+      "pgid": 66182,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf/checkouts/SwiftSoup",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ]
+    },
+    {
+      "pid": 66183,
+      "pgid": 66183,
+      "argv": [
+        "/usr/bin/du",
+        "-sk",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03"
+      ]
+    },
+    {
+      "pid": 66184,
+      "pgid": 66184,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "rev-parse",
+        "HEAD"
+      ]
+    },
+    {
+      "pid": 66185,
+      "pgid": 66185,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ]
+    },
+    {
+      "pid": 66234,
+      "pgid": 66234,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "fsck",
+        "--connectivity-only",
+        "--no-reflogs"
+      ]
+    },
+    {
+      "pid": 66240,
+      "pgid": 66240,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ]
+    },
+    {
+      "pid": 66241,
+      "pgid": 66241,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source",
+        "rev-parse",
+        "HEAD"
+      ]
+    },
+    {
+      "pid": 66242,
+      "pgid": 66242,
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source",
+        "status",
+        "--porcelain",
+        "--untracked-files=no"
+      ]
+    },
+    {
+      "pid": 66243,
+      "pgid": 66243,
+      "argv": [
+        "/Users/m1/.local/bin/mac-storage",
+        "plan",
+        "--workspace",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "--project",
+        "Notebook",
+        "--profile",
+        "macos-stable-qa-2026121102-57f8ff69",
+        "--dependency-file",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+      ]
+    }
+  ],
+  "buildInvoked": false,
+  "appLaunched": false,
+  "GETInvoked": false,
+  "publicationInvoked": false,
+  "budgetsReleased": false,
+  "cacheTargetPath": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3",
+  "error": "PermissionError: [Errno 13] Permission denied: '/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3/checkouts/SwiftMath/.git/objects/info/alternates'",
+  "endedAt": "2026-12-11T18:24:12.212365+00:00",
+  "freeBytesAfter": 7510814720,
+  "physicalClosureRequired": true,
+  "metadataAfter": {
+    "FETCH_HEAD": "45fa62076f5877328ce4a9fc038e00675232560740adbadead36d638488a0db9",
+    "HEAD": "4ee613ffb2ebb6c88861530a84133891084bcafaa0921e781027f383d868aa66",
+    "config": "80e3206c88ca0283ad35b9a068ae9747dee8a8ee765dc1de7fb920130c36f50c",
+    "index": "bb86a05211e6485374770338e4faf5fcc8f7548e84c9a1453ab498a44313ccba",
+    "info/sparse-checkout": "740e02251764bd33f9781bc595dbe4322b3b45c34e87d31f510ee676e66b9caa",
+    "logs/HEAD": "aba5dbc34a2f3a4bdc89d5ed4345e3ff35ce91ab9ba455c1be4b2619ff055a9c",
+    "logs/refs/heads/release/notebook-candidate-2026121101-3ffe18bd": "e8ec1d06862e2947fc16dc095d1a86208169dbc6691a56c515d25e5522bd6e83",
+    "logs/refs/remotes/origin/HEAD": "e8ec1d06862e2947fc16dc095d1a86208169dbc6691a56c515d25e5522bd6e83",
+    "packed-refs": "54b67b5ddb72ac64fe13f32c3918f3a894dee68417fa154ca6c54dad8f328d7d",
+    "refs/heads/release/notebook-candidate-2026121101-3ffe18bd": "33f852c7e5f222349db209a02996c22ce8a9731fc6bd7476bf5568f9e13eef70",
+    "refs/remotes/origin/HEAD": "0041a6f1c10500c783d738946d02b604b24c6400a1d2e644ce97f1a86bf7cf9e"
+  },
+  "priorFailurePreserved": true
+}

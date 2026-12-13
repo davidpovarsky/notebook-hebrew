@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_8d66e686a3c9\",\"type\":\"job_result\",\"source\":\"script_run@host_4b47bdb65d00e49d\",\"severity\":\"warning\",\"tool\":\"script_run\",\"host\":\"host_4b47bdb65d00e49d\",\"status\":\"failed\",\"exit_code\":1,\"created_at\":1797042536.2309697,\"started_at\":\"2026-12-12T02:28:56.280789+00:00\",\"finished_at\":\"2026-12-12T02:28:56.647415+00:00\",\"duration_s\":0.37,\"error\":null,\"output_truncated\":false,\"timeout_s\":600,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"outcome\\\": \\\"TRANSFER_ENTRY_OR_RUNTIME_REFUSAL\\\", \\\"enteredLauncher\\\": false, \\\"error\\\": \\\"AssertionError()\\\", \\\"traceback\\\": \\\"Traceback (most recent call last):\\\\n  File \\\\\\\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_f07a8acf042f416089f43ab25c30e6d4/c846-original-encrypted-put-fresh-get-01.py\\\\\\\", line 65, in <module>\\\\n    assert sha(CONTROL/'TRANSFER-CONTROL.py')==EXPECTED_CONTROLLER and sha(CONTROL/'PHASE-PLAN.json')==EXPECTED_PLAN\\\\nAssertionError\\\\n\\\", \\\"outerPID\\\": 8457, \\\"outerPG\\\": 8455, \\\"entryEpoch\\\": 1797042536.4533582, \\\"wholeDeadlineEpoch\\\": 1797043076.3818376, \\\"elapsedSeconds\\\": 0.161401458, \\\"physicalReturn\\\": \\\"PENDING\\\"}\\nTraceback (most recent call last):\\n  File \\\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_f07a8acf042f416089f43ab25c30e6d4/c846-original-encrypted-put-fresh-get-01.py\\\", line 65, in <module>\\n    assert sha(CONTROL/'TRANSFER-CONTROL.py')==EXPECTED_CONTROLLER and sha(CONTROL/'PHASE-PLAN.json')==EXPECTED_PLAN\\nAssertionError\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_8d66e686a3c9",
+      "type": "job_result",
+      "source": "script_run@host_4b47bdb65d00e49d",
+      "severity": "warning",
+      "tool": "script_run",
+      "host": "host_4b47bdb65d00e49d",
+      "status": "failed",
+      "exit_code": 1,
+      "created_at": 1797042536.2309697,
+      "started_at": "2026-12-12T02:28:56.280789+00:00",
+      "finished_at": "2026-12-12T02:28:56.647415+00:00",
+      "duration_s": 0.37,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 600,
+      "read": false,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"outcome\": \"TRANSFER_ENTRY_OR_RUNTIME_REFUSAL\", \"enteredLauncher\": false, \"error\": \"AssertionError()\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_f07a8acf042f416089f43ab25c30e6d4/c846-original-encrypted-put-fresh-get-01.py\\\", line 65, in <module>\\n    assert sha(CONTROL/'TRANSFER-CONTROL.py')==EXPECTED_CONTROLLER and sha(CONTROL/'PHASE-PLAN.json')==EXPECTED_PLAN\\nAssertionError\\n\", \"outerPID\": 8457, \"outerPG\": 8455, \"entryEpoch\": 1797042536.4533582, \"wholeDeadlineEpoch\": 1797043076.3818376, \"elapsedSeconds\": 0.161401458, \"physicalReturn\": \"PENDING\"}\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_f07a8acf042f416089f43ab25c30e6d4/c846-original-encrypted-put-fresh-get-01.py\", line 65, in <module>\n    assert sha(CONTROL/'TRANSFER-CONTROL.py')==EXPECTED_CONTROLLER and sha(CONTROL/'PHASE-PLAN.json')==EXPECTED_PLAN\nAssertionError"
+    }
+  },
+  "isError": false
+}
