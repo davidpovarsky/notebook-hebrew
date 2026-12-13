@@ -3,6 +3,7 @@ import Observation
 import SwiftUI
 import UIKit
 import XCTest
+import NotesRichImport
 @testable import NotebookKit
 
 /// Real foreground UIKit/SwiftUI hosts for the original Notebook editor.
@@ -730,6 +731,142 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
         XCTAssertEqual(Data(outgoing.source.utf8), Data(checkpoint.source.utf8))
         XCTAssertEqual(Data(target.source.utf8), Data(checkpoint.source.utf8))
         XCTAssertEqual(store.writes + targetStore.writes, 0)
+    }
+
+    private func assertNativeTableCaret(_ view: MarkdownTextView, editor: EditorController,
+                                        at index: Int, file: StaticString = #filePath,
+                                        line: UInt = #line) throws {
+        let position = try XCTUnwrap(view.position(from: view.beginningOfDocument, offset: index),
+                                     file: file, line: line)
+        let expected = try XCTUnwrap(editor.tableCaretRect(at: index), file: file, line: line)
+        let actual = view.caretRect(for: position)
+        XCTAssertEqual(actual.minX, expected.minX, accuracy: 0.01, file: file, line: line)
+        XCTAssertEqual(actual.minY, expected.minY, accuracy: 0.01, file: file, line: line)
+        XCTAssertEqual(actual.width, expected.width, accuracy: 0.01, file: file, line: line)
+        XCTAssertEqual(actual.height, expected.height, accuracy: 0.01, file: file, line: line)
+        XCTAssertGreaterThan(actual.height, 0, file: file, line: line)
+    }
+
+    func testUIKitTableCaretUsesRequestedPositionWithoutChangingSelection() async throws {
+        let previous = NotebookSettings.shared.editsTablesAsMarkdown
+        NotebookSettings.shared.editsTablesAsMarkdown = false
+        defer { NotebookSettings.shared.editsTablesAsMarkdown = previous }
+        let source = "| שלום | hello |\n| --- | --- |\n| אבגד | world |\n"
+        let store = SDKUIKitStore(source: source)
+        let value = try await session(store)
+        let window = try await mount(SDKUIKitHolder(value))
+        let editor = value.controller
+        let view = editor.textView
+        XCTAssertTrue(view.becomeFirstResponder())
+        let text = source as NSString
+        let selected = NSRange(location: text.range(of: "שלום").location + 1, length: 0)
+        try value.select(selected)
+        try await until("The original grid must be laid out in its focused UIKit host") {
+            editor.activeGrid.flatMap { editor.gridDrawing($0) } != nil && view.isFirstResponder
+        }
+        assertForeground(window, session: value)
+        let current = try XCTUnwrap(editor.tableCaretRect(at: selected.location))
+        let other = text.range(of: "world").location + 2
+        let requested = try XCTUnwrap(editor.tableCaretRect(at: other))
+        XCTAssertGreaterThan(abs(current.midY - requested.midY), 5,
+                             "The requested cell must differ physically from the selected cell")
+        let load = editor.loadCount
+        for index in [text.range(of: "שלום").location, text.range(of: "שלום").upperBound,
+                      text.range(of: "hello").location + 2, other] {
+            try assertNativeTableCaret(view, editor: editor, at: index)
+            XCTAssertEqual(view.selectedRange, selected)
+            XCTAssertEqual(value.selectedRange, selected)
+        }
+        XCTAssertEqual(value.source, source)
+        XCTAssertEqual(editor.loadCount, load)
+        XCTAssertEqual(store.writes, 0)
+        XCTAssertTrue(view.isFirstResponder)
+    }
+
+    func testUIKitTableCaretKeepsGridGeometryWhileTextIsSelected() async throws {
+        let previous = NotebookSettings.shared.editsTablesAsMarkdown
+        NotebookSettings.shared.editsTablesAsMarkdown = false
+        defer { NotebookSettings.shared.editsTablesAsMarkdown = previous }
+        let source = "| שלום | hello |\n| --- | --- |\n| בחירה | other |\n"
+        let store = SDKUIKitStore(source: source)
+        let value = try await session(store)
+        let window = try await mount(SDKUIKitHolder(value))
+        let editor = value.controller
+        let view = editor.textView
+        XCTAssertTrue(view.becomeFirstResponder())
+        let text = source as NSString
+        let selected = NSRange(location: text.range(of: "שלום").location, length: 2)
+        try value.select(selected)
+        try await until("The selected rich grid must retain its real foreground UIKit geometry") {
+            editor.activeGrid.flatMap { editor.gridDrawing($0) } != nil && view.isFirstResponder
+        }
+        assertForeground(window, session: value)
+        XCTAssertFalse(try XCTUnwrap(view.selectedTextRange).isEmpty)
+        for index in [selected.location, selected.upperBound,
+                      text.range(of: "hello").location + 1, text.range(of: "בחירה").upperBound] {
+            try assertNativeTableCaret(view, editor: editor, at: index)
+            XCTAssertEqual(view.selectedRange, selected)
+            XCTAssertEqual(value.selectedRange, selected)
+        }
+        XCTAssertEqual(value.source, source)
+        XCTAssertEqual(store.writes, 0)
+        XCTAssertTrue(view.isFirstResponder)
+    }
+
+    func testUIKitTableArrowsEnterTheVisibleRichCellEdge() async throws {
+        let previous = NotebookSettings.shared.editsTablesAsMarkdown
+        NotebookSettings.shared.editsTablesAsMarkdown = false
+        defer { NotebookSettings.shared.editsTablesAsMarkdown = previous }
+        // A paragraph direction does not override the intrinsic direction of
+        // the letters in a word. Both directions still use native TextKit.
+        for (word, direction, hebrew) in [("שלום", "auto", true), ("שלום", "ltr", true),
+                                          ("hello", "auto", false), ("hello", "rtl", false)] {
+            let converted = try NotesRichArchive.convertHTML("""
+            <table><tr><td>before</td>
+            <td dir="\(direction)" style="text-align:start">\(word)</td>
+            <td>after</td></tr></table>
+            """)
+            let store = SDKUIKitStore(source: converted.markdown)
+            let value = try await session(store)
+            let window = try await mount(SDKUIKitHolder(value))
+            let editor = value.controller
+            let view = editor.textView
+            XCTAssertTrue(view.becomeFirstResponder())
+            let source = converted.markdown as NSString
+            for right in [true, false] {
+                let from = source.range(of: right ? "before" : "after")
+                try value.select(NSRange(location: right ? from.upperBound : from.location, length: 0))
+                try await until("The original UIKit key command must see an active native grid") {
+                    editor.activeGrid.flatMap { editor.gridDrawing($0) } != nil && view.isFirstResponder
+                }
+                assertForeground(window, session: value)
+                let grid = try XCTUnwrap(editor.activeGrid)
+                let drawn = try XCTUnwrap(editor.gridDrawing(grid))
+                XCTAssertEqual(drawn.model.rows[0][1].string, word)
+                XCTAssertGreaterThan(grid.contents[0][1].length, word.utf16.count,
+                                     "The original cell must contain hidden rich metadata")
+                let input = right ? UIKeyCommand.inputRightArrow : UIKeyCommand.inputLeftArrow
+                let key = try XCTUnwrap(view.keyCommands?.first {
+                    $0.input == input && $0.modifierFlags.isEmpty
+                })
+                XCTAssertTrue(UIApplication.shared.sendAction(key.action, to: view, from: key, for: nil))
+                let selection = value.selectedRange
+                XCTAssertEqual(selection.length, 0)
+                XCTAssertEqual(grid.cell(at: selection.location).map { [$0.row, $0.column] }, [0, 1])
+                let current = try XCTUnwrap(editor.gridDrawing(grid))
+                XCTAssertEqual(current.model.rows[0][1].string, word)
+                let map = current.model.maps[0][1]
+                let sourceOffset = selection.location - grid.contents[0][1].location
+                XCTAssertTrue(map.indices.contains(sourceOffset))
+                guard map.indices.contains(sourceOffset) else { continue }
+                let expected = right == hebrew ? word.utf16.count : 0
+                XCTAssertEqual(map[sourceOffset], expected,
+                               "The native arrow must enter the physical edge, not the metadata's direction")
+                try assertNativeTableCaret(view, editor: editor, at: selection.location)
+                XCTAssertEqual(value.source, converted.markdown)
+                XCTAssertEqual(store.writes, 0)
+            }
+        }
     }
 
 }
