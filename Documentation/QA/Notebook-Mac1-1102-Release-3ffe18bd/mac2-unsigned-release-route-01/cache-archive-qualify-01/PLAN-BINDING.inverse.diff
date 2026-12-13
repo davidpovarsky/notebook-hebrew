@@ -1,0 +1,168 @@
+--- a/PLAN.archive-cache-copy.prepared.json
++++ b/PLAN.archive-cache-copy.prepared.json
+@@ -1,6 +1,6 @@
+ {
+   "schema": "NotebookArchiveFivePinSourceCopy.v1",
+-  "status": "PREPARED_READ_ONLY_PRESERVED05_CACHE_QUALIFICATION_NOT_ADMITTED",
++  "status": "PREPARED_ONE_ARTIFACT_PRESERVATION_AND_ORIGINAL_RESTORE_NOT_ADMITTED",
+   "owner": "/root/apple_notes_sync",
+   "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+@@ -49,7 +49,7 @@
+     "sources": "/Users/m1/caches/managed/sources/b6d05440205f2e8c330f237e",
+     "packages": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8"
+   },
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-qualify-01",
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-restore-05",
+   "sourceStageResult": {
+     "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/cache-completion-01/RESULT.json",
+     "sha256": "293ed7d2eb3d64f54c95c1f74d30a184702418044c071f4aaf9dfb747a687b62"
+@@ -116,7 +116,7 @@
+   "GCPRAMForecastBytes": 268435456,
+   "GCPReserveBytes": 100663296,
+   "controllerFile": "archive_cache_copy.py",
+-  "controllerSHA256": "7c199657e7534b9510eef9b797406aada528488e46012479b87c40e84b230fe4",
++  "controllerSHA256": "9ae668a2bce8b3030d9e99ee4a8f41b0cc56891a97c71f1b5cd7f07974bc8aa7",
+   "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+   "launcherSHA256": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a",
+   "provenance": {
+@@ -149,7 +149,7 @@
+     "originalCopy03SourceCommit": "c391b700c62b54a5868ff3ac8610a4c7cb4e7d0d",
+     "historicalGitMetadataRecreated": false,
+     "originalSourceOnlyArchiveReused": false,
+-    "priorRestoreSourceCommit": "5e11bb188e1244f703f54ce8d6e98a10e90f6090",
++    "priorRestoreSourceCommit": "fe7be612f32a9cade7131832e4cf652ef02ac9f8",
+     "artifactPreservationIsExplicitNewComposition": false,
+     "consumed128MiBPhasesRemainImmutable": true,
+     "bothCache160MiBCompositionExplicitlyAuthorizedByRoot": true,
+@@ -163,26 +163,21 @@
+       "existingPackageSiblingSupportIsNewComposition": true
+     },
+     "originalFull15RootArchiveReused": true,
+-    "priorArtifactPreservationConsumedWithoutRepeat": true,
+-    "readOnlyQualificationDerivative": true,
+-    "originalPathComponentOrderingRestored": true,
+-    "originalRestore05OutcomeRemainsFailed": true,
+-    "noCacheOrPackageWrites": true,
+-    "noOpaqueArtifactMove": true
++    "priorArtifactPreservationConsumedWithoutRepeat": true
+   },
+   "rootAllocationConfirmed": false,
+   "actualCopyResultSHA256": null,
+   "actualCopyPhysicalSHA256": null,
+   "actualCacheFilesSHA256": null,
+-  "packageCacheCopiedOrModified": false,
++  "packageCacheCopiedOrModified": null,
+   "archiveDispatched": false,
+   "automaticRetry": false,
+   "automaticSuccessor": false,
+   "transportFiles": {
+-    "archive_cache_copy.py": "7c199657e7534b9510eef9b797406aada528488e46012479b87c40e84b230fe4",
+-    "REMOTE-ENVELOPE.prepared.py": "d756519ad90d86a62969915ab9df1d55d5ccefaaa50cb442eaba23954b273369",
+-    "PHYSICAL.prepared.py": "fb68c00cb6037561856e604f82e4f23a14350d74c48aef2db919d149257418b6",
+-    "RUN-CACHE-COPY.prepared.py": "42c6edf7659084207bb24866be3b9dc03239429b1f397c4fbf2b999109b4664a",
++    "archive_cache_copy.py": "9ae668a2bce8b3030d9e99ee4a8f41b0cc56891a97c71f1b5cd7f07974bc8aa7",
++    "REMOTE-ENVELOPE.prepared.py": "c633689aa0f0edaf5477515845a8cd3f8cb9133797e338ddc11ae6c107f5af6d",
++    "PHYSICAL.prepared.py": "ff79b6f48a89ffcac9b04f4755015e2e3e0fdfac3ddcff68825652f85febd030",
++    "RUN-CACHE-COPY.prepared.py": "a1b73bd2e0dcc71b3725f5e934d3274e92ec8b3d8b648436aaea90b6b50dae08",
+     "finite_observer.py": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+     "transit_launcher.py": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a"
+   },
+@@ -276,10 +271,9 @@
+     "newDestinationEntries": 1590,
+     "historicalPresenceOnly": true,
+     "currentPresenceQualifiedInsideOperation": true,
+-    "originalOrderPreserved": true,
+-    "expectedRowOrdering": "Original POSIX Path component order, matching unchanged tree_manifest"
++    "originalOrderPreserved": true
+   },
+-  "operationKind": "READ_ONLY_QUALIFICATION_OF_PRESERVED_RESTORE05_CACHES",
++  "operationKind": "NEW_VERIFIED_SOURCE_AND_PACKAGE_CACHE_FROM_RETAINED_ORIGINAL_FULL15_PACKET",
+   "originalExtraction": {
+     "commit": "fae81f7f7a22e3ffdeb2509c756f5f39cb9fbb5f",
+     "path": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/cache-source-restore-01/restore_source_cache.py",
+@@ -331,12 +325,7 @@
+     "archiveConsumerRebindingAfterActualQualificationOnly": true,
+     "packagePayloadFromOriginalFull15Archive": true,
+     "packageSiblingsMustRemainExact": true,
+-    "priorPreservedArtifactVerificationOnly": true,
+-    "readOnlyCurrentTreeQualification": true,
+-    "fullMetadataRowsBeforeAndAfter": true,
+-    "stableOwnedObjectIdentitiesBeforeAndAfter": true,
+-    "noExcludedGitMetadata": true,
+-    "noRestorationReplay": true
++    "priorPreservedArtifactVerificationOnly": true
+   },
+   "toolchainVersionPlist": {
+     "path": "/Applications/Xcode.app/Contents/version.plist",
+@@ -367,7 +356,7 @@
+     "actualPacketBlocks": null,
+     "actualFinalCombinedBytes": null,
+     "forecastOnly": true,
+-    "beforeWrites": "No cache writes. Charge actual current complete caches, retained packet/artifact, bounded evidence and controls within unchanged160MiB; no freed-disk claim",
++    "beforeWrites": "Add actual existing package allocation and only missing row forecast; use actual packet and retained-artifact blocks; all retained package siblings are charged",
+     "priorConsumedCapBytes": 134217728,
+     "newCapExplicitlyAuthorized": true
+   },
+@@ -458,57 +447,15 @@
+       "elk-swift-c0e11bee",
+       "iTorahShortcutsKit-66b07a33"
+     ],
+-    "authentication": "Exact full packet hash, retained05 COPY-INTENT and embedded original463 manifest; no extraction",
+-    "existingState": "Preserved05 package tree compared in full against exact prior155 missing rows plus original scaffold; original saved sibling snapshot remains bound",
+-    "writes": "NONE: read-only qualification; no file/directory creation, chmod, overwrite or deletion in either cache",
+-    "conflicts": "Any missing, extra, mode, type, byte, hash or identity difference refuses without repair",
++    "authentication": "Exact full packet hash and embedded original463 manifest before either cache creation",
++    "existingState": "Read within this same operation under four original locks; existing matching entries and all other owned siblings retained and compared",
++    "writes": "Only missing exact archive entries and at most the two authorized package scaffold directories; exclusive creation only",
++    "conflicts": "Any differing existing selected entry or extra inside a selected repository refuses before cache creation",
+     "newArtifactQualification": "All five package repositories resolve the original exact pins and pass original no-alternates/connectivity checks",
+     "originalWholeKeysAbsentPredicateUnchanged": false,
+     "newOwnedSiblingPreservingComposition": true,
+     "automaticRetry": false,
+     "actualBeforeState": null,
+     "actualAfterState": null
+-  },
+-  "priorWrittenRestore": {
+-    "commit": "2cbdeade3212fa1de89dd2654850444b3fb814f9",
+-    "directory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-05/actual-01",
+-    "jobID": "job_77bb42ddd533",
+-    "outcome": "FAILED",
+-    "cacheCopyStarted": true,
+-    "packageRestoreStarted": true,
+-    "partialDestinationPreserved": true,
+-    "packageFilesCreated": 110,
+-    "packageDirectoriesCreated": 47,
+-    "actualAfterRowsPersisted": false,
+-    "oldFailureUnchanged": true,
+-    "result": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-restore-05/RESULT.json",
+-      "sha256": "ea09f095bc431e478ee280176a389fe4197c356174e993e5eb58cf11446a06e9",
+-      "bytes": 4523
+-    },
+-    "physical": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-restore-05/PHYSICAL-CLOSURE.json",
+-      "sha256": "12977a6e967d0cd6a67a3e232d548cecef90666a7b694ae3e44e52586afbc3c1",
+-      "bytes": 42955
+-    },
+-    "intent": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-restore-05/COPY-INTENT.json",
+-      "sha256": "cc145f18abb3dab6f7a28c7f81ca2b57bb32ce0945110e76952bd06168a66fe9",
+-      "bytes": 33395
+-    },
+-    "packageBefore": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-restore-05/PACKAGE-BEFORE.json",
+-      "sha256": "893702edf59a744b2bb9a68a32089f4565300fb6dc3489b026cfc8d158d2c395",
+-      "bytes": 210
+-    },
+-    "artifactBefore": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-restore-05/RETAINED-SOURCE-ARTIFACT-BEFORE.json",
+-      "sha256": "5e7c19e3cf5da75ed67bb609bb9c4e681d7a20999fed519aee5960da90be5434",
+-      "bytes": 1268
+-    },
+-    "aggregateSHA256": "cc9e94ac9ec9ff3d5b3d482e804859e594454e57ae4c0933404cb3a9aae0aae4",
+-    "providerSHA256": "4348e54177761e4c84e32c69c5c2b3b0d1ca8bbd2fcd9f93c1033b1d5063f9ed",
+-    "custodySHA256": "f643b4678298b63cd3a6b13e9a354e60bb9ca83d5cb5948362f4514d7c8df49d",
+-    "providerExitCode": 1
+   }
+ }

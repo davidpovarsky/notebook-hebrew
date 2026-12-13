@@ -1,0 +1,17 @@
+--- a/RUN-CACHE-COPY.prepared.py
++++ b/RUN-CACHE-COPY.prepared.py
+@@ -71,7 +71,7 @@
+  ts=[r for r in rows if r.get("phase")=="TRANSIT_TERMINAL"];ls=[r for r in rows if r.get("phase")=="REMOTE_LAUNCHER"]
+  assert len(ts)==len(ls)==1 and ts[0]["outcome"]=="PASS" and ts[0]["wireBytes"]==0
+  terminal["import"]=ts[0];entries["import"].update(ls[0])
+- result.update(outcome="CACHE_READ_ONLY_QUALIFICATION_PASS",sentBytes=0,readBytes=0,remoteTerminal=terminal)
++ result.update(outcome="CACHE_COPY_AND_QUALIFICATION_PASS",sentBytes=0,readBytes=0,remoteTerminal=terminal)
+ except BaseException as exc:
+  result.update(error=type(exc).__name__+": "+str(exc),sentBytes=sent,readBytes=readbytes,remoteMutationUnknown=ready)
+ finally:
+@@ -132,4 +132,4 @@
+ physical={"at":now(),"outcome":"FULL_RECORDED_CHILD_RETURN" if full else "HANDOFF_REQUIRED","remote":closures,"GCPKnownChildObservations":local,"GCPControllerRequiresProviderNaturalTerminal":True,"futureBudgetsReleasedByRootOnly":True,"retainedBytesNotFreed":True}
+ persist("PHYSICAL-CLOSURE.json",physical)
+ print(json.dumps({"outcome":result["outcome"],"physical":physical["outcome"],"transportResultSHA256":sha(ev/"TRANSPORT-RESULT.json"),"physicalSHA256":sha(ev/"PHYSICAL-CLOSURE.json"),"evidence":str(ev)}),flush=True)
+-sys.exit(0 if result["outcome"]=="CACHE_READ_ONLY_QUALIFICATION_PASS" and full else 1)
++sys.exit(0 if result["outcome"]=="CACHE_COPY_AND_QUALIFICATION_PASS" and full else 1)

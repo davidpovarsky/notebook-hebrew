@@ -1,0 +1,451 @@
+{
+  "schema": "NotebookPreservedCacheReadOnlyQualificationSourceProof.v1",
+  "sourceBaseline": {
+    "commit": "5e11bb188e1244f703f54ce8d6e98a10e90f6090",
+    "directory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-05",
+    "workerSHA256": "9ae668a2bce8b3030d9e99ee4a8f41b0cc56891a97c71f1b5cd7f07974bc8aa7"
+  },
+  "actualPredecessor": {
+    "commit": "2cbdeade3212fa1de89dd2654850444b3fb814f9",
+    "directory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-05/actual-01",
+    "files": [
+      {
+        "name": "RESULT.mac-raw.json",
+        "bytes": 4523,
+        "sha256": "ea09f095bc431e478ee280176a389fe4197c356174e993e5eb58cf11446a06e9"
+      },
+      {
+        "name": "PHYSICAL-CLOSURE.mac-raw.json",
+        "bytes": 42955,
+        "sha256": "12977a6e967d0cd6a67a3e232d548cecef90666a7b694ae3e44e52586afbc3c1"
+      },
+      {
+        "name": "PHYSICAL-CLOSURE.json",
+        "bytes": 59697,
+        "sha256": "cc9e94ac9ec9ff3d5b3d482e804859e594454e57ae4c0933404cb3a9aae0aae4"
+      },
+      {
+        "name": "PROVIDER-TERMINAL.raw.json",
+        "bytes": 1399,
+        "sha256": "4348e54177761e4c84e32c69c5c2b3b0d1ca8bbd2fcd9f93c1033b1d5063f9ed"
+      },
+      {
+        "name": "COPY-INTENT.mac-raw.json",
+        "bytes": 33395,
+        "sha256": "cc145f18abb3dab6f7a28c7f81ca2b57bb32ce0945110e76952bd06168a66fe9"
+      },
+      {
+        "name": "PACKAGE-BEFORE.mac-raw.json",
+        "bytes": 210,
+        "sha256": "893702edf59a744b2bb9a68a32089f4565300fb6dc3489b026cfc8d158d2c395"
+      },
+      {
+        "name": "RETAINED-SOURCE-ARTIFACT-BEFORE.mac-raw.json",
+        "bytes": 1268,
+        "sha256": "5e7c19e3cf5da75ed67bb609bb9c4e681d7a20999fed519aee5960da90be5434"
+      },
+      {
+        "name": "CUSTODY.json",
+        "bytes": 3904,
+        "sha256": "f643b4678298b63cd3a6b13e9a354e60bb9ca83d5cb5948362f4514d7c8df49d"
+      }
+    ],
+    "outcomeRemains": "FAILED",
+    "currentRowsNotPublishedByFailedRun": true
+  },
+  "operationalFiles": [
+    {
+      "name": "archive_cache_copy.py",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-01/archive_cache_copy.py",
+      "sha256": "7c199657e7534b9510eef9b797406aada528488e46012479b87c40e84b230fe4",
+      "bytes": 45029
+    },
+    {
+      "name": "REMOTE-ENVELOPE.prepared.py",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-01/REMOTE-ENVELOPE.prepared.py",
+      "sha256": "d756519ad90d86a62969915ab9df1d55d5ccefaaa50cb442eaba23954b273369",
+      "bytes": 4214
+    },
+    {
+      "name": "PHYSICAL.prepared.py",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-01/PHYSICAL.prepared.py",
+      "sha256": "fb68c00cb6037561856e604f82e4f23a14350d74c48aef2db919d149257418b6",
+      "bytes": 7112
+    },
+    {
+      "name": "RUN-CACHE-COPY.prepared.py",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-01/RUN-CACHE-COPY.prepared.py",
+      "sha256": "42c6edf7659084207bb24866be3b9dc03239429b1f397c4fbf2b999109b4664a",
+      "bytes": 8902
+    },
+    {
+      "name": "finite_observer.py",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-01/finite_observer.py",
+      "sha256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+      "bytes": 8311
+    },
+    {
+      "name": "transit_launcher.py",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-01/transit_launcher.py",
+      "sha256": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a",
+      "bytes": 1960
+    },
+    {
+      "name": "PLAN.archive-cache-copy.prepared.json",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-01/PLAN.archive-cache-copy.prepared.json",
+      "sha256": "f0f5f85edea896d6d6cd02b2a2855583ec5385e8fa4e37f24f374833506632ca",
+      "bytes": 25881
+    },
+    {
+      "name": "ADMISSION.example.json",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-01/ADMISSION.example.json",
+      "sha256": "f7cc2e289fc9cd2d1b98a9cda3f5590f319031d2c9869eebf78d072ddf915968",
+      "bytes": 1072
+    }
+  ],
+  "derivations": [
+    {
+      "file": "archive_cache_copy.py",
+      "forward": true,
+      "inverse": true
+    },
+    {
+      "file": "REMOTE-ENVELOPE.prepared.py",
+      "forward": true,
+      "inverse": true
+    },
+    {
+      "file": "PHYSICAL.prepared.py",
+      "forward": true,
+      "inverse": true
+    },
+    {
+      "file": "RUN-CACHE-COPY.prepared.py",
+      "forward": true,
+      "inverse": true
+    },
+    {
+      "file": "PLAN.archive-cache-copy.prepared.json",
+      "forward": true,
+      "inverse": true
+    },
+    {
+      "file": "ADMISSION.example.json",
+      "forward": true,
+      "inverse": true
+    }
+  ],
+  "sourceChecks": {
+    "helpers": [
+      {
+        "name": "digest",
+        "equal": true,
+        "sha256": "3280228707a0f0d8de7750eb8ac8e0704db33b01b7926a9bc66499f8a5e24287"
+      },
+      {
+        "name": "tree_manifest",
+        "equal": true,
+        "sha256": "3f3c2a81bcc1850689d73d8829e5e24941cfdbc82e3b7c68f4c154520205635a"
+      },
+      {
+        "name": "verify_source",
+        "equal": true,
+        "sha256": "a979cb80edae71d45f96f68f91f0b0358581c6702a3bd7eb079041492be2f475"
+      },
+      {
+        "name": "verify_pins",
+        "equal": true,
+        "sha256": "54b89de6628df63a5b16b185c263d621e07109c3f3c5a323a30600cd109586a3"
+      },
+      {
+        "name": "ordinary",
+        "equal": true,
+        "sha256": "ca001bdc751c509b3532cbccd00c33b857a44df81bf6df304a52b11e32555806"
+      },
+      {
+        "name": "write",
+        "equal": true,
+        "sha256": "5e5dae7bebde3ed5797f243ab8f965dbaa3032b1a2f3a0b998dc9a17122e2dfe"
+      },
+      {
+        "name": "timeout_signal",
+        "equal": true,
+        "sha256": "1d9095c1d0890fd3301e2e6b1b4f6f7cea39d7cd6ee7dd6cbb0272ec355d0a2e"
+      },
+      {
+        "name": "guard",
+        "equal": true,
+        "sha256": "f1c7c03f4a4c1edfbcb8911df9196d53220966f490505f8b163e753af3fb9be1"
+      },
+      {
+        "name": "probe",
+        "equal": true,
+        "sha256": "b04b1417c9b72dbe50a09c5be3fdad565e7231ac7f7489e15e4a79ebfde3cea0"
+      },
+      {
+        "name": "receipt",
+        "equal": true,
+        "sha256": "3e36179310e6c54124276e5587e0ac99ba287d10264d1d4a6655ed4fc23811b5"
+      },
+      {
+        "name": "allocated",
+        "equal": true,
+        "sha256": "e11c94c80928063b59cff7c0b8b1acc978bc20bb51428a9724c9e881f3eae710"
+      },
+      {
+        "name": "check_owners",
+        "equal": true,
+        "sha256": "f54be51671494a71f7bd879cbac18f27193d849ddec920d1461a205a7540d447"
+      },
+      {
+        "name": "clean_all",
+        "equal": true,
+        "sha256": "357d881d75f56cba6c22f0a21fce38bb9174b956f1657091509d7b7b061643ce"
+      },
+      {
+        "name": "source_identity",
+        "equal": true,
+        "sha256": "49e310554c5186fda6dd8eb66c270fcbf24982533908f67676f276138461f7f1"
+      },
+      {
+        "name": "packet_state",
+        "equal": true,
+        "sha256": "ac25f891ba0b631d2f5c8a3046ec9e2498dcfc27686c41d000342f1085faa0ea"
+      },
+      {
+        "name": "hash_packet_handle",
+        "equal": true,
+        "sha256": "4317be69cb5b077caa1a778b8875b367df8d0ee9e6111279351f9ccd27e89e0c"
+      },
+      {
+        "name": "artifact_metadata",
+        "equal": true,
+        "sha256": "62bfd753f310e48d7a5f48fc22ffccf2351b7aef74b37e34e1e02fcfd255de72"
+      },
+      {
+        "name": "verify_retained_source_artifact",
+        "equal": true,
+        "sha256": "8f77cf74d86262907ddc1f7c56a4967cfa113764116324d4fbb5e3e03c7a1256"
+      }
+    ],
+    "retainedPlan": [
+      {
+        "key": "sourceSHA",
+        "equal": true
+      },
+      {
+        "key": "sourcePath",
+        "equal": true
+      },
+      {
+        "key": "sourceManifestPath",
+        "equal": true
+      },
+      {
+        "key": "sourceManifestSHA256",
+        "equal": true
+      },
+      {
+        "key": "dependencyLockRelativePath",
+        "equal": true
+      },
+      {
+        "key": "dependencyLockSHA256",
+        "equal": true
+      },
+      {
+        "key": "pins",
+        "equal": true
+      },
+      {
+        "key": "source",
+        "equal": true
+      },
+      {
+        "key": "destination",
+        "equal": true
+      },
+      {
+        "key": "cachePlan",
+        "equal": true
+      },
+      {
+        "key": "sourceStageResult",
+        "equal": true
+      },
+      {
+        "key": "sourceStageFull",
+        "equal": true
+      },
+      {
+        "key": "archiveProfileRead",
+        "equal": true
+      },
+      {
+        "key": "archiveProfileFull",
+        "equal": true
+      },
+      {
+        "key": "archiveManagedPlan",
+        "equal": true
+      },
+      {
+        "key": "donorManagedLease",
+        "equal": true
+      },
+      {
+        "key": "newManagedLeasePath",
+        "equal": true
+      },
+      {
+        "key": "locks",
+        "equal": true
+      },
+      {
+        "key": "repositoryNames",
+        "equal": true
+      },
+      {
+        "key": "alternateMap",
+        "equal": true
+      },
+      {
+        "key": "wholeSeconds",
+        "equal": true
+      },
+      {
+        "key": "activeSeconds",
+        "equal": true
+      },
+      {
+        "key": "closureReserveSeconds",
+        "equal": true
+      },
+      {
+        "key": "newDiskForecastBytes",
+        "equal": true
+      },
+      {
+        "key": "ownRAMForecastBytes",
+        "equal": true
+      },
+      {
+        "key": "evidenceAllowanceBytes",
+        "equal": true
+      },
+      {
+        "key": "operatingDiskMarginBytes",
+        "equal": true
+      },
+      {
+        "key": "operatingRAMMarginBytes",
+        "equal": true
+      },
+      {
+        "key": "hosts",
+        "equal": true
+      },
+      {
+        "key": "GCPNewDiskForecastBytes",
+        "equal": true
+      },
+      {
+        "key": "GCPRAMForecastBytes",
+        "equal": true
+      },
+      {
+        "key": "GCPReserveBytes",
+        "equal": true
+      },
+      {
+        "key": "observerSHA256",
+        "equal": true
+      },
+      {
+        "key": "launcherSHA256",
+        "equal": true
+      },
+      {
+        "key": "restorationBaseline",
+        "equal": true
+      },
+      {
+        "key": "originalExtraction",
+        "equal": true
+      },
+      {
+        "key": "originalCompletion",
+        "equal": true
+      },
+      {
+        "key": "toolchainVersionPlist",
+        "equal": true
+      },
+      {
+        "key": "completedSourceArtifactPreservation",
+        "equal": true
+      }
+    ],
+    "sourceExpected1590": true,
+    "sourceOrderCorrectionPositions": 208,
+    "packageExpected156": true,
+    "copyIntentProductFiles": true,
+    "copyIntentForecast": true,
+    "originalPackageAbsent": true,
+    "priorFailed": true,
+    "priorResultFullLink": true,
+    "providerFailed1": true,
+    "priorRawCustody": true,
+    "finallyExact": true,
+    "renameAbsent": true,
+    "cacheMutationCallsAbsent": true
+  },
+  "staticSerialization": {
+    "expiredStaticOnly": true,
+    "noPythonOrHost": true,
+    "actualADShapeFrom": "2cbdeade3212fa1de89dd2654850444b3fb814f9/ADMISSION.actual.json",
+    "actualADSHA256": "da1b447d2728ddc6aedf018b50ea50e3236c5221a84b525f7345e94592ab7766",
+    "smallFileBytes": 81181,
+    "remoteSourceBytes": 116764,
+    "sshArgumentBytes": 117538,
+    "originalIndividualArgumentCap": 131072,
+    "allFit": true,
+    "currentPeerFactsUnset": true,
+    "historicalPeerTextOnlyForSize": true
+  },
+  "cause": {
+    "file": "ORDERING-CAUSE.json",
+    "sha256": "e95486d66ca81c794136f85b83a65238b1de91755c0b6dc604b6744dc3b40e54",
+    "actualCurrentBytesQualified": false
+  },
+  "changes": [
+    "Remove all source/package extraction, directory creation, mode changes and five alternate writes; retain exact expected rows and five already-applied alternate hashes.",
+    "Reconstruct expected rows in original POSIX Path component order, matching unchanged tree_manifest; do not omit any metadata or weaken row equality.",
+    "Bind exact failed05 RESULT/FULL/COPY-INTENT/PACKAGE-BEFORE and retained-artifact receipt using raw hashes; parse raw ns integers only inside original Python reader.",
+    "Save complete expected and actual source/package rows before comparison, then repeat full comparison after original pin/clean/connectivity checks.",
+    "Record current owned inode/mode/bytes/mtime/ctime/birth identity before and after; require identical identities, source/package disjoint unique file inodes, nlink1 and distinct packet inode.",
+    "Retain all18 original worker helpers, both original source710 checks, five source and package pin/connectivity checks, toolchain, four locks, lease, resource floors,120/100/20+54,.25GiB RAM,160MiB combined and16MiB evidence.",
+    "Use new exclusive evidence/control namespaces. Keep05 FAILED and all old history immutable; no automatic Archive, repair or retry."
+  ],
+  "scope": {
+    "hostActions": 0,
+    "PythonExecuted": false,
+    "cacheWrites": 0,
+    "packageWrites": 0,
+    "artifactMoves": 0,
+    "currentAdmission": false,
+    "noOpaquePayloadPublication": true,
+    "currentPeerFactsNull": true
+  },
+  "runtimeLimits": {
+    "wholeSeconds": 120,
+    "activeSeconds": 100,
+    "closureSeconds": 20,
+    "cacheWorkSeconds": 54,
+    "ownRAMBytes": 268435456,
+    "combinedDiskBytes": 167772160,
+    "evidenceAllowanceBytes": 16777216,
+    "originalOSDiskBytes": 6442450944,
+    "originalOSRAMBytes": 2684354560
+  }
+}
