@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "at": "2026-12-13T20:55:47.188003+00:00",
+  "status": "OWN_WORKER_AND_KNOWN_GROUPS_ABSENT_TWICE",
+  "originalStatus": "DOWNLOAD_AND_SAFE_EXTRACTION_PASS",
+  "receipt": "CUSTODY-EXIT-01.json",
+  "receiptSHA256": "1f5457cf53745810b2f52dab5f57597b20ee621167b1e991a7c5be5675d489f1",
+  "identities": [
+    {
+      "at": "2026-12-13T20:55:20.403822+00:00",
+      "pid": 1283685,
+      "pgid": 1283685,
+      "birthTicks": 8466596,
+      "base": "/mnt/development/projects/evidence/notebook-uikit-native-caret9-ci-ilan-3ebed39c/fresh01",
+      "run": 49160604486,
+      "job": 151228340075,
+      "attempt": 1,
+      "control": "ca7fe2ce6cf14d66e2339cde7288ca7fe122e599",
+      "source": "78f6e90fe032407b426de4b8a57951aeb89b8ca1",
+      "forecastRAMBytes": 536870912,
+      "forecastNewDiskBytes": 1073741824,
+      "deadlineSeconds": 300,
+      "freeBytes": 8765272064,
+      "memAvailableBytes": 8991186944
+    },
+    {
+      "args": [
+        "/usr/bin/gh",
+        "api",
+        "repos/davidpovarsky/notebook-hebrew/actions/runs/49160604486"
+      ],
+      "pid": 1283686,
+      "pgid": 1283686,
+      "birthTicks": 8466602,
+      "startedAt": "2026-12-13T20:55:20.406529+00:00",
+      "endedAt": "2026-12-13T20:55:20.796826+00:00",
+      "exit": 0,
+      "timedOut": false,
+      "groupPresentAfterReap": false,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/gh",
+        "api",
+        "repos/davidpovarsky/notebook-hebrew/actions/runs/49160604486/jobs?per_page=100"
+      ],
+      "pid": 1283693,
+      "pgid": 1283693,
+      "birthTicks": 8466642,
+      "startedAt": "2026-12-13T20:55:20.799279+00:00",
+      "endedAt": "2026-12-13T20:55:21.250771+00:00",
+      "exit": 0,
+      "timedOut": false,
+      "groupPresentAfterReap": false,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/gh",
+        "api",
+        "repos/davidpovarsky/notebook-hebrew/actions/runs/49160604486/artifacts?per_page=100"
+      ],
+      "pid": 1283700,
+      "pgid": 1283700,
+      "birthTicks": 8466687,
+      "startedAt": "2026-12-13T20:55:21.252163+00:00",
+      "endedAt": "2026-12-13T20:55:21.583324+00:00",
+      "exit": 0,
+      "timedOut": false,
+      "groupPresentAfterReap": false,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/gh",
+        "api",
+        "repos/davidpovarsky/notebook-hebrew/actions/artifacts/16696985017/zip"
+      ],
+      "pid": 1283706,
+      "pgid": 1283706,
+      "birthTicks": 8466720,
+      "startedAt": "2026-12-13T20:55:21.584579+00:00",
+      "endedAt": "2026-12-13T20:55:28.826701+00:00",
+      "exit": 0,
+      "timedOut": false,
+      "groupPresentAfterReap": false,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/gh",
+        "api",
+        "--allow-escape-sequences",
+        "repos/davidpovarsky/notebook-hebrew/actions/jobs/151228340075/logs"
+      ],
+      "pid": 1283729,
+      "pgid": 1283729,
+      "birthTicks": 8467472,
+      "startedAt": "2026-12-13T20:55:29.103036+00:00",
+      "endedAt": "2026-12-13T20:55:30.217480+00:00",
+      "exit": 0,
+      "timedOut": false,
+      "groupPresentAfterReap": false,
+      "stderr": ""
+    }
+  ],
+  "samples": [
+    {
+      "sample": 1,
+      "at": "2026-12-13T20:55:46.874124+00:00",
+      "matched": []
+    },
+    {
+      "sample": 2,
+      "at": "2026-12-13T20:55:47.187977+00:00",
+      "matched": []
+    }
+  ],
+  "noSignalsSent": true,
+  "futureRAMBytes": 0,
+  "futureNewDiskBytes": 0,
+  "retainedDataDeleted": false
+}
