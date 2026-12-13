@@ -471,8 +471,7 @@ final class TableModel {
             let location = layout.location(forGlyphAt: glyph)
             // TextKit's own caret places, which know the direction of every run: before the first letter of a
             // Hebrew word is at its right end.
-            let points = layout.insertionPoints(forCharacterAt: character)
-            let point = points.first { $0.index == place } ?? points.last { $0.index < place }
+            let point = layout.insertionPoint(forCharacterAt: character, at: place, in: container)
             let x = line.minX + (point?.x ?? location.x)
             let font = (text.attribute(.font, at: character, effectiveRange: nil) as? NSFont) ?? fallback
             return Self.caret(x: frame.minX + x, baseline: frame.minY + line.minY + location.y, font: font)
@@ -490,11 +489,22 @@ final class TableModel {
             let local = CGPoint(x: point.x - frame.minX, y: min(max(point.y - frame.minY, 0), max(0, layout.usedRect(for: container).height - 1)))
             // The caret place on the clicked line nearest the click, in Hebrew as in English, never inside a letter
             // with vowel points or an emoji.
+            #if os(iOS)
+            // Native hit testing resolves the run at a bidi edge. A list of only
+            // primary insertion points can put both logical ends on the wrong side.
+            var fraction: CGFloat = 0
+            let character = layout.characterIndex(for: local, in: container,
+                fractionOfDistanceBetweenInsertionPoints: &fraction)
+            guard character >= 0, character < text.length else { return text.length }
+            let composed = (text.string as NSString).rangeOfComposedCharacterSequence(at: character)
+            return fraction > 0.5 ? composed.upperBound : composed.location
+            #else
             let glyph = layout.glyphIndex(for: local, in: container)
             let line = layout.lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil)
             let points = layout.insertionPoints(forCharacterAt: layout.characterIndexForGlyph(at: glyph))
             let nearest = points.min { abs(line.minX + $0.x - local.x) < abs(line.minX + $1.x - local.x) }
             return min(text.length, nearest?.index ?? 0)
+            #endif
         }
     }
 
@@ -502,14 +512,13 @@ final class TableModel {
     /// are not visual positions in bidi text; sorting the laid-out insertion points avoids reversing code or words.
     func horizontalOffset(row: Int, column: Int, from offset: Int, right: Bool, in rect: CGRect) -> Int? {
         guard let frame = textFrame(row: row, column: column, in: rect), let text = rows[safe: row]?[safe: column], text.length > 0 else { return nil }
-        return CellText.measure(text, width: frame.width) { layout, _ in
+        return CellText.measure(text, width: frame.width) { layout, container in
             func point(_ place: Int) -> CGPoint {
                 let glyph = layout.glyphIndexForCharacter(at: min(place, text.length - 1))
                 let character = min(place, text.length - 1)
                 let line = layout.lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil)
                 let location = layout.location(forGlyphAt: glyph)
-                let points = layout.insertionPoints(forCharacterAt: character)
-                let insertion = points.first { $0.index == place } ?? points.last { $0.index < place }
+                let insertion = layout.insertionPoint(forCharacterAt: character, at: place, in: container)
                 return CGPoint(x: line.minX + (insertion?.x ?? location.x), y: line.midY)
             }
             let current = point(min(max(0, offset), text.length))
@@ -846,13 +855,42 @@ enum CellText {
 extension NSLayoutManager {
     /// Where the caret can go on the line fragment with this character, as TextKit places it: in the order of the
     /// text, each with its distance from the fragment's left edge, between whole characters only.
-    func insertionPoints(forCharacterAt index: Int) -> [(index: Int, x: CGFloat)] {
-        let count = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: false, inDisplayOrder: false, positions: nil, characterIndexes: nil)
+    func insertionPoints(forCharacterAt index: Int, alternate: Bool = false) -> [(index: Int, x: CGFloat)] {
+        let count = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: alternate, inDisplayOrder: false, positions: nil, characterIndexes: nil)
         guard count > 0 else { return [] }
         var positions = [CGFloat](repeating: 0, count: count)
         var indexes = [Int](repeating: 0, count: count)
-        _ = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: false, inDisplayOrder: false, positions: &positions, characterIndexes: &indexes)
+        _ = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: alternate, inDisplayOrder: false, positions: &positions, characterIndexes: &indexes)
         return zip(indexes, positions).map { (index: $0, x: $1) }
+    }
+
+    /// Choose TextKit's insertion point beside the actual glyph run. At a bidi
+    /// boundary UIKit's primary point may follow the paragraph's other direction.
+    func insertionPoint(forCharacterAt character: Int, at place: Int,
+                        in container: NSTextContainer) -> (index: Int, x: CGFloat)? {
+        let points = insertionPoints(forCharacterAt: character)
+        let primary = points.first { $0.index == place } ?? points.last { $0.index < place }
+        #if os(iOS)
+        guard let primary, primary.index == place, let text = textStorage,
+              character >= 0, character < text.length,
+              let alternate = insertionPoints(forCharacterAt: character, alternate: true)
+                .first(where: { $0.index == place }),
+              abs(alternate.x - primary.x) > 0.01 else { return primary }
+        let composed = (text.string as NSString).rangeOfComposedCharacterSequence(at: character)
+        let glyphs = glyphRange(forCharacterRange: composed, actualCharacterRange: nil)
+        guard glyphs.length > 0 else { return primary }
+        var level: UInt8 = 0
+        guard getGlyphs(in: NSRange(location: glyphs.location, length: 1), glyphs: nil,
+                        properties: nil, characterIndexes: nil, bidiLevels: &level) == 1 else { return primary }
+        let box = boundingRect(forGlyphRange: glyphs, in: container)
+        guard !box.isNull, box.width > 0 else { return primary }
+        let rtl = level % 2 == 1
+        let edge = place > character ? (rtl ? box.minX : box.maxX) : (rtl ? box.maxX : box.minX)
+        let line = lineFragmentRect(forGlyphAt: glyphs.location, effectiveRange: nil)
+        return abs(line.minX + alternate.x - edge) < abs(line.minX + primary.x - edge) ? alternate : primary
+        #else
+        return primary
+        #endif
     }
 
     /// Where the baseline of an empty line of this font is, from its top.
