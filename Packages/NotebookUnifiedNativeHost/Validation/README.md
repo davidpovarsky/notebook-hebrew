@@ -103,7 +103,16 @@ The original SDK73ff application installer and a separate unchanged
 objects. Exact receipts and the full application inventory are preserved under
 `../Verification/SDK73ff/Recovery02/`.
 
-The generated Xcode project is source preparation only. Apple compilation,
-module type checking, linking and execution of the hosted test are still
-**NOT_RUN**. The original failed installation and rejected donor copies remain
+The original application-v1 installer and a separate unchanged --check also
+**passed on Mac2** at the actual private source path. The new Mac application
+marker is 8a16a7985ef0f5d99deb9190804fbd0dce4cbc8741db557c931728c4002edcc4
+(27,519 entries, 16 products). Both phases have independent physical process
+closure. The complete marker and 36 original receipts/source files are preserved
+under ../Verification/SDK73ff/Mac03/, including their full hash index. This is
+SDK73ff application-v1 evidence; it does not qualify the separate current
+Notebook App SDK621 graph.
+
+The generated Xcode project passed actual Apple plist parsing but remains source
+preparation only. Apple compilation, module type checking, linking and execution
+of the hosted test are still **NOT_RUN**. The original failed installation and rejected donor copies remain
 documented separately; they were not converted into passing receipts.
