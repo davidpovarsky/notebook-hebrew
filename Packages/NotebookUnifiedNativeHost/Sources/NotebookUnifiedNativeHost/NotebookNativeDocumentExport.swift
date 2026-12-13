@@ -61,7 +61,7 @@ extension NotebookNativeManagedEditor {
         }
     }
 
-    private func requireExportScope(_ document: UnifiedDocumentReference) throws {
+    func requireExportScope(_ document: UnifiedDocumentReference) throws {
         guard document.scope == scope else { throw UnifiedDocumentFailure.invalidReference }
     }
 }
