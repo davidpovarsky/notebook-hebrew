@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "status": "TESTS_PASSED_PHYSICAL_HANDOFF_PENDING",
+  "nativeStatus": "PASSED",
+  "phase": "submit-test",
+  "startedAt": "2026-12-13T19:18:06.625673+00:00",
+  "sourceSHA": "9a2a7bf01c66c597f3f6b7e3293199571227973b",
+  "commands": [
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/component-sets2/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-component-sets2-9a2a7bf01c66-49152274784-1",
+        "build"
+      ],
+      "log": "submit-build.log",
+      "exitCode": 0,
+      "seconds": 0.17864274999999452,
+      "sha256": "753ec16da9435908ce6bf517fa61e58ebe80b54fa184a15910c71d59a0036393",
+      "pid": 2701,
+      "processGroup": 2701,
+      "error": null
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/component-sets2/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-component-sets2-9a2a7bf01c66-49152274784-1",
+        "test"
+      ],
+      "log": "submit-test.log",
+      "exitCode": 0,
+      "seconds": 0.3759288749999996,
+      "sha256": "90ff55da483509acebc0af71597643dbb85f7220ac46891882e34783ce3be722",
+      "pid": 32586,
+      "processGroup": 32586,
+      "error": null
+    }
+  ],
+  "build": {
+    "receipt": "BUILD-RESULT.json",
+    "sha256": "2bc8a3e61b9e1e6678999f0acd43437d62b5aab36d95cdbc06ab80a58e80e0bb",
+    "outcome": "BUILD_PASSED_TESTS_NOT_RUN",
+    "guiTerminal": {
+      "present": true,
+      "target": "gui/501/com.notebook.qa.component-sets2.s9a2a7bf01c66-49152274784-1-build",
+      "pid": null,
+      "lastExitCode": 0
+    },
+    "absenceSamples": [
+      {
+        "sample": 1,
+        "at": "2026-12-13T19:30:56.121660+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-13T19:30:57.288600+00:00",
+        "matched": []
+      }
+    ],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.component-sets2.s9a2a7bf01c66-49152274784-1-build",
+        "absent": true,
+        "at": "2026-12-13T19:30:57.329720+00:00"
+      }
+    ]
+  },
+  "test": {
+    "receipt": "RESULT.json",
+    "sha256": "4dbb29d94ac6c3d2746995d45b4e7781a281b976783c5aa2e401d1b5913d9602",
+    "outcome": "PASSED",
+    "guiTerminal": {
+      "present": true,
+      "target": "gui/501/com.notebook.qa.component-sets2.s9a2a7bf01c66-49152274784-1-test",
+      "pid": null,
+      "lastExitCode": 0
+    },
+    "absenceSamples": [
+      {
+        "sample": 1,
+        "at": "2026-12-13T19:31:22.295767+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-13T19:31:23.462597+00:00",
+        "matched": []
+      }
+    ],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.component-sets2.s9a2a7bf01c66-49152274784-1-build",
+        "absent": true,
+        "at": "2026-12-13T19:31:23.493464+00:00"
+      },
+      {
+        "phase": "test",
+        "label": "com.notebook.qa.component-sets2.s9a2a7bf01c66-49152274784-1-test",
+        "absent": true,
+        "at": "2026-12-13T19:31:23.540997+00:00"
+      }
+    ]
+  },
+  "cleanupSignals": [],
+  "guiClosure": [
+    {
+      "phase": "build",
+      "label": "com.notebook.qa.component-sets2.s9a2a7bf01c66-49152274784-1-build",
+      "absent": true,
+      "at": "2026-12-13T19:31:23.705107+00:00"
+    },
+    {
+      "phase": "test",
+      "label": "com.notebook.qa.component-sets2.s9a2a7bf01c66-49152274784-1-test",
+      "absent": true,
+      "at": "2026-12-13T19:31:23.732256+00:00"
+    }
+  ],
+  "ownedPhaseAbsenceSamples": [
+    {
+      "sample": 1,
+      "at": "2026-12-13T19:31:23.893211+00:00",
+      "matched": []
+    },
+    {
+      "sample": 2,
+      "at": "2026-12-13T19:31:25.097986+00:00",
+      "matched": []
+    }
+  ],
+  "productsRetention": {
+    "schema": 1,
+    "phase": "retention",
+    "status": "EXACT_PRODUCTS_ARCHIVED",
+    "sourceSHA": "9a2a7bf01c66c597f3f6b7e3293199571227973b",
+    "startedAt": "2026-12-13T19:31:26.597873+00:00",
+    "commands": [
+      {
+        "command": [
+          "/usr/bin/ditto",
+          "-c",
+          "-k",
+          "--sequesterRsrc",
+          "--keepParent",
+          "/Users/runner/work/_temp/notebook-component-sets2-9a2a7bf01c66-49152274784-1/derived/out/Products",
+          "/Users/runner/work/_temp/notebook-component-sets2-9a2a7bf01c66-49152274784-1/delivery/Products.zip"
+        ],
+        "log": "retain-products.log",
+        "exitCode": 0,
+        "seconds": 17.34760437500006,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pid": 33589,
+        "processGroup": 33589,
+        "error": null
+      }
+    ],
+    "sourceProductsPath": "/Users/runner/work/_temp/notebook-component-sets2-9a2a7bf01c66-49152274784-1/derived/out/Products",
+    "members": 817,
+    "archive": "/Users/runner/work/_temp/notebook-component-sets2-9a2a7bf01c66-49152274784-1/delivery/Products.zip",
+    "archiveBytes": 108200329,
+    "archiveSHA256": "dd4c05fbc0b73d67efadfc19cedfd3c6d398fc60b91f0fdf61f0e3c6bda3050e",
+    "manifestSHA256": "9b1dafd88ae78d5b5883c51d9b6bc6fa84cfb8a5e9e9af31b9e9a2f53bc60558",
+    "buildReceiptSHA256": "2bc8a3e61b9e1e6678999f0acd43437d62b5aab36d95cdbc06ab80a58e80e0bb",
+    "originalProductsUnchanged": true,
+    "readbackOfEveryManifestMember": true,
+    "buildOutcome": "BUILD_PASSED_TESTS_NOT_RUN",
+    "limits": "Preservation only. Native result and independent closure are separate. Future reuse must verify source, platform, resources, dependencies and runner routing. This is not a native59 or mounted14 build.",
+    "endedAt": "2026-12-13T19:31:46.002648+00:00"
+  },
+  "endedAt": "2026-12-13T19:31:46.003730+00:00",
+  "coordinatorExitMustBeObservedByFollowingStep": true
+}
