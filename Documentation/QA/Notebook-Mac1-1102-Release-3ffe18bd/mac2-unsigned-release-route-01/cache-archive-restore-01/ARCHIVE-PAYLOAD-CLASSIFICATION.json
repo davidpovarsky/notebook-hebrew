@@ -1,0 +1,1130 @@
+{
+  "schema": "NotebookRetainedArchivePayloadClassification.v1",
+  "oldBaseline": {
+    "commit": "34119d11c42d3a1abffbe2c4d3b4344a2f8aa636",
+    "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/private-cache-inventory-01/actual-01/EXPECTED-ROWS.json",
+    "sha256": "d209e4552aec3dbc72ebd03597283bafeb1f97c00def6b258643be6ef468d65d",
+    "rows": 1633,
+    "sourceManifestSHA256": "ebc5d5fcc23a9013f23ad83ca1cd210d3e2cd71fb1b84d9ba839be8abd9d86e3"
+  },
+  "retainedPacket": {
+    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/five-pins15.tar.gz",
+    "bytes": 53221539,
+    "sha256": "a43ec6ec3db11c1319426292cdd47c072fc1e9802953b4a11f183815b5da2ce3",
+    "manifestSHA256": "463987371b0749c93a961867243f0d6fc40ab94d27077a331828f18e002e1265",
+    "originalSourcePrefix": "sources/8e53126f8ff60a0ba4da64cf/",
+    "archiveEntries": 1743,
+    "selectedEntries": 1588,
+    "selectedFiles": 1313,
+    "selectedDirectories": 275,
+    "selectedLogicalBytes": 42764760,
+    "newDestinationEntries": 1590,
+    "historicalPresenceOnly": true,
+    "currentPresenceQualifiedInsideOperation": true,
+    "originalOrderPreserved": true
+  },
+  "classification": {
+    "all31": {
+      "checkout config": {
+        "count": 5,
+        "bytes": 2072,
+        "paths": [
+          "checkouts/SwiftMath/.git/config",
+          "checkouts/SwiftSoup/.git/config",
+          "checkouts/beautiful-mermaid-swift/.git/config",
+          "checkouts/elk-swift/.git/config",
+          "checkouts/iTorahShortcutsKit/.git/config"
+        ]
+      },
+      "checkout index": {
+        "count": 5,
+        "bytes": 155627,
+        "paths": [
+          "checkouts/SwiftMath/.git/index",
+          "checkouts/SwiftSoup/.git/index",
+          "checkouts/beautiful-mermaid-swift/.git/index",
+          "checkouts/elk-swift/.git/index",
+          "checkouts/iTorahShortcutsKit/.git/index"
+        ]
+      },
+      "checkout reflog": {
+        "count": 15,
+        "bytes": 4756,
+        "paths": [
+          "checkouts/SwiftMath/.git/logs/HEAD",
+          "checkouts/SwiftMath/.git/logs/refs/heads/main",
+          "checkouts/SwiftMath/.git/logs/refs/remotes/origin/HEAD",
+          "checkouts/SwiftSoup/.git/logs/HEAD",
+          "checkouts/SwiftSoup/.git/logs/refs/heads/master",
+          "checkouts/SwiftSoup/.git/logs/refs/remotes/origin/HEAD",
+          "checkouts/beautiful-mermaid-swift/.git/logs/HEAD",
+          "checkouts/beautiful-mermaid-swift/.git/logs/refs/heads/main",
+          "checkouts/beautiful-mermaid-swift/.git/logs/refs/remotes/origin/HEAD",
+          "checkouts/elk-swift/.git/logs/HEAD",
+          "checkouts/elk-swift/.git/logs/refs/heads/main",
+          "checkouts/elk-swift/.git/logs/refs/remotes/origin/HEAD",
+          "checkouts/iTorahShortcutsKit/.git/logs/HEAD",
+          "checkouts/iTorahShortcutsKit/.git/logs/refs/heads/main",
+          "checkouts/iTorahShortcutsKit/.git/logs/refs/remotes/origin/HEAD"
+        ]
+      },
+      "checkout refs": {
+        "count": 1,
+        "bytes": 4468,
+        "paths": [
+          "checkouts/iTorahShortcutsKit/.git/packed-refs"
+        ]
+      },
+      "repository config/refs": {
+        "count": 2,
+        "bytes": 6263,
+        "paths": [
+          "repositories/iTorahShortcutsKit-d645172c/config",
+          "repositories/iTorahShortcutsKit-d645172c/packed-refs"
+        ]
+      },
+      "repository object pack/index/reverse-index": {
+        "count": 3,
+        "bytes": 3576798,
+        "paths": [
+          "repositories/iTorahShortcutsKit-d645172c/objects/pack/pack-779d07635c746fb8d559a671c41ca6f5e56f0231.idx",
+          "repositories/iTorahShortcutsKit-d645172c/objects/pack/pack-779d07635c746fb8d559a671c41ca6f5e56f0231.pack",
+          "repositories/iTorahShortcutsKit-d645172c/objects/pack/pack-779d07635c746fb8d559a671c41ca6f5e56f0231.rev"
+        ]
+      }
+    },
+    "trackedContentCandidate": {
+      "fileCount": 1077,
+      "bytes": 20976482,
+      "samePathByteModeHashMatch": 1077,
+      "mismatch": []
+    },
+    "exactFivePins": [
+      {
+        "checkout": "iTorahShortcutsKit",
+        "revision": "927141c25475f99a0f2a5e1b4e2318005bc99fa1",
+        "repository": "iTorahShortcutsKit-66b07a33"
+      },
+      {
+        "checkout": "SwiftSoup",
+        "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+        "repository": "SwiftSoup-04d4e63a"
+      },
+      {
+        "checkout": "elk-swift",
+        "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+        "repository": "elk-swift-c0e11bee"
+      },
+      {
+        "checkout": "SwiftMath",
+        "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+        "repository": "SwiftMath-843ed1ef"
+      },
+      {
+        "checkout": "beautiful-mermaid-swift",
+        "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+        "repository": "beautiful-mermaid-swift-b33dfee2"
+      }
+    ]
+  },
+  "comparison": {
+    "sourceRows": 1588,
+    "expectedRows": 1633,
+    "missing": [
+      {
+        "kind": "directory",
+        "mode": 493,
+        "path": "checkouts"
+      },
+      {
+        "kind": "directory",
+        "mode": 493,
+        "path": "checkouts/iTorahShortcutsKit/.git/logs/refs"
+      },
+      {
+        "kind": "directory",
+        "mode": 493,
+        "path": "checkouts/iTorahShortcutsKit/.git/logs/refs/heads"
+      },
+      {
+        "bytes": 251,
+        "kind": "file",
+        "mode": 292,
+        "path": "checkouts/iTorahShortcutsKit/.git/logs/refs/heads/main",
+        "sha256": "a647c58039eab0b91b6fddbe8d77da2ce0e4245c6511d00a2354c9394a87866f"
+      },
+      {
+        "kind": "directory",
+        "mode": 493,
+        "path": "checkouts/iTorahShortcutsKit/.git/logs/refs/remotes"
+      },
+      {
+        "kind": "directory",
+        "mode": 493,
+        "path": "checkouts/iTorahShortcutsKit/.git/logs/refs/remotes/origin"
+      },
+      {
+        "bytes": 251,
+        "kind": "file",
+        "mode": 292,
+        "path": "checkouts/iTorahShortcutsKit/.git/logs/refs/remotes/origin/HEAD",
+        "sha256": "a647c58039eab0b91b6fddbe8d77da2ce0e4245c6511d00a2354c9394a87866f"
+      },
+      {
+        "bytes": 41,
+        "kind": "file",
+        "mode": 292,
+        "path": "checkouts/iTorahShortcutsKit/.git/refs/heads/main",
+        "sha256": "a75f97db4e0a9ca18e5a3fb4ec8d4d7bd85de2a47705c41919396310ac441543"
+      },
+      {
+        "kind": "directory",
+        "mode": 493,
+        "path": "checkouts/iTorahShortcutsKit/.git/refs/remotes"
+      },
+      {
+        "kind": "directory",
+        "mode": 493,
+        "path": "checkouts/iTorahShortcutsKit/.git/refs/remotes/origin"
+      },
+      {
+        "bytes": 30,
+        "kind": "file",
+        "mode": 292,
+        "path": "checkouts/iTorahShortcutsKit/.git/refs/remotes/origin/HEAD",
+        "sha256": "2bb6a24aa0fc6c484100f5d51a29bbad841cd2c755f5d93faa204e5dbb4eb2b4"
+      },
+      {
+        "kind": "directory",
+        "mode": 511,
+        "path": "checkouts/iTorahShortcutsKit/.swiftpm"
+      },
+      {
+        "kind": "directory",
+        "mode": 511,
+        "path": "checkouts/iTorahShortcutsKit/.swiftpm/xcode"
+      },
+      {
+        "kind": "directory",
+        "mode": 493,
+        "path": "repositories"
+      },
+      {
+        "kind": "directory",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c"
+      },
+      {
+        "bytes": 21,
+        "kind": "file",
+        "mode": 420,
+        "path": "repositories/iTorahShortcutsKit-d645172c/HEAD",
+        "sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80"
+      },
+      {
+        "bytes": 301,
+        "kind": "file",
+        "mode": 420,
+        "path": "repositories/iTorahShortcutsKit-d645172c/config",
+        "sha256": "45884b267c0a83b4a82fa312517b320e95149ad863f8270cb2e96729651a38a7"
+      },
+      {
+        "bytes": 73,
+        "kind": "file",
+        "mode": 420,
+        "path": "repositories/iTorahShortcutsKit-d645172c/description",
+        "sha256": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee"
+      },
+      {
+        "kind": "directory",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/hooks"
+      },
+      {
+        "bytes": 478,
+        "kind": "file",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/hooks/applypatch-msg.sample",
+        "sha256": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7"
+      },
+      {
+        "bytes": 1972,
+        "kind": "file",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/hooks/commit-msg.sample",
+        "sha256": "efc1401b0e99d1ff51494d154d98b46c1e99059bcd8bf9f73cecde19fd3eb23b"
+      },
+      {
+        "bytes": 4611,
+        "kind": "file",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/hooks/fsmonitor-watchman.sample",
+        "sha256": "9159720099ad5595b8e66645cbfd47763c1e920f46e0b50ae75e642bbec57ef0"
+      },
+      {
+        "bytes": 189,
+        "kind": "file",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/hooks/post-update.sample",
+        "sha256": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5"
+      },
+      {
+        "bytes": 424,
+        "kind": "file",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/hooks/pre-applypatch.sample",
+        "sha256": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475"
+      },
+      {
+        "bytes": 1649,
+        "kind": "file",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/hooks/pre-commit.sample",
+        "sha256": "57185b7b9f05239d7ab52db045f5b89eb31348d7b2177eab214f5eb872e1971b"
+      },
+      {
+        "bytes": 416,
+        "kind": "file",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/hooks/pre-merge-commit.sample",
+        "sha256": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53"
+      },
+      {
+        "bytes": 1374,
+        "kind": "file",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/hooks/pre-push.sample",
+        "sha256": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a"
+      },
+      {
+        "bytes": 4898,
+        "kind": "file",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/hooks/pre-rebase.sample",
+        "sha256": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3"
+      },
+      {
+        "bytes": 544,
+        "kind": "file",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/hooks/pre-receive.sample",
+        "sha256": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989"
+      },
+      {
+        "bytes": 1492,
+        "kind": "file",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/hooks/prepare-commit-msg.sample",
+        "sha256": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619"
+      },
+      {
+        "bytes": 2783,
+        "kind": "file",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/hooks/push-to-checkout.sample",
+        "sha256": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f"
+      },
+      {
+        "bytes": 2308,
+        "kind": "file",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/hooks/sendemail-validate.sample",
+        "sha256": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92"
+      },
+      {
+        "bytes": 3650,
+        "kind": "file",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/hooks/update.sample",
+        "sha256": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106"
+      },
+      {
+        "kind": "directory",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/info"
+      },
+      {
+        "bytes": 240,
+        "kind": "file",
+        "mode": 420,
+        "path": "repositories/iTorahShortcutsKit-d645172c/info/exclude",
+        "sha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1"
+      },
+      {
+        "kind": "directory",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/objects"
+      },
+      {
+        "kind": "directory",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/objects/info"
+      },
+      {
+        "kind": "directory",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/objects/pack"
+      },
+      {
+        "bytes": 69168,
+        "kind": "file",
+        "mode": 292,
+        "path": "repositories/iTorahShortcutsKit-d645172c/objects/pack/pack-779d07635c746fb8d559a671c41ca6f5e56f0231.idx",
+        "sha256": "63c43f41fab338ea18ccdbc15d0ccf66a905ffe9ad1e1ee4e1a654c1109502e9"
+      },
+      {
+        "bytes": 3497850,
+        "kind": "file",
+        "mode": 292,
+        "path": "repositories/iTorahShortcutsKit-d645172c/objects/pack/pack-779d07635c746fb8d559a671c41ca6f5e56f0231.pack",
+        "sha256": "79514dead04099492bf7061da794c639c24f2546be8c6604d730bff31688c2ea"
+      },
+      {
+        "bytes": 9780,
+        "kind": "file",
+        "mode": 292,
+        "path": "repositories/iTorahShortcutsKit-d645172c/objects/pack/pack-779d07635c746fb8d559a671c41ca6f5e56f0231.rev",
+        "sha256": "9c22f1ac1e8cfd82fad55ba924c9ab7929fa2f1916fff881266cad30862cfda8"
+      },
+      {
+        "bytes": 5962,
+        "kind": "file",
+        "mode": 420,
+        "path": "repositories/iTorahShortcutsKit-d645172c/packed-refs",
+        "sha256": "195f5a13441d9f3bd882fabd1a3cc66e625af9bd467823a994ece022007bb2b0"
+      },
+      {
+        "kind": "directory",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/refs"
+      },
+      {
+        "kind": "directory",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/refs/heads"
+      },
+      {
+        "kind": "directory",
+        "mode": 493,
+        "path": "repositories/iTorahShortcutsKit-d645172c/refs/tags"
+      }
+    ],
+    "extra": [],
+    "changed": [
+      {
+        "path": "checkouts/iTorahShortcutsKit/.git/config",
+        "packet": {
+          "path": "checkouts/iTorahShortcutsKit/.git/config",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 360,
+          "sha256": "22fa49b9b58eebf8f36d8d4c3818b2818a4a6f55642a20508ffeb545aad1934e"
+        },
+        "expected": {
+          "bytes": 418,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/iTorahShortcutsKit/.git/config",
+          "sha256": "c2971ccebcb2266ab5613b699ebc4b8d98217cfd9b9c81df96e3fb5c97990185"
+        }
+      },
+      {
+        "path": "checkouts/iTorahShortcutsKit/.git/index",
+        "packet": {
+          "path": "checkouts/iTorahShortcutsKit/.git/index",
+          "mode": 420,
+          "kind": "file",
+          "bytes": 6888,
+          "sha256": "83c2464858dcf311a309e6827209aea30ba8569d8ae4cd59ff3fe012be440218"
+        },
+        "expected": {
+          "bytes": 6888,
+          "kind": "file",
+          "mode": 420,
+          "path": "checkouts/iTorahShortcutsKit/.git/index",
+          "sha256": "04852f80b8b89aa1f1c09c57f427112e81bfa22ae33de2b72e44bad069643b83"
+        }
+      },
+      {
+        "path": "checkouts/iTorahShortcutsKit/.git/logs/HEAD",
+        "packet": {
+          "path": "checkouts/iTorahShortcutsKit/.git/logs/HEAD",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 251,
+          "sha256": "e343c6248ac1c08135765175226c74882ffbf387832be47cc8ab17c47830e26a"
+        },
+        "expected": {
+          "bytes": 462,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/iTorahShortcutsKit/.git/logs/HEAD",
+          "sha256": "be2382a2d916c6c7010d2e21ed19d85891c7f6acdf2417aa7c5a607cbe8bf2fb"
+        }
+      },
+      {
+        "path": "checkouts/iTorahShortcutsKit/.git/objects/info/alternates",
+        "packet": {
+          "path": "checkouts/iTorahShortcutsKit/.git/objects/info/alternates",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 107,
+          "sha256": "e2516aa39a222b3ab0e0e960c2872d18581472c96958075d4e744a7341721d7e"
+        },
+        "expected": {
+          "bytes": 107,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/iTorahShortcutsKit/.git/objects/info/alternates",
+          "sha256": "d8dea34ba47eaf7be31beb51444e5e3e2513d2ad89fc2f223266867bab1341be"
+        }
+      },
+      {
+        "path": "checkouts/iTorahShortcutsKit/.git/packed-refs",
+        "packet": {
+          "path": "checkouts/iTorahShortcutsKit/.git/packed-refs",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 46,
+          "sha256": "6110899c7adc374885f9552bddfb76fa28a7f7ca3c05fb8b74471a457e1e57c8"
+        },
+        "expected": {
+          "bytes": 4468,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/iTorahShortcutsKit/.git/packed-refs",
+          "sha256": "2e8fd0fb375a9e5e704464ed1b7f20213e8cadf2ab5cc8b93e94e361c44a8ab6"
+        }
+      },
+      {
+        "path": "checkouts/SwiftSoup/.git/config",
+        "packet": {
+          "path": "checkouts/SwiftSoup/.git/config",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 413,
+          "sha256": "1683d7c89e75a63b4462fcf359ba3efae93ebf8273a57c161f38263d84ca997e"
+        },
+        "expected": {
+          "bytes": 413,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/SwiftSoup/.git/config",
+          "sha256": "358cf1b46cb4e87714f4d270a49e2d934483b5b18d35f59abfaf92c5aebcac2c"
+        }
+      },
+      {
+        "path": "checkouts/SwiftSoup/.git/index",
+        "packet": {
+          "path": "checkouts/SwiftSoup/.git/index",
+          "mode": 420,
+          "kind": "file",
+          "bytes": 36654,
+          "sha256": "be7509dd8710e55fe3d10dd65c20aca27a369ec3ede584b7161e45326c93d087"
+        },
+        "expected": {
+          "bytes": 36654,
+          "kind": "file",
+          "mode": 420,
+          "path": "checkouts/SwiftSoup/.git/index",
+          "sha256": "47c09a7fbd98150120e2c68046e53bb59f60286abd5b35b568e114ab4b60bbca"
+        }
+      },
+      {
+        "path": "checkouts/SwiftSoup/.git/logs/HEAD",
+        "packet": {
+          "path": "checkouts/SwiftSoup/.git/logs/HEAD",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 455,
+          "sha256": "96b21fc7fa7db9e09aa5feeffd1e8104a129083257e409f19f6e29deef19b6db"
+        },
+        "expected": {
+          "bytes": 455,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/SwiftSoup/.git/logs/HEAD",
+          "sha256": "ffbb1627297e5cbb8e362ce54f723031a3c5371b8710a933503cc3d25b301bac"
+        }
+      },
+      {
+        "path": "checkouts/SwiftSoup/.git/logs/refs/heads/master",
+        "packet": {
+          "path": "checkouts/SwiftSoup/.git/logs/refs/heads/master",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 242,
+          "sha256": "a6171af79700f38b0b9531080f18f55d2908cf2280c82e50455b4a08673466b3"
+        },
+        "expected": {
+          "bytes": 242,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/SwiftSoup/.git/logs/refs/heads/master",
+          "sha256": "4dfd5d308d840a3c7ff1d6a85249807ecd52e7d21f564a6d1f30d083be603253"
+        }
+      },
+      {
+        "path": "checkouts/SwiftSoup/.git/logs/refs/remotes/origin/HEAD",
+        "packet": {
+          "path": "checkouts/SwiftSoup/.git/logs/refs/remotes/origin/HEAD",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 242,
+          "sha256": "a6171af79700f38b0b9531080f18f55d2908cf2280c82e50455b4a08673466b3"
+        },
+        "expected": {
+          "bytes": 242,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/SwiftSoup/.git/logs/refs/remotes/origin/HEAD",
+          "sha256": "4dfd5d308d840a3c7ff1d6a85249807ecd52e7d21f564a6d1f30d083be603253"
+        }
+      },
+      {
+        "path": "checkouts/SwiftSoup/.git/objects/info/alternates",
+        "packet": {
+          "path": "checkouts/SwiftSoup/.git/objects/info/alternates",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 98,
+          "sha256": "ef24f8d65d367bc12f78f5091c540cda7f331e122b67c748a99910e223ac06bb"
+        },
+        "expected": {
+          "bytes": 98,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/SwiftSoup/.git/objects/info/alternates",
+          "sha256": "921cac4b2bc85ab30ef8ff2947400513ce1a00729ffb4974ca19c2a8e32bf093"
+        }
+      },
+      {
+        "path": "checkouts/elk-swift/.git/config",
+        "packet": {
+          "path": "checkouts/elk-swift/.git/config",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 409,
+          "sha256": "d185cdcb35117d00f6672fc136b717723dd5cc5e41a548c4e461a04a7e58fa8e"
+        },
+        "expected": {
+          "bytes": 409,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/elk-swift/.git/config",
+          "sha256": "9981cde7ce103f261dfa060db9a86c6a01c3cdec649c1c8c63150616124c41fd"
+        }
+      },
+      {
+        "path": "checkouts/elk-swift/.git/index",
+        "packet": {
+          "path": "checkouts/elk-swift/.git/index",
+          "mode": 420,
+          "kind": "file",
+          "bytes": 81802,
+          "sha256": "09b7df8ae873189176cab23ce4d394131f538deb90c2fb74f0d2198afbe3eac7"
+        },
+        "expected": {
+          "bytes": 81802,
+          "kind": "file",
+          "mode": 420,
+          "path": "checkouts/elk-swift/.git/index",
+          "sha256": "d3e2acc4b9d9ada337c350530dd71c4e19e6e921a317270c223784d3e29b2af2"
+        }
+      },
+      {
+        "path": "checkouts/elk-swift/.git/logs/HEAD",
+        "packet": {
+          "path": "checkouts/elk-swift/.git/logs/HEAD",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 453,
+          "sha256": "378c0b6bcd56f01407d5a7d9bdbb64efd911a7762385f788242282aa9ad2b96b"
+        },
+        "expected": {
+          "bytes": 453,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/elk-swift/.git/logs/HEAD",
+          "sha256": "746bee93200b2f16a122aec163c395a4027ad7f212d16496a4d981e7215ff512"
+        }
+      },
+      {
+        "path": "checkouts/elk-swift/.git/logs/refs/heads/main",
+        "packet": {
+          "path": "checkouts/elk-swift/.git/logs/refs/heads/main",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 242,
+          "sha256": "afcb7f1089cd2d539c043909c1b130e7f0c82ed14b23901c98660a1c8cf4da3d"
+        },
+        "expected": {
+          "bytes": 242,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/elk-swift/.git/logs/refs/heads/main",
+          "sha256": "5e3ac4d5a6952134ea68efee98448b8c53b239697dc5f34d4f63628a3df2fdcc"
+        }
+      },
+      {
+        "path": "checkouts/elk-swift/.git/logs/refs/remotes/origin/HEAD",
+        "packet": {
+          "path": "checkouts/elk-swift/.git/logs/refs/remotes/origin/HEAD",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 242,
+          "sha256": "afcb7f1089cd2d539c043909c1b130e7f0c82ed14b23901c98660a1c8cf4da3d"
+        },
+        "expected": {
+          "bytes": 242,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/elk-swift/.git/logs/refs/remotes/origin/HEAD",
+          "sha256": "5e3ac4d5a6952134ea68efee98448b8c53b239697dc5f34d4f63628a3df2fdcc"
+        }
+      },
+      {
+        "path": "checkouts/elk-swift/.git/objects/info/alternates",
+        "packet": {
+          "path": "checkouts/elk-swift/.git/objects/info/alternates",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 98,
+          "sha256": "1bee18d06cef1293149b3163fe87af1824a92c1c599ef69e5b14e35093662c1f"
+        },
+        "expected": {
+          "bytes": 98,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/elk-swift/.git/objects/info/alternates",
+          "sha256": "4a526a8c40a6a0256991aa2decebeb45ba59f20f6e6f8f4b376bd0ded2305551"
+        }
+      },
+      {
+        "path": "checkouts/SwiftMath/.git/config",
+        "packet": {
+          "path": "checkouts/SwiftMath/.git/config",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 409,
+          "sha256": "574bc80c37591dcece2ae4fdf3d8ba92b16f2f5c2d12541545d35db1a2602cf6"
+        },
+        "expected": {
+          "bytes": 409,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/SwiftMath/.git/config",
+          "sha256": "70c041747a7a7474aa74861f3bf07d09f5ae6426615abc56be6244bb90816490"
+        }
+      },
+      {
+        "path": "checkouts/SwiftMath/.git/index",
+        "packet": {
+          "path": "checkouts/SwiftMath/.git/index",
+          "mode": 420,
+          "kind": "file",
+          "bytes": 11402,
+          "sha256": "0e2b180056c9c270f4e850b19c0461f20240c662aef5ec30b5dcc35962636653"
+        },
+        "expected": {
+          "bytes": 11402,
+          "kind": "file",
+          "mode": 420,
+          "path": "checkouts/SwiftMath/.git/index",
+          "sha256": "eb075c3d5c770ed86bf0afeb2dca373d08bacbd5d7f2d43aa72706601dbe71a0"
+        }
+      },
+      {
+        "path": "checkouts/SwiftMath/.git/logs/HEAD",
+        "packet": {
+          "path": "checkouts/SwiftMath/.git/logs/HEAD",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 453,
+          "sha256": "c9188158a215a229c84459b721de10fc63ca0ef75ef652cb34ca337d498fad2b"
+        },
+        "expected": {
+          "bytes": 453,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/SwiftMath/.git/logs/HEAD",
+          "sha256": "6743cad99dd7954c85745f8884ce67cc8d84f6f72c8df64b11d6a2b4655a6464"
+        }
+      },
+      {
+        "path": "checkouts/SwiftMath/.git/logs/refs/heads/main",
+        "packet": {
+          "path": "checkouts/SwiftMath/.git/logs/refs/heads/main",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 242,
+          "sha256": "1dc10e078317f0031b252215de6505a4cfac92058310e8cb34e80a4df36c18ac"
+        },
+        "expected": {
+          "bytes": 242,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/SwiftMath/.git/logs/refs/heads/main",
+          "sha256": "101c1e275725116955946fc6e9657ae117849a72b76c6248bf6a309daf777368"
+        }
+      },
+      {
+        "path": "checkouts/SwiftMath/.git/logs/refs/remotes/origin/HEAD",
+        "packet": {
+          "path": "checkouts/SwiftMath/.git/logs/refs/remotes/origin/HEAD",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 242,
+          "sha256": "1dc10e078317f0031b252215de6505a4cfac92058310e8cb34e80a4df36c18ac"
+        },
+        "expected": {
+          "bytes": 242,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/SwiftMath/.git/logs/refs/remotes/origin/HEAD",
+          "sha256": "101c1e275725116955946fc6e9657ae117849a72b76c6248bf6a309daf777368"
+        }
+      },
+      {
+        "path": "checkouts/SwiftMath/.git/objects/info/alternates",
+        "packet": {
+          "path": "checkouts/SwiftMath/.git/objects/info/alternates",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 98,
+          "sha256": "46e3358edbbcf652d33c90ef17163c88e43a95bdbc56974406cf2db0310593d6"
+        },
+        "expected": {
+          "bytes": 98,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/SwiftMath/.git/objects/info/alternates",
+          "sha256": "8437ce070732ae94bc0f268d31e1f60ee14cdeceb2ce43753e8bf2bcf23c6f74"
+        }
+      },
+      {
+        "path": "checkouts/beautiful-mermaid-swift/.git/config",
+        "packet": {
+          "path": "checkouts/beautiful-mermaid-swift/.git/config",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 423,
+          "sha256": "d14334ae49f2951adaddf4227b72ec7d0b0775fb5287e0a22f60b26b2aa57f51"
+        },
+        "expected": {
+          "bytes": 423,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/beautiful-mermaid-swift/.git/config",
+          "sha256": "9849fc23fb53f11e80a929356f6b69a91cd24ac5dd8363ca5002c638847d51bd"
+        }
+      },
+      {
+        "path": "checkouts/beautiful-mermaid-swift/.git/index",
+        "packet": {
+          "path": "checkouts/beautiful-mermaid-swift/.git/index",
+          "mode": 420,
+          "kind": "file",
+          "bytes": 18881,
+          "sha256": "a46d8c47bc5fa00b50189beab72d33ecc17b790439a9be26e34f2f1b4454565a"
+        },
+        "expected": {
+          "bytes": 18881,
+          "kind": "file",
+          "mode": 420,
+          "path": "checkouts/beautiful-mermaid-swift/.git/index",
+          "sha256": "d62db13f3eefac4a24b3f1add624e4c96c231e7b406235cde979f4ad10448f08"
+        }
+      },
+      {
+        "path": "checkouts/beautiful-mermaid-swift/.git/logs/HEAD",
+        "packet": {
+          "path": "checkouts/beautiful-mermaid-swift/.git/logs/HEAD",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 467,
+          "sha256": "1d6b45b5c4fc35fcec49d51510996b6aef155a1800a0fb6ab81892f98ac1574c"
+        },
+        "expected": {
+          "bytes": 467,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/beautiful-mermaid-swift/.git/logs/HEAD",
+          "sha256": "b6b8634b1e99a75e9ad3c2212064dec3458442a3ce5f6448e2ff9b821a61d412"
+        }
+      },
+      {
+        "path": "checkouts/beautiful-mermaid-swift/.git/logs/refs/heads/main",
+        "packet": {
+          "path": "checkouts/beautiful-mermaid-swift/.git/logs/refs/heads/main",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 256,
+          "sha256": "d5813bfdbe619639718bdd91533e928fdb10f8c08f22818c8e3f403b66cd8b0c"
+        },
+        "expected": {
+          "bytes": 256,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/beautiful-mermaid-swift/.git/logs/refs/heads/main",
+          "sha256": "cb81c1227b90a605b6c9d10ff5bab448e2ec41b1b466988acb66539f77a4185c"
+        }
+      },
+      {
+        "path": "checkouts/beautiful-mermaid-swift/.git/logs/refs/remotes/origin/HEAD",
+        "packet": {
+          "path": "checkouts/beautiful-mermaid-swift/.git/logs/refs/remotes/origin/HEAD",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 256,
+          "sha256": "d5813bfdbe619639718bdd91533e928fdb10f8c08f22818c8e3f403b66cd8b0c"
+        },
+        "expected": {
+          "bytes": 256,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/beautiful-mermaid-swift/.git/logs/refs/remotes/origin/HEAD",
+          "sha256": "cb81c1227b90a605b6c9d10ff5bab448e2ec41b1b466988acb66539f77a4185c"
+        }
+      },
+      {
+        "path": "checkouts/beautiful-mermaid-swift/.git/objects/info/alternates",
+        "packet": {
+          "path": "checkouts/beautiful-mermaid-swift/.git/objects/info/alternates",
+          "mode": 292,
+          "kind": "file",
+          "bytes": 112,
+          "sha256": "5adedb140a944ac3360cb884c343010af60c8406c863ea4c5a96553f398f8a00"
+        },
+        "expected": {
+          "bytes": 112,
+          "kind": "file",
+          "mode": 292,
+          "path": "checkouts/beautiful-mermaid-swift/.git/objects/info/alternates",
+          "sha256": "26727346aa65a3551f196af50461e8a307b771605dfbd67be0c99ed2005f0f1b"
+        }
+      }
+    ]
+  },
+  "original31Unavailable": [
+    {
+      "bytes": 409,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/SwiftMath/.git/config",
+      "sha256": "70c041747a7a7474aa74861f3bf07d09f5ae6426615abc56be6244bb90816490"
+    },
+    {
+      "bytes": 11402,
+      "kind": "file",
+      "mode": 420,
+      "path": "checkouts/SwiftMath/.git/index",
+      "sha256": "eb075c3d5c770ed86bf0afeb2dca373d08bacbd5d7f2d43aa72706601dbe71a0"
+    },
+    {
+      "bytes": 453,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/SwiftMath/.git/logs/HEAD",
+      "sha256": "6743cad99dd7954c85745f8884ce67cc8d84f6f72c8df64b11d6a2b4655a6464"
+    },
+    {
+      "bytes": 242,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/SwiftMath/.git/logs/refs/heads/main",
+      "sha256": "101c1e275725116955946fc6e9657ae117849a72b76c6248bf6a309daf777368"
+    },
+    {
+      "bytes": 242,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/SwiftMath/.git/logs/refs/remotes/origin/HEAD",
+      "sha256": "101c1e275725116955946fc6e9657ae117849a72b76c6248bf6a309daf777368"
+    },
+    {
+      "bytes": 413,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/SwiftSoup/.git/config",
+      "sha256": "358cf1b46cb4e87714f4d270a49e2d934483b5b18d35f59abfaf92c5aebcac2c"
+    },
+    {
+      "bytes": 36654,
+      "kind": "file",
+      "mode": 420,
+      "path": "checkouts/SwiftSoup/.git/index",
+      "sha256": "47c09a7fbd98150120e2c68046e53bb59f60286abd5b35b568e114ab4b60bbca"
+    },
+    {
+      "bytes": 455,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/SwiftSoup/.git/logs/HEAD",
+      "sha256": "ffbb1627297e5cbb8e362ce54f723031a3c5371b8710a933503cc3d25b301bac"
+    },
+    {
+      "bytes": 242,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/SwiftSoup/.git/logs/refs/heads/master",
+      "sha256": "4dfd5d308d840a3c7ff1d6a85249807ecd52e7d21f564a6d1f30d083be603253"
+    },
+    {
+      "bytes": 242,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/SwiftSoup/.git/logs/refs/remotes/origin/HEAD",
+      "sha256": "4dfd5d308d840a3c7ff1d6a85249807ecd52e7d21f564a6d1f30d083be603253"
+    },
+    {
+      "bytes": 423,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/beautiful-mermaid-swift/.git/config",
+      "sha256": "9849fc23fb53f11e80a929356f6b69a91cd24ac5dd8363ca5002c638847d51bd"
+    },
+    {
+      "bytes": 18881,
+      "kind": "file",
+      "mode": 420,
+      "path": "checkouts/beautiful-mermaid-swift/.git/index",
+      "sha256": "d62db13f3eefac4a24b3f1add624e4c96c231e7b406235cde979f4ad10448f08"
+    },
+    {
+      "bytes": 467,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/beautiful-mermaid-swift/.git/logs/HEAD",
+      "sha256": "b6b8634b1e99a75e9ad3c2212064dec3458442a3ce5f6448e2ff9b821a61d412"
+    },
+    {
+      "bytes": 256,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/beautiful-mermaid-swift/.git/logs/refs/heads/main",
+      "sha256": "cb81c1227b90a605b6c9d10ff5bab448e2ec41b1b466988acb66539f77a4185c"
+    },
+    {
+      "bytes": 256,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/beautiful-mermaid-swift/.git/logs/refs/remotes/origin/HEAD",
+      "sha256": "cb81c1227b90a605b6c9d10ff5bab448e2ec41b1b466988acb66539f77a4185c"
+    },
+    {
+      "bytes": 409,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/elk-swift/.git/config",
+      "sha256": "9981cde7ce103f261dfa060db9a86c6a01c3cdec649c1c8c63150616124c41fd"
+    },
+    {
+      "bytes": 81802,
+      "kind": "file",
+      "mode": 420,
+      "path": "checkouts/elk-swift/.git/index",
+      "sha256": "d3e2acc4b9d9ada337c350530dd71c4e19e6e921a317270c223784d3e29b2af2"
+    },
+    {
+      "bytes": 453,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/elk-swift/.git/logs/HEAD",
+      "sha256": "746bee93200b2f16a122aec163c395a4027ad7f212d16496a4d981e7215ff512"
+    },
+    {
+      "bytes": 242,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/elk-swift/.git/logs/refs/heads/main",
+      "sha256": "5e3ac4d5a6952134ea68efee98448b8c53b239697dc5f34d4f63628a3df2fdcc"
+    },
+    {
+      "bytes": 242,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/elk-swift/.git/logs/refs/remotes/origin/HEAD",
+      "sha256": "5e3ac4d5a6952134ea68efee98448b8c53b239697dc5f34d4f63628a3df2fdcc"
+    },
+    {
+      "bytes": 418,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/iTorahShortcutsKit/.git/config",
+      "sha256": "c2971ccebcb2266ab5613b699ebc4b8d98217cfd9b9c81df96e3fb5c97990185"
+    },
+    {
+      "bytes": 6888,
+      "kind": "file",
+      "mode": 420,
+      "path": "checkouts/iTorahShortcutsKit/.git/index",
+      "sha256": "04852f80b8b89aa1f1c09c57f427112e81bfa22ae33de2b72e44bad069643b83"
+    },
+    {
+      "bytes": 462,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/iTorahShortcutsKit/.git/logs/HEAD",
+      "sha256": "be2382a2d916c6c7010d2e21ed19d85891c7f6acdf2417aa7c5a607cbe8bf2fb"
+    },
+    {
+      "bytes": 251,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/iTorahShortcutsKit/.git/logs/refs/heads/main",
+      "sha256": "a647c58039eab0b91b6fddbe8d77da2ce0e4245c6511d00a2354c9394a87866f"
+    },
+    {
+      "bytes": 251,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/iTorahShortcutsKit/.git/logs/refs/remotes/origin/HEAD",
+      "sha256": "a647c58039eab0b91b6fddbe8d77da2ce0e4245c6511d00a2354c9394a87866f"
+    },
+    {
+      "bytes": 4468,
+      "kind": "file",
+      "mode": 292,
+      "path": "checkouts/iTorahShortcutsKit/.git/packed-refs",
+      "sha256": "2e8fd0fb375a9e5e704464ed1b7f20213e8cadf2ab5cc8b93e94e361c44a8ab6"
+    },
+    {
+      "bytes": 301,
+      "kind": "file",
+      "mode": 420,
+      "path": "repositories/iTorahShortcutsKit-d645172c/config",
+      "sha256": "45884b267c0a83b4a82fa312517b320e95149ad863f8270cb2e96729651a38a7"
+    },
+    {
+      "bytes": 69168,
+      "kind": "file",
+      "mode": 292,
+      "path": "repositories/iTorahShortcutsKit-d645172c/objects/pack/pack-779d07635c746fb8d559a671c41ca6f5e56f0231.idx",
+      "sha256": "63c43f41fab338ea18ccdbc15d0ccf66a905ffe9ad1e1ee4e1a654c1109502e9"
+    },
+    {
+      "bytes": 3497850,
+      "kind": "file",
+      "mode": 292,
+      "path": "repositories/iTorahShortcutsKit-d645172c/objects/pack/pack-779d07635c746fb8d559a671c41ca6f5e56f0231.pack",
+      "sha256": "79514dead04099492bf7061da794c639c24f2546be8c6604d730bff31688c2ea"
+    },
+    {
+      "bytes": 9780,
+      "kind": "file",
+      "mode": 292,
+      "path": "repositories/iTorahShortcutsKit-d645172c/objects/pack/pack-779d07635c746fb8d559a671c41ca6f5e56f0231.rev",
+      "sha256": "9c22f1ac1e8cfd82fad55ba924c9ab7929fa2f1916fff881266cad30862cfda8"
+    },
+    {
+      "bytes": 5962,
+      "kind": "file",
+      "mode": 420,
+      "path": "repositories/iTorahShortcutsKit-d645172c/packed-refs",
+      "sha256": "195f5a13441d9f3bd882fabd1a3cc66e625af9bd467823a994ece022007bb2b0"
+    }
+  ],
+  "authority": "Frozen57 and the exact five pin SHAs; same-path non-.git checkout byte/mode/SHA comparison is source evidence. Runtime pinned clean Git and connectivity checks remain required.",
+  "disposition": "Explicit new verified cache artifact. No claim to recreate historical Git configs, indexes, reflogs, refs or d645 object store."
+}
