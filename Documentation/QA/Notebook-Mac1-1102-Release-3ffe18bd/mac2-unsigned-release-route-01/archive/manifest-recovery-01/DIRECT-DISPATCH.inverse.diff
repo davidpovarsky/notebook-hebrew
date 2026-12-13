@@ -1,0 +1,53 @@
+--- a/DIRECT-DISPATCH.js
++++ b/DIRECT-DISPATCH.js
+@@ -23,26 +23,21 @@
+  return x;
+ }
+ 
+-function bindFrozen57ManifestRestore(files,admission) {
+- const PINS={"MATERIALIZE.template.py":"8517cff148a42b953e9d0958caf17dbe71b3befa9849bdca1a097b43531ccc38","PHYSICAL.template.py":"e42c922345d6c7e9834d6ee335e4b16010185c2ef66703a23a4ea6f216587451","DIRECT-SUPERVISOR.template.py":"842a7e6649bb96952a87b80da3f45ec1e6c258f290d509fdf4e9106b9ab9b87d","PLAN.restore.prepared.json":"eb803f5621a7525122c472f45ebccfc89a51b15a9cd3a476c1d36768c61763ec","ADMISSION.restore.example.json":"00a5bb33daf972f4e749a9605cbab28e4b280d55877da739d70fd8df49a94be2"};
+- for(const [n,h] of Object.entries(PINS))if(typeof files[n]!=="string"||hash256(files[n])!==h)throw Error("Exact manifest restoration input required: "+n);
+- const plan=JSON.parse(files["PLAN.restore.prepared.json"]),base=JSON.parse(files["ADMISSION.restore.example.json"]),ad=JSON.parse(JSON.stringify(admission));
+- if(ad.authorized!==true||ad.mode!=="restore-manifest"||ad.rootAuthority!==plan.requiredRootAuthority)throw Error("One distinct Root manifest-restoration authority required");
+- if(Object.keys(ad).sort().join("\0")!==Object.keys(base).sort().join("\0"))throw Error("Exact admission field set required");
+- for(const k of ["schema","mode","owner","sourceSHA"])if(JSON.stringify(ad[k])!==JSON.stringify(base[k]))throw Error("Fixed restoration binding changed "+k);
++function bindFrozen57Diagnostic(files,admission) {
++ const PINS={"MATERIALIZE.template.py":"38d5a8b013be8bfa92a5c9815e693bbd5be98f4bef4fea9fc5de044bc5e8e6fa","PHYSICAL.template.py":"cbd5cb53bb18606ef879836c9a8b57f1cf8b3b0c2b8c89768f0bcadefc4405ac","DIRECT-SUPERVISOR.template.py":"5cbef767843d489d8aca83af8fa636d8188b578246661099517e2295e5646bdd","PLAN.prepared.json":"9f9ccf8da7336d643656cb1b74307ad341a52291160bfbe8531b7afa139d954d","ADMISSION.diagnose.example.json":"db791132b987f57d1ede08fff33b6ac3d70019b5625b874643e632e33327eedf"};
++ for(const [n,h] of Object.entries(PINS))if(typeof files[n]!=="string"||hash256(files[n])!==h)throw Error("Exact materialization input required: "+n);
++ const plan=JSON.parse(files["PLAN.prepared.json"]),base=JSON.parse(files["ADMISSION.diagnose.example.json"]),ad=JSON.parse(JSON.stringify(admission));
++ if(ad.authorized!==true||ad.mode!=="diagnose"||ad.rootAuthority!==plan.rootDiagnosticAuthority||ad.repairDiagnostic!==null||ad.missingPaths!==null)throw Error("Only the one Root diagnose-only authority can bind this dispatcher; repair requires a separate actual disposition");
++ for(const k of Object.keys(ad))if(!(k in base))throw Error("Unexpected admission field "+k);
++ for(const k of ["schema","mode","owner","sourceSHA","repairDiagnostic","missingPaths"])if(JSON.stringify(ad[k])!==JSON.stringify(base[k]))throw Error("Fixed diagnostic binding changed "+k);
+  for(const k of ["sourceReviewReference","MainWindowReference","peerJoinReference"])if(typeof ad[k]!=="string"||!ad[k].trim())throw Error("Missing actual "+k);
+- for(const k of ["createdAtUTC","absoluteDeadlineUTC","MainWindowDeadlineUTC"])if(typeof ad[k]!=="string"||!ad[k].endsWith("+00:00")||!Number.isFinite(Date.parse(ad[k])))throw Error("Explicit actual UTC required");
+- if(Date.parse(ad.absoluteDeadlineUTC)-Date.parse(ad.createdAtUTC)!==120000||Date.parse(ad.absoluteDeadlineUTC)>Date.parse(ad.MainWindowDeadlineUTC))throw Error("Original120-second whole must fit the actual owner window");
+- for(const k of ["peerAdditionalBudgetBytes","peerAdditionalRAMBytes"])if(!Number.isSafeInteger(ad[k])||ad[k]<536870912)throw Error("Original ordinary plus all actual peers and unknowns required");
++ for(const k of ["createdAtUTC","absoluteDeadlineUTC"])if(typeof ad[k]!=="string"||!ad[k].endsWith("+00:00")||!Number.isFinite(Date.parse(ad[k])))throw Error("Explicit actual UTC required");
++ if(Date.parse(ad.absoluteDeadlineUTC)-Date.parse(ad.createdAtUTC)!==120000||Date.parse(ad.absoluteDeadlineUTC)>Date.parse(plan.bounds.maximumDiagnosticDeadlineUTC))throw Error("Original120-second whole inside retained625e deadline");
++ for(const k of ["peerAdditionalBudgetBytes","peerAdditionalRAMBytes"])if(!Number.isSafeInteger(ad[k])||ad[k]<536870912)throw Error("Original ordinary plus actual peers required");
+  if(!Array.isArray(ad.peerScopes))throw Error("Actual peer scopes required");
+  const scope=ad.priorKnownScopeReturn;
+- if(!scope||typeof scope.acceptedByRootReference!=="string"||!scope.acceptedByRootReference.trim()||Object.keys(scope).sort().join("\0")!==Object.keys(base.priorKnownScopeReturn).sort().join("\0"))throw Error("Root-accepted prior recorded-scope return required");
+- for(const k of ["jobID","resultSHA256","physicalSHA256","aggregateSHA256","providerSHA256"])if(scope[k]!==plan.acceptedArchive02Return[k])throw Error("Exact actual Archive02 anchor changed "+k);
+- const u=ad.upload;
+- if(!u||Object.keys(u).sort().join("\0")!==["path","rawReceipt","receiptSHA256"].sort().join("\0")||typeof u.rawReceipt!=="string"||utf8Bytes(u.rawReceipt).length>8192||hash256(u.rawReceipt)!==u.receiptSHA256)throw Error("Exact actual upload receipt required");
+- let receipt;try{receipt=JSON.parse(u.rawReceipt);}catch(e){throw Error("Complete upload JSON required");}
+- if(receipt.ok!==true||receipt.target_path!==u.path||receipt.size!==plan.manifest.bytes||receipt.sha256!==plan.manifest.sha256)throw Error("Actual uploaded bytes/path do not match");
+- if(typeof u.path!=="string"||!u.path.startsWith("/")||u.path.length>1024||u.path.includes("\0")||u.path.split("/").slice(1).some(x=>!x||x==="."||x==="..")||u.path.split("/").at(-1)!==plan.upload.target_path||u.path===plan.stageRoot||u.path.startsWith(plan.stageRoot+"/"))throw Error("Actual unique upload leaf must remain outside the protected candidate");
++ if(!scope||typeof scope.acceptedByRootReference!=="string"||!scope.acceptedByRootReference.trim()||!["resultSHA256","providerSHA256"].every(k=>typeof scope[k]==="string"&&/^[0-9a-f]{64}$/.test(scope[k])))throw Error("Genuine accepted prior known-scope return required");
++ for(const k of ["recordedPIDs","recordedPGIDs"])if(JSON.stringify(scope[k])!==JSON.stringify(base.priorKnownScopeReturn[k]))throw Error("Exact625e scope changed");
+  const canonicalPlan=JSON.stringify(canonical(plan));
+  if(ad.planSHA256!==hash256(canonicalPlan))throw Error("Exact canonical plan hash required");
+  const payload={};
+@@ -54,9 +49,9 @@
+   source=source.replace(needle,name+"=json.loads("+JSON.stringify(JSON.stringify(val))+")");
+  }
+  const h=hash256(source),b64=utf8Base64(source);
+- const bootstrap="import sys;sys.dont_write_bytecode=True\nimport base64,hashlib\nb=base64.b64decode("+JSON.stringify(b64)+",validate=True)\nassert hashlib.sha256(b).hexdigest()=="+JSON.stringify(h)+"\nexec(compile(b,'<Notebook frozen57 manifest restoration direct>','exec'),{'__name__':'__main__','ACTUAL_SOURCE':b})\n";
++ const bootstrap="import sys;sys.dont_write_bytecode=True\nimport base64,hashlib\nb=base64.b64decode("+JSON.stringify(b64)+",validate=True)\nassert hashlib.sha256(b).hexdigest()=="+JSON.stringify(h)+"\nexec(compile(b,'<Notebook frozen57 materialization direct>','exec'),{'__name__':'__main__','ACTUAL_SOURCE':b})\n";
+  const command="sudo -n /usr/bin/python3 -B -c '"+bootstrap.replaceAll("'","'\"'\"'")+"'";
+  const sizes={source:utf8Bytes(source).length,bootstrap:utf8Bytes(bootstrap).length,command:utf8Bytes(command).length};
+  if(Object.values(sizes).some(n=>n>=131072))throw Error("Complete individual argument cap");
+- return {command,executionSource:source,executionSHA256:h,sizes,actualAdmission:ad,canonicalPlanSHA256:hash256(canonicalPlan),provider:{host_id:"host_a7a5c99a2800101b",link_id:"link_6b11909bc164819188351f827bd80d81",background:true,timeout:120},sourceWritesAllowed:false,controlManifestWritesMaximum:1,automaticRetry:false,automaticArchive:false,GCPFilesystemWrites:false};
++ return {command,executionSource:source,executionSHA256:h,sizes,actualAdmission:ad,canonicalPlanSHA256:hash256(canonicalPlan),provider:{host_id:"host_a7a5c99a2800101b",link_id:"link_6b11909bc164819188351f827bd80d81",background:true,timeout:120},sourceWritesAllowed:false,repairAuthorized:false,automaticRetry:false,automaticArchive:false,GCPFilesystemWrites:false};
+ }

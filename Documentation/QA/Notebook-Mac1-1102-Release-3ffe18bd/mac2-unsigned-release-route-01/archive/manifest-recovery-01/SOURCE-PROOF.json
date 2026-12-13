@@ -1,0 +1,184 @@
+{
+  "schema": "NotebookFrozen57ManifestRestorationSourceProof.v1",
+  "sourceOnly": true,
+  "hostCalls": 0,
+  "PythonNativeExecution": false,
+  "baselineCommit": "a67729bf68bcd11c5713918fae115cea757dfdeb",
+  "coreCommit": "348671e9d78953d3f848b105fc67df29ab724226",
+  "coreFiles": [
+    {
+      "name": "MATERIALIZE.template.py",
+      "bytes": 22113,
+      "sha256": "8517cff148a42b953e9d0958caf17dbe71b3befa9849bdca1a097b43531ccc38",
+      "gitBlob": "cd4ca197c7be9ee598a09fc93a80fea582be726a"
+    },
+    {
+      "name": "PHYSICAL.template.py",
+      "bytes": 11283,
+      "sha256": "e42c922345d6c7e9834d6ee335e4b16010185c2ef66703a23a4ea6f216587451",
+      "gitBlob": "007642d06038d65b946e4df4c6b1b682eb452e41"
+    },
+    {
+      "name": "DIRECT-SUPERVISOR.template.py",
+      "bytes": 13014,
+      "sha256": "842a7e6649bb96952a87b80da3f45ec1e6c258f290d509fdf4e9106b9ab9b87d",
+      "gitBlob": "8ed0ce125a2751e64768ae17b955345ca6af87d1"
+    },
+    {
+      "name": "PLAN.restore.prepared.json",
+      "bytes": 5800,
+      "sha256": "eb803f5621a7525122c472f45ebccfc89a51b15a9cd3a476c1d36768c61763ec",
+      "gitBlob": "f4a3ac371eafe2fb248a41881bc2aa8ee368ddf6"
+    },
+    {
+      "name": "ADMISSION.restore.example.json",
+      "bytes": 1012,
+      "sha256": "00a5bb33daf972f4e749a9605cbab28e4b280d55877da739d70fd8df49a94be2",
+      "gitBlob": "f50a1fcef02b75a027612fbdd717fccb63e06933"
+    },
+    {
+      "name": "MATERIALIZE.diff",
+      "bytes": 22449,
+      "sha256": "3334c4bb674a805a5cd4f8616c8953fcf766ab9330893f46f619f0fd26681730",
+      "gitBlob": "05c409f65e2f52c33ee57411081ee03e5b12e826"
+    },
+    {
+      "name": "MATERIALIZE.inverse.diff",
+      "bytes": 22449,
+      "sha256": "230e996fc4abfcc38e08f1b6fc1b606b422f726db823b72a4300ec5848edee7f",
+      "gitBlob": "142c356935927df0ddf06054b40fcfa1fa69661d"
+    },
+    {
+      "name": "PHYSICAL.diff",
+      "bytes": 7674,
+      "sha256": "5949d9bd2312403ed59860cdd18f6765d40057bc6f3ce44a9c6ef8d7bdf20fc2",
+      "gitBlob": "1525bcab0077343a34e705c6a8aab2662bd64b9e"
+    },
+    {
+      "name": "PHYSICAL.inverse.diff",
+      "bytes": 7674,
+      "sha256": "6813b66dfc4fd63072adfcfefea32fa3eeb53ce8e6e78756da8d4d9aa74ef08e",
+      "gitBlob": "ff68728ad5c43621525b5236e0ebf9cf506d05b2"
+    },
+    {
+      "name": "DIRECT-SUPERVISOR.diff",
+      "bytes": 8144,
+      "sha256": "88bbf64c919d18272785ba0aafbe8edffbeee4ed6b82b165a31e639d37bb9611",
+      "gitBlob": "2674b2a5416c8468f96852080abaabd44263c33d"
+    },
+    {
+      "name": "DIRECT-SUPERVISOR.inverse.diff",
+      "bytes": 8144,
+      "sha256": "d7faa410a61a5727687a1c68889168b8cff1d485bdb21282c2753044905d5619",
+      "gitBlob": "743fbe28c5ba965e8403860a1c509e5c9d7fac44"
+    },
+    {
+      "name": "CORE-SCOPE.json",
+      "bytes": 1327,
+      "sha256": "acb163da78ee32e7134d4d9e0cefa68d87ed82e8761268c602a58cef42e33462",
+      "gitBlob": "7949256d17bcfbdf99a422b9b075e744552ad9d9"
+    }
+  ],
+  "originalHelperComparison": [
+    {
+      "part": "worker",
+      "unchanged": [
+        "now",
+        "write",
+        "bounded_timeout",
+        "terminate_owned",
+        "ProcBSDInfo",
+        "process_identity",
+        "emit",
+        "ident",
+        "same",
+        "raw_leaf",
+        "safe_absolute_directory",
+        "alive",
+        "save",
+        "metadata_bytes",
+        "run",
+        "git",
+        "git_controls",
+        "lease_snapshot",
+        "lock_all",
+        "capacity"
+      ],
+      "changed": [
+        "allocation"
+      ],
+      "removed": [
+        "parent_fd",
+        "scan"
+      ],
+      "added": []
+    },
+    {
+      "part": "physical",
+      "unchanged": [
+        "now",
+        "ProcBSDInfo",
+        "process_identity",
+        "left",
+        "read",
+        "lease",
+        "sample"
+      ],
+      "changed": [],
+      "removed": [],
+      "added": [
+        "combined_allocation"
+      ]
+    },
+    {
+      "part": "outer",
+      "unchanged": [
+        "now",
+        "ProcBSDInfo",
+        "process_identity",
+        "compact",
+        "script",
+        "slot",
+        "bootstrap",
+        "stop",
+        "collect",
+        "empty_group"
+      ],
+      "changed": [
+        "save"
+      ],
+      "removed": [],
+      "added": [
+        "combined_allocation"
+      ]
+    }
+  ],
+  "fourFullDiffInversePairsExact": true,
+  "originalFourBinderHelpersExact": true,
+  "staticSerialization": {
+    "falseAdmissionRefuses": true,
+    "sizes": {
+      "source": 65081,
+      "bootstrap": 87096,
+      "command": 87169
+    },
+    "sourceSHA256": "43c8327e03cdb6789a1675d003415226125ef36cef2f30195f7843617477bc5b",
+    "canonicalPlanSHA256": "ef15e364f78cf2687aa56c0f9337da4903cf12c5e852fe5c130860d47bc2bcfc",
+    "notExecuted": true,
+    "actualUpload": null
+  },
+  "uploadRequiresActualReceipt": true,
+  "copyClockStartsAfterActualUpload": true,
+  "wholeSeconds": 120,
+  "workSeconds": 100,
+  "closeSeconds": 20,
+  "ownRAMBytes": 268435456,
+  "combinedUploadTargetMetadataNEWBytes": 16777216,
+  "all710FilesystemScan": false,
+  "productWrites": false,
+  "existingParentsRequired": true,
+  "modeOwnerHistoricalProof": false,
+  "newMetadataExplicitlyAcceptedByRoot": true,
+  "automaticArchive": false,
+  "unknownUploadOutcomeRequiresReconciliationNotReplay": true
+}
