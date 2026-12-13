@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "status": "SOURCE_ONLY_NOT_BUILT",
+  "purpose": "Run the original five ActionOwnership XCTest cases under an actual original SwiftUI NSApplication host.",
+  "productSourceSHA": "9a2a7bf01c66c597f3f6b7e3293199571227973b",
+  "producerSHA": "621ab8ce82f122063c0c879219cfa1b1d93fd229",
+  "packagePath": "Packages/NotebookHanlinMiniApps",
+  "producerRootRelativePath": "original-hanlin",
+  "originalHostSources": [
+    {
+      "path": "Packages/NotebookTorahIntegration/NativeTests/macOS/NotebookTorahNativeHost.swift",
+      "sha256": "3b9efc23b1f8fbc5a47c9d8f825235224235b36ca9da5892dfeb0af30684643f",
+      "bytes": 381
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/NativeTests/macOS/NotebookTorahNativeHost.xcodeproj/project.pbxproj",
+      "sha256": "694478b34219c8ff90714745feed95fa3cb8493079069293a176e362520053f0",
+      "bytes": 11537
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/NativeTests/macOS/NotebookTorahNativeHost.xcodeproj/xcshareddata/xcschemes/NotebookTorahNativeHost.xcscheme",
+      "sha256": "ffd19fdce5e33061af7ad7585ea954cc226242f3add9be0eb9764c1fb126c926",
+      "bytes": 2811
+    }
+  ],
+  "hostSourcePreservedByteExact": true,
+  "productAndTestSourcesModified": false,
+  "newApplicationHostBuildRequired": true,
+  "products817ReusedAsNewHost": false,
+  "testTarget": "NotebookMiniAppsActionNativeTests",
+  "testModule": "NotebookInlineMiniAppsTests",
+  "testClass": "NotebookMiniAppActionOwnershipTests",
+  "expectedTests": 5,
+  "testNames": [
+    "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testDefaultDenialAndExplicitNonconsumingServiceForwardExactIdentity",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testDelayedWindowWitnessAndLateOldMountCannotBorrowAReplacementRoot",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testInFlightServiceRechecksOriginalPrecommitAfterDetachReconfigureUndoOrRevoke",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testLivePermissionAndProviderErrorsAreForwardedWithoutGrantingNativeEdits",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testNativeNoteReplacementAndSynchronousFactoryReconfigurationRemainStale"
+  ],
+  "xcodeOnlyTesting": "NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests",
+  "testSource": {
+    "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookMiniAppActionOwnershipTests.swift",
+    "sha256": "85c8367cb6c18855b7e60d69bd92683682773b11f7e99dc7a35f2634125e8dd5",
+    "bytes": 20556
+  },
+  "linkedTestProducts": [
+    "NotebookInlineMiniApps",
+    "NotebookKit",
+    "HanlinPresentationKit",
+    "NotebookMiniAppsHost",
+    "HanlinRichUI"
+  ],
+  "appProducts": [
+    "NotebookKit"
+  ],
+  "environment": {
+    "NOTEBOOK_HANLIN_BRIDGE_PACKAGE": "<source>/original-hanlin/Packages/HanlinMiniAppsBridge",
+    "NOTEBOOK_HANLIN_PRESENTATION_PACKAGE": "<source>/original-hanlin/Packages/HanlinPresentationSDK"
+  },
+  "forbiddenSDKSelectors": [
+    "NOTEBOOK_HANLIN_SDK_ROOT",
+    "NOTEBOOK_UNIFIED_DOCUMENTS_ROOT",
+    "Vendor/HanlinSDK"
+  ],
+  "seedLock": {
+    "donorRun": 49152274784,
+    "artifact": 16692564102,
+    "member": "receipts/Package.resolved",
+    "sha256": "af310a76bacc76462ec56ce03593c27b9deab00aab35553740f352df337a2bdd",
+    "pinCount": 23,
+    "pinsMustRemainExact": true,
+    "originHashMayOnlyChangeByActualXcodeResolver": true
+  },
+  "runtimeRequirements": [
+    "NSApplication event loop from original SwiftUI App",
+    "original regular activation policy assertion",
+    "original fixture activates and waits for visible active NSWindow",
+    "real TEST_HOST and BUNDLE_LOADER descriptor",
+    "isolated GUI session",
+    "original full 5 case names and assertions",
+    "physical closure includes the launched app, XCTest and all owned build/test descendants"
+  ],
+  "priorEvidence": {
+    "run": 49157810592,
+    "acceptedOtherCases": 20,
+    "failedActionCases": 5,
+    "coordinatorNativeStatus": "NOT_RUN original classification bug retained",
+    "derivedQualificationSHA256": "3fefb247febe6d6e03f95b621687027189bb2eaf73eea8797029c7fcf4b2abf6"
+  },
+  "priorTorahHostResult": "Original 847d31a73696479fda32db93e10becb34721da60 built/signed, but six Torah cases failed active-window readiness. That is not an Action5 runtime acceptance.",
+  "separateScopes": {
+    "acceptedNative15Rerun": false,
+    "acceptedAdapter14Rerun": false,
+    "acceptedSetOrdering2Rerun": false,
+    "acceptedRemaining20Rerun": false,
+    "native59Credit": false,
+    "UIKitMounted14Credit": false
+  },
+  "originalPBXParser": {
+    "path": "/mnt/development/projects/hanlin-sdk9de-app-membership-gilad-3ebed39c/Scripts/CI/IntegrationValidation/project_graph.py",
+    "sha256": "a80e03c068c6b54a2a53cd6ac1b6aaf5489004f2f436c83aaa726e6586ff4310",
+    "dependencySHA256": "969011d17099fada7c7010528579ec8b3a256b8c7bb25fcfd609789e800068a8",
+    "appleAcceptance": "NOT_RUN"
+  },
+  "pbxSubstitutions": [
+    {
+      "before": "NotebookTorahNativeHost",
+      "after": "NotebookMiniAppsActionNativeHost",
+      "count": 13
+    },
+    {
+      "before": "NotebookTorahNativeTests",
+      "after": "NotebookMiniAppsActionNativeTests",
+      "count": 7
+    },
+    {
+      "before": "\"PRODUCT_MODULE_NAME\" = \"NotebookMiniAppsActionNativeTests\";",
+      "after": "\"PRODUCT_MODULE_NAME\" = \"NotebookInlineMiniAppsTests\";",
+      "count": 2
+    },
+    {
+      "before": "com.itorah.notebook.torah-native-host.f19b6fc7",
+      "after": "com.itorah.notebook.miniapps-action-host.9a2a7bf0",
+      "count": 4
+    },
+    {
+      "before": "../../Tests/NotebookTorahIntegrationTests/NotebookWorkspaceTorahOwnershipTests.swift",
+      "after": "../../Tests/NotebookInlineMiniAppsTests/NotebookMiniAppActionOwnershipTests.swift",
+      "count": 1
+    },
+    {
+      "before": "\"productName\" = \"NotebookTorahIntegration\";",
+      "after": "\"productName\" = \"NotebookInlineMiniApps\";",
+      "count": 1
+    },
+    {
+      "before": "\"productName\" = \"TorahInspectorCore\";",
+      "after": "\"productName\" = \"HanlinPresentationKit\";",
+      "count": 1
+    },
+    {
+      "before": "\t\t\"44D5BEE0CD06E73995EC3C31\" = {\n\t\t\t\"isa\" = \"XCRemoteSwiftPackageReference\";\n\t\t\t\"repositoryURL\" = \"https://github.com/davidpovarsky/TorahInspectorKit.git\";\n\t\t\t\"requirement\" = {\n\t\t\t\t\"kind\" = \"revision\";\n\t\t\t\t\"revision\" = \"fc4b0aca347e6ad9f9172231b3f06d0fba184fea\";\n\t\t\t};\n\t\t};",
+      "after": "\t\t\"44D5BEE0CD06E73995EC3C31\" = {\n\t\t\t\"isa\" = \"XCLocalSwiftPackageReference\";\n\t\t\t\"relativePath\" = \"../../../../original-hanlin/Packages/HanlinPresentationSDK\";\n\t\t};",
+      "count": 1
+    },
+    {
+      "before": "\t\t\"138A9DA8C1A9DD333410572E\" = {",
+      "after": "\t\t\"23ED26ED554AACC6FAD0CC29\" = {\n\t\t\t\"isa\" = \"XCSwiftPackageProductDependency\";\n\t\t\t\"package\" = \"1041E8D9E231A22D98A7AFFE\";\n\t\t\t\"productName\" = \"NotebookMiniAppsHost\";\n\t\t};\n\t\t\"EB636149BF163F0BAF02F3ED\" = {\n\t\t\t\"isa\" = \"PBXBuildFile\";\n\t\t\t\"productRef\" = \"23ED26ED554AACC6FAD0CC29\";\n\t\t};\n\t\t\"25FB201710463EBD374CBF28\" = {\n\t\t\t\"isa\" = \"XCSwiftPackageProductDependency\";\n\t\t\t\"package\" = \"44D5BEE0CD06E73995EC3C31\";\n\t\t\t\"productName\" = \"HanlinRichUI\";\n\t\t};\n\t\t\"A152EACD59EE3444FC8AB5B8\" = {\n\t\t\t\"isa\" = \"PBXBuildFile\";\n\t\t\t\"productRef\" = \"25FB201710463EBD374CBF28\";\n\t\t};\n\t\t\"138A9DA8C1A9DD333410572E\" = {",
+      "count": 1
+    },
+    {
+      "before": "\"files\" = (\"28E1E26272F12EE4025068F4\", \"10BD5D063408442C441DAFE5\", \"AE54320CB2BDB6E359BEA7CF\", );",
+      "after": "\"files\" = (\"28E1E26272F12EE4025068F4\", \"10BD5D063408442C441DAFE5\", \"AE54320CB2BDB6E359BEA7CF\", \"EB636149BF163F0BAF02F3ED\", \"A152EACD59EE3444FC8AB5B8\", );",
+      "count": 1
+    },
+    {
+      "before": "\"packageProductDependencies\" = (\"8A129198F1497F004B7D5F25\", \"88C7C6DB99E76F9F310BB304\", \"73A88D34C3BB626F653CB84E\", );",
+      "after": "\"packageProductDependencies\" = (\"8A129198F1497F004B7D5F25\", \"88C7C6DB99E76F9F310BB304\", \"73A88D34C3BB626F653CB84E\", \"23ED26ED554AACC6FAD0CC29\", \"25FB201710463EBD374CBF28\", );",
+      "count": 1
+    }
+  ],
+  "hostFiles": [
+    {
+      "path": "Packages/NotebookHanlinMiniApps/NativeTests/macOS/NotebookMiniAppsActionNativeHost.swift",
+      "bytes": 381,
+      "sha256": "3b9efc23b1f8fbc5a47c9d8f825235224235b36ca9da5892dfeb0af30684643f",
+      "mode": "0644"
+    },
+    {
+      "path": "Packages/NotebookHanlinMiniApps/NativeTests/macOS/NotebookMiniAppsActionNativeHost.xcodeproj/project.pbxproj",
+      "bytes": 12270,
+      "sha256": "130fc337270e4379a3d20a480d71910e51a19eebf830bcbd79774aea5952e078",
+      "mode": "0644"
+    },
+    {
+      "path": "Packages/NotebookHanlinMiniApps/NativeTests/macOS/NotebookMiniAppsActionNativeHost.xcodeproj/xcshareddata/xcschemes/NotebookMiniAppsActionNativeHost.xcscheme",
+      "bytes": 2946,
+      "sha256": "a28c56016d2f80b073e93c1edf902ca29cf05f4f3f3774da897af4719c99448d",
+      "mode": "0644"
+    },
+    {
+      "path": "Packages/NotebookHanlinMiniApps/NativeTests/macOS/NotebookMiniAppsActionNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "bytes": 6230,
+      "sha256": "af310a76bacc76462ec56ce03593c27b9deab00aab35553740f352df337a2bdd",
+      "mode": "0644"
+    }
+  ]
+}

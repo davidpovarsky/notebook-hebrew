@@ -11,3 +11,15 @@ The original SwiftPM attempt executed all 25 selected cases: 20 passed and these
 HOST-BINDING.json records exact source, host, test, products and donor-lock identities. The 23-pin seed is the genuine byte-exact Package.resolved retained from Native2; only the real Xcode resolver may change its root originHash, and every dependency revision, version and location must remain exact. Explicit bridge and presentation package environment paths must select the same original-hanlin root; no unified SDK selector or installed fallback is used.
 
 A new bound host build, descriptor and signature validation, actual focused XCTest execution, and independent app/compiler/test process closure are required. Source parsing is not Apple build or runtime acceptance. The existing Products817 are not labeled as a host-compatible build.
+
+
+## Composer lifetime successor (source only)
+
+The historical Action5 binding is preserved in HOST-BINDING.action5.original.json.
+HOST-BINDING.json now binds the same original AppKit application and test target
+to the unchanged five ActionOwnership tests plus three new original-Workspace
+composer lifetime regressions. The sole PBX change adds their source reference
+and build membership; App source, scheme, SDK, lock23, products, resources,
+TEST_HOST/BUNDLE_LOADER and signing settings remain unchanged.
+Fresh resolve/build/signature/resource/descriptor and Native8 acceptance are
+required. No previous Products or accepted20/15/14/2 result is reused as Native8.

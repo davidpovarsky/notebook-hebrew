@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "status": "SOURCE_ONLY_NOT_BUILT",
-  "purpose": "Run the original five ActionOwnership XCTest cases under an actual original SwiftUI NSApplication host.",
-  "productSourceSHA": "9a2a7bf01c66c597f3f6b7e3293199571227973b",
+  "purpose": "Original AppKit host for unchanged ActionOwnership5 plus three genuine composer lifetime regressions",
+  "productSourceSHA": "7f8476d01685a2b03dd1ef4a2024cb57ce8eb1af",
   "producerSHA": "621ab8ce82f122063c0c879219cfa1b1d93fd229",
   "packagePath": "Packages/NotebookHanlinMiniApps",
   "producerRootRelativePath": "original-hanlin",
@@ -24,26 +24,32 @@
     }
   ],
   "hostSourcePreservedByteExact": true,
-  "productAndTestSourcesModified": false,
+  "productAndTestSourcesModified": true,
   "newApplicationHostBuildRequired": true,
   "products817ReusedAsNewHost": false,
   "testTarget": "NotebookMiniAppsActionNativeTests",
   "testModule": "NotebookInlineMiniAppsTests",
-  "testClass": "NotebookMiniAppActionOwnershipTests",
-  "expectedTests": 5,
+  "expectedTests": 8,
   "testNames": [
     "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testDefaultDenialAndExplicitNonconsumingServiceForwardExactIdentity",
     "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testDelayedWindowWitnessAndLateOldMountCannotBorrowAReplacementRoot",
     "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testInFlightServiceRechecksOriginalPrecommitAfterDetachReconfigureUndoOrRevoke",
     "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testLivePermissionAndProviderErrorsAreForwardedWithoutGrantingNativeEdits",
-    "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testNativeNoteReplacementAndSynchronousFactoryReconfigurationRemainStale"
+    "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testNativeNoteReplacementAndSynchronousFactoryReconfigurationRemainStale",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppComposerLifecycleTests/testRetiredInsertedComposerCannotAcknowledgeAnotherSave",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppComposerLifecycleTests/testReloadingSameNoteRetiresTheInsertedComposersNativeLoad",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppComposerLifecycleTests/testRetirementDuringQueuedNativeFlushPreservesWriteWithoutPresentationAcknowledgement"
   ],
-  "xcodeOnlyTesting": "NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests",
-  "testSource": {
-    "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookMiniAppActionOwnershipTests.swift",
-    "sha256": "85c8367cb6c18855b7e60d69bd92683682773b11f7e99dc7a35f2634125e8dd5",
-    "bytes": 20556
-  },
+  "xcodeOnlyTesting": [
+    "NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testDefaultDenialAndExplicitNonconsumingServiceForwardExactIdentity",
+    "NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testDelayedWindowWitnessAndLateOldMountCannotBorrowAReplacementRoot",
+    "NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testInFlightServiceRechecksOriginalPrecommitAfterDetachReconfigureUndoOrRevoke",
+    "NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testLivePermissionAndProviderErrorsAreForwardedWithoutGrantingNativeEdits",
+    "NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testNativeNoteReplacementAndSynchronousFactoryReconfigurationRemainStale",
+    "NotebookMiniAppsActionNativeTests/NotebookMiniAppComposerLifecycleTests/testRetiredInsertedComposerCannotAcknowledgeAnotherSave",
+    "NotebookMiniAppsActionNativeTests/NotebookMiniAppComposerLifecycleTests/testReloadingSameNoteRetiresTheInsertedComposersNativeLoad",
+    "NotebookMiniAppsActionNativeTests/NotebookMiniAppComposerLifecycleTests/testRetirementDuringQueuedNativeFlushPreservesWriteWithoutPresentationAcknowledgement"
+  ],
   "linkedTestProducts": [
     "NotebookInlineMiniApps",
     "NotebookKit",
@@ -78,7 +84,7 @@
     "original fixture activates and waits for visible active NSWindow",
     "real TEST_HOST and BUNDLE_LOADER descriptor",
     "isolated GUI session",
-    "original full 5 case names and assertions",
+    "original five ActionOwnership assertions plus three new composer lifetime native cases",
     "physical closure includes the launched app, XCTest and all owned build/test descendants"
   ],
   "priorEvidence": {
@@ -169,8 +175,8 @@
     },
     {
       "path": "Packages/NotebookHanlinMiniApps/NativeTests/macOS/NotebookMiniAppsActionNativeHost.xcodeproj/project.pbxproj",
-      "bytes": 12270,
-      "sha256": "130fc337270e4379a3d20a480d71910e51a19eebf830bcbd79774aea5952e078",
+      "bytes": 12680,
+      "sha256": "f1fdd0d6c937186def736709cc5b38896439cbfa6bda1c9c1df12f3a1af0c848",
       "mode": "0644"
     },
     {
@@ -185,5 +191,41 @@
       "sha256": "af310a76bacc76462ec56ce03593c27b9deab00aab35553740f352df337a2bdd",
       "mode": "0644"
     }
-  ]
+  ],
+  "canonicalComposerFixSHA": "2ec85a0f7932b152bed124f60827d18025014912",
+  "previousAppHostSourceSHA": "bd550698e0cb80ffe3c5aeb39471cce46cb95c3d",
+  "testClasses": [
+    "NotebookMiniAppActionOwnershipTests",
+    "NotebookMiniAppComposerLifecycleTests"
+  ],
+  "predecessorBinding": {
+    "path": "Packages/NotebookHanlinMiniApps/NativeTests/macOS/HOST-BINDING.action5.original.json",
+    "bytes": 9410,
+    "sha256": "f238ce94c954e49e2d89a4a9b29de6c81ae79d49a914dec19ed02fd7611189ba",
+    "historicalOnly": true
+  },
+  "testSources": [
+    {
+      "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookMiniAppActionOwnershipTests.swift",
+      "sha256": "85c8367cb6c18855b7e60d69bd92683682773b11f7e99dc7a35f2634125e8dd5",
+      "bytes": 20556
+    },
+    {
+      "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookMiniAppComposerLifecycleTests.swift",
+      "bytes": 14195,
+      "sha256": "0c022ba79f3ff4d1cead10db96d8bc192b26c19a6e43683c5e75da385725a0ff"
+    }
+  ],
+  "composerPBXDelta": {
+    "fileReference": "6A156121BE67022AADC34588",
+    "buildFile": "2905AFAD06342957F29CC1E7",
+    "sourceGroup": "DC92538B766F6BE8EDEB7EF9",
+    "testSourcePhase": "AFAF2989AFC2379DDC9E4A7D",
+    "original42ObjectsUnchangedExceptTwoLists": true,
+    "addedObjects": 2,
+    "sourceHostSchemeFrameworkResourcesAndSignSettingsUnchanged": true,
+    "reverseToOriginalPBXByteExact": true,
+    "originalPBXSHA256": "130fc337270e4379a3d20a480d71910e51a19eebf830bcbd79774aea5952e078",
+    "currentPBXSHA256": "f1fdd0d6c937186def736709cc5b38896439cbfa6bda1c9c1df12f3a1af0c848"
+  }
 }
