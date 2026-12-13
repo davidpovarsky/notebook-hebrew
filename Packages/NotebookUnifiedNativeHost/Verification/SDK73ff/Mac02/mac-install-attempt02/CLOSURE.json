@@ -1,0 +1,68 @@
+{
+  "utc": "2026-12-13T16:01:01.929435+00:00",
+  "status": "CONTROLLER_OBSERVER_TIMEOUT_RETURNED",
+  "originalExit": null,
+  "originalExitNotRecordedByFailedController": true,
+  "observerFailure": "ps -axo full machine listing timed out after5seconds; controller exception path stopped/reaped its own command if still running",
+  "knownPIDs": [
+    49653,
+    49663,
+    49703,
+    49706,
+    49718
+  ],
+  "knownPGIDs": [
+    49653,
+    49663
+  ],
+  "observations": [
+    {
+      "utc": "2026-12-13T16:01:01.433362+00:00",
+      "pidObservation": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": ""
+      },
+      "groupObservations": [
+        {
+          "pgid": 49653,
+          "exit": 1,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "pgid": 49663,
+          "exit": 1,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-13T16:01:01.929409+00:00",
+      "pidObservation": {
+        "exit": 1,
+        "stdout": "",
+        "stderr": ""
+      },
+      "groupObservations": [
+        {
+          "pgid": 49653,
+          "exit": 1,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "pgid": 49663,
+          "exit": 1,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "forecastFutureRAMBytes": 0,
+  "forecastFutureNewBytes": 0,
+  "nativeOrBuild": false,
+  "markerAbsent": true
+}
