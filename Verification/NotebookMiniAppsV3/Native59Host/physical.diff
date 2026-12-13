@@ -1,0 +1,20 @@
+--- predecessor
++++ current
+@@ -8,7 +8,7 @@
+ 
+ ROOT=Path('/Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6')
+ CONTROL=ROOT/'control/run_union10_native_host.py'
+-CONTROLLER_SHA='adc3b84d83d217f245f14aa9e984635636061a73ec849537eb7e638b396ec6d8'
++CONTROLLER_SHA='7337fc607b1d34851d8bb2a9102066dc14d5a680760e95c3a4f71cdac7a058bc'
+ PROTOCOL_SHA='91368bebd071548b9378e1d41d09f9e8222146b9af79e42c51005da37f33c8b8'
+ SOURCE='13dcbbf42c4d30126716c17632b8866a6dc2ccee'
+ 
+@@ -208,7 +208,7 @@
+             assert signatures['productionSigningUnchanged'] is True and len(signatures['records'])==4
+             assert all(r['exitCode']==0 for r in signatures['records'])
+             owner=json.loads((ev/'SIMULATOR-OWNERSHIP.json').read_text())
+-            assert owner['udid']==result['simulator'] and owner['owner']=='agent-12ad56289a0a4cf98defcf62e1a38c4e'
++            assert owner['udid']==result['simulator'] and owner['owner']=='agent-01487939bbb644a78cd91b7d62ec829b'
+             rc,devices=read_command('physical-own-shutdown-device',['/usr/bin/xcrun','simctl','list','devices','--json'])
+             selected=[r for rows in json.loads(devices)['devices'].values() for r in rows if r['udid']==owner['udid']]
+             assert len(selected)==1 and selected[0]['state']=='Shutdown'

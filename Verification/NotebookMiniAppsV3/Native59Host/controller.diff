@@ -1,0 +1,51 @@
+--- predecessor
++++ current
+@@ -13,9 +13,9 @@
+ SRC = ROOT / 'source'
+ SDK = Path('/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK')
+ SDK_OWNER = SDK.parent.parent
+-SDK_LOCK = SDK_OWNER / 'union-profile-13dc-02/source-inputs/HanlinSDK13DC.lock.json'
+-INSTALLER_CONTROLLER_SHA = 'bcf6958e725906cd885f32cd5b32099f500ac387a46cb18c6c25dbe7e83a431e'
+-INSTALLER_CLOSER_SHA = '7b4724a390038b95ab36e8bcad2efd44fdd2864eb1385260b4f46f851b909f05'
++SDK_LOCK = SDK_OWNER / 'union-profile-13dc-v3-01/source-inputs/HanlinSDK13DC.lock.json'
++INSTALLER_CONTROLLER_SHA = '34bd2dc4535855ff7ce321c893866a5ecda224d28bd88abadc6c34a1b01f71f9'
++INSTALLER_CLOSER_SHA = '27119eb998a743721567b9cded62120cc3232889465d6fed0354e718f09fff13'
+ SDK_LOCK_SHA = 'a8d121e6433b11f220aa82d55b3702c72eea4f836cb0041590ce4ad14e74e4be'
+ PROJECT = ROOT / 'native-original59/HanlinReviewedMediaPolicyNativeHost.xcodeproj'
+ LOCK = PROJECT / 'project.xcworkspace/xcshareddata/swiftpm/Package.resolved'
+@@ -312,7 +312,7 @@
+     assert sha(path) == expected_sha
+     assert sha(INPUT / 'EXPECTED-SDK-SOURCE.json') == SDK_MANIFEST_SHA
+     bound = json.loads(Path(path).read_text())
+-    ev = SDK_OWNER / 'union-profile-13dc-02'
++    ev = SDK_OWNER / 'union-profile-13dc-v3-01'
+     assert bound['sourceRevision'] == SOURCE_SHA
+     assert Path(bound['resultPath']) == ev / 'RESULT.json'
+     assert Path(bound['physicalPath']) == ev / 'PHYSICAL-CLOSURE.json'
+@@ -385,7 +385,7 @@
+         fixed[SDK / rel] = expected
+     if ADMISSION and ADMISSION['swiftpmMirrorConfig'] is not None:
+         fixed[Path(ADMISSION['swiftpmMirrorConfig'])] = ADMISSION['swiftpmMirrorSHA256']
+-    protection_path = SDK_OWNER / 'union-profile-13dc-02/SOURCE-PROTECTION.json'
++    protection_path = SDK_OWNER / 'union-profile-13dc-v3-01/SOURCE-PROTECTION.json'
+     fixed[protection_path] = original['protectionSHA256']
+     protection = json.loads(protection_path.read_text())
+     assert protection['sourceRevision'] == SOURCE_SHA
+@@ -559,7 +559,7 @@
+     assert sha(path) == expected_sha
+     value = json.loads(Path(path).read_text())
+     now = time.time()
+-    assert value['phase'] == mode and value['agent'] == 'agent-12ad56289a0a4cf98defcf62e1a38c4e'
++    assert value['phase'] == mode and value['agent'] == 'agent-01487939bbb644a78cd91b7d62ec829b'
+     assert value['createdAtUnix'] <= now <= value['startByUnix'] <= value['createdAtUnix']+120
+     assert value['osRAMGiB'] >= 2.5 and value['osDiskGiB'] >= 2
+     assert value['ownRAMGiB'] >= {'prepare':0.25,'resolve':0.75,'build':4}[mode]
+@@ -641,7 +641,7 @@
+     identifier = phase('create-simulator',['/usr/bin/xcrun','simctl','create',name,device[0]['identifier'],runtime[0]['identifier']],60).strip()
+     assert re.fullmatch(r'[A-F0-9-]{36}',identifier), identifier
+     save('SIMULATOR-OWNERSHIP.json',dict(at=utc(),name=name,udid=identifier,runtime=runtime[0],
+-         creation='own original simctl create; no boot',owner='agent-12ad56289a0a4cf98defcf62e1a38c4e'))
++         creation='own original simctl create; no boot',owner='agent-01487939bbb644a78cd91b7d62ec829b'))
+     common = ['-project',PROJECT,'-scheme',SCHEME,'-configuration','Debug',
+               '-destination','platform=iOS Simulator,id='+identifier,'-skipPackageUpdates',
+               '-disableAutomaticPackageResolution','-onlyUsePackageVersionsFromResolvedFile',
