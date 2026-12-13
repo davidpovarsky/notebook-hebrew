@@ -52,11 +52,12 @@ enum RichStyleRenderer {
         }
     }
 
-    static func paragraph(_ style: RichMarkdownStyle, into target: NSMutableParagraphStyle) {
+    static func paragraph(_ style: RichMarkdownStyle, into target: NSMutableParagraphStyle,
+                          automaticDirection: NSWritingDirection = .natural) {
         switch style.direction {
         case "rtl": target.baseWritingDirection = .rightToLeft
         case "ltr": target.baseWritingDirection = .leftToRight
-        case "auto": target.baseWritingDirection = .natural
+        case "auto": target.baseWritingDirection = automaticDirection
         default: break
         }
         switch style.alignment {
@@ -89,7 +90,10 @@ enum RichStyleRenderer {
     static func applyCellParagraph(in spans: [InlineSpan], to text: NSMutableAttributedString) {
         guard text.length > 0, let style = paragraphStyle(in: spans, fallbackToFirstRun: true) else { return }
         let paragraphStyle = NSMutableParagraphStyle()
-        paragraph(style, into: paragraphStyle)
+        // Resolve automatic alignment from the displayed cell, after its hidden
+        // rich metadata has been removed by the original inline renderer.
+        paragraphStyle.baseWritingDirection = NoteTextDirection.firstStrong(in: text.string)
+        paragraph(style, into: paragraphStyle, automaticDirection: paragraphStyle.baseWritingDirection)
         text.addAttribute(.paragraphStyle, value: paragraphStyle, range: NSRange(location: 0, length: text.length))
     }
 }

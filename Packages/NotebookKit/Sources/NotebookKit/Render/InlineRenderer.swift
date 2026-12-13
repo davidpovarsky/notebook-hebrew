@@ -52,11 +52,11 @@ enum InlineRenderer {
                 break
             }
         }
-        RichStyleRenderer.applyCellParagraph(in: spans, to: result)
         let edits = markers.map { ($0, "") } + signs
         for (range, text) in edits.sorted(by: { $0.0.location > $1.0.location }) where range.upperBound <= result.length {
             result.replaceCharacters(in: range, with: text)
         }
+        RichStyleRenderer.applyCellParagraph(in: spans, to: result)
         return result
     }
 
@@ -118,7 +118,6 @@ enum InlineRenderer {
         for index in 0..<max(0, units.count - 1) where units[index] == 92 && units[index + 1] == 124 && !hidden.contains(index) {
             if index == 0 || units[index - 1] != 92 { hidden.insert(index) }
         }
-        RichStyleRenderer.applyCellParagraph(in: spans, to: result)
         var map = [Int](repeating: 0, count: units.count + 1)
         var shown = 0
         for index in 0...units.count {
@@ -131,6 +130,7 @@ enum InlineRenderer {
         for run in hidden.rangeView.reversed() {
             result.deleteCharacters(in: NSRange(location: run.lowerBound, length: run.count))
         }
+        RichStyleRenderer.applyCellParagraph(in: spans, to: result)
         return (result, map)
     }
 
