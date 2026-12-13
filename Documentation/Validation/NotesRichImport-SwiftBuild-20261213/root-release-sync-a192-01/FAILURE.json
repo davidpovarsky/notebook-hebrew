@@ -1,0 +1,119 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "sudo",
+        "-H",
+        "-n",
+        "-u",
+        "sentinelx",
+        "git",
+        "--no-optional-locks",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "pack.threads=1",
+        "-C",
+        "/mnt/development/projects/notebook-sync-release-3ffe18bd",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "identity": {
+        "birthTicks": 4583945,
+        "pgid": 635282,
+        "pid": 635282
+      },
+      "name": "head-before",
+      "natural": true,
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 41,
+      "stdoutSHA256": "7a30af4c1e891677b07732af3c3742db039e7ad15ce4da8ff06b26f965641592"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-H",
+        "-n",
+        "-u",
+        "sentinelx",
+        "git",
+        "--no-optional-locks",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "pack.threads=1",
+        "-C",
+        "/mnt/development/projects/notebook-sync-release-3ffe18bd",
+        "branch",
+        "--show-current"
+      ],
+      "exit": 0,
+      "identity": {
+        "birthTicks": 4583948,
+        "pgid": 635284,
+        "pid": 635284
+      },
+      "name": "branch",
+      "natural": true,
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 49,
+      "stdoutSHA256": "da0490f1f841ab790efc0231887d40adc87838973f06a2e222aa1a3d957b2be3"
+    },
+    {
+      "argv": [
+        "sudo",
+        "-H",
+        "-n",
+        "-u",
+        "sentinelx",
+        "git",
+        "--no-optional-locks",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "pack.threads=1",
+        "-C",
+        "/mnt/development/projects/notebook-sync-release-3ffe18bd",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "exit": 0,
+      "identity": {
+        "birthTicks": 4583951,
+        "pgid": 635286,
+        "pid": 635286
+      },
+      "name": "clean-before",
+      "natural": true,
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 232,
+      "stdoutSHA256": "14a9c3f0ee3da0a000efacd83945ed4f6771ad2282521d852d441966135cc556"
+    }
+  ],
+  "compiler": false,
+  "duration": 0.559119462966919,
+  "error": "AssertionError: ",
+  "fastForwardReturned": false,
+  "fastForwardStarted": false,
+  "fetches": 0,
+  "outcome": "FAILED_ROOT_RELEASE_SYNC",
+  "tests": false,
+  "traceback": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_3d894c2e78ad4f3ebe170a6ea5f3aa06/notebook_root_release_ff_a192_3ffe18bd.py\", line 88, in <module>\n    a,_,_=run('clean-before',['status','--porcelain=v1','--untracked-files=all']);assert not a\n                                                                                         ^^^^^\nAssertionError\n"
+}
