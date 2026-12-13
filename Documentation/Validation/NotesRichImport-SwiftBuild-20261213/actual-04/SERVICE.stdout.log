@@ -1,0 +1,23 @@
+{"at": "2026-12-13T09:31:57.997285+00:00", "event": "CHILD_ENTRY", "name": "worker-001-source-head", "pgid": 620790, "pid": 620790, "role": "worker"}
+{"at": "2026-12-13T09:31:58.286248+00:00", "event": "CHILD_RETURN", "exit": 0, "name": "worker-001-source-head", "natural": true, "pid": 620790, "role": "worker"}
+{"at": "2026-12-13T09:31:58.368952+00:00", "event": "CHILD_ENTRY", "name": "worker-002-source-clean", "pgid": 620791, "pid": 620791, "role": "worker"}
+{"at": "2026-12-13T09:31:58.517287+00:00", "event": "CHILD_RETURN", "exit": 0, "name": "worker-002-source-clean", "natural": true, "pid": 620791, "role": "worker"}
+{"at": "2026-12-13T09:31:58.675871+00:00", "event": "CHILD_ENTRY", "name": "worker-003-retained-dependency-head", "pgid": 620792, "pid": 620792, "role": "worker"}
+{"at": "2026-12-13T09:31:58.932340+00:00", "event": "CHILD_RETURN", "exit": 0, "name": "worker-003-retained-dependency-head", "natural": true, "pid": 620792, "role": "worker"}
+{"at": "2026-12-13T09:31:59.016392+00:00", "event": "CHILD_ENTRY", "name": "worker-004-retained-dependency-clean", "pgid": 620793, "pid": 620793, "role": "worker"}
+{"at": "2026-12-13T09:31:59.482681+00:00", "event": "CHILD_RETURN", "exit": 0, "name": "worker-004-retained-dependency-clean", "natural": true, "pid": 620793, "role": "worker"}
+{"at": "2026-12-13T09:31:59.718806+00:00", "event": "CHILD_ENTRY", "name": "worker-006-dependency-head", "pgid": 620794, "pid": 620794, "role": "worker"}
+{"at": "2026-12-13T09:32:00.038428+00:00", "event": "CHILD_RETURN", "exit": 0, "name": "worker-006-dependency-head", "natural": true, "pid": 620794, "role": "worker"}
+{"at": "2026-12-13T09:32:00.121694+00:00", "event": "CHILD_ENTRY", "name": "worker-007-dependency-clean", "pgid": 620797, "pid": 620797, "role": "worker"}
+{"at": "2026-12-13T09:32:00.551862+00:00", "event": "CHILD_RETURN", "exit": 0, "name": "worker-007-dependency-clean", "natural": true, "pid": 620797, "role": "worker"}
+{"at": "2026-12-13T09:32:00.769735+00:00", "event": "CHILD_ENTRY", "name": "worker-007a-build-original-runner", "pgid": 620799, "pid": 620799, "role": "worker"}
+{"at": "2026-12-13T09:32:15.318385+00:00", "event": "CHILD_RETURN", "exit": 0, "name": "worker-007a-build-original-runner", "natural": true, "pid": 620799, "role": "worker"}
+{"at": "2026-12-13T09:32:15.543603+00:00", "event": "CHILD_ENTRY", "name": "worker-008-six-original-tests", "pgid": 620955, "pid": 620955, "role": "worker"}
+{"at": "2026-12-13T09:32:16.760125+00:00", "event": "CHILD_RETURN", "exit": 0, "name": "worker-008-six-original-tests", "natural": true, "pid": 620955, "role": "worker"}
+{"at": "2026-12-13T09:32:16.935531+00:00", "event": "CHILD_ENTRY", "name": "worker-009-dependency-head-after", "pgid": 620991, "pid": 620991, "role": "worker"}
+{"at": "2026-12-13T09:32:17.208033+00:00", "event": "CHILD_RETURN", "exit": 0, "name": "worker-009-dependency-head-after", "natural": true, "pid": 620991, "role": "worker"}
+{"at": "2026-12-13T09:32:17.311694+00:00", "event": "CHILD_ENTRY", "name": "worker-010-dependency-clean-after", "pgid": 620992, "pid": 620992, "role": "worker"}
+{"at": "2026-12-13T09:32:17.462199+00:00", "event": "CHILD_RETURN", "exit": 0, "name": "worker-010-dependency-clean-after", "natural": true, "pid": 620992, "role": "worker"}
+{"at": "2026-12-13T09:32:17.544582+00:00", "event": "CHILD_ENTRY", "name": "worker-011-source-clean-after", "pgid": 620994, "pid": 620994, "role": "worker"}
+{"at": "2026-12-13T09:32:17.876671+00:00", "event": "CHILD_RETURN", "exit": 0, "name": "worker-011-source-clean-after", "natural": true, "pid": 620994, "role": "worker"}
+{"at": "2026-12-13T09:32:19.755050+00:00", "error": null, "event": "WORKER_TERMINAL", "outcome": "SIX_ORIGINAL_REGRESSIONS_PASS", "reaping": true}
