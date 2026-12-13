@@ -1,0 +1,181 @@
+{
+  "sourceCommit": "0bb347c802d13cb1ec7ad3545f31a1dd6f75db5c",
+  "startedAt": "2026-12-13T13:17:47.104994+00:00",
+  "commands": [
+    {
+      "name": "BUILD",
+      "argv": [
+        "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "build",
+        "--build-system",
+        "swiftbuild",
+        "--target",
+        "NotesRichImportTests-test-runner",
+        "--package-path",
+        "/mnt/development/projects/evidence/notebook-rich-layout-ilan-3ebed39c-linux01/source/NotesSyncKit",
+        "--scratch-path",
+        "/mnt/development/projects/evidence/notebook-rich-layout-ilan-3ebed39c-linux01/build",
+        "--cache-path",
+        "/mnt/development/projects/evidence/notebook-rich-layout-ilan-3ebed39c-linux01/spm-cache",
+        "--config-path",
+        "/mnt/development/projects/evidence/notebook-rich-layout-ilan-3ebed39c-linux01/config",
+        "--security-path",
+        "/mnt/development/projects/evidence/notebook-rich-layout-ilan-3ebed39c-linux01/security",
+        "--manifest-cache",
+        "local",
+        "--force-resolved-versions",
+        "--skip-update",
+        "--jobs",
+        "2",
+        "--enable-xctest",
+        "--disable-swift-testing"
+      ],
+      "startedAt": "2026-12-13T13:17:49.335680+00:00",
+      "pid": 709663,
+      "returncode": 0,
+      "endedAt": "2026-12-13T13:18:45.274538+00:00"
+    },
+    {
+      "name": "TEST",
+      "argv": [
+        "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--build-system",
+        "swiftbuild",
+        "--skip-build",
+        "--test-product",
+        "NotesRichImportTests",
+        "--package-path",
+        "/mnt/development/projects/evidence/notebook-rich-layout-ilan-3ebed39c-linux01/source/NotesSyncKit",
+        "--scratch-path",
+        "/mnt/development/projects/evidence/notebook-rich-layout-ilan-3ebed39c-linux01/build",
+        "--cache-path",
+        "/mnt/development/projects/evidence/notebook-rich-layout-ilan-3ebed39c-linux01/spm-cache",
+        "--config-path",
+        "/mnt/development/projects/evidence/notebook-rich-layout-ilan-3ebed39c-linux01/config",
+        "--security-path",
+        "/mnt/development/projects/evidence/notebook-rich-layout-ilan-3ebed39c-linux01/security",
+        "--manifest-cache",
+        "local",
+        "--force-resolved-versions",
+        "--skip-update",
+        "--jobs",
+        "2",
+        "--enable-xctest",
+        "--disable-swift-testing",
+        "--filter",
+        "^NotesRichImportTests\\.RichTableLayoutImportTests/testCellGeometryRoundTripsAndRejectsInvalidValues$",
+        "--filter",
+        "^NotesRichImportTests\\.RichTableLayoutImportTests/testMatchedShorthandLonghandAndValignBecomeOneCellMarker$",
+        "--filter",
+        "^NotesRichImportTests\\.RichTableLayoutImportTests/testUnsupportedGeometryRemainsExplicitAndKeepsTheOriginalArchive$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTableTests/testTableLayoutDiagnosticsUseMatchedLonghandsAndKeepEveryCell$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTests/testLayoutLossReportUsesFixedCodesAndRetainsOriginalArchiveAndResource$"
+      ],
+      "startedAt": "2026-12-13T13:18:45.339903+00:00",
+      "pid": 710760,
+      "returncode": 0,
+      "endedAt": "2026-12-13T13:18:46.235398+00:00"
+    }
+  ],
+  "status": "PASS",
+  "testsExecuted": 5,
+  "cgroup": "0::/system.slice/notebook-richlayout-ilan-3ebed39c-linux01.service",
+  "dependencyRevision": "8397a860c6955924b584c50c5265c6aac0970015",
+  "dependencyStatus": "",
+  "testEvents": [
+    [
+      "RichTableLayoutImportTests.testCellGeometryRoundTripsAndRejectsInvalidValues",
+      "started"
+    ],
+    [
+      "RichTableLayoutImportTests.testCellGeometryRoundTripsAndRejectsInvalidValues",
+      "passed"
+    ],
+    [
+      "RichTableLayoutImportTests.testMatchedShorthandLonghandAndValignBecomeOneCellMarker",
+      "started"
+    ],
+    [
+      "RichTableLayoutImportTests.testMatchedShorthandLonghandAndValignBecomeOneCellMarker",
+      "passed"
+    ],
+    [
+      "RichTableLayoutImportTests.testUnsupportedGeometryRemainsExplicitAndKeepsTheOriginalArchive",
+      "started"
+    ],
+    [
+      "RichTableLayoutImportTests.testUnsupportedGeometryRemainsExplicitAndKeepsTheOriginalArchive",
+      "passed"
+    ],
+    [
+      "NotesRichArchiveTests.testLayoutLossReportUsesFixedCodesAndRetainsOriginalArchiveAndResource",
+      "started"
+    ],
+    [
+      "NotesRichArchiveTests.testLayoutLossReportUsesFixedCodesAndRetainsOriginalArchiveAndResource",
+      "passed"
+    ],
+    [
+      "NotesRichArchiveTableTests.testTableLayoutDiagnosticsUseMatchedLonghandsAndKeepEveryCell",
+      "started"
+    ],
+    [
+      "NotesRichArchiveTableTests.testTableLayoutDiagnosticsUseMatchedLonghandsAndKeepEveryCell",
+      "passed"
+    ]
+  ],
+  "testFailures": 0,
+  "sourceUnchanged": true,
+  "runtimeUnchanged": true,
+  "endedAt": "2026-12-13T13:18:48.111173+00:00",
+  "allocatedBytes": 121090048,
+  "artifacts": {
+    "CONTROL.py": {
+      "bytes": 3772,
+      "sha256": "cdf4212efd971e31483dadb0278adee33f4b39f8829cf7984c571396687c70a2"
+    },
+    "DISPATCH.json": {
+      "bytes": 755,
+      "sha256": "dabbb52a9abf3a7fa0b66e9da1f8feca2c67ed04866c40765949cd675340b6b9"
+    },
+    "TEST.stdout.log": {
+      "bytes": 2144,
+      "sha256": "bf96a523e3758e18e561181bf2fb6cf284622ddb0e2ec2f12ee83493ee8bf2ca"
+    },
+    "ADMISSION.json": {
+      "bytes": 591,
+      "sha256": "b7fc06750ac9bb5e48af1dba24309bd1a97b85c5a6ec1ce1728e6ded617be25f"
+    },
+    "BUILD.stdout.log": {
+      "bytes": 1134,
+      "sha256": "3d7df6ca41e83d8fb7f6e6815ff1b64754faefb8a909259b219708253fe968c8"
+    },
+    "DISPATCH-RESULT.json": {
+      "bytes": 455,
+      "sha256": "f615e7837524838617c74f6ff226f244020f82a258a31d08a289969eebffc285"
+    },
+    "BUILD.stderr.log": {
+      "bytes": 581,
+      "sha256": "4e72d049e2b97797f18ea901c5f1bca3975a09c660f4b2ce2c462a7d31339c05"
+    },
+    "BUILD.RESULT.json": {
+      "bytes": 1164,
+      "sha256": "3dd81b90f13c32391046c08ca45106a5a2c920352792470ab082c4658a58af28"
+    },
+    "PLAN.json": {
+      "bytes": 14842,
+      "sha256": "60bcc75958106aa9f57694a13424c0e8991be0d3d3a5ad7ecabb3c985e34d325"
+    },
+    "TEST.stderr.log": {
+      "bytes": 86,
+      "sha256": "0ee832500c29ac51013fa44722972295c4052d5c64d9f6ef016ddf81abe9afaf"
+    },
+    "TEST.RESULT.json": {
+      "bytes": 1851,
+      "sha256": "8d12654eae0860d5f2380e31c8a685d97a986dfbb554d08d0bcc36839a9bead3"
+    }
+  }
+}
