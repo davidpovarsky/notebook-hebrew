@@ -1,0 +1,15 @@
+--- 639398/product_retention.py
++++ remaining25/product_retention.py
+@@ -120,7 +120,11 @@
+             if path.is_file() and path.suffix in {".stdout", ".stderr"}:
+                 shutil.copy2(path, destination / "GUI" / path.name)
+     c = context(root)
+-    shutil.copy2(Path(c["source"]) / "Tools/Validation/component-sets2/manifest.json", destination / "SOURCE-MANIFEST.json")
++    shutil.copy2(Path(c["source"]) / "Tools/Validation/remaining25/manifest.json", destination / "SOURCE-MANIFEST.json")
++    donor = root / "donor"
++    if donor.is_dir():
++        shutil.copytree(donor, destination / "donor", dirs_exist_ok=True)
++    shutil.copy2(Path(c["source"]) / "Tools/Validation/remaining25/DONOR.json", destination / "DONOR-CONTRACT.json")
+     index = [{"path": str(p.relative_to(destination)), "bytes": p.stat().st_size,
+               "sha256": file_sha(p)} for p in sorted(destination.rglob("*")) if p.is_file()]
+     save(root / "delivery", "RECEIPTS-INDEX.json", {"sourceSHA": SOURCE_SHA, "files": index})
