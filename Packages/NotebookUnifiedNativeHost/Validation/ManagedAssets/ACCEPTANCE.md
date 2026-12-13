@@ -68,3 +68,16 @@ Preparation is source-only. Actual Apple entry still requires a coherent
 original installed application graph/catalog, original native artifact check,
 fresh resource admission, an exact built-host descriptor and real raw XCTest
 results. A parse or prepared project does not satisfy those gates.
+
+## Consumer upload successor
+
+The successor exercises `NotebookNativeManagedEditor.attachImportedAsset`,
+which delegates to the unchanged original adapter/uploader inside the original
+workspace slot. Its callback retains the original Codable asset reference under
+the same operation UUID before the final child fence. The PDF callback then
+retires that child. The upload has produced a verified original outcome, while
+the Notebook method must fail with `ownerRevoked`; these are different results.
+The test reads the retained original receipt and does not repeat the upload.
+Fresh children must export the same bytes and preserve those receipt files.
+The earlier source39c0 host receipt remains bound to that earlier export-only
+fixture; it does not qualify this upload successor. All Native gates remain open.
