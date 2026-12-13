@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "sudo",
+    "-H",
+    "-n",
+    "-u",
+    "sentinelx",
+    "git",
+    "--no-optional-locks",
+    "-c",
+    "gc.auto=0",
+    "-c",
+    "maintenance.auto=false",
+    "-c",
+    "core.preloadIndex=false",
+    "-c",
+    "pack.threads=1",
+    "-C",
+    "/mnt/development/projects/notebook-sync-release-3ffe18bd",
+    "rev-parse",
+    "HEAD"
+  ],
+  "exit": 0,
+  "identity": {
+    "birthTicks": 4623635,
+    "pgid": 637991,
+    "pid": 637991
+  },
+  "name": "head-after",
+  "natural": true,
+  "stderrBytes": 0,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutBytes": 41,
+  "stdoutSHA256": "0d9f202537d57c05b6fd21a8a1629afb87355419e1e04ed3bf46ccdc31f40009"
+}

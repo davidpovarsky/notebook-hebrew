@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "sudo",
+    "-H",
+    "-n",
+    "-u",
+    "sentinelx",
+    "git",
+    "--no-optional-locks",
+    "-c",
+    "gc.auto=0",
+    "-c",
+    "maintenance.auto=false",
+    "-c",
+    "core.preloadIndex=false",
+    "-c",
+    "pack.threads=1",
+    "-C",
+    "/mnt/development/projects/notebook-sync-release-3ffe18bd",
+    "diff",
+    "--quiet",
+    "--exit-code",
+    "a192f3b21a0c0d16de1782ae94bfed2171264b3c",
+    "--"
+  ],
+  "exit": 0,
+  "identity": {
+    "birthTicks": 4623646,
+    "pgid": 637997,
+    "pid": 637997
+  },
+  "name": "tracked-worktree-exact-new",
+  "natural": true,
+  "stderrBytes": 0,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutBytes": 0,
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

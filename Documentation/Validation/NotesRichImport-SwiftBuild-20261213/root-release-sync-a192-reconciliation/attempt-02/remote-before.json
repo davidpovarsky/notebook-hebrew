@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "sudo",
+    "-H",
+    "-n",
+    "-u",
+    "sentinelx",
+    "git",
+    "--no-optional-locks",
+    "-c",
+    "gc.auto=0",
+    "-c",
+    "maintenance.auto=false",
+    "-c",
+    "core.preloadIndex=false",
+    "-c",
+    "pack.threads=1",
+    "-C",
+    "/mnt/development/projects/notebook-sync-release-3ffe18bd",
+    "ls-remote",
+    "--heads",
+    "origin",
+    "refs/heads/release/notebook-sync-recovery-20261211-3ffe18bd"
+  ],
+  "exit": 0,
+  "identity": {
+    "birthTicks": 4613898,
+    "pgid": 637019,
+    "pid": 637019
+  },
+  "name": "remote-before",
+  "natural": true,
+  "stderrBytes": 0,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutBytes": 101,
+  "stdoutSHA256": "15aa66fb9250c88e6c6ed549799ea68cfbaa56666f248731311d26d61bb2816c"
+}

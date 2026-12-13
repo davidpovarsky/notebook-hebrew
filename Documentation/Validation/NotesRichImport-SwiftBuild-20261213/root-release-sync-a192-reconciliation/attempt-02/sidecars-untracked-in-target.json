@@ -1,0 +1,39 @@
+{
+  "argv": [
+    "sudo",
+    "-H",
+    "-n",
+    "-u",
+    "sentinelx",
+    "git",
+    "--no-optional-locks",
+    "-c",
+    "gc.auto=0",
+    "-c",
+    "maintenance.auto=false",
+    "-c",
+    "core.preloadIndex=false",
+    "-c",
+    "pack.threads=1",
+    "-C",
+    "/mnt/development/projects/notebook-sync-release-3ffe18bd",
+    "ls-tree",
+    "-r",
+    "a192f3b21a0c0d16de1782ae94bfed2171264b3c",
+    "--",
+    "Tools/Localization/ui-he.json.zst",
+    "Tools/Shortcuts/cherri-webarchive-materialized-20261211/EXPECTED-GRAPH.json.zst"
+  ],
+  "exit": 0,
+  "identity": {
+    "birthTicks": 4614026,
+    "pgid": 637046,
+    "pid": 637046
+  },
+  "name": "sidecars-untracked-in-target",
+  "natural": true,
+  "stderrBytes": 0,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutBytes": 0,
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}
