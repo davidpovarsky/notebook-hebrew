@@ -1,0 +1,44 @@
+{
+  "schema": "NotebookRestore05AfterWriteFailureBoundary.v1",
+  "sourceCommit": "5e11bb188e1244f703f54ce8d6e98a10e90f6090",
+  "workerSHA256": "9ae668a2bce8b3030d9e99ee4a8f41b0cc56891a97c71f1b5cd7f07974bc8aa7",
+  "error": "AssertionError: Archive materialization differs beyond original five alternates",
+  "failureTraceback": [
+    {
+      "file": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-archive-cache-restore-05/archive_cache_copy.py",
+      "function": "<module>",
+      "line": 477
+    }
+  ],
+  "failureTracebackTruncated": false,
+  "statementLine": 477,
+  "statement": "        after=tree_manifest(dest,work_deadline);assert after==expected,\"Archive materialization differs beyond original five alternates\"",
+  "cacheCopyStarted": true,
+  "packageRestoreStarted": true,
+  "packageFilesCreated": 110,
+  "packageDirectoriesCreated": 47,
+  "partialDestinationPreserved": true,
+  "sourceArtifactMoveAttempted": false,
+  "existingCopyIntent": {
+    "bytes": 33395,
+    "sha256": "cc145f18abb3dab6f7a28c7f81ca2b57bb32ce0945110e76952bd06168a66fe9"
+  },
+  "existingPackageBefore": {
+    "bytes": 210,
+    "sha256": "893702edf59a744b2bb9a68a32089f4565300fb6dc3489b026cfc8d158d2c395",
+    "rootExisted": false,
+    "rows": [],
+    "mutationPerformed": false
+  },
+  "expectedAndActualSourceRows": "Computed in original worker memory; not persisted before its line477 assertion.",
+  "laterWritesNotReachedBySourceFlow": [
+    "PACKAGE-AFTER.json at498",
+    "RETAINED-SOURCE-ARTIFACT-AFTER.json at507",
+    "CACHE-FILES.json at517"
+  ],
+  "currentContentEqualityUnknown": true,
+  "noNewInventoryPerformed": true,
+  "noRepeatRestoreOrCleanup": true,
+  "cacheAndPackageQualification": false,
+  "opaqueArtifactBytesPublished": false
+}
