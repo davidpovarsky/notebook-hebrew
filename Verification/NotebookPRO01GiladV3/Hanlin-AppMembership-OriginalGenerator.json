@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-13T20:29:14.627356+00:00",
+  "generator": {
+    "command": [
+      "python3",
+      "Scripts/SDK/update_project.py"
+    ],
+    "rc": 0,
+    "timeout": false,
+    "elapsed": 1.5199014889949467,
+    "pid": 1268523,
+    "stdout": "Original application source ownership: SDK; executable entry point: AI_HLY/AI_HLY.swift\n",
+    "stderr": ""
+  },
+  "check": {
+    "command": [
+      "python3",
+      "Scripts/SDK/update_project.py",
+      "--check"
+    ],
+    "rc": 0,
+    "timeout": false,
+    "elapsed": 1.5699018769955728,
+    "pid": 1268537,
+    "stdout": "Original application source ownership: SDK; executable entry point: AI_HLY/AI_HLY.swift\n",
+    "stderr": ""
+  },
+  "diff": "diff --git a/AI_HLY.xcodeproj/project.pbxproj b/AI_HLY.xcodeproj/project.pbxproj\nindex 9e7c046..464968a 100644\n--- a/AI_HLY.xcodeproj/project.pbxproj\n+++ b/AI_HLY.xcodeproj/project.pbxproj\n@@ -2485,6 +2485,7 @@\n \t\t\t\t\"Downstream/SDK/HanlinAssistantServices.swift\" ,\n \t\t\t\t\"Downstream/SDK/HanlinConversationComposerView.swift\" ,\n \t\t\t\t\"Downstream/SDK/HanlinConversationController.swift\" ,\n+\t\t\t\t\"Downstream/SDK/HanlinConversationLifetime.swift\" ,\n \t\t\t\t\"Downstream/SDK/HanlinConversationMessageSnapshot.swift\" ,\n \t\t\t\t\"Downstream/SDK/HanlinConversationView.swift\" ,\n \t\t\t\t\"Downstream/SDK/HanlinMountedComposerContent.swift\" ,\n",
+  "status": " M AI_HLY.xcodeproj/project.pbxproj\n",
+  "project_sha256": "ecb745110aa0995508ebfa2191357ccb8764bd834b452e42ce2984164b7bc027"
+}
