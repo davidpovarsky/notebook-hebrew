@@ -818,7 +818,8 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
         let key = try XCTUnwrap(view.keyCommands?.first {
             $0.input == input && $0.modifierFlags.isEmpty
         })
-        XCTAssertTrue(UIApplication.shared.sendAction(key.action, to: view, from: key, for: nil))
+        let action = try XCTUnwrap(key.action)
+        XCTAssertTrue(UIApplication.shared.sendAction(action, to: view, from: key, for: nil))
     }
 
     func testUIKitTableArrowsEnterTheVisibleRichCellEdge() async throws {
