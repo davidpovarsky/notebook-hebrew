@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "sourceSHA": "049abbceec00b53026e6985d71d741616ed495a7",
+  "sourceParent": "c08b91f33454feba21dae8d7dafaec9e6b264a6a",
+  "sourceFiles": 449,
+  "sourceBytes": 9039150,
+  "originalUnitDriver": {
+    "commit": "b8b10bafcfd68a5f8003a26c9d2c1fad9fd8cb96",
+    "path": "Documentation/Validation/UIKit-Rich3-20261211/run_uikit3.py",
+    "SHA256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "byteIdentical": true
+  },
+  "controllerBasis": {
+    "freshWindowBinding": "a880b4041a69cca4e91f12994c32d520607b7d83",
+    "originalRetainedProductsRuntime": "94dfa5f35ec0ee27fd3f2a4fe5caebf3a6a0064a",
+    "buildOnlySHA256": "07e27be6e385c54dacfeafc26c153f4ef06350ec3bc4f61cc0df3124a462e010",
+    "nativeWaitAndDeadlinesUnchanged": true
+  },
+  "cohort": [
+    "NotebookEditorSDKNativeTests/FolderAccessTests/testPresentationUsesItsOriginalWindowWhenAnotherWindowIsKey",
+    "NotebookEditorSDKNativeTests/FolderAccessTests/testPresentationRefusesHiddenOriginWithoutSwitchingWindows"
+  ],
+  "originalHostMethodsPreserved": 15,
+  "originalHostFixtureSHA256": "03ed2cfb28e41f89d38251b2f9f396e4a0d5dd38643e15921cf7f1dfe2e29afc",
+  "originalHostFixtureReconstruction": "All15 methods and helpers byte-identical to current frozen source049; no host fixture modification by these controls",
+  "freshBFTRequired": false,
+  "retainedProductsUsed": true,
+  "deadlines": {
+    "resolve": 240,
+    "build": 900,
+    "boot": 60,
+    "bootstatus": 180,
+    "test": 360,
+    "extractEach": 60,
+    "shutdown": 60,
+    "termGrace": 10,
+    "killGrace": 10
+  },
+  "resourceForecast": {
+    "sourceBytes": 9039150,
+    "buildJobs": 1,
+    "workRAMGiB": 2,
+    "additionalTestDiagnosticBytes": 134217728,
+    "separateRAMReserveBytes": 536870912,
+    "sharedMacAllocation": 0
+  },
+  "diagnostic": {
+    "byteIdenticalToB4": true,
+    "noOutputThresholdSeconds": 180,
+    "sampleSeconds": 1,
+    "sampleDeadlineSeconds": 15,
+    "noNativeWaitCallback": true,
+    "failureAffectsAcceptance": false,
+    "priorActualDurationSeconds": 174.3819041669999,
+    "priorTimingLimit": "The declared15s sampler budget was exceeded in the original run; no root cause is claimed. Raw timeout and owned closure remain preserved, with no native signal."
+  },
+  "coverage": [
+    "explicit original window retains presentation while another real UIWindow is key",
+    "hidden explicit origin returns false without presenting in another window"
+  ],
+  "limitations": [
+    "Two real UIWindows within the running original host foreground scene; no physical iPad multi-scene acceptance",
+    "No permission dialog selection, security-scoped bookmark, or release acceptance",
+    "Accepted delegate lifetime2 is preserved and not invoked"
+  ],
+  "separateFrozenCaretSource": "df604230ac3c15e2ffcc1f65206211b4702bd241",
+  "acceptedCohortsNotInvoked": [
+    "UIKitTable3",
+    "FileOpener2",
+    "reloadXCUI3",
+    "serializedUIKit3",
+    "RichTableLayoutMac4",
+    "Kit141",
+    "RichTextDirection3",
+    "FolderAccessDelegate2"
+  ],
+  "sourceReview": "Original source049 and Window2 fresh controllera880 already reviewed; this exact test-only control is submitted for review before trigger.",
+  "nativeStatus": "NOT_RUN",
+  "CIStatus": "NOT_TRIGGERED",
+  "separateFrozenSelectionSource": "df5fdbae15ae625c54a4e2a2c3e42edab298e666",
+  "sourceProductCommit": "049abbceec00b53026e6985d71d741616ed495a7",
+  "nativeRegistrationCommit": "4f4f78264a4e5a831940639667d08613e3c0cb5f",
+  "retainedBuildInputSHA256": "5d157ab6fb9dcca5e5abf3f7ccd257ed82dd6a40bcff371a1635cffab94d7b6f",
+  "donorRun": 49149276702,
+  "donorArtifact": 16692080702,
+  "donorBFTSeconds": 416.010323792,
+  "donorNativeStatus": "NOT_RUN_0_STARTS_TIMEOUT360",
+  "donorPhysicalSHA256": "4df6eea40de80d142a5fa9267cfb3cdd27f4038be2a5522a3a7a723620655247"
+}
