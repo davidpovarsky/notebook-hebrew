@@ -901,6 +901,8 @@ private enum CellSelection {
             storage.setAttributedString(text)
         }
         view.layoutIfNeeded()
+        let size = CGSize(width: width, height: 10_000)
+        if view.textContainer.size != size { view.textContainer.size = size }
         view.layoutManager.ensureLayout(for: view.textContainer)
         guard let first = view.position(from: view.beginningOfDocument, offset: range.location),
               let last = view.position(from: view.beginningOfDocument, offset: range.upperBound),
