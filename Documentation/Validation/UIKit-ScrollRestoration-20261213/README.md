@@ -54,3 +54,14 @@ compilation, UIKit execution or native acceptance. Git diff whitespace checking
 also returned 0. Source peer review and a fresh original Apple build plus the
 three native cases remain required. Existing failures and accepted cohorts are
 unchanged. No application, device, provider, release or TestFlight claim is made.
+
+## Source peer review follow-up
+
+Daniel's source review found no additional product issue. It identified one
+missing fixture check: after the observed pending place expires, the later request
+must have lived for at least its original 0.8 seconds. The native test now records
+and asserts that actual elapsed duration. A delayed first callback cannot satisfy
+the later expiry merely by running after the intermediate sample. No production
+code or existing test body changed in this follow-up. The first parse receipt
+remains intact; PARSE-FIXTURE-02.json records the new fixture's actual syntax check.
+Native acceptance remains pending.
