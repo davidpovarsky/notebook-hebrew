@@ -1,0 +1,27 @@
+{
+  "sourceSHA": "41c47fdaecb66a513794702750836f3eda049fc3",
+  "command": [
+    "/usr/bin/xcodebuild",
+    "test-without-building",
+    "-xctestrun",
+    "/Users/runner/work/_temp/notebook-editor-uikit-attachment2-41c47fdaecb6-49163157775-1/derived/Build/Products/NotebookEditorSDKNativeHost_iphonesimulator27.0-arm64.xctestrun",
+    "-destination",
+    "platform=iOS Simulator,id=DDCC9A4E-C26A-4F2A-8A0C-407FA9498F84",
+    "-destination-timeout",
+    "60",
+    "-parallel-testing-enabled",
+    "NO",
+    "-maximum-concurrent-test-simulator-destinations",
+    "1",
+    "-resultBundlePath",
+    "/Users/runner/work/_temp/notebook-editor-uikit-attachment2-41c47fdaecb6-49163157775-1/uikit-test/Tests.xcresult",
+    "-only-testing:NotebookEditorSDKNativeTests/AttachmentPickerTests/testOverlappingPickersKeepTheirOwnEditorAndCompleteOnce",
+    "-only-testing:NotebookEditorSDKNativeTests/AttachmentPickerTests/testReloadAndCancellationCannotRetargetLateCallbacks"
+  ],
+  "exactInvocations": [
+    "NotebookEditorSDKNativeTests/AttachmentPickerTests/testOverlappingPickersKeepTheirOwnEditorAndCompleteOnce",
+    "NotebookEditorSDKNativeTests/AttachmentPickerTests/testReloadAndCancellationCannotRetargetLateCallbacks"
+  ],
+  "expectedTests": 2,
+  "actualSceneGate": "Two original foreground editor windows and native document pickers with explicit callback delivery; original file-copy bytes, loadCount and terminal completion are checked"
+}

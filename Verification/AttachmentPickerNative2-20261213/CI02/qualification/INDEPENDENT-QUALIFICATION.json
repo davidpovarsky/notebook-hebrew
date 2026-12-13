@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "at": "2026-12-13T21:13:25.231258+00:00",
+  "status": "EXACT_ORIGINAL_NATIVE2_PASS_WITH_PHYSICAL_CLOSURE",
+  "sourceSHA": "41c47fdaecb66a513794702750836f3eda049fc3",
+  "controlSHA": "085b49dd2b8200fcefbdddd0fcbe6bf9b14b2ee5",
+  "runID": 49163157775,
+  "artifactID": 16697201130,
+  "outerArtifactSHA256": "4e1519133f15bccbc69ccb287dfd30025d4f27b6b3fdc9a475cbd73d45bbd79a",
+  "evidenceFiles": 125,
+  "productFiles": 319,
+  "productLogicalBytes": 254086825,
+  "productsArchiveSHA256": "0e7b2a523f65ed0b10cf25a35005b725506e3e1ca9c4582da567a1d1af3ee676",
+  "productsEqualOriginalBFTDonor": true,
+  "BFTInvoked": false,
+  "nativeCases": {
+    "exactCaseCount": 2,
+    "cases": [
+      {
+        "identity": "AttachmentPickerTests/testOverlappingPickersKeepTheirOwnEditorAndCompleteOnce()",
+        "case": "AttachmentPickerTests/testOverlappingPickersKeepTheirOwnEditorAndCompleteOnce",
+        "result": "Passed"
+      },
+      {
+        "identity": "AttachmentPickerTests/testReloadAndCancellationCannotRetargetLateCallbacks()",
+        "case": "AttachmentPickerTests/testReloadAndCancellationCannotRetargetLateCallbacks",
+        "result": "Passed"
+      }
+    ],
+    "startedExactlyOnce": true,
+    "passedExactlyOnce": true,
+    "skipped": 0,
+    "unexpectedCases": [],
+    "testCaseLines": [
+      "Test Case '-[NotebookEditorSDKNativeTests.AttachmentPickerTests testOverlappingPickersKeepTheirOwnEditorAndCompleteOnce]' started.",
+      "Test Case '-[NotebookEditorSDKNativeTests.AttachmentPickerTests testOverlappingPickersKeepTheirOwnEditorAndCompleteOnce]' passed (16.157 seconds).",
+      "2026-12-13 21:06:41.177952+0000 NotebookEditorSDKNativeHost[4673:21100] [hapi]        CHHapticPattern.mm:509   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201chapticpatternlibrary.plist\\342\\200Test Case '-[NotebookEditorSDKNativeTests.AttachmentPickerTests testReloadAndCancellationCannotRetargetLateCallbacks]' started.",
+      "Test Case '-[NotebookEditorSDKNativeTests.AttachmentPickerTests testReloadAndCancellationCannotRetargetLateCallbacks]' passed (9.813 seconds)."
+    ]
+  },
+  "resultSHA256": "fe88789d5a6cbc1434279732cdbffd5f30e5ba7640922e39f09f77363a2706d7",
+  "physicalClosureSHA256": "a62d35653ff3abcc8f95fb7c1d52bad218737eeb40b40b73f07738147fd822e1",
+  "reusedBuildSHA256": "80a2fd290aec4800681cbbdcf1f477ae80f850a96a1f14d9a2e935b89425420d",
+  "rawTestLogSHA256": "d4708578a0f6b612c2bbf244484a53c3b189d1e4bdeea087c8c4d0b523a6fc76",
+  "passLines": [
+    "Test Case '-[NotebookEditorSDKNativeTests.AttachmentPickerTests testOverlappingPickersKeepTheirOwnEditorAndCompleteOnce]' passed (16.157 seconds).",
+    "Test Case '-[NotebookEditorSDKNativeTests.AttachmentPickerTests testReloadAndCancellationCannotRetargetLateCallbacks]' passed (9.813 seconds)."
+  ],
+  "sharedMacAllocation": 0,
+  "sourceBytesMustStillBeJoinedToGit": false,
+  "sourceFilesJoinedToGit": 450,
+  "sourceBytesJoinedToGit": 9054547,
+  "sourceSnapshots": [
+    {
+      "path": "SOURCE-MANIFEST-ATTACHMENT2.json",
+      "sha256": "ffc13965fe9b7bb082232419bd6252513cdeadddb2b062e12c476448354c6814",
+      "files": 450
+    },
+    {
+      "path": "uikit-build/SOURCE-AFTER-RESOLVE.json",
+      "sha256": "b8cad2061ce6d92a8de8a1b3f55f652d4c9b0735dfb4e9579ed50bb575445a91",
+      "files": 450
+    },
+    {
+      "path": "uikit-build/SOURCE-AFTER.json",
+      "sha256": "6f5890d52316e1cebd24bc8f894bcc85b0a336ca20993a1ebce6456b79591366",
+      "files": 450
+    },
+    {
+      "path": "uikit-build/SOURCE-BEFORE.json",
+      "sha256": "5bc111e6e76e2930e850c1aef8b78d57fcd8762cc1d887d5e70c9864937105f3",
+      "files": 450
+    },
+    {
+      "path": "uikit-test/SOURCE-AFTER.json",
+      "sha256": "d7f7e25690ea7c8fcab5033dc4af4f105a3e366e0d7f95c11aabf4f60370e71b",
+      "files": 450
+    },
+    {
+      "path": "uikit-test/SOURCE-BEFORE.json",
+      "sha256": "c09ce345697cbca35197af15bfb20766118ff1ad15cc25d076cfe60e02fc1f0e",
+      "files": 450
+    }
+  ],
+  "sourceManifestSHA256": "c313ff6814269599036a9ed6ac5e174fcb9b78afd779d6460ce78e7f9af1fd4e",
+  "sourceTreeAdditionalConfigPathsOutsideManifest": [
+    "Config/AppGroup-macOS.entitlements",
+    "Config/AppGroup.entitlements",
+    "Config/Extension-macOS.entitlements",
+    "Config/Info.plist",
+    "Config/Notebook-iOS.entitlements",
+    "Config/Notebook-macOS.entitlements",
+    "Config/QuickLook-Info.plist",
+    "Config/QuickLook.xcconfig",
+    "Config/Share-Info.plist",
+    "Config/Share.xcconfig",
+    "Config/Shared.xcconfig",
+    "Config/Thumbnail-Info.plist",
+    "Config/Thumbnail.xcconfig",
+    "Config/Widgets-Info.plist",
+    "Config/Widgets.xcconfig"
+  ]
+}
