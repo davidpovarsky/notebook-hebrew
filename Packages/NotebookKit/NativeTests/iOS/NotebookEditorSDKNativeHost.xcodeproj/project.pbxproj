@@ -48,6 +48,19 @@
 			"children" = ("7640C3398B9A6AF0A0B62881", "78A0F1C6E8932E348EDBDD41", "A1F26879C275222788B88FEC", "1B5F9A7C11E5CD93AC8502C3", "BA68AAFDD423D4A336C29FA2", "139724AB2058A29B8AAE0EED", "02D7EE97125060552C2747CD", "C86566B56735B25E15099399", );
 			"sourceTree" = "<group>";
 		};
+		"97F155C1D3B250CA6B06DAA2" = {
+			"isa" = "XCLocalSwiftPackageReference";
+			"relativePath" = "../../../NotesSyncKit";
+		};
+		"6373ABFEE2647EDDB08D7DB7" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"package" = "97F155C1D3B250CA6B06DAA2";
+			"productName" = "NotesRichImport";
+		};
+		"C1476FA6D0722021AA1ED923" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "6373ABFEE2647EDDB08D7DB7";
+		};
 		"D3833A751B3B9CE747961938" = {
 			"isa" = "XCLocalSwiftPackageReference";
 			"relativePath" = "../..";
@@ -240,7 +253,7 @@
 		"138A9DA8C1A9DD333410572E" = {
 			"isa" = "PBXFrameworksBuildPhase";
 			"buildActionMask" = "2147483647";
-			"files" = ("10BD5D063408442C441DAFE5", );
+			"files" = ("10BD5D063408442C441DAFE5", "C1476FA6D0722021AA1ED923", );
 			"runOnlyForDeploymentPostprocessing" = "0";
 		};
 		"45FAE1561604391FC14C9C3D" = {
@@ -297,7 +310,7 @@
 			"buildRules" = ();
 			"dependencies" = ("197B3348F4BC0835ABFA78E4", );
 			"name" = "NotebookEditorSDKNativeTests";
-			"packageProductDependencies" = ("88C7C6DB99E76F9F310BB304", );
+			"packageProductDependencies" = ("88C7C6DB99E76F9F310BB304", "6373ABFEE2647EDDB08D7DB7", );
 			"productName" = "NotebookEditorSDKNativeTests";
 			"productReference" = "387916457AB18BC722950961";
 			"productType" = "com.apple.product-type.bundle.unit-test";
@@ -339,7 +352,7 @@
 			"hasScannedForEncodings" = "0";
 			"knownRegions" = ("en", "he", "Base", );
 			"mainGroup" = "DC92538B766F6BE8EDEB7EF9";
-			"packageReferences" = ("D3833A751B3B9CE747961938", );
+			"packageReferences" = ("D3833A751B3B9CE747961938", "97F155C1D3B250CA6B06DAA2", );
 			"productRefGroup" = "7640C3398B9A6AF0A0B62881";
 			"projectDirPath" = "";
 			"projectRoot" = "";
