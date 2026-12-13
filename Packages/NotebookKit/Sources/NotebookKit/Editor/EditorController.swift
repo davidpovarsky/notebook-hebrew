@@ -242,7 +242,11 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     var isSettingSelection = false
     var isWaitingForTracking = false
     /// A place restored while the note moves to another screen, kept for when it gets there.
-    var pendingPlace: Place?
+    var pendingPlace: Place? {
+        didSet { pendingPlaceRequest &+= 1 }
+    }
+    /// Each restoration owns its expiry, including another request for the same place.
+    private(set) var pendingPlaceRequest: UInt64 = 0
     enum Focus { case title, text }
     var pendingFocus: Focus?
     var requestedFocus: (Focus, Date)?
@@ -329,6 +333,10 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// `text`, which is still on its way, only the title shows, and nothing can be changed; the text fades in when the
     /// note is loaded again with it.
     public func load(text: String?, folder: URL?, title: String, meta: String, focusTitle: Bool = false, syntax: NoteSyntax = .markdown) {
+        #if os(iOS)
+        // A later inset change belongs to this load, never to the note it replaces.
+        pendingPlace = nil
+        #endif
         endDrawing()
         retireEmbeddedContent()
         self.syntax = syntax

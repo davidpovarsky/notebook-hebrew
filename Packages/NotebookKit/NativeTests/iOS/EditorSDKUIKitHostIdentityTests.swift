@@ -417,6 +417,110 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
         assertForeground(window, session: editor)
     }
 
+    /// A delayed bar/inset adjustment must never reuse the place of a superseded load.
+    func testUIKitNewLoadRetiresPendingScrollRestoration() async throws {
+        let source = (1...140).map { "Original line \($0) שלום" }.joined(separator: "\n")
+        let replacement = (1...140).map { "Replacement line \($0) hello" }.joined(separator: "\n")
+        let store = SDKUIKitStore(source: source)
+        let value = try await session(store)
+        let window = try await mount(SDKUIKitHolder(value))
+        let editor = value.controller
+        let view = editor.textView
+        let originalInsets = view.contentInset
+        defer { view.contentInset = originalInsets }
+        try await until("The original UIKit editor must lay out a genuinely scrollable note") {
+            editor.layoutManager.ensureLayout(for: editor.container)
+            return editor.maxScrollTop > 1000
+        }
+        let place = EditorController.Place(top: 640, selection: NSRange(location: 64, length: 0),
+                                           caretWasPlaced: true)
+        let firstLoad = editor.loadCount
+        for (number, text) in [source, replacement].enumerated() {
+            editor.restore(place)
+            XCTAssertNotNil(editor.pendingPlace)
+            XCTAssertEqual(editor.visibleTop, place.top, accuracy: 0.5)
+            editor.load(text: text, folder: nil, title: "Loaded \(number)", meta: "")
+            XCTAssertNil(editor.pendingPlace, "Even a same-byte native load retires the old restoration")
+            XCTAssertEqual(editor.loadCount, firstLoad + number + 1)
+
+            // Changing the actual UIScrollView inset invokes the original UIKit callback.
+            // The new note starts at its top; an old pending place would instead scroll it to 640.
+            let previousTop = view.adjustedContentInset.top
+            view.contentInset.top += 24
+            window.layoutIfNeeded()
+            XCTAssertGreaterThan(view.adjustedContentInset.top, previousTop)
+            XCTAssertEqual(editor.visibleTop, 0, accuracy: 0.5,
+                           "The new load must stay at its own top after the later inset change")
+            XCTAssertEqual(editor.sourceSelection, NSRange(location: 0, length: 0))
+            XCTAssertFalse(editor.caretWasPlaced)
+            XCTAssertEqual(Data(editor.text.utf8), Data(text.utf8))
+            XCTAssertEqual(store.writes, 0)
+            assertForeground(window, session: value)
+            print("[scroll-restoration-load] case=\(number) load=\(editor.loadCount) visibleTop=\(editor.visibleTop) pending=\(editor.pendingPlace != nil)")
+        }
+    }
+
+    /// The original 0.8-second expiry belongs to one request, not to every later restore.
+    func testUIKitNewerScrollRestorationSurvivesEarlierTimeout() async throws {
+        let source = (1...140).map { "Scroll line \($0) שלום hello" }.joined(separator: "\n")
+        let store = SDKUIKitStore(source: source)
+        let value = try await session(store)
+        let window = try await mount(SDKUIKitHolder(value))
+        let editor = value.controller
+        let view = editor.textView
+        let originalInsets = view.contentInset
+        defer { view.contentInset = originalInsets }
+        try await until("The original UIKit editor must lay out the complete scroll fixture") {
+            editor.layoutManager.ensureLayout(for: editor.container)
+            return editor.maxScrollTop > 1000
+        }
+        let first = EditorController.Place(top: 320, selection: NSRange(location: 16, length: 0))
+        let different = EditorController.Place(top: 720, selection: NSRange(location: 48, length: 0),
+                                               caretWasPlaced: true)
+        let load = editor.loadCount
+        // Repeating the same place is still a new request with its own full lifetime.
+        for (number, second) in [different, first].enumerated() {
+            let firstRequested = ProcessInfo.processInfo.systemUptime
+            editor.restore(first)
+            try await Task.sleep(for: .milliseconds(500))
+            let secondRequested = ProcessInfo.processInfo.systemUptime
+            guard secondRequested - firstRequested < 0.75 else {
+                XCTFail("The actual main-actor scheduling missed the overlapping-request interval")
+                throw SDKUIKitFailure.timeout
+            }
+            editor.restore(second)
+            try await Task.sleep(for: .milliseconds(400))
+            let sampled = ProcessInfo.processInfo.systemUptime
+            print("[scroll-restoration-expiry] case=\(number) firstElapsed=\(sampled - firstRequested) secondElapsed=\(sampled - secondRequested)")
+            guard sampled - firstRequested >= 0.8, sampled - secondRequested < 0.75 else {
+                XCTFail("The actual sample must follow the first expiry and precede the second expiry")
+                throw SDKUIKitFailure.timeout
+            }
+            XCTAssertNotNil(editor.pendingPlace, "The first timer must not retire the later request")
+            XCTAssertEqual(editor.pendingPlace?.top, second.top)
+            XCTAssertEqual(editor.sourceSelection, second.selection)
+
+            // A navigation transition can move the view before its bars settle.
+            // The real inset callback must still restore the later request.
+            editor.setScrollTop(second.top - editor.topInset - 96)
+            XCTAssertEqual(editor.visibleTop, second.top - 96, accuracy: 0.5)
+            let previousTop = view.adjustedContentInset.top
+            view.contentInset.top += 24
+            window.layoutIfNeeded()
+            XCTAssertGreaterThan(view.adjustedContentInset.top, previousTop)
+            XCTAssertEqual(editor.visibleTop, second.top, accuracy: 0.5)
+            XCTAssertEqual(editor.sourceSelection, second.selection)
+            XCTAssertEqual(editor.caretWasPlaced, second.caretWasPlaced)
+            XCTAssertEqual(editor.loadCount, load)
+            XCTAssertEqual(Data(value.source.utf8), Data(source.utf8))
+            XCTAssertEqual(store.writes, 0)
+            assertForeground(window, session: value)
+            try await until("The later request must still expire through the original timer") {
+                editor.pendingPlace == nil
+            }
+        }
+    }
+
     func testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping() async throws {
         let store = SDKUIKitStore(source: String(repeating: "Original line\n", count: 80))
         let editor = try await session(store)

@@ -141,7 +141,11 @@ extension EditorController {
         // The note may be on its way to another screen, whose bars come later and move it: it goes back there
         // once they have.
         pendingPlace = place
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in self?.pendingPlace = nil }
+        let request = pendingPlaceRequest
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in
+            guard let self, self.pendingPlaceRequest == request else { return }
+            self.pendingPlace = nil
+        }
         #endif
     }
 
