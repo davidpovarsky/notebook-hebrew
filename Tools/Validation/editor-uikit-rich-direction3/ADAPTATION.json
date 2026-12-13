@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "sourceSHA": "607492c48cb67b83d7ae26d49236a08130a6f433",
+  "sourceParent": "349852b9f36f71f7d0ea191167fcc4a5b262492b",
+  "sourceFiles": 448,
+  "sourceBytes": 8992271,
+  "originalUnitDriver": {
+    "commit": "b8b10bafcfd68a5f8003a26c9d2c1fad9fd8cb96",
+    "path": "Documentation/Validation/UIKit-Rich3-20261211/run_uikit3.py",
+    "SHA256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "byteIdentical": true
+  },
+  "currentSourceChanges": {
+    "tableRendererAndOriginalTests": "0bb347c802d13cb1ec7ad3545f31a1dd6f75db5c",
+    "FileOpenerAndOriginalTests": "9b7d314061fd1456ae89881a49466d3512019b77",
+    "readOnlyLoadEpoch": "05813172fc81ae35b06569a481a67104862b1174",
+    "nativeHarness": "Original NativeTests target adds a direct PBX reference to the owner original RichTextDirectionTests.swift; retains accepted Table/FileOpener references and the existing local NotesRichImport product",
+    "richTextDirectionAndOriginalTests": "c9092c1bcce8295e1c5dd34eb521d6148414d8cf"
+  },
+  "cohort": [
+    "NotebookEditorSDKNativeTests/RichTextDirectionTests/testAutomaticCellAlignmentUsesVisibleTextInsteadOfRichMetadata",
+    "NotebookEditorSDKNativeTests/RichTextDirectionTests/testExplicitCellDirectionOverridesTheFirstVisibleCharacter",
+    "NotebookEditorSDKNativeTests/RichTextDirectionTests/testImportedAutomaticParagraphKeepsNativeWritingDirection"
+  ],
+  "preservedAcceptedCohortsNotInvoked": [
+    "UIKitTable3",
+    "FileOpener2",
+    "reloadXCUI3",
+    "serializedUIKit3",
+    "RichTableLayoutMac4",
+    "Kit141"
+  ],
+  "CIControllerBasis": "bce4a073ad453c2ff28ece0898688d2981f45d97 actual unit5 PASS with original Darwin wait/closure repair aa21cba743479220dd59c78f5ece1a99dcdf559d",
+  "newBindings": [
+    "448 exact current inputs",
+    "exact3 selectors in RichTextDirectionTests with raw/xcresult agreement",
+    "original NativeHost build scheme and4 signatures",
+    "existing shutdown iPad iOS27 runtime, no new simulator"
+  ],
+  "deadlines": {
+    "resolve": 240,
+    "build": 900,
+    "boot": 60,
+    "bootstatus": 180,
+    "test": 360,
+    "extractEach": 60,
+    "shutdown": 60,
+    "termGrace": 10,
+    "killGrace": 10
+  },
+  "sharedMacAllocation": 0,
+  "CIStatus": "NOT_TRIGGERED",
+  "nativeStatus": "NOT_RUN",
+  "providerPinsUnchanged": true,
+  "peerReview": {
+    "ownerCommit": "c9092c1bcce8295e1c5dd34eb521d6148414d8cf",
+    "adoptedCommit": "349852b9f36f71f7d0ea191167fcc4a5b262492b",
+    "productionBaseBytesMatchC808": true,
+    "sourceReview": "Both InlineRenderer paths remove metadata before automatic direction resolution. MarkdownStyler preserves original resolved paragraph direction. Explicit rtl/ltr still take precedence. Native assertions remain unchanged."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "at": "2026-12-13T15:30:43.864107+00:00",
+  "sourceSHA": "607492c48cb67b83d7ae26d49236a08130a6f433",
+  "scope": "GCP source and synthetic acceptance-control checks only; no Apple compilation/native acceptance",
+  "checks": [
+    {
+      "name": "original_snapshot_448_files_and_owner_original_three_methods",
+      "result": "PASS",
+      "files": 448
+    },
+    {
+      "name": "exact3_original_direction_class_accepted",
+      "result": "PASS"
+    },
+    {
+      "name": "duplicate_tree_case",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "name": "missing_tree_case",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "name": "already_accepted_foreign_class",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "name": "unknown_method",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "name": "duplicate_raw_start",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "name": "nonzero_skip",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "name": "nonzero_failure",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "name": "wrong_summary_total",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "name": "missing_raw_pass",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "name": "foreign_raw_module",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "name": "owner_source_and_native_PBX_direct_reference_exact",
+      "result": "PASS",
+      "objectCount": 59
+    }
+  ],
+  "originalDriverSHA256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+  "controlSHA256": {
+    "build_only.py": "0807b89c81520a978c7d7a289a93c47bfb9aa89ba3ee843047735a68ef5c61ea",
+    "ci_binding.py": "b76dc56d06ce063aba4803b4d1a0d24d6fbad0094c6cd84060a07756304086e7",
+    "ci_support.py": "a542e7685b1ca25da130b8536e0aedba7b9d15b4931b52859b32aab11ea8c39b",
+    "coordinator.py": "217c94513d1dc41eab2aafd8aa179c6cb6dd23cbb1505327e34099bf9bc753fc",
+    "original_uikit.py": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "submit_gui_job.py": "c0401512b09be71fdc7a2be952daf23be40d880592786a2435600819676fc715",
+    "test_only.py": "3358c60dd1f0848e7a8f4ce1fc8d68fe8b4631ad7f892c0d8530c1b4cc66798a",
+    "unit_acceptance.py": "911f2d5087b222b15ab5f6da7a8c5e0d0bc3ad6f5d7819f63946d46b73b6d60c"
+  },
+  "sourceSnapshotSHA256": "b63251867dff654f0e3aca1897014b712da1063cef8e3eb89c0d54e9343a453a"
+}
