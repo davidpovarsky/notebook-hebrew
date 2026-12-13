@@ -1,0 +1,75 @@
+gui/501/com.notebook.qa.1e6.original13dc-prepare-v3-01 = {
+	active count = 0
+	path = /Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6/control/GUI/original13dc-prepare-v3-01.plist
+	type = LaunchAgent
+	state = not running
+
+	program = /opt/homebrew/bin/python3.12
+	arguments = {
+		/opt/homebrew/bin/python3.12
+		-B
+		/Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6/control/run_union10_native_host.py
+		prepare
+		--attempt
+		1
+		--admission
+		/Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6/entry-prepare-v3-01/ADMISSION.json
+		--admission-sha256
+		9c6f416f75bf25eeed2dd63012fa9dc201413d1dfbcd17072f46dc26e9a91bbe
+		--installation-binding
+		/Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6/control/INSTALLATION13DC-ACTUAL-V3.json
+		--installation-binding-sha256
+		944f34ead86869176305caf20ff324b4b1f1531876c0fef78a752cc8715c36a1
+		--gui-label
+		com.notebook.qa.1e6.original13dc-prepare-v3-01
+	}
+
+	stdout path = /Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6/control/GUI/original13dc-prepare-v3-01.stdout
+	stderr path = /Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6/control/GUI/original13dc-prepare-v3-01.stderr
+	inherited environment = {
+		SSH_AUTH_SOCK => /var/run/com.apple.launchd.3qXmiYSkOn/Listeners
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		OSLogRateLimit => 64
+		XPC_SERVICE_NAME => com.notebook.qa.1e6.original13dc-prepare-v3-01
+	}
+
+	domain = gui/501 [100002]
+	asid = 100002
+	minimum runtime = 10
+	exit timeout = 5
+	runs = 1
+	last exit code = 0
+
+	resource coalition = {
+		ID = 43999
+		type = resource
+		state = active
+		active count = 1
+		name = com.notebook.qa.1e6.original13dc-prepare-v3-01
+	}
+
+	jetsam coalition = {
+		ID = 44000
+		type = jetsam
+		state = active
+		active count = 1
+		name = com.notebook.qa.1e6.original13dc-prepare-v3-01
+	}
+
+	spawn type = daemon (3)
+	jetsam priority = 40
+	jetsam memory limit (active) = (unlimited)
+	jetsam memory limit (inactive) = (unlimited)
+	jetsamproperties category = daemon
+	jetsam thread limit = 32
+	cpumon = default
+	sanitizer flags = 0x0
+
+	properties = runatload | inferred program
+}
