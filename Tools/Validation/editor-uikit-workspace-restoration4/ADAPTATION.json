@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "sourceSHA": "da7e7ef2c1d76240a8fb0082cead699d3595707b",
+  "sourceParent": "b922efd91a2bf50784d95cd1d8d0b60086d3ba20",
+  "sourceFiles": 450,
+  "sourceBytes": 9077172,
+  "originalUnitDriver": {
+    "commit": "b8b10bafcfd68a5f8003a26c9d2c1fad9fd8cb96",
+    "path": "Documentation/Validation/UIKit-Rich3-20261211/run_uikit3.py",
+    "SHA256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "byteIdentical": true
+  },
+  "controllerBasis": {
+    "immediateFreshController": "1938fa78247a4e798b2b5b38dfaad3017ace76ae",
+    "freshBuildSHA256": "0807b89c81520a978c7d7a289a93c47bfb9aa89ba3ee843047735a68ef5c61ea",
+    "diagnosticSHA256": "d69412c0b8cd723bc5aaad95e92721cad90330b4d07c218b389d01343be34c4e",
+    "nativeWaitAndDeadlinesUnchanged": true,
+    "qualifierAdaptation": "Same strict raw/xcresult exact-once acceptance; four explicit methods in one original class; full17 prior host methods reconstructed before the prior15/14 historical checks."
+  },
+  "cohort": [
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitWorkspaceBackRestoresOnlyItsCurrentDocument",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitWorkspaceDeferredBackCannotRestoreAnotherDocument",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitWorkspaceDeferredBackCannotRestoreAnotherLoadOfTheSameDocument",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitWorkspaceClosingBeforeDeferredBackRetiresRestorationWithoutAnotherLoad"
+  ],
+  "freshBFTRequired": true,
+  "retainedProductsUsed": false,
+  "deadlines": {
+    "resolve": 240,
+    "build": 900,
+    "boot": 60,
+    "bootstatus": 180,
+    "test": 360,
+    "extractEach": 60,
+    "shutdown": 60,
+    "termGrace": 10,
+    "killGrace": 10
+  },
+  "resourceForecast": {
+    "sourceBytes": 9077172,
+    "buildJobs": 1,
+    "workRAMGiB": 2,
+    "additionalTestDiagnosticBytes": 134217728,
+    "separateRAMReserveBytes": 536870912,
+    "sharedMacAllocation": 0
+  },
+  "diagnostic": {
+    "byteIdenticalToB4": true,
+    "noOutputThresholdSeconds": 180,
+    "sampleSeconds": 1,
+    "sampleDeadlineSeconds": 15,
+    "noNativeWaitCallback": true,
+    "failureAffectsAcceptance": false,
+    "knownObservedBudgetLimitation": "Prior sampler phases exceeded the declared15s despite separate termination/reap; actual durations and empty results remain recorded. This adaptation does not revise the original diagnostic or native360s."
+  },
+  "sourceReview": "Product eleven UIKit lines source-reviewed by parent and Daniel. Priorb922 fixture required meta and visibleTop correction; currentda7e preserves all original tolerances. Apple/Native NOT_RUN.",
+  "coverage": [
+    "Valid deferred Back restores its own original note",
+    "Another document retires the original queued Back",
+    "Another public load retires Back even while NoteDocument identity is unchanged",
+    "Close retires Back without increasing loadCount"
+  ],
+  "limitations": [
+    "No full navigation/Sidebar/physical device acceptance",
+    "Shared Mac allocation remains0; only actual native execution can accept this source"
+  ],
+  "acceptedCohortsNotInvoked": [
+    "NativeCaret9",
+    "AttachmentPicker2",
+    "reloadXCUI3",
+    "serializedUIKit3",
+    "FileOpener2",
+    "FolderAccessDelegate2",
+    "FolderWindow2",
+    "RichTableLayoutMac4",
+    "Kit141"
+  ],
+  "nativeStatus": "NOT_RUN",
+  "CIStatus": "NOT_TRIGGERED",
+  "guiBindings": {
+    "labelPrefix": "com.notebook.qa.editor-uikit-workspace-restoration4.",
+    "programDirectory": "Tools/Validation/editor-uikit-workspace-restoration4",
+    "submitSHA256": "24d489083861055a25e6866cf4a046e57b7614a36cba341af4438da7a7703e0c",
+    "labelMatchesCoordinator": true,
+    "bothProgramFilesPresentAndInSparseCheckout": true
+  },
+  "runtimeHashes": {
+    "ci_binding.py": "4d9b3abce66bf5efb7ba58640ac22121fc261d6f8f11f2e69e7e4f8139b949de",
+    "test_only.py": "2dfa65798684f6bf668de61c6d342020204bfbc5c7f39801d44a6a55a72349f9",
+    "original_uikit.py": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "coordinator.py": "c50e5235b8c7e65d20ced0493acee403bf78a1faa95c3d3279f55b4100abb30d",
+    "startup_diagnostic.py": "d69412c0b8cd723bc5aaad95e92721cad90330b4d07c218b389d01343be34c4e",
+    "submit_gui_job.py": "24d489083861055a25e6866cf4a046e57b7614a36cba341af4438da7a7703e0c",
+    "build_only.py": "0807b89c81520a978c7d7a289a93c47bfb9aa89ba3ee843047735a68ef5c61ea",
+    "ci_support.py": "8ff0fdb634907bd41c5f46106309767d6d4e1468449073c4d3d753418d7c1504",
+    "unit_acceptance.py": "29434b5b484244cec1d4de946349b55a571545279bbd367adff5d27ac33d9d70"
+  },
+  "separateFrozenScroll3": {
+    "sourceSHA": "b533771df231b81d624708a005833854b558101c",
+    "controlSHA": "1938fa78247a4e798b2b5b38dfaad3017ace76ae",
+    "runID": 49167631516,
+    "selectedHere": false
+  }
+}
