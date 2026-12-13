@@ -1,0 +1,163 @@
+{
+  "schema": "NotebookP69ActualTiming.v1",
+  "ownerWindow": {
+    "reference": "msg-8f5ef4899436448fbb0a027bdcdacf8a",
+    "rootAuthority": "ROOT-MAC1-D735-IMPORT03-WINDOW02-3ffe18bd",
+    "receiptUTC": "2026-12-13T02:20:56.035Z",
+    "earliestUTC": "2026-12-13T02:22:56.035Z",
+    "latestStartUTC": "2026-12-13T02:27:08.000Z",
+    "wholeEndUTC": "2026-12-13T02:28:08.000Z",
+    "admissionMinted": false,
+    "dispatchAttempted": false
+  },
+  "admission": {
+    "schema": "NotebookP69ImportAdmission.v1",
+    "rootAllocationConfirmed": true,
+    "rootAdmissionReference": "ROOT-MAC1-D735-IMPORT03-WINDOW02-3ffe18bd",
+    "sourceReviewReference": "Native final d73528bd SOURCE_GO: 25 checks; Root accepted exact unchanged source",
+    "peerJoinReference": "Main msg-8f5ef4899436448fbb0a027bdcdacf8a; Root WINDOW02 decision; receipt 2026-12-13T02:20:56.035Z; earliest 2026-12-13T02:22:56.035Z; start<=02:27:08Z/end<=02:28:08Z",
+    "owner": "/root/apple_notes_sync",
+    "phase": "p69-carrier-import-02",
+    "exclusiveNativeGUI": true,
+    "directProvider": true,
+    "GCPWrites": false,
+    "automaticRetry": false,
+    "automaticSuccessor": false,
+    "maximumOpen": 1,
+    "maximumAddShortcut": 1,
+    "maximumWorkflowRun": 0,
+    "NotesCalls": 0,
+    "NotebookActions": 0,
+    "maximumCopy": 0,
+    "maximumView": 0,
+    "planSHA256": "3d180d758c1a740c8a4b8e079c969ef975d0c8521c25cb457badec1eb7b317a2",
+    "signedSHA256": "c1435752259ccf2f7e5c55601ef8a75d0c0a70d99e4e5af6ddc601226df20003",
+    "name": "Notebook QA 283615b0 F-RICH WebArchive bytes v1",
+    "actionCount": 41,
+    "callerContract": {
+      "provider": "Authorized direct Mac1 root Python provider; original no-H Aqua501 child calls",
+      "prefix": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-n",
+        "-u",
+        "m1"
+      ],
+      "rootPythonPath": "/usr/bin/python3",
+      "userUID": 501,
+      "userName": "m1",
+      "bootstrap": "Aqua",
+      "homeOverride": false,
+      "AXTrust": "AXIsProcessTrusted() only, no prompt",
+      "operatorUID": 0
+    },
+    "peerScopes": [
+      {
+        "owner": "ordinary",
+        "status": "ORIGINAL_ALLOWANCE",
+        "futureRAMBytes": 536870912,
+        "futureNewDiskBytes": 536870912
+      },
+      {
+        "owner": "Core dependency setup",
+        "status": "CONSERVATIVE_POTENTIAL_OVERLAP",
+        "futureRAMBytes": 268435456,
+        "futureNewDiskBytes": 134217728,
+        "wholeSeconds": 180,
+        "reference": "Root WINDOW02 current owner coordination"
+      },
+      {
+        "owner": "Main SDK07",
+        "status": "ACTUAL_RETURNED",
+        "reference": "016337a9cc24ab6c9ce5843e073e5a6aca82fed9762dd9055ebddd33abbe755c/215098B;71PID68PG/ownedSimShutdown/lock;future6RAM4NEW returned"
+      },
+      {
+        "owner": "Main Host02",
+        "status": "ACTUAL_RETURNED",
+        "reference": "e82c5be3/10099;Root WINDOW02"
+      },
+      {
+        "owner": "P2 Mac2",
+        "status": "ACTUAL_RETURNED",
+        "reference": "Root accepted fe4/49b recorded return; no concurrent P2 phase"
+      }
+    ],
+    "peerFutureNewDiskBytes": 671088640,
+    "peerFutureRAMBytes": 805306368,
+    "createdAtUTC": "2026-12-13T02:23:04.506+00:00",
+    "startByUTC": "2026-12-13T02:23:14.506+00:00",
+    "operationDeadlineUTC": "2026-12-13T02:23:44.506+00:00",
+    "absoluteDeadlineUTC": "2026-12-13T02:24:04.506+00:00"
+  },
+  "dispatchRequestedAtUTC": "2026-12-13T02:23:04.941+00:00",
+  "dispatchReturnedAtUTC": "2026-12-13T02:23:06.859+00:00",
+  "providerStartedAtUTC": "2026-12-13T02:23:06.729966+00:00",
+  "providerFinishedAtUTC": "2026-12-13T02:23:12.280184+00:00",
+  "bootstrapEvents": [
+    {
+      "phase": "P69_PRELOAD_PYTHON_ENTRY",
+      "wallTimeNS": "1797128586840231000",
+      "monotonicTimeNS": "16707916",
+      "admissionQualified": false
+    },
+    {
+      "admissionQualified": false,
+      "monotonicTimeNS": "46475458",
+      "phase": "P69_PRELOAD_READ_BEGIN",
+      "wallTimeNS": "1797128586870001000"
+    },
+    {
+      "admissionQualified": false,
+      "monotonicTimeNS": "47686791",
+      "phase": "P69_PRELOAD_READ_RETURN",
+      "wallTimeNS": "1797128586871213000"
+    }
+  ],
+  "sourceBound": {
+    "actualSourceSHA256": "21e85e398ac7b6ee6ffa96674d1b588c89b713f4d4468ab43fc247988be91e17",
+    "atUTC": "2026-12-13T02:23:06.871460+00:00",
+    "payloadFileChanged": false,
+    "phase": "P69_PRELOADED_SOURCE_BOUND",
+    "preloadSHA256": "8828447207fce267a2afa29237ff0b36120c09f26fa6a3e44664b41651fe1ef7",
+    "stageProviderSHA256": "d67ea6bdef69269bd1282ace4c525f05c7cbb416452b997887774cd34d2ab0a2"
+  },
+  "previewReadyAtUTC": "2026-12-13T02:23:09.690717+00:00",
+  "independentFinishAtUTC": "2026-12-13T02:23:11.419943+00:00",
+  "aggregateFinishAtUTC": "2026-12-13T02:23:12.270726+00:00",
+  "providerGets": [
+    {
+      "index": 1,
+      "requestedAtUTC": "2026-12-13T02:23:07.862+00:00",
+      "returnedAtUTC": "2026-12-13T02:23:09.653+00:00",
+      "explicitRunning": true,
+      "rawSHA256": "4494b2de31fcc98d4a1cdabae8d0a4179608aae50dd2b3904eba99753540842e"
+    },
+    {
+      "index": 2,
+      "requestedAtUTC": "2026-12-13T02:23:10.658+00:00",
+      "returnedAtUTC": "2026-12-13T02:23:12.423+00:00",
+      "explicitRunning": true,
+      "rawSHA256": "4494b2de31fcc98d4a1cdabae8d0a4179608aae50dd2b3904eba99753540842e"
+    },
+    {
+      "index": 3,
+      "requestedAtUTC": "2026-12-13T02:23:13.427+00:00",
+      "returnedAtUTC": "2026-12-13T02:23:15.398+00:00",
+      "explicitRunning": false,
+      "rawSHA256": "f6b75715ee6489eb249b90e79982339781cecf964c59068d10486df3af92dbc6"
+    }
+  ],
+  "providerValidatedAtUTC": "2026-12-13T02:23:15.449+00:00",
+  "mediaRequestedAtUTC": "2026-12-13T02:23:15.451+00:00",
+  "mediaReturnedAtUTC": "2026-12-13T02:23:18.383+00:00",
+  "clientStoppedAtUTC": "2026-12-13T02:23:18.385+00:00",
+  "latestAddEntryUTC": "2026-12-13T02:23:26.506Z",
+  "mediaArrivalBeforeAddCutoffMs": 8123,
+  "imageEmitted": false,
+  "visualReviewCompleted": false,
+  "addDispatched": false,
+  "cause": "JSON-text-only metadata lookup found zero records; structuredContent and exact original image bytes matched every retained image predicate.",
+  "intervalCauseNotInferred": true
+}

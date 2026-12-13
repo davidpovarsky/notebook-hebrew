@@ -1,0 +1,62 @@
+{
+  "schema": "NotebookP69MediaPredicateActual.v1",
+  "observationJob": "job_1ca9587ca19a",
+  "expected": {
+    "imageCount": 1,
+    "JSONTextMetadataCount": 1,
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-02/BEFORE-ADD.png",
+    "host_id": "host_4b47bdb65d00e49d",
+    "sha256": "6148ef3149a1c17bfc1897d7a3bdf75c3f3156da914db3ab4093fd52012ab07f",
+    "size": 66038,
+    "mime_type": "image/png"
+  },
+  "observed": {
+    "imageCount": 1,
+    "JSONTextMetadataCount": 0,
+    "caption": "image: BEFORE-ADD.png (66038 bytes, image/png) from host_4b47bdb65d00e49d:/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-02/BEFORE-ADD.png sha256=6148ef3149a1c17bfc1897d7a3bdf75c3f3156da914db3ab4093fd52012ab07f",
+    "structuredContent": {
+      "ok": true,
+      "kind": "image",
+      "filename": "BEFORE-ADD.png",
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-02/BEFORE-ADD.png",
+      "host_id": "host_4b47bdb65d00e49d",
+      "size": 66038,
+      "sha256": "6148ef3149a1c17bfc1897d7a3bdf75c3f3156da914db3ab4093fd52012ab07f",
+      "mime_type": "image/png"
+    },
+    "imageMimeType": "image/png",
+    "decodedImageBytes": 66038,
+    "decodedImageSHA256": "6148ef3149a1c17bfc1897d7a3bdf75c3f3156da914db3ab4093fd52012ab07f"
+  },
+  "comparisons": {
+    "oneImage": true,
+    "oneJSONTextMetadata": false,
+    "structuredPath": true,
+    "structuredHost": true,
+    "structuredHash": true,
+    "structuredSize": true,
+    "structuredMime": true,
+    "imageMime": true,
+    "decodedBytes": true,
+    "decodedHash": true
+  },
+  "firstFailedTerm": "m.length!==1",
+  "originalError": "Error: Actual media path/hash/type mismatch",
+  "actualClock": {
+    "mint": "2026-12-13T02:23:04.506+00:00",
+    "dispatchRequest": "2026-12-13T02:23:04.941+00:00",
+    "dispatchReturn": "2026-12-13T02:23:06.859+00:00",
+    "mediaRequest": "2026-12-13T02:23:15.451+00:00",
+    "mediaReturn": "2026-12-13T02:23:18.383+00:00",
+    "stop": "2026-12-13T02:23:18.385+00:00",
+    "addCutoff": "2026-12-13T02:23:26.506Z",
+    "wholeEnd": "2026-12-13T02:24:04.506+00:00"
+  },
+  "runtimeOutcome": "OBSERVE_PASS_CLIENT_STOP_NO_ADD",
+  "imageEmitted": false,
+  "visualReviewCompleted": false,
+  "addDispatchAttempts": 0,
+  "assignedNativeUUID": null,
+  "automaticRetry": false,
+  "sourcePredicateLine": "  if(images.length!==1||m.length!==1||m[0].path!==preview.screenshot.path||m[0].host_id!==plan.hostID||m[0].sha256!==preview.screenshot.sha256||m[0].size!==preview.screenshot.bytes||m[0].mime_type!==\"image/png\"||images[0].mimeType!==\"image/png\")throw Error(\"Actual media path/hash/type mismatch\");"
+}
