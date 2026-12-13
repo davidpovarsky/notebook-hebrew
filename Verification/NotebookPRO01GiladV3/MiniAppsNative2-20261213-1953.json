@@ -1,0 +1,135 @@
+{
+  "at": "2026-12-13T19:52:24.767880+00:00",
+  "commit": "96e147b420a4dc162878522f3a1435119e2434ac",
+  "deliveryFilesVerified": 105,
+  "indexSHA256": "43c3ce1e2f43b904dec1ea87a29c9bc070dc2472565197aa3d0e143f350ba171",
+  "controlFilesVerified": 8,
+  "rawEvents": [
+    [
+      "NotebookInlineMiniAppsTests.NotebookComponentRequirementSetTests",
+      "testComponentSetComparisonRetainsDuplicatesUnknownArrayOrderAndUTF8",
+      "started"
+    ],
+    [
+      "NotebookInlineMiniAppsTests.NotebookComponentRequirementSetTests",
+      "testComponentSetComparisonRetainsDuplicatesUnknownArrayOrderAndUTF8",
+      "passed"
+    ],
+    [
+      "NotebookInlineMiniAppsTests.NotebookComponentRequirementSetTests",
+      "testOriginalComponentRequirementSetOrderDoesNotRefuseSupportedFields",
+      "started"
+    ],
+    [
+      "NotebookInlineMiniAppsTests.NotebookComponentRequirementSetTests",
+      "testOriginalComponentRequirementSetOrderDoesNotRefuseSupportedFields",
+      "passed"
+    ]
+  ],
+  "qualification": "CURRENT_MACOS_COMPONENT_REQUIREMENT_SETS2_PASSED_WITH_PHYSICAL_CLOSURE_AND_PRODUCTS_RETENTION",
+  "physical": {
+    "schema": 1,
+    "status": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+    "nativeStatus": "PASSED",
+    "observerPID": 34683,
+    "observerPGID": 1035,
+    "startedAt": "2026-12-13T19:31:46.741128+00:00",
+    "cleanupSignals": [],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.component-sets2.s9a2a7bf01c66-49152274784-1-build",
+        "absent": true,
+        "at": "2026-12-13T19:31:46.915384+00:00"
+      },
+      {
+        "phase": "test",
+        "label": "com.notebook.qa.component-sets2.s9a2a7bf01c66-49152274784-1-test",
+        "absent": true,
+        "at": "2026-12-13T19:31:46.939570+00:00"
+      }
+    ],
+    "samples": [
+      {
+        "sample": 1,
+        "at": "2026-12-13T19:31:47.028615+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-13T19:31:48.205496+00:00",
+        "matched": []
+      }
+    ],
+    "originalLocalLockAvailable": true,
+    "processesAndGUIPhysicallyClosed": true,
+    "nextPhaseAllocation": 0,
+    "coordinatorResultSHA256": "79f46fba78ec893953fdd5bdfec6da3689955d2c2ebf459245a6960aa46803e7",
+    "sourceUnchanged": true,
+    "coordinatorAndPrivateGroupsAbsent": true,
+    "closureObserverReturnsWithThisActionsStep": true,
+    "endedAt": "2026-12-13T19:31:48.924091+00:00"
+  },
+  "originalNativeCommands": [
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "1",
+        "--package-path",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookHanlinMiniApps",
+        "--scratch-path",
+        "/Users/runner/work/_temp/notebook-component-sets2-9a2a7bf01c66-49152274784-1/derived",
+        "--cache-path",
+        "/Users/runner/work/_temp/notebook-component-sets2-9a2a7bf01c66-49152274784-1/packages",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "list",
+        "--skip-build"
+      ],
+      "log": "test-list.log",
+      "exitCode": 0,
+      "seconds": 6.657664124999997,
+      "sha256": "4e735992635c1a6a233c00127d110bc0885e175cc0d8648d143f416290c4dace",
+      "pid": 33042,
+      "processGroup": 33042,
+      "error": null
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "1",
+        "--package-path",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Packages/NotebookHanlinMiniApps",
+        "--scratch-path",
+        "/Users/runner/work/_temp/notebook-component-sets2-9a2a7bf01c66-49152274784-1/derived",
+        "--cache-path",
+        "/Users/runner/work/_temp/notebook-component-sets2-9a2a7bf01c66-49152274784-1/packages",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--skip-build",
+        "--filter",
+        "^(NotebookInlineMiniAppsTests\\.NotebookComponentRequirementSetTests/testOriginalComponentRequirementSetOrderDoesNotRefuseSupportedFields|NotebookInlineMiniAppsTests\\.NotebookComponentRequirementSetTests/testComponentSetComparisonRetainsDuplicatesUnknownArrayOrderAndUTF8)$"
+      ],
+      "log": "native.log",
+      "exitCode": 0,
+      "seconds": 4.083346082999924,
+      "sha256": "4fde7c06d4e010486ebd296d5a6f940b188890766b55d5a94bd8e9fc7bd4e9ee",
+      "pid": 33077,
+      "processGroup": 33077,
+      "error": null
+    }
+  ],
+  "source": "9a2a7bf01c66c597f3f6b7e3293199571227973b",
+  "completedAt": "2026-12-13T19:53:12.474703+00:00",
+  "originalProducerFilesVerified": 52,
+  "artifactSHA256Verified": "e8ee13732214587a502ec09e1af27c9ad56c8c4da608b9634bb1c51524e4dc49",
+  "productsArchiveSHA256Verified": "dd4c05fbc0b73d67efadfc19cedfd3c6d398fc60b91f0fdf61f0e3c6bda3050e",
+  "productsManifestSHA256Verified": "9b1dafd88ae78d5b5883c51d9b6bc6fa84cfb8a5e9e9af31b9e9a2f53bc60558",
+  "productMemberVerification": "Yoav independently read all817 members, modes and bytes; root verified complete proof105, original52, immutable archive identities and actual raw Native2. No redundant native execution.",
+  "scope": "Two component requirement Set cases only; no Native59, mounted14, remaining25, full-app or physical-device acceptance.",
+  "integratedProof": "dd7356c38ae17831e93a1b6701fcf479938aa1f5"
+}
