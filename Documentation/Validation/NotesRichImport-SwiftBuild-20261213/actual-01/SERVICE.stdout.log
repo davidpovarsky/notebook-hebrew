@@ -1,0 +1,17 @@
+{"at": "2026-12-13T08:03:07.091612+00:00", "event": "CHILD_ENTRY", "name": "worker-001-source-head", "pgid": 564111, "pid": 564111, "role": "worker"}
+{"at": "2026-12-13T08:03:07.115146+00:00", "event": "CHILD_RETURN", "exit": 0, "name": "worker-001-source-head", "natural": true, "pid": 564111, "role": "worker"}
+{"at": "2026-12-13T08:03:07.121384+00:00", "event": "CHILD_ENTRY", "name": "worker-002-source-clean", "pgid": 564112, "pid": 564112, "role": "worker"}
+{"at": "2026-12-13T08:03:07.180047+00:00", "event": "CHILD_RETURN", "exit": 0, "name": "worker-002-source-clean", "natural": true, "pid": 564112, "role": "worker"}
+{"at": "2026-12-13T08:03:07.311960+00:00", "event": "CHILD_ENTRY", "name": "worker-003-retained-dependency-head", "pgid": 564113, "pid": 564113, "role": "worker"}
+{"at": "2026-12-13T08:03:07.329242+00:00", "event": "CHILD_RETURN", "exit": 0, "name": "worker-003-retained-dependency-head", "natural": true, "pid": 564113, "role": "worker"}
+{"at": "2026-12-13T08:03:07.339644+00:00", "event": "CHILD_ENTRY", "name": "worker-004-retained-dependency-clean", "pgid": 564114, "pid": 564114, "role": "worker"}
+{"at": "2026-12-13T08:03:07.658946+00:00", "event": "CHILD_RETURN", "exit": 0, "name": "worker-004-retained-dependency-clean", "natural": true, "pid": 564114, "role": "worker"}
+{"at": "2026-12-13T08:03:07.993559+00:00", "event": "CHILD_ENTRY", "name": "worker-005-resolve-retained", "pgid": 564115, "pid": 564115, "role": "worker"}
+{"at": "2026-12-13T08:03:09.592243+00:00", "event": "CHILD_RETURN", "exit": 0, "name": "worker-005-resolve-retained", "natural": true, "pid": 564115, "role": "worker"}
+{"at": "2026-12-13T08:03:09.612896+00:00", "event": "CHILD_ENTRY", "name": "worker-006-dependency-head", "pgid": 564205, "pid": 564205, "role": "worker"}
+{"at": "2026-12-13T08:03:09.640042+00:00", "event": "CHILD_RETURN", "exit": 0, "name": "worker-006-dependency-head", "natural": true, "pid": 564205, "role": "worker"}
+{"at": "2026-12-13T08:03:09.666459+00:00", "event": "CHILD_ENTRY", "name": "worker-007-dependency-clean", "pgid": 564206, "pid": 564206, "role": "worker"}
+{"at": "2026-12-13T08:03:09.747821+00:00", "event": "CHILD_RETURN", "exit": 0, "name": "worker-007-dependency-clean", "natural": true, "pid": 564206, "role": "worker"}
+{"at": "2026-12-13T08:03:09.797556+00:00", "event": "CHILD_ENTRY", "name": "worker-008-six-original-tests", "pgid": 564207, "pid": 564207, "role": "worker"}
+{"at": "2026-12-13T08:03:11.614314+00:00", "event": "CHILD_RETURN", "exit": 1, "name": "worker-008-six-original-tests", "natural": true, "pid": 564207, "role": "worker"}
+{"at": "2026-12-13T08:03:11.665952+00:00", "error": "AssertionError: worker-008-six-original-tests: exit 1: warning: '--skip-update' option is deprecated and will be removed in a future release\nerror: missing required default toolchain (0 loaded toolchain(s): \nerror: Could not initialize build system\n", "event": "WORKER_TERMINAL", "outcome": "FAILED", "reaping": true}
