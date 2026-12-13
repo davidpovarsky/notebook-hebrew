@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "sourceSHA": "df604230ac3c15e2ffcc1f65206211b4702bd241",
+  "sourceParent": "06387ef017c1f239e4ab6583e784d68ff013d2fa",
+  "sourceFiles": 449,
+  "sourceBytes": 9031520,
+  "originalUnitDriver": {
+    "commit": "b8b10bafcfd68a5f8003a26c9d2c1fad9fd8cb96",
+    "path": "Documentation/Validation/UIKit-Rich3-20261211/run_uikit3.py",
+    "SHA256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "byteIdentical": true
+  },
+  "controllerBasis": {
+    "freshBFT": "07405ae3a0bcdc8b7ba088c0e8816125cd542975",
+    "independentDiagnostic": "b4b192134d1efbe21755534ad6e06a98fe8a26ca",
+    "nativeWaitAndDeadlinesUnchanged": true,
+    "caretAcceptance": "6924125af348e151a8cc7a419f30c691feb06f7f",
+    "executionFailureReporting": "Three reviewed reporting lines from 1381523/94dfa5; original assertion and outcomes remain unchanged"
+  },
+  "cohort": [
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitTableCaretUsesRequestedPositionWithoutChangingSelection",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitTableCaretKeepsGridGeometryWhileTextIsSelected",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitTableArrowsEnterTheVisibleRichCellEdge"
+  ],
+  "originalHostMethodsPreserved": 15,
+  "originalHostFixtureSHA256": "bf5ce922d24b0f318db4f32bd3fce385d87b034b73f977b9bd31f9feeacb5b53",
+  "originalHostFixtureReconstruction": "Remove the pinned caret-and-selection insertion section plus NotesRichImport import to reproduce original9 f92; selection3 section remains byte-identical f983 and is not selected.",
+  "freshBFTRequired": true,
+  "retainedProductsUsed": false,
+  "deadlines": {
+    "resolve": 240,
+    "build": 900,
+    "boot": 60,
+    "bootstatus": 180,
+    "test": 360,
+    "extractEach": 60,
+    "shutdown": 60,
+    "termGrace": 10,
+    "killGrace": 10
+  },
+  "resourceForecast": {
+    "sourceBytes": 9031520,
+    "buildJobs": 1,
+    "workRAMGiB": 2,
+    "additionalTestDiagnosticBytes": 134217728,
+    "separateRAMReserveBytes": 536870912,
+    "sharedMacAllocation": 0
+  },
+  "diagnostic": {
+    "byteIdenticalToB4": true,
+    "noOutputThresholdSeconds": 180,
+    "sampleSeconds": 1,
+    "sampleDeadlineSeconds": 15,
+    "noNativeWaitCallback": true,
+    "failureAffectsAcceptance": false
+  },
+  "coverage": [
+    "requested caret offset does not mutate selection",
+    "selected-grid original foreground precondition and geometry",
+    "physical cell-edge hit testing, rich Hebrew/Latin content, horizontal and line-boundary navigation",
+    "existing UITextView TextKit1 oracle checks physical caret X independently"
+  ],
+  "limitations": [
+    "No exhaustive mixed-bidi, wrapped or ligature affinity proof",
+    "Empty or hidden-only cells retain the original fallback; no new coverage claim",
+    "No original historical failure is assigned to an unlabelled word/direction case"
+  ],
+  "acceptedCohortsNotInvoked": [
+    "UIKitTable3",
+    "FileOpener2",
+    "reloadXCUI3",
+    "serializedUIKit3",
+    "RichTableLayoutMac4",
+    "Kit141",
+    "RichTextDirection3"
+  ],
+  "sourceReview": "Root and Daniel source review PASS for df604; original 06387 selected-grid fixture precondition reviewed separately; Apple compilation and native pending",
+  "nativeStatus": "NOT_RUN",
+  "CIStatus": "NOT_TRIGGERED",
+  "separateFrozenCohorts": [
+    {
+      "name": "Selection3",
+      "sourceSHA": "20df503b2fddeda67655e65321ea084c8ef31533",
+      "runID": 49144533828
+    },
+    {
+      "name": "FolderAccess2",
+      "sourceSHA": "4f4f78264a4e5a831940639667d08613e3c0cb5f",
+      "runID": 49144540644
+    }
+  ],
+  "regressionReason": "Shared native insertion-point and hit-test helpers changed after actual caret3 had one pass and two failed cases; all three original caret cases remain required."
+}
