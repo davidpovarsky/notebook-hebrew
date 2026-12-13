@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-13T22:04:34.775124+00:00",
+  "runID": 49169934023,
+  "headSHA": "8ba8ac40a50c58b8c0f721bc2814c1733eb5fa69",
+  "command": [
+    "/usr/bin/gh",
+    "run",
+    "watch",
+    "49169934023",
+    "--repo",
+    "davidpovarsky/notebook-hebrew",
+    "--interval",
+    "30",
+    "--exit-status"
+  ],
+  "scope": "Observe existing single CI run only; no dispatch or rerun",
+  "timeoutSeconds": 2400,
+  "signals": [],
+  "forecastRAMBytes": 134217728,
+  "forecastNewBytes": 16777216,
+  "pid": 1335143,
+  "pgid": 1335143,
+  "identity": {
+    "pid": 1335143,
+    "ppid": 1335094,
+    "pgid": 1335143,
+    "session": 1335143,
+    "birthTicks": 8882039,
+    "uid": 999
+  },
+  "watchExitCode": 1,
+  "watchReaped": true,
+  "watchGroupObservations": [
+    {
+      "at": "2026-12-13T22:09:12.831876+00:00",
+      "sample": 1,
+      "groupIdentities": []
+    },
+    {
+      "at": "2026-12-13T22:09:13.050050+00:00",
+      "sample": 2,
+      "groupIdentities": []
+    }
+  ],
+  "watchGroupClosed": true,
+  "actualRun": {
+    "id": 49169934023,
+    "head_sha": "8ba8ac40a50c58b8c0f721bc2814c1733eb5fa69",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_attempt": 1,
+    "updated_at": "2026-12-13T22:09:02Z",
+    "html_url": "https://github.com/davidpovarsky/notebook-hebrew/actions/runs/49169934023"
+  },
+  "finishedAt": "2026-12-13T22:09:13.490663+00:00",
+  "watchLogSHA256": "e3cd44d530a42a60f5c7dcfaf2a0ec9924c2594def006836f1c58368ed7352cb"
+}
