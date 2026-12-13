@@ -1,0 +1,50 @@
+{
+  "schema": "NotebookBothCacheGCPStageActual.v1",
+  "sourceCommit": "5e11bb188e1244f703f54ce8d6e98a10e90f6090",
+  "authority": "Root inert-only05 staging authority; Native final SOURCE_GO received before the stage",
+  "outcome": "STAGED_EXACT_EIGHT_FILES",
+  "requestAtUTC": "2026-12-13T03:01:57.311Z",
+  "receiptAtUTC": "2026-12-13T03:01:59.356435+00:00",
+  "responseAtUTC": "2026-12-13T03:01:59.704Z",
+  "packet": "/mnt/development/projects/evidence/notebook-cache-archive-restore05-5e11bb18-20261213-3ffe18bd/packet",
+  "logicalBytes": 98544,
+  "allocatedBytesBeforeReceipt": 122880,
+  "receipt": {
+    "sha256": "90c2de4a1e9b66cde1b1e916bf4b6ec21ab865221f07a8e8ccb3637cf6048110",
+    "bytes": 2929
+  },
+  "provider": {
+    "sha256": "287e42ade7ab7c446668aec49904a8521eb939090e880d2d43308d6caa14f17a",
+    "bytes": 3027,
+    "returncode": 0,
+    "durationSeconds": 0.12
+  },
+  "source": {
+    "sha256": "3cc773ce5282e30947f65bb708a9f092f1c6bfa2b3962ab5c32ed6494c67ff6a",
+    "bytes": 118949
+  },
+  "controllerPID": 390982,
+  "controllerPGID": 390981,
+  "childrenLaunched": 0,
+  "MacCalls": 0,
+  "runtimeAdmissionMinted": false,
+  "checks": {
+    "naturalProvider0": true,
+    "exactReceiptHash": true,
+    "exactReceiptBytes": true,
+    "correctSource": true,
+    "exactEightFiles": true,
+    "exactTotalBytes": true,
+    "ownedRegularStage": true,
+    "withinNEW": true,
+    "gcpDiskFloor": true,
+    "gcpRAMFloor": true,
+    "old902Retained": true,
+    "noChildren": true,
+    "noMac": true,
+    "noRuntimeAD": true
+  },
+  "old902ClosureKnown": false,
+  "retainedFilesNotFreed": true,
+  "scope": "Natural childless inert GCP-stage return only; no Mac cache or runtime admission"
+}
