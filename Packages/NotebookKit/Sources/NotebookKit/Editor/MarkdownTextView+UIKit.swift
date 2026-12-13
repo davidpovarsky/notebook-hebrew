@@ -211,7 +211,10 @@ final class MarkdownTextView: UITextView {
     override func caretRect(for position: UITextPosition) -> CGRect {
         let rect = super.caretRect(for: position)
         guard let controller, !rect.isNull, !rect.isInfinite else { return rect }
-        return controller.caretRect(proposed: rect)
+        // UIKit also asks for positions other than the current selection, such
+        // as a selection handle or a proposed insertion point in another cell.
+        let index = offset(from: beginningOfDocument, to: position)
+        return controller.caretRect(proposed: rect, at: index)
     }
 
     #if DEBUG

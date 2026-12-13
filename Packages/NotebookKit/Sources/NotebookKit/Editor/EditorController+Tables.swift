@@ -249,9 +249,16 @@ extension EditorController {
                 let right = move == .right
                 let target: Int?
                 if let cell = neighbour(of: (row, column), by: right ? 1 : -1, in: grid) {
-                    let range = grid.contents[cell.row][cell.column]
-                    let rtl = NoteTextDirection.firstStrong(in: text.substring(with: range)) == .rightToLeft
-                    target = right == rtl ? range.upperBound : range.location
+                    if let frame = drawn.model.textFrame(row: cell.row, column: cell.column, in: drawn.rect) {
+                        // Enter the visible edge on the current visual line.
+                        // The original hit test accounts for bidi runs and the
+                        // hidden rich metadata in its source-to-display map.
+                        let y = tableCaretRect(at: place)?.midY ?? frame.midY
+                        let point = NSPoint(x: right ? frame.minX : frame.maxX, y: y)
+                        target = gridIndex(at: point, in: grid, cell: cell)
+                    } else {
+                        target = nil
+                    }
                 } else {
                     target = leaveTable(grid, down: right)
                 }
