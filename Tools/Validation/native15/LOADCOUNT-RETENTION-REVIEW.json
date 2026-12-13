@@ -1,0 +1,73 @@
+{
+  "sourceSHA": "60cb8f5f1a24920123fe1bc163593ad2caaf13db",
+  "sourceParentSHA": "529b92295617c40861db4378a152c7647a578f99",
+  "manifestSHA256": "1b878d89c407a1b2074462b47b26fca33ced84fb2fc37839559445b0d8137784",
+  "sourceFileCount": 2122,
+  "sourceBytes": 61220939,
+  "productDelta": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift",
+      "oldSHA256": "e95412423903a70fa4c9b222cfebfc9faec83e2f0a7c3f053ebead962a9f446d",
+      "newSHA256": "f2bc1388c8898f69e827b0d8e494f591574f5e299d76fd11e6bea5c98d485f18",
+      "oldBlob": "fc2d15bdd9aa3426926fdb429954177dc4ee839c",
+      "newBlob": "9000c879aa15b29bf6554d945b98f7160d176c28",
+      "oldBytes": 72581,
+      "newBytes": 72763
+    }
+  ],
+  "producerSHA": "621ab8ce82f122063c0c879219cfa1b1d93fd229",
+  "retainedTestNamesUnchanged": true,
+  "allNativeAssertionsUnchanged": true,
+  "previousCI2RawSHA256": "98bc1b68d12f95fcf667fdedc99f2c4c48622500b91b67ea7a9233858e20dcb2",
+  "previousCI2Closed": {
+    "schema": 1,
+    "status": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+    "nativeStatus": "NOT_RUN",
+    "observerPID": 32083,
+    "observerPGID": 1054,
+    "startedAt": "2026-12-13T14:50:29.458138+00:00",
+    "cleanupSignals": [],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.native15.sbe6318ff628e-49122315774-1-build",
+        "absent": true,
+        "at": "2026-12-13T14:50:29.608312+00:00"
+      }
+    ],
+    "samples": [
+      {
+        "sample": 1,
+        "at": "2026-12-13T14:50:29.688824+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-13T14:50:30.940750+00:00",
+        "matched": []
+      }
+    ],
+    "originalLocalLockAvailable": true,
+    "processesAndGUIPhysicallyClosed": true,
+    "nextPhaseAllocation": 0,
+    "coordinatorResultSHA256": "b9944af8e96e350f32fa63dfa179e2a0808a5d097e0ae669055f7760f55e4719",
+    "sourceUnchanged": true,
+    "coordinatorAndPrivateGroupsAbsent": true,
+    "closureObserverReturnsWithThisActionsStep": true,
+    "endedAt": "2026-12-13T14:50:31.577658+00:00"
+  },
+  "retentionBasis": "Ilan original UIKit coordinator@a1f9ba74085e4ee09d9ac59d8841c5a68db9e9ea, adapted to actual SwiftPM Products roots; unique VM only, archive180, measured extra ZIP growth, original source guards retained.",
+  "controls": {
+    "Tools/Validation/native15/build_only.py": "b9bff74e2ae3ce08bd58f4764ddb2b78fdbae57f64ea1a27ac78ca979503a017",
+    "Tools/Validation/native15/ci_support.py": "2fab79c6179fa6fbabdb324ba5ff554e2b4e99a600ce973aa0ac7dc81bd6b3a5",
+    "Tools/Validation/native15/coordinator.py": "ccff2086185f968881477f3ab96fbc278393e7a4a90ae9b107ec898bc5756a3e",
+    "Tools/Validation/native15/product_retention.py": "be2ad77f46cc2c6e2727a31364968a2c66e53b563b8dcfbfdc869bcec52a4449",
+    "Tools/Validation/native15/submit_gui_job.py": "fd93e57569715d3f556f92a0a181224ee90a97b78836684fe29d9462d118de9e",
+    "Tools/Validation/native15/test_only.py": "54827f3d69db38285c84deb538644bdeaadacfba5cc4fa85f59dd548fbdf51a5",
+    "Tools/Validation/native15/manifest.json": "1b878d89c407a1b2074462b47b26fca33ced84fb2fc37839559445b0d8137784",
+    ".github/workflows/notebook-native15.yml": "eb830bc6e8fc8254149e1577095509846d65281703a5e8eaf73591aa9670bfa0"
+  },
+  "status": "SOURCE_PREPARED_NOT_PUSHED_NOT_RUN",
+  "retentionOrdering": "Original build/test GUI jobs and all original child groups must already be absent in two samples. Packaging uses original run_owned private PG/journal; later original independent closer also observes packaging PG. Native acceptance/result is not overwritten by a retention failure; complete raw log emission continues even if receipt copying fails.",
+  "sameBuildScope": "Only this macOS SwiftPM Products target. Not iOS Native59/mounted14. Future test-only routing must be requalified before use."
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/native15/build_only.py", line 62, in <module>
+    resolved=verify_dependencies(ev,source,plan)
+  File "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/native15/ci_support.py", line 273, in verify_dependencies
+    assert actual["state"]["revision"] == pin["state"]["revision"], pin["identity"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: swiftmath
