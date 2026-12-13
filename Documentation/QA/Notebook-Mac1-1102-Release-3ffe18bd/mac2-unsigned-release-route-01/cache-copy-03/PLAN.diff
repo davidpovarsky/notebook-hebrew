@@ -1,6 +1,6 @@
 --- a/PLAN.archive-cache-copy.prepared.json
 +++ b/PLAN.archive-cache-copy.prepared.json
-@@ -1,164 +1,200 @@
+@@ -1,164 +1,231 @@
 -{
 -  "schema": "NotebookArchiveFivePinSourceCopy.v1",
 -  "status": "PREPARED_NOT_ADMITTED",
@@ -298,7 +298,21 @@
 +    "originalAdapterSourcePreparationCommit": "7bc80c73772d8dc6fe24d18f4251f8f084cde2d1",
 +    "originalAdapterSHA256": "dd931ea0e73e77b8d2d53108aed38eac9101c55d5e852c9dac0579bf1eff3717",
 +    "originalBuiltInSource710ChecksRetained": true,
-+    "noSeparateSourceDiagnostic": true
++    "noSeparateSourceDiagnostic": true,
++    "physicalKernelBinding": {
++      "sourceCommit": "1e993a58b9380a61e7747f0d373cdbb068ded164",
++      "sourceFile": "PHYSICAL-ARCHIVE.template.py",
++      "sourceSHA256": "91d9e1989a7d21939b423aa36d27de45edff885d2ad40a10be73523dff132672",
++      "helperSHA256": "074227afbc533c106f0153085f752b14630ccd338c565091bbde31224cf71a53",
++      "originalObservationSeconds": 3,
++      "originalSampleCount": 2,
++      "originalSampleGapSeconds": 2,
++      "originalNumericTargetsAndLockReceiptPredicatesUnchanged": true,
++      "noGlobalCensus": true,
++      "noObservationChildren": true,
++      "nonPreemptibleKernelTimingLimitRetained": true,
++      "identityDefinitionsSHA256": "2a9071f4022f84cb97498222c9afe6bc7bc80c8750b8f67c9db97295792a4d6c"
++    }
 +  },
 +  "rootAllocationConfirmed": false,
 +  "actualCopyResultSHA256": null,
@@ -311,7 +325,7 @@
 +  "transportFiles": {
 +    "archive_cache_copy.py": "44564dbf903858edafee3c5b7def21039d0ca24c40285363bbf44b792eabd671",
 +    "REMOTE-ENVELOPE.prepared.py": "4b928b0379cf2fef990f14bae0b790ffc00cd40337858f08242c34a3bd2c9622",
-+    "PHYSICAL.prepared.py": "38b38420b440373c81294f89457cab65c16118ea37a324afcf0a590168fc4568",
++    "PHYSICAL.prepared.py": "263515a8a8366530f3ba7be12c8b31b693fdb934518defa94690053d0466cdd0",
 +    "RUN-CACHE-COPY.prepared.py": "a1b73bd2e0dcc71b3725f5e934d3274e92ec8b3d8b648436aaea90b6b50dae08",
 +    "finite_observer.py": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
 +    "transit_launcher.py": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a"
@@ -349,15 +363,32 @@
 +      "sha256": "ebc5d5fcc23a9013f23ad83ca1cd210d3e2cd71fb1b84d9ba839be8abd9d86e3",
 +      "bytes": 784049
 +    },
-+    "absentResult": null,
-+    "absentPhysical": null,
-+    "absentDirect": null,
++    "absentResult": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/private-cache-inventory-01/RESULT.json",
++      "sha256": "449c01419d601de4e754dacf8d8759c80c49041626f80acdc246f1ebf697ba30",
++      "bytes": 12924
++    },
++    "absentPhysical": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/private-cache-inventory-01/PHYSICAL-CLOSURE.json",
++      "sha256": "3180d345023e854817ca5afdad50c773d46aad78498207c9e9657e952c5f9c40",
++      "bytes": 8163
++    },
++    "absentDirect": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/private-cache-inventory-01/DIRECT-CLOSURE.json",
++      "sha256": "a315da2a0766ba3f9943a542f2acdbeeb55d1055b96266d5043086444c06c3bc",
++      "bytes": 3677
++    },
 +    "acceptedAbsence": {
 +      "jobID": "job_7fb7d513f250",
-+      "commit": null,
-+      "directory": null,
-+      "providerSHA256": null,
-+      "rootAcceptanceReference": null
++      "commit": "fe466e712fcd06029b46fb0857d59d9ed715aa37",
++      "directory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/private-cache-inventory-01/actual-01",
++      "providerSHA256": "0abfc092a5d9222caa372b755c03aa44d914a1b2a9813ba56c19fc77767db8a5",
++      "rootAcceptanceReference": null,
++      "providerStatus": "succeeded",
++      "providerExitCode": 0,
++      "providerFinishedAt": "2026-12-13T00:32:38.142351+00:00",
++      "providerRecoveryReadOfSameCompletedJob": true,
++      "originalProviderEnvelopeByteEqualityClaim": false
 +    },
 +    "exactExpectedEntries": 1633,
 +    "oldNamespacesReadOnly": true,
