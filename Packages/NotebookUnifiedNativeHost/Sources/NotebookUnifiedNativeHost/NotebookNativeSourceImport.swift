@@ -81,6 +81,26 @@ extension NotebookNativeManagedEditor {
         }
     }
 
+
+    /// Inspect the original source identity of an existing native document.
+    /// The producer keeps identity inspectable after an editor removes the
+    /// importer paragraph. Inspection grants no overwrite, new source identity
+    /// or operation/batch acknowledgement; currentState remains authoritative.
+    public func inspectSourceImport(
+        in document: UnifiedDocumentReference
+    ) async throws -> AnyManagedSourceOutcome {
+        guard document.scope == scope else { throw UnifiedDocumentFailure.invalidReference }
+        let workspaceID = scope.workspaceID
+        return try await operations.withNativeOperation { service, _ in
+            let inspected = try await service.inspectManagedSource(
+                objectID: document.nativeObjectID, workspaceID: workspaceID)
+            guard inspected.reference.logicalID == document.logicalID else {
+                throw UnifiedDocumentFailure.invalidReference
+            }
+            return inspected
+        }
+    }
+
     private func requireSourceWorkspace(_ source: AnyManagedSourceKey) throws {
         guard source.workspaceID.utf8.elementsEqual(scope.workspaceID.utf8) else {
             throw UnifiedDocumentFailure.invalidReference

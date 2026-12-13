@@ -13,6 +13,16 @@ TORAH_REVISION = "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
 SELECTOR = ("NotebookUnifiedNativeHostTests/NotebookNativeManagedEditorHostedTests/"
             "testOriginalWorkspaceRevokesMountedEditorAndRetainsCommittedCreationAcrossReopen")
 
+
+TEST_FIXTURES = {
+    "managed-editor": (
+        "NotebookNativeManagedEditorHostedTests.swift", SELECTOR),
+    "source-inspection": (
+        "NotebookNativeSourceInspectionHostedTests.swift",
+        "NotebookUnifiedNativeHostTests/NotebookNativeSourceInspectionHostedTests/"
+        "testOriginalSourceInspectionRetainsCommittedIdentityAfterChildRevocation"),
+}
+
 def git(root, *args):
     return subprocess.run(["git", *args], cwd=root,
         env=dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1"),
@@ -71,8 +81,10 @@ def prepare(args):
         relative = (root / "Package.swift").relative_to(repository).as_posix()
         body = checked_source(repository, revision, relative)
         inputs[str(root / "Package.swift")] = {"bytes": len(body), "sha256": digest(body)}
+    fixture = getattr(args, "fixture", "managed-editor")
+    test_filename, selector = TEST_FIXTURES[fixture]
     test_relative = ("Packages/NotebookUnifiedNativeHost/Tests/"
-        "NotebookUnifiedNativeHostTests/NotebookNativeManagedEditorHostedTests.swift")
+        "NotebookUnifiedNativeHostTests/" + test_filename)
     test_body = checked_source(notebook, args.notebook_revision, test_relative)
     inputs[str(notebook / test_relative)] = {"bytes": len(test_body), "sha256": digest(test_body)}
     original_names = {
@@ -278,7 +290,7 @@ def prepare(args):
     ET.ElementTree(scheme).write(schemes / "NotebookUnifiedNativeHost.xcscheme",
         encoding="utf-8", xml_declaration=True)
     receipt = dict(status="SOURCE_ONLY_NOT_BUILT", notebookRevision=args.notebook_revision,
-        unifiedRevision=UNIFIED_REVISION, torahRevision=TORAH_REVISION, selector=SELECTOR,
+        unifiedRevision=UNIFIED_REVISION, torahRevision=TORAH_REVISION, selector=selector, fixture=fixture,
         originalHostFiles=original_names, originalNotebookSupportFiles=support_paths,
         originalNotebookResourceScriptSHA256=digest(support["notebookkit-resources.sh"]),
         notebookResourcesFinalizedBeforeSignedEmbed=True, inputs=inputs,
@@ -295,4 +307,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     for name in ("notebook-root", "notebook-revision", "unified-root", "torah-root", "output"):
         parser.add_argument("--" + name, required=True)
+    parser.add_argument("--fixture", choices=sorted(TEST_FIXTURES), default="managed-editor")
     prepare(parser.parse_args())
