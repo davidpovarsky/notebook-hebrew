@@ -1455,7 +1455,18 @@ public final class Workspace: NSObject {
         if editor.isInWindow {
             editor.restore(place)
         } else {
+            #if os(iOS)
+            let document = note
+            let loadCount = editor.loadCount
+            DispatchQueue.main.async { [weak self, weak document] in
+                // Navigation, a later load, or Close can retire this note before it mounts.
+                guard let self, let document, self.note === document, !document.isClosed,
+                      self.editor.loadCount == loadCount else { return }
+                self.editor.restore(place)
+            }
+            #else
             DispatchQueue.main.async { [weak self] in self?.editor.restore(place) }
+            #endif
         }
     }
 
