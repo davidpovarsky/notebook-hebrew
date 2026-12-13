@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 import NotebookKit
 import NotebookUnifiedDocuments
@@ -68,6 +69,36 @@ final class NotebookNativeManagedEditorHostedTests: XCTestCase {
             XCTAssertNotNil(firstPresentation.child)
             XCTAssertEqual(original.scope, reference.scope)
             let openedSource = original.session.source
+            let fullExport = try await original.readExportSnapshot(reference)
+            XCTAssertEqual(fullExport.reference, reference)
+            XCTAssertFalse(fullExport.responses.identity.isEmpty)
+            XCTAssertFalse(fullExport.responses.object.isEmpty)
+            XCTAssertFalse(fullExport.responses.blockQuery.isEmpty)
+            XCTAssertFalse(fullExport.responses.markdown.isEmpty)
+            // Real PNG and PDF fixtures exercise the original image/file API and
+            // exporter bytes. They do not replace any native document fields.
+            let png = try Self.tinyPNG()
+            let pdf = Self.tinyPDF()
+            let pdfProvider = try XCTUnwrap(CGDataProvider(data: pdf as CFData))
+            XCTAssertEqual(try XCTUnwrap(CGPDFDocument(pdfProvider)).numberOfPages, 1)
+            for item in [(name: "original-image.png", mime: "image/png", bytes: png),
+                         (name: "original-file.pdf", mime: "application/pdf", bytes: pdf)] {
+                let file = directory.appendingPathComponent(item.name)
+                try item.bytes.write(to: file, options: .atomic)
+                try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: file.path)
+                let beforeAsset = try await original.readExportSnapshot(reference)
+                let asset = try await workspace.performEditorOperation { service, _ in
+                    let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: spaceID)
+                    return try await adapter.attachAsset(to: beforeAsset, operationID: UUID(),
+                        fileURL: file, name: item.name, mime: item.mime, serverReadableConsent: true)
+                }
+                let page = try await original.readExportAssetPage(in: reference)
+                XCTAssertTrue(page.assets.contains(asset))
+                let bytes = try await original.readExportAsset(asset, in: reference)
+                XCTAssertEqual(bytes, item.bytes)
+                XCTAssertEqual(asset.sha256, AnyContentDigest.sha256(bytes))
+                XCTAssertEqual(asset.mime, item.mime)
+            }
             original.revoke()
             XCTAssertNil(firstPresentation.child)
             XCTAssertTrue(original.storage.isRevoked)
@@ -76,6 +107,12 @@ final class NotebookNativeManagedEditorHostedTests: XCTestCase {
             try original.unregisterAfterCallerDrain()
             XCTAssertFalse(original.isRegistered)
             XCTAssertTrue(workspace.isCurrent, "Closing a child must preserve the original parent.")
+            do {
+                _ = try await original.readExportSnapshot(reference)
+                XCTFail("A retired child exported through an otherwise live native parent.")
+            } catch let error as NotebookUnifiedEditorError {
+                XCTAssertEqual(error, .ownerRevoked)
+            }
             let stillThere = try await workspace.performEditorOperation { service, _ in
                 let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: spaceID)
                 return try await adapter.read(reference)
@@ -292,6 +329,41 @@ final class NotebookNativeManagedEditorHostedTests: XCTestCase {
             child.removeFromParent()
             self.child = nil
         }
+    }
+
+    private static func tinyPNG() throws -> Data {
+        let image = UIGraphicsImageRenderer(size: CGSize(width: 2, height: 2)).image { context in
+            context.cgContext.setFillColor(UIColor.black.cgColor)
+            context.cgContext.fill(CGRect(x: 0, y: 0, width: 2, height: 2))
+        }
+        let bytes = try XCTUnwrap(image.pngData())
+        XCTAssertNotNil(UIImage(data: bytes))
+        return bytes
+    }
+
+    // Exact valid one-page fixture construction from the original SDK native acceptance.
+    private static func tinyPDF() -> Data {
+        let stream = "BT /F1 8 Tf 8 36 Td (Unified SDK asset) Tj ET\n"
+        let objects = [
+            "<< /Type /Catalog /Pages 2 0 R >>",
+            "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+            "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 160 80] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>",
+            "<< /Length \(Data(stream.utf8).count) >>\nstream\n\(stream)endstream",
+            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"
+        ]
+        var bytes = Data("%PDF-1.4\n".utf8)
+        var offsets: [Int] = [0]
+        for (index, object) in objects.enumerated() {
+            offsets.append(bytes.count)
+            bytes.append(contentsOf: "\(index + 1) 0 obj\n\(object)\nendobj\n".utf8)
+        }
+        let xref = bytes.count
+        bytes.append(contentsOf: "xref\n0 \(objects.count + 1)\n0000000000 65535 f \n".utf8)
+        for offset in offsets.dropFirst() {
+            bytes.append(contentsOf: String(format: "%010lld 00000 n \n", Int64(offset)).utf8)
+        }
+        bytes.append(contentsOf: "trailer\n<< /Size \(objects.count + 1) /Root 1 0 R >>\nstartxref\n\(xref)\n%%EOF\n".utf8)
+        return bytes
     }
 
     // Exact placeholder network from the original Any managed owner acceptance.
