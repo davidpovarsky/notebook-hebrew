@@ -1,0 +1,37 @@
+--- controller-original
++++ controller-V3
+@@ -4,7 +4,7 @@
+ from pathlib import Path
+ import datetime,fcntl,hashlib,importlib.util,json,re,shutil,stat,subprocess,tarfile,time,traceback
+ ROOT=Path("/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6")
+-EV=ROOT/"union-profile-13dc-02"
++EV=ROOT/"union-profile-13dc-v3-01"
+ EV.mkdir(exist_ok=False)
+ (EV/"CONTROLLER.py").write_bytes(Path(__file__).read_bytes())
+ started=time.monotonic();whole=180
+@@ -41,8 +41,8 @@
+     assert actualheaders==headers,"Previously qualified public identity headers differ"
+     save("CONTROLLER-IDENTITY.json",module.process_identity(os.getpid()))
+     memory=module.memory_state();free=shutil.disk_usage("/System/Volumes/Data").free
+-    peers=json.loads((ROOT/"CURRENT-PEERS.json").read_text())
+-    assert peers["agentID"]=="agent-12ad56289a0a4cf98defcf62e1a38c4e" and peers["host"]=="Mac2"
++    peers=json.loads((ROOT/"CURRENT-PEERS-V3-01.json").read_text())
++    assert peers["agentID"]=="agent-01487939bbb644a78cd91b7d62ec829b" and peers["host"]=="Mac2"
+     assert peers["scope"]=="original-sdk13dc-install" and time.time()<=peers["startByEpoch"]
+     other_ram=peers["otherRAMBytes"];other_new=peers["otherNEWBytes"]
+     assert type(other_ram) is int and type(other_new) is int and other_ram>=0 and other_new>=0
+@@ -170,11 +170,11 @@
+         os.chflags(path,s.st_flags|stat.UF_IMMUTABLE)
+         after=path.lstat();assert after.st_ino==s.st_ino and after.st_flags==stat.UF_IMMUTABLE
+         protected.append(record)
+-    protection=dict(at=module.utc(),agentID="agent-12ad56289a0a4cf98defcf62e1a38c4e",sourceRevision=result["sourceRevision"],directories=protected,
++    protection=dict(at=module.utc(),agentID="agent-01487939bbb644a78cd91b7d62ec829b",sourceRevision=result["sourceRevision"],directories=protected,
+       reason="Owned frozen original selected resources; original source/read-only compiler compatibility80d2653e; no runtime/source bytes or mode changes",
+-      reviewByUTC="2026-12-13T08:00:00Z",restoreOnlyAddedFlags=True,scope="Original selected9ab host preparation and next separately admitted native build")
++      reviewByUTC="2026-12-14T13:00:00Z",restoreOnlyAddedFlags=True,scope="Original selected9ab host preparation and next separately admitted native build")
+     save("SOURCE-PROTECTION.json",protection)
+-    pin=dict(agentID="agent-12ad56289a0a4cf98defcf62e1a38c4e",conversationID="conv-5d1c1ec613fe40c59493eafc1452cfdb",source=result["sourceRevision"],createdAt=module.utc(),reviewByUTC="2026-12-13T08:00:00Z",reason="Original selected9ab source/cache retained for actual host preparation and next separately admitted build",activeComputeClaim=False,protectionReceipt=str(EV/"SOURCE-PROTECTION.json"))
++    pin=dict(agentID="agent-01487939bbb644a78cd91b7d62ec829b",conversationID="conv-3ebed39c804c4c5e8b9c540ddfb68003",source=result["sourceRevision"],createdAt=module.utc(),reviewByUTC="2026-12-14T13:00:00Z",reason="Original selected9ab source/cache retained for actual host preparation and next separately admitted build",activeComputeClaim=False,protectionReceipt=str(EV/"SOURCE-PROTECTION.json"))
+     (ROOT/".storage-pin").write_text(json.dumps(pin,indent=2)+"\n")
+     assert time.monotonic()-started<whole
+     assert free-shutil.disk_usage("/System/Volumes/Data").free<(.25+.5)*module.GIB+other_new,"Declared aggregate metadata disk growth exceeded"

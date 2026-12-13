@@ -1,0 +1,40 @@
+--- physical-original
++++ physical-V3
+@@ -6,11 +6,11 @@
+ import os, sys, json, hashlib, stat, time, datetime, fcntl, importlib.util, shutil, signal
+ 
+ ROOT = Path("/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6")
+-EV = ROOT / "union-profile-13dc-02"
++EV = ROOT / "union-profile-13dc-v3-01"
+ SOURCE = "13dcbbf42c4d30126716c17632b8866a6dc2ccee"
+ BASE_SOURCE = "9ab2e541f0b1ceba0e49608c790949515b65a5d6"
+ PREVIOUS = ROOT / "union-profile-9ab-01"
+-INSTALLER = 'bcf6958e725906cd885f32cd5b32099f500ac387a46cb18c6c25dbe7e83a431e'
++INSTALLER = '34bd2dc4535855ff7ce321c893866a5ecda224d28bd88abadc6c34a1b01f71f9'
+ INPUT_SPEC = {'pack-d42ab9bbc6e3204930bca3c39af25b9dea300789.pack': {'bytes': 11239, 'mode': 292, 'sha256': 'da4323586cd59763250b64453449914bb73c3b28dc14b0a365ee52876c6e1684'}, 'pack-d42ab9bbc6e3204930bca3c39af25b9dea300789.idx': {'bytes': 1212, 'mode': 292, 'sha256': '8f1e00c05e4f046e11becef65db93f48f02c5beea802174e6b8bd91cfd7c9efc'}, 'CANONICAL-SELECTED-OBJECTS13DC.json': {'bytes': 211018, 'mode': 420, 'sha256': '982295a48b4e7f471607424a9c225b743fadd60e07be69fcb740ed9dc5a5bf2d'}, 'HanlinSDK13DC.lock.json': {'bytes': 345, 'mode': 420, 'sha256': 'a8d121e6433b11f220aa82d55b3702c72eea4f836cb0041590ce4ad14e74e4be'}, 'install-source13dc.py': {'bytes': 28012, 'mode': 493, 'sha256': '5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301'}}
+ PROTOCOL = "0ab273c10fc9a40a7ca16fb9922f52f2ca176b03d850952d725e914851d62082"
+ started = time.monotonic()
+@@ -73,7 +73,7 @@
+     if index == 0:
+         time.sleep(1.0)
+ 
+-PEV = EV / "physical-install13dc-02"
++PEV = EV / "physical-install13dc-v3-01"
+ PEV.mkdir(exist_ok=False)
+ (PEV / "CONTROLLER.py").write_bytes(Path(__file__).read_bytes())
+ module.EV = PEV
+@@ -199,12 +199,12 @@
+         meta = json.loads((incoming / "CANONICAL-SELECTED-OBJECTS13DC.json").read_text())
+         assert check["products"] == meta["products"] and check["sourcePaths"] == meta["sourcePaths"] and len(check["targetOwners"]) == 15
+         metadata = {
+-            "union-profile-13dc-02/source-inputs/HanlinSDK13DC.lock.json": module.sha(incoming / "HanlinSDK13DC.lock.json"),
++            "union-profile-13dc-v3-01/source-inputs/HanlinSDK13DC.lock.json": module.sha(incoming / "HanlinSDK13DC.lock.json"),
+             "Vendor/HanlinSDK/Package.swift": module.sha(sdk / "Package.swift"),
+             "Vendor/HanlinSDK/docs/agent-sdk/unified-package-manifest.json": module.sha(sdk / "docs/agent-sdk/unified-package-manifest.json"),
+             "Vendor/HanlinSDK/.hanlin-sdk/installation.json": module.sha(sdk / ".hanlin-sdk/installation.json"),
+         }
+-        assert metadata["union-profile-13dc-02/source-inputs/HanlinSDK13DC.lock.json"] == result["lockSHA256"]
++        assert metadata["union-profile-13dc-v3-01/source-inputs/HanlinSDK13DC.lock.json"] == result["lockSHA256"]
+         assert metadata["Vendor/HanlinSDK/Package.swift"] == result["manifestSHA256"] == "8e7b2c94dd8d4a32baaba1148bc570f028fffe23a2c866d6eba7fa97b3d6bc52"
+         assert metadata["Vendor/HanlinSDK/docs/agent-sdk/unified-package-manifest.json"] == result["generatedManifestSHA256"] == "927bedfe188e7b74e41c5ac348dbde584f477c77b58f103d32fc7d33bf7bc64f"
+         assert metadata["Vendor/HanlinSDK/.hanlin-sdk/installation.json"] == result["receiptSHA256"]
