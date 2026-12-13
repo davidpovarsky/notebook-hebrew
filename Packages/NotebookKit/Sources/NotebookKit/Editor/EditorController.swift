@@ -125,7 +125,9 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     #endif
     /// Counts the notes loaded, so pictures that finish loading late, or are dropped after another note was opened,
     /// go only into the note they were meant for.
-    var loadCount = 0
+    /// Read-only for native hosts that must reject work from an earlier load.
+    /// This is a controller lifetime counter, not a document or storage revision.
+    public private(set) var loadCount = 0
     /// Transient native extension fence; never a storage revision.
     public private(set) var inspectionGeneration: UInt64 = 0
     private var inspectionSelection = NSRange(location: 0, length: 0)
