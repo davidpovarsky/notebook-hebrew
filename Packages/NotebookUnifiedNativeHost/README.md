@@ -70,3 +70,11 @@ workspace, second journal or fake native authority qualifies these checks.
 Rich native fields/assets stay in the original object. The existing selected
 text-block capability is preserved; this binding does not enable whole-document
 Markdown replacement, binary asset ingestion or schema3/shared writes.
+
+## Authored native acceptance
+
+`NotebookNativeManagedEditorHostedTests.testOriginalWorkspaceRevokesMountedEditorAndRetainsCommittedCreationAcrossReopen` uses the original `AnyNativeApplication`, an isolated disposable account/Space, `AnyNativeLibraryRecovery`, protected journals and the verified unified native artifact. It mounts the actual `NotebookEditorView`, retires only its first child, then pauses the original host registration after a real native creation ACK. Parent revocation must remove the mounted UI synchronously; unregister must refuse the still-admitted caller; original drain must await it. The exact pending request and ACK are retained, and reopening the same account reconciles that original creation without another create/edit. Failure preserves the disposable native fixture.
+
+This authored method is **NOT_RUN**. It has no fallback workspace, fixture transport, or compile-time exclusion that can silently report a passing native gate. It is intended for a separately coordinated Apple hosted test phase with the exact original native/source/resource closure.
+
+The updated manifest, host and authored fixture passed Swift 6 language syntax parsing on Linux. `Verification/HostedFixtureSyntax-20261213.json` records the exact current hashes and commands; native compilation/execution remain NOT_RUN.
