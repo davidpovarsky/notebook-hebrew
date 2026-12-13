@@ -1,0 +1,23 @@
+--- a/DIRECT-DISPATCH.js
++++ b/DIRECT-DISPATCH.js
+@@ -9,9 +9,9 @@
+  return H.map(x=>x.toString(16).padStart(8,"0")).join("");
+ }
+ const fixed={
++  "READ.template.py": "1a80eb15983f5df0ea7da457ea898b2c3ba233daa049a9592ac0900f43260502",
+-  "READ.template.py": "8d7d13c52e3b978c1579ecc752382376bd27c1c38d044b51cac9fded7ce6b835",
+   "READONLY-AX.py": "6577d1109164052d1406f3eb7205361a1c129d4e3718a3e71dc134e0a35d2b5d",
++  "PLAN.read.json": "21dc18f04358d8e7d8dde40577fca39b4d667f9254d93e19e0f39197373ced24"
+-  "PLAN.read.json": "d734cad37c210cd6143f82371ea3d69656c582ff496df14c6a4ea1b7861b2998"
+ };
+ const byteLength=s=>{let n=0;for(const c of s){const p=c.codePointAt(0);n+=p<128?1:p<2048?2:p<65536?3:4;}return n;};
+ const sorted=v=>Array.isArray(v)?v.map(sorted):v&&typeof v==="object"?Object.fromEntries(Object.keys(v).sort().map(k=>[k,sorted(v[k])])):v;
+@@ -31,7 +31,7 @@
+  require(Number.isSafeInteger(admission.peerFutureRAMBytes)&&admission.peerFutureRAMBytes>=p.ordinaryRAMBytes&&Number.isSafeInteger(admission.peerFutureNewDiskBytes)&&admission.peerFutureNewDiskBytes>=p.ordinaryNEWBytes,"Peer/ordinary declaration missing");
+  const created=Date.parse(admission.createdAtUTC),start=Date.parse(admission.startByUTC),active=Date.parse(admission.operationDeadlineUTC),whole=Date.parse(admission.absoluteDeadlineUTC);
+  require([created,start,active,whole].every(Number.isFinite)&&start-created===10000&&active-created===40000&&whole-created===60000,"Fixed original60/40/20/10 clock differs");
++ require(p.targetPID===79088&&p.targetWindowNumber===null&&p.targetBirth===null,"A current window must be discovered");
+- require(p.phase==="p69-existing-preview-diagnostic-02"&&p.targetPID===79088&&p.targetUID===501&&p.targetGID===20&&p.targetWindowNumber===6092&&JSON.stringify(p.targetBirth)==="[1796928405,190489]"&&JSON.stringify(sorted(p.targetBounds))==='{"Height":652,"Width":420,"X":750,"Y":113}'&&p.targetProvisionalObservationOnly===true,"Exact provisional observed address required; no carrier acceptance inferred");
+  let source=files["READ.template.py"];
+  const replace=(token,value)=>{require(source.split(token).length===2,"Unique binding missing: "+token);source=source.replace(token,JSON.stringify(JSON.stringify(value)));};
+  replace("ROOT_FILL_PLAN",p);replace("ROOT_FILL_AD",admission);replace("ROOT_FILL_READONLY_AX",files["READONLY-AX.py"]);

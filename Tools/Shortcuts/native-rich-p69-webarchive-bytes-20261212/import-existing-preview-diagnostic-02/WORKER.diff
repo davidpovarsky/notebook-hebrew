@@ -1,0 +1,37 @@
+--- a/READ.template.py
++++ b/READ.template.py
+@@ -367,13 +367,19 @@
+ def ui_read():
+  global ax_end,stage
+  stage="current PID identity";before=identity(79088,True);result["targetBefore"]=before
++ assert before["status"]=="PRESENT" and before["uid"]==PLAN["targetUID"] and before["gid"]==PLAN["targetGID"] and before["birth"]==PLAN["targetBirth"] and before["path"]==PLAN["targetProcessPath"],"Recorded provisional target identity differs or is absent"
++ stage="current provisional CG address";state=cg()
++ candidates=[w for w in state["windows"] if w["number"]==PLAN["targetWindowNumber"]]
+- assert before["status"]=="PRESENT" and before["uid"]==501 and before["path"]==PLAN["targetProcessPath"],"Current target identity differs or is absent"
+- stage="current CG discovery";state=cg()
+- candidates=[w for w in state["windows"] if w["owner"]=="Shortcuts" and w["pid"]==79088 and w["onScreen"] and w["layer"]==0]
+  result["CGDiscovery"]={"atUTC":now(),"frontmostPID":state["frontmostPID"],"qaAppCount":state["qaAppCount"],
++                        "targetCandidates":[{k:w[k] for k in ("number","pid","owner","layer","bounds","onScreen")} for w in candidates],"candidateCount":len(candidates),
++                        "addressOnly":True,"carrierIdentityEstablished":False,"requestedWindowNumber":PLAN["targetWindowNumber"],"fallbackWindowAllowed":False}
++ assert len(candidates)==1,"Recorded provisional window is absent or ambiguous; no fallback window"
++ w=candidates[0]
++ address={"PIDPredicate":w["pid"]==PLAN["targetPID"],"ownerPredicate":w["owner"]=="Shortcuts",
++          "boundsPredicate":w["bounds"]==PLAN["targetBounds"],"onScreenPredicate":w["onScreen"] is True,"layerPredicate":w["layer"]==0}
++ result["provisionalAddressPredicates"]=address
++ assert all(address.values()),"Recorded provisional window tuple changed; no fallback window"
++ ops=cg_operands(state,w);result["CGBefore"]=ops
+-                        "targetCandidates":[{k:w[k] for k in ("number","pid","owner","layer","bounds","onScreen")} for w in candidates],"candidateCount":len(candidates)}
+- assert len(candidates)==1,"Current candidate is absent or ambiguous; no old window number substituted"
+- w=candidates[0];ops=cg_operands(state,w);result["CGBefore"]=ops
+  assert ops["exactCGMatchPredicate"] and ops["frontmostPredicate"] and ops["QAAbsentPredicate"] and ops["overlapPredicate"],"Original current CG predicate refused"
+  stage="current AX read";ax_end=time.monotonic()+8
+  with NativeAX(axleft) as ax:
+@@ -402,7 +408,7 @@
+ 
+ try:
+  assert sys.platform=="darwin" and os.getuid()==os.geteuid()==0 and socket.gethostname()==PLAN["hostname"],"Host/caller mismatch"
++ assert PLAN["phase"]=="p69-existing-preview-diagnostic-02" and PLAN["targetPID"]==79088 and PLAN["targetWindowNumber"]==6092 and PLAN["targetProvisionalObservationOnly"] is True
+- assert PLAN["phase"]=="p69-existing-preview-diagnostic-01" and PLAN["targetPID"]==79088 and PLAN["targetWindowNumber"] is None
+  assert AD["schema"]=="NotebookP69ExistingPreviewDiagnosticAdmission.v1" and AD["authorized"] is True
+  assert AD["phase"]==PLAN["phase"] and isinstance(AD["rootAuthority"],str) and AD["rootAuthority"]
+  assert AD["planCanonicalSHA256"]==hashlib.sha256(json.dumps(PLAN,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()

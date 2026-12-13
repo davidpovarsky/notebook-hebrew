@@ -1,0 +1,101 @@
+[
+  {
+    "op": "replace",
+    "path": "/phase",
+    "value": "p69-existing-preview-diagnostic-02"
+  },
+  {
+    "op": "replace",
+    "path": "/targetWindowNumber",
+    "value": 6092
+  },
+  {
+    "op": "replace",
+    "path": "/targetBirth",
+    "value": [
+      1796928405,
+      190489
+    ]
+  },
+  {
+    "op": "replace",
+    "path": "/currentWindowDiscovery",
+    "value": "Address only exact provisional CG number6092 from actual1b514; require fresh recorded PID/birth/UID/GID/path and exact number/bounds/owner/layer/onScreen continuity, then unchanged CG/frontmost/QA/overlap and bounded AX exact carrier/Add/Replace predicates. No fallback window or acceptance by number/geometry alone."
+  },
+  {
+    "op": "add",
+    "path": "/targetUID",
+    "value": 501
+  },
+  {
+    "op": "add",
+    "path": "/targetGID",
+    "value": 20
+  },
+  {
+    "op": "add",
+    "path": "/targetBounds",
+    "value": {
+      "Height": 652,
+      "Width": 420,
+      "X": 750,
+      "Y": 113
+    }
+  },
+  {
+    "op": "add",
+    "path": "/targetProvisionalObservationOnly",
+    "value": true
+  },
+  {
+    "op": "add",
+    "path": "/observationPredecessor",
+    "value": {
+      "commit": "1b514b8bccf3db3740f861e531cb4c54d66abb69",
+      "directory": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-existing-preview-diagnostic-01/actual-01",
+      "jobID": "job_eb6eeb2d5447",
+      "resultFile": "RESULT.raw.json",
+      "resultBytes": 18328,
+      "resultSHA256": "f2eed75a834503bf791fb82eac808b07651edd0a92712c27c7f7c325459b0600",
+      "executedSourceFile": "READ.actual.py",
+      "executedSourceBytes": 47343,
+      "executedSourceSHA256": "9b675dfb3cabfd7dbbd65cfe3419a96ed5c230f840d7b7763b864861692247d9",
+      "providerFile": "PROVIDER-TERMINAL.raw.json",
+      "providerBytes": 23881,
+      "providerSHA256": "73b44af63d34251f0fe6d34a2643fdded90b048f0dc3a6a16086e817617b525d",
+      "outcome": "CURRENT_GUARD_OR_READ_REFUSED",
+      "naturalProviderExitCode": 1,
+      "consumed": true,
+      "CGObservationUTC": "2026-12-13T07:36:20.823385+00:00",
+      "originalCandidateCount": 25,
+      "provisionalTuple": {
+        "bounds": {
+          "Height": 652,
+          "Width": 420,
+          "X": 750,
+          "Y": 113
+        },
+        "layer": 0,
+        "number": 6092,
+        "onScreen": true,
+        "owner": "Shortcuts",
+        "pid": 79088
+      },
+      "targetProcess": {
+        "pid": 79088,
+        "uid": 501,
+        "gid": 20,
+        "birth": [
+          1796928405,
+          190489
+        ],
+        "path": "/System/Applications/Shortcuts.app/Contents/MacOS/Shortcuts"
+      },
+      "AXReadReached": false,
+      "carrierIdentified": false,
+      "payloadAcceptance": false,
+      "originalImportProtectedPostflight": false,
+      "use": "Only address a future separately admitted read; no reuse of prior clock, window grant, peer forecast, or acceptance."
+    }
+  }
+]

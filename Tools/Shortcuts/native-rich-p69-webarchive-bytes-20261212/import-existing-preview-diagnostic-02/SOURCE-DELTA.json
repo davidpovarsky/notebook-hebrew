@@ -1,0 +1,78 @@
+{
+  "schema": "NotebookP69ProvisionalPreviewReadDelta.v1",
+  "baselineCommit": "9d85f5865c6b55fcbe63bb2abcbfde8347068d60",
+  "baselineDirectory": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-existing-preview-diagnostic-01",
+  "actualPredecessor": "1b514b8bccf3db3740f861e531cb4c54d66abb69",
+  "worker": {
+    "beforeSHA256": "1a80eb15983f5df0ea7da457ea898b2c3ba233daa049a9592ac0900f43260502",
+    "afterSHA256": "8d7d13c52e3b978c1579ecc752382376bd27c1c38d044b51cac9fded7ce6b835",
+    "literalPatches": [
+      {
+        "name": "initial-target-identity",
+        "before": " assert before[\"status\"]==\"PRESENT\" and before[\"uid\"]==501 and before[\"path\"]==PLAN[\"targetProcessPath\"],\"Current target identity differs or is absent\"",
+        "after": " assert before[\"status\"]==\"PRESENT\" and before[\"uid\"]==PLAN[\"targetUID\"] and before[\"gid\"]==PLAN[\"targetGID\"] and before[\"birth\"]==PLAN[\"targetBirth\"] and before[\"path\"]==PLAN[\"targetProcessPath\"],\"Recorded provisional target identity differs or is absent\""
+      },
+      {
+        "name": "provisional-CG-address",
+        "before": " stage=\"current CG discovery\";state=cg()\n candidates=[w for w in state[\"windows\"] if w[\"owner\"]==\"Shortcuts\" and w[\"pid\"]==79088 and w[\"onScreen\"] and w[\"layer\"]==0]\n result[\"CGDiscovery\"]={\"atUTC\":now(),\"frontmostPID\":state[\"frontmostPID\"],\"qaAppCount\":state[\"qaAppCount\"],\n                        \"targetCandidates\":[{k:w[k] for k in (\"number\",\"pid\",\"owner\",\"layer\",\"bounds\",\"onScreen\")} for w in candidates],\"candidateCount\":len(candidates)}\n assert len(candidates)==1,\"Current candidate is absent or ambiguous; no old window number substituted\"\n w=candidates[0];ops=cg_operands(state,w);result[\"CGBefore\"]=ops",
+        "after": " stage=\"current provisional CG address\";state=cg()\n candidates=[w for w in state[\"windows\"] if w[\"number\"]==PLAN[\"targetWindowNumber\"]]\n result[\"CGDiscovery\"]={\"atUTC\":now(),\"frontmostPID\":state[\"frontmostPID\"],\"qaAppCount\":state[\"qaAppCount\"],\n                        \"targetCandidates\":[{k:w[k] for k in (\"number\",\"pid\",\"owner\",\"layer\",\"bounds\",\"onScreen\")} for w in candidates],\"candidateCount\":len(candidates),\n                        \"addressOnly\":True,\"carrierIdentityEstablished\":False,\"requestedWindowNumber\":PLAN[\"targetWindowNumber\"],\"fallbackWindowAllowed\":False}\n assert len(candidates)==1,\"Recorded provisional window is absent or ambiguous; no fallback window\"\n w=candidates[0]\n address={\"PIDPredicate\":w[\"pid\"]==PLAN[\"targetPID\"],\"ownerPredicate\":w[\"owner\"]==\"Shortcuts\",\n          \"boundsPredicate\":w[\"bounds\"]==PLAN[\"targetBounds\"],\"onScreenPredicate\":w[\"onScreen\"] is True,\"layerPredicate\":w[\"layer\"]==0}\n result[\"provisionalAddressPredicates\"]=address\n assert all(address.values()),\"Recorded provisional window tuple changed; no fallback window\"\n ops=cg_operands(state,w);result[\"CGBefore\"]=ops"
+      },
+      {
+        "name": "phase-and-target-guard",
+        "before": " assert PLAN[\"phase\"]==\"p69-existing-preview-diagnostic-01\" and PLAN[\"targetPID\"]==79088 and PLAN[\"targetWindowNumber\"] is None",
+        "after": " assert PLAN[\"phase\"]==\"p69-existing-preview-diagnostic-02\" and PLAN[\"targetPID\"]==79088 and PLAN[\"targetWindowNumber\"]==6092 and PLAN[\"targetProvisionalObservationOnly\"] is True"
+      }
+    ],
+    "forwardAndInverseExact": true
+  },
+  "binder": {
+    "beforeSHA256": "7ab7cddce581055d21df8d668d338fe2042d84922cbce94eb17b75c9419c1558",
+    "afterSHA256": "b4214b0ed52b933338d0e6a4462a539e09b2036dc76a78134ed52e1cca506096",
+    "literalPatches": [
+      {
+        "name": "worker-pin",
+        "before": "1a80eb15983f5df0ea7da457ea898b2c3ba233daa049a9592ac0900f43260502",
+        "after": "8d7d13c52e3b978c1579ecc752382376bd27c1c38d044b51cac9fded7ce6b835"
+      },
+      {
+        "name": "plan-pin",
+        "before": "21dc18f04358d8e7d8dde40577fca39b4d667f9254d93e19e0f39197373ced24",
+        "after": "d734cad37c210cd6143f82371ea3d69656c582ff496df14c6a4ea1b7861b2998"
+      },
+      {
+        "name": "explicit-provisional-address",
+        "before": " require(p.targetPID===79088&&p.targetWindowNumber===null&&p.targetBirth===null,\"A current window must be discovered\");",
+        "after": " require(p.phase===\"p69-existing-preview-diagnostic-02\"&&p.targetPID===79088&&p.targetUID===501&&p.targetGID===20&&p.targetWindowNumber===6092&&JSON.stringify(p.targetBirth)===\"[1796928405,190489]\"&&JSON.stringify(sorted(p.targetBounds))==='{\"Height\":652,\"Width\":420,\"X\":750,\"Y\":113}'&&p.targetProvisionalObservationOnly===true,\"Exact provisional observed address required; no carrier acceptance inferred\");"
+      }
+    ],
+    "forwardAndInverseExact": true
+  },
+  "plan": {
+    "beforeSHA256": "21dc18f04358d8e7d8dde40577fca39b4d667f9254d93e19e0f39197373ced24",
+    "afterSHA256": "d734cad37c210cd6143f82371ea3d69656c582ff496df14c6a4ea1b7861b2998",
+    "forwardAndInverseExact": true,
+    "changedPaths": [
+      "/phase",
+      "/targetWindowNumber",
+      "/targetBirth",
+      "/currentWindowDiscovery",
+      "/targetUID",
+      "/targetGID",
+      "/targetBounds",
+      "/targetProvisionalObservationOnly",
+      "/observationPredecessor"
+    ]
+  },
+  "AXUnchangedSHA256": "6577d1109164052d1406f3eb7205361a1c129d4e3718a3e71dc134e0a35d2b5d",
+  "originalHelpersAndAXPredicatesUnchanged": true,
+  "addressOnly": true,
+  "acceptanceByNumberOrGeometryAlone": false,
+  "noFallback": true,
+  "noOtherWindowContentScan": true,
+  "original01RefusalUnchanged": true,
+  "originalImport03FailureUnchanged": true,
+  "originalProtectedPostflightFalse": true,
+  "runtimeAdmission": false,
+  "MacCalls": 0,
+  "canonicalPlanSHA256": "d491a01cf236c832e7cb1ceccd2ceb45f6067aee7ad6062de9888370f6547487"
+}
