@@ -1,0 +1,83 @@
+{
+  "status": "NATIVE2_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE",
+  "executedCases": 2,
+  "simulator": "DDCC9A4E-C26A-4F2A-8A0C-407FA9498F84",
+  "exitCode": 0,
+  "ownTestPhaseClosure": {
+    "at": "2026-12-13T21:06:54.514453+00:00",
+    "phase": "test",
+    "identity": {
+      "pid": 3834,
+      "ppid": 3059,
+      "pgid": 3834,
+      "birth": [
+        1797195787,
+        622308
+      ]
+    },
+    "pid": 3834,
+    "returncode": 0,
+    "timedOut": false,
+    "childReaped": true,
+    "cleanupActions": [],
+    "seconds": 226.86012287499994,
+    "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+    "ownedGroupStillExists": false,
+    "leaderIdentityAfter": null,
+    "ownedGroupClosed": true,
+    "logSHA256": "d4708578a0f6b612c2bbf244484a53c3b189d1e4bdeea087c8c4d0b523a6fc76"
+  },
+  "extract-summary-exit": 0,
+  "extract-tests-exit": 0,
+  "qualification": {
+    "exactCaseCount": 2,
+    "cases": [
+      {
+        "identity": "AttachmentPickerTests/testOverlappingPickersKeepTheirOwnEditorAndCompleteOnce()",
+        "case": "AttachmentPickerTests/testOverlappingPickersKeepTheirOwnEditorAndCompleteOnce",
+        "result": "Passed"
+      },
+      {
+        "identity": "AttachmentPickerTests/testReloadAndCancellationCannotRetargetLateCallbacks()",
+        "case": "AttachmentPickerTests/testReloadAndCancellationCannotRetargetLateCallbacks",
+        "result": "Passed"
+      }
+    ],
+    "startedExactlyOnce": true,
+    "passedExactlyOnce": true,
+    "skipped": 0,
+    "unexpectedCases": [],
+    "testCaseLines": [
+      "Test Case '-[NotebookEditorSDKNativeTests.AttachmentPickerTests testOverlappingPickersKeepTheirOwnEditorAndCompleteOnce]' started.",
+      "Test Case '-[NotebookEditorSDKNativeTests.AttachmentPickerTests testOverlappingPickersKeepTheirOwnEditorAndCompleteOnce]' passed (16.157 seconds).",
+      "2026-12-13 21:06:41.177952+0000 NotebookEditorSDKNativeHost[4673:21100] [hapi]        CHHapticPattern.mm:509   +[CHHapticPattern patternForKey:error:]: Failed to read pattern library data: Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201chapticpatternlibrary.plist\\342\\200Test Case '-[NotebookEditorSDKNativeTests.AttachmentPickerTests testReloadAndCancellationCannotRetargetLateCallbacks]' started.",
+      "Test Case '-[NotebookEditorSDKNativeTests.AttachmentPickerTests testReloadAndCancellationCannotRetargetLateCallbacks]' passed (9.813 seconds)."
+    ]
+  },
+  "testLogSHA256": "d4708578a0f6b612c2bbf244484a53c3b189d1e4bdeea087c8c4d0b523a6fc76",
+  "shutdownExitCode": 0,
+  "shutdownPhaseClosure": {
+    "at": "2026-12-13T21:07:21.569480+00:00",
+    "phase": "shutdown",
+    "identity": {
+      "pid": 5114,
+      "ppid": 3059,
+      "pgid": 5114,
+      "birth": [
+        1797196035,
+        327633
+      ]
+    },
+    "pid": 5114,
+    "returncode": 0,
+    "timedOut": false,
+    "childReaped": true,
+    "cleanupActions": [],
+    "seconds": 6.240422459000001,
+    "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+    "ownedGroupStillExists": false,
+    "leaderIdentityAfter": null,
+    "ownedGroupClosed": true,
+    "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
