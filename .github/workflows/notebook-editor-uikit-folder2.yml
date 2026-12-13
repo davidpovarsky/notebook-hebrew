@@ -1,0 +1,66 @@
+name: Notebook retained-build UIKit FolderAccess lifetime acceptance (2)
+
+on:
+  push:
+    branches:
+      - test/notebook-uikit-folder2-reuse-ci-20261213-ilan
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: notebook-editor-uikit-folder2-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  editor-uikit-folder2:
+    if: github.ref == 'refs/heads/test/notebook-uikit-folder2-reuse-ci-20261213-ilan' && github.event.repository.private == false
+    runs-on: xcode-27
+    timeout-minutes: 50
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out exact current source and isolated CI controls
+        id: checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Packages/NotebookKit/
+            /Packages/NotesSyncKit/
+            /Config/
+            /Tools/Validation/editor-uikit-folder2/
+            /.github/workflows/notebook-editor-uikit-folder2.yml
+
+      - name: Retrieve the exact retained BFT artifact from the closed original run
+        id: retained
+        timeout-minutes: 5
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '16688206804'
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          repository: davidpovarsky/notebook-hebrew
+          run-id: '49141249571'
+          path: ${{ runner.temp }}/notebook-uikit-folder2-prior-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Requalify retained Products and run the two original UIKit FolderAccess lifetime tests
+        run: python3 -B Tools/Validation/editor-uikit-folder2/coordinator.py run
+
+      - name: Independently close owned processes, GUI jobs and simulator
+        if: always() && steps.checkout.outcome == 'success'
+        run: python3 -B Tools/Validation/editor-uikit-folder2/coordinator.py close
+
+      - name: Preserve exact Products, raw xcresult and full receipts
+        if: always() && steps.checkout.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: notebook-uikit-folder2-reuse-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/notebook-editor-uikit-folder2-4f4f78264a4e-${{ github.run_id }}-${{ github.run_attempt }}/delivery/
+          if-no-files-found: warn
+          retention-days: 1
+          compression-level: 0

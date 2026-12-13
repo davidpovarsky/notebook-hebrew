@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-13T18:00:51.050729+00:00",
+  "sourceSHA": "4f4f78264a4e5a831940639667d08613e3c0cb5f",
+  "sourceCount": 449,
+  "allSourceHashesVerified": true,
+  "manifestSHA256": "839dbd7dc12c775085c4bfea5fa20442bd6c466742119e170ed26c03a8d06e97",
+  "unchangedOriginalControls": {
+    "original_uikit.py": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "unit_acceptance.py": "ebe8251ccfb0943ad60ed2c74e2577b07f0821e25e213fb5d42618bc187e1fc3",
+    "ci_binding.py": "f4145b97743f7a38a85e149cc2f87d6e6656196fcad25761c773568ec07bfe29",
+    "startup_diagnostic.py": "d69412c0b8cd723bc5aaad95e92721cad90330b4d07c218b389d01343be34c4e",
+    "submit_gui_job.py": "c9eedc00bba20629770208ca9ba6498d212b2c8da5c61dfd0ba6b322ba04eb53",
+    "manifest.json": "839dbd7dc12c775085c4bfea5fa20442bd6c466742119e170ed26c03a8d06e97",
+    "original-source-manifest.json": "136ccfde84351e7823b071e414c6ca18902d5724a88b3e0c3506e17bf395d5f1",
+    "EXPECTED-UIKIT-FOLDER2.json": "acfd8b13af834a677277cbf7ae93ca06dbe4070a7f7db3933cd2bee14255aefe"
+  },
+  "buildAdmissionIdenticalToAcceptedA2ced": true,
+  "reportingChecks": [
+    {
+      "phase": "test",
+      "actual": {
+        "outcome": "FAILED",
+        "executedCases": 3
+      },
+      "observed": {
+        "nativeStatus": "EXECUTED_NOT_ACCEPTED",
+        "nativeExecutedCases": 3
+      }
+    },
+    {
+      "phase": "test",
+      "actual": {
+        "outcome": "FAILED",
+        "executedCases": 0
+      },
+      "observed": {
+        "nativeStatus": "NOT_RUN"
+      }
+    },
+    {
+      "phase": "test",
+      "actual": {
+        "outcome": "PASSED",
+        "executedCases": 3
+      },
+      "observed": {
+        "nativeStatus": "NOT_RUN"
+      }
+    },
+    {
+      "phase": "build",
+      "actual": {
+        "outcome": "FAILED",
+        "executedCases": 3
+      },
+      "observed": {
+        "nativeStatus": "NOT_RUN"
+      }
+    }
+  ],
+  "pinnedReceiptCount": 15,
+  "pinSHA256": "60db345ec3d394f7f8bbcf388253ea1d01ace93a46ca1de151304812515fad75",
+  "newNativeTests": "NOT_RUN",
+  "triggered": false
+}

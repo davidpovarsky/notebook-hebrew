@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "sourceSHA": "4f4f78264a4e5a831940639667d08613e3c0cb5f",
+  "sourceParent": "e75ea5f3fa7925ea4698ef3cb8a60a34d1853cbe",
+  "sourceFiles": 449,
+  "sourceBytes": 9027566,
+  "originalUnitDriver": {
+    "commit": "b8b10bafcfd68a5f8003a26c9d2c1fad9fd8cb96",
+    "path": "Documentation/Validation/UIKit-Rich3-20261211/run_uikit3.py",
+    "SHA256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "byteIdentical": true
+  },
+  "controllerBasis": {
+    "freshBFT": "708885bdc922c04613b031d91cc11eb6b42e8ab5",
+    "independentDiagnostic": "b4b192134d1efbe21755534ad6e06a98fe8a26ca",
+    "nativeWaitAndDeadlinesUnchanged": true
+  },
+  "cohort": [
+    "NotebookEditorSDKNativeTests/FolderAccessTests/testEachFolderPickerKeepsItsOwnSelectionDelegate",
+    "NotebookEditorSDKNativeTests/FolderAccessTests/testFolderPickerCancellationIsTerminalAndReleasesCompletionOwner"
+  ],
+  "originalHostMethodsPreserved": 15,
+  "originalHostFixtureSHA256": "61d68d2578687b3e615b0c033c1cfa141c84ab73c44e8eb12674d2be23d84096",
+  "originalHostFixtureReconstruction": "No host fixture change; all15 methods and helpers are preserved as a whole byte-identical file",
+  "freshBFTRequired": true,
+  "retainedProductsUsed": false,
+  "deadlines": {
+    "resolve": 240,
+    "build": 900,
+    "boot": 60,
+    "bootstatus": 180,
+    "test": 360,
+    "extractEach": 60,
+    "shutdown": 60,
+    "termGrace": 10,
+    "killGrace": 10
+  },
+  "resourceForecast": {
+    "sourceBytes": 9027566,
+    "buildJobs": 1,
+    "workRAMGiB": 2,
+    "additionalTestDiagnosticBytes": 134217728,
+    "separateRAMReserveBytes": 536870912,
+    "sharedMacAllocation": 0
+  },
+  "diagnostic": {
+    "byteIdenticalToB4": true,
+    "noOutputThresholdSeconds": 180,
+    "sampleSeconds": 1,
+    "sampleDeadlineSeconds": 15,
+    "noNativeWaitCallback": true,
+    "failureAffectsAcceptance": false
+  },
+  "coverage": [
+    "two simultaneously retained original UIDocumentPicker delegates remain independent",
+    "original selection and cancellation deliver each completion exactly once",
+    "terminal completion releases its captured owner while the picker and delegate stay alive"
+  ],
+  "limitations": [
+    "No physical Files UI presentation, security-scoped bookmark, or release acceptance"
+  ],
+  "separateFrozenCaretSource": "eb9fd00f35a96b4775d5d25721c4a1aad9cee102",
+  "acceptedCohortsNotInvoked": [
+    "UIKitTable3",
+    "FileOpener2",
+    "reloadXCUI3",
+    "serializedUIKit3",
+    "RichTableLayoutMac4",
+    "Kit141",
+    "RichTextDirection3"
+  ],
+  "sourceReview": "Root e75 plus independent Daniel source review; this source4f4f adds only the original direct PBX reference; native pending",
+  "nativeStatus": "NOT_RUN",
+  "CIStatus": "NOT_TRIGGERED",
+  "separateFrozenSelectionSource": "20df503b2fddeda67655e65321ea084c8ef31533",
+  "sourceProductCommit": "e75ea5f3fa7925ea4698ef3cb8a60a34d1853cbe",
+  "nativeRegistrationCommit": "4f4f78264a4e5a831940639667d08613e3c0cb5f"
+}
