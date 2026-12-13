@@ -1,0 +1,76 @@
+--- OriginalControl/run_uikit4.py
++++ RecoveryV3/run_uikit4.py
+@@ -24,19 +24,19 @@
+ import time
+ import traceback
+ 
+-ROOT = Path('/Users/m1/builds/notebook-editor-uikit-5d1c1ec6')
++ROOT = Path('/Users/m1/builds/notebook-reload-xcui3-v3-3ebed39c')
+ CONTROL = ROOT / 'native-uikit-reload-ui01'
+-SOURCE_SHA = 'eb82569db542cf09a3d13f8a9c8bb273481dc12d'
++SOURCE_SHA = 'e19baef5cab62543cbc3f85a2faaaa0172adbcf4'
+ RESOLVER_SOURCE_SHA = 'b217c10a4acd15872ddae4498ef7e54b213fdf63'
+ RESOLVER_COMPATIBILITY_SHA = 'ef2d5391b287ffca25444b79f7abb47d7da83b24bf5d7372737682dfbcf147fc'
+ PROVIDER_SHA = None  # This SDK-only target has no external managed-provider dependency.
+-MANIFEST_SHA = '0e565b4159339c565f9db78282c13876e002328afca71a963945c66f0ce9a49e'
++MANIFEST_SHA = '18ec84f2d3797d33429333e87b1c91cf878c1d18f1826bd5a239766fb3ab2961'
+ LOCK_SHA = '35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660'
+-EXPECTED_SHA = '67b0888bf90a18cd0f0f98686fb80b7a3915386c12541502dd148b1d88db15e1'
+-ROOT_AGENT = 'agent-be124d18093f4c47ba0bcb1781de807a'
+-PROFILE = 'ios27-Debug-EditorSDKUIKit2-5d1c1ec6'
+-PACKAGE_KEY = 'e4c21eb7ee12213e52f381db'
+-WORKSPACE_LOCK_KEY = 'f7bdb7b3b59d19a81d4d1cfe.workspace.lock'
++EXPECTED_SHA = 'cf958b7651272c2d93a0cf8f597b033cf41791f1d0dca922ba96e9bdf27741cb'
++ROOT_AGENT = 'agent-84692119a8ba45c7bc5b4f066c54a93d'
++PROFILE = 'ios27-Debug-ReloadXCUI3-3ebed39c'
++# Package/workspace keys are bound by the original helper for this new namespace.
++
+ HELPER = '/Users/m1/.local/bin/mac-storage'
+ PHASE = None
+ EV = None
+@@ -310,7 +310,7 @@
+ def verify_source():
+     assert sha(ROOT / 'SOURCE-MANIFEST-RELOAD-XCUI01.json') == MANIFEST_SHA
+     value = source_snapshot(ROOT, MANIFEST)
+-    assert value['entryCount'] == 440 and not value['mismatches'], value['mismatches']
++    assert value['entryCount'] == 446 and not value['mismatches'], value['mismatches']
+     assert sha(BASELINE) == sha(PROJECT_LOCK) == LOCK_SHA
+     return value
+ 
+@@ -341,11 +341,16 @@
+     plan = json.loads(path.read_text())
+     assert plan['workspace'] == str(ROOT / 'source')
+     assert plan['project'] == 'NotebookEditorSDK' and plan['profile'] == PROFILE
+-    assert plan['package_key'] == PACKAGE_KEY and plan['workspace_lock_key'] == WORKSPACE_LOCK_KEY
++    binding = json.loads((CONTROL / 'NAMESPACE-BINDING.json').read_text())
++    assert binding['sourceSHA'] == SOURCE_SHA and binding['rootAgentID'] == ROOT_AGENT
++    assert binding['runnerSHA256'] == sha(__file__) and binding['storagePlanSHA256'] == sha(path)
++    assert binding['freshDerivedAndCheckoutsAbsentAtBinding'] is True
++    assert re.fullmatch(r'[0-9a-f]{24}', plan['package_key'])
++    assert re.fullmatch(r'[0-9a-f]{24}\.workspace\.lock', plan['workspace_lock_key'])
+     assert re.fullmatch(r'[0-9a-f]{24}', plan['job_key'])
+     assert plan['derived'] == '/Users/m1/caches/managed/derived/' + plan['job_key']
+     assert plan['sources'] == '/Users/m1/caches/managed/sources/' + plan['job_key']
+-    assert plan['packages'] == '/Users/m1/caches/managed/packages/' + PACKAGE_KEY
++    assert plan['packages'] == '/Users/m1/caches/managed/packages/' + plan['package_key']
+     actual = json.loads(metadata([HELPER, 'plan', *allocation()], env))
+     assert actual == plan, 'Actual original managed plan must equal the root-frozen plan'
+     save('STORAGE-PLAN.json', plan)
+@@ -359,7 +364,7 @@
+     result = json.loads(result_path.read_text())
+     expected_source = SOURCE_SHA
+     compatibility = None
+-    if phase == 'resolve':
++    if phase == 'resolve' and result['sourceSHA'] != SOURCE_SHA:
+         compatibility_path = CONTROL / 'RESOLVER-COMPATIBILITY.json'
+         assert sha(compatibility_path) == RESOLVER_COMPATIBILITY_SHA
+         compatibility = json.loads(compatibility_path.read_text())
+@@ -750,7 +755,7 @@
+         assert sha(ROOT / 'SOURCE-MANIFEST-RELOAD-XCUI01.json') == MANIFEST_SHA
+         MANIFEST = json.loads((ROOT / 'SOURCE-MANIFEST-RELOAD-XCUI01.json').read_text())
+         assert MANIFEST['notebookSHA'] == SOURCE_SHA and MANIFEST['providerSHA'] == PROVIDER_SHA
+-        assert len(MANIFEST['files']) == len({entry['path'] for entry in MANIFEST['files']}) == 440
++        assert len(MANIFEST['files']) == len({entry['path'] for entry in MANIFEST['files']}) == 446
+         save('SOURCE-BEFORE.json', verify_source())
+         expected = expected_ledger()
+         save('EXPECTED-TESTS.json', expected)
