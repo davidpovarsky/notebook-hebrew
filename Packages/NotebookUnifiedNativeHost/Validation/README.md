@@ -21,6 +21,15 @@ Git objects. It refuses an existing output directory. `PREPARED.json` records
 the exact source hashes and environment; its status is
 `SOURCE_ONLY_NOT_BUILT`.
 
+The generated host also links the original dynamic NotebookKit product.
+Its resource phase uses unchanged `Config/notebookkit-resources.sh` and the
+original privacy manifest from the selected Notebook Git revision. Xcode's
+generated App Intents metadata and the original NotebookKit/SwiftMath bundles
+are finalized by that original script **before** the framework's
+`CodeSignOnCopy` embedding phase, matching the existing native host projects.
+The empty anytype host source and original Keychain entitlements remain intact.
+The copied support files and phase identity are explicit prepared inputs.
+
 The current prepared source uses Notebook
 `98d52e3c95e81324c96666a7741aaaa5119a4a93`, including NotebookKit tree
 `86b8af429c191f1e3ea95784f1a6a5b2fd6e35cf`, original anytype `e16c4d`
