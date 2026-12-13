@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "status": "TESTS_PASSED_PHYSICAL_HANDOFF_PENDING",
+  "nativeStatus": "PASSED",
+  "phase": "submit-test",
+  "startedAt": "2026-12-13T17:16:30.750171+00:00",
+  "sourceSHA": "60cb8f5f1a24920123fe1bc163593ad2caaf13db",
+  "commands": [
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/inline-adapter14/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-inline-adapter14-60cb8f5f1a24-49138799658-1",
+        "build"
+      ],
+      "log": "submit-build.log",
+      "exitCode": 0,
+      "seconds": 0.08986870900000099,
+      "sha256": "101eb6ec02d51573be23694761caf4c60b4af4f140da26479d043720e0239738",
+      "pid": 1661,
+      "processGroup": 1661,
+      "error": null
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/inline-adapter14/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-inline-adapter14-60cb8f5f1a24-49138799658-1",
+        "test"
+      ],
+      "log": "submit-test.log",
+      "exitCode": 0,
+      "seconds": 0.1734564580000324,
+      "sha256": "5fe51d6a99588a5bc75fd20143300e5d0f1eae2f425bf73f72da9ceeb3e6926f",
+      "pid": 24397,
+      "processGroup": 24397,
+      "error": null
+    }
+  ],
+  "build": {
+    "receipt": "BUILD-RESULT.json",
+    "sha256": "c27a955c389247778e08109c7121f8cedc3a8a0232966a726cfe4472f2125bcf",
+    "outcome": "BUILD_PASSED_TESTS_NOT_RUN",
+    "guiTerminal": {
+      "present": true,
+      "target": "gui/501/com.notebook.qa.inline-adapter14.s60cb8f5f1a24-49138799658-1-build",
+      "pid": null,
+      "lastExitCode": 0
+    },
+    "absenceSamples": [
+      {
+        "sample": 1,
+        "at": "2026-12-13T17:26:29.714934+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-13T17:26:30.843533+00:00",
+        "matched": []
+      }
+    ],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.inline-adapter14.s60cb8f5f1a24-49138799658-1-build",
+        "absent": true,
+        "at": "2026-12-13T17:26:30.858774+00:00"
+      }
+    ]
+  },
+  "test": {
+    "receipt": "RESULT.json",
+    "sha256": "ddc3fa273be8b40564b20e1a3500511d91d041740e81a6ce14afad29f32de9b4",
+    "outcome": "PASSED",
+    "guiTerminal": {
+      "present": true,
+      "target": "gui/501/com.notebook.qa.inline-adapter14.s60cb8f5f1a24-49138799658-1-test",
+      "pid": null,
+      "lastExitCode": 0
+    },
+    "absenceSamples": [
+      {
+        "sample": 1,
+        "at": "2026-12-13T17:26:47.595553+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-13T17:26:48.791304+00:00",
+        "matched": []
+      }
+    ],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.inline-adapter14.s60cb8f5f1a24-49138799658-1-build",
+        "absent": true,
+        "at": "2026-12-13T17:26:48.816355+00:00"
+      },
+      {
+        "phase": "test",
+        "label": "com.notebook.qa.inline-adapter14.s60cb8f5f1a24-49138799658-1-test",
+        "absent": true,
+        "at": "2026-12-13T17:26:48.840600+00:00"
+      }
+    ]
+  },
+  "cleanupSignals": [],
+  "guiClosure": [
+    {
+      "phase": "build",
+      "label": "com.notebook.qa.inline-adapter14.s60cb8f5f1a24-49138799658-1-build",
+      "absent": true,
+      "at": "2026-12-13T17:26:48.898762+00:00"
+    },
+    {
+      "phase": "test",
+      "label": "com.notebook.qa.inline-adapter14.s60cb8f5f1a24-49138799658-1-test",
+      "absent": true,
+      "at": "2026-12-13T17:26:48.919788+00:00"
+    }
+  ],
+  "ownedPhaseAbsenceSamples": [
+    {
+      "sample": 1,
+      "at": "2026-12-13T17:26:49.005671+00:00",
+      "matched": []
+    },
+    {
+      "sample": 2,
+      "at": "2026-12-13T17:26:50.185267+00:00",
+      "matched": []
+    }
+  ],
+  "productsRetention": {
+    "schema": 1,
+    "phase": "retention",
+    "status": "EXACT_PRODUCTS_ARCHIVED",
+    "sourceSHA": "60cb8f5f1a24920123fe1bc163593ad2caaf13db",
+    "startedAt": "2026-12-13T17:26:51.142503+00:00",
+    "commands": [
+      {
+        "command": [
+          "/usr/bin/ditto",
+          "-c",
+          "-k",
+          "--sequesterRsrc",
+          "--keepParent",
+          "/Users/runner/work/_temp/notebook-inline-adapter14-60cb8f5f1a24-49138799658-1/derived/out/Products",
+          "/Users/runner/work/_temp/notebook-inline-adapter14-60cb8f5f1a24-49138799658-1/delivery/Products.zip"
+        ],
+        "log": "retain-products.log",
+        "exitCode": 0,
+        "seconds": 14.339643249999995,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pid": 25335,
+        "processGroup": 25335,
+        "error": null
+      }
+    ],
+    "sourceProductsPath": "/Users/runner/work/_temp/notebook-inline-adapter14-60cb8f5f1a24-49138799658-1/derived/out/Products",
+    "members": 817,
+    "archive": "/Users/runner/work/_temp/notebook-inline-adapter14-60cb8f5f1a24-49138799658-1/delivery/Products.zip",
+    "archiveBytes": 108184739,
+    "archiveSHA256": "4fa2c64dd0ca52feba4641b32de05f9956e330ef824c9401c6740c35644de6b0",
+    "manifestSHA256": "99cecb52b673c5abd1e966e8f1faac5d8667d9795f2d914ffd62c31d52686d66",
+    "buildReceiptSHA256": "c27a955c389247778e08109c7121f8cedc3a8a0232966a726cfe4472f2125bcf",
+    "originalProductsUnchanged": true,
+    "readbackOfEveryManifestMember": true,
+    "buildOutcome": "BUILD_PASSED_TESTS_NOT_RUN",
+    "limits": "Preservation only. Native result and independent closure are separate. Future reuse must verify source, platform, resources, dependencies and runner routing. This is not a native59 or mounted14 build.",
+    "endedAt": "2026-12-13T17:27:07.276312+00:00"
+  },
+  "endedAt": "2026-12-13T17:27:07.277332+00:00",
+  "coordinatorExitMustBeObservedByFollowingStep": true
+}
