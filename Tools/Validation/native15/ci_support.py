@@ -190,6 +190,7 @@ def terminate_group(child, witnesses):
             signal.signal(q, handler)
 
 def run_owned(root, source, command, name, timeout, result, process_file):
+    phase = result["phase"]
     log = Path(root) / name
     started = time.monotonic()
     child = None
@@ -202,9 +203,9 @@ def run_owned(root, source, command, name, timeout, result, process_file):
                                      stderr=subprocess.STDOUT, start_new_session=True)
             started_at = now()
             row = {"kind": "started", "pid": child.pid, "pgid": child.pid,
-                   "privateSession": True, "phase": result["phase"],
+                   "privateSession": True, "phase": phase,
                    "command": command, "startedAt": started_at,
-                   "scopeID": result["phase"] + ":" + str(child.pid) + ":" + started_at,
+                   "scopeID": phase + ":" + str(child.pid) + ":" + started_at,
                    "parentPID": os.getpid(), "leaderIdentity": None, "identityQualified": False}
             leader = process_identity(child.pid)
             assert leader["pgid"] == child.pid and leader["uid"] == os.getuid()
@@ -230,7 +231,7 @@ def run_owned(root, source, command, name, timeout, result, process_file):
             known = remaining if qualified_group(remaining, witnesses) else []
             exited = dict(row or {
                 "pid": child.pid, "pgid": child.pid, "privateSession": True,
-                "phase": result["phase"], "command": command,
+                "phase": phase, "command": command,
                 "scopeID": "unqualified:" + str(child.pid),
                 "identityQualified": False, "leaderIdentity": None})
             exited.update(kind="exited", returnCode=child.poll(),

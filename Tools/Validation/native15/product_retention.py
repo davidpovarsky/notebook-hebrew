@@ -62,7 +62,7 @@ def retain_products(root):
     delivery.mkdir(mode=0o700, exist_ok=True)
     archive = delivery / "Products.zip"
     assert not archive.exists(), "Never overwrite an earlier archive"
-    result = {"schema": 1, "status": "RETENTION_FAILED", "sourceSHA": SOURCE_SHA,
+    result = {"schema": 1, "phase": "retention", "status": "RETENTION_FAILED", "sourceSHA": SOURCE_SHA,
               "startedAt": now(), "commands": [], "sourceProductsPath": str(folder)}
     try:
         command = ["/usr/bin/ditto", "-c", "-k", "--sequesterRsrc", "--keepParent", str(folder), str(archive)]
