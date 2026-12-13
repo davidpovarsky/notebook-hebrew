@@ -1,0 +1,91 @@
+--- BFT.original.py
++++ BFT.template.py
+@@ -1,40 +1,55 @@
+ from native_common import *
+ import plistlib, sys, re
+ 
++RESOLVER_RECEIPTS = {'evidence-resolve-sdk-13dc-01/RESULT.json': 'UNBOUND_RESOLVE_RESULT_SHA', 'evidence-resolve-sdk-13dc-01/RESULT-resolve.json': 'UNBOUND_RESOLVE_PHASE_SHA', 'evidence-resolve-sdk-13dc-01/CHECKOUTS.json': 'UNBOUND_RESOLVE_CHECKOUTS_SHA', 'evidence-resolve-controller13dc-02/RESULT.json': 'UNBOUND_RESOLVE_CONTROLLER_RESULT_SHA', 'evidence-resolve-controller13dc-02/PHYSICAL-CLOSURE.json': 'UNBOUND_RESOLVE_PHYSICAL_SHA', 'resolver-entry13dc-02/RESULT.json': 'UNBOUND_RESOLVE_ENTRY_RESULT_SHA'}
++
++
+ def main():
+-    ev = ROOT / "evidence-bft-current14-01"
++    assert all(re.fullmatch(r"[a-f0-9]{64}", value) for value in RESOLVER_RECEIPTS.values()), "Actual original resolve receipts must be bound before any BFT entry"
++    ev = ROOT / "evidence-bft-sdk-13dc-01"
+     ev.mkdir(exist_ok=False)
+     need, margin = map(float, sys.argv[1:3])
+     result = {"status": "NOT_RUN", "notebookSHA": NOTEBOOK_SHA, "hanlinSHA": HANLIN_SHA,
+               "startedAt": utc(), "nativeTests": "NOT_RUN", "declaredMethods": 14, "executedMethods": 0}
+     try:
+-        receipts = {
+-            "evidence-resolve-sdk-b318-01/RESULT.json": "4a7aeff015a8bd30ce8ee1b5d499f1bb1cb34048b22c855201d4482afaf985b8",
+-            "evidence-resolve-sdk-b318-01/RESULT-resolve.json": "01c021e238ff530190800dc29c0c8d5447e4badadcdb72f219b190acb8396397",
+-            "evidence-resolve-sdk-b318-01/PHYSICAL-CLOSURE.json": "13b585d3b5b291b56ad85eec5ddf59902d10c081ac91fc497e6c35b40a8a0580",
+-            "original-resolver-postread-02/RESULT.json": "5d5c7d48491f21ca1435778e5ff57d58ea49a51d448f8cbe236dd5b402ec2c7a",
+-            "original-resolver-postread-02/PHYSICAL-CLOSURE.json": "41afb9ea53bd9babf156b19a05008df0730ee21127cee341eb8f3e7551217398",
+-        }
++        receipts = RESOLVER_RECEIPTS
+         for name, expected in receipts.items():
+             assert sha(ROOT / name) == expected, name
+-        original_failed = json.loads((ROOT / "evidence-resolve-sdk-b318-01/RESULT.json").read_text())
+-        assert original_failed["status"] == "FAIL_RESOLUTION_OR_ADMISSION"
+-        resolved = json.loads((ROOT / "evidence-resolve-sdk-b318-01/RESULT-resolve.json").read_text())
++        admitted = json.loads((ROOT / "evidence-resolve-sdk-13dc-01/RESULT.json").read_text())
++        resolved = json.loads((ROOT / "evidence-resolve-sdk-13dc-01/RESULT-resolve.json").read_text())
++        rows = json.loads((ROOT / "evidence-resolve-sdk-13dc-01/CHECKOUTS.json").read_text())
++        controller = json.loads((ROOT / "evidence-resolve-controller13dc-02/RESULT.json").read_text())
++        physical = json.loads((ROOT / "evidence-resolve-controller13dc-02/PHYSICAL-CLOSURE.json").read_text())
++        entry = json.loads((ROOT / "resolver-entry13dc-02/RESULT.json").read_text())
++        assert admitted["status"] == "PASS_EXACT_DEPENDENCY_ADMISSION"
++        assert admitted["notebookSHA"] == NOTEBOOK_SHA and admitted["hanlinSHA"] == HANLIN_SHA
++        assert admitted["declaredMethods"] == 14 and admitted["executedMethods"] == 0
++        assert admitted["lockBeforeSHA256"] == admitted["lockAfterSHA256"] == LOCK_SHA
++        assert admitted["pinChanges"] == {} and admitted["sourceAfter"]["changed"] == []
++        assert admitted["checkoutCount"] == 20 and admitted["exactCleanCheckouts"] is True
++        assert len(rows) == 20 and all(x["matches"] for x in rows)
++        assert sorted(x["identity"] for x in rows) == admitted["checkoutIdentities"]
+         assert resolved["phase"] == "resolve" and resolved["exitCode"] == 0 and resolved["timedOut"] is False
+-        assert json.loads((ROOT / "evidence-resolve-sdk-b318-01/PHYSICAL-CLOSURE.json").read_text())["closed"] is True
+-        remaining = json.loads((ROOT / "original-resolver-postread-02/RESULT.json").read_text())
+-        assert remaining["exitCode"] == 0 and remaining["timedOut"] is False
+-        assert remaining["originalResolvedPhaseSHA256"] == receipts["evidence-resolve-sdk-b318-01/RESULT-resolve.json"]
+-        assert remaining["originalResolverRepeated"] is False
+-        admitted = remaining["postread"]
+-        assert admitted["status"] == "PASS_COMPLETE_ORIGINAL_POSTREAD_WITH_EXISTING_MAKTABAH60_CONTRACT"
+-        assert admitted["beforeSHA256"] == admitted["afterSHA256"] == LOCK_SHA
+-        assert admitted["pinChanges"] == {} and admitted["source"]["changed"] == []
+-        assert len(admitted["checkouts"]) == 20 and all(x["matches"] for x in admitted["checkouts"])
+-        assert json.loads((ROOT / "original-resolver-postread-02/PHYSICAL-CLOSURE.json").read_text())["closed"] is True
++        assert admitted["execution"] == resolved
++        assert controller["state"] == "ORIGINAL_RESOLVE_PASS_PENDING_INDEPENDENT_PHYSICAL_CLOSURE"
++        assert controller["originalResolverResultSHA256"] == receipts["evidence-resolve-sdk-13dc-01/RESULT.json"]
++        assert controller["supervision"]["exitCode"] == 0 and controller["supervision"]["ownedGroupsClosed"] is True
++        assert controller["supervision"]["failure"] is None
++        assert physical["state"] == "PHYSICALLY_CLOSED_SOURCE_REVERIFIED"
++        assert physical["resultSHA256"] == receipts["evidence-resolve-controller13dc-02/RESULT.json"]
++        assert physical["newBFTAdmissionEligible"] is True
++        assert physical["normalOwnLocksFree"] is True and physical["ownGUIAbsent"] is True
++        assert physical["futureRAMGiB"] == physical["futureNewGiB"] == 0 and physical["source"]["changed"] == []
++        assert entry["state"] == "ORIGINAL_RESOLVE_CLOSED_BFT_SEPARATELY_GATED"
++        assert entry["controllerResultSHA256"] == receipts["evidence-resolve-controller13dc-02/RESULT.json"]
++        assert entry["physicalClosureSHA256"] == receipts["evidence-resolve-controller13dc-02/PHYSICAL-CLOSURE.json"]
++        assert entry["closerExitCode"] == 0 and entry["closerOwnedClosure"]["ownedGroupClosed"] is True
++        before = ROOT / "evidence-resolve-sdk-13dc-01/BEFORE-Package.resolved"
++        after = ROOT / "evidence-resolve-sdk-13dc-01/AFTER-Package.resolved"
++        assert sha(before) == sha(after) == LOCK_SHA and before.read_bytes() == after.read_bytes()
+         save(ev, "DEPENDENCY-ADMISSION.json", {"receipts": receipts,
+-            "originalFailedMetadataReceiptsRetained": True, "originalResolutionRepeated": False,
+-            "originalResolveExitCode": 0, "remainingCompletePostreadAccepted": True,
++            "normalOriginalResolverAccepted": True, "originalResolutionRepeated": False,
++            "originalResolveExitCode": 0, "independentPhysicalClosureAccepted": True,
+             "lockSHA256": LOCK_SHA, "pins": 20, "nativeTests": "NOT_RUN"})
+         preflight(ev, need, margin)
+         deps = checkouts()
+@@ -46,7 +61,7 @@
+         # The old439 staging/result remain historical; never generate a second SDK or runtime.
+         binding = json.loads((PROJECT.parent / "INPUTS.json").read_text())["installed_sdk_binding"]
+         assert binding["revision"] == HANLIN_SHA and Path(binding["root"]) == SDK
+-        assert binding["profile_sha256"] == sha(SDK.parent.parent / "HanlinSDK.lock.json")
++        assert binding["profile_sha256"] == sha(SDK.parent.parent / "union-profile-13dc-v3-01/source-inputs/HanlinSDK13DC.lock.json")
+         assert binding["installation_sha256"] == sha(SDK / ".hanlin-sdk/installation.json")
+         assert binding["generated_sha256"]["Package.swift"] == sha(SDK / "Package.swift")
+         assert binding["generated_sha256"]["docs/agent-sdk/unified-package-manifest.json"] == sha(SDK / "docs/agent-sdk/unified-package-manifest.json")
