@@ -1,0 +1,83 @@
+{
+  "status": "NATIVE2_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE",
+  "executedCases": 2,
+  "simulator": "DDCC9A4E-C26A-4F2A-8A0C-407FA9498F84",
+  "exitCode": 0,
+  "ownTestPhaseClosure": {
+    "at": "2026-12-13T19:31:54.455859+00:00",
+    "phase": "test",
+    "identity": {
+      "pid": 2811,
+      "ppid": 2411,
+      "pgid": 2811,
+      "birth": [
+        1797190132,
+        183958
+      ]
+    },
+    "pid": 2811,
+    "returncode": 0,
+    "timedOut": false,
+    "childReaped": true,
+    "cleanupActions": [],
+    "seconds": 182.273855041,
+    "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+    "ownedGroupStillExists": false,
+    "leaderIdentityAfter": null,
+    "ownedGroupClosed": true,
+    "logSHA256": "70ff88b298c313342f0664871931506bd636e05534db3d7be60c97598454eeaf"
+  },
+  "extract-summary-exit": 0,
+  "extract-tests-exit": 0,
+  "qualification": {
+    "exactCaseCount": 2,
+    "cases": [
+      {
+        "identity": "FolderAccessTests/testPresentationRefusesHiddenOriginWithoutSwitchingWindows()",
+        "case": "FolderAccessTests/testPresentationRefusesHiddenOriginWithoutSwitchingWindows",
+        "result": "Passed"
+      },
+      {
+        "identity": "FolderAccessTests/testPresentationUsesItsOriginalWindowWhenAnotherWindowIsKey()",
+        "case": "FolderAccessTests/testPresentationUsesItsOriginalWindowWhenAnotherWindowIsKey",
+        "result": "Passed"
+      }
+    ],
+    "startedExactlyOnce": true,
+    "passedExactlyOnce": true,
+    "skipped": 0,
+    "unexpectedCases": [],
+    "testCaseLines": [
+      "Test Case '-[NotebookEditorSDKNativeTests.FolderAccessTests testPresentationRefusesHiddenOriginWithoutSwitchingWindows]' started.",
+      "Test Case '-[NotebookEditorSDKNativeTests.FolderAccessTests testPresentationRefusesHiddenOriginWithoutSwitchingWindows]' passed (0.123 seconds).",
+      "Test Case '-[NotebookEditorSDKNativeTests.FolderAccessTests testPresentationUsesItsOriginalWindowWhenAnotherWindowIsKey]' started.",
+      "Test Case '-[NotebookEditorSDKNativeTests.FolderAccessTests testPresentationUsesItsOriginalWindowWhenAnotherWindowIsKey]' passed (0.786 seconds)."
+    ]
+  },
+  "testLogSHA256": "70ff88b298c313342f0664871931506bd636e05534db3d7be60c97598454eeaf",
+  "shutdownExitCode": 0,
+  "shutdownPhaseClosure": {
+    "at": "2026-12-13T19:32:07.424109+00:00",
+    "phase": "shutdown",
+    "identity": {
+      "pid": 4603,
+      "ppid": 2411,
+      "pgid": 4603,
+      "birth": [
+        1797190322,
+        551623
+      ]
+    },
+    "pid": 4603,
+    "returncode": 0,
+    "timedOut": false,
+    "childReaped": true,
+    "cleanupActions": [],
+    "seconds": 4.872996040999965,
+    "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+    "ownedGroupStillExists": false,
+    "leaderIdentityAfter": null,
+    "ownedGroupClosed": true,
+    "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
