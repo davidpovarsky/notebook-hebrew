@@ -1,0 +1,177 @@
+{
+  "schema": "NotebookCacheQualificationNamespaceSuccessor.v1",
+  "status": "SOURCE_ONLY_NOT_ADMITTED",
+  "repository": "davidpovarsky/notebook-hebrew",
+  "parentCommit": "26e7cb82bc749d926f59469fcaf50c1383906ba1",
+  "baselineDirectory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-01",
+  "newDirectory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-02",
+  "branch": "qa/notebook-mac2-cache-qualification02-20261213-3ffe18bd",
+  "changes": {
+    "workerByteExact": true,
+    "runnerByteExact": true,
+    "launcherByteExact": true,
+    "finiteByteExact": true,
+    "remoteOnlyTwoControlLiterals": true,
+    "physicalOnlyOneEvidenceLiteral": true,
+    "planChanges": [
+      {
+        "path": "evidenceRoot",
+        "before": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-qualify-01",
+        "after": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-qualify-02"
+      },
+      {
+        "path": "transportFiles.REMOTE-ENVELOPE.prepared.py",
+        "before": "d756519ad90d86a62969915ab9df1d55d5ccefaaa50cb442eaba23954b273369",
+        "after": "0201565e5d8c5c5ad7195424c27e664cdc20e06dbb45584d2173a589a8e6bf4d"
+      },
+      {
+        "path": "transportFiles.PHYSICAL.prepared.py",
+        "before": "fb68c00cb6037561856e604f82e4f23a14350d74c48aef2db919d149257418b6",
+        "after": "5327a3778a30835f6c9b62e38a045170f5251882a290c9bf936a11dc531ef5a7"
+      }
+    ],
+    "adOnlyPlanHash": true,
+    "falseAD": true
+  },
+  "inversePairs": [
+    {
+      "name": "REMOTE-ENVELOPE.prepared.py",
+      "forward": true,
+      "inverse": true,
+      "oldSHA256": "d756519ad90d86a62969915ab9df1d55d5ccefaaa50cb442eaba23954b273369",
+      "newSHA256": "0201565e5d8c5c5ad7195424c27e664cdc20e06dbb45584d2173a589a8e6bf4d"
+    },
+    {
+      "name": "PHYSICAL.prepared.py",
+      "forward": true,
+      "inverse": true,
+      "oldSHA256": "fb68c00cb6037561856e604f82e4f23a14350d74c48aef2db919d149257418b6",
+      "newSHA256": "5327a3778a30835f6c9b62e38a045170f5251882a290c9bf936a11dc531ef5a7"
+    },
+    {
+      "name": "PLAN.archive-cache-copy.prepared.json",
+      "forward": true,
+      "inverse": true,
+      "oldSHA256": "f0f5f85edea896d6d6cd02b2a2855583ec5385e8fa4e37f24f374833506632ca",
+      "newSHA256": "68831ddf6ad503c61822f0ec71bc8ade420e8d2be83e746aa647c2cca0492742"
+    },
+    {
+      "name": "ADMISSION.example.json",
+      "forward": true,
+      "inverse": true,
+      "oldSHA256": "f7cc2e289fc9cd2d1b98a9cda3f5590f319031d2c9869eebf78d072ddf915968",
+      "newSHA256": "1d44fd9e45281ca3c0c61a5db8046d8dcabfafbed4065ac097cc6b08d8799d6e"
+    }
+  ],
+  "staticSerialization": {
+    "expiredStaticOnly": true,
+    "noPythonOrHost": true,
+    "actualADShapeFrom": "11a29fe83db74179d7f7057c2a6ed9a7adf592ff/Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-01/actual-01/ADMISSION.actual.json",
+    "actualADSHA256": "c0bd214f3f3c8be566090e7f93609db0d2f548cfce9e6b81c5087ba436f2aba0",
+    "smallFileBytes": 81181,
+    "remoteSourceBytes": 117113,
+    "sshArgumentBytes": 117831,
+    "originalIndividualArgumentCap": 131072,
+    "allFit": true,
+    "currentPeerFactsUnset": true,
+    "historicalPeerTextOnlyForSize": true
+  },
+  "unchangedWorkerSHA256": "7c199657e7534b9510eef9b797406aada528488e46012479b87c40e84b230fe4",
+  "historicalActualCommit": "11a29fe83db74179d7f7057c2a6ed9a7adf592ff",
+  "historicalOutcome": "FAILED_RESOURCE_FIT",
+  "noHistoricalReceiptRewritten": true,
+  "noNewPredicateOrResourceWaiver": true,
+  "noHostExecution": true,
+  "files": [
+    {
+      "name": "archive_cache_copy.py",
+      "bytes": 45029,
+      "sha256": "7c199657e7534b9510eef9b797406aada528488e46012479b87c40e84b230fe4"
+    },
+    {
+      "name": "REMOTE-ENVELOPE.prepared.py",
+      "bytes": 4214,
+      "sha256": "0201565e5d8c5c5ad7195424c27e664cdc20e06dbb45584d2173a589a8e6bf4d"
+    },
+    {
+      "name": "PHYSICAL.prepared.py",
+      "bytes": 7112,
+      "sha256": "5327a3778a30835f6c9b62e38a045170f5251882a290c9bf936a11dc531ef5a7"
+    },
+    {
+      "name": "RUN-CACHE-COPY.prepared.py",
+      "bytes": 8902,
+      "sha256": "42c6edf7659084207bb24866be3b9dc03239429b1f397c4fbf2b999109b4664a"
+    },
+    {
+      "name": "finite_observer.py",
+      "bytes": 8311,
+      "sha256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+    },
+    {
+      "name": "transit_launcher.py",
+      "bytes": 1960,
+      "sha256": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a"
+    },
+    {
+      "name": "PLAN.archive-cache-copy.prepared.json",
+      "bytes": 25881,
+      "sha256": "68831ddf6ad503c61822f0ec71bc8ade420e8d2be83e746aa647c2cca0492742"
+    },
+    {
+      "name": "ADMISSION.example.json",
+      "bytes": 1072,
+      "sha256": "1d44fd9e45281ca3c0c61a5db8046d8dcabfafbed4065ac097cc6b08d8799d6e"
+    },
+    {
+      "name": "REMOTE-NAMESPACE.diff",
+      "bytes": 1532,
+      "sha256": "91181ea1995bff9505783045114f674c30aa88595ce8981cd4ed7f8c4fb2ff6f"
+    },
+    {
+      "name": "REMOTE-NAMESPACE.inverse.diff",
+      "bytes": 1532,
+      "sha256": "f90a823835f25022bfc42b703d6c419425c5755f3627d5e774a447cfd5765170"
+    },
+    {
+      "name": "PHYSICAL-NAMESPACE.diff",
+      "bytes": 580,
+      "sha256": "7b61f517a30477beeec3946ac10e98e40f26a56599f3f297444ba949add2c2f8"
+    },
+    {
+      "name": "PHYSICAL-NAMESPACE.inverse.diff",
+      "bytes": 580,
+      "sha256": "5901a49dc89b3b518d857aa963adb877013456bbb9843865e437392b417c69fa"
+    },
+    {
+      "name": "PLAN-BINDING.diff",
+      "bytes": 1663,
+      "sha256": "bca4eeb107525f765d47d56789ed3772a932208ff66c3695f22f5b4b11521066"
+    },
+    {
+      "name": "PLAN-BINDING.inverse.diff",
+      "bytes": 1663,
+      "sha256": "b86bcce1e57928035efa61aa684c616f1d60b82af1797fa1c799341545b3216c"
+    },
+    {
+      "name": "ADMISSION-BINDING.diff",
+      "bytes": 469,
+      "sha256": "0b13f4bb6b94399e94a85ffea9eae68ea182e73365dd8bc8c042e966254e4d97"
+    },
+    {
+      "name": "ADMISSION-BINDING.inverse.diff",
+      "bytes": 469,
+      "sha256": "62723d1de52e2396356a627190e637fb88b7c58442cca66c3244ac9348baf46d"
+    },
+    {
+      "name": "INPUTS.json",
+      "bytes": 7629,
+      "sha256": "25edb83958e2aa34a9ea28cfc80f4de4d74be27c46d3645cb76b0099752cf789"
+    },
+    {
+      "name": "README.md",
+      "bytes": 1859,
+      "sha256": "c4b60bc04acaae1e9bd6a60938964da876db5dc8a8a2c47976020d7215e65093"
+    }
+  ]
+}

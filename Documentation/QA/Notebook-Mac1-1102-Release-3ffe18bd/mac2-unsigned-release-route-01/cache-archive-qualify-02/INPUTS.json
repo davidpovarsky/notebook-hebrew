@@ -1,0 +1,178 @@
+{
+  "schema": "NotebookPreservedCacheReadOnlyQualificationInputs.v1",
+  "repository": "davidpovarsky/notebook-hebrew",
+  "parentCommit": "26e7cb82bc749d926f59469fcaf50c1383906ba1",
+  "sourceBaselineCommit": "26e7cb82bc749d926f59469fcaf50c1383906ba1",
+  "sourceBaselineDirectory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-01",
+  "operationalFiles": [
+    {
+      "name": "archive_cache_copy.py",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-02/archive_cache_copy.py",
+      "sha256": "7c199657e7534b9510eef9b797406aada528488e46012479b87c40e84b230fe4",
+      "bytes": 45029
+    },
+    {
+      "name": "REMOTE-ENVELOPE.prepared.py",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-02/REMOTE-ENVELOPE.prepared.py",
+      "sha256": "0201565e5d8c5c5ad7195424c27e664cdc20e06dbb45584d2173a589a8e6bf4d",
+      "bytes": 4214
+    },
+    {
+      "name": "PHYSICAL.prepared.py",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-02/PHYSICAL.prepared.py",
+      "sha256": "5327a3778a30835f6c9b62e38a045170f5251882a290c9bf936a11dc531ef5a7",
+      "bytes": 7112
+    },
+    {
+      "name": "RUN-CACHE-COPY.prepared.py",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-02/RUN-CACHE-COPY.prepared.py",
+      "sha256": "42c6edf7659084207bb24866be3b9dc03239429b1f397c4fbf2b999109b4664a",
+      "bytes": 8902
+    },
+    {
+      "name": "finite_observer.py",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-02/finite_observer.py",
+      "sha256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+      "bytes": 8311
+    },
+    {
+      "name": "transit_launcher.py",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-02/transit_launcher.py",
+      "sha256": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a",
+      "bytes": 1960
+    },
+    {
+      "name": "PLAN.archive-cache-copy.prepared.json",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-02/PLAN.archive-cache-copy.prepared.json",
+      "sha256": "68831ddf6ad503c61822f0ec71bc8ade420e8d2be83e746aa647c2cca0492742",
+      "bytes": 25881
+    },
+    {
+      "name": "ADMISSION.example.json",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-02/ADMISSION.example.json",
+      "sha256": "1d44fd9e45281ca3c0c61a5db8046d8dcabfafbed4065ac097cc6b08d8799d6e",
+      "bytes": 1072
+    }
+  ],
+  "entryRecipe": "/usr/bin/python3 <exact staged packet>/RUN-CACHE-COPY.prepared.py <fresh AD> <new absent GCP evidence>",
+  "namespace": {
+    "control": "control-archive-cache-qualify-02",
+    "evidence": "ios-cache-archive-qualify-02",
+    "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03"
+  },
+  "admission": {
+    "rootAllocationConfirmed": false,
+    "rootAdmissionReference": null,
+    "preservedCacheQualificationAuthorized": false,
+    "currentPeerFields": null,
+    "newCacheArtifactAuthorized": false,
+    "packageCacheRestorationAuthorized": false
+  },
+  "actual05": {
+    "commit": "2cbdeade3212fa1de89dd2654850444b3fb814f9",
+    "directory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-05/actual-01",
+    "files": [
+      {
+        "name": "RESULT.mac-raw.json",
+        "bytes": 4523,
+        "sha256": "ea09f095bc431e478ee280176a389fe4197c356174e993e5eb58cf11446a06e9"
+      },
+      {
+        "name": "PHYSICAL-CLOSURE.mac-raw.json",
+        "bytes": 42955,
+        "sha256": "12977a6e967d0cd6a67a3e232d548cecef90666a7b694ae3e44e52586afbc3c1"
+      },
+      {
+        "name": "PHYSICAL-CLOSURE.json",
+        "bytes": 59697,
+        "sha256": "cc9e94ac9ec9ff3d5b3d482e804859e594454e57ae4c0933404cb3a9aae0aae4"
+      },
+      {
+        "name": "PROVIDER-TERMINAL.raw.json",
+        "bytes": 1399,
+        "sha256": "4348e54177761e4c84e32c69c5c2b3b0d1ca8bbd2fcd9f93c1033b1d5063f9ed"
+      },
+      {
+        "name": "COPY-INTENT.mac-raw.json",
+        "bytes": 33395,
+        "sha256": "cc145f18abb3dab6f7a28c7f81ca2b57bb32ce0945110e76952bd06168a66fe9"
+      },
+      {
+        "name": "PACKAGE-BEFORE.mac-raw.json",
+        "bytes": 210,
+        "sha256": "893702edf59a744b2bb9a68a32089f4565300fb6dc3489b026cfc8d158d2c395"
+      },
+      {
+        "name": "RETAINED-SOURCE-ARTIFACT-BEFORE.mac-raw.json",
+        "bytes": 1268,
+        "sha256": "5e7c19e3cf5da75ed67bb609bb9c4e681d7a20999fed519aee5960da90be5434"
+      },
+      {
+        "name": "CUSTODY.json",
+        "bytes": 3904,
+        "sha256": "f643b4678298b63cd3a6b13e9a354e60bb9ca83d5cb5948362f4514d7c8df49d"
+      }
+    ],
+    "outcomeRemains": "FAILED",
+    "currentRowsNotPublishedByFailedRun": true
+  },
+  "originalManifest": {
+    "commit": "fae81f7f7a22e3ffdeb2509c756f5f39cb9fbb5f",
+    "path": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/cache-source-restore-01/actual-restore/native/CACHE-TRANSFER-MANIFEST.json",
+    "bytes": 481813,
+    "sha256": "463987371b0749c93a961867243f0d6fc40ab94d27077a331828f18e002e1265"
+  },
+  "actualQualification": {
+    "resultSHA256": null,
+    "cacheFilesSHA256": null,
+    "physicalSHA256": null,
+    "providerSHA256": null
+  },
+  "scope": "Source-only namespace02 successor of accepted26e7; every worker/helper and acceptance predicate retained. Fresh actual peer/memory compatibility and separate one-use runtime authority required. No cache writes or automatic retry.",
+  "priorQualificationFailure": {
+    "commit": "11a29fe83db74179d7f7057c2a6ed9a7adf592ff",
+    "directory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-01/actual-01",
+    "jobID": "job_2dccbce3fce0",
+    "outcomeRemains": "FAILED",
+    "providerExitCode": 1,
+    "providerFinishedAt": "2026-12-13T04:22:17.134776+00:00",
+    "observedCause": "Original combined RAM fit refusal before producer census, locks or cache reads; no source defect inferred.",
+    "facts": {
+      "physicalRAMBytes": 17179869184,
+      "freePercent": 59,
+      "requiredRAMBytes": 10468982784,
+      "freeDiskBytes": 52228378624,
+      "requiredDiskBytes": 20040384512,
+      "pressureLevel": 1,
+      "lockPaths": [],
+      "cacheWrites": 0,
+      "packageWrites": 0,
+      "sourceWrites": 0,
+      "currentCacheQualified": false
+    },
+    "files": [
+      {
+        "name": "RESULT.mac-raw.json",
+        "bytes": 2571,
+        "sha256": "0be1beb1090d6540a239c1af12c219cf3fe08ffff1cd38bbafcf96d070a2cf38"
+      },
+      {
+        "name": "PHYSICAL-CLOSURE.mac-raw.json",
+        "bytes": 5818,
+        "sha256": "b8b08c662e2decac733a6c20cda34cc965ceda2864482f5289b4226ea72a6eab"
+      },
+      {
+        "name": "PHYSICAL-CLOSURE.json",
+        "bytes": 8912,
+        "sha256": "47e681527ef7395319c698734ad4fd1aba13cb86c935d58bfd3316a9ac8702eb"
+      },
+      {
+        "name": "PROVIDER-TERMINAL.raw.json",
+        "bytes": 1402,
+        "sha256": "3b5be7a0b55932a9b8b214f03d1e6faeec58585d2758ec2c88800f8213e4f64a"
+      }
+    ],
+    "authority": "Root and actual owner report; actual custody independently reviewed by Native",
+    "additionalWorkerPredicate": false
+  }
+}
