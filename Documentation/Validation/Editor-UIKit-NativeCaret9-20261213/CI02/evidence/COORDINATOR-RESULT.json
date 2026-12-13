@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "status": "TESTS_PASSED_PHYSICAL_HANDOFF_PENDING",
+  "nativeStatus": "PASSED",
+  "phase": "retain-products",
+  "startedAt": "2026-12-13T21:05:17.915579+00:00",
+  "sourceSHA": "78f6e90fe032407b426de4b8a57951aeb89b8ca1",
+  "commands": [
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-native-caret9/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-editor-uikit-native-caret9-78f6e90fe032-49163688708-1",
+        "build"
+      ],
+      "log": "submit-build.log",
+      "exitCode": 0,
+      "seconds": 0.11281716700000288,
+      "sha256": "89628822860f186764bde20d2ff512109dca674029fe32b001d6f476dac20246",
+      "pid": 1651,
+      "processGroup": 1651,
+      "error": null
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-native-caret9/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-editor-uikit-native-caret9-78f6e90fe032-49163688708-1",
+        "test"
+      ],
+      "log": "submit-test.log",
+      "exitCode": 0,
+      "seconds": 0.27147233400000914,
+      "sha256": "b588bf513e6bf2784e4b89d2fc8d584c82f2db7bec1d0a09d7335c75e4659d26",
+      "pid": 2323,
+      "processGroup": 2323,
+      "error": null
+    },
+    {
+      "command": [
+        "/usr/bin/ditto",
+        "-c",
+        "-k",
+        "--sequesterRsrc",
+        "--keepParent",
+        "/Users/runner/work/_temp/notebook-editor-uikit-native-caret9-78f6e90fe032-49163688708-1/derived/Build/Products",
+        "/Users/runner/work/_temp/notebook-editor-uikit-native-caret9-78f6e90fe032-49163688708-1/delivery/Products.zip"
+      ],
+      "log": "retain-products.log",
+      "exitCode": 0,
+      "seconds": 13.16982791700002,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pid": 5129,
+      "processGroup": 5129,
+      "error": null
+    }
+  ],
+  "build": {
+    "receipt": "BUILD-RESULT.json",
+    "sha256": "4e12471d607a3970ac760efd6d138e63b792385d83b49ef71d459ab76035b252",
+    "outcome": "RETAINED_BUILD_QUALIFIED_TESTS_NOT_RUN",
+    "guiTerminal": {
+      "present": true,
+      "target": "gui/501/com.notebook.qa.editor-uikit-native-caret9.s78f6e90fe032-49163688708-1-build",
+      "pid": null,
+      "lastExitCode": 0
+    },
+    "originalWorkerIdentity": {
+      "pid": 1655,
+      "ppid": 1,
+      "pgid": 1655,
+      "birth": [
+        1797195926,
+        892635
+      ]
+    },
+    "originalWorkerAbsent": true,
+    "absenceSamples": [
+      {
+        "sample": 1,
+        "at": "2026-12-13T21:06:09.653000+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-13T21:06:10.747756+00:00",
+        "matched": []
+      }
+    ],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.editor-uikit-native-caret9.s78f6e90fe032-49163688708-1-build",
+        "absent": true,
+        "at": "2026-12-13T21:06:10.781625+00:00"
+      }
+    ]
+  },
+  "test": {
+    "receipt": "RESULT.json",
+    "sha256": "fe274de2679db9f1afa7f3e0727581fd85a3345b84bc1217c98ea5349cd3a1a6",
+    "outcome": "PASSED",
+    "guiTerminal": {
+      "present": true,
+      "target": "gui/501/com.notebook.qa.editor-uikit-native-caret9.s78f6e90fe032-49163688708-1-test",
+      "pid": null,
+      "lastExitCode": 0
+    },
+    "originalWorkerIdentity": {
+      "pid": 2327,
+      "ppid": 1,
+      "pgid": 2327,
+      "birth": [
+        1797195971,
+        7725
+      ]
+    },
+    "originalWorkerAbsent": true,
+    "absenceSamples": [
+      {
+        "sample": 1,
+        "at": "2026-12-13T21:12:30.210928+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-13T21:12:31.417378+00:00",
+        "matched": []
+      }
+    ],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.editor-uikit-native-caret9.s78f6e90fe032-49163688708-1-build",
+        "absent": true,
+        "at": "2026-12-13T21:12:31.453343+00:00"
+      },
+      {
+        "phase": "test",
+        "label": "com.notebook.qa.editor-uikit-native-caret9.s78f6e90fe032-49163688708-1-test",
+        "absent": true,
+        "at": "2026-12-13T21:12:31.496186+00:00"
+      }
+    ]
+  },
+  "cleanupSignals": [],
+  "guiClosure": [
+    {
+      "phase": "build",
+      "label": "com.notebook.qa.editor-uikit-native-caret9.s78f6e90fe032-49163688708-1-build",
+      "absent": true,
+      "at": "2026-12-13T21:12:31.619162+00:00"
+    },
+    {
+      "phase": "test",
+      "label": "com.notebook.qa.editor-uikit-native-caret9.s78f6e90fe032-49163688708-1-test",
+      "absent": true,
+      "at": "2026-12-13T21:12:31.638906+00:00"
+    }
+  ],
+  "ownedPhaseAbsenceSamples": [
+    {
+      "sample": 1,
+      "at": "2026-12-13T21:12:31.703956+00:00",
+      "matched": []
+    },
+    {
+      "sample": 2,
+      "at": "2026-12-13T21:12:32.789155+00:00",
+      "matched": []
+    }
+  ],
+  "retentionAbsenceSamples": [
+    {
+      "sample": 1,
+      "at": "2026-12-13T21:12:49.409340+00:00",
+      "matched": []
+    },
+    {
+      "sample": 2,
+      "at": "2026-12-13T21:12:50.527061+00:00",
+      "matched": []
+    }
+  ],
+  "endedAt": "2026-12-13T21:12:50.553783+00:00",
+  "coordinatorExitMustBeObservedByFollowingStep": true
+}
