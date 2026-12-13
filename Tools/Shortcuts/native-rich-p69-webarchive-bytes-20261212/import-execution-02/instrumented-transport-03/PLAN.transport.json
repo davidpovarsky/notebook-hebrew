@@ -1,0 +1,95 @@
+{
+  "schema": "NotebookP69ActualImportTransportTimingPlan.v1",
+  "sourceOnly": true,
+  "runtimeAuthority": null,
+  "actualAdmission": null,
+  "actualOwnerWindow": null,
+  "actualVisualReview": null,
+  "purpose": "Measure one separately authorized actual import attempt without a standalone diagnostic or a timing relaxation.",
+  "nativePlan": {
+    "repository": "davidpovarsky/notebook-hebrew",
+    "commit": "0ba54ebff68dda0ec3604549c2d120cd57769d9e",
+    "path": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-02/PLAN.import.json",
+    "sha256": "1ac6b6b81be8257d44de1a7c734df2a230df4c3df4a30376ffc0c01cfe264c91",
+    "canonicalSHA256": "3d180d758c1a740c8a4b8e079c969ef975d0c8521c25cb457badec1eb7b317a2",
+    "phase": "p69-carrier-import-02"
+  },
+  "files": {
+    "PRELOADED-DISPATCH.js": {
+      "bytes": 18765,
+      "sha256": "440a894912facc5407ff616313888825733fba2cb1333e28b7f29212fd473d96"
+    },
+    "OBSERVE-TO-IMAGE.js": {
+      "bytes": 12300,
+      "sha256": "8fee6538ac92f809b322afc7ad6c9074011df114a8a2fb6d6379ab5d8881665e"
+    }
+  },
+  "unchanged": {
+    "operatorSHA256": "036e188537854bfb9dd165324b3cc24f68916280bb5a3f2a9f885806b4726fd3",
+    "physicalSHA256": "da1dd57f222f40d7ca73b462f46caad6c6853a7a27143c51a5581e2473067ef1",
+    "supervisorSHA256": "fc5f2945db57379b26e2298053fd40ba0589fccdb51b287a2e0b9a06f1c21e33",
+    "readerSHA256": "961c32860533f93ac74bf78cd6f71655a8a536bad69225f9cd1b774f007ae624",
+    "expiredPayloadSHA256": "8828447207fce267a2afa29237ff0b36120c09f26fa6a3e44664b41651fe1ef7",
+    "signedSHA256": "c1435752259ccf2f7e5c55601ef8a75d0c0a70d99e4e5af6ddc601226df20003"
+  },
+  "events": [
+    {
+      "phase": "P69_PRELOAD_PYTHON_ENTRY",
+      "position": "First timestamp after importing built-in sys/time and disabling bytecode; before the exact original reader text."
+    },
+    {
+      "phase": "P69_PRELOAD_READ_BEGIN",
+      "position": "Immediately before the sole original read_p69_preload call."
+    },
+    {
+      "phase": "P69_PRELOAD_READ_RETURN",
+      "position": "Immediately after that call returns, before the unchanged comparison with the accepted stage identity."
+    }
+  ],
+  "eventFields": {
+    "wallTimeNS": "Decimal string from time.time_ns(); no numeric precision loss.",
+    "monotonicTimeNS": "Decimal string from time.monotonic_ns(); supports elapsed-time comparison.",
+    "admissionQualified": false
+  },
+  "originalLimits": {
+    "startBySeconds": 10,
+    "wholeSeconds": 60,
+    "activeSeconds": 40,
+    "closureSeconds": 20,
+    "AddRemainingSeconds": 18,
+    "RAMBytes": 268435456,
+    "NEWBytes": 33554432,
+    "individualArgumentBytesExclusive": 131072,
+    "boundSourceBytesExclusive": 131072
+  },
+  "originalGuardsPreserved": [
+    "root UID/Darwin/hostname",
+    "no-follow parent/FD identity and exact payload/source hashes",
+    "original stage identity equality",
+    "original protected inputs/journal/state",
+    "original actual peers/resource/producer checks",
+    "one Open/one genuinely reviewed Add",
+    "same admission and whole/active deadlines",
+    "original independent physical and natural provider requirements"
+  ],
+  "clientStateKey": "notebook-p69-import02-instrumented-observe-03",
+  "preservedPriorClientStateKey": "notebook-p69-import02-one-observe-orchestration",
+  "existingStage": {
+    "repository": "davidpovarsky/notebook-hebrew",
+    "commit": "6d47ebf011e602eda3ef9fd0c35ccd6794309646",
+    "path": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-02/actual-preload-01/READBACK-PROVIDER.raw.json",
+    "bytes": 1671,
+    "sha256": "d67ea6bdef69269bd1282ace4c525f05c7cbb416452b997887774cd34d2ab0a2",
+    "jobID": "job_c569f3654904",
+    "newUploadAuthorized": false
+  },
+  "newMacNamespace": false,
+  "newUpload": false,
+  "newStandaloneProbe": false,
+  "inlineCommandConstructionRemoved": false,
+  "changesAreNoLatencyCureClaim": true,
+  "extraTimingOutputRemainsInsideOriginalOutputCaps": true,
+  "automaticRetry": false,
+  "automaticSuccessor": false,
+  "qualificationRules": "Timestamp events are unqualified observations. They never replace any original gate or qualify resource return, a preview, visual review, Add, UUID or a successful import."
+}

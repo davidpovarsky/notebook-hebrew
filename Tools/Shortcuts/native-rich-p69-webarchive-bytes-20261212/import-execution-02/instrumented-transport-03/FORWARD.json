@@ -1,0 +1,25 @@
+{
+  "schema": "ExactLiteralSourceChanges.v1",
+  "files": {
+    "PRELOADED-DISPATCH.js": [
+      {
+        "old": " const source=files[\"PRELOAD-READER.py\"]+\"\\nimport base64\\nCFG=json.loads(",
+        "new": " const source=\"import sys\\nsys.dont_write_bytecode=True\\nimport time\\nprint('{\\\"phase\\\":\\\"P69_PRELOAD_PYTHON_ENTRY\\\",\\\"wallTimeNS\\\":\\\"'+str(time.time_ns())+'\\\",\\\"monotonicTimeNS\\\":\\\"'+str(time.monotonic_ns())+'\\\",\\\"admissionQualified\\\":false}',flush=True)\\n\"+files[\"PRELOAD-READER.py\"]+\"\\nimport base64\\nCFG=json.loads("
+      },
+      {
+        "old": "\\nb,item=read_p69_preload(CFG['path'],CFG['plan'])\\nassert item==",
+        "new": "\\nprint(json.dumps({'phase':'P69_PRELOAD_READ_BEGIN','wallTimeNS':str(time.time_ns()),'monotonicTimeNS':str(time.monotonic_ns()),'admissionQualified':False},sort_keys=True,separators=(',',':')),flush=True)\\nb,item=read_p69_preload(CFG['path'],CFG['plan'])\\nprint(json.dumps({'phase':'P69_PRELOAD_READ_RETURN','wallTimeNS':str(time.time_ns()),'monotonicTimeNS':str(time.monotonic_ns()),'admissionQualified':False},sort_keys=True,separators=(',',':')),flush=True)\\nassert item=="
+      }
+    ],
+    "OBSERVE-TO-IMAGE.js": [
+      {
+        "old": " const stateKey=\"notebook-p69-import02-one-observe-orchestration\";",
+        "new": " const stateKey=\"notebook-p69-import02-instrumented-observe-03\";"
+      },
+      {
+        "old": "cf8df6f545f75dab18a3f292d44e6ba1458827efe281804cff46f77eda72b800",
+        "new": "440a894912facc5407ff616313888825733fba2cb1333e28b7f29212fd473d96"
+      }
+    ]
+  }
+}

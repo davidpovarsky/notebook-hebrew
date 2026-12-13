@@ -1,0 +1,99 @@
+{
+  "schema": "NotebookP69TransportTimingSourceProof.v1",
+  "baselineCommit": "0ba54ebff68dda0ec3604549c2d120cd57769d9e",
+  "actualPredecessorCommit": "4a839e4db624873040aaa08b6e13ce2e65b67a37",
+  "baselineBinderSHA256": "cf8df6f545f75dab18a3f292d44e6ba1458827efe281804cff46f77eda72b800",
+  "baselineOrchestratorSHA256": "b8ab31f681dd1219ac80b2390b157c7509f066337f62d1ccc985fb9d950874f1",
+  "newBinderSHA256": "440a894912facc5407ff616313888825733fba2cb1333e28b7f29212fd473d96",
+  "newOrchestratorSHA256": "8fee6538ac92f809b322afc7ad6c9074011df114a8a2fb6d6379ab5d8881665e",
+  "unchangedBinderFunctions": [
+    {
+      "name": "hash256",
+      "sha256": "7a2e8cee69bb81884d474eaf879d4f9bdab781c26ea8a3f8acfa3772fd49e494",
+      "unchanged": true
+    },
+    {
+      "name": "utf8Bytes",
+      "sha256": "accfcd444b00d0bc3bce4aa50b879798bc673836f400d4d580564d0854e72205",
+      "unchanged": true
+    },
+    {
+      "name": "utf8Base64",
+      "sha256": "b78bee6062adb3253b60bf1e784e0c11c2b9865d6e1cf347f10c96b6d8c5403b",
+      "unchanged": true
+    },
+    {
+      "name": "canonical",
+      "sha256": "e325b557cfd19fd1d611135c747279771120a91937c7e5e945e5eca87e7ebd75",
+      "unchanged": true
+    },
+    {
+      "name": "bindP69Import",
+      "sha256": "2b244d0651772a7a75141fdd52f772fa2fd6d5d79bf6c023e64ab73bfe600b4a",
+      "unchanged": true
+    },
+    {
+      "name": "p69PreloadInputs",
+      "sha256": "d15b4c1e88b4abace552cd5826e758020d947b2f6b006954d6c0729d84b0a220",
+      "unchanged": true
+    },
+    {
+      "name": "p69PreloadCommand",
+      "sha256": "9f895c9474802aa772e625e814988784d5270edafdd9c6cfd871c8a8c82de332",
+      "unchanged": true
+    },
+    {
+      "name": "prepareP69ImportUpload",
+      "sha256": "1aad755d03bf5b0b5953912328d04e978436cfdd0896f1d8259ddca1cfe91de1",
+      "unchanged": true
+    },
+    {
+      "name": "bindP69PreloadVerification",
+      "sha256": "4ca4635dc08410123f99afb8a2cb9b7b1da0bd9d8e5ea0c575976b626128be43",
+      "unchanged": true
+    }
+  ],
+  "changes": {
+    "binder": "Only three small timing-event emissions in the actual import bootstrap. The inert upload/readback functions and exact native reader remain unchanged.",
+    "orchestrator": "Only the reviewed binder hash and a distinct client one-use state key change. No clock/control/poll/media/visual/Add behavior changes."
+  },
+  "literalForwardAndInverseExact": true,
+  "static": {
+    "checks": {
+      "literalInverseExact": true,
+      "originalSourceReproduced": true,
+      "originalBootstrapReproduced": true,
+      "actualDirectSourceUnchanged": true,
+      "actualDirectSourceHashUnchanged": true,
+      "originalBootstrapRecovered": true,
+      "oneOriginalReadUnchanged": true,
+      "allReaderBytesRetained": true,
+      "threeTimingEvents": true,
+      "originalArgumentCaps": true,
+      "expiredStaticOnly": true,
+      "noRuntimeDispatched": true
+    },
+    "originalCounts": {
+      "sourceBytes": 124179,
+      "rootPythonCodeBytes": 11468,
+      "shellCommandBytes": 11738
+    },
+    "newCounts": {
+      "sourceBytes": 124179,
+      "rootPythonCodeBytes": 12101,
+      "shellCommandBytes": 12507
+    },
+    "sourceSHA256": "1be23417abcac15d97ce7ccfc6b52345f24ae966ea3798fc6d2634b230639393",
+    "originalBootstrapSHA256": "9a919ec13a754dd79520d0dacd3052d80b6a261c2204a21e4a8e8660dfaca824",
+    "newBootstrapSHA256": "c7fea667e2e001879d0a91334ad2142090ef106d23819b659fb220bebe26cc5e",
+    "originalAdmissionSHA256": "1395d4f859277d5e7ef41356e69ae1e04b72d25e6a97ff8023b2d8191dfc9f80",
+    "actualPredecessorCommit": "4a839e4db624873040aaa08b6e13ce2e65b67a37",
+    "expired": true,
+    "runtime": false
+  },
+  "sourceOnly": true,
+  "hostCalls": 0,
+  "PythonExecuted": false,
+  "actualAdmission": null,
+  "runtimeAuthority": null
+}
