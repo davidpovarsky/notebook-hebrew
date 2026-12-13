@@ -1,0 +1,9 @@
+# Preservation succeeded; original package-cache guard refused restore
+
+The one fe7 invocation preserved the sole untracked ui-he.json.zst through its reviewed exclusive same-filesystem rename. The raw durable intent and preservation receipt bind all710 pre-move source checks, the51,892-byte SHA256 and unchanged device/inode, mode, UID/GID, link count, mtime and birthtime. Actual ctime/atime and parent metadata are retained honestly. The opaque file remains in protected Mac evidence; no opaque bytes were read or published here.
+
+The original worker then failed because the package cache's repositories directory was absent. This was before opening or hashing the retained archive packet and before any new cache intent or destination creation. SourceArtifactPreserved is true, while its final post-restore qualification remains false because that later phase was never completed. No reversal, retry, resolver, download or Archive followed. Current packet presence is unqualified, and the missing directory's cause is unknown.
+
+The genuine failed provider, independent physical return and original aggregate join. Two complete empty samples cover eleven recorded PIDs and ten groups; all four locks are free. This is recorded-scope return, separate from failed cache acceptance and Root's prospective allocation decision. Retained files are not claimed freed.
+
+An initial GCP evidence export returned naturally but visibly truncated its large generated-remote-source field. That capped response is preserved, never treated as complete JSON. Its eight complete preceding fields were recovered without alteration and matched every embedded byte count/SHA256. The one generated control source was then read in three bounded chunks, each pinned to the same full-file SHA256; the joined97,135-byte source matches exactly. These were custody reads only, with no new Mac diagnostic or opaque-artifact export.
