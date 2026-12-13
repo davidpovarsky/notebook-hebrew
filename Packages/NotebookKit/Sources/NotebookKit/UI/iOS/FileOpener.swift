@@ -1,4 +1,5 @@
 #if os(iOS)
+import ObjectiveC
 import UIKit
 import UniformTypeIdentifiers
 
@@ -8,36 +9,48 @@ import UniformTypeIdentifiers
 /// file importer can't share with the folder picker on the same screen.
 @MainActor
 enum FileOpener {
-    /// The last picker's delegate, which the picker doesn't keep.
-    private static var pick: FilesPick?
+    private static var delegateKey: UInt8 = 0
 
     static func choose(for workspace: Workspace) {
-        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.item], asCopy: false)
-        picker.allowsMultipleSelection = true
-        let pick = FilesPick { urls in
+        let picker = makePicker { urls in
             if !urls.isEmpty { workspace.openChosen(urls) }
         }
-        picker.delegate = pick
-        self.pick = pick
         Task { _ = await FolderAccess.present(picker) }
+    }
+
+    /// UIKit keeps its delegate weakly. Each live picker must retain its own
+    /// answer, so opening a second picker cannot disconnect the first one.
+    static func makePicker(onPick: @escaping ([URL]) -> Void) -> UIDocumentPickerViewController {
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.item], asCopy: false)
+        picker.allowsMultipleSelection = true
+        let pick = FilesPick(onPick)
+        picker.delegate = pick
+        objc_setAssociatedObject(picker, &delegateKey, pick, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+        return picker
     }
 }
 
-/// The picker's answer: the files chosen, none for Cancel.
+/// The picker's one answer: the files chosen, none for Cancel.
 @MainActor
 private final class FilesPick: NSObject, UIDocumentPickerDelegate {
-    private let done: ([URL]) -> Void
+    private var done: (([URL]) -> Void)?
 
     init(_ done: @escaping ([URL]) -> Void) {
         self.done = done
     }
 
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-        done(urls)
+        finish(urls)
     }
 
     func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
-        done([])
+        finish([])
+    }
+
+    private func finish(_ urls: [URL]) {
+        let answer = done
+        done = nil
+        answer?(urls)
     }
 }
 #endif
