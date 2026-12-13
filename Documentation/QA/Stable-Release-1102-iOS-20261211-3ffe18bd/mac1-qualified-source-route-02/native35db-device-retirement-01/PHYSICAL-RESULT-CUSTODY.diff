@@ -1,0 +1,9 @@
+--- before/PHYSICAL.prepared.py
++++ after/PHYSICAL.prepared.py
+@@ -121,5 +121,5 @@
+ raw=(json.dumps(F,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode();path=C/"PHYSICAL-CLOSURE.json"
+ with path.open("xb") as f:f.write(raw);f.flush();os.fsync(f.fileno())
+ os.chown(path,501,20);os.chmod(path,0o644)
+-print(json.dumps({"physicalSHA256":sha(raw),"physicalPath":str(path),"physical":F},ensure_ascii=False,sort_keys=True),flush=True)
++print(json.dumps({"physicalSHA256":sha(raw),"physicalPath":str(path),"physical":F,"workerResultRaw":result_raw.decode() if result_raw is not None else None},ensure_ascii=False,sort_keys=True),flush=True)
+ sys.exit(0 if complete else 1)

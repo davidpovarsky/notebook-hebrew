@@ -1,0 +1,24 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ca06b0ee7dce48949191556f9cd9db4f/script.py\"],\"output\":\"{\\\"rows\\\": [\\\"65865     1 65833 Fri Dec 11 19:22:50 2026     /usr/bin/osascri /usr/bin/osascript -l JavaScript -e var app=Application('Notes'); var fid='x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICFolder/p41'; var prefix='x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICNote/'; var wanted={'p43':'NBQ edd324e7 01 English table','p45':'NBQ edd324e7 02 \\\\u05e2\\\\u05d1\\\\u05e8\\\\u05d9\\\\u05ea \\\\u05d5\\\\u05ea\\\\u05de\\\\u05d5\\\\u05e0\\\\u05d4','p46':'NBQ edd324e7 03 PDF'}; var f=app.folders.byId(fid); var folderName=f.name(); if(folderName!=='Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7')throw Error('Exact source folder mismatch'); var ids=f.notes.id(); if(ids.length<3||ids.length>4)throw Error('Unexpected source folder count'); var rows=[]; Object.keys(wanted).forEach(function(k){var nid=prefix+k;if(ids.indexOf(nid)<0)throw Error('Known source note absent');var title=f.notes.byId(nid).name();if(title!==wanted[k])throw Error('Source title changed');rows.push({id:nid,title:title});}); var candidates=app.notes.whose({name:{_contains:\\\\\\\"NBQ S07 edd324e7 20261211 copy 01\\\\\\\"}})(); if(candidates.length>20)throw Error('Candidate metadata bound exceeded'); var matches=candidates.map(function(n){return {id:n.id(),title:n.name()};}); JSON.stringify({folderID:fid,folderName:folderName,wholeFolderCount:ids.length,folderNoteIDs:ids,notes:rows,candidatePredicate:{field:'Name',operation:'contains',value:\\\\\\\"NBQ S07 edd324e7 20261211 copy 01\\\\\\\"},candidateCount:matches.length,candidates:matches,bodyReads:0,mutations:0});\\\"]}\",\"duration\":1.66,\"returncode\":0}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ca06b0ee7dce48949191556f9cd9db4f/script.py"
+    ],
+    "output": "{\"rows\": [\"65865     1 65833 Fri Dec 11 19:22:50 2026     /usr/bin/osascri /usr/bin/osascript -l JavaScript -e var app=Application('Notes'); var fid='x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICFolder/p41'; var prefix='x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICNote/'; var wanted={'p43':'NBQ edd324e7 01 English table','p45':'NBQ edd324e7 02 \\u05e2\\u05d1\\u05e8\\u05d9\\u05ea \\u05d5\\u05ea\\u05de\\u05d5\\u05e0\\u05d4','p46':'NBQ edd324e7 03 PDF'}; var f=app.folders.byId(fid); var folderName=f.name(); if(folderName!=='Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7')throw Error('Exact source folder mismatch'); var ids=f.notes.id(); if(ids.length<3||ids.length>4)throw Error('Unexpected source folder count'); var rows=[]; Object.keys(wanted).forEach(function(k){var nid=prefix+k;if(ids.indexOf(nid)<0)throw Error('Known source note absent');var title=f.notes.byId(nid).name();if(title!==wanted[k])throw Error('Source title changed');rows.push({id:nid,title:title});}); var candidates=app.notes.whose({name:{_contains:\\\"NBQ S07 edd324e7 20261211 copy 01\\\"}})(); if(candidates.length>20)throw Error('Candidate metadata bound exceeded'); var matches=candidates.map(function(n){return {id:n.id(),title:n.name()};}); JSON.stringify({folderID:fid,folderName:folderName,wholeFolderCount:ids.length,folderNoteIDs:ids,notes:rows,candidatePredicate:{field:'Name',operation:'contains',value:\\\"NBQ S07 edd324e7 20261211 copy 01\\\"},candidateCount:matches.length,candidates:matches,bodyReads:0,mutations:0});\"]}",
+    "duration": 1.66,
+    "returncode": 0
+  },
+  "isError": false
+}

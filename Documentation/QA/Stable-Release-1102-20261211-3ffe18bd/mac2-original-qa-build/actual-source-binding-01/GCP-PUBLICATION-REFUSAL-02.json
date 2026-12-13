@@ -1,0 +1,19 @@
+{
+  "provider": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_2ab836ed0c64482a8a0ca8d3dc951caa/publish-macqa-actual-binding-entry.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_2ab836ed0c64482a8a0ca8d3dc951caa/publish-macqa-actual-binding-entry.py\", line 45, in <module>\n    git(['commit','-m','qa: bind and enter original Mac2 1102 build'])\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_2ab836ed0c64482a8a0ca8d3dc951caa/publish-macqa-actual-binding-entry.py\", line 40, in git\n    assert q.returncode==0,{'args':a,'code':q.returncode,'stderr':q.stderr}\n           ^^^^^^^^^^^^^^^\nAssertionError: {'args': ['commit', '-m', 'qa: bind and enter original Mac2 1102 build'], 'code': 128, 'stderr': 'warning: unable to access \\'/root/.config/git/attributes\\': Permission denied\\nAuthor identity unknown\\n\\n*** Please tell me who you are.\\n\\nRun\\n\\n  git config --global user.email \"you@example.com\"\\n  git config --global user.name \"Your Name\"\\n\\nto set your account\\'s default identity.\\nOmit --global to set the identity only in this repository.\\n\\nfatal: empty ident name (for <sentinelx@development-server.us-central1-c.c.development-server-516317.internal>) not allowed\\n'}",
+    "duration": 0.34,
+    "returncode": 1,
+    "hub_request_id": "hreq_9707505d1b284a73"
+  },
+  "correction": "Use the existing sudo -n -H -u sentinelx Git context; no identity or repository-config change. Prior commit did not occur; existing files/index are retained."
+}

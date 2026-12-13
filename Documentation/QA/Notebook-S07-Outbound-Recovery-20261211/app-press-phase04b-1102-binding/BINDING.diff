@@ -1,0 +1,311 @@
+--- phase04/RUNNER.py
++++ phase04b/RUNNER.py
+@@ -3,8 +3,8 @@
+ import datetime,hashlib,json,os,pathlib,plistlib,re,signal,socket,subprocess,time
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==0
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-E=B/'notes-evidence/qa-s07-outbound-claim-recovery-04'
+-A=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app')
++E=B/'notes-evidence/qa-s07-outbound-claim-recovery-04b'
++A=pathlib.Path('/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/restored/Notebook.app')
+ BID='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0'
+ pre=['/bin/launchctl','asuser','501','/usr/bin/sudo','-n','-u','m1']
+ ledger=pathlib.Path('/Users/m1/Library/Application Support/AppleNotesSync/edd324e7-2d29-453a-8f02-740d0aff92e7')
+@@ -52,13 +52,13 @@
+  return out
+ assert E.is_dir()
+ admission=json.loads((E/'PHASE-ADMISSION.json').read_text())
+-assert admission['phase']=='qa-s07-outbound-claim-recovery-04' and admission['authorizedByRoot'] is True
++assert admission['phase']=='qa-s07-outbound-claim-recovery-04b' and admission['authorizedByRoot'] is True
+ assert admission['maxSeconds']==300 and admission['ownMaxRSSBytes']==1073741824 and admission['ownMaxNewDiskBytes']==134217728
+ assert 0<=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(admission['atUTC'])).total_seconds()<=120
+ for name in ['LAUNCH-INTENT.json','LAUNCH-PROCESS.json','PHASE-RESULT.json']:assert not (E/name).exists()
+ info=plistlib.loads((A/'Contents/Info.plist').read_bytes())
+-assert info['CFBundleIdentifier']==BID and info['CFBundleVersion']=='2026121001'
+-assert hashlib.sha256((A/'Contents/Resources/Metadata.appintents/extract.actionsdata').read_bytes()).hexdigest()=='a6b3fcd2023a5c2bf67a8cae7315ccfbb92887c8452e073b0f58f5a7c05d4c80'
++assert info['CFBundleIdentifier']==BID and info['CFBundleVersion']=='2026121102'
++assert hashlib.sha256((A/'Contents/Resources/Metadata.appintents/extract.actionsdata').read_bytes()).hexdigest()=='7655f56b31af59f033d4b99aeb11b7aba160753fd028e4169f3883fd70bfad35'
+ assert call(['/usr/bin/codesign','--verify','--deep','--strict',str(A)],12)['exitCode']==0
+ sig=call(['/usr/bin/codesign','-dvv',str(A)])
+ assert sig['exitCode']==0 and 'TeamIdentifier=NA6HPWARQ2' in sig['stderr']
+@@ -90,7 +90,7 @@
+ assert before['estimatedFreeRAMBytes']>=admission['osRAMReserveBytes']+admission['peerFutureRAMBytes']+admission['ownMaxRSSBytes']
+ argv=pre+['/usr/bin/open','-n',str(A),'--args','-NotebookLibrary',str(library),'-NotebookDemo','NO','-NotebookDemoExport','NO']
+ start=time.monotonic();deadline=start+270;wallDeadline=start+300;childDeadline=deadline
+-save('LAUNCH-INTENT.json',{'atUTC':now(),'argv':argv,'maximumLaunches':1,'phaseWallBudgetSeconds':300,'appObservationMaxSeconds':270,'normalClosureBudgetSeconds':30,'configuration':configuration,'sourceSHA':'f0b1de974750e5430bdfc747a3568e60aaba4f57','noShortcutRun':True,'noAppIntentCall':True,'noIncomingResumeSyncOrSyncNow':True,'onlyOriginalOutgoingClaimRecoveryUI':True})
++save('LAUNCH-INTENT.json',{'atUTC':now(),'argv':argv,'maximumLaunches':1,'phaseWallBudgetSeconds':300,'appObservationMaxSeconds':270,'normalClosureBudgetSeconds':30,'configuration':configuration,'sourceSHA':'57f8ff693807700e6dc9f177a845c5f1ebc38a91','noShortcutRun':True,'noAppIntentCall':True,'noIncomingResumeSyncOrSyncNow':True,'onlyOriginalOutgoingClaimRecoveryUI':True})
+ pid=None;reason=None;observations=[];launch=None;closureError=None
+ try:
+  launch=call(argv,8);save('NORMAL-OPEN-RESULT.json',launch)
+--- phase04/OBSERVE-OWN-UI.py
++++ phase04b/OBSERVE-OWN-UI.py
+@@ -1,7 +1,7 @@
+ # Existing trusted NativeAX/CG observation recipe, bound to one normal QA UI phase.
+ import pathlib,json,hashlib,datetime,time,os,subprocess,signal
+ E=pathlib.Path(UI_EVIDENCE)
+-assert E.name in ('qa-s07-outbound-claim-recovery-04',)
++assert E.name in ('qa-s07-outbound-claim-recovery-04b',)
+ P=json.loads((E/'UI-PLAN.json').read_text());R=json.loads((E/'LAUNCH-PROCESS.json').read_text())
+ ad=json.loads((E/'PHASE-ADMISSION.json').read_text())
+ assert ad['phase']==E.name and ad['exclusiveNativeGUI'] is True and ad['rootConversation']=='conv-3ffe18bd91cf4ed6903e9176b701739a'
+@@ -81,7 +81,7 @@
+ def application_menu(ax,app):
+  import plistlib
+  info=plistlib.loads((A/'Contents/Info.plist').read_bytes())
+- assert info['CFBundleIdentifier']==P['bundleID'] and info['CFBundleVersion']=='2026121001'
++ assert info['CFBundleIdentifier']==P['bundleID'] and info['CFBundleVersion']=='2026121102'
+  names={v for k,v in info.items()if k in ('CFBundleName','CFBundleDisplayName')and isinstance(v,str)and v}
+  bar=ax.copy(app,'AXMenuBar');assert ax.text(bar,'AXRole')=='AXMenuBar';owned_pid(ax,bar)
+  assert ax.f.CFEqual(ax.copy(bar,'AXParent'),app)
+--- phase04/UI-INPUT.py
++++ phase04b/UI-INPUT.py
+@@ -2,7 +2,7 @@
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+ observer=E/'OBSERVE-OWN-UI.py'
+-assert hashlib.sha256(observer.read_bytes()).hexdigest()=='ec4d6aea1a35522fb79da7ffc0150e46fff5454fe0c73ea7d7256ba55dad1f8d'
++assert hashlib.sha256(observer.read_bytes()).hexdigest()=='d05083820cb6ff3ba6e41e16a7fea21e68970cb13a30dd14c907846d00544675'
+ exec(observer.read_text().split('out=[];observed=[]')[0],globals(),globals())
+ req=UI_REQUEST
+ ACTIONS=('openApplicationMenu','settings','selectNotesSyncTab','positionSettingsWindow','resumeInterruptedSend','confirmResumeInterruptedSend')
+--- phase04/UI-CALL.py
++++ phase04b/UI-CALL.py
+@@ -1,11 +1,11 @@
+ # Finite trusted in-process call wrapper; records custody even if observation/input refuses.
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+-assert E.name in ('qa-s07-outbound-claim-recovery-04',)
++assert E.name in ('qa-s07-outbound-claim-recovery-04b',)
+ mode=UI_MODE;assert mode in ('observe','input')
+ name='OBSERVE-OWN-UI.py' if mode=='observe'else'UI-INPUT.py'
+ source=E/name
+-expected={'OBSERVE-OWN-UI.py':'ec4d6aea1a35522fb79da7ffc0150e46fff5454fe0c73ea7d7256ba55dad1f8d','UI-INPUT.py':'27cda249a07164b911097dd6b95fb6e06f5145b2296b42dbfaddb6bc4b5ed18d'}
++expected={'OBSERVE-OWN-UI.py':'d05083820cb6ff3ba6e41e16a7fea21e68970cb13a30dd14c907846d00544675','UI-INPUT.py':'2758a6807279b70c4d810d0cecbc191d70b01fa44791f5d39751b6c60d8453fa'}
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expected[name]
+ seq=len(list(E.glob('UI-CALL-*-ENTRY.json')))+1;assert seq<=48
+ def mark(suffix,v):
+--- phase04/COMPLETE-UI.py
++++ phase04b/COMPLETE-UI.py
+@@ -1,6 +1,6 @@
+ # Existing UI-DONE completion pattern, with positive original-outbox qualification.
+ import pathlib,json,hashlib,datetime,os,subprocess,signal,time
+-E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-04')
++E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-04b')
+ P=json.loads((E/'UI-PLAN.json').read_text());A=json.loads((E/'PHASE-ADMISSION.json').read_text());R=json.loads((E/'LAUNCH-PROCESS.json').read_text())
+ assert hashlib.sha256((E/'UI-PLAN.json').read_bytes()).hexdigest()==A['planSHA256']
+ deadline=datetime.datetime.fromisoformat(R['deadlineUTC'])
+--- phase04/PHYSICAL-AND-LOCKED-RECOVERY.py
++++ phase04b/PHYSICAL-AND-LOCKED-RECOVERY.py
+@@ -1,5 +1,5 @@
+ import pathlib,json,hashlib,os,subprocess,time,datetime,fcntl,plistlib
+-E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-04')
++E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-04b')
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ def save(n,v):
+  p=E/n;b=(json.dumps(v,indent=2,ensure_ascii=False)+'\n').encode()
+--- phase04/UI-PLAN.json
++++ phase04b/UI-PLAN.json
+@@ -1,8 +1,8 @@
+ {
+   "rootConversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+-  "status": "SOURCE_PREPARED_NOT_STAGED_NOT_ADMITTED",
+-  "appSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+-  "appPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app",
++  "status": "BINDING_PROPOSAL_ONLY_BASE_METHOD_UNDER_REVIEW_NOT_STAGED",
++  "appSourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
++  "appPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/restored/Notebook.app",
+   "normalLaunchArguments": [
+     "-NotebookLibrary",
+     "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/library",
+@@ -91,7 +91,7 @@
+     "sha256": "8014333c6454fe843137799dad6e4b6e43a29a5afd3bf92beaa56050385e3aa0"
+   },
+   "route": [
+-    "Fresh separate root admission, exact QA1001/source/signature, no existing QA app or stale Shortcuts Privacy, original current peer/producer/capacity guards, and exact current claimed state. One unchanged normal QA launch.",
++    "Fresh separate root admission, exact QA1102/source/signature, no existing QA app or stale Shortcuts Privacy, original current peer/producer/capacity guards, and exact current claimed state. One unchanged normal QA launch.",
+     "Observe the signed QA application AXMenuBar and exact application-menu item. Require its QA PID, parent equality, enabled state, live AXPress support, current NSWorkspace/AXFrontmost identity, and unobscured public menu-bar geometry. Press that exact application-menu item once; no keyboard, mouse or TipAppIcon.",
+     "Observe the actually open owned menu. Require its unique Settings… AXMenuItem with the comma command character, exact QA PID/ancestor chain and live AXPress. Two read-only exact97B saved-file/state reads at least0.6s apart precede this one Settings AXPress.",
+     "Observe Settings. If needed, select only the uniquely observed enabled Apple Notes Sync tab via AXPress. If a foreign or other-own window intersects Settings, stop content actions. Only a separately recorded AXPosition operation may place that exact focused QA Settings window into an observed clear same-display rectangle, once, when the attribute is settable. Preserve size and require exact AX/CG readback plus complete frame visibility.",
+@@ -110,12 +110,12 @@
+     "Nonzero/missing/uncertain action result stops subsequent input and preserves actual state for read-only reconciliation. No replay or automatic consumer; released operation stays non-undoable because unclaimedOutboxIDs remains empty."
+   ],
+   "noAutomaticSuccessor": true,
+-  "phase": "qa-s07-outbound-claim-recovery-04",
+-  "runnerSHA256": "1079356559a88166734028aa3a7e6121f548a8948d41599f800be80570d10ca7",
++  "phase": "qa-s07-outbound-claim-recovery-04b",
++  "runnerSHA256": "a2ec27c7fb56776a2be7b1776f3c28f9aff1b3562a0858977c501cc3cbaa9d29",
+   "runner": {
+-    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery04-app-press-preparation/RUNNER.py",
+-    "sha256": "1079356559a88166734028aa3a7e6121f548a8948d41599f800be80570d10ca7",
+-    "bytes": 13428
++    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery04b-1102-binding-preparation/RUNNER.py",
++    "sha256": "a2ec27c7fb56776a2be7b1776f3c28f9aff1b3562a0858977c501cc3cbaa9d29",
++    "bytes": 13444
+   },
+   "newNote": {
+     "title": "NBQ S07 edd324e7 20261211 copy 01",
+@@ -139,9 +139,9 @@
+   "maximumNewNote": 0,
+   "maximumQueueCopy": 0,
+   "maximumDirectionBothSelection": 0,
+-  "inputSHA256": "27cda249a07164b911097dd6b95fb6e06f5145b2296b42dbfaddb6bc4b5ed18d",
+-  "wrapperSHA256": "29e5ad3144b6c99f304499f8b1fcf9428be42d653cc6caf391f3c6698907ff60",
+-  "observerSHA256": "ec4d6aea1a35522fb79da7ffc0150e46fff5454fe0c73ea7d7256ba55dad1f8d",
++  "inputSHA256": "2758a6807279b70c4d810d0cecbc191d70b01fa44791f5d39751b6c60d8453fa",
++  "wrapperSHA256": "6b382f2e0c6a4ba260db261d4e3628fc5a0c31ce4e6f543b644265c12b847eee",
++  "observerSHA256": "d05083820cb6ff3ba6e41e16a7fea21e68970cb13a30dd14c907846d00544675",
+   "persistenceRequirement": {
+     "minimumSecondsBetweenSavedFileReads": 0.6,
+     "noDirectFileOrModelWrite": true,
+@@ -218,14 +218,14 @@
+     "core": "352de45ef28ba1add98841fddc96bacd6575caf8baf0a9493324963eed659086",
+     "bridge": "ade29e27d6b2c1de2a4c40893a01d1accecb1af48bd3e802045f06405b723bd5"
+   },
+-  "bindingOnly": false,
+-  "sourceChangeScope": "Separately versioned explicit app-owned AXPress method replaces the failed SystemWide/global-event input method. Adds exact standard app-menu observation, action/PID/parent enumeration and nonzero-result freeze; optional one public settable Settings AXPosition with observed clear rectangle and exact readback. Records CG alpha and excludes only documented exact0. Runner remains namespace-only; state predicate is byte-identical8a0; completion adds exact app-menu action/qualified-result requirements; physical custody includes the read-only error reconciliation helper. Original recovery semantics, protected bytes/config/state,300/270/30 and16/24/48 remain.",
++  "bindingOnly": true,
++  "sourceChangeScope": "Binding-only proposal relative to immutable phase04 commit7f3d6d382066666058481a687f42cecf1430fa16: actual signed1102 app path/build/source/actions/executable/framework/member and Info identities, namespace04b, dependent hashes and actual completed transfer/warm proof bindings. No AXPress method, menu/owner/ancestor/occlusion/uncertain-result/position semantics, state predicate, actions, timing, resource or count changes. Base phase04 method remains under separate root review.",
+   "immediateControllerSource": {
+     "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation03-preparation/RUNNER.py",
+     "sha256": "3b2014f883e860130bc9f561e35916d5311e9f3ae3d0fd0e109e861063131cf0"
+   },
+-  "completionSHA256": "174bebf4c83055ee4ceebe2fd7e45f6e9ff3ee5a629deea3e39d70f3915fa2aa",
+-  "physicalSHA256": "c4b088a280eeddf62c541571b26bd23aebb803f46bf8549e0924a8ba1f6f8c3e",
++  "completionSHA256": "90a99938338d29ad106e51bd6542401235c9003a44870b2e9770bbbd1ffe5281",
++  "physicalSHA256": "8a4edc054c8245ee6e7b84931bc4af0bb57f7d6d93d0940528b8ab95f0df1a85",
+   "previousAttempt": {
+     "phase": "qa-s07-outbound-claim-recovery-03",
+     "status": "BLOCKED_BEFORE_ANY_UI_INPUT_GLOBAL_FOCUSED_ELEMENT_AX_CANNOT_COMPLETE",
+@@ -332,5 +332,99 @@
+     "nonzeroAction": "Durable intent/result and ACTION-SEQUENCE-FROZEN; no later input, no retry. Bounded locked reconciliation and original normal close remain.",
+     "captureScope": "Existing QA window captures plus exact app-menu label region and actual QA-owned open menu only; no full-screen or foreign-auth capture.",
+     "originalHelperReference": "NativeAX801433 remains byte-identical. Its legacy keyboard definitions are not invoked; source verification checks this new observer/input call graph for prohibited dispatch calls."
++  },
++  "appIdentity": {
++    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
++    "sourceInputCount": 710,
++    "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
++    "marketingVersion": "1.5.2",
++    "buildVersion": "2026121102",
++    "bundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
++    "teamIdentifier": "NA6HPWARQ2",
++    "appPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/restored/Notebook.app",
++    "executableSHA256": "62121c1e34749cbe468152cbdea6ac2ebca6283354f93f395299d39dd771db5b",
++    "frameworkSHA256": "ddca39aff6e53692f2d67986af78d4888bb14efc3bef7e64d2a8f61bbdde702b",
++    "actionsDataSHA256": "7655f56b31af59f033d4b99aeb11b7aba160753fd028e4169f3883fd70bfad35",
++    "signedMembersManifestPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/TRANSFER-APP-MEMBERS.json",
++    "signedMembersManifestSHA256": "8afc237b1559a4e90f0982d35e1a860f41e42eae00725eefe658e98c7d230a9e",
++    "actualSignedMemberCount": 134,
++    "historicalQA1001MemberCount": 134,
++    "actualBuildResultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/app-macos-qa-build-01/RESULT.json",
++    "actualBuildResultSHA256": "c142a38ef4f3ce672a7da28336cea956cdd58d4ad8d47508ce0320e19ca5324e",
++    "actualBuildFullSHA256": "cd33a7e09cda056fcb02419a3ab355f1745d2dec09c8b036eaa41b719169d7cd",
++    "actualTeamCopyResultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/mac-qa-team-signature-01/RESULT.json",
++    "actualTeamCopyResultSHA256": "bb2d52d4bddebe72da4b1277ba0e6694423e33003f26ff233b5b0c0ee271b69d",
++    "actualTeamCopyFullSHA256": "4d29a217e902502d9c0abfc4355313824bf0bba6ec47d09e03088ac7edea6adb",
++    "actualTransferResultSHA256": "9c2a5863620949a9da4c4f821921f4d874c82f37510a93bf852c440dd0df8144",
++    "actualTransferFullSHA256": "f811e611bc09af443d2d1c83bdd412c52cdb74d9533568a605997d4f52b0669d",
++    "appReadiness": "ACTUAL_SIGNED_TRANSFER_AND_WARM_CLOSED_SETTINGS_RECOVERY_NOT_RUN",
++    "infoPlistSHA256": "4e4c03850630c0edba6474ef0df3fea5d3a3b3c6f5b9c680ab8fd9135dffd113"
++  },
++  "baseMethod": {
++    "commit": "7f3d6d382066666058481a687f42cecf1430fa16",
++    "sourceRoot": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery04-app-press-preparation",
++    "inputSHA256": "27cda249a07164b911097dd6b95fb6e06f5145b2296b42dbfaddb6bc4b5ed18d",
++    "observerSHA256": "ec4d6aea1a35522fb79da7ffc0150e46fff5454fe0c73ea7d7256ba55dad1f8d",
++    "planSHA256": "549b4d43ed038dd66d94758eb8433461dba567b41daed44905642e8eaeb89067",
++    "methodUnchanged": true,
++    "noRuntimeApprovalImplied": true
++  },
++  "latestOwnerPreservationReceipt": {
++    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-warm-01/native/LOCKED-AFTER-PHYSICAL.json",
++    "sha256": "6b965b8e1e01de87b56b92e9fcb587df075471314aa1ae945c8657ea3259ccc0",
++    "bytes": 3011,
++    "macPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-warm-01/LOCKED-AFTER-PHYSICAL.json",
++    "atUTC": "2026-12-11T22:23:57.583246+00:00",
++    "full": {
++      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-warm-01/native/PHYSICAL-CLOSURE.json",
++      "sha256": "accc8885ebecaf7f728145a1fcd3394bc52b7e6801b4c09942d24476a4fb770f",
++      "bytes": 2116
++    },
++    "samePreparedProtectedBytes": true,
++    "stateAndConfigAndAllEightAnd97BEqual": true,
++    "incomingAndOutgoingStateNotReconstructed": true,
++    "freshOwnerHandoffRequired": true
++  },
++  "actualTransferAndWarmReferences": {
++    "transferResult": {
++      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-signed-app-transfer-01/RESULT.json",
++      "sha256": "9c2a5863620949a9da4c4f821921f4d874c82f37510a93bf852c440dd0df8144",
++      "bytes": 5212
++    },
++    "transferFull": {
++      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-signed-app-transfer-01/PHYSICAL-CLOSURE.json",
++      "sha256": "f811e611bc09af443d2d1c83bdd412c52cdb74d9533568a605997d4f52b0669d",
++      "bytes": 18743
++    },
++    "members": {
++      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-signed-app-transfer-01/native/target/TRANSFER-APP-MEMBERS.json",
++      "sha256": "8afc237b1559a4e90f0982d35e1a860f41e42eae00725eefe658e98c7d230a9e",
++      "bytes": 32962
++    },
++    "warmPhase": {
++      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-warm-01/native/PHASE-RESULT.json",
++      "sha256": "a9f146752d726e6cf793bb4e92b09c92afa0ee677817c61399c85c25a25c0362",
++      "bytes": 920
++    },
++    "warmFull": {
++      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-warm-01/native/PHYSICAL-CLOSURE.json",
++      "sha256": "accc8885ebecaf7f728145a1fcd3394bc52b7e6801b4c09942d24476a4fb770f",
++      "bytes": 2116
++    },
++    "warmLocked": {
++      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-warm-01/native/LOCKED-AFTER-PHYSICAL.json",
++      "sha256": "6b965b8e1e01de87b56b92e9fcb587df075471314aa1ae945c8657ea3259ccc0",
++      "bytes": 3011
++    }
++  },
++  "warmScopeQualification": {
++    "appPID": 35460,
++    "nativeElapsedSeconds": 216.289,
++    "nativeNormalClosure": "2026-12-11T22:21:55.818727+00:00",
++    "externalFullAtUTC": "2026-12-11T22:23:57.583888+00:00",
++    "externalPhysicalTimingDisclosure": "Owner reported external FULL sampling about38seconds after its original whole boundary; do not relabel it as within the native phase. Native app/controller completed earlier.",
++    "noSettingsOrRecoveryCreditFromWarm": true,
++    "noShortcutOrAppIntent": true,
++    "outgoingClaimStillProtected": true
+   }
+ }
+--- phase04/STAGE-MAC1-FILES.py
++++ phase04b/STAGE-MAC1-FILES.py
+@@ -1,7 +1,7 @@
+ import pathlib,json,hashlib,base64,subprocess,shlex,os
+-P=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery04-app-press-preparation')
++P=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery04b-1102-binding-preparation')
+ # Exact reviewed source bindings; no runtime admission or native action is created by this stage.
+-spec=[('RUNNER.py', 'RUNNER.py', '1079356559a88166734028aa3a7e6121f548a8948d41599f800be80570d10ca7'), ('UI-PLAN.json', 'UI-PLAN.json', '549b4d43ed038dd66d94758eb8433461dba567b41daed44905642e8eaeb89067'), ('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', 'ec4d6aea1a35522fb79da7ffc0150e46fff5454fe0c73ea7d7256ba55dad1f8d'), ('UI-INPUT.py', 'UI-INPUT.py', '27cda249a07164b911097dd6b95fb6e06f5145b2296b42dbfaddb6bc4b5ed18d'), ('UI-CALL.py', 'UI-CALL.py', '29e5ad3144b6c99f304499f8b1fcf9428be42d653cc6caf391f3c6698907ff60'), ('S07-STATE-FENCES.py', 'S07-STATE-FENCES.py', '8a0a3326fb6b34258756341f47f47b995f67c959e32271b07b34def071795600')]
++spec=[('RUNNER.py', 'RUNNER.py', 'a2ec27c7fb56776a2be7b1776f3c28f9aff1b3562a0858977c501cc3cbaa9d29'), ('UI-PLAN.json', 'UI-PLAN.json', 'b04a1537093237753c3ec48fbfa73137ee36d65f59a3f6e6db44be70135f1607'), ('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', 'd05083820cb6ff3ba6e41e16a7fea21e68970cb13a30dd14c907846d00544675'), ('UI-INPUT.py', 'UI-INPUT.py', '2758a6807279b70c4d810d0cecbc191d70b01fa44791f5d39751b6c60d8453fa'), ('UI-CALL.py', 'UI-CALL.py', '6b382f2e0c6a4ba260db261d4e3628fc5a0c31ce4e6f543b644265c12b847eee'), ('S07-STATE-FENCES.py', 'S07-STATE-FENCES.py', '8a0a3326fb6b34258756341f47f47b995f67c959e32271b07b34def071795600')]
+ files=[]
+ for name,source,h in spec:
+  b=(P/source).read_bytes();assert hashlib.sha256(b).hexdigest()==h
+@@ -26,14 +26,15 @@
+ proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/PHYSICAL-CLOSURE.json', 'sha256': '656ac558d919c0626f91e4553d9c12ad5619645932275ddd6b41dcc9ad6e7249'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/PHYSICAL-NOTIFICATION-OBSERVERS-SUPPLEMENT.json', 'sha256': '9df6161cd7e5a482afef2047143e6a709d4ce2c8878f25f0d116da3bc9d5f05b'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/LOCKED-OUTGOING-RECOVERY.json', 'sha256': 'a11c9c079a8550fd75f419589bab3f67027c87fad3bebca72c15749e8c970c64'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/PHASE-RESULT.json', 'sha256': 'df6f64acf5a993db59dc297aaae8d00c48b58be05da169968be51e6c95aa80e1'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-ssh-notes-request-cancel-01/RESULT.json', 'sha256': '0938b7e8bb77b3ad96915460052943cd8f34f4a9e0ed5376b896b2e6b1246a54'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-ssh-notes-request-cancel-01/PHYSICAL-CLOSURE.json', 'sha256': 'f664d2fa40e8175f991d964a99d6b23ec9f5e773c6a966df5264fa0df34a246f'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-ssh-notes-request-cancel-01/LOCKED-AFTER-PHYSICAL.json', 'sha256': '4b9016561008254ad15cba230831119004c21e06d32ebf7e420e420e5fc04a5d'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-ssh-notes-request-cancel-01/AFTER-AX.json', 'sha256': '9e8f7ad776d303b1d910007a26ff8521f0f0e300e646356694ad815a538204c1'}]
+ proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/PHASE-RESULT.json', 'sha256': '6efe998c515302f60c28c0b399857572e3f398582caa514a2815b98dc752389b'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/PHYSICAL-CLOSURE.json', 'sha256': '3f35102e233f470da91f97011abb5d5dbf4fb8c726bbf96ac83a04869023c194'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/PHYSICAL-EXTERNAL-SUPPLEMENT.json', 'sha256': '53d1618e711a00d6423b16a97d34748ccee3d440c1fab77700a5a6d1653cbe7c'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/LOCKED-OUTGOING-RECOVERY.json', 'sha256': '1be17e6fcb166c0dd1e4bd2052ab64a271c961a5159116fcd64a60b866817851'}]
+ proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-03/PHASE-RESULT.json', 'sha256': '2a432fb2db7c42832c038d7f288d4eed270c101ec91ad5d61f045bf2291f1100'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-03/PHYSICAL-CLOSURE.json', 'sha256': '2cfd42deaa9c0016b6618308d7a026a72a0149a79be68367c4a3728ee7fcb162'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-03/PHYSICAL-EXTERNAL-SUPPLEMENT.json', 'sha256': '5bb632f1bcde68a6f0a67846a1516981356999ae53d81ef066850048704f03a4'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-03/LOCKED-OUTGOING-RECOVERY.json', 'sha256': '270bf11d59bebcea3c4fd6f280674714038f3fdd4939138723ff24106ea54524'}]
+-APP='/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app/'
++APP='/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/restored/Notebook.app/'
+ proofs += [{'path':APP+n,'sha256':h}for n,h in {
+-'Contents/MacOS/Notebook':'e57534a6e9a1fd75fcddb80a08e1ea28781008698ece1322451d5148a0a0eb4b',
+-'Contents/Frameworks/NotebookKit.framework/Versions/A/NotebookKit':'87ffc1558a8b604d3f53ebb6c2abb31dc870fc95dc5c5d0522357da9ead99ead',
+-'Contents/Resources/Metadata.appintents/extract.actionsdata':'a6b3fcd2023a5c2bf67a8cae7315ccfbb92887c8452e073b0f58f5a7c05d4c80'}.items()]
++'Contents/MacOS/Notebook':'62121c1e34749cbe468152cbdea6ac2ebca6283354f93f395299d39dd771db5b',
++'Contents/Frameworks/NotebookKit.framework/Versions/A/NotebookKit':'ddca39aff6e53692f2d67986af78d4888bb14efc3bef7e64d2a8f61bbdde702b',
++'Contents/Resources/Metadata.appintents/extract.actionsdata':'7655f56b31af59f033d4b99aeb11b7aba160753fd028e4169f3883fd70bfad35'}.items()]
++proofs += [{'path': '/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/TRANSFER-APP-MEMBERS.json', 'sha256': '8afc237b1559a4e90f0982d35e1a860f41e42eae00725eefe658e98c7d230a9e'}, {'path': '/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/restored/Notebook.app/Contents/Info.plist', 'sha256': '4e4c03850630c0edba6474ef0df3fea5d3a3b3c6f5b9c680ab8fd9135dffd113'}, {'path': '/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/TRANSFER-RESULT.json', 'sha256': 'd391ce1b126393dac3a79fb01344938ed9e60deec0d5e138f8b36398e0eb5994'}, {'path': '/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/STREAM-PHYSICAL-CLOSURE-01.json', 'sha256': 'd29992d3bea1868d6c65d4313b442598748bbb8033d22b5abd04c702d9fabd2d'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-warm-01/PHASE-RESULT.json', 'sha256': 'a9f146752d726e6cf793bb4e92b09c92afa0ee677817c61399c85c25a25c0362'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-warm-01/PHYSICAL-CLOSURE.json', 'sha256': 'accc8885ebecaf7f728145a1fcd3394bc52b7e6801b4c09942d24476a4fb770f'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-warm-01/LOCKED-AFTER-PHYSICAL.json', 'sha256': '6b965b8e1e01de87b56b92e9fcb587df075471314aa1ae945c8657ea3259ccc0'}]
+ remote=r"""import pathlib,json,hashlib,base64,sys,os,subprocess,re,shutil,time,datetime,fcntl,resource
+ start=time.monotonic();v=json.loads(sys.stdin.buffer.read(2097152))
+-B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence');E=B/'qa-s07-outbound-claim-recovery-04'
++B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence');E=B/'qa-s07-outbound-claim-recovery-04b'
+ assert not os.path.lexists(E),'Existing namespace: inspect, no overwrite/retry'
+ def read(a):return subprocess.run(a,capture_output=True,text=True,timeout=4,check=True).stdout
+ unknown=[]

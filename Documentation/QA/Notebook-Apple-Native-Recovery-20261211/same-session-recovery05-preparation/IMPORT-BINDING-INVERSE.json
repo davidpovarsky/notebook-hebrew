@@ -1,0 +1,65 @@
+{
+  "originalOperatorSHA256": "c92fd55652bdeec3e7edde798d7e058de79997c63ad830ff7c4f0e51e412c935",
+  "boundOperatorSHA256": "d046c0369d89ec140f101a22c4493a6365289d86eae9dfe0328b18017ba7b0a8",
+  "sameLineCount": true,
+  "everyLineExactlyEqualsDeclaredBindings": true,
+  "bindings": [
+    {
+      "old": "qa-session6d04-recovery-control-04-preparation",
+      "new": "qa-session6d04-recovery-control-05-preparation",
+      "replacements": 1
+    },
+    {
+      "old": "qa-session6d04-recovery-control-v4-import01",
+      "new": "qa-session6d04-recovery-control-v5-import01",
+      "replacements": 2
+    },
+    {
+      "old": "Notebook QA edd324e7 recover session6D04 v4",
+      "new": "Notebook-QA-edd324e7-recover-session6D04-v5",
+      "replacements": 2
+    },
+    {
+      "old": "Notebook-QA-edd324e7-recover-session6D04-v4",
+      "new": "Notebook-QA-edd324e7-recover-session6D04-v5",
+      "replacements": 6
+    },
+    {
+      "old": "9703f3d8b1e3dcfd7c24d5492fda51af7c5555ea0791fe019a890045b8a20e9a",
+      "new": "d5e224573b818220cb5c2a0f38fada1e88296b2ca65a9f7c4a617467ace68ccc",
+      "replacements": 1
+    },
+    {
+      "old": "f0b7c6bb11e94783e7ef1240330a037c93babdb1dd14b6bf0900cd2706392471",
+      "new": "deb5ed2e73764ed1718fdcce8442069d42a0ff9b5e64178162fdf997afeeba2a",
+      "replacements": 1
+    },
+    {
+      "old": "2a7d8846d5789ca97febfce2a08d2a49b23249e8b2db2d32de4fc41fcf3d2406",
+      "new": "3a215e53707865353061631706abb1e9583c6223e0af0cf40ac59925e0bc00e3",
+      "replacements": 1
+    },
+    {
+      "old": "qa-manual175-nextbatch-02",
+      "new": "qa-manual175-nextbatch-03",
+      "replacements": 2
+    },
+    {
+      "old": "c7d690350ec810d12187ca7aa9ac4dd3fd2d8dc47280a4b9738596f23a619f1a",
+      "new": "b100e03f6f2b3cc309214a72988775eb7210b043344727806b4d3d7012944114",
+      "replacements": 1
+    },
+    {
+      "old": "714925e17c43ebbda0867898378c1ddd6c72e385196bcd396a04bdc4a1919698",
+      "new": "ef50fee38202df6c16359ecb3608c536b11e8447bb7028aa734b447ae8a4fa42",
+      "replacements": 1
+    }
+  ],
+  "onlyNecessaryLogicDelta": {
+    "before": "native(NAME)+native(PREVIEW_NAME)",
+    "after": "sum((native(n) for n in dict.fromkeys((NAME,PREVIEW_NAME))),[])",
+    "reason": "New authored name equals signed filename stem; query each exact name once rather than count the same native result twice",
+    "occurrences": 3
+  },
+  "original300s32MiB256MiBAndOneOpenAddViewCopyPreserved": true
+}

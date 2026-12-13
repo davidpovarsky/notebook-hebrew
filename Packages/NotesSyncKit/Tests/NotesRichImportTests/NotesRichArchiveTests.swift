@@ -103,4 +103,161 @@ final class NotesRichArchiveTests: XCTestCase {
         XCTAssertEqual(RichMarkdownStyle.normalizeAppleDirectionBlocks("<div dir=\"rtl\">\ntext"),"<div dir=\"rtl\">\ntext")
     }
 
+    func testFontShorthandMatchesLonghandsAndRetainsSource() throws {
+        let cases = [("italic bold", "bold", "italic"),
+                     ("700 oblique", "700", "oblique"),
+                     ("normal", "normal", "normal")]
+        for (prefix, weight, fontStyle) in cases {
+            let source = try archive("<p style=\"font: \(prefix) 18pt Helvetica\">שלום English</p>")
+            let control = try archive("<p style=\"font-size:18pt; font-family:Helvetica; font-weight:\(weight); font-style:\(fontStyle)\">שלום English</p>")
+            let actual = try NotesRichArchive.convert(source)
+            let expected = try NotesRichArchive.convert(control)
+            XCTAssertEqual(actual.markdown, expected.markdown, prefix)
+            XCTAssertTrue(try styles(actual.markdown).contains {
+                $0.fontSize == 24 && $0.fontFamily == "Helvetica" &&
+                $0.bold == (weight != "normal") && $0.italic == (fontStyle != "normal")
+            }, prefix)
+            XCTAssertEqual(RichMarkdownStyle.plainMarkup(actual.markdown),
+                           RichMarkdownStyle.plainMarkup(expected.markdown), prefix)
+            XCTAssertTrue(RichMarkdownStyle.plainMarkup(actual.markdown).contains("שלום English"))
+            XCTAssertEqual(actual.resources.first { $0.mime == "application/x-webarchive" }?.data, source)
+            XCTAssertTrue(actual.limitations.isEmpty)
+        }
+    }
+
+    func testFontShorthandResetsInheritedTraitsAndHonorsDeclarationOrder() throws {
+        let reset = try NotesRichArchive.convertHTML("<p style=\"font: normal 24px Helvetica\">שלום English</p>")
+        let inherited = try NotesRichArchive.convertHTML("""
+        <div style="font-weight:bold; font-style:italic"><p style="font:24px Helvetica">שלום English</p></div>
+        """)
+        let earlierLonghands = try NotesRichArchive.convertHTML("""
+        <p style="font-weight:bold; font-style:italic; font:24px Helvetica">שלום English</p>
+        """)
+        let earlierRule = try NotesRichArchive.convertHTML("""
+        <style>.note {font-weight:bold; font-style:italic} .note {font:24px Helvetica}</style>
+        <p class="note">שלום English</p>
+        """)
+        XCTAssertEqual(inherited.markdown, reset.markdown)
+        XCTAssertEqual(earlierLonghands.markdown, reset.markdown)
+        XCTAssertEqual(earlierRule.markdown, reset.markdown)
+        XCTAssertTrue(try styles(reset.markdown).contains { $0.bold == false && $0.italic == false })
+
+        let laterLonghands = try NotesRichArchive.convertHTML("""
+        <p style="font:24px Helvetica; font-weight:bold; font-style:italic">שלום English</p>
+        """)
+        let explicit = try NotesRichArchive.convertHTML("""
+        <p style="font-size:24px; font-family:Helvetica; font-weight:bold; font-style:italic">שלום English</p>
+        """)
+        XCTAssertEqual(laterLonghands.markdown, explicit.markdown)
+        XCTAssertTrue(try styles(laterLonghands.markdown).contains { $0.bold == true && $0.italic == true })
+    }
+
+    func testConcatenatedFontTokenPreservesPriorLonghands() throws {
+        let text = "שלום English"
+        let longhands = "font-size:18px; font-family:Helvetica; font-weight:normal; font-style:italic"
+        let expected = try NotesRichArchive.convertHTML("<p style=\"\(longhands)\">\(text)</p>")
+        let actual = try NotesRichArchive.convertHTML("<p style=\"\(longhands); font:bold12px Georgia\">\(text)</p>")
+        XCTAssertEqual(actual.markdown, expected.markdown)
+        XCTAssertTrue(try styles(actual.markdown).contains {
+            $0.fontSize == 18 && $0.fontFamily == "Helvetica" &&
+            $0.bold == false && $0.italic == true
+        })
+        XCTAssertTrue(RichMarkdownStyle.plainMarkup(actual.markdown).contains(text))
+    }
+
+    func testFontLineHeightMustBeValidBeforeTraitsReset() throws {
+        let text = "שלום English"
+        let longhands = "font-size:18px; font-family:Helvetica; font-weight:bold; font-style:italic"
+        let expected = try NotesRichArchive.convertHTML("<p style=\"\(longhands)\">\(text)</p>")
+        let malformed = try NotesRichArchive.convertHTML("<p style=\"\(longhands); font:12px /bogus Georgia\">\(text)</p>")
+        XCTAssertEqual(malformed.markdown, expected.markdown)
+        XCTAssertTrue(try styles(malformed.markdown).contains {
+            $0.fontSize == 18 && $0.fontFamily == "Helvetica" &&
+            $0.bold == true && $0.italic == true
+        })
+        XCTAssertTrue(RichMarkdownStyle.plainMarkup(malformed.markdown).contains(text))
+
+        let valid = try NotesRichArchive.convertHTML("""
+        <p style="font-weight:bold; font-style:italic; font:12px/14px Helvetica; font-family:Helvetica">שלום English</p>
+        """)
+        let reset = try NotesRichArchive.convertHTML("""
+        <p style="font-size:12px; font-family:Helvetica; font-weight:normal; font-style:normal">שלום English</p>
+        """)
+        XCTAssertEqual(valid.markdown, reset.markdown)
+        XCTAssertTrue(try styles(valid.markdown).contains {
+            $0.fontSize == 12 && $0.fontFamily == "Helvetica" &&
+            $0.bold == false && $0.italic == false
+        })
+    }
+
+
+    func testStyledEmptyParagraphRetainsOneMarkerWithoutPlaceholderText() throws {
+        let result = try NotesRichArchive.convertHTML("""
+        <p>before</p><p dir="rtl" style="font-size:19px;margin:0px 0px 3px 0px;min-height:24px"><span></span><br></p><p>after</p>
+        """)
+        let paragraphs = try styles(result.markdown).filter { $0.paragraph == true }
+        XCTAssertEqual(paragraphs.count, 1)
+        let paragraph = try XCTUnwrap(paragraphs.first)
+        XCTAssertEqual(paragraph.direction, "rtl")
+        XCTAssertEqual(paragraph.fontSize, 19)
+        XCTAssertEqual(paragraph.spacingAfter, 3)
+        XCTAssertEqual(result.markdown.components(separatedBy: "\n").filter { $0 == paragraph.wrap("") }.count, 1)
+        XCTAssertEqual(RichMarkdownStyle.plainMarkup(result.markdown), "before\n\n\n\nafter")
+        for scalar in ["\u{00a0}", "\u{200b}", "\u{200c}", "\u{200d}", "\u{2060}", "\u{feff}"] {
+            XCTAssertFalse(result.markdown.contains(scalar))
+        }
+        XCTAssertEqual(result.limitations, ["unrepresentedMinimumHeight"])
+    }
+
+    func testEachStyledEmptyParagraphSurvivesIncludingUnrepresentedMinimumHeight() throws {
+        let result = try NotesRichArchive.convertHTML("""
+        <p style="margin-bottom:4px"></p><p style="min-height:24px"><br></p>
+        """)
+        let paragraphs = try styles(result.markdown).filter { $0.paragraph == true }
+        var spaced = RichMarkdownStyle(); spaced.paragraph = true; spaced.spacingAfter = 4
+        var heightUnrepresented = RichMarkdownStyle(); heightUnrepresented.paragraph = true
+        XCTAssertEqual(paragraphs, [spaced, heightUnrepresented])
+        XCTAssertEqual(RichMarkdownStyle.plainMarkup(result.markdown), "\n\n")
+        XCTAssertEqual(result.limitations, ["unrepresentedMinimumHeight"])
+    }
+
+    func testUnstyledEmptyParagraphsKeepTheirExistingBehavior() throws {
+        let result = try NotesRichArchive.convertHTML("<p><br></p><p>text</p><p></p>")
+        XCTAssertEqual(result.markdown, "\n\ntext\n\n")
+        XCTAssertTrue(try styles(result.markdown).isEmpty)
+        XCTAssertTrue(result.limitations.isEmpty)
+    }
+
+    func testLayoutLossReportUsesFixedCodesAndRetainsOriginalArchiveAndResource() throws {
+        let png = Data([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10, 7, 8, 9])
+        let original = try archive("""
+        <style>
+        p.gap {font-size:19px;min-height:24px}
+        table.grid {border-collapse:collapse}
+        td.cell {border-style:solid;border-width:1px;border-color:#aaaaaa;padding:1px 5px}
+        </style>
+        <p class="gap" dir="rtl"><span></span><br></p>
+        <p><a href="https://example.org/kept">private-synthetic-label</a></p>
+        <table class="grid"><tr><td class="cell" valign="top">one</td><td class="cell" valign="top">two</td></tr></table>
+        <p><img src="file:///picture.png"></p>
+        """, [resource("file:///picture.png", "image/png", png)])
+        let result = try NotesRichArchive.convert(original)
+        let expected = [
+            "unrepresentedMinimumHeight", "unrepresentedTableBorder",
+            "unrepresentedTableBorderCollapse", "unrepresentedTablePadding",
+            "unrepresentedTableVerticalAlignment"
+        ]
+        XCTAssertEqual(result.limitations, expected)
+        let report = try XCTUnwrap(result.resources.first { $0.path == "rich-assets/import-limitations.json" })
+        XCTAssertEqual(report.mime, "application/json")
+        XCTAssertEqual(try JSONDecoder().decode([String].self, from: report.data), expected)
+        XCTAssertFalse(String(decoding: report.data, as: UTF8.self).contains("private-synthetic-label"))
+        XCTAssertEqual(result.resources.first { $0.mime == "application/x-webarchive" }?.data, original)
+        XCTAssertEqual(result.resources.first { $0.mime == "image/png" }?.data, png)
+        let plain = RichMarkdownStyle.plainMarkup(result.markdown)
+        XCTAssertTrue(plain.contains("[private-synthetic-label](<https://example.org/kept>)"))
+        XCTAssertTrue(plain.contains("| one | two |"))
+        XCTAssertEqual(try NotesRichArchive.convert(original).resources, result.resources)
+    }
+
 }

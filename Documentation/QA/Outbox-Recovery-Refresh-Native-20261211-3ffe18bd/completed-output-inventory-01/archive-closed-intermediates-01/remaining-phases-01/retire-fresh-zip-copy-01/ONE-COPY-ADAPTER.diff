@@ -1,0 +1,1033 @@
+--- originals/reviewed9d096-retire_ef97_objects.py
++++ retire_fresh_zip_copy.py
+@@ -1,72 +1,47 @@
+ #!/usr/bin/env python3
+-"""Object-only derivative of prepared036f; neither this nor036f is the missing 11:57 executable."""
++"""NEW exact one-copy adapter: verified C846 fresh-GET ZIP only; original local ZIP stays.
++Original conditional-leaf helpers and the actual C846 source/Products preservation contract are reused.
++No directory, generated-cache, source, raw evidence, product, metadata-sidecar or remote mutation.
++"""
+ import datetime as dt
+-import fcntl
+-import hashlib
+-import json
+-import os
++import fcntl,hashlib,json,os,re,resource,signal,socket,stat,subprocess,sys,time
+ from pathlib import Path
+-import re
+-import resource
+-import signal
+-import socket
+-import stat
+-import subprocess
+-import sys
+-import time
+-
+-sys.dont_write_bytecode = True
+-
+-ROOT = Path("/Users/m1/caches/managed/derived/ef97e46173f1b841d8f5e040")
+-SOURCE = "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+-INVENTORY_SHA = "9996df4f55ef3353eb2f9ffb5ab40c19e36df878dc72d0ded2445f8eae700087"
+-PRODUCTS_SHA = "81907ef7a4880e934d04c041c5849e27190ef09bdfd4cc93c4783caea71915bf"
+-SOURCE_MANIFEST_SHA = "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007"
+-AUDIT_SHA = "b4e8078237a4a72b23f4a058ce5c11e04a97e1faa2fb5e7c45917fb56541e99d"
+-AUDIT_CLOSURE_SHA = "7ab0e518d94f97a197ed9a8fe6653605efa2ef87d0d25a738c796f372daf22d9"
+-LEASE = Path("/Users/m1/.local/state/mac-storage/leases/ef97e46173f1b841d8f5e040.json")
+-LEASE_SHA = "b6ba4d754f9f532cfd00d9f4d2faa3f4ba014b1ace29f18e0c97cfcc730938bf"
+-LOCKS = [
+-    (Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/notebookkit.operation.lock"), 143041510),
+-    (Path("/Users/m1/.local/state/mac-storage/locks/9aa15dc172618ae274839644.workspace.lock"), 147588118),
+-]
+-CHILDREN = ["Index.noindex", "SDKExplicitPrecompiledModules", "ModuleCache.noindex",
+-            "SDKStatCaches.noindex", "CompilationCache.noindex"]
+-PRESERVED_PRODUCTS = Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/"
+-                          "ios-callback-bft-07-qualification-01/preserved-products")
+-OWN_NEW = 16 * 1024 * 1024
+-OWN_RSS = 256 * 1024 * 1024
+-started = time.monotonic()
+-active_deadline = started + 40
+-locks = []
+-children = []
+-journal = None
+-evidence = None
+-evidence_owned = False
+-result = {"schema": "NotebookEf97ObjectOnlyRetirement.v1", "producer": "explicit object-only derivative of prepared 036f",
+-          "controllerPID": os.getpid(), "controllerPGID": os.getpgrp(),
+-          "outcome": "REFUSED", "deletedFiles": 0, "deletedDirectories": 0,
+-          "deletionAuthorized": True, "archiveAuthorized": False, "deletionStarted": False,
+-          "retirementCompleted": False, "protectedWrites": 0, "excludedCacheWrites": 0,
+-          "encryptedCustodyClaimed": False, "actualReclaimClaimed": False,
+-          "futureOperationFitClaimed": False, "requiresExternalPhysicalClosure": True,
+-          "budgetsReleased": False, "protectedRetentionVerified": False,
+-          "optionalA58Authorized": False, "locks": []}
+-
+-
++import pathlib,importlib.util
++sys.dont_write_bytecode=True
++ROOT=Path("/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd")
++EV=ROOT/"archive-closed-intermediates-01"
++TARGET=Path("/Users/m1/caches/managed/derived/65b99a3474ec5f2c7087f26a/out/Intermediates.noindex")
++D=TARGET.parent.parent;SOURCE=ROOT/"source"
++EXPECTED_SOURCE="c84682089f25ce6381a93765da13bb0c55dea557"
++ZIP_COPY=EV/"transfer-only-01/FreshArchiveRestore/C846-INTERMEDIATES.zip"
++ORIGINAL_ZIP=EV/"C846-INTERMEDIATES.zip"
++OWN_NEW=16*1024*1024;OWN_RSS=256*1024*1024
++started=time.monotonic();active_deadline=started+40
++locks=[];children=[];journal=None;evidence=None;evidence_owned=False;plan_path=None
++env=os.environ.copy();env.update(LC_ALL="C",TZ="UTC",GIT_OPTIONAL_LOCKS="0",GIT_NO_LAZY_FETCH="1",GIT_TERMINAL_PROMPT="0")
++result={"schema":"NotebookC846FreshZipDuplicateRetirement.v1","controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),
++ "outcome":"REFUSED","deletedFiles":0,"deletedDirectories":0,"deletionStarted":False,"retirementCompleted":False,
++ "deletionAuthorized":True,"archiveAuthorized":False,"networkCommands":0,"protectedWrites":0,
++ "protectedRetentionVerified":False,"originalLocalZipPreserved":False,"allProductsKeptLocal":False,
++ "actualReclaimClaimed":False,"futureOperationFitClaimed":False,"requiresExternalPhysicalClosure":True,
++ "budgetsReleased":False,"locks":[]}
+ def now():
+     return dt.datetime.now(dt.timezone.utc)
+ 
++
+ def left():
+     return active_deadline - time.monotonic()
++
+ 
+ def require_time(reserve=0):
+     assert left() > reserve, "Original active deadline/reserved proof time exhausted"
+     peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss + resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+     assert peak <= OWN_RSS, "Own bounded helper RSS exceeded"
+ 
++
+ def sha_bytes(b):
+     return hashlib.sha256(b).hexdigest()
++
+ 
+ def sha_file(p):
+     h = hashlib.sha256()
+@@ -78,6 +53,7 @@
+                 break
+             h.update(b)
+     return h.hexdigest()
++
+ 
+ def metadata(p):
+     """Reject lexical links, including every ancestor, without following a foreign tree."""
+@@ -95,12 +71,14 @@
+             "logicalBytes": s.st_size, "allocatedBytes": s.st_blocks * 512,
+             "mtimeNS": s.st_mtime_ns, "nlink": s.st_nlink}
+ 
++
+ def same_file(p, expected):
+     a = metadata(p)
+     keys = ("device", "inode", "uid", "gid", "mode", "logicalBytes", "mtimeNS")
+     assert a["type"] == "file" and a["nlink"] == 1
+     assert all(a[k] == expected[k] for k in keys), str(p)
+     return a
++
+ 
+ def run(argv, timeout=3):
+     require_time(1)
+@@ -125,6 +103,7 @@
+     children[-1]["returncode"] = p.returncode
+     return p.returncode, out, err
+ 
++
+ def resources():
+     rc, out, err = run(["/usr/bin/memory_pressure", "-Q"])
+     m = re.search(r"System-wide memory free percentage:\s*(\d+)%", out)
+@@ -140,6 +119,7 @@
+             "availableRAMBytes": total * int(m.group(1)) // 100, "pressure": pressure,
+             "ownPeakRSSBytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
+ 
++
+ def producer_census():
+     rc, out, err = run(["/bin/ps", "-axo", "pid=,ppid=,pgid=,uid=,comm="])
+     assert rc == 0
+@@ -148,12 +128,6 @@
+     assert not rows, {"unjoinedProducers": rows}
+     return {"exit": rc, "matchingProducers": rows}
+ 
+-def no_handles():
+-    # The original recorded +D scope is this one owned ef97 tree, never a foreign tree.
+-    rc, out, err = run(["/usr/sbin/lsof", "-n", "-P", "+D", str(ROOT)], 4)
+-    assert rc == 1 and out == "" and err == "", "Live/unavailable owned-tree handles"
+-    return {"argv": ["/usr/sbin/lsof", "-n", "-P", "+D", str(ROOT)],
+-            "exit": rc, "stdout": out, "stderr": err}
+ 
+ def write_json(name, value):
+     require_time()
+@@ -166,6 +140,7 @@
+     assert p.stat().st_size <= OWN_NEW
+     return {"path": str(p), "sha256": sha_file(p)}
+ 
++
+ def checkpoint(kind, data, durable=False):
+     row = {"atUTC": now().isoformat(), "kind": kind, **data}
+     journal.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+@@ -174,121 +149,7 @@
+         os.fsync(journal.fileno())
+     assert journal.tell() < OWN_NEW // 2
+ 
+-def product_check(base, manifest):
+-    expected = manifest["entries"]
+-    actual = {str(p.relative_to(base)) for p in base.rglob("*")}
+-    assert actual == {e["path"] for e in expected if e["path"] != "."}
+-    checked = []
+-    for ent in expected:
+-        require_time()
+-        p = base / ent["path"]
+-        a = metadata(p)
+-        assert a["uid"] == 501 and a["gid"] == 20
+-        assert a["type"] == ent["type"] and a["mode"] == ent["mode"], str(p)
+-        if ent["type"] == "file":
+-            assert a["logicalBytes"] == ent["bytes"] and sha_file(p) == ent["sha256"], str(p)
+-        else:
+-            assert ent["type"] == "directory", "Unexpected original product entry type"
+-        checked.append(ent["path"])
+-    return {"path": str(base), "manifestSHA256": PRODUCTS_SHA,
+-            "entriesChecked": len(checked), "allBytesModesAndPathsExact": True}
+-
+-def metadata_check(inv, selected_absent=False):
+-    """Protect all current nonselected files; the3894 named records are a required subset."""
+-    objects = {o["path"] for c in inv["candidates"] for o in c["objectFiles"]}
+-    named = {p for c in inv["candidates"][5:] for p in c["preserveMetadataFiles"]}
+-    assert len(objects) == 1872 and len(named) == 3894
+-    assert sum(c["files"] for c in inv["candidates"][5:]) == 10451
+-    found = set()
+-    root_counts = []
+-    for c in inv["candidates"][5:]:
+-        q = Path(c["path"])
+-        assert "Objects-normal" in q.parts and q.is_relative_to(ROOT)
+-        root_found = set()
+-        current_count = 0
+-        for dr, dirs, files in os.walk(q, followlinks=False):
+-            require_time()
+-            for name in dirs:
+-                m = metadata(Path(dr) / name)
+-                assert m["type"] == "directory" and m["uid"] == 501 and m["gid"] == 20
+-            for name in files:
+-                p = str(Path(dr) / name)
+-                m = metadata(p)
+-                assert m["type"] == "file" and m["uid"] == 501 and m["gid"] == 20
+-                current_count += 1
+-                if p not in objects:
+-                    root_found.add(p)
+-        expected_count = c["files"] - (len(c["objectFiles"]) if selected_absent else 0)
+-        assert current_count == expected_count, {
+-            "root": str(q), "expectedFileCount": expected_count,
+-            "actualFileCount": current_count, "selectedAbsentPhase": selected_absent}
+-        root_named = set(c["preserveMetadataFiles"])
+-        assert root_named <= root_found, {
+-            "root": str(q), "missingHistoricallyNamedMetadataCount": len(root_named - root_found),
+-            "firstMissingNamedPaths": sorted(root_named - root_found)[:5]}
+-        assert not (found & root_found), "Overlapping protected roots"
+-        found.update(root_found)
+-        root_counts.append({"path": str(q), "historicalTotalFileCount": c["files"],
+-                            "currentTotalFileCount": current_count,
+-                            "selectedObjectCount": len(c["objectFiles"]),
+-                            "historicallyNamedMetadataCount": len(root_named),
+-                            "currentProtectedNonselectedCount": len(root_found),
+-                            "additionalCurrentProtectedCount": len(root_found - root_named)})
+-    assert len(found) == 8579 and named <= found
+-    assert sum(x["currentTotalFileCount"] for x in root_counts) == (8579 if selected_absent else 10451)
+-    rows = []
+-    for p in sorted(found):
+-        require_time()
+-        a = metadata(p)
+-        a["sha256"] = sha_file(p)
+-        rows.append(a)
+-    result["nonObjectMembershipAfter" if selected_absent else "nonObjectMembershipBefore"] = {
+-        "historicalTotalFileCount": 10451, "historicallyNamedMetadataCount": 3894,
+-        "currentProtectedNonselectedCount": 8579, "additionalCurrentProtectedCount": 4685,
+-        "additionalCurrentNamesHistoricallyAuthenticated": False,
+-        "selectedAbsentPhase": selected_absent, "roots": root_counts}
+-    return rows
+-def source_check(source_root, manifest, selected_inodes):
+-    assert manifest["sourceSHA"] == SOURCE and len(manifest["files"]) == 710
+-    assert str(source_root).startswith("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/")
+-    assert source_root.name == "source" and not source_root.is_relative_to(ROOT)
+-    for e in manifest["files"]:
+-        require_time()
+-        p = source_root / e["path"]
+-        assert p.is_relative_to(source_root)
+-        a = metadata(p)
+-        assert a["type"] == "file" and a["uid"] == 501 and a["gid"] == 20
+-        assert a["logicalBytes"] == e["bytes"] and sha_file(p) == e["sha256"], str(p)
+-        assert (a["device"], a["inode"]) not in selected_inodes, "Source aliases selected cache file"
+-    return {"sourceSHA": SOURCE, "root": str(source_root), "filesExact": 710,
+-            "noSelectedCacheInodeAlias": True}
+-
+-def candidate_snapshot(inv):
+-    """Only the exact recorded .o leaves are eligible; five cache roots stay local and unselected."""
+-    assert len(inv["candidates"]) == 16
+-    assert [Path(c["path"]).name for c in inv["candidates"][:5]] == CHILDREN
+-    cache_roots, files = [], []
+-    for c in inv["candidates"][:5]:
+-        p = Path(c["path"])
+-        assert p == ROOT / p.name
+-        a = metadata(p)
+-        assert a["type"] == "directory"
+-        assert all(a[k] == c[k] for k in ("device", "inode", "uid", "gid"))
+-        cache_roots.append(a)
+-    objects = [o for c in inv["candidates"] for o in c["objectFiles"]]
+-    assert len(objects) == 1872
+-    assert sum(o["allocatedBytes"] for o in objects) == 543199232
+-    assert sum(o["logicalBytes"] for o in objects) == 539377952
+-    for o in objects:
+-        require_time()
+-        p = Path(o["path"])
+-        assert p.is_relative_to(ROOT / "Build/Intermediates.noindex")
+-        assert "Objects-normal" in p.parts and p.suffix == ".o"
+-        files.append(same_file(p, o))
+-    assert len(files) == 1872 and sum(f["allocatedBytes"] for f in files) == 543199232
+-    assert len({f["path"] for f in files}) == len(files)
+-    assert len({(f["device"], f["inode"]) for f in files}) == len(files)
+-    return cache_roots, files
++
+ def unlink_exact(row):
+     p = Path(row["path"])
+     same_file(p, row)
+@@ -303,46 +164,6 @@
+         os.close(fd)
+ 
+ 
+-def pin_check():
+-    """Read the same five pinned checkouts recorded by the qualified source stage."""
+-    base = Path(P["currentPins"]["root"])
+-    assert str(base) == "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3"
+-    rows = []
+-    for pin in P["currentPins"]["pins"]:
+-        require_time()
+-        path = base / pin["path"]
+-        m = metadata(path)
+-        assert m["type"] == "directory" and (m["uid"], m["gid"]) == (501, 20)
+-        rc, head, err = run(["/usr/bin/git", "-C", str(path), "rev-parse", "HEAD"], 3)
+-        assert rc == 0 and head.strip() == pin["HEAD"] and err == "", str(path)
+-        rc, status, err = run(["/usr/bin/git", "-C", str(path), "status", "--porcelain", "--untracked-files=all"], 3)
+-        assert rc == 0 and status == "" and err == "", str(path)
+-        alt = path / ".git/objects/info/alternates"
+-        a = metadata(alt)
+-        assert a["type"] == "file" and a["nlink"] == 1 and (a["uid"], a["gid"]) == (501, 20)
+-        target = base / "repositories" / P["currentPins"]["alternateMap"][path.name] / "objects"
+-        assert alt.read_text() == str(target) + "\n"
+-        assert not os.path.lexists(target / "info/alternates")
+-        rows.append({"path": str(path), "HEAD": head.strip(), "trackedAndUntrackedClean": True,
+-                     "alternates": a, "alternatesSHA256": sha_file(alt), "target": str(target)})
+-    assert len(rows) == 5
+-    return rows
+-
+-
+-def source_and_modes(manifest, selected_inodes):
+-    checked = source_check(Path(P["currentSource"]["root"]), manifest, selected_inodes)
+-    for ent in manifest["files"]:
+-        require_time()
+-        actual = metadata(Path(P["currentSource"]["root"]) / ent["path"])
+-        assert actual["mode"] == int(ent["mode"], 8) & 0o7777, ent["path"]
+-    rc, head, err = run(["/usr/bin/git", "-C", P["currentSource"]["root"], "rev-parse", "HEAD"], 3)
+-    assert rc == 0 and head.strip() == SOURCE and err == ""
+-    rc, status, err = run(["/usr/bin/git", "-C", P["currentSource"]["root"], "status", "--porcelain", "--untracked-files=no"], 3)
+-    assert rc == 0 and status == "" and err == ""
+-    checked.update(modesExact=True, genuineGitHEAD=head.strip(), trackedClean=True)
+-    return checked
+-
+-
+ def bound_receipt(binding):
+     require_time()
+     p = Path(binding["path"])
+@@ -353,188 +174,257 @@
+     return json.loads(raw)
+ 
+ 
++def sha(p):
++    return sha_file(p)
++
++def budget(cap):
++    require_time()
++    return min(cap,left())
++
++def md(argv,t=8):
++    rc,out,err=run(argv,t)
++    assert rc==0,(argv[0],rc,err)
++    return out
++
++def lease_snapshot():
++ def match(v):
++  if isinstance(v,str):return any(v==x or v.startswith(x+'/') for x in [str(ROOT),str(D),P['packages']])
++  if isinstance(v,list):return any(match(x) for x in v)
++  if isinstance(v,dict):return any(match(x) for x in v.values())
++  return False
++ paths=list(pathlib.Path('/Users/m1/.local/state/mac-storage/leases').glob('*.json'));assert len(paths)<=2048
++ rows=[];total=0
++ for p in paths:
++  budget(1);s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_size<=262144
++  total+=s.st_size;assert total<=8*1024**2
++  b=p.read_bytes();v=json.loads(b)
++  if match(v):
++   assert v.get('state')=='finished' and v.get('finished'),'Managed source/cache lease is not returned'
++   rows.append({'path':str(p),'sha256':hashlib.sha256(b).hexdigest(),'state':v['state'],'finished':v['finished']})
++ return sorted(rows,key=lambda r:r['path'])
++
++
++def verify_source():
++ manifest=json.loads((ROOT/'control-source-01/SOURCE-c8468208.json').read_bytes())
++ assert manifest['sourceSHA']==EXPECTED_SOURCE and len(manifest['files'])==710
++ for row in manifest['files']:
++  budget(1);rel=pathlib.PurePosixPath(row['path']);assert not rel.is_absolute() and '..' not in rel.parts
++  p=SOURCE/rel
++  assert p.is_file() and not p.is_symlink() and p.stat().st_size==row['bytes'] and sha(p)==row['sha256'] and stat.S_IMODE(p.stat().st_mode)==(int(row['mode'],8)&0o777),row['path']
++ return {'sourceSHA':EXPECTED_SOURCE,'files':710,'manifestSHA256':sha(ROOT/'control-source-01/SOURCE-c8468208.json')}
++
++
++def verify_pins():
++ workspace=json.loads((D/'workspace-state.json').read_bytes())
++ actual={x['packageRef']['identity']:x['state']['checkoutState']['revision'] for x in workspace['object']['dependencies'] if x['state'].get('name')=='sourceControlCheckout'}
++ assert actual=={x['identity']:x['revision'] for x in P['pins']}
++ rows=[]
++ for pin in P['pins']:
++  p=D/'checkouts'/pin['directory'];assert p.is_dir() and not p.is_symlink() and p.stat().st_uid==501
++  head=md(['/usr/bin/git','-C',str(p),'rev-parse','HEAD'],4).strip()
++  clean=md(['/usr/bin/git','-C',str(p),'status','--porcelain=v1','--untracked-files=all'],4)
++  assert head==pin['revision'] and not clean
++  rows.append({'identity':pin['identity'],'path':str(p),'revision':head,'trackedAndUntrackedClean':True})
++ return rows
++
++
++def protected_snapshot():
++ rows=[]
++ for folder,dirs,files in os.walk(D,followlinks=False):
++  parent=pathlib.Path(folder)
++  for n in list(dirs):
++   p=parent/n
++   if p==TARGET:dirs.remove(n);continue
++   if p.is_symlink():files.append(n);dirs.remove(n)
++  for n in sorted(files):
++   budget(1);p=parent/n;s=p.lstat();row={'path':str(p.relative_to(D)),'mode':stat.S_IMODE(s.st_mode),'uid':s.st_uid,'gid':s.st_gid,'flags':s.st_flags,'mtimeNS':s.st_mtime_ns,'inode':s.st_ino,'device':s.st_dev}
++   if stat.S_ISLNK(s.st_mode):row.update(kind='symlink',target=os.readlink(p))
++   else:
++    assert stat.S_ISREG(s.st_mode),str(p)
++    row.update(kind='file',bytes=s.st_size,sha256=sha(p))
++   rows.append(row)
++ return sorted(rows,key=lambda x:x['path'])
++
++
++def verify_preserved(require_out=True):
++ for path,expected in ad['inputReceipts'].items():assert sha(path)==expected,path
++ source=verify_source();pins=verify_pins()
++ assert lease_snapshot()==CFG['expectedFinishedMatchingLeases'],'Current finished source/cache leases changed'
++ baseline=json.loads((EV/'PRESERVED-DERIVED-OUTSIDE-INTERMEDIATES.json').read_text())
++ assert baseline['root']==str(D) and len(baseline['files'])==7627
++ assert protected_snapshot()==baseline['files'],'Local Products/source/checkouts/repositories changed'
++ assert sha(EV/'SOURCE-METADATA.json')=='3d4bc08e200c7646d5b33061c0a06c1aaad8e3b0cc8445f221b8c88958a168a9'
++ assert sha(EV/'RESTORE-METADATA.json')=='50ef74471b84ddd1508bc4d9c1e245678d297b73fc2fb1a746cf4a3236c1b7be'
++ if require_out:
++  assert TARGET.is_dir() and not TARGET.is_symlink() and TARGET.stat().st_ino==149790217 and TARGET.stat().st_dev==16777232
++  reader=EV/'metadata-contract-reader.py'
++  assert sha(reader)=='3b805f064ff7b227f221ffe02e5ac99b0607e0baca416ad4683643ae9dc8973a'
++  spec=importlib.util.spec_from_file_location('c846_existing_metadata_contract',reader);r=importlib.util.module_from_spec(spec);spec.loader.exec_module(r)
++  assert r.collect(TARGET)==json.loads((EV/'SOURCE-METADATA.json').read_text()),'Original full metadata changed'
++ else:assert not TARGET.exists() and not TARGET.is_symlink()
++ return {'sourceFiles':710,'fourPins':pins,'retainedOutsideTargetEntries':7627,'allProductsLocal':True,'leaseEvidenceUnchanged':True}
++
++
++def storage_budget(additional=0,terminal=False):
++    if not terminal:require_time()
++    total=8192
++    for root in (plan_path.parent,evidence):
++        if root is not None and root.exists():
++            for p in root.iterdir():
++                s=p.lstat();assert stat.S_ISREG(s.st_mode),"Unexpected control/evidence entry"
++                total+=s.st_blocks*512
++    assert total+((additional+4095)//4096)*4096 <= OWN_NEW-(0 if terminal else 1024*1024)
++    return total
++
++def copy_snapshot(expected):
++    p=Path(expected["path"]);m=metadata(p)
++    assert m["type"]=="file" and m["nlink"]==1 and (m["uid"],m["gid"])==(501,20)
++    for k in ("device","inode","mode","mtimeNS"):
++        assert m[k]==expected[k],str(p)
++    assert m["logicalBytes"]==expected["bytes"] and sha_file(p)==expected["sha256"],str(p)
++    assert metadata(p)==m,"Copy metadata changed while hashing"
++    return {**m,"sha256":expected["sha256"]}
++
++def no_copy_holders():
++    records=[]
++    for p in (ZIP_COPY,ORIGINAL_ZIP):
++        rc,out,err=run(["/usr/sbin/lsof","-n","-P","--",str(p)],4)
++        assert rc==1 and out==err=="","Open/unavailable archive-copy handles"
++        records.append({"path":str(p),"exitCode":rc,"stdout":"","stderr":""})
++    return records
++
++def immutable_custody():
++    rows={k:bound_receipt(v) for k,v in CFG["immutableReceipts"].items()}
++    prior=rows["priorRetirementResult"];full=rows["priorRetirementPhysical"]
++    assert prior["status"]=="ARCHIVED_VERIFIED_RESTORED_INTERMEDIATES_RETIRED"
++    assert prior["localZIPsDeleted"] is False and prior["allProductsRemainLocal"] is True
++    assert full["retirementCompleted"] is True and full["bothLocalZIPsRetained"] is True
++    assert full["resultSHA256"]==CFG["immutableReceipts"]["priorRetirementResult"]["sha256"]
++    transfer=rows["transferResult"];restore=rows["restoreResult"]
++    assert transfer["status"]=="VERIFIED_ENCRYPTED_OBJECTS_AND_FRESH_BYTE_RESTORE"
++    assert rows["transferPhysical"]["nextPhaseAllocation"]==0
++    assert restore["status"]=="VERIFIED_COMPLETE_FILESYSTEM_FRESH_RESTORE"
++    assert restore["mtimeNSIncludedInStrictFinalComparison"] is True and restore["sourceEntries"]==5517
++    assert restore["allTestProductsKeptLocalAndHashExact"] is True
++    assert rows["restorePhysical"]["filesystemRestoreVerified"] is True
++    assert restore["transferResultSHA256"]==CFG["immutableReceipts"]["transferResult"]["sha256"]
++    assert prior["restoreResultSHA256"]==CFG["immutableReceipts"]["restoreResult"]["sha256"]
++    assert prior["restorePhysicalSHA256"]==CFG["immutableReceipts"]["restorePhysical"]["sha256"]
++    assert prior["localArchiveCopiesRetained"]==CFG["historicalCopies"]
++    items=transfer["archiveObjects"]
++    assert len(items)==2
++    z=next(x for x in items if x["source"]==str(ORIGINAL_ZIP))
++    assert z["restored"]==str(ZIP_COPY) and z["bytes"]==92603273 and z["sha256"]==CFG["archiveSHA256"]
++    for x in items:
++        assert x["put"]["status"]=="VERIFIED_OFFLOAD_OK" and x["get"]["status"]=="VERIFIED_RESTORE_OK"
++        assert x["freshRestoreByteIdentical"] is True
++    assert prior["durableRemoteObjects"]==CFG["verifiedRemoteObjects"]
++    return {k:CFG["immutableReceipts"][k]["sha256"] for k in rows}
++
+ try:
+-    assert len(sys.argv) == 5, "worker INPUTS.json PLAN.json ADMISSION.json ADMISSION_SHA256"
+-    inputs_path, plan_path, admission_path = map(Path, sys.argv[1:4])
+-    assert sha_file(admission_path) == sys.argv[4]
+-    A = json.loads(admission_path.read_text())
+-    assert sha_file(plan_path) == A["planSHA256"]
+-    P = json.loads(plan_path.read_text())
+-    assert P["schema"] == "NotebookEf97ObjectOnlyRetirementPlan.v1"
+-    assert A["rootConversation"] == "conv-3ffe18bd91cf4ed6903e9176b701739a"
+-    assert A["authorizedByRoot"] is True and A["authorizeExactEf97Retirement"] is True
++    assert len(sys.argv)==5
++    inputs_path,plan_path,admission_path=map(Path,sys.argv[1:4])
++    assert sha_file(admission_path)==sys.argv[4]
++    A=json.loads(admission_path.read_bytes());CFG=json.loads(plan_path.read_bytes())
++    assert sha_file(plan_path)==A["planSHA256"] and CFG["helperSHA256"]==sha_file(__file__)
++    assert sha_file(inputs_path)==CFG["inputsSHA256"] and json.loads(inputs_path.read_bytes())==CFG["selection"]
++    assert CFG["schema"]=="NotebookC846FreshZipDuplicateRetirementPlan.v1"
++    assert A["owner"]==CFG["owner"]=="/root/native_quality"
++    assert A["rootConversation"]=="conv-3ffe18bd91cf4ed6903e9176b701739a"
++    assert A["authorizedByRoot"] is True and A["authorizeExactC846FreshZipDuplicateRetirement"] is True
+     assert A["authorizeRetirement"] is True and A["authorizeArchive"] is False
+-    assert A["rootConfirmsNoCurrentOrFutureEf97Consumer"] is True and A["currentConsumerEvidence"]
+-    assert A["optionalA58Authorized"] is False and P["selection"]["cacheRootsAuthorized"] is False
+-    assert P["helperSHA256"] == sha_file(Path(__file__))
+-    assert P["inputsSHA256"] == sha_file(inputs_path)
+-    assert P["priorAudit"]["resultSHA256"] == AUDIT_SHA
+-    assert P["priorAudit"]["physicalSHA256"] == AUDIT_CLOSURE_SHA
+-    assert (P["wholeSeconds"], P["activeSeconds"], P["closureSeconds"]) == (60, 40, 20)
+-    assert P["ownNewDiskBytes"] == OWN_NEW and P["ownRSSBytes"] == OWN_RSS
+-    assert A["osDiskReserveBytes"] >= 4 * 1073741824 and A["osRAMReserveBytes"] >= 2684354560
+-    assert type(A["peerNewDiskBytes"]) is int and A["peerNewDiskBytes"] >= 536870912
+-    assert type(A["peerRAMBytes"]) is int and A["peerRAMBytes"] >= 536870912
+-    assert A["currentPeerEvidence"] and A["rootAdmissionReference"]
+-    assert 0 <= (now() - dt.datetime.fromisoformat(A["atUTC"])).total_seconds() <= 120
+-    assert now() < dt.datetime.fromisoformat(A["startByUTC"])
+-    hard = dt.datetime.fromisoformat(A["hardDeadlineUTC"])
+-    remaining = (hard - now()).total_seconds()
+-    assert 20 < remaining <= 60
+-    active_deadline = min(active_deadline, time.monotonic() + remaining - 20)
++    assert A["rootConfirmsNoC846ArchiveWriter"] is True and A["rootConfirmsNoSelectedZipCopyConsumer"] is True
++    assert A["currentConsumerEvidence"] and A["currentPeerEvidence"] and A["rootAdmissionReference"]
++    assert CFG["selection"]["paths"]==[str(ZIP_COPY)] and CFG["selection"]["fileCount"]==1
++    assert CFG["selection"]["directoryRemovalAuthorized"] is False
++    assert (CFG["wholeSeconds"],CFG["activeSeconds"],CFG["closureSeconds"])==(60,40,20)
++    assert CFG["ownNewDiskBytes"]==OWN_NEW and CFG["ownRSSBytes"]==OWN_RSS
++    assert A["osDiskReserveBytes"]>=4294967296 and A["osRAMReserveBytes"]>=2684354560
++    assert A["peerNewDiskBytes"]>=536870912 and A["peerRAMBytes"]>=536870912
++    assert 0<=(now()-dt.datetime.fromisoformat(A["atUTC"])).total_seconds()<=120
++    assert now()<dt.datetime.fromisoformat(A["startByUTC"])
++    remaining=(dt.datetime.fromisoformat(A["hardDeadlineUTC"])-now()).total_seconds()
++    assert 20<remaining<=60;active_deadline=min(active_deadline,time.monotonic()+remaining-20)
+     require_time(25)
+-    assert os.getuid() == 501 and os.getgid() == 20
+-    assert socket.gethostname() == "109bcd84-6a7a-475f-9c53-0cf427912d04"
+-    assert run(["/bin/launchctl", "print", "gui/501"])[0] == 0
+-    os.environ.update(GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0")
+-    D = json.loads(inputs_path.read_text())
+-    for key, expected in [("inventoryJSON", INVENTORY_SHA), ("productsJSON", PRODUCTS_SHA),
+-                          ("sourceManifestJSON", SOURCE_MANIFEST_SHA)]:
+-        assert sha_bytes(D[key].encode()) == expected, key
+-    inv = json.loads(D["inventoryJSON"])
+-    products = json.loads(D["productsJSON"])
+-    source_manifest = json.loads(D["sourceManifestJSON"])
+-    assert inv["root"] == str(ROOT) and inv["leaseSHA256"] == LEASE_SHA
+-    assert len(products["entries"]) == 260
+-    assert sum(len(c["preserveMetadataFiles"]) for c in inv["candidates"][5:]) == 3894
+-    for key, digest in [("qualificationClosureJSON", "e5ad4faee82db582e7fd7f534c852cef570942cb1dd84210f35dc12a72677ec6"),
+-                        ("nativeClosureJSON", "a3ac1e2c0069c650fa6ebb4b55c094c30197f36ffb3407c033784e3bc0254dcc")]:
+-        assert sha_bytes(D[key].encode()) == digest and json.loads(D[key])["physicalClosureConfirmed"] is True
+-    result["entryResources"] = resources()
+-    r = result["entryResources"]
+-    assert r["pressure"] < 4 and r["ownPeakRSSBytes"] <= OWN_RSS
+-    assert r["availableRAMBytes"] >= A["osRAMReserveBytes"] + A["peerRAMBytes"] + OWN_RSS
+-    assert r["freeDiskBytes"] >= A["osDiskReserveBytes"] + A["peerNewDiskBytes"] + OWN_NEW
+-    result["producerCensusBefore"] = producer_census()
+-    evidence = Path(P["evidenceRoot"])
+-    assert evidence == Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/ef97-object-only-retirement-02")
+-    assert not os.path.lexists(evidence)
+-    parent = metadata(evidence.parent)
+-    assert parent["type"] == "directory" and (parent["uid"], parent["gid"]) == (501, 20)
+-    evidence.mkdir(mode=0o700)
+-    evidence_owned = True
+-    journal = (evidence / "PATH-OUTCOMES.jsonl").open("x")
+-    result.update(startedUTC=now().isoformat(), planSHA256=A["planSHA256"],
+-                  admissionSHA256=sys.argv[4], sourceManifestSHA256=SOURCE_MANIFEST_SHA,
+-                  decision="Root-requested exact reproducible-object retirement; no future build/sign/native fit claim")
+-    for p, inode in LOCKS:
+-        s = metadata(p)
+-        assert s["type"] == "file" and s["inode"] == inode
+-        assert s["device"] == 16777232 and s["uid"] == 501 and s["gid"] == 20
+-        fd = os.open(p, os.O_RDONLY | os.O_NOFOLLOW)
++    assert os.getuid()==501 and os.getgid()==20 and socket.gethostname()==CFG["hostname"]
++    assert run(["/bin/launchctl","print","gui/501"])[0]==0
++    os.environ.update(GIT_OPTIONAL_LOCKS="0",GIT_NO_LAZY_FETCH="1",GIT_TERMINAL_PROMPT="0")
++    r=resources();result["entryResources"]=r
++    assert r["pressure"]<4 and r["freeDiskBytes"]>=A["osDiskReserveBytes"]+A["peerNewDiskBytes"]+OWN_NEW
++    assert r["availableRAMBytes"]>=A["osRAMReserveBytes"]+A["peerRAMBytes"]+OWN_RSS
++    result["producerCensusBefore"]=producer_census()
++    evidence=Path(CFG["evidenceRoot"])
++    assert evidence==ROOT/"c846-fresh-zip-duplicate-retirement-01" and not os.path.lexists(evidence)
++    par=metadata(evidence.parent);assert par["type"]=="directory" and (par["uid"],par["gid"])==(501,20)
++    evidence.mkdir(mode=0o700);evidence_owned=True
++    journal=(evidence/"PATH-OUTCOMES.jsonl").open("x")
++    result.update(startedUTC=now().isoformat(),planSHA256=A["planSHA256"],admissionSHA256=sys.argv[4])
++    for item in CFG["locks"]:
++        p=Path(item["path"]);m=metadata(p)
++        assert m["type"]=="file" and (m["uid"],m["gid"],m["inode"])==(501,20,item["inode"])
++        fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)
+         try:
+-            held = os.fstat(fd)
+-            assert (held.st_dev, held.st_ino) == (s["device"], s["inode"])
+-            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+-        except BaseException:
+-            os.close(fd)
+-            raise
+-        locks.append(fd)
+-        result["locks"].append(s)
+-    lease_bytes = LEASE.read_bytes()
+-    assert sha_bytes(lease_bytes) == LEASE_SHA and json.loads(lease_bytes) == inv["lease"]
+-    assert inv["lease"]["state"] == "finished" and inv["lease"]["exit_code"] == 0
+-    result["leaseSHA256"] = LEASE_SHA
+-    stage = bound_receipt(P["currentSource"]["result"])
+-    full = bound_receipt(P["currentSource"]["physical"])
+-    assert stage["outcome"] == "PASS" and stage["sourceSHA"] == stage["genuineGitHEAD"] == SOURCE
+-    assert stage["trackedClean"] is True and stage["inputCount"] == 710
+-    assert stage["sourceManifestSHA256"] == SOURCE_MANIFEST_SHA
+-    assert full["sourceSHA"] == SOURCE and full["resultSHA256"] == P["currentSource"]["result"]["sha256"]
+-    assert full["outcome"] == "FULL_PHYSICAL_RETURN"
+-    result["currentSourcePredecessor"] = P["currentSource"]
+-    for label in ("priorFailedRead", "priorCandidateDiagnostic"):
+-        prior = bound_receipt(P[label]["result"])
+-        closed = bound_receipt(P[label]["physical"])
+-        assert prior["outcome"] == "INCOMPLETE" and prior["eligibility"] == "NOT_QUALIFIED"
+-        assert closed["physicalClosureConfirmed"] is True
+-        assert closed["resultSHA256"] == P[label]["result"]["sha256"]
+-    prior = bound_receipt(P["priorObjectOnlyRefusal"]["result"])
+-    closed = bound_receipt(P["priorObjectOnlyRefusal"]["physical"])
+-    assert prior["outcome"] == "REFUSED" and prior["deletedFiles"] == prior["deletedDirectories"] == 0
+-    assert prior["deletionStarted"] is False and prior["retirementCompleted"] is False
+-    assert closed["physicalClosureConfirmed"] is True and closed["retirementCompleted"] is False
+-    assert closed["resultSHA256"] == P["priorObjectOnlyRefusal"]["result"]["sha256"]
+-    result["openHandlesBefore"] = no_handles()
+-    cache_roots_before, files = candidate_snapshot(inv)
+-    selected_inodes = {(f["device"], f["inode"]) for f in files}
+-    result["excludedCacheRootsBefore"] = cache_roots_before
+-    result["selectedFiles"] = len(files)
+-    result["selectedAllocatedBytesNotReclaim"] = sum(f["allocatedBytes"] for f in files)
+-    result["selectedMetadataSHA256"] = sha_bytes(json.dumps(files, sort_keys=True, separators=(",", ":")).encode())
+-    protected_before = metadata_check(inv)
+-    assert len(protected_before) == 8579
+-    result["protectedNonObjectFiles"] = len(protected_before)
+-    result["historicallyNamedProtectedFiles"] = 3894
+-    result["additionalCurrentProtectedFiles"] = 4685
+-    result["productsBefore"] = [product_check(ROOT / "Build/Products", products),
+-                                product_check(PRESERVED_PRODUCTS, products)]
+-    result["sourceBefore"] = source_and_modes(source_manifest, selected_inodes)
+-    result["pinsBefore"] = pin_check()
+-    result["preservationBefore"] = write_json("PRESERVATION-BEFORE.json", protected_before)
+-    # Original stopped-ownership and every selected identity check immediately before the first unlink.
+-    assert LEASE.read_bytes() == lease_bytes
+-    result["producerCensusAtMutation"] = producer_census()
+-    result["openHandlesAtMutation"] = no_handles()
+-    for f in files:
+-        require_time(12)
+-        same_file(f["path"], f)
+-    checkpoint("EXACT-SELECTION-INTENT", {"fileCount": len(files),
+-                "directoryCount": 0, "allocatedBytesNotReclaim": 543199232,
+-                "excludedCacheRoots": CHILDREN, "selectedMetadataSHA256": result["selectedMetadataSHA256"],
+-                "preservation": result["preservationBefore"]}, True)
+-    result["deletionStarted"] = True
+-    for i, f in enumerate(files):
+-        require_time(12)
+-        unlink_exact(f)
+-        result["deletedFiles"] += 1
+-        checkpoint("FILE-UNLINKED", {"path": f["path"], "inode": f["inode"]},
+-                   durable=(i % 64 == 63))
+-    # No directory removal: all five cache trees and every Objects-normal directory remain local.
+-    os.fsync(journal.fileno())
+-    protected_after = metadata_check(inv, selected_absent=True)
+-    assert protected_after == protected_before, "Non-.o retention changed"
+-    result["productsAfter"] = [product_check(ROOT / "Build/Products", products),
+-                               product_check(PRESERVED_PRODUCTS, products)]
+-    assert result["productsAfter"] == result["productsBefore"]
+-    result["sourceAfter"] = source_and_modes(source_manifest, selected_inodes)
+-    assert result["sourceAfter"] == result["sourceBefore"]
+-    result["pinsAfter"] = pin_check()
+-    assert result["pinsAfter"] == result["pinsBefore"]
+-    assert LEASE.read_bytes() == lease_bytes
+-    assert all(not os.path.lexists(f["path"]) for f in files)
+-    result["excludedCacheRootsAfter"] = [metadata(ROOT / name) for name in CHILDREN]
+-    assert result["excludedCacheRootsAfter"] == cache_roots_before, "Excluded cache roots changed"
+-    result["producerCensusAfter"] = producer_census()
+-    result["openHandlesAfter"] = no_handles()
++            s=os.fstat(fd);assert (s.st_dev,s.st_ino)==(m["device"],m["inode"])
++            fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
++        except BaseException:os.close(fd);raise
++        locks.append(fd);result["locks"].append(m)
++    assert sha_file(EV/"ADMISSION.json")==CFG["originalPackAdmissionSHA256"]
++    ad=json.loads((EV/"ADMISSION.json").read_bytes())
++    assert sha_file(EV/"PLAN.json")==CFG["originalPackPlanSHA256"]
++    P=json.loads((EV/"PLAN.json").read_bytes())
++    assert D==Path(P["scratch"]) and SOURCE==ROOT/"source" and EXPECTED_SOURCE==P["sourceSHA"]
++    assert ad["normalLocks"]==CFG["locks"]
++    result["immutableBefore"]=immutable_custody()
++    result["preservedBefore"]=verify_preserved(require_out=False)
++    assert not os.path.lexists(EV/"restore-only-01/FreshIntermediates/Intermediates.noindex")
++    rows=[copy_snapshot(x) for x in CFG["historicalCopies"]]
++    selected=next(x for x in rows if x["path"]==str(ZIP_COPY))
++    original=next(x for x in rows if x["path"]==str(ORIGINAL_ZIP))
++    assert (selected["device"],selected["inode"])!=(original["device"],original["inode"])
++    assert selected["sha256"]==original["sha256"]==CFG["archiveSHA256"]
++    retained=[x for x in rows if x["path"]!=str(ZIP_COPY)]
++    result["copyCustodyBefore"]=rows
++    result["openHandlesBefore"]=no_copy_holders()
++    result["producerCensusAtMutation"]=producer_census()
++    assert lease_snapshot()==CFG["expectedFinishedMatchingLeases"]
++    selected_meta={k:v for k,v in selected.items() if k!="sha256"}
++    assert same_file(ZIP_COPY,selected_meta)==selected_meta
++    require_time(12);storage_budget(32768)
++    checkpoint("EXACT-ONE-COPY-INTENT",{"path":str(ZIP_COPY),"metadata":selected,"retainedOriginal":original,
++        "priorRetirementResultSHA256":CFG["immutableReceipts"]["priorRetirementResult"]["sha256"],
++        "verifiedRemoteObjects":CFG["verifiedRemoteObjects"]},True)
++    result["deletionStarted"]=True
++    unlink_exact(selected_meta);result["deletedFiles"]=1
++    checkpoint("FILE-UNLINKED",{"path":str(ZIP_COPY),"device":selected["device"],"inode":selected["inode"]},True)
++    assert not os.path.lexists(ZIP_COPY)
++    assert metadata(ZIP_COPY.parent)["type"]=="directory"
++    after=[copy_snapshot(x) for x in CFG["historicalCopies"] if x["path"]!=str(ZIP_COPY)]
++    assert after==retained
++    result["preservedAfter"]=verify_preserved(require_out=False)
++    assert result["preservedAfter"]==result["preservedBefore"]
++    result["immutableAfter"]=immutable_custody();assert result["immutableAfter"]==result["immutableBefore"]
++    result["producerCensusAfter"]=producer_census()
++    result["copyCustodyAfter"]=after
++    assert all(x["path"]!=str(ZIP_COPY) for x in after) and len(after)==3
+     require_time()
+-    result.update(outcome="EXACT_OBJECT_ONLY_SCOPE_RETIRED", retirementCompleted=True,
+-                  protectedRetentionVerified=True, finishedLeaseUnchanged=True,
+-                  selectedFilesAbsent=1872, selectedDirectories=0, excludedCacheRootsRetained=5)
+-    result["finalResources"] = resources()
+-    result["actualVolumeDeltaBytes"] = result["finalResources"]["freeDiskBytes"] - r["freeDiskBytes"]
+-    result["actualVolumeDeltaIsExclusiveReclaim"] = False
++    result.update(outcome="EXACT_FRESH_ZIP_DUPLICATE_RETIRED",retirementCompleted=True,protectedRetentionVerified=True,
++        originalLocalZipPreserved=True,allProductsKeptLocal=True,selectedCopyAbsent=True,selectedCopyPath=str(ZIP_COPY),
++        verifiedEncryptedCustodyPreserved=True,metadataSidecarsPreserved=True,allDirectoriesPreserved=True,
++        finishedMatchingLeases=CFG["expectedFinishedMatchingLeases"])
++    result["finalResources"]=resources()
++    result["actualVolumeDeltaBytes"]=result["finalResources"]["freeDiskBytes"]-r["freeDiskBytes"]
++    result["actualVolumeDeltaIsExclusiveReclaim"]=False
+ except BaseException as ex:
+-    result["error"] = {"type": type(ex).__name__, "message": str(ex)}
+-    result["retirementCompleted"] = False
+-    if result["deletedFiles"] or result["deletionStarted"]:
+-        result["outcome"] = "PARTIAL_REQUIRES_ROOT_RECONCILIATION"
++    result["error"]={"type":type(ex).__name__,"message":str(ex)}
++    result["retirementCompleted"]=False
++    if result["deletedFiles"] or result["deletionStarted"]:result["outcome"]="PARTIAL_REQUIRES_ROOT_RECONCILIATION"
+ finally:
+-    if journal is not None:
+-        journal.flush()
+-        os.fsync(journal.fileno())
+-        journal.close()
+-    for fd in reversed(locks):
+-        fcntl.flock(fd, fcntl.LOCK_UN)
+-        os.close(fd)
+-    result.update(ownLocksReleased=True, children=children, endedUTC=now().isoformat(),
+-                  elapsedSeconds=time.monotonic() - started)
++    if journal is not None:journal.flush();os.fsync(journal.fileno());journal.close()
++    for fd in reversed(locks):fcntl.flock(fd,fcntl.LOCK_UN);os.close(fd)
++    result.update(ownLocksReleased=True,children=children,endedUTC=now().isoformat(),elapsedSeconds=time.monotonic()-started)
+     if evidence_owned:
+-        p = evidence / "RESULT.json"
+-        with p.open("x") as f:
+-            json.dump(result, f, ensure_ascii=False, indent=2, sort_keys=True)
+-            f.write("\n")
+-            f.flush()
+-            os.fsync(f.fileno())
+-    print(json.dumps(result, ensure_ascii=False, sort_keys=True), flush=True)
+-sys.exit(0 if result["outcome"] == "EXACT_OBJECT_ONLY_SCOPE_RETIRED" and result["retirementCompleted"] else 1)
++        raw=(json.dumps(result,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode()
++        storage_budget(len(raw),terminal=True)
++        with (evidence/"RESULT.json").open("xb") as out:out.write(raw);out.flush();os.fsync(out.fileno())
++    print(json.dumps(result,ensure_ascii=False,sort_keys=True),flush=True)
++sys.exit(0 if result["outcome"]=="EXACT_FRESH_ZIP_DUPLICATE_RETIRED" and result["retirementCompleted"] else 1)
+--- originals/current472-ENTRY.py
++++ ENTRY-ENVELOPE.prepared.py
+@@ -1,4 +1,4 @@
+-"""Current472 exact-leaf entry; same finite identity/resource/namespace/launcher gates as current inventory."""
++"""C846 exact one-copy entry; same finite identity/resource/namespace/launcher gates as current inventory."""
+ import os,sys,json,hashlib,datetime as dt,time,socket,subprocess,types,pathlib,shutil,stat,base64
+ sys.dont_write_bytecode=True
+ BOUND=json.loads("__BOUND_INPUTS_JSON__")
+@@ -8,10 +8,10 @@
+ sha=lambda b:hashlib.sha256(b).hexdigest()
+ assert os.getuid()==0 and socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ assert AUTH["rootAllocationConfirmed"] is True and AUTH["rootAdmissionReference"]
+-assert AUTH["authorizedByRoot"] is True and AUTH["authorizeExactCurrent0721Retirement"] is True
++assert AUTH["authorizedByRoot"] is True and AUTH["authorizeExactC846FreshZipDuplicateRetirement"] is True
+ assert AUTH["authorizeRetirement"] is True and AUTH["authorizeArchive"] is False
+-assert AUTH["rootConfirmsNoCurrent0721Writer"] is True and AUTH["rootConfirmsNoSelectedObjectConsumer"] is True and AUTH["currentConsumerEvidence"]
+-assert AUTH["owner"]=="/root/asana_quality_storage" and AUTH["currentPeerEvidence"]
++assert AUTH["rootConfirmsNoC846ArchiveWriter"] is True and AUTH["rootConfirmsNoSelectedZipCopyConsumer"] is True and AUTH["currentConsumerEvidence"]
++assert AUTH["owner"]=="/root/native_quality" and AUTH["currentPeerEvidence"]
+ assert START<=dt.datetime.fromisoformat(AUTH["startByUTC"])
+ FILES={n:base64.b64decode(v["base64"],validate=True) for n,v in BOUND["files"].items()}
+ for n,b in FILES.items():
+@@ -19,17 +19,18 @@
+  assert sha(b)==BOUND["files"][n]["sha256"] and len(b)==BOUND["files"][n]["bytes"]
+ P=json.loads(FILES["PLAN.prepared.json"])
+ assert sha(FILES["PLAN.prepared.json"])==AUTH["planSHA256"]
+-assert set(FILES)=={"PLAN.prepared.json","retire_current0721_objects.py","INPUTS.json","finite_observer.py","small_phase_launcher.py"}
++assert set(FILES)=={"PLAN.prepared.json","retire_fresh_zip_copy.py","INPUTS.json","finite_observer.py","small_phase_launcher.py"}
+ assert P["controllerSHA256"]==P["helperSHA256"]==sha(FILES[P["controllerFile"]])
+ assert sha(FILES["INPUTS.json"])==P["inputsSHA256"] and len(FILES["INPUTS.json"])==P["inputsBytes"]
+ assert sum(map(len,FILES.values()))==BOUND["totalBytes"]<P["newDiskForecastBytes"]
+ assert P["observerSHA256"]==sha(FILES["finite_observer.py"])=="6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+ assert P["launcherSHA256"]==sha(FILES["small_phase_launcher.py"])
+-assert P["sourceSHA"]==AUTH["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
++assert P["sourceSHA"]==AUTH["sourceSHA"]=="c84682089f25ce6381a93765da13bb0c55dea557"
+ assert P["hostname"]==socket.gethostname() and P["wallSeconds"]==60 and P["closureReserveSeconds"]==20
+-ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-current0721-object-only-retirement-01"
++ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-c846-fresh-zip-duplicate-retirement-01"
+ assert ROOT.is_dir() and not ROOT.is_symlink() and ROOT.stat().st_uid==501
+-assert not os.path.lexists(BASE),"current0721 read-control namespace must be absent"
++assert not os.path.lexists(BASE),"C846 one-copy control namespace must be absent"
++assert not os.path.lexists(P["evidenceRoot"]),"C846 one-copy evidence namespace must be absent"
+ s=ROOT.parent.lstat();assert stat.S_ISDIR(s.st_mode) and s.st_uid==501 and not ROOT.parent.is_symlink()
+ for p in ROOT.parent.parents:assert not p.is_symlink(),str(p)
+ H=types.ModuleType("original_finite_observer");exec(compile(FILES["finite_observer.py"],"finite_observer.py","exec"),H.__dict__)
+@@ -63,12 +64,12 @@
+  if int(pid)==os.getpid() or int(pgid)==os.getpgrp():continue
+  if name in ("xcodebuild","swift-frontend","swift-build","swift-package","clang","clang++","ld","XCBBuildService"):
+   heavy.append({"pid":int(pid),"ppid":int(ppid),"pgid":int(pgid),"rssBytes":int(rss)*1024,"name":name})
+- hits=[x for x in (P["sourcePath"],P["scratch"],P["currentPins"]["root"],str(ROOT)) if x in args]
++ hits=[x for x in (P["sourcePath"],P["scratch"],P["packages"],str(ROOT)) if x in args]
+  if hits and name not in ("ps","sshd"):references.append({"pid":int(pid),"pgid":int(pgid),"name":name,"paths":hits})
+ assert not references,"Exact source/target has a current process reference"
+ assert all(x["pid"] in AUTH["joinedProducerPIDs"] for x in heavy),"New producer is not joined"
+ def matched(value):
+- if isinstance(value,str):return any(value==x or value.startswith(x+"/") for x in (P["sourcePath"],P["scratch"],P["currentPins"]["root"],str(ROOT)))
++ if isinstance(value,str):return any(value==x or value.startswith(x+"/") for x in (P["sourcePath"],P["scratch"],P["packages"],str(ROOT)))
+  if isinstance(value,list):return any(matched(v) for v in value)
+  if isinstance(value,dict):return any(matched(v) for v in value.values())
+  return False
+@@ -81,6 +82,7 @@
+  if matched(j):
+   assert j.get("state")=="finished" and j.get("finished"),"Source/target managed lease remains live"
+   leases.append({"path":str(p),"sha256":sha(raw),"state":j.get("state"),"finished":j.get("finished")})
++assert sorted(leases,key=lambda x:x["path"])==P["expectedFinishedMatchingLeases"],"Current source/shared-package leases differ from actual finished bindings"
+ FACT={"at":START.isoformat(),"outerPID":os.getpid(),"outerPGID":os.getpgrp(),"host":socket.gethostname(),"absoluteDeadlineUTC":END.isoformat(),"bootstrap":AQUA,"uid":int(UID),"freeBytes":FREE,"requiredDiskBytes":REQUIRED_DISK,"memory":MEM,"requiredRAMBytes":REQUIRED_RAM,"heavyRows":heavy,"currentTargetReferences":references,"matchingLeases":leases,"knownForeignScopes":AUTH["knownForeignScopes"],"authenticatedReturnedScopes":AUTH["authenticatedReturnedScopes"],"guardCommands":guard_commands,"filesWritten":0}
+ assert MEM["available"] and MEM["pressure"]<4,FACT
+ assert FREE>=REQUIRED_DISK and TOTAL*MEM["freePercent"]/100>=REQUIRED_RAM,FACT
+@@ -102,5 +104,5 @@
+  p=BASE/n
+  with p.open("x") as f:f.write(json.dumps(value,indent=2)+"\n")
+  os.chown(p,501,20);os.chmod(p,0o644)
+-print(json.dumps({"state":"ENTERED_CURRENT0721_OBJECT_ONLY_RETIREMENT","root":str(ROOT),"entry":FACT,"controllerSHA256":P["controllerSHA256"],"planSHA256":AD["planSHA256"]}),flush=True)
++print(json.dumps({"state":"ENTERED_C846_FRESH_ZIP_DUPLICATE_RETIREMENT","root":str(ROOT),"entry":FACT,"controllerSHA256":P["controllerSHA256"],"planSHA256":AD["planSHA256"]}),flush=True)
+ os.execv("/usr/bin/python3",["/usr/bin/python3",str(BASE/"small_phase_launcher.py"),str(BASE/"PLAN.prepared.json"),str(BASE/"ADMISSION.actual.json")])
+--- originals/current472-PHYSICAL.py
++++ PHYSICAL.prepared.py
+@@ -1,10 +1,10 @@
+-"""Close the exact object-retirement processes/locks; partial retirement never gains success credit."""
++"""Close the exact C846 one-copy operation; a partial result never gains retirement credit."""
+ from pathlib import Path
+-import os,sys,json,time,datetime as dt,hashlib,fcntl,subprocess,importlib.util,stat
++import os,sys,json,time,datetime as dt,hashlib,fcntl,subprocess,importlib.util,stat,pathlib
+ sys.dont_write_bytecode=True
+ ACTUAL=json.loads("__ACTUAL_RESULT_AND_LAUNCHER_JSON__")
+-ROOT=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03")
+-C=ROOT/"control-current0721-object-only-retirement-01";E=ROOT/"evidence/current0721-object-only-retirement-01"
++ROOT=Path("/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd")
++C=ROOT/"control-c846-fresh-zip-duplicate-retirement-01";E=ROOT/"c846-fresh-zip-duplicate-retirement-01"
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert ACTUAL["providerNaturalTerminal"] is True and ACTUAL["providerFinishedAt"]
+ RESULT_PATH=E/"RESULT.json"
+@@ -19,37 +19,53 @@
+ assert sha(C/"PLAN.prepared.json")==A["planSHA256"]
+ assert R["controllerPID"]==ACTUAL["actualWorkerPID"] and R["controllerPGID"]==ACTUAL["actualWorkerPGID"]
+ assert R["deletionAuthorized"] is True and R["archiveAuthorized"] is False
+-assert R["protectedWrites"]==R["excludedCacheWrites"]==R["deletedDirectories"]==0
+-assert R["futureOperationFitClaimed"] is False and R["encryptedCustodyClaimed"] is False
+-assert A["authorizeExactCurrent0721Retirement"] is True and A["authorizeRetirement"] is True
+-assert R["outcome"] in ("REFUSED","PARTIAL_REQUIRES_ROOT_RECONCILIATION","EXACT_CURRENT_OBJECT_SCOPE_RETIRED")
+-SUCCESS=R["outcome"]=="EXACT_CURRENT_OBJECT_SCOPE_RETIRED"
++assert R["protectedWrites"]==R["networkCommands"]==R["deletedDirectories"]==0
++assert R["futureOperationFitClaimed"] is False and R["actualReclaimClaimed"] is False
++assert A["authorizeExactC846FreshZipDuplicateRetirement"] is True and A["authorizeRetirement"] is True
++assert R["outcome"] in ("REFUSED","PARTIAL_REQUIRES_ROOT_RECONCILIATION","EXACT_FRESH_ZIP_DUPLICATE_RETIRED")
++SUCCESS=R["outcome"]=="EXACT_FRESH_ZIP_DUPLICATE_RETIRED"
+ if SUCCESS:
+  assert R["retirementCompleted"] is True and R["protectedRetentionVerified"] is True
+- assert R["deletedFiles"]==R["selectedFiles"]==R["selectedFilesAbsent"]==472
+- assert R["protectedNonObjectFiles"]==2405 and R["excludedGeneratedRootsRetained"]==15
+- for key,absent,count in [("nonObjectMembershipBefore",False,2877),("nonObjectMembershipAfter",True,2405)]:
+-  m=R[key]
+-  assert m["inventorySHA256"]=="6b341aed3da3b0a38dbfce1774a62634f90c825f0b9d3b4a05dc449f5e92b7b2"
+-  assert m["currentOriginalFileCount"]==2877 and m["selectedObjects"]==472 and m["protectedNonObjectFiles"]==2405
+-  assert m["currentFileCount"]==count and m["selectedAbsentPhase"] is absent and m["directoriesPreserved"]==5
+- assert R["protectedExactFilesStable"] is True and R["protectedTopRootsStable"] is True
+- assert R["productsBefore"]==R["productsAfter"] and all(x["entriesChecked"]==260 for x in R["productsAfter"])
+- assert R["sourceBefore"]==R["sourceAfter"] and R["sourceAfter"]["filesExact"]==710
+- assert R["pinsBefore"]==R["pinsAfter"] and len(R["pinsAfter"])==4
+- assert R["excludedRootIdentitiesBefore"]==R["excludedRootIdentitiesAfter"] and R["finishedLeaseUnchanged"] is True
++ assert R["deletedFiles"]==1 and R["selectedCopyAbsent"] is True
++ assert R["selectedCopyPath"]==P["selection"]["paths"][0]
++ assert R["originalLocalZipPreserved"] and R["allProductsKeptLocal"] and R["metadataSidecarsPreserved"]
++ assert R["verifiedEncryptedCustodyPreserved"] and R["allDirectoriesPreserved"]
++ assert R["preservedBefore"]==R["preservedAfter"]
++ assert R["preservedAfter"]["sourceFiles"]==710 and R["preservedAfter"]["retainedOutsideTargetEntries"]==7627
++ assert len(R["preservedAfter"]["fourPins"])==4 and R["preservedAfter"]["allProductsLocal"]
++ assert R["immutableBefore"]==R["immutableAfter"]
++ assert R["finishedMatchingLeases"]==P["expectedFinishedMatchingLeases"]
++ assert len(R["copyCustodyBefore"])==4 and len(R["copyCustodyAfter"])==3
+ else:
+  assert R["retirementCompleted"] is False
+-assert 0<=R["deletedFiles"]<=472
++assert 0<=R["deletedFiles"]<=1
+ # On a partial stop, the closed process/result/journal is custody; missing selected files
+ # cannot be required to match their pre-unlink metadata. No retry or retirement credit follows.
+-lease=Path(P["finishedLease"]["path"])
+-assert sha(lease)==P["finishedLease"]["sha256"]=="765a081b8840a553e7b284cf3ebf2919dcaf8e267531c829c052f59536e87136"
+-lj=json.loads(lease.read_bytes());assert lj["state"]=="finished" and lj["exit_code"]==0 and lj["job_key"]=="0721da7b4bbcb2bb428dd750"
+ assert sha(C/"finite_observer.py")=="6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+ spec=importlib.util.spec_from_file_location("original_finite",C/"finite_observer.py");H=importlib.util.module_from_spec(spec);spec.loader.exec_module(H)
+ deadline=time.monotonic()+(dt.datetime.fromisoformat(A["absoluteDeadlineUTC"])-dt.datetime.now(dt.timezone.utc)).total_seconds()
+ assert deadline-time.monotonic()>6
++D=Path(P["scratch"])
++def budget(cap):
++ return H.bounded_timeout(deadline,cap)
++def lease_snapshot():
++ def match(v):
++  if isinstance(v,str):return any(v==x or v.startswith(x+'/') for x in [str(ROOT),str(D),P['packages']])
++  if isinstance(v,list):return any(match(x) for x in v)
++  if isinstance(v,dict):return any(match(x) for x in v.values())
++  return False
++ paths=list(pathlib.Path('/Users/m1/.local/state/mac-storage/leases').glob('*.json'));assert len(paths)<=2048
++ rows=[];total=0
++ for p in paths:
++  budget(1);s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_size<=262144
++  total+=s.st_size;assert total<=8*1024**2
++  b=p.read_bytes();v=json.loads(b)
++  if match(v):
++   assert v.get('state')=='finished' and v.get('finished'),'Managed source/cache lease is not returned'
++   rows.append({'path':str(p),'sha256':hashlib.sha256(b).hexdigest(),'state':v['state'],'finished':v['finished']})
++ return sorted(rows,key=lambda r:r['path'])
++lease_rows=lease_snapshot()
++assert lease_rows==P["expectedFinishedMatchingLeases"],"Finished source/shared-package lease custody changed"
+ known={ENTRY["outerPID"],R["controllerPID"],ACTUAL["launcherChildPID"]};groups={ENTRY["outerPGID"],R["controllerPGID"],ACTUAL["launcherChildPGID"]}
+ for x in ENTRY["guardCommands"]+R["children"]:known.add(x["pid"]);groups.add(x["pgid"])
+ samples=[]
+@@ -67,16 +83,51 @@
+ for path in P["lockPaths"]:
+  p=Path(path);s=p.lstat();expected=next(x for x in P["locks"] if x["path"]==path)
+  assert stat.S_ISREG(s.st_mode) and not p.is_symlink()
+- assert (s.st_dev,s.st_ino,s.st_uid,s.st_gid)==(expected["device"],expected["inode"],501,20)
++ assert (s.st_ino,s.st_uid,s.st_gid)==(expected["inode"],501,20)
++ prior=next((x for x in R["locks"] if x["path"]==path),None)
++ if prior is not None:assert (s.st_dev,s.st_ino)==(prior["device"],prior["inode"])
+  fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)
+  try:
+   t=os.fstat(fd);assert (t.st_dev,t.st_ino)==(s.st_dev,s.st_ino)
+   fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB);lock_rows.append({"path":path,"state":"FREE","device":s.st_dev,"inode":s.st_ino})
+  finally:fcntl.flock(fd,fcntl.LOCK_UN);os.close(fd)
+ if RESULT_PATH.is_file():assert sha(RESULT_PATH)==ACTUAL["resultSHA256"]
+-assert sha(lease)==P["finishedLease"]["sha256"]
++assert lease_snapshot()==lease_rows
++selected=Path(P["selection"]["paths"][0])
++def retained_copy(expected):
++ q=Path(expected["path"])
++ for x in reversed((q,)+tuple(q.parents)):
++  assert not stat.S_ISLNK(x.lstat().st_mode),str(x)
++ s=q.lstat()
++ assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and (s.st_uid,s.st_gid)==(501,20)
++ assert (s.st_dev,s.st_ino,s.st_size,stat.S_IMODE(s.st_mode),s.st_mtime_ns)==(expected["device"],expected["inode"],expected["bytes"],expected["mode"],expected["mtimeNS"])
++ h=hashlib.sha256()
++ with q.open("rb") as f:
++  while True:
++   H.bounded_timeout(deadline,1)
++   b=f.read(1024*1024)
++   if not b:break
++   h.update(b)
++ assert h.hexdigest()==expected["sha256"]
++ t=q.lstat();assert (t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_nlink)==(s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,1)
++ return expected
++retained=[retained_copy(x) for x in P["historicalCopies"] if x["path"]!=str(selected)]
++assert len(retained)==3
++selected_state={"path":str(selected),"exists":os.path.lexists(selected)}
++if selected_state["exists"]:
++ t=selected.lstat()
++ selected_state["lstat"]={"device":t.st_dev,"inode":t.st_ino,"uid":t.st_uid,"gid":t.st_gid,"mode":stat.S_IMODE(t.st_mode),"bytes":t.st_size,"mtimeNS":t.st_mtime_ns,"nlink":t.st_nlink}
++if SUCCESS:assert selected_state["exists"] is False
++assert not selected.parent.is_symlink() and selected.parent.is_dir()
++assert lease_snapshot()==lease_rows
++total=8192
++for root in (C,E):
++ if root.exists():
++  for q in root.iterdir():
++   t=q.lstat();assert stat.S_ISREG(t.st_mode);total+=t.st_blocks*512
++assert total+65536<=16777216
+ s=os.statvfs("/System/Volumes/Data")
+-F={"at":H.now(),"owner":"/root/asana_quality_storage","status":"PHYSICALLY_CLOSED","outcome":R["outcome"],"resultSHA256":ACTUAL["resultSHA256"],"resultOrigin":RESULT_ORIGIN,"retirementCompleted":SUCCESS,"protectedRetentionVerified":R["protectedRetentionVerified"],"deletedFilesReportedByWorker":R["deletedFiles"],"deletedDirectories":R["deletedDirectories"],"partialRequiresRootReconciliation":R["outcome"]=="PARTIAL_REQUIRES_ROOT_RECONCILIATION","futureOperationFitClaimed":False,"excludedGeneratedRootsRetained":R.get("excludedGeneratedRootsRetained"),"finishedLeaseSHA256":P["finishedLease"]["sha256"],"journalRetained":str(E/"PATH-OUTCOMES.jsonl"),"physicalClosureConfirmed":True,"providerNaturalTerminal":True,"providerFinishedAt":ACTUAL["providerFinishedAt"],"planSHA256":sha(C/"PLAN.prepared.json"),"recordedPIDs":sorted(known),"recordedPGIDs":sorted(groups),"samples":samples,"locks":lock_rows,"wholeDeadlineUTC":A["absoluteDeadlineUTC"],"withinOriginalWholeDeadline":time.monotonic()<=deadline,"freeBytes":s.f_bavail*s.f_frsize,"noAutomaticSuccessor":True,"budgetReturned":{"RAMBytes":268435456,"futureNEWBytes":16777216},"physicalObserverPID":os.getpid(),"physicalObserverProviderTerminalStillRequired":True}
++F={"at":H.now(),"owner":"/root/native_quality","status":"PHYSICALLY_CLOSED","outcome":R["outcome"],"resultSHA256":ACTUAL["resultSHA256"],"resultOrigin":RESULT_ORIGIN,"retirementCompleted":SUCCESS,"protectedRetentionVerified":R["protectedRetentionVerified"],"deletedFilesReportedByWorker":R["deletedFiles"],"deletedDirectories":R["deletedDirectories"],"partialRequiresRootReconciliation":R["outcome"]=="PARTIAL_REQUIRES_ROOT_RECONCILIATION","futureOperationFitClaimed":False,"actualReclaimClaimed":False,"finishedMatchingLeases":lease_rows,"originalLocalZIPAndBothMetadataCopies":retained,"originalLocalZipPreserved":True,"selectedCopyState":selected_state,"journalRetained":str(E/"PATH-OUTCOMES.jsonl"),"physicalClosureConfirmed":True,"providerNaturalTerminal":True,"providerFinishedAt":ACTUAL["providerFinishedAt"],"planSHA256":sha(C/"PLAN.prepared.json"),"recordedPIDs":sorted(known),"recordedPGIDs":sorted(groups),"samples":samples,"locks":lock_rows,"wholeDeadlineUTC":A["absoluteDeadlineUTC"],"withinOriginalWholeDeadline":time.monotonic()<=deadline,"freeBytes":s.f_bavail*s.f_frsize,"noAutomaticSuccessor":True,"budgetReturned":{"RAMBytes":268435456,"futureNEWBytes":16777216},"physicalObserverPID":os.getpid(),"physicalObserverProviderTerminalStillRequired":True}
+ p=C/"PHYSICAL-CLOSURE.json"
+ with p.open("x") as f:f.write(json.dumps(F,indent=2)+"\n")
+ os.chown(p,501,20);os.chmod(p,0o644)
+--- originals/current472-RUN.py
++++ RUN-C846-ZIP-COPY.prepared.py
+@@ -12,8 +12,8 @@
+ assert sha(raw_ad)==sys.argv[2]
+ A=json.loads(raw_ad);P=json.loads((Q/"PLAN.prepared.json").read_bytes())
+ assert A["authorizedByRoot"] is True and A["authorizeRetirement"] is True
+-assert A["authorizeExactCurrent0721Retirement"] is True and A["rootAdmissionReference"]
+-assert A["owner"]==P["owner"]=="/root/asana_quality_storage"
++assert A["authorizeExactC846FreshZipDuplicateRetirement"] is True and A["rootAdmissionReference"]
++assert A["owner"]==P["owner"]=="/root/native_quality"
+ assert sha((Q/"PLAN.prepared.json").read_bytes())==A["planSHA256"]
+ assert sha((Q/"ENTRY-ENVELOPE.prepared.py").read_bytes())==P["entrySHA256"]
+ assert sha((Q/"PHYSICAL.prepared.py").read_bytes())==P["physicalSHA256"]
+@@ -25,7 +25,7 @@
+ end=start+remaining
+ ev=Path(sys.argv[3])
+ allowed=Path("/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd")
+-assert ev.parent==allowed and ev.name.startswith("stable-release-1102-current0721-retirement-")
++assert ev.parent==allowed and ev.name.startswith("c846-fresh-zip-copy-retirement-")
+ assert not os.path.lexists(ev)
+ assert type(A["gcpPeerAdditionalBudgetBytes"]) is int and A["gcpPeerAdditionalBudgetBytes"]>=16*1024**2
+ v=os.statvfs(str(allowed));assert v.f_bavail*v.f_frsize>=96*1024**2+16*1024**2+A["gcpPeerAdditionalBudgetBytes"]
+@@ -82,7 +82,7 @@
+  b=outpath.read_bytes();e=errpath.read_bytes()
+  assert len(b)<=2*1024**2 and len(e)<=65536
+  return row,b,e
+-R={"schema":"NotebookCurrent472PersistedDispatch.v1","startedUTC":start_utc.isoformat(),
++R={"schema":"NotebookC846FreshZipCopyPersistedDispatch.v1","startedUTC":start_utc.isoformat(),
+    "outcome":"HANDOFF_REQUIRED","retirementCompleted":False,"physicalClosureConfirmed":False,
+    "originalWholeSeconds":60,"originalActiveSeconds":40,"originalClosureSeconds":20,
+    "noAutomaticRetry":True,"noAutomaticSuccessor":True,"outerProviderNaturalTerminalStillRequired":True}
+@@ -102,9 +102,9 @@
+  for line in stdout.splitlines():
+   try:decoded.append(json.loads(line))
+   except (ValueError,UnicodeDecodeError):pass
+- fact=next(x for x in decoded if x.get("state")=="ENTERED_CURRENT0721_OBJECT_ONLY_RETIREMENT")
++ fact=next(x for x in decoded if x.get("state")=="ENTERED_C846_FRESH_ZIP_DUPLICATE_RETIREMENT")
+  launch=next(x for x in decoded if "launcherPID" in x and "childPID" in x)
+- result=next(x for x in decoded if x.get("schema")=="NotebookCurrent0721ObjectRetirement.v1")
++ result=next(x for x in decoded if x.get("schema")=="NotebookC846FreshZipDuplicateRetirement.v1")
+  terminal=next(x for x in decoded if "outerDeadlineExceeded" in x)
+  assert terminal["outerDeadlineExceeded"] is False and terminal["childExitCode"] in (0,1)
+  result_raw=(json.dumps(result,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode()

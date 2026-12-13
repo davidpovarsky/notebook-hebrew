@@ -1,0 +1,21 @@
+--- audit02/AUDIT.py
++++ audit03/AUDIT.py
+@@ -59,7 +59,17 @@
+  lease=pathlib.Path('/Users/m1/.local/state/mac-storage/leases/8e53126f8ff60a0ba4da64cf.json')
+  lb=lease.read_bytes();lh=hashlib.sha256(lb).hexdigest();lj=json.loads(lb)
+  R['lease']={'sha256':lh,'data':lj}
+- assert lh=='76fa452b144610cda03b78af604c5791f7fb4678d9019041e5fd9e64f9a434bd','lease differs from closed original BFT'
++ assert lh=='fe3ae60c414db5c497cd7b680331d9a8aba3c5ec467efa3b886855a213946a9e','lease differs from authenticated closed UI4'
++ expected_proofs={'ui-RUN.json':'be8b4b8e8345d8b4180890b801af50fce523e22d43cfacf94aac2b8d5421be8b','RESULT.json':'ecab014ebb79cb97ebf4d6cceba091c14bf310caa8439f34fcebdae8b7d6ef62','PHYSICAL-CLOSURE.json':'ffef5eef0ab671cfa036aaf74f72f168e89b9239259b7dd4e2b52fb6d04faeda'}
++ proofs={}
++ for n,h in expected_proofs.items():
++  x=D['closedUI4'][n];assert x['sha256']==h and hashlib.sha256(x['raw'].encode()).hexdigest()==h;proofs[n]=json.loads(x['raw'])
++ assert proofs['ui-RUN.json']['pid']==proofs['ui-RUN.json']['pgid']==lj['pid']==22499 and lj['child_pid']==22507
++ assert proofs['RESULT.json']['outcome']=='PASS' and proofs['RESULT.json']['sourceSHA']=='f0b1de974750e5430bdfc747a3568e60aaba4f57'
++ assert proofs['RESULT.json']['sourceMismatchesAfter']==proofs['RESULT.json']['productMismatchesAfter']==[]
++ closed=proofs['PHYSICAL-CLOSURE.json'];assert closed['physicalClosureConfirmed'] is True and closed['resultSHA256']==expected_proofs['RESULT.json']
++ assert all(p in closed['knownPIDs'] for p in [22499,22507]) and 22499 in closed['knownPGIDs']
++ R['latestClosedOwner']={'proofSHA256':expected_proofs,'managedPID':22499,'childPID':22507,'physicalAtUTC':closed['at'],'leaseSHA256':lh}
+  assert lj['state']=='finished' and lj['exit_code']==0 and lj['derived']==ROOT
+  rm=mt(ROOT);assert rm['type']=='directory' and rm['uid']==501 and rm['gid']==20
+  R['directories']=[];R['handleObservations']=[]

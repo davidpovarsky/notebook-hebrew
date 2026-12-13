@@ -1,0 +1,29 @@
+--- PLAN.source.before-contains-qualification.json
++++ PLAN.source.json
+@@ -32,7 +32,7 @@
+     "No app or other owned/foreign Notes workflow active",
+     "Physical811406 and current locked e9a7/2f26/BOTH/batch1/one unclaimed DC2C create; no lease, no pending or claim",
+     "Exact local97B and all8 managed files/3 completed receipts unchanged",
+-    "Read-only original Notes query for exact complete S07 title proves zero prior matching note before the sole invocation",
++    "Read-only original Notes query must prove ZERO candidate notes under the SAME complete-title Name-contains predicate as native Find25 (Operator99), not merely zero exact-name matches. Preserve original matching semantics. Any candidate refuses before pendingChanges/native invocation.",
+     "Fresh full root resource/GUIscope/admission, no unknown producer",
+     "One durable dispatch intent before sole pendingChanges/workflow invocation"
+   ],
+@@ -47,7 +47,7 @@
+     },
+     {
+       "candidateIndex": 25,
+-      "operation": "Original native Notes Find constrained to only the complete unique S07 title; preflight must independently prove zero prior matches."
++      "operation": "Original native Notes Find25 uses Name contains the complete unique S07 title (Operator99). Preflight must prove zero results under that same contains predicate; exact-name equality alone is insufficient."
+     },
+     {
+       "candidateIndex": 47,
+@@ -70,7 +70,7 @@
+       "operation": "Original QA acknowledgeChanges receives only the claimed id after both native body predicates."
+     }
+   ],
+-  "unreachableBranchesQualification": "Original existing-marker ACK and Append branches are preserved, not removed. The phase must independently prove zero existing matching Notes and exactly one kind=create before claiming; any unexpected existing note/state refuses before invocation. No automatic retry after native write uncertainty.",
++  "unreachableBranchesQualification": "Original existing-marker ACK41 and Append branches remain preserved. The phase must prove zero Notes candidates under the same complete-title Name-contains predicate as Find25, plus exactly one kind=create returned record. Any existing candidate/state refuses before pendingChanges. No automatic retry after native write uncertainty.",
+   "readbackQualification": "Full source Markdown and marker are strict native string containment predicates; no whitespace/Unicode/Markdown normalization is invented. If Apple native body representation changes and a predicate fails, retain the actual create/readback, do not ACK or retry Create.",
+   "guardFailureBehavior": "Original explicit write-not-verified text and Stop/Output; no successful ACK branch reached.",
+   "maxNativeCreate": 1,

@@ -1,0 +1,117 @@
+{
+  "schema": "NotebookGenuineSourceDirectTransit.v1",
+  "status": "PREPARED_NOT_ADMITTED",
+  "owner": "/root/asana_quality_storage",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+  "sourceInputCount": 710,
+  "controllerFile": "source_transit.py",
+  "controllerSHA256": "db4f710707b498434c08e579e3be47599081a29e1fb576da1a3f5e6a5b2f41e7",
+  "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+  "launcherSHA256": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a",
+  "wholeSeconds": 120,
+  "activeSeconds": 100,
+  "closureReserveSeconds": 20,
+  "cacheActiveCapSeconds": 54,
+  "cacheOriginalWholeUpperBoundSeconds": 60,
+  "cacheDeadlineAlsoLimitedByParentActiveDeadline": true,
+  "operatingDiskMarginBytes": 4294967296,
+  "operatingRAMMarginBytes": 2684354560,
+  "hosts": {
+    "export": {
+      "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "sshAlias": "scaleway-mac",
+      "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/transit-mac2-export-01",
+      "newDiskForecastBytes": 16777216,
+      "RAMForecastBytes": 268435456
+    },
+    "import": {
+      "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "sshAlias": "scaleway-mac-2",
+      "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2",
+      "newDiskForecastBytes": 536870912,
+      "RAMForecastBytes": 536870912
+    }
+  },
+  "GCPNewDiskForecastBytes": 16777216,
+  "GCPRAMForecastBytes": 268435456,
+  "wireCapBytes": 469762048,
+  "donorSource": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+  "donorWorkspaceLock": "/Users/m1/.local/state/mac-storage/locks/bba6792006962f1e03fb4d80.workspace.lock",
+  "donorCachePath": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3",
+  "donorResultSHA256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a",
+  "proofs": [
+    {
+      "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/inputs/SOURCE-57f8ff69.json",
+      "path": "inputs/SOURCE-57f8ff69.json",
+      "sha256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007"
+    },
+    {
+      "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/RESULT.json",
+      "path": "inputs/DONOR-PASS.json",
+      "sha256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a"
+    },
+    {
+      "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/private-cache-completion-01/PHYSICAL-CLOSURE.json",
+      "path": "inputs/DONOR-FULL.json",
+      "sha256": "af151a019b66a7d8e67e736db5c49204f26554173a5eb9a0d854ae821d17c628"
+    }
+  ],
+  "packetSourcePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-cache-import-01/five-pins15.tar.gz",
+  "packetBytes": 53221539,
+  "packetSHA256": "a43ec6ec3db11c1319426292cdd47c072fc1e9802953b4a11f183815b5da2ce3",
+  "cacheManifestSHA256": "463987371b0749c93a961867243f0d6fc40ab94d27077a331828f18e002e1265",
+  "restoreAll15SelectedDirectories": true,
+  "restoreAll1743Entries": true,
+  "originalPacketSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "consumerSourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "samePinnedDependencyIdentity": true,
+  "sharedConfigSHA256": "5dd6129d70422595ba28acf9efbb130cfcdb81064dac1eeaa6331475a9624425",
+  "dependencyLockRelativePath": "Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+  "dependencyLockSHA256": "b72ff2f3099c6b4b8ace60565deaa68753fa6a30a8449c8c474a549f9ca56732",
+  "exactToolchainVersionPlistSHA256": "99aa0f4ffa738d03c9d86b273745d4a3945c7cdc7462221033fb807463d895e9",
+  "managedToolPath": "/Users/m1/.local/bin/mac-storage",
+  "managedToolSHA256": "7c44295da9f650a6cebbc9fa155c2583592bf8b5da4aaf6a76301e47c4af8530",
+  "managedToolImplementation": "/Users/m1/.local/share/mac-storage/mac_storage.py",
+  "managedToolImplementationSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "profile": "macos-stable-qa-2026121102-57f8ff69",
+  "packageWriterLock": "/Users/m1/.local/state/mac-storage/locks/7395facf8adaf75d2e6598e8.package.lock",
+  "pins": [
+    {
+      "directory": "beautiful-mermaid-swift",
+      "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec"
+    },
+    {
+      "directory": "elk-swift",
+      "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0"
+    },
+    {
+      "directory": "iTorahShortcutsKit",
+      "revision": "927141c25475f99a0f2a5e1b4e2318005bc99fa1"
+    },
+    {
+      "directory": "SwiftMath",
+      "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7"
+    },
+    {
+      "directory": "SwiftSoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015"
+    }
+  ],
+  "transportFiles": {
+    "source_transit.py": "db4f710707b498434c08e579e3be47599081a29e1fb576da1a3f5e6a5b2f41e7",
+    "transit_launcher.py": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a",
+    "REMOTE-ENVELOPE.prepared.py": "a37524fc39c91e010cadb7f1cbe2e75dd9e69a69110321ef7bc6e594e43f5505",
+    "PHYSICAL.prepared.py": "91e19b8ef2a9ed535211e49353d8bb40c2283a7782099ffca85166be46fea5ee",
+    "STREAM-SOURCE.prepared.py": "28799f9c3cfd1ac3cec977841b86c5e508fbf887ee7d90fc98c0f5c575676a38",
+    "finite_observer.py": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+  },
+  "noResidentSourceArchive": true,
+  "retainedOriginalPacketChargedSeparately": true,
+  "genuineGitCopiedWithoutConfigRefIndexOrPromisorEdit": true,
+  "nativeOrCompilerOrResolverInvoked": false,
+  "automaticSuccessor": false,
+  "actualManagedPlan": null,
+  "actualResultSHA256": null,
+  "actualPhysicalSHA256": null
+}

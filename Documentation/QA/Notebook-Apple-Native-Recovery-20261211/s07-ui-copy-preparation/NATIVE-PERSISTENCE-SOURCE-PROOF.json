@@ -1,0 +1,61 @@
+{
+  "source": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/NoteDocument.swift",
+      "commit": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "sha256": "e7dcedab39bf5861a6a6cf92b775832e05e4d12312f08750c791705efec8b20b",
+      "spans": [
+        {
+          "firstLine": 19,
+          "lastLine": 22,
+          "source": "@MainActor\n@Observable\npublic final class NoteDocument: NSObject, NSFilePresenter {\n    public private(set) var url: URL {"
+        },
+        {
+          "firstLine": 70,
+          "lastLine": 74,
+          "source": "    public private(set) var isChangedSinceOpening = false\n\n    @ObservationIgnored private var saveTimer: Timer?\n    static let saveDelay: TimeInterval = 0.6\n    /// The read in the background, to call off when the note is closed first."
+        },
+        {
+          "firstLine": 344,
+          "lastLine": 360,
+          "source": "    private func saveSoon() {\n        saveTimer?.invalidate()\n        saveTimer = Timer.scheduledTimer(withTimeInterval: Self.saveDelay, repeats: false) { [weak self] _ in\n            MainActor.assumeIsolated { self?.saveNow() }\n        }\n    }\n\n    /// Saves what was typed, off the main thread, after whatever is under way there.\n    func saveNow() {\n        saveTimer?.invalidate()\n        saveTimer = nil\n        // Whether there is anything to save is known once what is being written is: typed back to what was saved\n        // before, the text differs from what is being written.\n        guard isWorking || canSave else {\n            // Typed back to what was saved, say: a copy kept meanwhile isn't needed (`next`).\n            if keptCopy != nil { next() }\n            return"
+        },
+        {
+          "firstLine": 931,
+          "lastLine": 937,
+          "source": "    static func save(atOrInside url: URL) async {\n        let documents = documents(atOrInside: url)\n        for document in documents {\n            document.keepCopyOfChanges()\n            document.saveNow()\n        }\n        for document in documents { await document.saved() }"
+        }
+      ]
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncService.swift",
+      "commit": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "sha256": "501d4667d2c0b23e58d67ad808ea350edb0f9761f52c19cbc6f79c2820ac68f6",
+      "spans": [
+        {
+          "firstLine": 452,
+          "lastLine": 462,
+          "source": "    func enqueueCopy(of localURL: URL, title: String, requestID: String) async throws {\n        guard isSyncEnabled, syncDirection == \"both\" else { throw AppleNotesSyncEngine.Failure.invalid(ANSyncText.text(\"Enable Apple Notes sync first.\")) }\n        try beginSync(); defer { isRunning = false }\n        do {\n            let captured = try connection(configuration); defer { captured.access.stop() }\n            await NoteDocument.save(atOrInside: localURL)\n            let reader = readMarkdown\n            let markdown = try await Task.detached(priority: .userInitiated) { try reader(localURL) }.value\n            _ = try await captured.engine.enqueue(kind: .create, sourceNoteID: nil, title: title,\n                                                  markdown: markdown, requestID: requestID)\n            outboxRevision &+= 1"
+        }
+      ]
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/NotebookScene.swift",
+      "commit": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "sha256": "d83b5252d722be3d03974e556f81641d3bc23cdcbb90a01d49c85bd4187b2afb",
+      "spans": [
+        {
+          "firstLine": 130,
+          "lastLine": 140,
+          "source": "            // The window's own sidebar item, bound to the same state as the toolbar button.\n            CommandGroup(replacing: .sidebar) {\n                Button {\n                    workspace.inMainWindow { withAnimation(Theme.spring) { workspace.isSidebarVisible.toggle() } }\n                } label: {\n                    Label(workspace.isSidebarVisible ? String(localized: \"Hide Sidebar\", bundle: .module) : String(localized: \"Show Sidebar\", bundle: .module), systemImage: NotebookLocalization.isRightToLeft ? \"sidebar.right\" : \"sidebar.left\")\n                }\n                .keyboardShortcut(\"s\", modifiers: [.command, .control])\n                .disabled(workspace.locations.isEmpty)\n                // The outline, or on To-dos the month beside it.\n                Button {"
+        }
+      ]
+    }
+  ],
+  "originalS07Plan": {
+    "path": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-Apple-Native-Recovery-20261211/S07-NEXT-NEW-UI-COPY-SOURCE-PLAN.json",
+    "sha256": "9c7cb2708e3c26ad6b9ffaf3406fb5f3ffd6d60b63e6e80ce01852e85269dfc3"
+  },
+  "finding": "The added Cmd+S test step had no frozen-source handler; original UI autosave plus enqueueCopy save/read contract is preserved without invention.",
+  "noNativeCalls": true
+}

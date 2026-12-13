@@ -1,0 +1,143 @@
+{
+  "schema": "NotebookMacSoakState.v2",
+  "contractSHA256": "9436ab31fd9c3d3b2ca91578cc37883e5d305848128eb2bfce3df0f377de569e",
+  "identity": {
+    "pid": 40268,
+    "processStartAbsoluteTicks": 1613478487391,
+    "executable": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-01/fresh-restore-verification/Notebook.app/Contents/MacOS/Notebook",
+    "bundle": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+    "library": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-soak-2h-3ffe18bd/library"
+  },
+  "campaignStartedAtUTC": "2026-12-11T10:57:46.435833+00:00",
+  "campaignDeadlineAtUTC": "2026-12-11T13:01:46.435833+00:00",
+  "observedNanoseconds": 3428013663000,
+  "campaignStartedMonotonicNanoseconds": 67221317939000,
+  "campaignDeadlineMonotonicNanoseconds": 74661317939000,
+  "lastValidSample": {
+    "at": "2026-12-11T11:56:16.854652+00:00",
+    "monotonicNanoseconds": 70731736823000,
+    "valid": true,
+    "identity": {
+      "pid": 40268,
+      "processStartAbsoluteTicks": 1613478487391,
+      "executable": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-01/fresh-restore-verification/Notebook.app/Contents/MacOS/Notebook",
+      "bundle": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+      "library": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-soak-2h-3ffe18bd/library"
+    },
+    "resource": {
+      "at": "2026-12-11T11:56:16.356414+00:00",
+      "monotonic": 3509.993361916,
+      "ownedProcesses": [
+        {
+          "pid": 40196,
+          "ppid": 40194,
+          "rssBytes": 12730368
+        },
+        {
+          "pid": 40268,
+          "ppid": 1,
+          "rssBytes": 29065216
+        }
+      ],
+      "ownRSSBytes": 41795584,
+      "scopeMethod": "Public AppKit exact executable + bounded selected-PID argv/RSS; direct children tracked at creation",
+      "freeDiskBytes": 14048260096,
+      "trackedWorkingFileAllocatedBytes": 92905472,
+      "pressure": "1",
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 52%",
+      "swap": "vm.swapusage: total = 2048.00M  used = 986.06M  free = 1061.94M  (encrypted)",
+      "processStartAbsoluteTicks": 1613478487391,
+      "physicalFootprintBytes": 208356624,
+      "appResidentBytes": 29065216,
+      "userCPUTimeRaw": 1942546462,
+      "systemCPUTimeRaw": 890380756,
+      "cpuMeasurement": "Public rusage_info_v0 raw counters; no CPU percentage inferred"
+    }
+  },
+  "lastSampleNanoseconds": 70731736823000,
+  "gapStartNanoseconds": null,
+  "gapReason": null,
+  "gaps": [
+    {
+      "fromMonotonicNanoseconds": 67957757618000,
+      "toMonotonicNanoseconds": 67988627101000,
+      "excludedNanoseconds": 30869483000,
+      "reason": "RESOURCE_OR_IDENTITY_OBSERVATION_UNAVAILABLE"
+    },
+    {
+      "fromMonotonicNanoseconds": 67988627101000,
+      "toMonotonicNanoseconds": 68002592328000,
+      "excludedNanoseconds": 13965227000,
+      "reason": "SAMPLE_INTERVAL_EXCEEDED"
+    },
+    {
+      "fromMonotonicNanoseconds": 70432606443000,
+      "toMonotonicNanoseconds": 70443338824000,
+      "excludedNanoseconds": 10732381000,
+      "reason": "SAMPLE_INTERVAL_EXCEEDED"
+    },
+    {
+      "fromMonotonicNanoseconds": 70443338824000,
+      "toMonotonicNanoseconds": 70454253926000,
+      "excludedNanoseconds": 10915102000,
+      "reason": "SAMPLE_INTERVAL_EXCEEDED"
+    },
+    {
+      "fromMonotonicNanoseconds": 70462235427000,
+      "toMonotonicNanoseconds": 70474279365000,
+      "excludedNanoseconds": 12043938000,
+      "reason": "SAMPLE_INTERVAL_EXCEEDED"
+    }
+  ],
+  "burstsCompleted": 11,
+  "expectedBodies": {
+    "acceptance-02/QA-ATTACHMENTS.md": "# NSQ-5f215a58/ATTACH24\n\nOwned synthetic24-attachment acceptance.\n![[A01.png]]\n![[A02.png]]\n![[A03.png]]\n![[A04.png]]\n![[A05.png]]\n![[A06.png]]\n![[A07.png]]\n![[A08.png]]\n![[A09.png]]\n![[A10.png]]\n![[A11.png]]\n![[A12.png]]\n![[A13.png]]\n![[A14.png]]\n![[A15.png]]\n![[A16.png]]\n![[A17.png]]\n![[A18.png]]\n![[A19.png]]\n![[A20.png]]\n![[A21.png]]\n![[A22.png]]\n![[A23.png]]\n![[A24.png]]\n![QA-EXTERNAL-64-PAGES.pdf](.assets/QA-EXTERNAL-64-PAGES.pdf)\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-01-c155aad0ca40\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-02-c155aad0ca40\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-03-c155aad0ca40\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-04-c155aad0ca40\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-05-c155aad0ca40\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-06-c155aad0ca40\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-07-c155aad0ca40\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-08-c155aad0ca40\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-09-c155aad0ca40\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-10-c155aad0ca40\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-11-c155aad0ca40\n",
+    "acceptance-02/F-LOCAL1000/LOCAL-000001.md": "# NSQ-20261210-d2f85ca0-local-01/LOCAL-000001\n\nToken: NSQ-20261210-d2f85ca0-local-01:LOCAL-000001:v1\n\nעברית: בדיקת מסמך 1.\nEnglish: local fixture 1.\nMixed: סעיף 1 / item 1; 12:34.\n\n- item A\n- פריט ב\n\nhttps://example.invalid/NSQ-20261210-d2f85ca0-local-01/1\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-01-08f01be384c5\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-02-08f01be384c5\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-03-08f01be384c5\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-04-08f01be384c5\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-05-08f01be384c5\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-06-08f01be384c5\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-07-08f01be384c5\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-08-08f01be384c5\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-09-08f01be384c5\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-10-08f01be384c5\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-11-08f01be384c5\n",
+    "acceptance-02/F-LOCAL1000/LOCAL-000500.md": "# NSQ-20261210-d2f85ca0-local-01/LOCAL-000500\n\nToken: NSQ-20261210-d2f85ca0-local-01:LOCAL-000500:v1\n\nעברית: בדיקת מסמך 500.\nEnglish: local fixture 500.\nMixed: סעיף 500 / item 500; 12:34.\n\n- item A\n- פריט ב\n\nhttps://example.invalid/NSQ-20261210-d2f85ca0-local-01/500\n\nNSQ-MAC2-SCALE-EDIT-5f215a58-1855\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-01-cc795ad30c24\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-02-cc795ad30c24\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-03-cc795ad30c24\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-04-cc795ad30c24\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-05-cc795ad30c24\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-06-cc795ad30c24\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-07-cc795ad30c24\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-08-cc795ad30c24\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-09-cc795ad30c24\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-10-cc795ad30c24\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-11-cc795ad30c24\n",
+    "acceptance-02/F-LOCAL1000/LOCAL-001000.md": "# NSQ-20261210-d2f85ca0-local-01/LOCAL-001000\n\nToken: NSQ-20261210-d2f85ca0-local-01:LOCAL-001000:v1\n\nעברית: בדיקת מסמך 1000.\nEnglish: local fixture 1000.\nMixed: סעיף 1000 / item 1000; 12:34.\n\n- item A\n- פריט ב\n\nhttps://example.invalid/NSQ-20261210-d2f85ca0-local-01/1000\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-01-e815d5df535a\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-02-e815d5df535a\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-03-e815d5df535a\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-04-e815d5df535a\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-05-e815d5df535a\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-06-e815d5df535a\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-07-e815d5df535a\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-08-e815d5df535a\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-09-e815d5df535a\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-10-e815d5df535a\n\nNSQ-SOAK-notebook-mac-soak-2h-3ffe18bd-11-e815d5df535a\n"
+  },
+  "unresolvedAction": null,
+  "pendingEdits": {},
+  "counts": {
+    "actionsSelected": 220,
+    "actionsDispatched": 220,
+    "actionsVerified": 220,
+    "failedDispatches": 0,
+    "verificationFailures": 0,
+    "actionsFailed": 0,
+    "actionsSkipped": 0,
+    "actionsUnhittable": 0
+  },
+  "observerChain": [
+    {
+      "observerID": "soak2h-observer-02",
+      "parentReceiptSHA256": null,
+      "acceptedAtUTC": "2026-12-11T10:57:49.941735+00:00"
+    }
+  ],
+  "lastUpdatedAtUTC": "2026-12-11T11:56:16.855179+00:00",
+  "phase": "2h",
+  "phaseParentReceipt": null,
+  "phaseReceipts": [],
+  "phaseStartedAtUTC": "2026-12-11T10:57:46.435833+00:00",
+  "phaseStartedMonotonicNanoseconds": 67221317939000,
+  "phaseRequiredObservedNanoseconds": 7200000000000,
+  "activeActionNanoseconds": 136061261000,
+  "phaseBaseline": {
+    "observedNanoseconds": 0,
+    "burstsCompleted": 0,
+    "activeActionNanoseconds": 0,
+    "counts": {
+      "actionsSelected": 0,
+      "actionsDispatched": 0,
+      "actionsVerified": 0,
+      "failedDispatches": 0,
+      "verificationFailures": 0,
+      "actionsFailed": 0,
+      "actionsSkipped": 0,
+      "actionsUnhittable": 0
+    },
+    "gapCount": 0
+  },
+  "monotonicClockDomain": "POSIX_CLOCK_MONOTONIC_BOOT_EPOCH_NANOSECONDS_V1"
+}

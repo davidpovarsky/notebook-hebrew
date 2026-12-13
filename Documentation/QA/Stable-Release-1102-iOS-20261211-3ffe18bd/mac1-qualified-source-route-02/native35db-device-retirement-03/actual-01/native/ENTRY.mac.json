@@ -1,0 +1,127 @@
+{
+  "absoluteDeadlineUTC": "2026-12-12T08:14:18.553445+00:00",
+  "at": "2026-12-12T08:12:20.477265+00:00",
+  "authenticatedReturnedScopes": [
+    {
+      "currentNEWBytes": 0,
+      "currentRAMBytes": 0,
+      "fullSHA256": "5d412631d6300ac35dbe9b18dd8d0be391faff9d6e59d4d3b445ef1e2f914622",
+      "owner": "/root/native_quality",
+      "phase": "C846 exact duplicate ZIP",
+      "providerExitCode": 0,
+      "providerFinishedAt": "2026-12-12T07:57:20.949448+00:00",
+      "providerJobID": "job_21961ac4dcc7",
+      "resultSHA256": "585236500c74a6c5fb981b01feee66ec2a7fa8c57f6bd2448e8c3349fb146c6e"
+    },
+    {
+      "currentNEWBytes": 0,
+      "currentRAMBytes": 0,
+      "fullSHA256": "6fd85c6e3b0defd005e75ebf29b793b7f2656f44865194d8232dd84ff5a5a02e",
+      "owner": "/root/asana_quality_storage",
+      "phase": "exact35DB link diagnosis",
+      "providerExitCode": 0,
+      "providerFinishedAt": "2026-12-12T07:49:40.629746+00:00",
+      "providerJobID": "job_08e8610d6b2d",
+      "resultSHA256": "d26567221fb72053dbf2c0c1b058cf594c934065f61e1595a1e6d97fbbae9783"
+    },
+    {
+      "currentNEWBytes": 0,
+      "currentRAMBytes": 0,
+      "deletedDeviceCount": 0,
+      "fullSHA256": "ce513d026a0c8cc409e85db64e2d1bcbbd12100e33c19e2ad903fac59f172036",
+      "owner": "/root/asana_quality_storage",
+      "phase": "exact35DB retirement02 refused before delete",
+      "providerExitCode": 0,
+      "providerFinishedAt": "2026-12-12T08:05:35.788876+00:00",
+      "providerJobID": "job_7d8063a31d03",
+      "providerSHA256": "1f737a956ac79079a18707454c259eb673785d73344575d9b6c1f5aac27afad2",
+      "resultSHA256": "eedd4f1475a304de0bd68f32078e0d24b410751d53da5de5dc1dc1c0b2f367f8"
+    }
+  ],
+  "bootstrap": "Aqua",
+  "currentTargetReferences": [],
+  "filesWritten": 0,
+  "freeBytes": 5725093888,
+  "guardCommands": [
+    {
+      "argv": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-n",
+        "-H",
+        "-u",
+        "m1",
+        "/bin/launchctl",
+        "managername"
+      ],
+      "exitCode": 0,
+      "pgid": 97068,
+      "pid": 97068
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-n",
+        "-H",
+        "-u",
+        "m1",
+        "/usr/bin/id",
+        "-u"
+      ],
+      "exitCode": 0,
+      "pgid": 97070,
+      "pid": 97070
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "exitCode": 0,
+      "pgid": 97074,
+      "pid": 97074
+    },
+    {
+      "argv": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,pgid=,rss=,comm=,args="
+      ],
+      "exitCode": 0,
+      "pgid": 97075,
+      "pid": 97075
+    }
+  ],
+  "heavyRows": [],
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "knownForeignScopes": [],
+  "matchingLeases": [
+    {
+      "finished": "2026-12-12T06:45:06.831409+00:00",
+      "path": "/Users/m1/.local/state/mac-storage/leases/0721da7b4bbcb2bb428dd750.json",
+      "sha256": "f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8",
+      "state": "finished"
+    }
+  ],
+  "memory": {
+    "at": "2026-12-12T08:12:20.527747+00:00",
+    "available": true,
+    "freePercent": 48,
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 48%\n",
+    "memoryCapacityIsRoundedEstimate": true,
+    "pressure": 1,
+    "swapUsedMiB": 4868.12,
+    "sysctl": "vm.swapusage: total = 5632.00M  used = 4868.12M  free = 763.88M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n"
+  },
+  "outerPGID": 97060,
+  "outerPID": 97067,
+  "requiredDiskBytes": 4966055936,
+  "requiredRAMBytes": 3758096384,
+  "uid": 501
+}

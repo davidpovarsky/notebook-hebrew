@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ccca0ea38fd34da592f4eb237327b937/script.py"
+  ],
+  "output": "{\"atUTC\": \"2026-12-11T12:52:44.821561+00:00\", \"mode\": \"add\", \"type\": \"AssertionError\", \"message\": \"{'actualTargetOverlap': [{'number': 2991, 'pid': 171, 'owner': 'loginwindow', 'name': 'Force Quit Applications', 'layer': 8, 'bounds': {'X': 299, 'Height': 458, 'Y': 408, 'Width': 392}, 'onScreen': True}]}\", \"remainingSeconds\": 231.928729, \"controllerPID\": 7195, \"controllerPGID\": 7194, \"ownChildrenFinished\": [7198, 7211, 7243, 7254, 7286, 7288, 7290, 7294, 7299, 7363, 7396, 7398, 7400, 7402, 7404, 7410, 7412, 7417, 7419, 7420], \"openIntentExists\": true, \"addIntentExists\": true, \"copyIntentExists\": false, \"noWorkflowOrAppIntent\": true, \"noAutomaticRetry\": true}\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ccca0ea38fd34da592f4eb237327b937/script.py\", line 4, in <module>\n    runpy.run_path(p,run_name='__main__')\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 268, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 97, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 87, in _run_code\n    exec(code, run_globals)\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual177-materialized-01-preparation/MANUAL177-IMPORT.py\", line 208, in <module>\n    process_identity(candidate['pid']);exact_window(candidate);local_end=time.monotonic()+8\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-manual177-materialized-01-preparation/MANUAL177-IMPORT.py\", line 142, in exact_window\n    assert not blockers,{'actualTargetOverlap':blockers}\nAssertionError: {'actualTargetOverlap': [{'number': 2991, 'pid': 171, 'owner': 'loginwindow', 'name': 'Force Quit Applications', 'layer': 8, 'bounds': {'X': 299, 'Height': 458, 'Y': 408, 'Width': 392}, 'onScreen': True}]}",
+  "duration": 5.01,
+  "returncode": 1,
+  "hub_request_id": "hreq_271b50fe790e4b17"
+}

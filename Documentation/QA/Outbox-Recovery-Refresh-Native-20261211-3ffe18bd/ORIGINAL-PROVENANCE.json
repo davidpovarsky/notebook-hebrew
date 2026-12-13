@@ -1,0 +1,94 @@
+{
+  "archive": {
+    "path": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/notebook-native-1436-f0b1de97-d2f85ca0.tar.gz",
+    "bytes": 156292,
+    "sha256": "2dcefb54fff2b814c4cdd387e3fcc62e832f4d7d80dd4cc00b3402127183e91b"
+  },
+  "originalSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "originalSourceManifestSHA256": "b2e476b749f904d50e25bca91324a32c5acb82d58bff59fb4f4a8d2bd69c6b21",
+  "members": {
+    "ORIGINAL-runner.py": {
+      "member": "evidence/notebookkit-native-02/runner.py",
+      "bytes": 7981,
+      "sha256": "416bb7165767dbcededc25611f373f04f60719ab69f425e7185b10c1b472bb2d"
+    },
+    "ORIGINAL-NOTEBOOKKIT-PLAN.json": {
+      "member": "evidence/NOTEBOOKKIT-PLAN.json",
+      "bytes": 543,
+      "sha256": "77ce2321fa947045f07df4728ee865b2d5cacfc7d15dff164798b049ff55ff63"
+    },
+    "ORIGINAL-launch.plist": {
+      "member": "evidence/notebookkit-native-02/launch.plist",
+      "bytes": 768,
+      "sha256": "715416b4921344e6ee4912000355929565ce22fc8341cab4400689b6865a5010"
+    }
+  },
+  "historicalResult": {
+    "member": "evidence/notebookkit-native-02/RESULT.json",
+    "sha256": "a352f4708bd95635197f16282d4de944c1c05dd895216b6a40f6e751f5d7bbb9",
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "Frozen-f0 historical cases only; no c846 acceptance."
+  },
+  "historicalClosure": {
+    "member": "evidence/notebookkit-native-02/PHYSICAL-CLOSURE.json",
+    "sha256": "7154cd07d5269bb4ae75577bebb716c7537244d98ffe1172a20b0589f842c205",
+    "recordedAt": "2026-12-10T15:37:41.888607+00:00",
+    "currentOwnershipIsNotInferred": true
+  },
+  "historicalWorkspaceState": {
+    "member": "evidence/notebookkit-native-02/WORKSPACE-STATE.json",
+    "sha256": "1d4cd25432a8a0f0e742d8b21c4da9c665c0080965225f0fcefec733c06c50ee"
+  },
+  "scratchWarning": "The executable's 8db scratch and historical plan's 5815 derived directory are distinct; do not substitute.",
+  "toolchain": "Xcode 27.0\nBuild version 27A266a",
+  "launchProgramArguments": [
+    "/usr/bin/python3",
+    "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/notebookkit-native-02/runner.py"
+  ],
+  "dependencies": {
+    "NotebookKitPackageResolvedSHA256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+    "NotebookKitPackageSHA256": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b",
+    "NotesSyncKitPackageResolvedSHA256": "521ee438e82c44c1862f5be51d3b106c0188478dfb7ef235e6843abfb57a1e77",
+    "remotePins": [
+      {
+        "identity": "beautiful-mermaid-swift",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/lukilabs/beautiful-mermaid-swift",
+        "state": {
+          "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+          "version": "1.0.4"
+        }
+      },
+      {
+        "identity": "elk-swift",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/lukilabs/elk-swift",
+        "state": {
+          "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+          "version": "1.0.2"
+        }
+      },
+      {
+        "identity": "swiftmath",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/mgriebling/SwiftMath",
+        "state": {
+          "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+          "version": "1.7.3"
+        }
+      },
+      {
+        "identity": "swiftsoup",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/scinfu/SwiftSoup.git",
+        "state": {
+          "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+          "version": "2.14.4"
+        }
+      }
+    ],
+    "localDependency": "../NotesSyncKit"
+  }
+}

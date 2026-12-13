@@ -1,0 +1,167 @@
+{
+  "schema": "NotebookMacSoakIndependentPhysicalClosure.v1",
+  "atUTC": "2026-12-11T11:59:05.913899+00:00",
+  "provider": {
+    "jobID": "job_bbb781e24f03",
+    "status": "succeeded",
+    "exitCode": 0,
+    "startedAtUTC": "2026-12-11T10:57:46.148567+00:00",
+    "finishedAtUTC": "2026-12-11T11:56:19.635549+00:00",
+    "durationSeconds": 3513.49,
+    "outputTruncated": false,
+    "timeoutSeconds": 3600
+  },
+  "observerID": "soak2h-observer-02",
+  "resultPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-soak-2h-3ffe18bd-02/soak2h-observer-02/RESULT.json",
+  "resultSHA256": "597c3db700d22d01fd5b05878387037916f0d199ec49fbd7b72812f5e6b5601e",
+  "rootExecutionSHA256": "71a311f74b19aa90a0a514dc4cd242a67c3a5f004bf13453fdf76c391cdcac4a",
+  "knownPIDs": [
+    3734,
+    3837,
+    3898,
+    3955,
+    4007,
+    7950,
+    8031,
+    8207,
+    8373,
+    17333,
+    17456,
+    17503,
+    40194,
+    40196,
+    40268,
+    40558,
+    40715,
+    40876,
+    41235,
+    51204,
+    51695,
+    61311,
+    61802,
+    61973,
+    62066,
+    75453,
+    75528,
+    75596,
+    75649,
+    75788,
+    80804,
+    80873,
+    81022,
+    81094,
+    81177,
+    85081,
+    85169,
+    85233,
+    85470,
+    89786,
+    89877,
+    89963,
+    90200,
+    94829,
+    94901,
+    94976,
+    95101
+  ],
+  "knownProcessGroups": [
+    40194
+  ],
+  "observations": [
+    {
+      "atUTC": "2026-12-11T11:59:02.879344+00:00",
+      "knownPIDsChecked": 47,
+      "knownProcessGroupsChecked": [
+        40194
+      ],
+      "matchingKnownScope": [],
+      "allKnownPIDsAbsent": true,
+      "allKnownGroupsEmpty": true,
+      "exactExecutableAbsent": true
+    },
+    {
+      "atUTC": "2026-12-11T11:59:05.033375+00:00",
+      "knownPIDsChecked": 47,
+      "knownProcessGroupsChecked": [
+        40194
+      ],
+      "matchingKnownScope": [],
+      "allKnownPIDsAbsent": true,
+      "allKnownGroupsEmpty": true,
+      "exactExecutableAbsent": true
+    }
+  ],
+  "runtimeLockFree": true,
+  "ownershipState": "PHYSICALLY_CLOSED",
+  "appIdentity": {
+    "pid": 40268,
+    "processStartAbsoluteTicks": 1613478487391,
+    "executable": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-01/fresh-restore-verification/Notebook.app/Contents/MacOS/Notebook",
+    "bundle": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+    "library": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-soak-2h-3ffe18bd/library"
+  },
+  "appTerminatedNormally": true,
+  "source": {
+    "members": 710,
+    "mismatches": [],
+    "manifestSHA256": "b2e476b749f904d50e25bca91324a32c5acb82d58bff59fb4f4a8d2bd69c6b21"
+  },
+  "app": {
+    "members": 134,
+    "actualInventoryMembers": 134,
+    "mismatches": []
+  },
+  "fixture": {
+    "original": {
+      "members": 1043,
+      "expectedMembers": 1043,
+      "mismatches": [],
+      "unexpectedOrMissingEntries": [],
+      "allExpectedSHA256Exact": true,
+      "expectedEditedFiles": []
+    },
+    "isolated": {
+      "members": 1043,
+      "expectedMembers": 1043,
+      "mismatches": [],
+      "unexpectedOrMissingEntries": [],
+      "allExpectedSHA256Exact": true,
+      "expectedEditedFiles": [
+        "acceptance-02/F-LOCAL1000/LOCAL-000001.md",
+        "acceptance-02/F-LOCAL1000/LOCAL-000500.md",
+        "acceptance-02/F-LOCAL1000/LOCAL-001000.md",
+        "acceptance-02/QA-ATTACHMENTS.md"
+      ]
+    }
+  },
+  "sharedOriginalDestinationInodes": [],
+  "notes": {
+    "configurationSHA256": "2780ea037807e0f95404e062d56fa09e8b539d166b8baa0cf565f300d24e2a1f",
+    "identifier": "5f215a58-35aa-476b-b3f3-5e45277adf96",
+    "automatic": false,
+    "effectiveSyncEnabled": false,
+    "hasDestination": false,
+    "hasSource": false,
+    "stateDirectoryExists": false,
+    "direction": "importOnly",
+    "batchSize": 1
+  },
+  "preservationVerified": true,
+  "physicallyClosed": true,
+  "futureObserverBudgetReturned": true,
+  "retainedFilesRemainCharged": true,
+  "retainedCampaignAndLibraryLogicalBytes": 87990641,
+  "retainedCampaignAndLibraryAllocatedBytes": 92921856,
+  "noPermissionOrTCCChange": true,
+  "childEvidenceQualification": "All PIDs actually recorded in owned resource rows plus known wrapper/controller/app were checked twice. Only the recorded controller process group is claimed; transient synchronous helper PIDs or historical process groups not persisted by the original runner are not invented. Exact app executable absence and free original runtime lock are independently observed.",
+  "nativeAcceptance": "NOT_COMPLETE",
+  "observedSeconds": 3428.013663,
+  "verifiedActions": 220,
+  "currentResources": {
+    "freeDiskBytes": 13796573184,
+    "memoryFreePercentage": 54,
+    "hwMemsizeBytes": 17179869184,
+    "estimatedAvailableRAMBytes": 9277129359,
+    "pressure": "1"
+  }
+}

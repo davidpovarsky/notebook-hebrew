@@ -1,0 +1,130 @@
+{
+  "atUTC": "2026-12-11T12:23:52.862514+00:00",
+  "classification": "NATIVE_FILE_URL_UNAVAILABLE_BEFORE_SDK_COMMIT",
+  "actualNative": {
+    "invocations": 1,
+    "exitCode": 1,
+    "elapsedWholeSeconds": 12.91,
+    "ordinaryPermissionResponses": 7,
+    "resultSHA256": "1fc2987f72facb6a883c2a9b990d42fde4a64d90dd73d6f5f2fd10cbfe386180",
+    "stderr": "Error: Pass the exported Markdown files to this action.\n",
+    "outputAbsent": true
+  },
+  "failureChain": [
+    {
+      "timeUTC": "2026-12-11T12:12:23.557051Z",
+      "actionIndex": 161,
+      "action": "Get File of Type com.apple.webarchive",
+      "observed": "Returned one item, error false"
+    },
+    {
+      "timeUTC": "2026-12-11T12:12:23.612717Z",
+      "actionIndex": 163,
+      "action": "Set reserved rich.webarchive name",
+      "observed": "Returned one item, error false"
+    },
+    {
+      "timeUTC": "2026-12-11T12:12:23.614736Z",
+      "actionIndex": 164,
+      "action": "Append to Batch files",
+      "observed": "Returned one item, error false"
+    },
+    {
+      "timeUTC": "2026-12-11T12:12:24.763085Z",
+      "actionIndex": 165,
+      "action": "Inner heartbeatSync",
+      "observed": "Returned one item, error false, proving selected branch entry"
+    },
+    {
+      "timeUTC": "2026-12-11T12:12:25.968893Z",
+      "actionIndex": 168,
+      "action": "Final heartbeatSync",
+      "observed": "Returned one item, error false"
+    },
+    {
+      "timeUTC": "2026-12-11T12:12:27.236492Z",
+      "processID": 81994,
+      "observed": "INFile security-scope path check: realpath and open both failed with ENOENT for the exact nsync-07c3c140044415d7843bdb1a60f414b5c5c2c0b380055bd3aefa2df6f65be352.rich.webarchive in Shortcuts BackgroundShortcutRunner Temporary"
+    },
+    {
+      "timeUTC": "2026-12-11T12:12:27.238150Z",
+      "processID": 81994,
+      "observed": "INFile initWithCoder returned nil while decoding value"
+    },
+    {
+      "timeUTC": "2026-12-11T12:12:27.242100Z",
+      "actionIndex": 169,
+      "observed": "QA app exported(files) guard throws before commitBatchSync"
+    },
+    {
+      "timeUTC": "2026-12-11T12:12:27.252685Z",
+      "observed": "Original workflow failed with WFActionIndex=169"
+    }
+  ],
+  "originalGuard": "AppleNotesSyncBridge.exported requires non-nil [IntentFile] with <=10000 items; no empty-array guard and no converter call before this failure.",
+  "control": {
+    "source": "Previously successful English original175 native run; exact owned PIDs52183/52194",
+    "rawSHA256": "dc9e90d81a6added6e00bfac7e7b4275821b9cecba5e04900422c0b2af6ece4a",
+    "sameWFMultipleValueFallbackWarning": true,
+    "INFileOrENOENTFailureObserved": false,
+    "meaning": "The warning alone does not justify changing the files array schema."
+  },
+  "frozenNativeGraph": "3e38b2ec3103bb6604708d63b6a3f629adf3986d640fa7333e91c6ef5e4de044",
+  "sourcePeerReview": {
+    "agent": "/root/native_quality",
+    "scope": "Original175 indices140-169 only",
+    "result": "No static index2 or reference defect found; all original variable/UUID bindings intact."
+  },
+  "durable": {
+    "physicalSHA256": "b100e03f6f2b3cc309214a72988775eb7210b043344727806b4d3d7012944114",
+    "lockedSHA256": "ef50fee38202df6c16359ecb3608c536b11e8447bb7028aa734b447ae8a4fa42",
+    "sessionSHA256": "3a215e53707865353061631706abb1e9583c6223e0af0cf40ac59925e0bc00e3",
+    "stateSHA256": "52d04e9631ea4263df4f0a3c0649c85bab4cf8c69dd32c6da0bcce7edbbcdc0f",
+    "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+    "leaseEpoch": 11,
+    "batchNumber": 7,
+    "status": "exporting",
+    "claimID": "26851D89-4545-4F3F-8E02-5D2C96444787",
+    "selectedSource": "NBQ edd324e7 02 עברית ותמונה",
+    "selectedRequestIndex": 2,
+    "priorTwoReceiptsPreserved": true,
+    "priorFiveFilesPreserved": true,
+    "newFiles": 0,
+    "newACK": false,
+    "configurationUnchanged": true
+  },
+  "limits": {
+    "temporaryFileNotAvailableAtDecode": true,
+    "whyTemporaryPathWasUnavailable": "Not yet established",
+    "noPermissionOrTCCDenialClaim": true,
+    "noBFTCausalClaim": true,
+    "noCurrentExportBytesRetained": true,
+    "noHEImportOrRenderingAcceptance": true,
+    "noReplayOrReset": true
+  },
+  "proposedSourceOnlyCandidate": "In a new QA workflow copy, materialize actual native WebArchive bytes with existing native Base64 Encode/Decode before unchanged reserved filename/Batch files/commit. Preserve original175 and SDK fences. Action-schema validation and a separately admitted native proof remain necessary; no fix claim.",
+  "readOnlyGuardHistory": {
+    "firstOwnPIDLogRead": "REFUSED_OVERSIZE_LOG; original2MiB cap preserved",
+    "subsequentQueries": "Narrower predicates, original8s/2MiB bounds retained"
+  },
+  "latePeerForecastGap": {
+    "reportedBy": "root",
+    "receivedAtUTC": "2026-12-11T12:12:19Z",
+    "reportedBFTEntryUTC": "2026-12-11T12:07:57Z",
+    "reportedControllerPID": 80715,
+    "reportedOwnRAMGiB": 3,
+    "reportedNewDiskGiB": 1.5,
+    "originalAdmissionIncludedInstead": "UIKit3 resolver PID79063 .75GiB RAM/.5GiB NEW plus ordinary .5/.5",
+    "classification": "LATE_JOINED_FORECAST_GAP",
+    "retrospectiveAdmissionCorrection": false,
+    "causalClaimAboutFailure": false
+  },
+  "rawReceipts": {
+    "HE03-NATIVE-ACTION-LIFECYCLE.json": "5dc4f13b11abc07bcdc36ffbbde7061468c8f8c257bf0e9f70e7e067f8b4318a",
+    "HE03-NATIVE-EXPORT-BOUNDARY.json": "ff2148b9c17ab77002b832876f95a2ccbbc6afd82c0ec564c3c721261efce2c0",
+    "HE03-NATIVE-FILE-PARAMETER.json": "e32558fbe517bf3d2eed60e0bc1dd1a6e91c8cec5dfebf7ac37af25804b391e3",
+    "CONSENT-PROMPT-07.json": "7cf88103217b48b7380a38b986bbf34ac4ddf6dfa5bf737cd33999e516e5dfac",
+    "CONSENT-PROMPT-07.png": "7cffa7a5c606350e7ae1b33bc775333592846db185b31ea332f94a05182c6266",
+    "SOURCE-SCOPE-AFTER.json": "eac0ebd070c5f0a151c53c83bf224a6bc3f20333ed1c35a1fbcf44beccd6f391"
+  }
+}

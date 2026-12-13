@@ -1,0 +1,601 @@
+--- diagnosis01/diagnose_completed_device_links.py
++++ retirement01/retire_exact_completed_device.py
+@@ -1,4 +1,4 @@
+-"""Bounded exact35DB metadata-only diagnosis; no symlink target contents or delete action."""
++"""Original DE7F exact-device retirement, explicitly rebound to completed35DB with current retention."""
+ import os,sys,pathlib,json,subprocess,datetime,time,hashlib,fcntl,signal,re,stat,resource,collections
+ sys.dont_write_bytecode=True
+ IP,PP,AP=map(pathlib.Path,sys.argv[1:4])
+@@ -196,128 +196,76 @@
+   q=pathlib.Path(b);roots.append({"path":b,"entries":snapshot(q) if os.path.lexists(q) else None})
+  assert (old/"result.xcresult").is_dir() and not (old/"result.xcresult").is_symlink()
+  return {"source":source,"products":products,"nativeEvidence":snapshot(old),"pins":pin_check(),"exact":exact,"topRoots":roots,"leaseSHA256":P["finishedLease"]["sha256"]}
+-def diagnose_device_links(root):
+- root=pathlib.Path(root);base=ordinary(root)
+- diagnostic={"schema":"NotebookExactDeviceLinkMetadata.v1","udid":UDID,"root":str(root),"rootBefore":base,
+-  "completeTraversal":False,"targetContentsRead":False,"symlinkTargetsFollowed":False,
+-  "eligibilityClaimed":False,"retirementAuthorized":False,"symlinks":[],"hardlinkAmbiguities":[],
+-  "counts":{"entries":0,"directories":0,"regularFiles":0,"symlinks":0,"specialFiles":0},
+-  "entryLimit":P["diagnosisLimits"]["entries"],"recordLimit":P["diagnosisLimits"]["linkRecords"]}
+- inodes={};regular={};counts=diagnostic["counts"]
+- def fields(s,rel):
+-  return {"path":str(root/rel),"relativePath":str(rel),"device":s.st_dev,"inode":s.st_ino,"uid":s.st_uid,"gid":s.st_gid,
+-   "mode":stat.S_IMODE(s.st_mode),"type":"directory" if stat.S_ISDIR(s.st_mode) else "file" if stat.S_ISREG(s.st_mode) else "symlink" if stat.S_ISLNK(s.st_mode) else "special",
+-   "bytes":s.st_size,"allocatedBytes":s.st_blocks*512,"mtimeNS":s.st_mtime_ns,"nlink":s.st_nlink}
+- def stable(a,b):
+-  return (a.st_dev,a.st_ino,a.st_mode,a.st_uid,a.st_gid,a.st_size,a.st_mtime_ns,a.st_nlink)==(b.st_dev,b.st_ino,b.st_mode,b.st_uid,b.st_gid,b.st_size,b.st_mtime_ns,b.st_nlink)
+- def visit(fd,rel,depth):
+-  require_time();assert depth<=64,"Bounded directory depth: "+str(rel)
+-  before=os.fstat(fd)
+-  assert stat.S_ISDIR(before.st_mode) and before.st_dev==base["device"] and (before.st_uid,before.st_gid)==(501,20),str(rel)
+-  names=sorted(x.name for x in os.scandir(fd));assert len(names)<=P["diagnosisLimits"]["entries"],"Bounded directory members"
+-  for name in names:
+-   require_time();sub=rel/name
+-   counts["entries"]+=1;assert counts["entries"]<=P["diagnosisLimits"]["entries"],"Bounded complete device metadata"
+-   s=os.stat(name,dir_fd=fd,follow_symlinks=False);row=fields(s,sub);key=(s.st_dev,s.st_ino)
+-   assert s.st_dev==base["device"] and (s.st_uid,s.st_gid)==(501,20),"Unexpected no-follow child owner/device: "+str(sub)
+-   inodes[key]=row["allocatedBytes"]
+-   if stat.S_ISDIR(s.st_mode):
+-    counts["directories"]+=1
+-    child=os.open(name,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=fd)
+-    try:
+-     assert stable(s,os.fstat(child)),"Directory identity changed: "+str(sub)
+-     visit(child,sub,depth+1)
+-    finally:os.close(child)
+-   elif stat.S_ISLNK(s.st_mode):
+-    counts["symlinks"]+=1;assert len(diagnostic["symlinks"])<P["diagnosisLimits"]["linkRecords"],"Bounded symlink records"
+-    target=os.readlink(name,dir_fd=fd);assert len(os.fsencode(target))<=4096,"Bounded readlink target"
+-    lexical=pathlib.Path(os.path.normpath(str((root/sub).parent/target)))
+-    absolute=os.path.isabs(target);inside=lexical.is_relative_to(root)
+-    diagnostic["symlinks"].append(dict(row,rawReadlinkTarget=target,lexicalResolvedTarget=str(lexical),
+-      targetIsAbsolute=absolute,lexicalTargetInsideDevice=inside,rejectedByRetirementPredicate=absolute or not inside,
+-      targetFollowed=False,targetContentsRead=False))
+-   elif stat.S_ISREG(s.st_mode):
+-    counts["regularFiles"]+=1
+-    item=regular.setdefault(key,{"device":s.st_dev,"inode":s.st_ino,"observedCount":0,"reportedNlink":s.st_nlink,"metadata":row,"representativePaths":[]})
+-    assert item["reportedNlink"]==s.st_nlink,"Hardlink metadata changed: "+str(sub)
+-    item["observedCount"]+=1
+-    if len(item["representativePaths"])<4:item["representativePaths"].append(str(sub))
+-   else:
+-    counts["specialFiles"]+=1
+-    raise RuntimeError("Unsupported no-follow special metadata at "+str(sub)+" mode="+oct(s.st_mode))
+-   assert stable(s,os.stat(name,dir_fd=fd,follow_symlinks=False)),"No-follow metadata changed: "+str(sub)
+-  assert stable(before,os.fstat(fd)),"Directory changed during metadata traversal: "+str(rel)
+- fd=None
+- try:
+-  fd=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+-  rs=os.fstat(fd);assert (rs.st_dev,rs.st_ino)==(base["device"],base["inode"])
+-  counts["entries"]=1;counts["directories"]=1;inodes[(rs.st_dev,rs.st_ino)]=rs.st_blocks*512
+-  visit(fd,pathlib.Path("."),0)
+-  for item in regular.values():
+-   if item["observedCount"]!=item["reportedNlink"]:
+-    assert len(diagnostic["hardlinkAmbiguities"])<P["diagnosisLimits"]["linkRecords"],"Bounded hardlink ambiguity records"
+-    diagnostic["hardlinkAmbiguities"].append(item)
+-  after=ordinary(root);assert after==base,"Device root metadata changed"
+-  diagnostic.update(completeTraversal=True,rootAfter=after,hardlinkAccountingComplete=True,
+-    allocatedUniqueInodeBytes=sum(inodes.values()),notExclusiveReclaimPrediction=True)
+- except BaseException as exc:
+-  diagnostic.update(diagnosticError=type(exc).__name__+": "+str(exc),hardlinkAccountingComplete=False)
+- finally:
+-  if fd is not None:os.close(fd)
+- diagnostic["rejectedSymlinkCount"]=sum(x["rejectedByRetirementPredicate"] for x in diagnostic["symlinks"])
+- assert len((json.dumps(diagnostic,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode())<=P["diagnosisLimits"]["outputBytes"],"Bounded diagnostic metadata output"
+- return diagnostic
+-result={"schema":"NotebookCompletedDeviceLinkDiagnosis.v1","outcome":"REFUSED","diagnosisCompleted":False,"retirementCompleted":False,
+- "deleteDispatched":False,"deletedDeviceCount":0,"otherDeviceWrites":0,"protectedWrites":0,"futureOperationFitClaimed":False,
+- "owner":"/root/asana_quality_storage","udid":UDID,"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),
+- "nativeResultSHA256":P["passSHA256"],"nativePhysicalSHA256":P["closureSHA256"],"protectedRetentionVerified":False}
+-devicePath=pathlib.Path(P["devicePath"])
++result={"schema":"NotebookCompletedDeviceRetirement.v1","outcome":"REFUSED","retirementCompleted":False,"deleteDispatched":False,"deletedDeviceCount":0,"otherDeviceWrites":0,"protectedWrites":0,"futureOperationFitClaimed":False,"owner":"/root/asana_quality_storage","udid":UDID,"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"nativeResultSHA256":P["passSHA256"],"nativePhysicalSHA256":P["closureSHA256"],"protectedRetentionVerified":False}
++before_state=None;devicePath=pathlib.Path(P["devicePath"])
+ try:
+  assert os.geteuid()==501 and os.getegid()==20 and UDID=="35DB48BE-186C-4889-A87E-44A3B8519E8B"
+  assert hashlib.sha256(AP.read_bytes()).hexdigest()==sys.argv[4]
+  assert hashlib.sha256(PP.read_bytes()).hexdigest()==A["planSHA256"]
+- assert A["authorizedByRoot"] is True and A["authorizeRetirement"] is False and A["authorizeExactCompletedDeviceDiagnosis"] is True
++ assert A["authorizedByRoot"] is True and A["authorizeRetirement"] is True and A["authorizeExactCompletedDevice"] is True
++ assert A["rootConfirmsNoLaterDeviceConsumer"] is True and A["currentConsumerEvidence"]
+  assert A["rootConfirmsNoCurrent0721Writer"] is True and A["currentPeerEvidence"]
+  assert str(devicePath)=="/Users/m1/Library/Developer/CoreSimulator/Devices/"+UDID
++ assert P["deviceLogPath"]=="/Users/m1/Library/Logs/CoreSimulator/"+UDID
+  assert not os.path.lexists(E);ordinary(E.parent);E.mkdir(mode=0o700)
+- write("WORKER-ENTRY.json",{"at":now(),"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"udid":UDID,"noCommandsDispatchedYet":True,"readOnly":True})
++ write("WORKER-ENTRY.json",{"at":now(),"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"udid":UDID,"noCommandsDispatchedYet":True})
+  assert successful("bootstrap",["/bin/launchctl","managername"],5).strip()=="Aqua"
+  acquire_locks()
+- prior=P["priorRetirement"]
+- assert file(pathlib.Path(prior["resultPath"]))["sha256"]==prior["resultSHA256"]
+- previous=json.loads(pathlib.Path(prior["resultPath"]).read_bytes())
+- assert previous["outcome"]=="REFUSED" and previous["deleteDispatched"] is False and previous["deletedDeviceCount"]==0
+- assert previous["error"]=="AssertionError: External link/unknown alias"
+- assert file(pathlib.Path(prior["physicalPath"]))["sha256"]==prior["physicalSHA256"]
+- priorfull=json.loads(pathlib.Path(prior["physicalPath"]).read_bytes())
+- assert priorfull["physicalClosureConfirmed"] is True and priorfull["unknownWorkerCommandInventory"] is False
+- assert priorfull["finishedLeaseSHA256"]==P["finishedLease"]["sha256"]
+  physical=json.loads((old/"PHYSICAL-CLOSURE.json").read_bytes())
+  assert file(old/"RESULT.json")["sha256"]==P["passSHA256"] and json.loads((old/"RESULT.json").read_bytes())["outcome"]=="PASS"
+  assert file(old/"PHYSICAL-CLOSURE.json")["sha256"]==P["closureSHA256"] and physical["physicalClosureConfirmed"] is True
+  owner=json.loads((old/"DEVICE-OWNERSHIP.json").read_bytes());assert owner["owner"]==P["owner"] and owner["udid"]==UDID
++ created=json.loads((old/"DEVICE-CREATE-DISPATCH.json").read_bytes())
++ assert created["name"]==owner["name"] and created["runtime"]==owner["runtime"] and created["deviceType"]==owner["deviceType"]
++ shutdown=json.loads((old/"DEVICE-SHUTDOWN.json").read_bytes());assert shutdown["udid"]==UDID and shutdown["exitCode"]==0
+  assert file(pathlib.Path(P["finishedLease"]["path"]))["sha256"]==P["finishedLease"]["sha256"]
+- lease=json.loads(pathlib.Path(P["finishedLease"]["path"]).read_bytes());assert lease["state"]=="finished" and lease["exit_code"]==0
+  I=dict(I,entryOuterPGID=json.loads((PP.parent/"ENTRY.json").read_bytes())["outerPGID"])
+  before=resources("entry")
+  needDisk=P["newDiskForecastBytes"]+A["peerAdditionalBudgetBytes"]+P["operatingMarginBytes"]
+  needRAM=P["ownRAMForecastBytes"]+A["peerAdditionalRAMBytes"]+P["operatingRAMBytes"]
+  assert before["pressure"] in (1,2) and before["availableDiskBytes"]>=needDisk and before["estimatedAvailableRAMBytes"]>=needRAM
+- first=identity(inventory("before-devices"),physical);ordinary(devicePath);use=no_current_use(devicePath,"before")
+- metadata=diagnose_device_links(devicePath);metadata_sha=write("DEVICE-LINK-METADATA.json",metadata)
+- result.update(metadataSHA256=metadata_sha,metadataPath=str(E/"DEVICE-LINK-METADATA.json"),metadataRecorded=True,
+-   completeTraversal=metadata["completeTraversal"],rejectedSymlinkCount=metadata["rejectedSymlinkCount"],
+-   hardlinkAmbiguityCount=len(metadata["hardlinkAmbiguities"]))
+- assert metadata["completeTraversal"] is True,"Metadata walk incomplete; exact bounded diagnostic retained"
+- last=identity(inventory("after-devices"),physical);no_current_use(devicePath,"after")
+- assert first==last,"Exact device metadata changed during read"
+- for label,item in P["immutableReceipts"].items():assert file(pathlib.Path(item["path"]))["sha256"]==item["sha256"],label
++ device=identity(inventory("before-devices"),physical);ordinary(devicePath);use=no_current_use(devicePath,"before")
++ before_state=retained();before_sha=write("PRESERVATION-BEFORE.json",before_state)
++ device_manifest=snapshot(devicePath,hash_files=False,device=True);plist=devicePath/"device.plist";plist_before=file(plist)
++ protected=set()
++ for family in (before_state["source"],before_state["nativeEvidence"],before_state["exact"]):protected.update((x["device"],x["inode"]) for x in family if x["type"]=="file")
++ for product in before_state["products"]:protected.update((x["device"],x["inode"]) for x in product["entries"] if x["type"]=="file")
++ assert not any((x["device"],x["inode"]) in protected for x in device_manifest if x["type"]=="file"),"Device aliases protected evidence/Products/source"
++ manifest_sha=write("DEVICE-METADATA-BEFORE.json",device_manifest);unique={}
++ for x in device_manifest:unique[(x["device"],x["inode"])]=x
++ allocation={"entries":len(device_manifest),"regularFiles":sum(x["type"]=="file" for x in device_manifest),"directories":sum(x["type"]=="directory" for x in device_manifest),"symlinks":sum(x["type"]=="symlink" for x in device_manifest),"logicalRegularBytes":sum(x["bytes"] for x in device_manifest if x["type"]=="file"),"allocatedUniqueInodeBytes":sum(x["allocatedBytes"] for x in unique.values()),"notExclusiveReclaimPrediction":True,"manifestSHA256":manifest_sha}
++ logroot=pathlib.Path(P["deviceLogPath"]);logcopy=E/"retained-device-logs";logs=None
++ assert os.path.lexists(logroot),"Previously observed exact device log root is absent; no deletion"
++ if os.path.lexists(logroot):
++  no_handles_path(logroot,"before-log-handles")
++  logs=snapshot(logroot);assert sum(x["allocatedBytes"] for x in logs)<=P["deviceLogCopyMaximumBytes"]
++  assert sum(x["bytes"] for x in logs if x["type"]=="file")<=P["deviceLogCopyMaximumBytes"]
++  assert not os.path.lexists(logcopy)
++  successful("retain-device-logs",["/usr/bin/ditto","--rsrc","--extattr","--acl",str(logroot),str(logcopy)],15)
++  assert semantic(snapshot(logcopy))==semantic(logs),"Retained exact per-device log copy mismatch"
++  assert snapshot(logroot)==logs,"Per-device logs changed during retention"
++  write("DEVICE-LOG-RETENTION.json",{"source":str(logroot),"retainedCopy":str(logcopy),"entries":logs,"copyBytesModesMtimeExact":True,"payloadMirroredToGCP":False})
++ last=identity(inventory("pre-delete-devices"),physical);no_current_use(devicePath,"pre-delete")
++ assert file(plist)==plist_before
++ if logs is not None:
++  no_handles_path(logroot,"pre-delete-log-handles")
++  assert snapshot(logroot)==logs
++ assert retained()==before_state,"Protected source/Products/raw changed before deletion"
++ current=resources("pre-delete")
++ assert current["pressure"] in (1,2) and current["availableDiskBytes"]>=needDisk and current["estimatedAvailableRAMBytes"]>=needRAM
++ require_time(15)
++ write("PREFLIGHT.json",{"at":now(),"device":last,"allocation":allocation,"devicePlist":plist_before,"protectionSHA256":before_sha,"currentUse":use,"resources":current,"requiredDiskBytes":needDisk,"requiredRAMBytes":needRAM,"allOriginalLocksHeld":P["lockPaths"],"nativePASS":P["passSHA256"],"nativeFULL":P["closureSHA256"],"rootConsumerEvidence":A["currentConsumerEvidence"]})
++ write("DELETE-INTENT.json",{"at":now(),"udid":UDID,"command":["/usr/bin/xcrun","simctl","delete",UDID],"singleInvocation":True,"authority":A["rootAdmissionReference"],"noAutomaticRetry":True,"measuredDeviceAllocation":allocation})
++ result["deleteDispatched"]=True
++ deleted=run("delete-exact-device",["/usr/bin/xcrun","simctl","delete",UDID],45)
++ after_devices=inventory("after-devices")
++ assert deleted["exitCode"]==0 and not after_devices and not os.path.lexists(devicePath),"Delete requires reconciliation; no retry"
++ after_state=retained();assert after_state==before_state;after_sha=write("PRESERVATION-AFTER.json",after_state)
++ if logs is not None:assert semantic(snapshot(logcopy))==semantic(logs),"Unique retained device logs changed"
+  after=resources("after")
+- result.update(outcome="DIAGNOSED",diagnosisCompleted=True,before=before,after=after,deviceUnchanged=True,
+-  targetContentsRead=False,symlinkTargetsFollowed=False,eligibilityClaimed=False,priorRefusalPreserved=True,
+-  originalNativeReceiptHashesPreserved=True,finishedLeaseSHA256=P["finishedLease"]["sha256"],fullSourceProductsRehashClaimed=False)
++ result.update(outcome="EXACT_COMPLETED_DEVICE_RETIRED",retirementCompleted=True,deletedDeviceCount=1,deleteExitCode=0,deviceAbsent=True,deviceDirectoryAbsent=True,measuredDeviceAllocation=allocation,before=current,after=after,observedSharedVolumeDeltaBytes=after["availableDiskBytes"]-current["availableDiskBytes"],exclusiveReclaimedBytesClaimed=False,protectedRetentionVerified=True,preservationBeforeSHA256=before_sha,preservationAfterSHA256=after_sha,sourceFilesExact=710,productEntryCounts=[260,260],currentPinsExact=4,nativeEvidenceEntriesRetained=len(before_state["nativeEvidence"]),uniqueDeviceLogsRetained=logs is not None,uniqueDeviceLogCopy=str(logcopy) if logs is not None else None,finishedLeaseSHA256=P["finishedLease"]["sha256"])
+ except BaseException as exc:
+- result.update(outcome="REFUSED",error=type(exc).__name__+": "+str(exc))
++ result.update(outcome="HANDOFF_REQUIRED" if result["deleteDispatched"] else "REFUSED",error=type(exc).__name__+": "+str(exc))
+ finally:
+  for fd in locks:
+   try:fcntl.flock(fd,fcntl.LOCK_UN)
+@@ -325,4 +273,4 @@
+  result.update(at=now(),elapsedSeconds=time.monotonic()-started,children=[{k:v for k,v in x.items() if k not in ("stdout","stderr")} for x in commands],wholeDeadlineUTC=A["absoluteDeadlineUTC"],requiresExternalPhysicalClosure=True)
+  if E.is_dir():write("RESULT.json",result,terminal=True)
+  print(json.dumps(result,ensure_ascii=False,sort_keys=True),flush=True)
+-sys.exit(0 if result["diagnosisCompleted"] else 1)
++sys.exit(0 if result["retirementCompleted"] else 1)
+--- diagnosis01/ENTRY-ENVELOPE.prepared.py
++++ retirement01/ENTRY-ENVELOPE.prepared.py
+@@ -1,4 +1,4 @@
+-"""Exact device metadata-only entry; unchanged finite identity/resource/namespace/launcher gates."""
++"""Exact completed-device entry; same finite identity/resource/namespace/launcher gates."""
+ import os,sys,json,hashlib,datetime as dt,time,socket,subprocess,types,pathlib,shutil,stat,base64
+ sys.dont_write_bytecode=True
+ BOUND=json.loads("__BOUND_INPUTS_JSON__")
+@@ -8,8 +8,8 @@
+ sha=lambda b:hashlib.sha256(b).hexdigest()
+ assert os.getuid()==0 and socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ assert AUTH["rootAllocationConfirmed"] is True and AUTH["rootAdmissionReference"]
+-assert AUTH["authorizedByRoot"] is True and AUTH["authorizeExactCompletedDeviceDiagnosis"] is True
+-assert AUTH["authorizeRetirement"] is False and AUTH["authorizeArchive"] is False
++assert AUTH["authorizedByRoot"] is True and AUTH["authorizeExactCompletedDevice"] is True
++assert AUTH["authorizeRetirement"] is True and AUTH["authorizeArchive"] is False
+ assert AUTH["rootConfirmsNoCurrent0721Writer"] is True and AUTH["rootConfirmsNoLaterDeviceConsumer"] is True and AUTH["currentConsumerEvidence"]
+ assert AUTH["owner"]=="/root/asana_quality_storage" and AUTH["currentPeerEvidence"]
+ assert START<=dt.datetime.fromisoformat(AUTH["startByUTC"])
+@@ -19,7 +19,7 @@
+  assert sha(b)==BOUND["files"][n]["sha256"] and len(b)==BOUND["files"][n]["bytes"]
+ P=json.loads(FILES["PLAN.prepared.json"])
+ assert sha(FILES["PLAN.prepared.json"])==AUTH["planSHA256"]
+-assert set(FILES)=={"PLAN.prepared.json","diagnose_completed_device_links.py","INPUTS.json","finite_observer.py","small_phase_launcher.py"}
++assert set(FILES)=={"PLAN.prepared.json","retire_exact_completed_device.py","INPUTS.json","finite_observer.py","small_phase_launcher.py"}
+ assert P["controllerSHA256"]==P["helperSHA256"]==sha(FILES[P["controllerFile"]])
+ assert sha(FILES["INPUTS.json"])==P["inputsSHA256"] and len(FILES["INPUTS.json"])==P["inputsBytes"]
+ assert sum(map(len,FILES.values()))==BOUND["totalBytes"]<P["newDiskForecastBytes"]
+@@ -27,9 +27,9 @@
+ assert P["launcherSHA256"]==sha(FILES["small_phase_launcher.py"])
+ assert P["sourceSHA"]==AUTH["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+ assert P["hostname"]==socket.gethostname() and P["wallSeconds"]==120 and P["closureReserveSeconds"]==30
+-ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-native35db-device-link-diagnosis-01"
++ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-native35db-device-retirement-01"
+ assert ROOT.is_dir() and not ROOT.is_symlink() and ROOT.stat().st_uid==501
+-assert not os.path.lexists(BASE),"exact-device diagnostic control namespace must be absent"
++assert not os.path.lexists(BASE),"completed-device control namespace must be absent"
+ s=ROOT.parent.lstat();assert stat.S_ISDIR(s.st_mode) and s.st_uid==501 and not ROOT.parent.is_symlink()
+ for p in ROOT.parent.parents:assert not p.is_symlink(),str(p)
+ H=types.ModuleType("original_finite_observer");exec(compile(FILES["finite_observer.py"],"finite_observer.py","exec"),H.__dict__)
+@@ -102,5 +102,5 @@
+  p=BASE/n
+  with p.open("x") as f:f.write(json.dumps(value,indent=2)+"\n")
+  os.chown(p,501,20);os.chmod(p,0o644)
+-print(json.dumps({"state":"ENTERED_COMPLETED_DEVICE_LINK_DIAGNOSIS","root":str(ROOT),"entry":FACT,"controllerSHA256":P["controllerSHA256"],"planSHA256":AD["planSHA256"]}),flush=True)
++print(json.dumps({"state":"ENTERED_COMPLETED_DEVICE_RETIREMENT","root":str(ROOT),"entry":FACT,"controllerSHA256":P["controllerSHA256"],"planSHA256":AD["planSHA256"]}),flush=True)
+ os.execv("/usr/bin/python3",["/usr/bin/python3",str(BASE/"small_phase_launcher.py"),str(BASE/"PLAN.prepared.json"),str(BASE/"ADMISSION.actual.json")])
+--- diagnosis01/PHYSICAL.prepared.py
++++ retirement01/PHYSICAL.prepared.py
+@@ -1,4 +1,4 @@
+-"""Original finite two-observation/three-lock closure, with exact device metadata-only binding.
++"""Original finite two-observation/three-lock closure, with exact completed-device binding.
+ Durable START records are recovered even without a terminal worker result; unknown remains HANDOFF.
+ """
+ from pathlib import Path
+@@ -6,7 +6,7 @@
+ sys.dont_write_bytecode=True
+ ACTUAL=json.loads("__ACTUAL_RESULT_AND_LAUNCHER_JSON__")
+ ROOT=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03")
+-C=ROOT/"control-native35db-device-link-diagnosis-01";E=ROOT/"evidence/native35db-device-link-diagnosis-01"
++C=ROOT/"control-native35db-device-retirement-01";E=ROOT/"evidence/native35db-device-retirement-01"
+ sha=lambda b:hashlib.sha256(b).hexdigest()
+ assert os.getuid()==0 and socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ def raw_file(p,cap=4*1024**2):
+@@ -24,7 +24,7 @@
+  z=p.lstat();assert (z.st_dev,z.st_ino,z.st_size,z.st_mtime_ns)==(a.st_dev,a.st_ino,a.st_size,a.st_mtime_ns)
+  return b"".join(chunks)
+ A=json.loads(raw_file(C/"ADMISSION.actual.json"));ENTRY=json.loads(raw_file(C/"ENTRY.json"));pb=raw_file(C/"PLAN.prepared.json");P=json.loads(pb)
+-assert sha(pb)==A["planSHA256"] and A["authorizeExactCompletedDeviceDiagnosis"] is True and A["authorizeRetirement"] is False
++assert sha(pb)==A["planSHA256"] and A["authorizeExactCompletedDevice"] is True
+ assert P["udid"]=="35DB48BE-186C-4889-A87E-44A3B8519E8B"
+ assert P["physicalSHA256"]==ACTUAL["physicalTemplateSHA256"]
+ assert sha(raw_file(C/"finite_observer.py"))=="6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+@@ -50,10 +50,9 @@
+  j=json.loads(raw_file(path,65536));assert isinstance(j["argv"],list) and all(isinstance(x,str) for x in j["argv"])
+  records.append(j)
+ if R is not None:
+- assert R["schema"]=="NotebookCompletedDeviceLinkDiagnosis.v1" and R["udid"]==P["udid"] and R["owner"]==P["owner"]
++ assert R["schema"]=="NotebookCompletedDeviceRetirement.v1" and R["udid"]==P["udid"] and R["owner"]==P["owner"]
+  assert R["otherDeviceWrites"]==R["protectedWrites"]==0 and R["futureOperationFitClaimed"] is False
+- assert R["outcome"] in ("REFUSED","DIAGNOSED")
+- assert R["retirementCompleted"] is False and R["deleteDispatched"] is False and R["deletedDeviceCount"]==0
++ assert R["outcome"] in ("REFUSED","HANDOFF_REQUIRED","EXACT_COMPLETED_DEVICE_RETIRED")
+  assert R["nativeResultSHA256"]==P["passSHA256"] and R["nativePhysicalSHA256"]==P["closureSHA256"]
+  known.add(R["controllerPID"]);groups.add(R["controllerPGID"]);records+=R["children"]
+  if w is not None:assert (R["controllerPID"],R["controllerPGID"])==(w["controllerPID"],w["controllerPGID"])
+@@ -62,24 +61,20 @@
+ for x in records:
+  assert type(x["pid"]) is int and x["pid"]>1 and type(x["pgid"]) is int and x["pgid"]>1
+  known.add(x["pid"]);groups.add(x["pgid"])
+-metadata=None;metadata_raw=None;metadata_custody=False;metadata_error=None
+-DIAGNOSED=False
+-if R is not None and R.get("metadataRecorded"):
+- try:
+-  assert R["metadataPath"]==str(E/"DEVICE-LINK-METADATA.json")
+-  candidate=raw_file(E/"DEVICE-LINK-METADATA.json",P["diagnosisLimits"]["outputBytes"])
+-  assert sha(candidate)==R["metadataSHA256"]
+-  value=json.loads(candidate)
+-  assert value["udid"]==P["udid"] and value["targetContentsRead"] is False and value["symlinkTargetsFollowed"] is False
+-  metadata=value;metadata_raw=candidate;metadata_custody=True
+- except BaseException as exc:
+-  metadata_error=type(exc).__name__+": "+str(exc)
+-if R is not None and R["diagnosisCompleted"] is True:
+- assert R["outcome"]=="DIAGNOSED" and R["completeTraversal"] is True
+- assert R["deviceUnchanged"] is True and R["eligibilityClaimed"] is False
++SUCCESS=R is not None and R["retirementCompleted"] is True
++if SUCCESS:
++ assert R["outcome"]=="EXACT_COMPLETED_DEVICE_RETIRED" and R["deleteDispatched"] is True and R["deletedDeviceCount"]==1 and R["deleteExitCode"]==0
++ assert R["deviceAbsent"] is True and R["deviceDirectoryAbsent"] is True and R["protectedRetentionVerified"] is True
++ assert R["sourceFilesExact"]==710 and R["productEntryCounts"]==[260,260] and R["currentPinsExact"]==4
++ assert R["preservationBeforeSHA256"]==R["preservationAfterSHA256"]
++ assert sha(raw_file(E/"PRESERVATION-BEFORE.json",16*1024**2))==R["preservationBeforeSHA256"]
++ assert sha(raw_file(E/"PRESERVATION-AFTER.json",16*1024**2))==R["preservationAfterSHA256"]
++ assert R["uniqueDeviceLogsRetained"] is True and R["uniqueDeviceLogCopy"]==str(E/"retained-device-logs")
++ assert (E/"retained-device-logs").is_dir() and not (E/"retained-device-logs").is_symlink()
+  assert R["finishedLeaseSHA256"]==P["finishedLease"]["sha256"]
+- DIAGNOSED=metadata_custody and metadata["completeTraversal"] is True
+- if not DIAGNOSED and metadata_error is None:metadata_error="Worker diagnosis reported complete, but exact complete metadata custody is unavailable"
++elif R is not None:
++ assert R["retirementCompleted"] is False
++ if R["outcome"]=="REFUSED":assert R["deleteDispatched"] is False and R["deletedDeviceCount"]==0
+ lease=Path(P["finishedLease"]["path"]);lease_raw=raw_file(lease)
+ assert sha(lease_raw)==P["finishedLease"]["sha256"]=="f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8"
+ lj=json.loads(lease_raw);assert lj["state"]=="finished" and lj["exit_code"]==0 and lj["job_key"]=="0721da7b4bbcb2bb428dd750"
+@@ -97,7 +92,7 @@
+  for d in devices:
+   if d["udid"]==P["udid"]:observed.append(dict(d,runtime=runtime))
+ assert len(observed)<=1
+-if DIAGNOSED:assert len(observed)==1 and observed[0]["state"]=="Shutdown" and os.path.isdir(P["devicePath"])
++if SUCCESS:assert not observed and not os.path.lexists(P["devicePath"])
+ samples=[]
+ for i in range(2):
+  rows=subprocess.run(["/bin/ps","-axo","pid=,ppid=,pgid=,comm="],capture_output=True,text=True,timeout=H.bounded_timeout(deadline,3),check=True).stdout.splitlines()
+@@ -122,9 +117,9 @@
+ if result_raw is not None and (E/"RESULT.json").is_file():assert raw_file(E/"RESULT.json")==result_raw
+ complete=not unknown and all(not x["matches"] for x in samples) and ACTUAL["providerNaturalTerminal"] is True and time.monotonic()<=deadline
+ s=os.statvfs("/System/Volumes/Data")
+-F={"schema":"NotebookExactDeviceLinkDiagnosisPhysical.v1","at":H.now(),"owner":P["owner"],"udid":P["udid"],"outcome":R["outcome"] if R is not None else "HANDOFF_REQUIRED_MISSING_WORKER_RESULT","physicalClosureConfirmed":complete,"unknownWorkerCommandInventory":unknown,"resultOrigin":result_origin,"resultSHA256":sha(result_raw) if result_raw else None,"retirementCompleted":False,"diagnosisCompleted":DIAGNOSED and complete,"diagnosisMetadataCustodyVerified":metadata_custody,"diagnosisMetadataSHA256":sha(metadata_raw) if metadata_raw is not None else None,"diagnosisMetadataExpectedSHA256":R.get("metadataSHA256") if R else None,"metadataCustodyError":metadata_error,"deletedDeviceCountFromWorker":R.get("deletedDeviceCount") if R else None,"protectedRetentionVerifiedFromWorker":R.get("protectedRetentionVerified",False) if R else False,"externalFullProductRehashClaimed":False,"nativeReceiptRetention":receipt_rows,"recordedPIDs":sorted(known),"recordedPGIDs":sorted(groups),"durableStartRecordCount":len(starts),"samples":samples,"finishedLeaseSHA256":P["finishedLease"]["sha256"],"ownedDeviceObserved":observed,"deviceAbsentObserved":not observed,"deviceDirectoryAbsentObserved":not os.path.lexists(P["devicePath"]),"deviceProbe":{"pid":probe.pid,"pgid":probe.pid,"exitCode":0,"stdoutBytes":len(out),"stdoutSHA256":sha(out)},"wholeDeadlineUTC":A["absoluteDeadlineUTC"],"withinOriginalWholeDeadline":time.monotonic()<=original,"elapsedSeconds":time.monotonic()-started,"freeBytes":s.f_bavail*s.f_frsize,"noAutomaticRetry":True,"noAutomaticSuccessor":True,"futureOperationFitClaimed":False,"budgetReturned":{"RAMBytes":P["ownRAMForecastBytes"],"futureNEWBytes":P["newDiskForecastBytes"]} if complete else None,"entryTransportNaturalTerminal":ACTUAL["providerNaturalTerminal"],"entryTransportFinishedAt":ACTUAL.get("providerFinishedAt"),"physicalObserverPID":os.getpid(),"physicalObserverPGID":os.getpgrp(),"physicalObserverProviderTerminalStillRequired":True}
++F={"schema":"NotebookExactCompletedDevicePhysical.v1","at":H.now(),"owner":P["owner"],"udid":P["udid"],"outcome":R["outcome"] if R is not None else "HANDOFF_REQUIRED_MISSING_WORKER_RESULT","physicalClosureConfirmed":complete,"unknownWorkerCommandInventory":unknown,"resultOrigin":result_origin,"resultSHA256":sha(result_raw) if result_raw else None,"retirementCompleted":SUCCESS and complete,"deletedDeviceCountFromWorker":R.get("deletedDeviceCount") if R else None,"protectedRetentionVerifiedFromWorker":R.get("protectedRetentionVerified",False) if R else False,"externalFullProductRehashClaimed":False,"nativeReceiptRetention":receipt_rows,"recordedPIDs":sorted(known),"recordedPGIDs":sorted(groups),"durableStartRecordCount":len(starts),"samples":samples,"finishedLeaseSHA256":P["finishedLease"]["sha256"],"ownedDeviceObserved":observed,"deviceAbsentObserved":not observed,"deviceDirectoryAbsentObserved":not os.path.lexists(P["devicePath"]),"deviceProbe":{"pid":probe.pid,"pgid":probe.pid,"exitCode":0,"stdoutBytes":len(out),"stdoutSHA256":sha(out)},"wholeDeadlineUTC":A["absoluteDeadlineUTC"],"withinOriginalWholeDeadline":time.monotonic()<=original,"elapsedSeconds":time.monotonic()-started,"freeBytes":s.f_bavail*s.f_frsize,"noAutomaticRetry":True,"noAutomaticSuccessor":True,"futureOperationFitClaimed":False,"budgetReturned":{"RAMBytes":P["ownRAMForecastBytes"],"futureNEWBytes":P["newDiskForecastBytes"]} if complete else None,"entryTransportNaturalTerminal":ACTUAL["providerNaturalTerminal"],"entryTransportFinishedAt":ACTUAL.get("providerFinishedAt"),"physicalObserverPID":os.getpid(),"physicalObserverPGID":os.getpgrp(),"physicalObserverProviderTerminalStillRequired":True}
+ raw=(json.dumps(F,ensure_ascii=False,indent=2,sort_keys=True)+"\n").encode();path=C/"PHYSICAL-CLOSURE.json"
+ with path.open("xb") as f:f.write(raw);f.flush();os.fsync(f.fileno())
+ os.chown(path,501,20);os.chmod(path,0o644)
+-print(json.dumps({"physicalSHA256":sha(raw),"physicalPath":str(path),"physical":F,"workerResultRaw":result_raw.decode() if result_raw is not None else None,"diagnosticMetadataRaw":metadata_raw.decode() if metadata_raw is not None else None,"diagnosticMetadataSHA256":sha(metadata_raw) if metadata_raw is not None else None},ensure_ascii=False,sort_keys=True),flush=True)
++print(json.dumps({"physicalSHA256":sha(raw),"physicalPath":str(path),"physical":F,"workerResultRaw":result_raw.decode() if result_raw is not None else None},ensure_ascii=False,sort_keys=True),flush=True)
+ sys.exit(0 if complete else 1)
+--- diagnosis01/RUN-DEVICE-LINK-DIAGNOSIS.prepared.py
++++ retirement01/RUN-COMPLETED-DEVICE.prepared.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python3
+ """Persisted single-host sequencing of reviewed ENTRY -> natural SSH terminal -> independent PHYSICAL.
+-One exact owned-device metadata diagnosis; no mutation, retry, or successor. Original120s with90/30 and16MiB GCP caps.
++One completed owned UUID only; no second worker, retry, or successor. Original120s with90/30 and16MiB GCP caps.
+ """
+ import base64,datetime as dt,hashlib,json,os,resource,shlex,signal,stat,subprocess,sys,time
+ from pathlib import Path
+@@ -11,16 +11,12 @@
+ sha=lambda b:hashlib.sha256(b).hexdigest()
+ assert sha(raw_ad)==sys.argv[2]
+ A=json.loads(raw_ad);P=json.loads((Q/"PLAN.prepared.json").read_bytes())
+-assert A["authorizedByRoot"] is True and A["authorizeRetirement"] is False
+-assert A["authorizeExactCompletedDeviceDiagnosis"] is True and A["rootAdmissionReference"]
++assert A["authorizedByRoot"] is True and A["authorizeRetirement"] is True
++assert A["authorizeExactCompletedDevice"] is True and A["rootAdmissionReference"]
+ assert A["owner"]==P["owner"]=="/root/asana_quality_storage"
+ assert sha((Q/"PLAN.prepared.json").read_bytes())==A["planSHA256"]
+ assert sha((Q/"ENTRY-ENVELOPE.prepared.py").read_bytes())==P["entrySHA256"]
+ assert sha((Q/"PHYSICAL.prepared.py").read_bytes())==P["physicalSHA256"]
+-prior=Path(P["priorRetirement"]["providerGCPPath"]);prior_raw=prior.read_bytes()
+-assert sha(prior_raw)==P["priorRetirement"]["providerSHA256"]
+-prior_job=json.loads(prior_raw)["job"]
+-assert prior_job["id"]=="job_ba0e2695d3b2" and prior_job["status"]=="succeeded" and prior_job["exit_code"]==0 and not prior_job["output_truncated"]
+ now=lambda:dt.datetime.now(dt.timezone.utc)
+ start=time.monotonic();start_utc=now()
+ assert start_utc<dt.datetime.fromisoformat(A["startByUTC"])
+@@ -29,7 +25,7 @@
+ end=start+remaining
+ ev=Path(sys.argv[3])
+ allowed=Path("/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd")
+-assert ev.parent==allowed and ev.name.startswith("stable-release-1102-native35db-link-diagnosis-")
++assert ev.parent==allowed and ev.name.startswith("stable-release-1102-native35db-retirement-")
+ assert not os.path.lexists(ev)
+ assert type(A["gcpPeerAdditionalBudgetBytes"]) is int and A["gcpPeerAdditionalBudgetBytes"]>=16*1024**2
+ v=os.statvfs(str(allowed));assert v.f_bavail*v.f_frsize>=96*1024**2+16*1024**2+A["gcpPeerAdditionalBudgetBytes"]
+@@ -86,8 +82,8 @@
+  b=outpath.read_bytes();e=errpath.read_bytes()
+  assert len(b)<=2*1024**2 and len(e)<=65536
+  return row,b,e
+-R={"schema":"NotebookExactDeviceLinkDiagnosisPersistedDispatch.v1","startedUTC":start_utc.isoformat(),
+-   "outcome":"HANDOFF_REQUIRED","retirementCompleted":False,"diagnosisCompleted":False,"physicalClosureConfirmed":False,
++R={"schema":"NotebookExactCompletedDevicePersistedDispatch.v1","startedUTC":start_utc.isoformat(),
++   "outcome":"HANDOFF_REQUIRED","retirementCompleted":False,"physicalClosureConfirmed":False,
+    "originalWholeSeconds":120,"activeSeconds":90,"closureSeconds":30,
+    "noAutomaticRetry":True,"noAutomaticSuccessor":True,"outerProviderNaturalTerminalStillRequired":True,
+    "MacEntryObserved":False,"workerResultKnown":False}
+@@ -119,9 +115,9 @@
+    value=json.loads(line)
+    if isinstance(value,dict):decoded.append(value)
+   except (ValueError,UnicodeDecodeError):pass
+- facts=[x for x in decoded if x.get("state")=="ENTERED_COMPLETED_DEVICE_LINK_DIAGNOSIS"]
++ facts=[x for x in decoded if x.get("state")=="ENTERED_COMPLETED_DEVICE_RETIREMENT"]
+  launches=[x for x in decoded if "launcherPID" in x and "childPID" in x]
+- results=[x for x in decoded if x.get("schema")=="NotebookCompletedDeviceLinkDiagnosis.v1"]
++ results=[x for x in decoded if x.get("schema")=="NotebookCompletedDeviceRetirement.v1"]
+  terminals=[x for x in decoded if "outerDeadlineExceeded" in x]
+  assert len(facts)<=1 and len(launches)<=1 and len(results)<=1 and len(terminals)<=1
+  fact=facts[0] if facts else None;launch=launches[0] if launches else None;result=results[0] if results else None
+@@ -166,23 +162,10 @@
+    result_ref=persist("RESULT.mac-raw.json",recovered,terminal=True)
+    R.update(workerResultKnown=True,resultSHA256=result_ref["sha256"],workerOutcome=result["outcome"])
+   else:assert recovered==result_raw
+- diagnostic_mirrored=False
+- try:
+-  if physical_result.get("diagnosticMetadataRaw") is not None:
+-   diagnostic_raw=physical_result["diagnosticMetadataRaw"].encode()
+-   assert len(diagnostic_raw)<=P["diagnosisLimits"]["outputBytes"]
+-   assert sha(diagnostic_raw)==physical_result["diagnosticMetadataSHA256"]==F["diagnosisMetadataSHA256"]==F["diagnosisMetadataExpectedSHA256"]
+-   diagnostic_ref=persist("DEVICE-LINK-METADATA.mac-raw.json",diagnostic_raw,terminal=True)
+-   R["diagnosticMetadata"]=diagnostic_ref
+-   diagnostic_mirrored=True
+-  elif F["diagnosisCompleted"]:raise RuntimeError("Complete diagnosis requires exact metadata custody")
+- except BaseException as exc:
+-  R["diagnosisMetadataCustodyError"]={"type":type(exc).__name__,"message":str(exc)}
+- R["diagnosticMetadataMirrored"]=diagnostic_mirrored
+  R["physical"]={"path":physical_result["physicalPath"],"sha256":full_ref["sha256"],"receipt":F}
+  assert closed["naturalTerminal"] and closed["exitCode"]==0 and F["physicalClosureConfirmed"] is True
+  assert entry_terminal and entry_terminal["naturalTerminal"] and entry_terminal["exitCode"] in (0,1)
+- R.update(outcome="WORKER_AND_PHYSICAL_RETURNED",retirementCompleted=False,diagnosisCompleted=F["diagnosisCompleted"] and diagnostic_mirrored,
++ R.update(outcome="WORKER_AND_PHYSICAL_RETURNED",retirementCompleted=F["retirementCompleted"],
+           workerOutcome=F["outcome"],resultSHA256=F["resultSHA256"],
+           physicalClosureConfirmed=True,providerKind="natural SSH entry and physical transports; outer provider still required")
+ except BaseException as exc:
+--- diagnosis01/PLAN.prepared.json
++++ retirement01/PLAN.prepared.json
+@@ -2,9 +2,9 @@
+   "activeSeconds": 90,
+   "closureReserveSeconds": 30,
+   "closureSHA256": "66cec883b68735e3f8e9ce284ac7497d40556cea69f6c29449eda54d19f8f332",
+-  "controlPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-link-diagnosis-01",
+-  "controllerFile": "diagnose_completed_device_links.py",
+-  "controllerSHA256": "b7a1fd41876c915ef7dd9dc81ac12fe93066f0bdb0fa6ec4d3037e1341888e7f",
++  "controlPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-retirement-01",
++  "controllerFile": "retire_exact_completed_device.py",
++  "controllerSHA256": "3a73b34f197ef278211b2e1f4defcad6dfee13adb25eb10ad5ad6db33875cab4",
+   "currentPins": {
+     "alternateMap": {
+       "SwiftMath": "SwiftMath-843ed1ef",
+@@ -45,21 +45,14 @@
+   "deviceLogCopyMaximumBytes": 16777216,
+   "deviceLogPath": "/Users/m1/Library/Logs/CoreSimulator/35DB48BE-186C-4889-A87E-44A3B8519E8B",
+   "devicePath": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B",
+-  "diagnosisLimits": {
+-    "entries": 100000,
+-    "linkRecords": 128,
+-    "maximumDirectoryDepth": 64,
+-    "maximumReadlinkBytes": 4096,
+-    "outputBytes": 262144
+-  },
+-  "dispatcherSHA256": "90b2cb9ef902e2160f2eef706b511851bc3626118aa6b403f24b18928ec5b1d4",
+-  "entrySHA256": "b5f1fa9f940f94d35b3efdea3abc04a67ee9b449a57a8d3f9e445c0bb859fdb6",
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/native35db-device-link-diagnosis-01",
++  "dispatcherSHA256": "197aef36758c2ae49636ecaa5604279dcee800c7e73662c0b369a2ad291fa961",
++  "entrySHA256": "96124e78382518a0ab686268e485283096eb47ee0492237db05cb88c8df391a1",
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/native35db-device-retirement-01",
+   "finishedLease": {
+     "path": "/Users/m1/.local/state/mac-storage/leases/0721da7b4bbcb2bb428dd750.json",
+     "sha256": "f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8"
+   },
+-  "helperSHA256": "b7a1fd41876c915ef7dd9dc81ac12fe93066f0bdb0fa6ec4d3037e1341888e7f",
++  "helperSHA256": "3a73b34f197ef278211b2e1f4defcad6dfee13adb25eb10ad5ad6db33875cab4",
+   "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "immutableReceipts": {
+     "ADMISSION.json": {
+@@ -114,21 +107,13 @@
+       "path": "/Users/m1/.local/state/mac-storage/leases/0721da7b4bbcb2bb428dd750.json",
+       "sha256": "f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8"
+     },
+-    "priorRetirementFull": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-retirement-01/PHYSICAL-CLOSURE.json",
+-      "sha256": "050965654daaf5dace4bfc1e006d0b1b93b57072568b5e6b3d3a02f8f35ac28a"
+-    },
+-    "priorRetirementRefusal": {
+-      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/native35db-device-retirement-01/RESULT.json",
+-      "sha256": "1d0a94daf458c178bf52fccb1096afeb565d083e81cf659fb317f7548bc27900"
+-    },
+     "test.log": {
+       "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/test.log",
+       "sha256": "b4a49b02010df4f64fa1e263179bcd0fbc47251de7f3d0edcaa139e74b0e744c"
+     }
+   },
+-  "inputsBytes": 1310,
+-  "inputsSHA256": "28c5df0d2c98fcec40bf15cb502355c3428dee377fb73f787fa4dff458a7c66c",
++  "inputsBytes": 1074,
++  "inputsSHA256": "71907035e3634ddff1ec5f875aaad01f4835ac0838a6ca43541c925c0347aec1",
+   "launcherSHA256": "5d0c0e480c1645118b7a44b13e30d71984aeddd46976d8aa07c5aebe2ccb1d41",
+   "lockPaths": [
+     "/Users/m1/builds/notebook-sync-quality-d2f85ca0/notebookkit.operation.lock",
+@@ -234,8 +219,6 @@
+   "operatingRAMBytes": 2684354560,
+   "originalEvidence": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02",
+   "originalProvenance": {
+-    "diagnosticBaseCommit": "4f95eba0d67cc5a19823dbf686f28a0a530c8912",
+-    "diagnosticBaseWorkerSHA256": "3a73b34f197ef278211b2e1f4defcad6dfee13adb25eb10ad5ad6db33875cab4",
+     "dispatchPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/callback-native-device-retirement-01/DISPATCH-SOURCE.py",
+     "dispatchSHA256": "89930d5c2eea65bbb54e9beeb0a240b506f71d7b04869bb7457568909427c391",
+     "newBindingAndRetentionAdapter": true,
+@@ -248,17 +231,9 @@
+   "ownRAMForecastBytes": 536870912,
+   "owner": "/root/asana_quality_storage",
+   "passSHA256": "1f9961ad53684231dcac5e7380aa38c9bc3f31afc6adc020b5881361e225fdda",
+-  "phase": "native35db-device-link-diagnosis",
+-  "physicalReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-link-diagnosis-01/PHYSICAL-CLOSURE.json",
+-  "physicalSHA256": "ee84ed7bee1906f7c9911162cad135111c6624fc886a7505e4eb19a728bf0076",
+-  "priorRetirement": {
+-    "physicalPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-retirement-01/PHYSICAL-CLOSURE.json",
+-    "physicalSHA256": "050965654daaf5dace4bfc1e006d0b1b93b57072568b5e6b3d3a02f8f35ac28a",
+-    "providerGCPPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-native35db-retirement-01/PROVIDER-TERMINAL.json",
+-    "providerSHA256": "8763f1ab5bbbdcfd1ce5513156ad7f4ef6f95af76a0e1bafcfac1ccf3735c8f5",
+-    "resultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/native35db-device-retirement-01/RESULT.json",
+-    "resultSHA256": "1d0a94daf458c178bf52fccb1096afeb565d083e81cf659fb317f7548bc27900"
+-  },
++  "phase": "native35db-device-retirement",
++  "physicalReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-retirement-01/PHYSICAL-CLOSURE.json",
++  "physicalSHA256": "3188d4081970cc6dc0543852efd97162fc0bc84d317d37e0b8569589d9b1bf10",
+   "productManifest": {
+     "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-qualification-mac1-02/PRODUCT-FILES.json",
+     "sha256": "74890416edbf080a3d8331cfd4f564c53eba70ff863411c133adfe61149adf8d"
+@@ -285,24 +260,28 @@
+   ],
+   "root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03",
+   "rootAllocationConfirmed": false,
+-  "schema": "NotebookExactDeviceLinkDiagnosisPlan.v1",
++  "schema": "NotebookExactCompletedDeviceRetirementPlan.v1",
+   "scratch": "/Users/m1/Library/Developer/CoreSimulator/Devices/35DB48BE-186C-4889-A87E-44A3B8519E8B",
+   "selection": {
+-    "captureRawReadlinkAndLexicalTarget": true,
+-    "noBootEraseLaunch": true,
+-    "noDeleteIntent": true,
+-    "noEligibilityOrCapacityCredit": true,
+-    "noOtherDeviceOrSharedRuntimeTraversal": true,
+-    "noSymlinkTargetFollow": true,
+-    "noTargetContentsRead": true,
++    "completeNativeEvidenceAndXcresultRetained": true,
++    "currentAllocationAndHoldersRequired": true,
++    "noEraseBootLaunch": true,
++    "noFutureFitClaim": true,
++    "noUnavailableOrAllDelete": true,
+     "oneUUIDOnly": "35DB48BE-186C-4889-A87E-44A3B8519E8B",
+-    "readOnlyMetadata": true,
+-    "separateHardlinkAmbiguity": true
++    "onlyDeleteArgv": [
++      "/usr/bin/xcrun",
++      "simctl",
++      "delete",
++      "35DB48BE-186C-4889-A87E-44A3B8519E8B"
++    ],
++    "perDeviceLogsVerifiedOutsideDeletionBeforeMutation": true,
++    "unknownAliasOrStateStops": true
+   },
+   "sourceManifestPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/inputs/SOURCE-57f8ff69.json",
+   "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+   "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+-  "sourcePreparationHEAD": "8a876c845927874225afb8eafc495df013258f0b",
++  "sourcePreparationHEAD": "fe5a1b3d5a9e86090e40098604e6ef2bac635662",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "status": "SOURCE_ONLY_NOT_ADMITTED_NOT_RUN",
+   "toolSource": {
+--- diagnosis01/ADMISSION.prepared.json
++++ retirement01/ADMISSION.prepared.json
+@@ -2,7 +2,7 @@
+   "atUTC": null,
+   "authenticatedReturnedScopes": [],
+   "authorizeArchive": false,
+-  "authorizeExactCompletedDeviceDiagnosis": false,
++  "authorizeExactCompletedDevice": false,
+   "authorizeRetirement": false,
+   "authorizedByRoot": false,
+   "currentConsumerEvidence": null,
+@@ -19,15 +19,13 @@
+   "owner": "/root/asana_quality_storage",
+   "peerAdditionalBudgetBytes": 536870912,
+   "peerAdditionalRAMBytes": 536870912,
+-  "planSHA256": "bc6f816b4b9d9fa8dd3dbfd5660f40bf6fd42615a9991e506e08f40212913be2",
+-  "priorFullSHA256": "050965654daaf5dace4bfc1e006d0b1b93b57072568b5e6b3d3a02f8f35ac28a",
+-  "priorRefusalSHA256": "1d0a94daf458c178bf52fccb1096afeb565d083e81cf659fb317f7548bc27900",
++  "planSHA256": "4e867d2e072d1490a94b15f32cdeda05acf8a669c4b6758bddf946fa88b36c49",
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "rootConfirmsNoCurrent0721Writer": false,
+   "rootConfirmsNoLaterDeviceConsumer": false,
+   "rootConversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+-  "schema": "NotebookExactDeviceLinkDiagnosisAdmission.v1",
++  "schema": "NotebookExactCompletedDeviceRetirementAdmission.v1",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "startByUTC": null
+ }
+--- diagnosis01/INPUTS.json
++++ retirement01/INPUTS.json
+@@ -8,11 +8,7 @@
+   "liveEligibilityClaimed": false,
+   "nativeFullSHA256": "66cec883b68735e3f8e9ce284ac7497d40556cea69f6c29449eda54d19f8f332",
+   "nativeResultSHA256": "1f9961ad53684231dcac5e7380aa38c9bc3f31afc6adc020b5881361e225fdda",
+-  "noDeleteIntent": true,
+   "priorDataPathSizeIsNotReclaimProof": true,
+-  "priorFullSHA256": "050965654daaf5dace4bfc1e006d0b1b93b57072568b5e6b3d3a02f8f35ac28a",
+-  "priorRefusalSHA256": "1d0a94daf458c178bf52fccb1096afeb565d083e81cf659fb317f7548bc27900",
+-  "readOnlyDiagnosis": true,
+   "schema": "NotebookExactCompletedDeviceInputs.v1",
+   "sourceConsumerProof": "Original9952 creates one absent-name device, runs only two in-memory callback/fence tests, then shutdown. Original Archive/sign have no direct device dependency; publication7ec reads immutable native receipts. Root must confirm no later consumer at actual admission.",
+   "udid": "35DB48BE-186C-4889-A87E-44A3B8519E8B"

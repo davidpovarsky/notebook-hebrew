@@ -1,0 +1,154 @@
+{
+  "compilerCommit": "174bddee87313445c3ce16e2e27af696bbe118f5",
+  "readOnly": true,
+  "compilerInvoked": false,
+  "files": [
+    {
+      "file": "actions/crypto.cherri",
+      "sha256": "06bcf460375f0c549289573a20175a6672db962aad979289272f6dc26ad50025",
+      "lines": [
+        "1: /*",
+        "2: Cryptography Actions",
+        "3: */",
+        "4: ",
+        "5: // lineBreakMode is a pass-through string: only 'None' has been observed in real",
+        "6: // exports; 'Every 64 Characters' and 'Every 76 Characters' are corroborated but",
+        "7: // the full value domain is unverified. The same applies to base64Decode below.",
+        "8: // [Doc]: Base 64 Encode: Base 64 encodes input.",
+        "9: action default 'base64encode' base64Encode(variable encodeInput: 'WFInput', text ?lineBreakMode: 'WFBase64LineBreakMode'): text {",
+        "10: \t\"input\": \"Encode\",",
+        "11: \t\"WFEncodeMode\": \"Encode\"",
+        "12: }",
+        "13: ",
+        "14: // [Doc]: Base 64 Decode: Base 64 decodes input.",
+        "15: action 'base64encode' base64Decode(variable input: 'WFInput', text ?lineBreakMode: 'WFBase64LineBreakMode'): variable {",
+        "16: \t\"WFEncodeMode\": \"Decode\"",
+        "17: }",
+        "18: ",
+        "19: enum hashType {",
+        "20: \t'MD5',",
+        "21: \t'SHA1',",
+        "22: \t'SHA256',",
+        "23: \t'SHA512',"
+      ]
+    },
+    {
+      "file": "actions/documents.cherri",
+      "sha256": "b7d86a9a420fdb9d159a45d73164097c0c13c637fe0ffe5d0febacd3d1a5c70c",
+      "lines": [
+        "63: ",
+        "64: // [Doc]: [Files & Folders] Select File: Prompt the user to select one or optionally multiple files.",
+        "65: action default 'file.select' selectFile(bool ?selectMultiple: 'SelectMultiple' = false)",
+        "66: ",
+        "67: // [Doc]: [Files & Folders] Select Folder: Prompt the user to select one or optionally multiple folders.",
+        "68: action 'file.select' selectFolder(bool ?selectMultiple: 'SelectMultiple' = false) {",
+        "69: \t\"WFPickingMode\": \"Folders\"",
+        "70: }",
+        "71: ",
+        "72: // [Doc]: [Files & Folders] Get File: Get file from a path in the Shortcuts folder or within a `#ref` to a folder.",
+        "73: action default 'documentpicker.open' getFile(",
+        "74:     text path: 'WFGetFilePath',",
+        "75:     &variable ?folder: 'WFFile',",
+        "76:     bool ?errorIfNotFound: 'WFFileErrorIfNotFound' = true,",
+        "77:     bool ?getFolderContents: 'WFGetFolderContents' = false",
+        "78: )",
+        "79: ",
+        "80: // [Doc]: [Files & Folders] Open File: Open a file.",
+        "81: action 'openin' openFile(",
+        "82:     &variable file: 'WFInput',",
+        "83:     bool ?askWhenRun: 'WFOpenInAskWhenRun' = false,",
+        "84:     text ?app: 'WFAppName',",
+        "85:     variable ?selectedApp: 'WFSelectedApp'",
+        "86: )",
+        "87: ",
+        "88: // [Doc]: [Files & Folders] Get Parent Directory: Get the parent directory of the input directory.",
+        "112: // [Doc]: [Files & Folders] Reveal in Finder",
+        "113: action 'file.reveal' reveal(&variable files: 'WFFile')",
+        "114: ",
+        "115: // [Doc]: [Files & Folders] Rename File",
+        "116: action 'file.rename' rename(&variable file: 'WFFile', text newName: 'WFNewFilename')",
+        "117: ",
+        "118: // [Doc]: [Files & Folders] Save File Prompt: Prompt the user to choose a location to save the file.",
+        "119: action default 'documentpicker.save' saveFilePrompt(variable file: 'WFInput', bool ?overwrite: 'WFSaveFileOverwrite' = false)",
+        "120: ",
+        "121: // [Doc]: [Files & Folders] Save File: Save contents to a file at the specified path.",
+        "122: // [Doc]: [Files & Folders] Save File: Save `content` to `path`, optionally into a referenced `folder`.",
+        "123: action 'documentpicker.save' saveFile(text path: 'WFFileDestinationPath', &variable content: 'WFInput', bool ?overwrite: 'WFSaveFileOverwrite' = false, &variable ?folder: 'WFFolder') {",
+        "124: \t\"WFAskWhereToSave\": false",
+        "125: }",
+        "126: ",
+        "127: enum fileSizeFormat {",
+        "128:     'Closest Unit'",
+        "129:     'Bytes'",
+        "130:     'Kilobytes'",
+        "131:     'Megabytes'",
+        "132:     'Gigabytes'",
+        "133:     'Terabytes'",
+        "134:     'Petabytes'",
+        "135:     'Exabytes'",
+        "136:     'Zettabytes'",
+        "137:     'Yottabytes'",
+        "138: }",
+        "139: "
+      ]
+    },
+    {
+      "file": "actions/basic.cherri",
+      "sha256": "8d56aa01e688e3abbc390931778ac6471596f1dcd35628034a597369366f382a",
+      "lines": [
+        "45: action comment(rawtext text: 'WFCommentActionText')",
+        "46: ",
+        "47: // [Doc]: Get Variable: Retrieves the value of a variable.",
+        "48: action 'getvariable' getVariable(variable variable: 'WFVariable'): variable",
+        "49: ",
+        "50: // [Doc]: Get Type: Get the type of input.",
+        "51: action 'getitemtype' typeOf(variable input: 'WFInput'): text",
+        "52: ",
+        "53: // [Doc]: Get File of Type: Return file content of the requested UTI from input. May return multiple items; use typeOf to inspect content types.",
+        "54: action 'gettypeaction' getType(variable input: 'WFInput', text ?fileType: 'WFFileType'): variable",
+        "55: ",
+        "56: ",
+        "57: // [Doc]: Get Object of Class: Get the object of `class` from a variable.",
+        "58: action 'getclassaction' getObjectOfClass(text class: 'Class', variable from: 'Input')",
+        "148: action 'getvalueforkey' getValue(dictionary dictionary: 'WFInput', text key: 'WFDictionaryKey', text ?get: 'WFGetDictionaryValueType'): variable",
+        "149: ",
+        "150: // [Doc]: [Dictionaries] Set Value in Dictionary: Set the value of `key` to `value` in `dictionary`.",
+        "151: action 'setvalueforkey' setValue(variable dictionary: 'WFDictionary', text key: 'WFDictionaryKey', text value: 'WFDictionaryValue'): dictionary",
+        "152: ",
+        "153: // [Doc]: [Items] Get Name: Get the name of an item.",
+        "154: action 'getitemname' getName(variable item: 'WFInput', bool ?getWebPageTitle: 'GetWebPageTitle' = false)",
+        "155: ",
+        "156: // [Doc]: [Items] Set Name: Set the name of an item.",
+        "157: action 'setitemname' setName(variable item: 'WFInput', text name: 'WFName', bool ?includeFileExtension: 'WFDontIncludeFileExtension' = false)",
+        "158: ",
+        "159: enum insertListPosition {"
+      ]
+    }
+  ],
+  "generatedRegistry": {
+    "path": "internal/language/schema/generated_registry.go",
+    "sha256": "35a1e64f968074c5532713765314e30b4d5dc2d3689c44ef6a57e15b06c26f62",
+    "relevantRanges": {
+      "base64": [
+        2220,
+        2327
+      ],
+      "getFile": [
+        10605,
+        10683
+      ],
+      "getType": [
+        13475,
+        13523
+      ],
+      "saveFile": [
+        21520,
+        21602
+      ],
+      "setName": [
+        26317,
+        26379
+      ]
+    }
+  }
+}

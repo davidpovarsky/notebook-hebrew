@@ -1,0 +1,142 @@
+--- current0721-object-only-retirement-01/retire_current0721_objects.py
++++ current0721-object-only-retirement-02/retire_current0721_objects.py
+@@ -251,7 +251,7 @@
+     files = []
+     for old in objects:
+         p = Path(old["path"])
+-        assert p.parent in (OBJECT_ROOT/"arm64", OBJECT_ROOT/"x86_64") and p.suffix == ".o"
++        assert p.parent in (OBJECT_ROOT/"arm64", OBJECT_ROOT/"arm64/Binary", OBJECT_ROOT/"x86_64", OBJECT_ROOT/"x86_64/Binary") and p.suffix == ".o"
+         a = same_file(p, old)
+         assert a["allocatedBytes"] == old["allocatedBytes"] and a["uid"] == 501 and a["gid"] == 20
+         files.append(a)
+@@ -393,7 +393,7 @@
+     assert r["availableRAMBytes"]>=A["osRAMReserveBytes"]+A["peerRAMBytes"]+OWN_RSS
+     result["producerCensusBefore"]=producer_census()
+     evidence=Path(P["evidenceRoot"])
+-    assert evidence==BASE/"evidence/current0721-object-only-retirement-01" and not os.path.lexists(evidence)
++    assert evidence==BASE/"evidence/current0721-object-only-retirement-02" and not os.path.lexists(evidence)
+     par=metadata(evidence.parent);assert par["type"]=="directory" and (par["uid"],par["gid"])==(501,20)
+     evidence.mkdir(mode=0o700);evidence_owned=True
+     journal=(evidence/"PATH-OUTCOMES.jsonl").open("x")
+@@ -415,6 +415,10 @@
+     assert lease["derived"]==str(ROOT) and lease["workspace"]==P["packageRoot"] and lease["ephemeral"] is False
+     result["leaseSHA256"]=LEASE_SHA
+     receipts={k:bound_receipt(v) for k,v in P["immutableReceipts"].items()}
++    refused=receipts["priorRetirementResult"];returned=receipts["priorRetirementPhysical"]
++    assert refused["outcome"]=="REFUSED" and refused["deletedFiles"]==refused["deletedDirectories"]==0 and refused["deletionStarted"] is False and refused["retirementCompleted"] is False
++    assert returned["physicalClosureConfirmed"] is True and returned["withinOriginalWholeDeadline"] is True and returned["outcome"]=="REFUSED"
++    assert returned["resultSHA256"]==P["immutableReceipts"]["priorRetirementResult"]["sha256"] and returned["deletedFilesReportedByWorker"]==0
+     assert receipts["bftResult"]["outcome"]=="FAILED" and receipts["bftPhysical"]["physicalClosureConfirmed"] is True
+     assert receipts["bftPhysical"]["resultSHA256"]==P["immutableReceipts"]["bftResult"]["sha256"]
+     assert receipts["qualifierResult"]["outcome"]=="PASS" and receipts["qualifierResult"]["compilerRanThisPhase"] is False
+--- current0721-object-only-retirement-01/ENTRY-ENVELOPE.prepared.py
++++ current0721-object-only-retirement-02/ENTRY-ENVELOPE.prepared.py
+@@ -27,7 +27,7 @@
+ assert P["launcherSHA256"]==sha(FILES["small_phase_launcher.py"])
+ assert P["sourceSHA"]==AUTH["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+ assert P["hostname"]==socket.gethostname() and P["wallSeconds"]==60 and P["closureReserveSeconds"]==20
+-ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-current0721-object-only-retirement-01"
++ROOT=pathlib.Path(P["root"]);BASE=ROOT/"control-current0721-object-only-retirement-02"
+ assert ROOT.is_dir() and not ROOT.is_symlink() and ROOT.stat().st_uid==501
+ assert not os.path.lexists(BASE),"current0721 read-control namespace must be absent"
+ s=ROOT.parent.lstat();assert stat.S_ISDIR(s.st_mode) and s.st_uid==501 and not ROOT.parent.is_symlink()
+--- current0721-object-only-retirement-01/PHYSICAL.prepared.py
++++ current0721-object-only-retirement-02/PHYSICAL.prepared.py
+@@ -4,7 +4,7 @@
+ sys.dont_write_bytecode=True
+ ACTUAL=json.loads("__ACTUAL_RESULT_AND_LAUNCHER_JSON__")
+ ROOT=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03")
+-C=ROOT/"control-current0721-object-only-retirement-01";E=ROOT/"evidence/current0721-object-only-retirement-01"
++C=ROOT/"control-current0721-object-only-retirement-02";E=ROOT/"evidence/current0721-object-only-retirement-02"
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ assert ACTUAL["providerNaturalTerminal"] is True and ACTUAL["providerFinishedAt"]
+ RESULT_PATH=E/"RESULT.json"
+--- current0721-object-only-retirement-01/PLAN.prepared.json
++++ current0721-object-only-retirement-02/PLAN.prepared.json
+@@ -10,9 +10,9 @@
+   },
+   "closureReserveSeconds": 20,
+   "closureSeconds": 20,
+-  "controlPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-current0721-object-only-retirement-01",
++  "controlPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-current0721-object-only-retirement-02",
+   "controllerFile": "retire_current0721_objects.py",
+-  "controllerSHA256": "2397cf2bdb8b2c5dfd37f3da55040f3a3517836b54e2cd9b41b604df1efa776a",
++  "controllerSHA256": "50067823e846cee922044d8efa3234120bbc4c42a4101082947a5fa8fda3efb3",
+   "currentPins": {
+     "alternateMap": {
+       "SwiftMath": "SwiftMath-843ed1ef",
+@@ -81,8 +81,8 @@
+   },
+   "dispatcherSHA256": "90ffd0ff04f30b32970b9f289d4304b173fd4bdda8cedafc7e791581b94ee29c",
+   "entryContract": "Original60/40/20, .25GiB/16MiB; fresh root grant only. Exact current472 .o leaves, no directory/typed-cache deletion. Persisted entry-to-physical sequencing must be bound before any dispatch.",
+-  "entrySHA256": "c4e8a0d3e10ce22626256e790d47493cf0dc9d636a84ab726117eaeb10d47bc3",
+-  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/current0721-object-only-retirement-01",
++  "entrySHA256": "ed61459c766f582e9d909d02360b420c2834a131f5e544e06e468c4fe6c16415",
++  "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/current0721-object-only-retirement-02",
+   "excludedRootMetadata": [
+     {
+       "allocatedBytes": 0,
+@@ -293,7 +293,7 @@
+     "retirementResult": null,
+     "rootAdmissionReference": null
+   },
+-  "helperSHA256": "2397cf2bdb8b2c5dfd37f3da55040f3a3517836b54e2cd9b41b604df1efa776a",
++  "helperSHA256": "50067823e846cee922044d8efa3234120bbc4c42a4101082947a5fa8fda3efb3",
+   "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "immutableReceipts": {
+     "bftPhysical": {
+@@ -320,6 +320,14 @@
+       "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-current0721-readonly-inventory-01/PHYSICAL-LATE-RECONCILIATION.json",
+       "sha256": "fbf97ef9ce74a3fd73220e7b47f4f7e1d4ce7cc8e5f0106e936a4befc366452a"
+     },
++    "priorRetirementPhysical": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-current0721-object-only-retirement-01/PHYSICAL-CLOSURE.json",
++      "sha256": "4b69ac1eec8999d90b29f2dde3c3bc0c4249b34522e23dd55df01caeb53c8978"
++    },
++    "priorRetirementResult": {
++      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/current0721-object-only-retirement-01/RESULT.json",
++      "sha256": "c4f792af4540a8d62dbbd9e6914583732b4f08b9f2487fb6b1f9ab1939fa6c25"
++    },
+     "products": {
+       "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-qualification-mac1-02/PRODUCT-FILES.json",
+       "sha256": "74890416edbf080a3d8331cfd4f564c53eba70ff863411c133adfe61149adf8d"
+@@ -338,7 +346,7 @@
+     }
+   },
+   "inputsBytes": 621,
+-  "inputsPathGCP": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/current0721-object-only-retirement-01/INPUTS.json",
++  "inputsPathGCP": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/current0721-object-only-retirement-02/INPUTS.json",
+   "inputsSHA256": "bf61ff971df4de4c5138ae1d1f4fda981f92175c7e98f0407a0e9ccc79d77cbf",
+   "launcherSHA256": "5d0c0e480c1645118b7a44b13e30d71984aeddd46976d8aa07c5aebe2ccb1d41",
+   "lockPaths": [
+@@ -384,8 +392,8 @@
+   "owner": "/root/asana_quality_storage",
+   "packageRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Packages/NotebookKit",
+   "phase": "conditional-current0721-object-only-retirement",
+-  "physicalReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-current0721-object-only-retirement-01/PHYSICAL-CLOSURE.json",
+-  "physicalSHA256": "aead9d83f74f0d06fe54153c9093731a18a515677c1398e5630c5f636b94bb1d",
++  "physicalReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-current0721-object-only-retirement-02/PHYSICAL-CLOSURE.json",
++  "physicalSHA256": "58d5b226915d838e6a1d5e16549df98cc95e1fd2e392ae33a524fa1b0245d58f",
+   "preservedProducts": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-qualification-mac1-02/preserved-products",
+   "protectedExactFiles": [
+     {
+@@ -431,7 +439,7 @@
+     "selection": "All and only candidateKind=object regular .o leaves in current Candidate04; both architectures; no other path."
+   },
+   "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+-  "sourcePreparationHEAD": "7f4c326082d5e33220106cd618385ed7e2207991",
++  "sourcePreparationHEAD": "f75e845009f79f81182f69e145a5e6ddc538a745",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "status": "SOURCE_ONLY_NOT_ADMITTED_NOT_RUN",
+   "toolSource": {
+--- current0721-object-only-retirement-01/ADMISSION.prepared.json
++++ current0721-object-only-retirement-02/ADMISSION.prepared.json
+@@ -17,7 +17,7 @@
+   "owner": "/root/asana_quality_storage",
+   "peerAdditionalBudgetBytes": 536870912,
+   "peerAdditionalRAMBytes": 536870912,
+-  "planSHA256": "f160135b3bd8d08a6a4a6b7c0ef57a528ddaa2076f4838204924a25699041210",
++  "planSHA256": "3f13074f2b424780985d9356c6c949a9afe2dcd65c970424d76714ee0b56a387",
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "rootConfirmsNoCurrent0721Writer": false,

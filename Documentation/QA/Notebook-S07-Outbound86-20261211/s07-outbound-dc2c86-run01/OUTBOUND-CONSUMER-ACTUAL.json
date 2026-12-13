@@ -1,0 +1,99 @@
+{
+  "atUTC": "2026-12-11T18:39:02.659846+00:00",
+  "status": "FAILED_CONSUMER_CLAIM_RETAINED_NO_CREATE_DISPATCH_NO_ACK",
+  "nativeWorkflow": {
+    "name": "Notebook-QA-edd324e7-S07-DC2C-outbound-v1",
+    "uuid": "241817C7-606E-405A-A9FE-6C273E9E14FB",
+    "actionCount": 86,
+    "graphSHA256": "651b00e4a7222870f5f0748d371499f0e019a6faaee632add72e3d11e9c60267",
+    "dispatchCount": 1,
+    "CLIExitCode": -15,
+    "reason": "TIMEOUT_UNCERTAIN",
+    "CLIOutputAbsent": true
+  },
+  "actualClaim": {
+    "operationID": "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5",
+    "generation": "268CA23D-A931-48DB-A74F-E21109D13706",
+    "stateSHA256": "1e092fe3fae8569c942a9949fbe23b43125e4fa3dacefedb5ab36be4db99e93b",
+    "unclaimedOutboxIDs": [],
+    "acknowledged": [],
+    "outboxPreserved": true
+  },
+  "failure": {
+    "firstNotebookPermissionAllowedOnce": true,
+    "notesAccessPrompt": "Allow “Notebook-QA-edd324e7-S07-DC2C-outbound-v1” to access “Notes”?",
+    "actualPromptJSON_SHA256": "83ae195802013ba0708af6301caa10b975eed2581cb0b3584803fb4b194586bf",
+    "actualPromptImageSHA256": "1e99eea9ede563678254e012f89f5d2ac06568e5c3f36a47c435a7303f556206",
+    "imageActuallyReviewed": true,
+    "notesPermissionAllowPressed": false,
+    "semanticReviewAttemptRefusedAtOriginalEntryGuard": "left()>10 with about7s left",
+    "originalNativeDeadlineUTC": "2026-12-11T18:19:13.835741+00:00",
+    "noLateInputOrRetry": true
+  },
+  "nativeLifecycle": {
+    "rawSHA256": "3443500626282bd392375f3590df00412bd8ea02507338ae0151b9b1aa36bcfa",
+    "selectionSHA256": "273e750e233a8a7b137e386e49d05aaf9afa24d72e00bebb7e59456f39a5f22f",
+    "exactWorkflowPID": 64296,
+    "observedRunningActionCount": 20,
+    "onlyQAIntentDispatched": "pendingChanges",
+    "lastAction": "Find Notes25 / is.workflow.actions.filter.notes",
+    "findStartedUTC": "2026-12-11T18:18:16.294117+00:00",
+    "findFinishedWithErrorUTC": "2026-12-11T18:19:13.885583+00:00",
+    "workflowCancelledUTC": "2026-12-11T18:19:13.886115+00:00",
+    "workflowCompletionUTC": "2026-12-11T18:19:13.888694+00:00",
+    "create47Dispatched": false,
+    "ack53Dispatched": false,
+    "otherObservedPID64501": "Separate zero-action Spotlight workflow, not the current86; no signal or action attributed to it.",
+    "DenyLogMeaning": "Appeared during cancellation, not a UI Deny click."
+  },
+  "actualSourcePostflight": {
+    "atUTC": "2026-12-11T18:19:15.726562+00:00",
+    "receiptSHA256": "b455127bd066297d0a85f28819ba5cdea55d4754cf8cfada01f2d4dc1fcb956f",
+    "sameCompleteTitleContainsCandidateCount": 0,
+    "knownThreeSourceIDsTitlesPreserved": true,
+    "bodyReads": 0,
+    "notAFreshLaterRead": true
+  },
+  "physical": {
+    "path": "PHYSICAL-CLOSURE.json",
+    "sha256": "1dde1ca31cf4a97e20a52e5a585740f017d6457f5a0851b7630b4d3d00591f7d",
+    "atUTC": "2026-12-11T18:27:52.278311+00:00",
+    "recordedPIDs": 24,
+    "recordedPGIDs": 23,
+    "samples": [
+      {
+        "atUTC": "2026-12-11T18:27:47.098748+00:00",
+        "remainingRecordedRows": [],
+        "failedReviewExactScriptAbsent": true
+      },
+      {
+        "atUTC": "2026-12-11T18:27:52.248063+00:00",
+        "remainingRecordedRows": [],
+        "failedReviewExactScriptAbsent": true
+      }
+    ],
+    "signals": [],
+    "recordedAuxiliaryProcessesDoNotImplyExclusiveOwnership": true
+  },
+  "locked": {
+    "path": "LOCKED-OUTBOX-RECONCILIATION.json",
+    "sha256": "6a2aa7fb934ac2e024a4c5af5b525224237093f318da332e47f8df7fc1c60ef2",
+    "sessionSHA256": "2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067",
+    "stateSHA256": "1e092fe3fae8569c942a9949fbe23b43125e4fa3dacefedb5ab36be4db99e93b",
+    "configurationUnchanged": true,
+    "allEightManagedFilesUnchanged": true,
+    "private97B_SHA256": "3aad06cc98b60c777ba25f34d6a5f8a49da33e6ba289ffcea4c389fe9d5072f2"
+  },
+  "metadataFailuresPreserved": [
+    "First external process match included its own SSH source text and refused before closure files.",
+    "Second external helper passed recorded process absence and locks, then an extra read-only Notes query timed out at8s before receipts were written.",
+    "The observed read-only osascript65865/PG65833 exited naturally before final closure; final signals[]. No new Notes query was run for the final closure."
+  ],
+  "laterReadOnlyLogClosureSHA256": "92c03470d7185800b40d2a1384ed94020aa3c801bf1e01994ab43cb95c3fe91d",
+  "acceptanceLimits": [
+    "No native Apple Notes Create or full-body readback/ACK acceptance.",
+    "The outbound86 source and imported graph are qualified; this is a scoped QA slice, not whole production Sync172/174 acceptance.",
+    "No outgoing claim release, incoming Resume4/resumeSync, ledger edit, operation recreation, automatic retry or successor was performed."
+  ],
+  "nextSupportedAction": "Separately admitted original Settings outgoing claim recovery with captured destination+generation+IDs, only after this terminal/physical proof; keep both operation and unclaimed[] exactly."
+}

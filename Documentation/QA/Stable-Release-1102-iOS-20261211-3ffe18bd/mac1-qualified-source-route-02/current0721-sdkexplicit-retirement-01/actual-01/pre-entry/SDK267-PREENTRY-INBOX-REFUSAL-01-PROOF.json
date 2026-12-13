@@ -1,0 +1,33 @@
+{
+  "ADCreationReached": false,
+  "MacInvocation": false,
+  "MacScopeBytes": 0,
+  "after": {
+    "bytes": 12588,
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/root-control-recovery-2312/SDK267-PREENTRY-INBOX-REFUSAL-01-DISPATCH.corrected.py",
+    "sha256": "fe2546d96946e762c1a58e09edfb2567a26742d4d75376becba28cbbb5072bcf"
+  },
+  "atUTC": "2026-12-12T09:01:53.026040+00:00",
+  "before": {
+    "bytes": 12459,
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/root-control-recovery-2312/SDK267-PREENTRY-INBOX-REFUSAL-01-DISPATCH.before.py",
+    "sha256": "e7237a1bbd027104f766e142410f8cbc16deef0599829bf3bd82bcb719be7d03"
+  },
+  "correction": "Only repeated identical known authenticated inbox messages are accepted; every new or changed message still refuses before AD/SSH",
+  "diff": {
+    "bytes": 1709,
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/root-control-recovery-2312/SDK267-PREENTRY-INBOX-REFUSAL-01-DIFF.diff",
+    "sha256": "a2f8b3dabc4a6f9be7999c507a7f718dfa4c31fb55cd463d80c0ecc356b5274c"
+  },
+  "evidenceNamespaceAbsent": true,
+  "firstMacCapableExecAfterFailingAssertion": true,
+  "provider": {
+    "bytes": 1743,
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/root-control-recovery-2312/SDK267-PREENTRY-INBOX-REFUSAL-01-PROVIDER.json",
+    "sha256": "b4e059c7726126baec73b5720ac9ede22175e8d06a796c48f3a3ca857257e6c2"
+  },
+  "reason": "inbox inclusive boundary returned the identical already-consumed P1 FULL; no new peer message",
+  "returncode": 1,
+  "runtimeControlInvoked": false,
+  "schema": "NotebookSDK267PreSSHRefusal.v1"
+}

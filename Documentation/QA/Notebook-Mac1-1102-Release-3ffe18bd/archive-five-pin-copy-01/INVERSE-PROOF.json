@@ -1,0 +1,106 @@
+{
+  "ASTOnly": true,
+  "MacCalls": 0,
+  "copyFunctionsUnchanged": [
+    "digest",
+    "tree_manifest",
+    "verify_source",
+    "verify_pins",
+    "immutable_copy",
+    "ordinary",
+    "write",
+    "guard",
+    "probe",
+    "receipt",
+    "allocated",
+    "check_owners",
+    "clean_all",
+    "source_identity"
+  ],
+  "executables": [
+    {
+      "exact": true,
+      "file": "archive_cache_copy.py",
+      "inverseSHA256": "b155fafe5c9ce489f3eb62599d81958c5c2d4d84b37eb8a04b416bb5fd17433a",
+      "newSHA256": "d6d751cf34ff6df2f6e37d90a4c89fb53b203db010ace14056ecc866bf1ae7c2",
+      "originalSHA256": "b155fafe5c9ce489f3eb62599d81958c5c2d4d84b37eb8a04b416bb5fd17433a",
+      "replacements": [
+        {
+          "after": "\"/root/apple_notes_sync\"",
+          "before": "\"/root/asana_quality_storage\"",
+          "count": 1
+        },
+        {
+          "after": "plan[\"archiveManagedPlan\"]]:receipt(binding)",
+          "before": "plan[\"archiveManagedPlan\"],plan[\"donorManagedLease\"]]:receipt(binding)",
+          "count": 1
+        },
+        {
+          "after": "    observed=receipt(plan[\"archiveProfileRead\"])\n    assert observed[\"outcome\"]==\"READ_ONLY_METADATA_PASS\" and observed[\"sourceSHA\"]==plan[\"sourceSHA\"]\n    assert observed[\"sourceUnchanged\"] is True and observed[\"donorLeaseUnchanged\"] is True\n    assert observed[\"donorLeaseBefore\"]==plan[\"observedDonorLease\"]=={\"path\":\"/Users/m1/.local/state/mac-storage/leases/a91c58bffefd76a0164b27c3.json\",\"exists\":False}\n    assert observed[\"sharedPackageRoot\"]==plan[\"observedPackageRoot\"]\n    assert plan[\"observedPackageRoot\"]=={\"path\":\"/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8\",\"exists\":False,\"repositoriesExists\":False,\"metadataOnlyNoByteCustodyClaim\":True}\n    assert observed[\"archiveLease\"]=={\"path\":plan[\"newManagedLeasePath\"],\"exists\":False}\n    assert observed[\"newArchiveSourceCacheAbsent\"] is True and observed[\"newArchiveDerivedAbsent\"] is True\n    assert observed[\"donorRepositoryNames\"]==plan[\"repositoryNames\"]\n    assert not os.path.lexists(plan[\"observedDonorLease\"][\"path\"]),\"Observed-absent donor lease appeared before locks\"\n",
+          "before": "    lease=receipt(plan[\"donorManagedLease\"])\n    assert lease[\"state\"]==\"finished\" and lease[\"exit_code\"]==0 and lease[\"sources\"]==str(donor) and lease[\"workspace\"]==str(src)\n",
+          "count": 1
+        },
+        {
+          "after": "assert not os.path.lexists(plan[\"observedDonorLease\"][\"path\"]),\"Observed-absent donor lease appeared\"",
+          "before": "assert digest(Path(plan[\"donorManagedLease\"][\"path\"]),work_deadline)==plan[\"donorManagedLease\"][\"sha256\"]",
+          "count": 2
+        },
+        {
+          "after": "    package_root=Path(cache[\"packages\"])\n    assert str(package_root)==plan[\"observedPackageRoot\"][\"path\"]\n    assert not os.path.lexists(package_root),\"Observed-absent shared package root appeared before copy\"\n",
+          "before": "    package=Path(cache[\"packages\"])/\"repositories\";ordinary(package)\n    package_before=tree_manifest(package,work_deadline)\n",
+          "count": 1
+        },
+        {
+          "after": "assert not os.path.lexists(package_root),\"Observed-absent shared package root appeared\"",
+          "before": "assert tree_manifest(package,work_deadline)==package_before,\"Package cache changed\"",
+          "count": 1
+        },
+        {
+          "after": "result.update(outcome=\"PASS\",manifestPath=str(mp),manifestSHA256=mh,sourceUnchanged=True,packageCacheUnchanged=True,packageCacheAbsencePreserved=True,donorLeaseAbsencePreserved=True,",
+          "before": "result.update(outcome=\"PASS\",manifestPath=str(mp),manifestSHA256=mh,sourceUnchanged=True,packageCacheUnchanged=True,",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "exact": true,
+      "file": "REMOTE-ENVELOPE.prepared.py",
+      "inverseSHA256": "737a8ec9345daf86eac0aa22ff3af0b6ef226e5d9fceb4ceb77f0c783786ae71",
+      "newSHA256": "a4d72b74169e4fd1e3b12479cb46afd5cc8307b6c67e37a7a4cc3e183f09e556",
+      "originalSHA256": "737a8ec9345daf86eac0aa22ff3af0b6ef226e5d9fceb4ceb77f0c783786ae71",
+      "replacements": [
+        {
+          "after": "\"/root/apple_notes_sync\"",
+          "before": "\"/root/asana_quality_storage\"",
+          "count": 1
+        },
+        {
+          "after": "control-archive-cache-copy-mac1-01",
+          "before": "control-archive-cache-copy-01",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "exact": true,
+      "file": "PHYSICAL.prepared.py",
+      "inverseSHA256": "ab47b34526879a944f4b2ca010df0660aadbd1e9f519f0d6a49b7bb2d1404319",
+      "newSHA256": "53a3711148aea7b5925cd1a9335f487d6049d541246fcf924d3983e83d6f19de",
+      "originalSHA256": "ab47b34526879a944f4b2ca010df0660aadbd1e9f519f0d6a49b7bb2d1404319",
+      "replacements": [
+        {
+          "after": "ev=P/\"ios-cache-source-stage-mac1-01\"",
+          "before": "ev=P/\"ios-cache-source-stage-01\"",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "schema": "NotebookMac1ArchiveCopyInverse.v1",
+  "testsRun": 0,
+  "unchangedFiles": {
+    "finite_observer.py": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+    "transit_launcher.py": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a"
+  },
+  "unchangedFunctionASTVerified": true
+}

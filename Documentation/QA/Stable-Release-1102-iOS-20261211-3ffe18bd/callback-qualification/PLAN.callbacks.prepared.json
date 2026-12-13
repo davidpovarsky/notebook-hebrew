@@ -1,0 +1,316 @@
+{
+  "appLockSHA256": "b72ff2f3099c6b4b8ace60565deaa68753fa6a30a8449c8c474a549f9ca56732",
+  "bft": {
+    "additionalRAMForecastBytes": 536870912,
+    "closureReserveSeconds": 45,
+    "command": [
+      "/Users/m1/.local/bin/mac-storage",
+      "build",
+      "--workspace",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit",
+      "--project",
+      "NotebookKit",
+      "--profile",
+      "ios-livecontrol-callbacks-3ffe18bd",
+      "--dependency-file",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit/Package.resolved",
+      "--need-gib",
+      "3",
+      "--margin-gib",
+      "1",
+      "--",
+      "-scheme",
+      "NotebookKit-Package",
+      "-configuration",
+      "Debug",
+      "-destination",
+      "generic/platform=iOS Simulator",
+      "-disableAutomaticPackageResolution",
+      "-onlyUsePackageVersionsFromResolvedFile",
+      "-skipPackageUpdates",
+      "-jobs",
+      "2",
+      "-resultBundlePath",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-bft-01/result.xcresult",
+      "-showBuildTimingSummary",
+      "build-for-testing"
+    ],
+    "commandLimitSeconds": 180,
+    "compiledProductsReusedFrom": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-bft-01",
+    "diskOperatingMarginBytes": 1073741824,
+    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-qualification-01",
+    "newDiskForecastBytes": 1073741824,
+    "phase": "callback-bft",
+    "products": "actual managed-plan derived path / Build/Products; fresh scoped xctestrun containing actual NotebookKitTests target",
+    "qualificationOnly": true,
+    "ramOperatingMarginBytes": 1073741824,
+    "requiredArtifacts": [
+      "Actual iOS Simulator NotebookKitTests.xctest bundle",
+      "Actual xctestrun containing enabled NotebookKitTests target bound to that bundle",
+      "Required emitted frameworks/resources and test host resolved from actual xctestrun",
+      "Strict signature verification on emitted signed test products",
+      "Original and separately preserved Products, exact file/link manifests and xctestrun hash"
+    ],
+    "runtimeExecuted": false,
+    "wallSeconds": 240
+  },
+  "bootstrap": "Aqua",
+  "cache": {
+    "appProductsAreNotCallbackTestProducts": true,
+    "compiledCacheHitClaimed": false,
+    "compiledCacheQualification": "Only new1102 compilation from callback-bft-01 after actual exit0, exact failure-specific artifact receipt, log/source/pins/cache and external physical closure; all actual receipt hashes are unbound here.",
+    "copyPolicy": "Copy only four exact immutable owned checkouts and their four self-contained source repositories to new managed source paths. Reuse the existing exact-four-pin shared package repositories after receipt, ownership, finished-lease/lock, pinned-tree and before/after readback qualification; never overwrite or reclone them. Preserve all existing products/manifests/refs.",
+    "currentManagedPlanObserved": false,
+    "dependencyFile": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit/Package.resolved",
+    "foreignCacheWrites": false,
+    "newKeyValues": null,
+    "newMaterializationUpperBoundBytes": 67784704,
+    "originalOwnedPackages": "/Users/m1/caches/managed/packages/7395facf8adaf75d2e6598e8",
+    "originalOwnedSources": "/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf",
+    "planCommand": [
+      "/Users/m1/.local/bin/mac-storage",
+      "plan",
+      "--workspace",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit",
+      "--project",
+      "NotebookKit",
+      "--profile",
+      "ios-livecontrol-callbacks-3ffe18bd",
+      "--dependency-file",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit/Package.resolved"
+    ],
+    "profile": "ios-livecontrol-callbacks-3ffe18bd",
+    "project": "NotebookKit",
+    "reconciledSharedPackage": {
+      "path": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db",
+      "priorOwner": "Historical finished owner40468 and receipts are retained as provenance only. Current exact four-pin objects, uid501:20, finished leases, recorded PIDs, workspace locks and unchanged trees must pass the original live qualification before reuse.",
+      "receipts": [
+        {
+          "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-01/CACHE-COMPATIBILITY-READONLY.json",
+          "sha256": "a4aa9ee1f86afb246b2a3fe29fc8553fd062afe1d24b355109fb2aac5c7bfac8"
+        },
+        {
+          "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-callback-bft-01/CACHE-REUSE-AND-LEASES-READONLY.json",
+          "sha256": "47962c263ff5b95a4746628da03628bf437c0ff7089ad7193c65eb877a966c56"
+        }
+      ]
+    },
+    "sourceCachePreparationIncludedWithinBftBudget": true,
+    "workspace": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit"
+  },
+  "completedBuildReuse": {
+    "buildCommand": [
+      "/Users/m1/.local/bin/mac-storage",
+      "build",
+      "--workspace",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit",
+      "--project",
+      "NotebookKit",
+      "--profile",
+      "ios-livecontrol-callbacks-3ffe18bd",
+      "--dependency-file",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit/Package.resolved",
+      "--need-gib",
+      "3",
+      "--margin-gib",
+      "1",
+      "--",
+      "-scheme",
+      "NotebookKit-Package",
+      "-configuration",
+      "Debug",
+      "-destination",
+      "generic/platform=iOS Simulator",
+      "-disableAutomaticPackageResolution",
+      "-onlyUsePackageVersionsFromResolvedFile",
+      "-skipPackageUpdates",
+      "-jobs",
+      "2",
+      "-resultBundlePath",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-bft-01/result.xcresult",
+      "-showBuildTimingSummary",
+      "build-for-testing"
+    ],
+    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-bft-01",
+    "qualification": "Original compiler exit0 is reused only after exact failed artifact RESULT, actual physical closure, source/pin/cache and log bindings; no compilation/cache copy/device action in this continuation.",
+    "receiptSHA256": {
+      "BUILD-RESULT.json": null,
+      "BUILD.log": null,
+      "PHYSICAL-CLOSURE.json": null,
+      "RESULT.json": null
+    },
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+  },
+  "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+  "coordination": {
+    "allCurrentPeerCommitmentsRequiredAtEntry": true,
+    "currentPeerBudgetsNotFrozen": true,
+    "noAutomaticRetry": true,
+    "noMacOperationDuringPreparation": true,
+    "requiredClosure": "Natural or targeted own-group terminal, two external absence observations, source/lock/byte integrity and relevant device Shutdown; root handback only",
+    "rootAllocationConfirmed": false,
+    "rootNativeGranted": false,
+    "scopeLocks": [
+      "Notebook operation lock",
+      "Own new package workspace lock",
+      "Original owned source-cache workspace lock during bounded copy only"
+    ]
+  },
+  "historicalIOSPackageRunOrHardTimeoutEstablished": true,
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "managedLauncherSHA256": "7c44295da9f650a6cebbc9fa155c2583592bf8b5da4aaf6a76301e47c4af8530",
+  "managedToolSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "native": {
+    "additionalRAMForecastBytes": 3221225472,
+    "closureReserveSeconds": 60,
+    "command": [
+      "/Users/m1/.local/bin/mac-storage",
+      "build",
+      "--workspace",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit",
+      "--project",
+      "NotebookKit",
+      "--profile",
+      "ios-livecontrol-callbacks-3ffe18bd",
+      "--dependency-file",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit/Package.resolved",
+      "--need-gib",
+      "2",
+      "--margin-gib",
+      "1",
+      "--",
+      "-xctestrun",
+      "${verifiedBft.xctestrun.path}",
+      "-destination",
+      "platform=iOS Simulator,id=${ownedDevice.udid}",
+      "-parallel-testing-enabled",
+      "NO",
+      "-maximum-concurrent-test-simulator-destinations",
+      "1",
+      "-test-timeouts-enabled",
+      "YES",
+      "-default-test-execution-time-allowance",
+      "240",
+      "-maximum-test-execution-time-allowance",
+      "300",
+      "-resultBundlePath",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-native-01/result.xcresult",
+      "-only-testing:NotebookKitTests/NotesSyncLiveControlTests/testLivePauseIntentForwardsExactFenceAndPropagatesFailure",
+      "-only-testing:NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence",
+      "test-without-building"
+    ],
+    "commandLimitSeconds": 1080,
+    "defaultTestTimeoutSeconds": 240,
+    "deviceName": "Notebook-1102-Callbacks-iPhone-3ffe18bd-01",
+    "devicePolicy": "One fresh uniquely named owned device; no borrowed/erased device, data retained after shutdown. Existing same-name device or uncertain creation requires reconciliation, no replay.",
+    "deviceType": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+    "diskOperatingMarginBytes": 1073741824,
+    "doesNotClaim": [
+      "Full Live Activity UI/physical acceptance",
+      "Full app sync acceptance",
+      "Apple Notes write/import/ACK/outbox",
+      "The original four app UI cases",
+      "TestFlight release"
+    ],
+    "evidenceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-native-01",
+    "maximumTestTimeoutSeconds": 300,
+    "newDiskForecastBytes": 2147483648,
+    "phase": "callback-native",
+    "ramOperatingMarginBytes": 1073741824,
+    "receiptExpansions": {
+      "${ownedDevice.udid}": "Exact UUID returned once by simctl create and recorded in DEVICE-OWNERSHIP",
+      "${verifiedBft.xctestrun.path}": "Exact full original xctestrun path bound by callback-BFT ARTIFACT-CHECKS and its externally accepted physical closure"
+    },
+    "requiredOutcome": {
+      "exactCaseNames": [
+        "NotebookKitTests/NotesSyncLiveControlTests/testLivePauseIntentForwardsExactFenceAndPropagatesFailure",
+        "NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence"
+      ],
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "passedTests": 2,
+      "serial": true,
+      "skippedTests": 0,
+      "totalTests": 2
+    },
+    "wallSeconds": 1500
+  },
+  "normalUser": "m1",
+  "notesSyncKitLockSHA256": "521ee438e82c44c1862f5be51d3b106c0188478dfb7ef235e6843abfb57a1e77",
+  "observedScheme": "NotebookKit-Package",
+  "observerSHA256": "e1212ea95125d8538085ada29aecbc775a4f58bb1c2fc6e4b65e6a4e19aa88f5",
+  "originalTestSourceSHA256": {
+    "Packages/NotebookKit/Tests/NotebookKitTests/NotesSyncLiveControlTests.swift": "4f0350c9e15055f92d35a1c5ff5b8902af7e3fd6dc01eecc87dc2c195a3a3c13",
+    "Packages/NotebookKit/Tests/NotebookTestSupport/TestRun.m": "d267528ec85d86cbcf2c0446aaa322cbd620aabc2db2abbf5f245a97e4457654",
+    "Packages/NotebookKit/Tests/NotebookTestSupport/include/NotebookTestSupport.h": "4c0f23b6d2c6da1f652ec7970ebf696a4e9e1778f0697147aad8cde1410a4410"
+  },
+  "owner": "/root/asana_quality_storage",
+  "packageLockSHA256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+  "packageManifestSHA256": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b",
+  "packageRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source/Packages/NotebookKit",
+  "pins": [
+    {
+      "identity": "beautiful-mermaid-swift",
+      "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec"
+    },
+    {
+      "identity": "elk-swift",
+      "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0"
+    },
+    {
+      "identity": "swiftmath",
+      "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7"
+    },
+    {
+      "identity": "swiftsoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015"
+    }
+  ],
+  "productChanges": false,
+  "productOrTestChanges": false,
+  "productionScope": {
+    "actual1102RuntimeAcceptance": null,
+    "historical1101AcceptanceTransferred": false,
+    "newProductOrTestEditsInThisPreparation": false,
+    "sameSourceAsReleaseCandidate": true,
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+  },
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+  "runtimeBuild": "24A434",
+  "schema": "NotebookExistingCallbackPhasePreparation.v1",
+  "schemeLatePeerQualificationSHA256": "b653f6782a8f469bc04e09b1e5456cb1f672fd1ba3b6a36611be82b24481edb0",
+  "schemePhysicalClosureSHA256": "9527a775d0edc1dae9d19278c30f33e9492baf575933ffea9791f085ec49a1d6",
+  "schemeReceiptSHA256": "d5d4dc9d06402af78baab1277bb6bee364236086ba4dd8625d6654636d0dec95",
+  "schemeReceiptScope": "Historical actual NotebookKit-Package discovery; current package manifest/lock are byte-identical. Fresh actual generated descriptor and NotebookKitTests bundle remain required; no new metadata result is claimed.",
+  "selectedTestChanges": false,
+  "selectedTests": [
+    "NotebookKitTests/NotesSyncLiveControlTests/testLivePauseIntentForwardsExactFenceAndPropagatesFailure",
+    "NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence"
+  ],
+  "sourceInputCount": 710,
+  "sourceManifest": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/inputs/SOURCE-57f8ff69.json",
+  "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+  "sourceRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/source",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "sourceTestTarget": "NotebookKitTests",
+  "state": "PREPARED_UNBOUND_NOT_ADMITTED_NOT_RUN",
+  "staticNotebookKitDependency": {
+    "descriptorValue": "__TESTROOT__/Debug-iphonesimulator/NotebookKit",
+    "proofPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/callback-bft-01/STATIC-LINK-READONLY.json",
+    "proofSHA256": null,
+    "scope": "Only an actual new1102 non-UI NotebookKitTests target with newly proved direct NotebookKit.o linkage may qualify. Old600606/2f90 evidence is not an admission. The shipping dynamic declaration and original xctestrun bytes remain unchanged.",
+    "shippingPackageLibraryType": "dynamic unchanged",
+    "xctestrunSHA256": null
+  },
+  "testPlatformAdaptation": {
+    "candidateSourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "historicalProductionEquivalenceDoesNotQualify1102": true,
+    "historicalTestSourceSHA": "907a4210b528395c3333ba3d0189d045d87182a0",
+    "newAdaptationPerformed": false,
+    "selectedCallbackSHA256": "4f0350c9e15055f92d35a1c5ff5b8902af7e3fd6dc01eecc87dc2c195a3a3c13",
+    "testTreeByteIdenticalToHistoricalAcceptedSource": true,
+    "testTreePath": "Packages/NotebookKit/Tests"
+  },
+  "toolchain": "Xcode 27.0\nBuild version 27A266a",
+  "uid": 501
+}

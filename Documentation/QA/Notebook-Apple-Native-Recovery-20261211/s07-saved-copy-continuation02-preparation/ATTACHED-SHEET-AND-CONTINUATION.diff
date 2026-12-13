@@ -1,0 +1,232 @@
+--- before/RUNNER.py
++++ after/RUNNER.py
+@@ -3,7 +3,7 @@
+ import datetime,hashlib,json,os,pathlib,plistlib,re,signal,socket,subprocess,time
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==0
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-E=B/'notes-evidence/qa-s07-saved-copy-continuation-01'
++E=B/'notes-evidence/qa-s07-saved-copy-continuation-02'
+ A=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app')
+ BID='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0'
+ pre=['/bin/launchctl','asuser','501','/usr/bin/sudo','-n','-u','m1']
+@@ -52,7 +52,7 @@
+  return out
+ assert E.is_dir()
+ admission=json.loads((E/'PHASE-ADMISSION.json').read_text())
+-assert admission['phase']=='qa-s07-saved-copy-continuation-01' and admission['authorizedByRoot'] is True
++assert admission['phase']=='qa-s07-saved-copy-continuation-02' and admission['authorizedByRoot'] is True
+ assert admission['maxSeconds']==300 and admission['ownMaxRSSBytes']==1073741824 and admission['ownMaxNewDiskBytes']==134217728
+ assert 0<=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(admission['atUTC'])).total_seconds()<=120
+ for name in ['LAUNCH-INTENT.json','LAUNCH-PROCESS.json','PHASE-RESULT.json']:assert not (E/name).exists()
+--- before/OBSERVE-OWN-UI.py
++++ after/OBSERVE-OWN-UI.py
+@@ -1,7 +1,7 @@
+ # Existing trusted NativeAX/CG observation recipe, bound to one normal QA UI phase.
+ import pathlib,json,hashlib,datetime,time,os,subprocess,signal
+ E=pathlib.Path(UI_EVIDENCE)
+-assert E.name in ('qa-s07-saved-copy-continuation-01',)
++assert E.name in ('qa-s07-saved-copy-continuation-02',)
+ P=json.loads((E/'UI-PLAN.json').read_text());R=json.loads((E/'LAUNCH-PROCESS.json').read_text())
+ ad=json.loads((E/'PHASE-ADMISSION.json').read_text())
+ assert ad['phase']==E.name and ad['exclusiveNativeGUI'] is True and ad['rootConversation']=='conv-3ffe18bd91cf4ed6903e9176b701739a'
+--- before/UI-INPUT.py
++++ after/UI-INPUT.py
+@@ -2,7 +2,7 @@
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+ observer=E/'OBSERVE-OWN-UI.py'
+-assert hashlib.sha256(observer.read_bytes()).hexdigest()=='2a403ab5c18c07d24d859afeb4666560a94657bed8c2dc1f5c520d961eb3180a'
++assert hashlib.sha256(observer.read_bytes()).hexdigest()=='6a710df775aa70d34de27702abef0daeef49edfb789e752117dfc0e6534e0318'
+ # Only definitions plus fresh app/CG/trust checks; no observation capture or other action.
+ exec(observer.read_text().split('out=[];observed=[]')[0],globals(),globals())
+ req=UI_REQUEST
+@@ -43,7 +43,9 @@
+   assert req['action']in('fileMenu','appleNotesMenu','queueCopy')
+   candidates=[n for n in ax.array(ax.copy(app,'AXMenuBar'),'AXChildren')if txt(ax,n,'AXTitle')=='File']
+   assert len(candidates)==1;node=candidates[0]
+- for i in req.get('path',[]):node=ax.array(node,'AXChildren')[i]
++ ancestry=[(list(),root)]
++ for i in req.get('path',[]):
++  node=ax.array(node,'AXChildren')[i];ancestry.append((ancestry[-1][0]+[i],node))
+  current=scan(ax,node)[0]
+  for key in ['role','subrole','title','description','identifier','value','bounds']:
+   assert current.get(key)==reviewed[0].get(key),(key,current,reviewed[0])
+@@ -129,19 +131,36 @@
+  # Check the target against all higher visible windows, including an own Settings window; unrelated disjoint windows remain untouched.
+  target=current.get('bounds',w['bounds'])
+  def intersects(a,b):return a['X']<b['X']+b['Width'] and b['X']<a['X']+a['Width'] and a['Y']<b['Y']+b['Height'] and b['Y']<a['Y']+a['Height']
++ # The observed Advanced modal is an AXSheet descendant with its own CG window.
++ # Only the three source-defined direction-sheet actions may use that exact owner.
++ visibleBounds=w['bounds'];owningSheetCG=None;owningSheetPath=None
++ if req['action']in('directionPicker','chooseBoth','advancedDone'):
++  sheetAncestors=[(path,n)for path,n in ancestry if ax.text(n,'AXRole')=='AXSheet']
++  if sheetAncestors:
++   assert scope=='window' and w['name']=='Apple Notes Sync' and len(sheetAncestors)==1
++   owningSheetPath,sheet=sheetAncestors[0]
++   witnessed=[z for z in previous[0]['AX']if z.get('path')==owningSheetPath]
++   assert len(witnessed)==1 and witnessed[0]['role']=='AXSheet'
++   sheetBounds=ax.geometry(sheet);assert sheetBounds==witnessed[0]['bounds']
++   ax.f.CFEqual.argtypes=[C.c_void_p,C.c_void_p];ax.f.CFEqual.restype=C.c_bool
++   assert ax.f.CFEqual(ax.copy(app,'AXFocusedWindow'),sheet),'The actual own attached sheet must hold current focus'
++   sheetWindows=[z for z in own if z['number']!=w['number'] and z['pid']==PID and z['bounds']==sheetBounds]
++   assert len(sheetWindows)==1,'Unique live same-PID CG owner of the actual AXSheet ancestor'
++   owningSheetCG=sheetWindows[0];visibleBounds=sheetBounds
+  visibleBefore=[]
+  for z in state['windows']:
+   if z['number']==w['number']:break
++  if owningSheetCG is not None and z==owningSheetCG:continue
+   if intersects(target,z['bounds']):visibleBefore.append(z)
+  assert not visibleBefore,{'targetObscuredBy':visibleBefore}
+  if req['action']not in('fileMenu','appleNotesMenu','queueCopy'):
+-  assert target['X']>=w['bounds']['X'] and target['Y']>=w['bounds']['Y'] and target['X']+target['Width']<=w['bounds']['X']+w['bounds']['Width'] and target['Y']+target['Height']<=w['bounds']['Y']+w['bounds']['Height'],'Target must actually be visible inside the own window'
++  assert target['X']>=visibleBounds['X'] and target['Y']>=visibleBounds['Y'] and target['X']+target['Width']<=visibleBounds['X']+visibleBounds['Width'] and target['Y']+target['Height']<=visibleBounds['Y']+visibleBounds['Height'],'Target must actually be visible inside its proven own window or attached sheet'
+  if req['action']in('expandInbox','selectExistingNote'):
+   attr='AXDisclosing' if req['action']=='expandInbox'else'AXSelected'
+   ax.a.AXUIElementIsAttributeSettable.argtypes=[C.c_void_p,C.c_void_p,C.POINTER(C.c_bool)];ax.a.AXUIElementIsAttributeSettable.restype=C.c_int
+   can=C.c_bool();assert ax.a.AXUIElementIsAttributeSettable(node,ax.string(attr),C.byref(can))==0 and can.value
+ 
+- intent=save('UI-INPUT-%02d-INTENT.json'%sequence,{'atUTC':now(),'request':req,'reviewedObservation':str(proof),'freshCG':w,'freshTarget':current,'appPID':PID,'controllerPID':R['controllerPID'],'remainingSeconds':left(),'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'ordinaryS07UIOnly':True,'noDirectModelOrLedgerWrite':True,'noNativeAppleNotesWrite':True,'noAutomaticRetry':True})
++ intent=save('UI-INPUT-%02d-INTENT.json'%sequence,{'atUTC':now(),'request':req,'reviewedObservation':str(proof),'freshCG':w,'freshTarget':current,'owningAttachedSheetCG':owningSheetCG,'owningAttachedSheetAXPath':owningSheetPath,'appPID':PID,'controllerPID':R['controllerPID'],'remainingSeconds':left(),'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'ordinaryS07UIOnly':True,'noDirectModelOrLedgerWrite':True,'noNativeAppleNotesWrite':True,'noAutomaticRetry':True})
+  if req['action']=='settings':ax.keyboard(43,1048576);code=0
+  elif req['action']in('expandInbox','selectExistingNote'):
+   attr='AXDisclosing' if req['action']=='expandInbox'else'AXSelected'
+--- before/UI-CALL.py
++++ after/UI-CALL.py
+@@ -1,11 +1,11 @@
+ # Finite trusted in-process call wrapper; records custody even if observation/input refuses.
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+-assert E.name in ('qa-s07-saved-copy-continuation-01',)
++assert E.name in ('qa-s07-saved-copy-continuation-02',)
+ mode=UI_MODE;assert mode in ('observe','input')
+ name='OBSERVE-OWN-UI.py' if mode=='observe'else'UI-INPUT.py'
+ source=E/name
+-expected={'OBSERVE-OWN-UI.py':'2a403ab5c18c07d24d859afeb4666560a94657bed8c2dc1f5c520d961eb3180a','UI-INPUT.py':'b874e9891600250952e4bbf1b82438a5a1f2a7eda64f9beefd28aadaaeb60a24'}
++expected={'OBSERVE-OWN-UI.py':'6a710df775aa70d34de27702abef0daeef49edfb789e752117dfc0e6534e0318','UI-INPUT.py':'8711019fdc2950cb36b89d4edc5d3be733bf120eb626a1e45844b63062277c08'}
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expected[name]
+ seq=len(list(E.glob('UI-CALL-*-ENTRY.json')))+1;assert seq<=48
+ def mark(suffix,v):
+--- before/COMPLETE-UI.py
++++ after/COMPLETE-UI.py
+@@ -1,6 +1,6 @@
+ # Existing UI-DONE completion pattern, with positive original-outbox qualification.
+ import pathlib,json,hashlib,datetime,os,subprocess,signal,time
+-E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01')
++E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02')
+ P=json.loads((E/'UI-PLAN.json').read_text());A=json.loads((E/'PHASE-ADMISSION.json').read_text());R=json.loads((E/'LAUNCH-PROCESS.json').read_text())
+ assert hashlib.sha256((E/'UI-PLAN.json').read_bytes()).hexdigest()==A['planSHA256']
+ deadline=datetime.datetime.fromisoformat(R['deadlineUTC'])
+--- before/PHYSICAL-AND-LOCKED-QUEUE.py
++++ after/PHYSICAL-AND-LOCKED-QUEUE.py
+@@ -1,5 +1,5 @@
+ import pathlib,json,hashlib,os,subprocess,time,datetime,fcntl,plistlib
+-E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01')
++E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-02')
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ def save(n,v):
+  p=E/n;b=(json.dumps(v,indent=2,ensure_ascii=False)+'\n').encode()
+--- before/UI-PLAN.json
++++ after/UI-PLAN.json
+@@ -110,12 +110,12 @@
+     "No tests or native dispatch during preparation."
+   ],
+   "noAutomaticSuccessor": true,
+-  "phase": "qa-s07-saved-copy-continuation-01",
+-  "runnerSHA256": "9f55a597067b845ac5831b6e1114faae0630d361545fc64fa95ec77426499363",
++  "phase": "qa-s07-saved-copy-continuation-02",
++  "runnerSHA256": "078c5368f9c82c245538141eb05ff0d080b2d9d621c0757968fedfbeaa026d84",
+   "runner": {
+-    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation/RUNNER.py",
++    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation02-preparation/RUNNER.py",
+     "bytes": 12591,
+-    "sha256": "9f55a597067b845ac5831b6e1114faae0630d361545fc64fa95ec77426499363"
++    "sha256": "078c5368f9c82c245538141eb05ff0d080b2d9d621c0757968fedfbeaa026d84"
+   },
+   "newNote": {
+     "title": "NBQ S07 edd324e7 20261211 copy 01",
+@@ -139,9 +139,9 @@
+   "maximumNewNote": 0,
+   "maximumQueueCopy": 1,
+   "maximumDirectionBothSelection": 1,
+-  "inputSHA256": "b874e9891600250952e4bbf1b82438a5a1f2a7eda64f9beefd28aadaaeb60a24",
+-  "wrapperSHA256": "70854fa20e5dcc4cae173646e81389f31cf021ab7680456230d4aa1c9297f90f",
+-  "observerSHA256": "2a403ab5c18c07d24d859afeb4666560a94657bed8c2dc1f5c520d961eb3180a",
++  "inputSHA256": "8711019fdc2950cb36b89d4edc5d3be733bf120eb626a1e45844b63062277c08",
++  "wrapperSHA256": "58b6bd492eae5fae65676c0d5ad538fb6d9778a6597263903625886adbd756b0",
++  "observerSHA256": "6a710df775aa70d34de27702abef0daeef49edfb789e752117dfc0e6534e0318",
+   "persistenceRequirement": {
+     "sourceContract": "Original NoteDocument autosave and enqueueCopy await save(atOrInside:) before readMarkdown/enqueue",
+     "minimumSecondsBetweenSavedFileReads": 0.6,
+@@ -181,5 +181,34 @@
+     },
+     "priorDirectionAndQueue": "importOnly / no queue",
+     "sourceCorrection": "Actual Advanced Y939 is below notesSync.settings viewport endingY786. Raw AX does include a scrollbar at[0,0,7]; the brief observer projection omitted it. The guarded alternative uses one normal pixel-scroll gesture in that exact own scroll area and does not rely on scrollbar absence. No generic input or direct property mutation."
++  },
++  "latestPriorPhase": {
++    "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01",
++    "receipts": {
++      "PHYSICAL-CLOSURE.json": "bdfed190332643449ed77c6cb554e25c04f9737645252c57cc63d0e0daa90cb5",
++      "PHYSICAL-PARTIAL-REASON-SUPPLEMENT.json": "128932eb175979f65edaa835947241961535094c7cd92dda1ec553042fe9bcfd",
++      "LOCKED-QUEUE-RECONCILIATION.json": "f3f5b6cf1198073f68dcbc1bc12ecfc68f1de52c6b4e752ba9925e60a89824a4",
++      "PHASE-RESULT.json": "c8fb4c2bbe339929e45a99ac5b8068e0b7f4a2a7592f6694d752d141ed343dcf",
++      "UI-OBSERVATION-05.json": "d4e370ad0a21414481bde0261810c452562dd53d9942ec6d5949b937cf523265",
++      "UI-OBSERVATION-05-WINDOW-00.png": "4c283c42c5dde633cfe1f9d9d5f5dd7342a041124f566329054897beba39dc92"
++    },
++    "actualResult": "PARTIAL: existing note selected, saved-byte checkpoint, Settings scrolled and Advanced opened; no direction or queue intent, no new note or text.",
++    "stateUnchanged": true,
++    "sourceContinuationOnly": true
++  },
++  "attachedSheetCorrection": {
++    "historicalObservation": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/UI-OBSERVATION-05.json",
++    "observationSHA256": "d4e370ad0a21414481bde0261810c452562dd53d9942ec6d5949b937cf523265",
++    "imageSHA256": "4c283c42c5dde633cfe1f9d9d5f5dd7342a041124f566329054897beba39dc92",
++    "historicalParentWindow": 5840,
++    "historicalSheetWindow": 5848,
++    "historicalAppPID": 26197,
++    "allowedActions": [
++      "directionPicker",
++      "chooseBoth",
++      "advancedDone"
++    ],
++    "scope": "Resolve the live descendant AXSheet in the actual requested path, require current focus and one same-PID CG window with exact geometry, use only that sheet bounds and exclude only that exact sheet from obstruction. All parent/target/freshness/state/foreign-window/action/deadline guards remain. Historical PID/window numbers are provenance, never future constants. No popup exemption.",
++    "rootAuthorization": "Parent explicit observed-sheet approval during continuation01, followed by standing authorization for narrow observed normal UI containment corrections within this exact route."
+   }
+ }
+--- before/STAGE-MAC1-FILES.py
++++ after/STAGE-MAC1-FILES.py
+@@ -1,12 +1,12 @@
+ import pathlib,json,hashlib,base64,subprocess,shlex,os
+-P=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation')
++P=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation02-preparation')
+ # Exact reviewed source bindings; no runtime admission or native action is created by this stage.
+ spec=[
+-('RUNNER.py', 'RUNNER.py', '9f55a597067b845ac5831b6e1114faae0630d361545fc64fa95ec77426499363'),
+-('UI-PLAN.json', 'UI-PLAN.json', 'c6aea92f414a64e5f93e3a8c79465d797f4c287a86f52012b968866db42e109a'),
+-('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', '2a403ab5c18c07d24d859afeb4666560a94657bed8c2dc1f5c520d961eb3180a'),
+-('UI-INPUT.py', 'UI-INPUT.py', 'b874e9891600250952e4bbf1b82438a5a1f2a7eda64f9beefd28aadaaeb60a24'),
+-('UI-CALL.py', 'UI-CALL.py', '70854fa20e5dcc4cae173646e81389f31cf021ab7680456230d4aa1c9297f90f'),
++('RUNNER.py', 'RUNNER.py', '078c5368f9c82c245538141eb05ff0d080b2d9d621c0757968fedfbeaa026d84'),
++('UI-PLAN.json', 'UI-PLAN.json', 'c9bc215f1860017e074cc47537699fc6a82051a5282b97ec08e4bf5135df918d'),
++('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', '6a710df775aa70d34de27702abef0daeef49edfb789e752117dfc0e6534e0318'),
++('UI-INPUT.py', 'UI-INPUT.py', '8711019fdc2950cb36b89d4edc5d3be733bf120eb626a1e45844b63062277c08'),
++('UI-CALL.py', 'UI-CALL.py', '58b6bd492eae5fae65676c0d5ad538fb6d9778a6597263903625886adbd756b0'),
+ ('S07-STATE-FENCES.py', 'S07-STATE-FENCES.py', 'a78dca68277ddbc13f365104fe10fb34cecc3977c51c118116f00614d83e571f')]
+ files=[]
+ for name,source,h in spec:
+@@ -26,6 +26,7 @@
+ 'qa-manual177-hebrew-batch-01/POST-BATCH-state.json':'5abc5f8e56bb059ef24a2a96222dc06786ff47ca541959372c6fdb5e7db50a0b',
+ 'shortcuts-raw-webarchive-v1-attempt03/PICKER-HELPER-03.py':'8014333c6454fe843137799dad6e4b6e43a29a5afd3bf92beaa56050385e3aa0'}.items()]
+ proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/PHYSICAL-CLOSURE.json', 'sha256': '6ec020b3e1242c303c5a1e2a4e8b10e3ec2ad45bd0178bd8ee9d18280c20661d'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/PHYSICAL-TITLE-HIT-SUPPLEMENT.json', 'sha256': '22784ffccc91223bd6e345251e09bf449b793b705aedf5a6d2d7c9bebb684583'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/LOCKED-QUEUE-RECONCILIATION.json', 'sha256': '257b4be45a56375adc7c7a1480ea6245694e0de0c9ce28d9b32d9b2b7894a2d9'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/SAVED-BYTES-CHECKPOINT.json', 'sha256': '3efcdd7962db79948148f1a88f989fbf4296b32c18630ba0e2bf88432d512440'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-INPUT-01-INTENT.json', 'sha256': '88408a7d4ff1c16e8879433bf050ce3f93c5c756a7ff171e8ace253988873513'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-INPUT-01-RESULT.json', 'sha256': '1dcbb9cf3ce43a58bfdd9479a2ec80b5e4a2e84548b475dae07c3564dbd844f1'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-INPUT-03-INTENT.json', 'sha256': '922cdc143dc94e1dc85492da58eb8f0a004e1decb15f57888d379342ba662df6'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-INPUT-03-RESULT.json', 'sha256': 'eb6b1aa97754f096727f98516f1fe0369217930daecfb58d72e9b0947a8a88d5'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-INPUT-04-INTENT.json', 'sha256': '082a6fbb8b4467c535e2c1fe765db98b62ad488ae1c7654b357c06db170263b1'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-INPUT-04-RESULT.json', 'sha256': '432711de0b77a63f7c4504afd5806e6116a9034ef94ceda0759f5d9b3ab0f740'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-OBSERVATION-07.json', 'sha256': 'b7d10e5bc4e46a87cec544366ba5f4bca719d3cb3e32ee4bcd9cf8b468c7b77c'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-new-ui-copy-01/UI-OBSERVATION-07-WINDOW-00.png', 'sha256': '8b3b72eb11a746d33f9556c0484b0ed33ff5887823fadbda157893cff78823fc'}]
++proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/PHYSICAL-CLOSURE.json', 'sha256': 'bdfed190332643449ed77c6cb554e25c04f9737645252c57cc63d0e0daa90cb5'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/PHYSICAL-PARTIAL-REASON-SUPPLEMENT.json', 'sha256': '128932eb175979f65edaa835947241961535094c7cd92dda1ec553042fe9bcfd'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/LOCKED-QUEUE-RECONCILIATION.json', 'sha256': 'f3f5b6cf1198073f68dcbc1bc12ecfc68f1de52c6b4e752ba9925e60a89824a4'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/PHASE-RESULT.json', 'sha256': 'c8fb4c2bbe339929e45a99ac5b8068e0b7f4a2a7592f6694d752d141ed343dcf'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/UI-OBSERVATION-05.json', 'sha256': 'd4e370ad0a21414481bde0261810c452562dd53d9942ec6d5949b937cf523265'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-saved-copy-continuation-01/UI-OBSERVATION-05-WINDOW-00.png', 'sha256': '4c283c42c5dde633cfe1f9d9d5f5dd7342a041124f566329054897beba39dc92'}]
+ APP='/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app/'
+ proofs += [{'path':APP+n,'sha256':h}for n,h in {
+ 'Contents/MacOS/Notebook':'e57534a6e9a1fd75fcddb80a08e1ea28781008698ece1322451d5148a0a0eb4b',
+@@ -33,7 +34,7 @@
+ 'Contents/Resources/Metadata.appintents/extract.actionsdata':'a6b3fcd2023a5c2bf67a8cae7315ccfbb92887c8452e073b0f58f5a7c05d4c80'}.items()]
+ remote=r"""import pathlib,json,hashlib,base64,sys,os,subprocess,re,shutil,time,datetime,fcntl,resource
+ start=time.monotonic();v=json.loads(sys.stdin.buffer.read(2097152))
+-B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence');E=B/'qa-s07-saved-copy-continuation-01'
++B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence');E=B/'qa-s07-saved-copy-continuation-02'
+ assert not os.path.lexists(E),'Existing namespace: inspect, no overwrite/retry'
+ def read(a):return subprocess.run(a,capture_output=True,text=True,timeout=4,check=True).stdout
+ unknown=[]

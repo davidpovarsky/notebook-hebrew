@@ -1,0 +1,84 @@
+{
+  "sourceOnly": true,
+  "noNewRuntime": true,
+  "carrier67": {
+    "path": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-Apple-Native-Recovery-20261211/carrier-raw-inspection02/INSPECTION.json",
+    "sha256": "2083c7ad6892a13fe5da35e58c711155b43580c617bd62c997f963bdbb7ce4c4",
+    "status": "NATIVE_RAW_WEBARCHIVE_BYTES_PARSED",
+    "nativeExecution": {
+      "exitCode": 0,
+      "terminationReason": null,
+      "sourceMetadataUnchanged": true,
+      "nativeUUID": "0EDD7E1E-7881-45E5-90DC-F1896D923B6D",
+      "dispatchCount": 1
+    },
+    "carrier": {
+      "originalPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/webarchive-bytes-v1/native-run02/CLI-OUTPUT.txt",
+      "bytes": 11178,
+      "sha256": "6564718b78e6f95a56b264601188e5266a5122cf9d7706a39a019472c939313a"
+    },
+    "totalDecodedBytes": 7677,
+    "archives": [
+      {
+        "originalSourceID": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICNote/p46",
+        "bytes": 2900,
+        "sha256": "07e2b4d203de1e3d65815a3121db993b486710f0cd9018c5b72e58c1b6c08f11",
+        "webArchivePlistParsed": true,
+        "resources": 2
+      },
+      {
+        "originalSourceID": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICNote/p45",
+        "bytes": 2883,
+        "sha256": "e4090ae919bad6e37fff16a45fcdccbdff5a3b5eaa6a968adc9b308f7ffb673a",
+        "webArchivePlistParsed": true,
+        "resources": 2
+      },
+      {
+        "originalSourceID": "x-coredata://11A48086-856C-4A18-B4A9-75D50D0BC265/ICNote/p43",
+        "bytes": 1894,
+        "sha256": "91591cfa16b12d915eda383b9f6fef0ad52eddf3a2446544acee011699faee20",
+        "webArchivePlistParsed": true,
+        "resources": 1
+      }
+    ],
+    "qualification": "Existing native Encode and retained bytes only; no native Decode or Notebook import claim."
+  },
+  "save61Attempt02": {
+    "resultSHA256": "44b8f1c133fbf48c51ecd7de8ab57e972914924016ac311098317ed3ab1bc8bb",
+    "physicalSHA256": "9ee37e29edaeca63b3b759639657ef41ba16166c9b5e3c4e79a39ea39e6a25da",
+    "summary": "No destination navigation or Open confirmation before original deadline; no output."
+  },
+  "save61Attempt03": {
+    "path": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-Apple-Native-Recovery-20261211/save61-attempt03/NATIVE-FAILURE-DIAGNOSIS.json",
+    "sha256": "aaf95718c4c29890ceb11933ce6b9e5910c14f5477284d02c749838458ea7d5e",
+    "result": "FAIL_NATIVE_SAVE_FILE_REPRESENTATION_ASSERTION_NO_OUTPUT",
+    "actualCLIExit": 1,
+    "rawFileCount": 0,
+    "attemptDispatchCount": 1,
+    "OpenConfirmationDispatchCount": 1,
+    "failureEvidence": {
+      "nativeLogSHA256": "f5e0f3b65e7adcd02b769709efff5dd8d00af36b3d84d59ad57e4c8ed63778bc",
+      "crashReportSHA256": "f2de294b7cef250233d2bbe620a798acf98a7e576bb68753276fb7493907d151",
+      "sequence": [
+        "WFFileRepresentation fails starting security-scoped access",
+        "Cannot represent file URL, returning nil",
+        "WFContentItem.m:162 assertion",
+        "NSInternalInconsistencyException: object must be a WFFileRepresentation, use itemWithObject: for objects",
+        "WFDefaultFileStorageService.saveFiles / WFSaveFileAction crashes SIGABRT; CLI reports XPC interrupted"
+      ]
+    },
+    "unsupportedAttribution": "The private failing URL is redacted; exact input-versus-destination URL and specific sandbox cause remain unproven. No permission/TCC/cache changes attempted.",
+    "helperHistory": {
+      "original07ccPreserved": true,
+      "helper03": "8014333c6454fe843137799dad6e4b6e43a29a5afd3bf92beaa56050385e3aa0",
+      "observedHelper03Failure": "After one CmdShiftG, AXFocusedWindow becomes AXSheet; AXTitle unsupported. Initial chat inference of no key was explicitly corrected from actual intent/readiness.",
+      "helper04": "b58fbd831ba82b30a13bb8df311e15766bf82e9ed6cf26fccefe7d27f7818d22",
+      "helper04Delta": "Resolve actual focused AXSheet via supported public AXWindow, then retain exact Open title/geometry and original CG window identity. One read-only current GOTO receipt; no CmdShiftG replay."
+    }
+  },
+  "zip55": {
+    "resultSHA256": "bddeeccf770612c6841316880762ed30635d2205945e92792b1ae67a38384710",
+    "physicalSHA256": "48ee0776b9f57cf98442012ba34144c88047d4ed5979e090e26fe3528750a74f",
+    "summary": "One original 60-second timeout, native exit -15, no retained output; failure stage unproven."
+  }
+}

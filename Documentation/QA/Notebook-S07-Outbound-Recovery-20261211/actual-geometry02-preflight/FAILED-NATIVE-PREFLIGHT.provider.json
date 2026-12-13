@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_c7256694fc99",
+    "type": "job_result",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1797018652.2724156,
+    "started_at": "2026-12-11T19:50:52.315896+00:00",
+    "finished_at": "2026-12-11T19:50:52.593893+00:00",
+    "duration_s": 0.28,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 330,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ae53cd50d09b4a658d632d8255071216/script.py\", line 41, in <module>\n    system=ax.hold(ax.a.AXUIElementCreateSystemWide());app=ax.copy(system,'AXFocusedApplication');focus=ax.copy(app,'AXFocusedUIElement')\n  File \"<string>\", line 81, in copy\nAssertionError: {'attribute': 'AXFocusedApplication', 'AXError': -25204}"
+  }
+}

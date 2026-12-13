@@ -1,0 +1,119 @@
+{
+  "absoluteInternalRows": 4,
+  "actualDiagnosisCommit": "4cba2f3bfee36a272ae9d12638e238692f67e84d",
+  "admissionAllAuthorityFlagsFalse": true,
+  "allFunctionNamesUnchanged": true,
+  "changedExistingWorkerFunctions": [
+    "snapshot"
+  ],
+  "changesOutsideFunctions": "Exact prior refusal/FULL and diagnostic metadata/RESULT/FULL predicates, successful prior GCP-provider bindings, fresh02 namespaces, and same no-follow device snapshot rechecked before deletion.",
+  "deletion": 0,
+  "entryAndPhysicalInverseIsNamespaceOnly": true,
+  "exactExternalDeviceLogRows": 1,
+  "exactSymlinkRows": 6,
+  "files": {
+    "ADMISSION.prepared.json": {
+      "bytes": 1309,
+      "sha256": "d4aec238176c77539b6c81afec91fdd02f000795df9c2d86bce4156e06fa7428"
+    },
+    "ENTRY-ENVELOPE.prepared.py": {
+      "bytes": 8233,
+      "sha256": "76879b6cc929d380649d7222dccbd6b9a3235ab36aeb1f338521562ee62eede7"
+    },
+    "INPUTS.json": {
+      "bytes": 1074,
+      "sha256": "71907035e3634ddff1ec5f875aaad01f4835ac0838a6ca43541c925c0347aec1"
+    },
+    "PHYSICAL.prepared.py": {
+      "bytes": 10352,
+      "sha256": "1d9f2b7f2fd2e5719ee4d7358ab54f3566febe636f0b243ba9a9d49d8dcc5969"
+    },
+    "PLAN.prepared.json": {
+      "bytes": 24527,
+      "sha256": "ce13fd1b4645b35a1b2a2a0c6cf91c2aac5dbff75f71539e1306d05725684332"
+    },
+    "RUN-COMPLETED-DEVICE.prepared.py": {
+      "bytes": 11877,
+      "sha256": "f3260b4c18de380587fb516020f709d942502b44c25b0d11406a55c08f49e2df"
+    },
+    "finite_observer.py": {
+      "bytes": 8311,
+      "sha256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+    },
+    "retire_exact_completed_device.py": {
+      "bytes": 24442,
+      "sha256": "05e6fd1fef3c501193c4a5cad8e35d95cda3bc20288994d923a0f55d374986ac"
+    },
+    "small_phase_launcher.py": {
+      "bytes": 2028,
+      "sha256": "5d0c0e480c1645118b7a44b13e30d71984aeddd46976d8aa07c5aebe2ccb1d41"
+    }
+  },
+  "forwardControlsSHA256": "4dc35311762ca026167964821dbe2f73d3b48ef0803909464fe9f9ed35386155",
+  "forwardWorkerSHA256": "bb1198f5db4ca1b8d3b1ab77406e7b695bdc3cce551c35ce91a75d4bdb8a9387",
+  "gcpProviderPrerequisites": [
+    {
+      "jobID": "job_ba0e2695d3b2",
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-native35db-retirement-01/PROVIDER-TERMINAL.json",
+      "sha256": "8763f1ab5bbbdcfd1ce5513156ad7f4ef6f95af76a0e1bafcfac1ccf3735c8f5"
+    },
+    {
+      "jobID": "job_08e8610d6b2d",
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-native35db-link-diagnosis-01/PROVIDER-TERMINAL.json",
+      "sha256": "acdfa60acbecc631d5ebfd5027456b5a6cfd1520df902186a205ff1855a971db"
+    }
+  ],
+  "inverseControlsSHA256": "02416696b88ac11287e757dcd2c6d475137979fba5aa0acf3279d0be0988ded4",
+  "inverseWorkerSHA256": "082823d512d591a3e37c659f1f7fc60ba5780815d32a1f896a50ac1fb8a5ae1d",
+  "macCalls": 0,
+  "metadataNanosecondsPreservedAsPythonIntegers": true,
+  "noGenericAbsoluteOrExternalAllowance": true,
+  "noSymlinkParentEscapeAllowed": true,
+  "noTargetFileContentOpen": true,
+  "originalBounds": {
+    "GCPNewDiskBytes": 16777216,
+    "GCPRAMBytes": 268435456,
+    "GCPReserveBytes": 100663296,
+    "RAMBytes": 536870912,
+    "active": 90,
+    "closure": 30,
+    "newDiskBytes": 134217728,
+    "whole": 120
+  },
+  "priorActuals": {
+    "linkDiagnosisMetadata": {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/native35db-device-link-diagnosis-01/DEVICE-LINK-METADATA.json",
+      "sha256": "fe994605e65dd078faac85fdbe5dbc372d7fd04c7f2315a9a78afce14406c006"
+    },
+    "linkDiagnosisPhysical": {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-link-diagnosis-01/PHYSICAL-CLOSURE.json",
+      "sha256": "6fd85c6e3b0defd005e75ebf29b793b7f2656f44865194d8232dd84ff5a5a02e"
+    },
+    "linkDiagnosisResult": {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/native35db-device-link-diagnosis-01/RESULT.json",
+      "sha256": "d26567221fb72053dbf2c0c1b058cf594c934065f61e1595a1e6d97fbbae9783"
+    },
+    "priorRetirementPhysical": {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-native35db-device-retirement-01/PHYSICAL-CLOSURE.json",
+      "sha256": "050965654daaf5dace4bfc1e006d0b1b93b57072568b5e6b3d3a02f8f35ac28a"
+    },
+    "priorRetirementResult": {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/native35db-device-retirement-01/RESULT.json",
+      "sha256": "1d0a94daf458c178bf52fccb1096afeb565d083e81cf659fb317f7548bc27900"
+    }
+  },
+  "priorBindingCommit": "4f95eba0d67cc5a19823dbf686f28a0a530c8912",
+  "receiptExpressionsEvaluatedAgainstExactExistingRawBytes": 8,
+  "relativeInternalRows": 1,
+  "runtimeAdmitted": false,
+  "schema": "NotebookExactSixSymlinkCorrectionSourceProof.v1",
+  "sourceOnly": true,
+  "testExecution": 0,
+  "unchangedHelpers": [
+    "INPUTS.json",
+    "small_phase_launcher.py",
+    "finite_observer.py"
+  ],
+  "unchangedPersistedCallerFunctionBodies": 5,
+  "unchangedWorkerFunctionBodies": 17
+}

@@ -1,0 +1,69 @@
+{
+  "WFQuickActionSurfaces": [],
+  "WFWorkflowActions": [
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.nothing",
+      "WFWorkflowActionParameters": {
+        "UUID": "E395AE1B-7631-5F48-8659-BCFFCDBBD917"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+      "WFWorkflowActionParameters": {
+        "AppIntentDescriptor": {
+          "ActionRequiresAppInstallation": true,
+          "AppIntentIdentifier": "AppleNotesSyncIntent",
+          "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+          "Name": "Notebook Synthetic QA d2f85ca0",
+          "TeamIdentifier": "NA6HPWARQ2"
+        },
+        "OpenWhenRun": false,
+        "UUID": "BEFA24C7-3666-55DA-BB83-95D8616490B5",
+        "action": "resumeSync",
+        "payload": {
+          "Value": {
+            "attachmentsByRange": {},
+            "string": "{\"confirmedPreviousRunEnded\":true,\"leaseEpoch\":11,\"sessionID\":\"6D04AF39-6A25-4729-A2F5-E22210403E3D\"}"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.output",
+      "WFWorkflowActionParameters": {
+        "UUID": "30C98A26-6C23-51D4-A696-FD1B59D0AF9E",
+        "WFOutput": {
+          "Value": {
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputName": "Recovered original QA session",
+                "OutputUUID": "BEFA24C7-3666-55DA-BB83-95D8616490B5",
+                "Type": "ActionOutput"
+              }
+            },
+            "string": "￼"
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    }
+  ],
+  "WFWorkflowClientVersion": "5114.0.8.3",
+  "WFWorkflowHasOutputFallback": false,
+  "WFWorkflowHasShortcutInputVariables": false,
+  "WFWorkflowIcon": {
+    "WFWorkflowIconGlyphNumber": 61440,
+    "WFWorkflowIconStartColor": 4282601983
+  },
+  "WFWorkflowImportQuestions": [],
+  "WFWorkflowInputContentItemClasses": [],
+  "WFWorkflowMinimumClientVersion": 1113,
+  "WFWorkflowMinimumClientVersionString": "1113",
+  "WFWorkflowName": "Notebook-QA-edd324e7-recover-session6D04-v5",
+  "WFWorkflowOutputContentItemClasses": [
+    "WFStringContentItem"
+  ],
+  "WFWorkflowTriggers": [],
+  "WFWorkflowTypes": []
+}

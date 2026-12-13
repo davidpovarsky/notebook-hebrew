@@ -1,0 +1,76 @@
+{
+  "at": "2026-12-12T04:44:49.232+00:00",
+  "admission": {
+    "absoluteDeadlineUTC": "2026-12-12T04:45:49.232+00:00",
+    "atUTC": "2026-12-12T04:44:49.232+00:00",
+    "authenticatedReturnedScopes": [
+      {
+        "owner": "P2 qualifier",
+        "physical": "7b93024acab0d681506be762a76979dae8751dcce37b2ae536b040514ff2726a",
+        "at": "2026-12-12T04:36:14+00:00"
+      },
+      {
+        "owner": "Apple preflight",
+        "physical": "2fabed03411b105feb4cb646d1b91db913a3f1fa331a9920207bae27e8fa46d3",
+        "at": "2026-12-12T04:26:10+00:00"
+      },
+      {
+        "owner": "P1 parse",
+        "physicalPrefix": "7a3d",
+        "scope": 0
+      },
+      {
+        "owner": "UIKit read",
+        "physicalPrefix": "8ac93",
+        "scope": 0
+      }
+    ],
+    "authorizeArchive": false,
+    "authorizeReadOnlyQualification": true,
+    "authorizeRetirement": false,
+    "authorizedByRoot": true,
+    "currentConsumerEvidence": {
+      "rootDisposition": "ROOT GO for sealed0f2a, enter by04:46 UTC. No current or planned compilation/non-read consumer of exact ef97 disposable1872objects/fivecaches; current1102 callback0721, Archive37b or proposedMac2b6d. Original907a finished and not reused as current acceptance. Both260-entryProducts/3894nonobjects/source/pins/raw protected.",
+      "soleOwnerACK": "msg-3a02c87f05ca486b89dbaa3cd79f5f87",
+      "originalQualificationFull": "e5ad4faee82db582e7fd7f534c852cef570942cb1dd84210f35dc12a72677ec6",
+      "originalNativeFull": "a3ac1e2c0069c650fa6ebb4b55c094c30197f36ffb3407c033784e3bc0254dcc"
+    },
+    "currentPeerEvidence": "Parent fresh ROOT GO: P2v9 FULL7b930 at04:36:14, Apple FULL2fab at04:26:10, P1parse FULL7a3d/UIKit READ FULL8ac93, scopes0; no new heavy admission received. Ordinary .5GiB disk/.5GiB RAM retained.",
+    "hardDeadlineUTC": "2026-12-12T04:45:49.232+00:00",
+    "joinedProducerPIDs": [],
+    "knownForeignScopes": [],
+    "osDiskReserveBytes": 4294967296,
+    "osRAMReserveBytes": 2684354560,
+    "owner": "/root/native_quality",
+    "peerAdditionalBudgetBytes": 536870912,
+    "peerAdditionalRAMBytes": 536870912,
+    "peerNewDiskBytes": 536870912,
+    "peerRAMBytes": 536870912,
+    "phase": "read-only-ef97-retention-completion",
+    "planSHA256": "abdbb70b5dae064c3ad4bc649ff6cfc0c6b96d0acf7e6a51f19cdbcdfdde4c9a",
+    "rootAdmissionReference": "ROOT GO /root to /root/native_quality, sealed0f2a ef97 read, enterBy2026-12-12T04:46:00+00:00; conv-3ffe18bd91cf4ed6903e9176b701739a; soleACK3a02c87f",
+    "rootAllocationConfirmed": true,
+    "rootConfirmsNoCurrentOrFutureEf97Consumer": true,
+    "rootConversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+    "schema": "NotebookEf97ReadOnlyAdmission.v1",
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "startByUTC": "2026-12-12T04:46:00+00:00"
+  },
+  "provider": {
+    "content": [
+      {
+        "type": "text",
+        "text": "2 validation errors for call[sentinel_script_run]\nhostname\n  Unexpected keyword argument [type=unexpected_keyword_argument, input_value='109bcd84-6a7a-475f-9c53-0cf427912d04', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/unexpected_keyword_argument\nprovenance\n  Unexpected keyword argument [type=unexpected_keyword_argument, input_value='Retained authenticated r... discovery or Mac call.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/unexpected_keyword_argument"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "remoteJobCreated": false,
+  "macScopeEntered": false,
+  "originalSourceUnchanged": true,
+  "reason": "INVALID_ARGUMENT: hostname and provenance were metadata-only fields incorrectly spread into script_run arguments; no remote invocation.",
+  "retryAuthorized": false
+}

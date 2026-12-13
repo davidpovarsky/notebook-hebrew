@@ -1,0 +1,45 @@
+{
+  "originalDriverSHA256": "23c8dd7efa40156fa61d1725834ca9dced1f9926576c1dc3c0eba1b151608066",
+  "newDriver": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/same-session-recovery05-run06-preparation/CONSENT-DRIVER-OUTPUT.py",
+    "sha256": "9e70979cbc9a3b3a3e4b9453ac7a5bdff988500bb78bccc3f3f7ac7ec5dadb89",
+    "bytes": 17829
+  },
+  "diff": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/same-session-recovery05-run06-preparation/RECOVERY-OUTPUT-PERMISSION.diff",
+    "sha256": "61289d938c69d3b9c81acbb25c71526391e05db9272071a45e91f7808998dce0",
+    "bytes": 4535
+  },
+  "deletingExactlyFunctionAndBranchRestoresOriginal": true,
+  "historicalActualPrompt": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual175-nextbatch01/CONSENT-PROMPT-09.json",
+    "sha256": "1bc95869588464b746ad6cfd7d4f0fef298aacec8b978639233dad84334f5153",
+    "screenshotSHA256": "abfa6469d448b803ea011a6b9a43747039feb08eacee9fe96b4fe6a6605573d5",
+    "fullDisplayedJSONObjectCount": 1,
+    "staticCounterExactlyObserved": {
+      "Privacy": 1,
+      "Allow “Notebook QA edd324e7 scoped manual v2” to output 1 text item?": 2,
+      "Rectangle": 1,
+      "List": 1,
+      "Rectangle Grid, Two By Two": 1,
+      "Show": 1,
+      "Don’t Allow": 1,
+      "Allow Once": 1,
+      "Always Allow": 1
+    },
+    "historicalWindowPIDGeometryNotFutureConstants": true
+  },
+  "originalSourceContract": "f0 AppleNotesSyncService.resumeBatchSyncJSON689-697 -> recoverInterruptedBatch -> encodeBridge(progress)494-496 ISO8601; NotesSyncBatches74-82/379-382",
+  "knownSourceGap": "Original quoted Notebook fallback cannot recognize output1text prompt, which has no Notebook recipient label",
+  "unchangedGuards": [
+    "current root/nativeUUID/graph/app/livePID",
+    "zeroPrivacybaseline",
+    "CG/AX owner/window matching",
+    "per-window anti-repeat and uncertainAction",
+    "max3 ordinaryAllow actions",
+    "original60native/80active/120whole",
+    "unknown/truncated/new-scope refusal"
+  ],
+  "notDurableAcceptance": "Only normal owned output permission recognition. Actual complete output and session/state/files still require separate post-run reconciliation.",
+  "newRuntimeOrHelperTests": 0
+}

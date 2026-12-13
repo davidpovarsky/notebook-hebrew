@@ -1,0 +1,20 @@
+{
+  "atUTC": "2026-12-11T19:01:22.447464+00:00",
+  "PID": 78503,
+  "PGID": 78503,
+  "startNewSession": true,
+  "argv": [
+    "/usr/bin/log",
+    "show",
+    "--style",
+    "json",
+    "--start",
+    "2026-12-11 18:22:45+0000",
+    "--end",
+    "2026-12-11 19:01:22+0000",
+    "--info",
+    "--debug",
+    "--predicate",
+    "(process == \"tccd\" OR process == \"UserNotificationCenter\") AND (eventMessage CONTAINS \"AppleEvents\" OR eventMessage CONTAINS \"Notes\" OR eventMessage CONTAINS \"sshd-keygen-wrapper\")"
+  ]
+}

@@ -1,0 +1,29 @@
+--- PHYSICAL.initial-7e64609e.py
++++ PHYSICAL.py
+@@ -6,14 +6,16 @@
+ P=json.loads((EV/'PLAN.json').read_text());D=pathlib.Path(P['scratch']);SOURCE=ROOT/'source';TARGET=pathlib.Path(P['target'])
+ EXPECTED_RESULT_SHA=sys.argv[1]
+ started=time.monotonic()
++wholeDeadline=json.loads((CONTROL/'PHASE-GRANT.json').read_text())['wholeDeadlineEpoch']
+ def budget(cap):
+- x=55-(time.monotonic()-started)
++ x=min(55-(time.monotonic()-started),wholeDeadline-time.time()-2)
+  if x<=0:raise TimeoutError('Finite external transfer closure exhausted')
+  return min(cap,x)
+ def sha(p):
+  h=hashlib.sha256()
+  with pathlib.Path(p).open('rb') as f:
+-  for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
++  for b in iter(lambda:f.read(1024*1024),b''):
++   budget(1);h.update(b)
+  return h.hexdigest()
+ def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def cmd(a,t=8):
+@@ -112,6 +114,7 @@
+  full={'outcome':'FULL_RETURN_ARCHIVED_C846_INTERMEDIATES_RETIREMENT','at':utc(),'phasePID':identity['pid'],'knownPIDs':sorted(pids),'recordedPrivatePGs':sorted(groups),'samples':samples,'allNormalLocksAvailable':True,'normalLocksReleased':True,'originalInputsUnchanged':True,'preservedContract':{'sourceFiles':710,'retainedDerivedEntries':len(baseline['files']),'pins':4,'leaseEvidenceUnchanged':True,'allProductsLocal':True},'resultSHA256':EXPECTED_RESULT_SHA,'actualResultStatus':result['status'],'returnedRAMGiB':.25,'returnedFutureNEWGiB':.0625,'nextPhaseAllocation':0,'sourceAndProductsDeleted':False,'filesystemRestoreVerified':True,'retirementCompleted':retired,'completedRetirementPaths':completed,'bothLocalZIPsRetained':True,'nativeCompilerGUIOrDevice':False,'freeBytes':os.statvfs('/System/Volumes/Data').f_bavail*os.statvfs('/System/Volumes/Data').f_frsize}
+ finally:
+  for f in reversed(locks):fcntl.flock(f,fcntl.LOCK_UN);f.close()
++assert time.time()<wholeDeadline,'Physical return did not meet the original whole deadline'
+ target=CN/'PHYSICAL-CLOSURE.json';assert not target.exists()
+ with target.open('x') as f:json.dump(full,f,indent=2);f.write('\n')
+ print(json.dumps({'path':str(target),'sha256':sha(target),'full':full}),flush=True)

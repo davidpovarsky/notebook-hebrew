@@ -1,0 +1,28 @@
+--- stage02/REMOTE-ENVELOPE.admission-unbound.py
++++ stage03/REMOTE-ENVELOPE.prepared.py
+@@ -1,6 +1,6 @@
+ import pathlib,json,hashlib,base64,datetime,time,subprocess,os,sys,socket,shutil,importlib.util
+ AD=ROOT_FILL_FRESH_ADMISSION
+-BASE=pathlib.Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd")
++BASE=pathlib.Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03")
+ DONOR=pathlib.Path("/Users/m1/builds/notebook-release-2026121101-6f7646b1-3ffe18bd/source")
+ CACHE=pathlib.Path("/Users/m1/caches/managed/sources/8e53126f8ff60a0ba4da64cf")
+ def sha(p):return hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
+@@ -55,7 +55,7 @@
+ print(json.dumps(ready),flush=True)
+ raw=sys.stdin.buffer.read(14000001);assert len(raw)<=14000000
+ packet=json.loads(raw);assert packet["admission"]==AD
+-expected={'control-source-01/source_stage_1102.py': 'bb4c96644051c3ba0d6f9e3e4921291ff2909018ee5ee56014d4175d1b9453a6', 'control-source-01/small_phase_launcher.py': '6c01e3a3fc277f2fe84338eed6dc14617287f21ad7daf34845cec0ac8e0ee4e4', 'control-source-01/finite_observer.py': '6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0', 'control-source-01/PLAN.source-stage.prepared.json': 'daaa79832694cd45de2bd9f92bcd44870a624153e28f47d5e2f388133ed1c313', 'inputs/SOURCE-57f8ff69.json': '731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007', 'inputs/objects-57f8ff69-after-6f7646b1.bundle': 'ae5a5254c101ff7ef05d1828ac05f3e08e704265011a30e4d56bae8392c0948a'}
++expected={'control-source-01/source_stage_1102.py': 'bb4c96644051c3ba0d6f9e3e4921291ff2909018ee5ee56014d4175d1b9453a6', 'control-source-01/small_phase_launcher.py': '6c01e3a3fc277f2fe84338eed6dc14617287f21ad7daf34845cec0ac8e0ee4e4', 'control-source-01/finite_observer.py': '6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0', 'control-source-01/PLAN.source-stage.prepared.json': '0c52a1ae9b46739de23b2f10fada680dd13b7c0812f64a38e126069237b55ec3', 'inputs/SOURCE-57f8ff69.json': '731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007', 'inputs/objects-57f8ff69-after-6f7646b1.bundle': 'a2ea38b474f96e03cdd9026fd47b73fe3f48a094c577a634cc4b5cc291eddd2c'}
+ assert set(packet["files"])==set(expected)
+ decoded={}
+ for rel,row in packet["files"].items():
+@@ -63,7 +63,7 @@
+  b=base64.b64decode(row["data"],validate=True)
+  assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==row["sha256"]
+  decoded[rel]=b
+-assert sum(map(len,decoded.values()))==9118397
++assert sum(map(len,decoded.values()))==9407460
+ assert deadline-time.time()>35
+ BASE.mkdir(mode=0o755);os.chown(BASE,501,20)
+ for name in ["control-source-01","inputs","transport-source-01"]:

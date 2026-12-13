@@ -1,0 +1,69 @@
+{
+  "nativeShortcut": {
+    "id": "2DF95A8C-4EE3-4222-A620-746DFB2350FE",
+    "name": "Notebook-QA-edd324e7-recover-session6D04-v5",
+    "actionCount": 3
+  },
+  "actionCount": 3,
+  "actions": [
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.nothing",
+      "WFWorkflowActionParameters": {
+        "UUID": "E395AE1B-7631-5F48-8659-BCFFCDBBD917"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0.AppleNotesSyncIntent",
+      "WFWorkflowActionParameters": {
+        "payload": "{\"confirmedPreviousRunEnded\":true,\"leaseEpoch\":11,\"sessionID\":\"6D04AF39-6A25-4729-A2F5-E22210403E3D\"}",
+        "AppIntentDescriptor": {
+          "ActionRequiresAppInstallation": true,
+          "BundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+          "AppIntentIdentifier": "AppleNotesSyncIntent",
+          "Name": "Notebook Synthetic QA d2f85ca0",
+          "TeamIdentifier": "NA6HPWARQ2"
+        },
+        "UUID": "BEFA24C7-3666-55DA-BB83-95D8616490B5",
+        "OpenWhenRun": false,
+        "action": "resumeSync"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.output",
+      "WFWorkflowActionParameters": {
+        "WFOutput": {
+          "Value": {
+            "string": "￼",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputUUID": "BEFA24C7-3666-55DA-BB83-95D8616490B5",
+                "Type": "ActionOutput",
+                "OutputName": "Recovered original QA session"
+              }
+            }
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "UUID": "30C98A26-6C23-51D4-A696-FD1B59D0AF9E"
+      }
+    }
+  ],
+  "copyChangeCount": 17,
+  "items": [
+    {
+      "index": 0,
+      "bytes": 187,
+      "sha256": "7528e0f51564356d3cd5334435e1c71f982495f8a19fa7161493f90ad6bd91e1"
+    },
+    {
+      "index": 1,
+      "bytes": 660,
+      "sha256": "cf897f9c44a5ff1c2c874aca1c4a12199c0a1cb11251b8880d0c2b3f54dc9778"
+    },
+    {
+      "index": 2,
+      "bytes": 457,
+      "sha256": "58d376448c0c199b0fb921751c49c448d40d9d6f9facd1794cd171526ea4d63c"
+    }
+  ]
+}

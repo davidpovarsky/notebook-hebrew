@@ -1,0 +1,113 @@
+{
+  "phase": "independent-file-snapshot",
+  "sourceSHA": "c84682089f25ce6381a93765da13bb0c55dea557",
+  "donorSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "startedAt": "2026-12-12T00:27:45.073905+00:00",
+  "controllerPID": 72142,
+  "controllerPGID": 72140,
+  "outcome": "FAILED_PARTIAL_PRESERVED",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "pid": 72143,
+      "pgid": 72143,
+      "at": "2026-12-12T00:27:45.082665+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T00:27:45.095200+00:00",
+      "stdoutBytes": 41,
+      "stderrBytes": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "pid": 72144,
+      "pgid": 72144,
+      "at": "2026-12-12T00:27:45.097000+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T00:27:45.138122+00:00",
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "pid": 72149,
+      "pgid": 72149,
+      "at": "2026-12-12T00:27:45.850768+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T00:27:45.862678+00:00",
+      "stdoutBytes": 41,
+      "stderrBytes": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "pid": 72150,
+      "pgid": 72150,
+      "at": "2026-12-12T00:27:45.864641+00:00",
+      "exitCode": 0,
+      "endedAt": "2026-12-12T00:27:45.882716+00:00",
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    },
+    {
+      "argv": [
+        "/Users/m1/.local/bin/mac-storage",
+        "plan",
+        "--workspace",
+        "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/source/Packages/NotebookKit",
+        "--project",
+        "Notebook",
+        "--profile",
+        "macOS-outbox-refresh-c8468208",
+        "--dependency-file",
+        "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/source/Packages/NotebookKit/Package.resolved",
+        "--dependency-file",
+        "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/source/Packages/NotesSyncKit/Package.resolved"
+      ],
+      "pid": 72151,
+      "pgid": 72151,
+      "at": "2026-12-12T00:27:45.885151+00:00",
+      "exitCode": 2,
+      "endedAt": "2026-12-12T00:27:46.289700+00:00",
+      "stdoutBytes": 0,
+      "stderrBytes": 61
+    }
+  ],
+  "filesCreated": 710,
+  "sourceRepresentation": "710-file snapshot, not a new Git checkout",
+  "rootAdmissionReference": "root-one-source-snapshot-3d411-6857-20261212T0025",
+  "resolverInvoked": false,
+  "compilerInvoked": false,
+  "appLaunched": false,
+  "donorBeforeVerified": true,
+  "allocatedBytes": 23539712,
+  "error": "('/Users/m1/.local/bin/mac-storage', 2, 'mac-storage: ValueError dependency file must be in workspace\\n')",
+  "exception": "AssertionError",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/control-source-01/stage_source_snapshot.py\", line 111, in <module>\n    managed=json.loads(run(command,8))\n  File \"/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/control-source-01/stage_source_snapshot.py\", line 35, in run\n    assert p.returncode==0,(args[0],p.returncode,err.decode(errors=\"replace\")[-300:])\nAssertionError: ('/Users/m1/.local/bin/mac-storage', 2, 'mac-storage: ValueError dependency file must be in workspace\\n')\n",
+  "endedAt": "2026-12-12T00:27:46.290115+00:00",
+  "secondsRemainingForExternalClosure": 118.133014291
+}

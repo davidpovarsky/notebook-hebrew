@@ -1,0 +1,325 @@
+{
+  "capacityArithmetic": {
+    "RAMComparison": "availableRAM >= ownRAMForecastBytes + operatingRAMMarginBytes + admission.peerAdditionalRAMBytes",
+    "actualSignAdmissionExists": false,
+    "comparison": "free > newDiskForecastBytes + operatingDiskMarginBytes + admission.peerAdditionalBudgetBytes",
+    "currentProtectionOrFloorChanged": false,
+    "hypotheticalHeadroomAfterEntireReceivingCapBeforeAnyOtherUseBytes": 32608256,
+    "initialOrdinaryOnlyDeficitBytes": 113168384,
+    "laterOrdinaryOnlyArithmeticHeadroomBytes": 166825984,
+    "laterOwnerHandoff": {
+      "atUTC": "2026-12-12T06:27:32+00:00",
+      "directoryRemovals": 0,
+      "from": "/root/asana_quality_storage",
+      "fullSHA256Prefix": "68971de0",
+      "objectAllocationNotCountedAgain": 287588352,
+      "objectsRetired": 472,
+      "rawFullIndependentlyReadByThisAnalysis": false,
+      "reportedFreeBytes": 7146147840,
+      "resultSHA256Prefix": "3639156b"
+    },
+    "noFreshFitClaimed": true,
+    "noReclaimAttribution": true,
+    "ordinaryOnlyRequiredDiskThresholdBytes": 6979321856,
+    "ordinaryPeerDiskBytes": 536870912,
+    "originalMac1OperatingDiskMarginBytes": 4294967296,
+    "originalOperatingRAMMarginBytes": 2147483648,
+    "originalOwnIncrementalDiskBytes": 2147483648,
+    "originalOwnRAMBytes": 805306368,
+    "peerFieldsInPreparedAdmission": null,
+    "priorAssignedPlanningFigure": {
+      "additionalBeyondOrdinary": 1811939328,
+      "authenticatedCurrentBreakdown": null,
+      "bytes": 8791261184,
+      "initialGapArithmeticWasConditionalOnThatFigure": 1925107712,
+      "isOriginalPersistentFloor": false,
+      "totalPeerAllowanceItWouldRequire": 2348810240
+    },
+    "receivingNEWCapBytes": 134217728,
+    "remainingDemand": [
+      "native2 output/result growth and actual FULL remain pending in this analysis",
+      "Mac2 unsigned Archive has its separate original5GiB NEW budget on Mac2; it is not a Mac1 OS margin",
+      "actual complete-archive packet/expanded receiving allocation remains null and must fit the unchanged128MiB receiving cap",
+      "after receiving, preserved archive bytes are already reflected in actual Mac1 free; sign own2GiB bounds new canonical/signed/export/unpacked/validation/stage growth",
+      "any actual compatible peers require a fresh explicit join; ended scopes must not become persistent margins"
+    ],
+    "rootInitialObservedFreeBytes": 6866153472
+  },
+  "conclusion": "The retained non-object rows provide limited future source-review candidates, not eligibility. The initially assigned1.9GB signing gap was based on an unsupported fixed-floor interpretation; exact original Mac1 baseline is6,979,321,856B with ordinary only. Later free/actual native outputs/transfer/peers must decide fit. No additional retirement requirement is established by these historical snapshots.",
+  "createdAtUTC": "2026-12-12T06:30:06.708984+00:00",
+  "currentProtectionChanged": false,
+  "deletionAuthorized": false,
+  "directConsumerFindings": {
+    "descriptorSHA256": "7d7c6ca5ab3cc2f828cff2073d74de05dcbfee5b4d5706b22ac93961c21c2b07",
+    "frozenTools": {
+      "release_config.py": "8b38f067fd251fc0843bdfdc3e100a9517d31284af9b97e593592d8cd1296bff",
+      "sign_and_export.py": "5aaf4b224ade9df5fb96c0dbd24e9cef97b32d63609fd34dc44c507efafef1de",
+      "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "validate_verified_ipa.py": "efc5415662c5be3aa01e7b2fd13f8761890e280f5cbbd3bb81bbb650210ba500"
+    },
+    "managedWrapperCaveat": "612cb calls post-command maintain(True,30,True); its incidental storage-pressure behavior is not disproved by this direct consumer read. No retirement while native/maintenance lacks actual FULL.",
+    "native": "9952 native branch rehashes Products/xctestrun/source/pins and invokes original test-without-building; no descriptor/copy/build branch. Preserve the complete product tree before and after.",
+    "nativeCommand": {
+      "argv": [
+        "/Users/m1/.local/bin/mac-storage",
+        "build",
+        "--workspace",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Packages/NotebookKit",
+        "--project",
+        "NotebookKit",
+        "--profile",
+        "ios-livecontrol-callbacks-3ffe18bd",
+        "--dependency-file",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Packages/NotebookKit/Package.resolved",
+        "--need-gib",
+        "2",
+        "--margin-gib",
+        "1",
+        "--",
+        "-xctestrun",
+        "${verifiedBft.xctestrun.path}",
+        "-destination",
+        "platform=iOS Simulator,id=${ownedDevice.udid}",
+        "-parallel-testing-enabled",
+        "NO",
+        "-maximum-concurrent-test-simulator-destinations",
+        "1",
+        "-test-timeouts-enabled",
+        "YES",
+        "-default-test-execution-time-allowance",
+        "240",
+        "-maximum-test-execution-time-allowance",
+        "300",
+        "-resultBundlePath",
+        "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-native-mac1-02/result.xcresult",
+        "-only-testing:NotebookKitTests/NotesSyncLiveControlTests/testLivePauseIntentForwardsExactFenceAndPropagatesFailure",
+        "-only-testing:NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence",
+        "test-without-building"
+      ],
+      "jsonPath": "/native/command"
+    },
+    "publication": "7ec checks native PASS/FULL proof, source710, IPA/hash, audit/merge evidence and original validation/upload command; no direct current0721 intermediate input.",
+    "signExport": "1571 and frozen sign_and_export5aaf consume the complete shipping xcarchive at canonical release root, source and signing validation; no direct current0721 intermediate input."
+  },
+  "futureCandidateCombinedAllocatedNotReclaim": 303460352,
+  "futureSourceReviewCandidates": [
+    {
+      "description": "Exact retained .d/.swiftdeps/.priors rows only; currently protected; possible regenerated compiler state after successful native2 and genuine FULL.",
+      "referenceManifest": "CANDIDATE-04.json",
+      "totals": {
+        "allocatedBytesNotReclaim": 91807744,
+        "fileCount": 944,
+        "logicalBytes": 89856266
+      }
+    },
+    {
+      "description": "266 .pcm and one zero-byte timestamp under exact current0721 SDKExplicitPrecompiledModules; future compiler-cache qualification only.",
+      "referenceManifest": "CANDIDATE-14.json",
+      "totals": {
+        "allocatedBytesNotReclaim": 211652608,
+        "fileCount": 267,
+        "logicalBytes": 211071456
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "bytes": 1156018,
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-current0721-readonly-inventory-01/CANDIDATE-04.json",
+      "sha256": "6b341aed3da3b0a38dbfce1774a62634f90c825f0b9d3b4a05dc449f5e92b7b2"
+    },
+    {
+      "bytes": 93146,
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-current0721-readonly-inventory-01/CANDIDATE-14.json",
+      "sha256": "ea0a5bbf6e7719ae60670251f70be2a0a2abb3f2079fea16051b01a760f592ec"
+    },
+    {
+      "bytes": 38278,
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-current0721-readonly-inventory-01/RESULT.from-stdout.json",
+      "sha256": "4f291cb58b47129c7f8f11a5210f45bed1055ff4e03c088d509b303a1b9b46af"
+    },
+    {
+      "bytes": 3422,
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-current0721-readonly-inventory-01/PHYSICAL-LATE-RECONCILIATION.json",
+      "sha256": "fbf97ef9ce74a3fd73220e7b47f4f7e1d4ce7cc8e5f0106e936a4befc366452a"
+    },
+    {
+      "bytes": 40026,
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/callback-qualification/callback_recovery.py",
+      "sha256": "9952534c942ad4466e23d81d87d8e2d089300b10a9cb06c9519ccddd68d93f39"
+    },
+    {
+      "bytes": 932,
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/callback-qualification/PLAN.callback-native.execution.json",
+      "sha256": "07bd75e0f7040e7c820e0f0cfcd48f621b99d3a96d70154f211414e040625033"
+    },
+    {
+      "bytes": 13834,
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/post_archive_execution.py",
+      "sha256": "1571e65bb418ae8811acd0af9d831d36c8231e872af402fa554a9b6e14e89ce2"
+    },
+    {
+      "bytes": 14427,
+      "path": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/publication_execution.py",
+      "sha256": "7ec71433c262f4c933faaa253afa12c355e90280c7a1810c303627aef714a7f0"
+    },
+    {
+      "bytes": 4556,
+      "path": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/unsigned-archive-transfer-01/PLAN.mac1-sign-export.prepared.json",
+      "sha256": "2bda52a5d0336a02a5ac0fb0ae93fd44241b59e7537bf86b21f04f76dec5337c"
+    },
+    {
+      "bytes": 3938,
+      "path": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/source-binding-01/PLAN.sign-export.prepared.json",
+      "sha256": "b0f2048ce9b6ea390714f1df4f97d8fc2499c3bca39fdc5951b3bee2cfeb70ef"
+    },
+    {
+      "bytes": 728,
+      "path": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/source-binding-01/ADMISSION.sign-export.example.json",
+      "sha256": "3dc06ac3d4e7410d2f706f2b3caa24634d59a88255ad1b4b2b2aa3680b2d1f7a"
+    },
+    {
+      "bytes": 3371,
+      "path": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/unsigned-archive-transfer-01/STREAM-PLAN.json",
+      "sha256": "892786ef568f79d547ad26e9fd0c79d6b1643b9b8a28b09347a3923dc80ff4f5"
+    },
+    {
+      "bytes": 3221,
+      "path": "/mnt/development/projects/notebook-apple-evidence-delivery-3ffe18bd/Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/unsigned-archive-transfer-01/PACK-SUPERVISOR-PLAN.json",
+      "sha256": "fa6f5287443b6778eff7ded22fe596d9e2ffa3e6b3f11c05608eb16aaa244d3e"
+    }
+  ],
+  "inventoryPhysicalTruth": "The original read missed its timely physical return; fbf97 is a separate late reconciliation, not eligibility or timely FULL.",
+  "macCalls": 0,
+  "mandatoryPreservation": [
+    "all current and preserved Products, including fat Products/NotebookKit.o",
+    "both exact static-proof LinkFileLists",
+    "full xctestrun descriptor and qualifier receipts",
+    "Build/ProfileData",
+    "Logs, raw xcresult, diagnostics and native/closure/lease evidence",
+    "source710 and all pinned checkout/repository custody",
+    "signing inputs, complete shipping xcarchive/dSYM and all release validation/audit/IPA evidence"
+  ],
+  "native2PassOrFullClaimed": false,
+  "nextBoundary": "Only a distinct future root-reviewed qualification after native2 actual PASS/FULL, current no-holder/lock/lease/state checks and preserved Products/receipts can establish eligibility. No remover/admission is prepared by this report.",
+  "owner": "/root/apple_notes_sync",
+  "reclaimedBytesClaimed": 0,
+  "retainedInventoryPublication": "7f4c3260 (full file SHA bindings below)",
+  "retainedRows": {
+    "candidate04NonObjects": {
+      "allocatedBytesNotReclaim": 113008640,
+      "fileCount": 2405,
+      "logicalBytes": 105662044
+    },
+    "candidate04SuffixTotals": {
+      "(no suffix)": {
+        "allocatedBytesNotReclaim": 704512,
+        "fileCount": 22,
+        "logicalBytes": 657649
+      },
+      ".LinkFileList": {
+        "allocatedBytesNotReclaim": 90112,
+        "fileCount": 2,
+        "logicalBytes": 87217
+      },
+      ".SwiftConstValuesFileList": {
+        "allocatedBytesNotReclaim": 98304,
+        "fileCount": 2,
+        "logicalBytes": 94032
+      },
+      ".SwiftFileList": {
+        "allocatedBytesNotReclaim": 81920,
+        "fileCount": 2,
+        "logicalBytes": 74102
+      },
+      ".d": {
+        "allocatedBytesNotReclaim": 39149568,
+        "fileCount": 472,
+        "logicalBytes": 38236082
+      },
+      ".dat": {
+        "allocatedBytesNotReclaim": 90112,
+        "fileCount": 2,
+        "logicalBytes": 88910
+      },
+      ".dia": {
+        "allocatedBytesNotReclaim": 1941504,
+        "fileCount": 474,
+        "logicalBytes": 144392
+      },
+      ".h": {
+        "allocatedBytesNotReclaim": 49152,
+        "fileCount": 2,
+        "logicalBytes": 41740
+      },
+      ".json": {
+        "allocatedBytesNotReclaim": 1044480,
+        "fileCount": 8,
+        "logicalBytes": 1018177
+      },
+      ".priors": {
+        "allocatedBytesNotReclaim": 10276864,
+        "fileCount": 2,
+        "logicalBytes": 10270032
+      },
+      ".stringsdata": {
+        "allocatedBytesNotReclaim": 2068480,
+        "fileCount": 471,
+        "logicalBytes": 510929
+      },
+      ".swiftconstvalues": {
+        "allocatedBytesNotReclaim": 1949696,
+        "fileCount": 470,
+        "logicalBytes": 28906
+      },
+      ".swiftdeps": {
+        "allocatedBytesNotReclaim": 42381312,
+        "fileCount": 470,
+        "logicalBytes": 41350152
+      },
+      ".swiftdoc": {
+        "allocatedBytesNotReclaim": 2121728,
+        "fileCount": 2,
+        "logicalBytes": 2114584
+      },
+      ".swiftmodule": {
+        "allocatedBytesNotReclaim": 8167424,
+        "fileCount": 2,
+        "logicalBytes": 8159372
+      },
+      ".swiftsourceinfo": {
+        "allocatedBytesNotReclaim": 2793472,
+        "fileCount": 2,
+        "logicalBytes": 2785768
+      }
+    },
+    "candidate14": {
+      "allocatedBytesNotReclaim": 211652608,
+      "fileCount": 267,
+      "logicalBytes": 211071456
+    },
+    "ceilingAfterOnlyLinkFileListExclusion": 324571136,
+    "combinedNonObjectCeiling": {
+      "allocatedBytesNotReclaim": 324661248,
+      "fileCount": 2672,
+      "logicalBytes": 316733500
+    },
+    "extentExclusivityOrCurrentIdentityProven": false,
+    "mandatoryRetainedLinkFileLists": {
+      "paths": [
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKit-t.build/Objects-normal/arm64/NotebookKit.LinkFileList",
+        "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750/Build/Intermediates.noindex/NotebookKit.build/Debug-iphonesimulator/NotebookKit-t.build/Objects-normal/x86_64/NotebookKit.LinkFileList"
+      ],
+      "totals": {
+        "allocatedBytesNotReclaim": 90112,
+        "fileCount": 2,
+        "logicalBytes": 87217
+      }
+    },
+    "recordedNlinkOne": true,
+    "recordedUniqueInodes": 2672
+  },
+  "schema": "NotebookCurrent0721FutureCapacitySourceAnalysis.v1",
+  "sourceOnly": true,
+  "unavailableEvidence": "Other14 candidate manifests are retained only as summary/hash references in GCP. Their full per-leaf rows were not retrieved or inferred, and none contributes a new eligible-byte total here."
+}

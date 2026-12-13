@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_813f3bdede57\",\"type\":\"job_result\",\"source\":\"script_run@host_4b47bdb65d00e49d\",\"severity\":\"warning\",\"tool\":\"script_run\",\"host\":\"host_4b47bdb65d00e49d\",\"status\":\"failed\",\"exit_code\":1,\"created_at\":1797047060.6435113,\"started_at\":\"2026-12-12T03:44:20.697481+00:00\",\"finished_at\":\"2026-12-12T03:48:29.880046+00:00\",\"duration_s\":249.18,\"error\":null,\"output_truncated\":false,\"timeout_s\":1800,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"state\\\": \\\"MAC1_BFT_ENTRY\\\", \\\"at\\\": \\\"2026-12-12T03:44:21.104712+00:00\\\", \\\"host\\\": \\\"Mac1\\\", \\\"phase\\\": \\\"callback-bft\\\", \\\"owner\\\": \\\"/root/asana_quality_storage\\\", \\\"entryPID\\\": 28843, \\\"entryPGID\\\": 28842, \\\"admissionSHA256\\\": \\\"a9b31ca7e53bf5cca5f4fe24c2a6b69423cfd142366d4c0f823c6633349065cf\\\", \\\"launcherTemplateSHA256\\\": \\\"ce7a5ed3c073a4da62d0ba6e7f0c18a31870eb4ca71bf115930ba95ff0190e40\\\", \\\"launcherFilledSHA256\\\": \\\"a6fc9d1dbaaf0e2a4427b313660b08402168cb1244a2fc939cf596304f85da62\\\", \\\"producerCensus\\\": {\\\"xcodebuild\\\": [], \\\"swift-build\\\": [], \\\"swift-frontend\\\": [], \\\"swiftc\\\": [], \\\"clang\\\": []}, \\\"absoluteDeadlineUTC\\\": \\\"2026-12-12T04:11:29.121780+00:00\\\", \\\"budgetsReleased\\\": false, \\\"automaticSuccessor\\\": false}\\n{\\\"state\\\": \\\"DISPATCHED_ONCE\\\", \\\"phase\\\": \\\"callback-bft\\\", \\\"wrapperPID\\\": 28850, \\\"wrapperPGID\\\": 28850}\\n{\\\"state\\\": \\\"WRAPPER_TERMINAL\\\", \\\"exitCode\\\": 1, \\\"wrapperPID\\\": 28850, \\\"wrapperPGID\\\": 28850, \\\"endedAt\\\": \\\"2026-12-12T03:48:29.863860+00:00\\\", \\\"elapsedSeconds\\\": 248.72115433300002, \\\"budgetsReleased\\\": false, \\\"requiresExternalPhysicalClosure\\\": true}\"}}",
+      "type": "text"
+    }
+  ],
+  "isError": false,
+  "structuredContent": {
+    "job": {
+      "created_at": 1797047060.6435113,
+      "duration_s": 249.18,
+      "error": null,
+      "exit_code": 1,
+      "finished_at": "2026-12-12T03:48:29.880046+00:00",
+      "host": "host_4b47bdb65d00e49d",
+      "id": "job_813f3bdede57",
+      "notified": {
+        "resend": null,
+        "telegram": null
+      },
+      "notify_spec": {},
+      "output": "{\"state\": \"MAC1_BFT_ENTRY\", \"at\": \"2026-12-12T03:44:21.104712+00:00\", \"host\": \"Mac1\", \"phase\": \"callback-bft\", \"owner\": \"/root/asana_quality_storage\", \"entryPID\": 28843, \"entryPGID\": 28842, \"admissionSHA256\": \"a9b31ca7e53bf5cca5f4fe24c2a6b69423cfd142366d4c0f823c6633349065cf\", \"launcherTemplateSHA256\": \"ce7a5ed3c073a4da62d0ba6e7f0c18a31870eb4ca71bf115930ba95ff0190e40\", \"launcherFilledSHA256\": \"a6fc9d1dbaaf0e2a4427b313660b08402168cb1244a2fc939cf596304f85da62\", \"producerCensus\": {\"xcodebuild\": [], \"swift-build\": [], \"swift-frontend\": [], \"swiftc\": [], \"clang\": []}, \"absoluteDeadlineUTC\": \"2026-12-12T04:11:29.121780+00:00\", \"budgetsReleased\": false, \"automaticSuccessor\": false}\n{\"state\": \"DISPATCHED_ONCE\", \"phase\": \"callback-bft\", \"wrapperPID\": 28850, \"wrapperPGID\": 28850}\n{\"state\": \"WRAPPER_TERMINAL\", \"exitCode\": 1, \"wrapperPID\": 28850, \"wrapperPGID\": 28850, \"endedAt\": \"2026-12-12T03:48:29.863860+00:00\", \"elapsedSeconds\": 248.72115433300002, \"budgetsReleased\": false, \"requiresExternalPhysicalClosure\": true}",
+      "output_truncated": false,
+      "read": false,
+      "severity": "warning",
+      "source": "script_run@host_4b47bdb65d00e49d",
+      "started_at": "2026-12-12T03:44:20.697481+00:00",
+      "status": "failed",
+      "timeout_s": 1800,
+      "tool": "script_run",
+      "type": "job_result"
+    },
+    "ok": true
+  }
+}

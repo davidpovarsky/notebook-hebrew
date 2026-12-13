@@ -1,0 +1,29 @@
+{
+  "startedAtUTC": "2026-12-11T10:41:24.051907+00:00",
+  "observerID": "soak2h-observer-01",
+  "controllerPID": 25811,
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "status": "FAILED_PRESERVED_NO_AUTOMATIC_REPLAY",
+  "nativeAcceptance": "NOT_COMPLETE",
+  "error": "OWN_CHILD_EXIT 1 execution error: Error: TypeError: $.CGPreflightScreenCaptureAccess is not a function. (In '$.CGPreflightScreenCaptureAccess()', '$.CGPreflightScreenCaptureAccess' is undefined) (-2700)\n",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-source-cc354588/mac_soak_observer.py\", line 778, in execute\n    self.original_preflight()\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-source-cc354588/mac_soak_observer.py\", line 251, in original_preflight\n    trust = self.jxa('ObjC.import(\"ApplicationServices\");ObjC.import(\"CoreGraphics\");'\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/runners/mac_recovery_200_trusted_observed_cd2fea9b.py\", line 169, in jxa\n    return json.loads(self.run([\"/usr/bin/osascript\", \"-l\", \"JavaScript\", \"-e\", code],\n  File \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/runners/mac_recovery_200_trusted_observed_cd2fea9b.py\", line 165, in run\n    raise RuntimeError(\"OWN_CHILD_EXIT %s %s\" % (p.returncode, err[-1000:]))\nRuntimeError: OWN_CHILD_EXIT 1 execution error: Error: TypeError: $.CGPreflightScreenCaptureAccess is not a function. (In '$.CGPreflightScreenCaptureAccess()', '$.CGPreflightScreenCaptureAccess' is undefined) (-2700)\n\n",
+  "endedAtUTC": "2026-12-11T10:41:24.369539+00:00",
+  "elapsedSeconds": 0.318729708,
+  "monotonicClockDomain": "POSIX_CLOCK_MONOTONIC_BOOT_EPOCH_NANOSECONDS_V1",
+  "state": null,
+  "physicalClosure": {
+    "physicallyClosed": true,
+    "qualification": "This observer never owned or launched the app"
+  },
+  "handedOff": false,
+  "transferUncertain": false,
+  "peakCombinedRSSBytes": 0,
+  "actualRunnerSHA256": "f84dc426f4d0fbfbf84d76f8bd811eb5d02c03c9720c4cd1e4a394fc356553a9",
+  "protocolSHA256": "c7325f78dc8cd7a3ba77e70e53997f4f9b0aef6735a2beb0f8e5826c127e3919",
+  "originalAppMembersExactAfter": true,
+  "originalHelperSHA256": "cd2fea9bd48dcf89e8dee4bae0494d4d0084b6120028fbb84dac8380415b0381",
+  "noUnobservedDurationCredit": true,
+  "phaseReceipt": null,
+  "noSaveBoundaryOrACKFaultCredit": true,
+  "noOrientationOrSanitizerCredit": true
+}

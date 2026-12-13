@@ -1,0 +1,42 @@
+--- before/archive_cache_copy.py
++++ after/archive_cache_copy.py
+@@ -196,7 +196,7 @@
+     hw=int(probe("physical-memory",["/usr/sbin/sysctl","-n","hw.memsize"],3))
+     needdisk=plan["newDiskForecastBytes"]+ad["operatingDiskMarginBytes"]+ad["peerAdditionalBudgetBytes"]
+     needram=plan["ownRAMForecastBytes"]+ad["operatingRAMMarginBytes"]+ad["peerAdditionalRAMBytes"]
+-    assert fresh["available"] and fresh["pressure"]!=4
++    assert fresh["available"] and fresh["pressure"]<4
+     assert shutil.disk_usage(src).free>needdisk and hw*fresh["freePercent"]/100>=needram
+     census=probe("producer-census",["/bin/ps","-axo","pid=,comm="],3).decode().splitlines()
+     producer_names={"xcodebuild","swift-frontend","swiftc","clang","xctest"}
+--- before/PLAN.archive-cache-copy.prepared.json
++++ after/PLAN.archive-cache-copy.prepared.json
+@@ -115,7 +115,7 @@
+   "GCPRAMForecastBytes": 268435456,
+   "GCPReserveBytes": 100663296,
+   "controllerFile": "archive_cache_copy.py",
+-  "controllerSHA256": "2dbf90729a10db121c62f302a80065e92416f376bd03899a9fbf01f454e880bc",
++  "controllerSHA256": "b155fafe5c9ce489f3eb62599d81958c5c2d4d84b37eb8a04b416bb5fd17433a",
+   "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+   "launcherSHA256": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a",
+   "provenance": {
+@@ -136,7 +136,7 @@
+   "automaticRetry": false,
+   "automaticSuccessor": false,
+   "transportFiles": {
+-    "archive_cache_copy.py": "2dbf90729a10db121c62f302a80065e92416f376bd03899a9fbf01f454e880bc",
++    "archive_cache_copy.py": "b155fafe5c9ce489f3eb62599d81958c5c2d4d84b37eb8a04b416bb5fd17433a",
+     "RUN-CACHE-COPY.prepared.py": "aee01e427a5b2ad665bd0f75b5f1228ed41e487a4b80179542ccdb67ca203516",
+     "REMOTE-ENVELOPE.prepared.py": "737a8ec9345daf86eac0aa22ff3af0b6ef226e5d9fceb4ceb77f0c783786ae71",
+     "PHYSICAL.prepared.py": "ab47b34526879a944f4b2ca010df0660aadbd1e9f519f0d6a49b7bb2d1404319",
+--- before/ADMISSION.example.json
++++ after/ADMISSION.example.json
+@@ -2,7 +2,7 @@
+   "rootAllocationConfirmed": false,
+   "owner": "/root/asana_quality_storage",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+-  "planSHA256": "ff4fc4a5a8570c19ee3a43255b5ff802d14fdc42402ec3aef897c8e85ff958f7",
++  "planSHA256": "05fb25afadd72a50549cb79b1b4031f9ab76c2b841b981501ff807e2a2582ec5",
+   "rootAdmissionReference": null,
+   "startByUTC": null,
+   "absoluteDeadlineUTC": null,

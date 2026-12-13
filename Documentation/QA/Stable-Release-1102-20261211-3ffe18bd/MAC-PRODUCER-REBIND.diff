@@ -1,0 +1,134 @@
+--- c3d2-original
++++ mac_qa_build_1102.py
+@@ -1,8 +1,10 @@
+ from pathlib import Path
+-import os,json,hashlib,stat,subprocess,time,datetime,signal,fcntl,traceback,contextlib,plistlib
+-root=Path("/Users/m1/builds/notebook-sync-quality-d2f85ca0")
++import os,json,hashlib,stat,subprocess,time,datetime,signal,fcntl,traceback,contextlib,plistlib,sys
++from finite_observer import memory_observation, bounded_timeout
++root=Path("/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd")
+ src=root/"source";ev=root/"evidence/app-macos-qa-build-01"
+-plan=json.loads((ev/"PLAN-JOBS1-RSS15.json").read_text())
++plan_path=Path(sys.argv[1]); admission_path=Path(sys.argv[2])
++plan=json.loads(plan_path.read_text())
+ manifest_path=root/plan["sourceManifest"];manifest=json.loads(manifest_path.read_text())
+ env=dict(os.environ,DEVELOPER_DIR="/Applications/Xcode.app/Contents/Developer",GIT_TERMINAL_PROMPT="0")
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+@@ -16,6 +18,15 @@
+   p=src/f["path"]
+   if not p.is_file() or p.stat().st_size!=f["bytes"] or sha(p)!=f["sha256"] or stat.S_IMODE(p.stat().st_mode)!=(int(f["mode"],8)&0o777):bad.append(f["path"])
+  return bad
++def verify_pins():
++ checked=[]
++ for pin in plan["pins"]:
++  checkout=Path(plan["cachePlan"]["sources"])/"checkouts"/pin["directory"]
++  head=subprocess.check_output(["/usr/bin/git","-C",str(checkout),"rev-parse","HEAD"],text=True,env=env,timeout=bounded_timeout(operation_deadline,5)).strip()
++  clean=subprocess.check_output(["/usr/bin/git","-C",str(checkout),"status","--porcelain","--untracked-files=all"],text=True,env=env,timeout=bounded_timeout(operation_deadline,5)).strip()
++  assert head==pin["revision"] and not clean, "Pinned package checkout is not exact and clean: "+pin["directory"]
++  checked.append({"directory":pin["directory"],"revision":head,"trackedAndUntrackedClean":True})
++ return checked
+ monitoring_gaps=[]
+ def rows(group):
+  if group is None:return []
+@@ -70,31 +81,52 @@
+   elif p.is_file():files.append({"path":str(p.relative_to(base)),"bytes":p.stat().st_size,"sha256":sha(p)})
+  return {"path":str(base),"files":files,"symlinks":links}
+ operation_deadline=time.monotonic()+1500
+-result={"host":os.uname().nodename,"hostRole":"Mac2","sourceSHA":manifest["sourceSHA"],"manifestSHA256":sha(manifest_path),"runnerPID":os.getpid(),"owner":"/root/native_quality","startedAt":now(),"outcome":"NOT_RUN","scope":"Actual original Notebook app and four extensions for macOS arm64, isolated QA bundle; not runtime UI or distribution signing","command":plan["command"]}
++result={"host":os.uname().nodename,"hostRole":"Mac1","sourceSHA":manifest["sourceSHA"],"manifestSHA256":sha(manifest_path),"runnerPID":os.getpid(),"owner":"/root/native_quality","startedAt":now(),"outcome":"NOT_RUN","scope":"Actual original Notebook app and four extensions for macOS arm64, isolated QA bundle; not runtime UI or distribution signing","command":plan["command"]}
+ lock=None;package_lock=None;proc=None;phase_group=None
+ try:
++ assert os.getuid()==501 and os.uname().nodename==plan["hostname"]
+  assert not (ev/"RESULT.json").exists()
+- admission=json.loads((ev/"ADMISSION.json").read_text())
+- assert admission["sourceSHA"]==manifest["sourceSHA"]=="f0b1de974750e5430bdfc747a3568e60aaba4f57"
++ admission=json.loads(admission_path.read_text())
++ assert sha(plan_path)==admission["planSHA256"] and sha(Path(__file__))==plan["controllerSHA256"]
++ assert sha(manifest_path)==plan["sourceManifestSHA256"] and len(manifest["files"])==710
++ assert plan["state"]=="READY_ACTUAL_SOURCE_AND_MANAGED_PLAN_BOUND"
++ assert plan["cachePlan"] and plan["sourceStageReceiptSHA256"] and plan["sourceStageClosureSHA256"]
++ assert plan["cacheSourceCopySHA256"] and sha(Path(plan["cacheSourceCopyPath"]))==plan["cacheSourceCopySHA256"]
++ assert plan["ASCObservationSHA256"] and sha(Path(plan["ASCObservationPath"]))==plan["ASCObservationSHA256"]
++ asc=json.loads(Path(plan["ASCObservationPath"]).read_text())
++ assert asc["sourceSHA"]==manifest["sourceSHA"] and asc["builds"]==[] and asc["uploads"]==[], "Build1102 is already present or upload state is not clear"
++ assert admission["sourceSHA"]==manifest["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+  assert admission["owner"]=="/root/native_quality" and admission["rootAllocationConfirmed"] is True
+- assert not verify(),"Frozen source mismatch"
++ assert not verify(),"Chosen source mismatch"
++ assert subprocess.check_output(["/usr/bin/git","-C",str(src),"rev-parse","HEAD"],text=True,timeout=5).strip()==manifest["sourceSHA"]
++ assert not subprocess.check_output(["/usr/bin/git","-C",str(src),"status","--porcelain","--untracked-files=no"],text=True,timeout=5).strip()
++ remaining=datetime.datetime.fromisoformat(admission["absoluteDeadlineUTC"]).timestamp()-time.time()
++ assert 60<remaining<=1560
++ operation_deadline=min(operation_deadline,time.monotonic()+remaining-60)
+  lock=(root/"notebookkit.operation.lock").open("a+");fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+  package_lock=Path(plan["packageWriterLock"]).open("a+");fcntl.flock(package_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++ result["dependencyPinsBefore"]=verify_pins()
+  gui=subprocess.check_output(["/bin/launchctl","managername"],text=True,timeout=5).strip();assert gui=="Aqua",gui
+  toolchain_file=Path("/Applications/Xcode.app/Contents/version.plist")
+  assert sha(toolchain_file)==plan["exactToolchainVersionPlistSHA256"],"Toolchain version file changed"
+  tc=plistlib.loads(toolchain_file.read_bytes())
+  toolchain="Xcode "+tc["CFBundleShortVersionString"]+"\nBuild version "+tc["ProductBuildVersion"]
+  assert toolchain=="Xcode 27.0\nBuild version 27A266a",toolchain
+- assert sha(root/"evidence/source-stage-mac2-01/RESULT.json")==plan["sourceStageReceiptSHA256"]
+- assert sha(root/"evidence/source-stage-mac2-01/PHYSICAL-CLOSURE.json")==plan["sourceStageClosureSHA256"]
++ assert sha(root/"evidence/source-stage-01/RESULT.json")==plan["sourceStageReceiptSHA256"]
++ assert sha(root/"evidence/source-stage-01/PHYSICAL-CLOSURE.json")==plan["sourceStageClosureSHA256"]
+  requirement=plan["newDiskEstimateBytes"]+plan["operatingMarginBytes"]+admission["peerAdditionalBudgetBytes"]
++ memory=memory_observation(time.monotonic()+6)
++ assert memory["available"] and memory["pressure"]<4, "Fresh memory observation unavailable or critical"
++ capacity=int(subprocess.check_output(["/usr/sbin/sysctl","-n","hw.memsize"],text=True,timeout=3))
++ assert capacity*memory["freePercent"]/100 >= plan["additionalRAMPlanningBytes"]+2147483648+admission["peerAdditionalRAMBytes"], "Fresh RAM does not fit original forecast and actual peer budgets"
++ result["memoryAdmission"]=memory
+  result.update({"bootstrap":gui,"toolchain":toolchain,"admission":admission,"freeBytesBefore":free(),"estimatedIncrementalBytes":plan["newDiskEstimateBytes"],"operatingMarginBytes":plan["operatingMarginBytes"],"requiredAdmissionBytes":requirement,"estimateIsEnforcedAllocation":False,"rssScope":"Observed own PG plus runner and compiler requests carrying unique source or cache411 paths; deduplicated by PID; unidentifiable shared service memory is excluded", "monitoredOwnedRSSLimitBytes":plan["monitoredOwnedRSSLimitBytes"], "rssLimitIsOSAllocationGuarantee":False,"runtimeEmergencyDiskFloorBytes":805306368})
+  assert result["freeBytesBefore"]>requirement,"Measured capacity does not fit current app estimate plus peer growth plus operating margin"
+  assert not Path(plan["command"][plan["command"].index("-resultBundlePath")+1]).exists(),"Result bundle already exists"
+  write("PREFLIGHT.json",result)
+  samples=[];peak=0;attributed_peak=0;stop_reason=None;critical_since=None;started=now();log=ev/"build.log"
+  with log.open("wb") as out:
++  bounded_timeout(operation_deadline,1)
+   proc=subprocess.Popen(plan["command"],cwd=src,env=env,stdout=out,stderr=subprocess.STDOUT,start_new_session=True)
+   phase_group=proc.pid
+   write("BUILD-RUN.json",{"startedAt":started,"pid":proc.pid,"pgid":proc.pid,"command":plan["command"]})
+@@ -121,15 +153,16 @@
+     try:proc.wait(timeout=15)
+     except subprocess.TimeoutExpired:
+      with contextlib.suppress(ProcessLookupError):os.killpg(phase_group,signal.SIGKILL)
+-     proc.wait()
++     proc.wait(timeout=bounded_timeout(operation_deadline+60,5))
+     break
+    time.sleep(3)
+-  rc=proc.wait()
++  rc=proc.wait(timeout=bounded_timeout(operation_deadline+60,5))
+  phase={"startedAt":started,"endedAt":now(),"exitCode":rc,"stopReason":stop_reason,"peakObservedGroupRSSBytes":peak,"peakObservedAttributedRSSBytes":attributed_peak,"monitoredOwnedRSSLimitBytes":plan["monitoredOwnedRSSLimitBytes"],"samples":samples,"monitoringGaps":monitoring_gaps,"logBytes":log.stat().st_size,"logSHA256":sha(log)}
+  write("BUILD-RESULT.json",phase)
+  result["build"]={k:v for k,v in phase.items() if k!="samples"}
+  assert rc==0 and stop_reason is None,"Full app build command failed"
+  assert not verify(),"Frozen source changed during build"
++ result["dependencyPinsAfter"]=verify_pins()
+  products=Path(plan["cachePlan"]["derived"])/"Build/Products"
+  app=products/"Debug/Notebook.app"
+  assert app.is_dir(),"Actual macOS QA app product missing"
+@@ -141,7 +174,7 @@
+   assert artifact.is_dir(),str(artifact)+" missing"
+   info=plistlib.loads((artifact/"Contents/Info.plist").read_bytes())
+   assert info["CFBundleIdentifier"]==expected[artifact.name],(artifact.name,info)
+-  assert info["CFBundleShortVersionString"]=="1.5.2" and str(info["CFBundleVersion"])=="2026120702"
++  assert info["CFBundleShortVersionString"]=="1.5.2" and str(info["CFBundleVersion"])=="2026121102"
+   signing=probe("codesign-"+artifact.stem,["/usr/bin/codesign","--verify","--deep","--strict","--verbose=4",str(artifact)])
+   assert signing["exitCode"]==0,(artifact.name,"codesign failed")
+   entitlements=probe("entitlements-"+artifact.stem,["/usr/bin/codesign","--display","--entitlements","-",str(artifact)])
+@@ -179,7 +212,7 @@
+   try:proc.wait(timeout=15)
+   except subprocess.TimeoutExpired:
+    with contextlib.suppress(ProcessLookupError):os.killpg(phase_group,signal.SIGKILL)
+-   proc.wait()
++   proc.wait(timeout=bounded_timeout(operation_deadline+60,5))
+ finally:
+  result["sourceMismatchesAfter"]=verify()
+  if result["sourceMismatchesAfter"]:result["outcome"]="FAILED"
+@@ -194,3 +227,5 @@
+  if lock:fcntl.flock(lock,fcntl.LOCK_UN);lock.close()
+  result["endedAt"]=now();result["freeBytesAfter"]=free();write("RESULT.json",result)
+  print(json.dumps(result))
++
++sys.exit(0 if result["outcome"]=="PASS" else 1)

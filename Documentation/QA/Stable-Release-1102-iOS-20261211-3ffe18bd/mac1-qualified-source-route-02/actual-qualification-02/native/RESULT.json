@@ -1,0 +1,411 @@
+{
+  "owner": "/root/asana_quality_storage",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "phase": "callback-bft",
+  "startedAt": "2026-12-12T04:35:02.755296+00:00",
+  "runnerPID": 42643,
+  "outcome": "PASS",
+  "selectedTests": [
+    "NotebookKitTests/NotesSyncLiveControlTests/testLivePauseIntentForwardsExactFenceAndPropagatesFailure",
+    "NotebookKitTests/NotesSyncLiveControlTests/testLiveCancelIntentOnlyForwardsRequestWithExactFence"
+  ],
+  "runtimeExecuted": false,
+  "admission": {
+    "absoluteDeadlineUTC": "2026-12-12T04:38:32.596957+00:00",
+    "at": "2026-12-12T04:34:32.596957+00:00",
+    "automaticSuccessor": false,
+    "baselineIncludesOSUpliftAndOrdinary": true,
+    "baselineIsNotActualAllocation": false,
+    "controlStageGCPResultSHA256": "9f1d007126d849426bfa28e56804f290648dba59d544aa7b6d88fcd6e5641e09",
+    "controlStagePhysicalSHA256": "e5500ec82eaa52ce085300c44a8f0aeac4c49c34e6491cd6d18a6c51d1bbc6ca",
+    "controlStageProvider": {
+      "exitCode": 0,
+      "finishedAt": "2026-12-12T04:32:47.774871+00:00",
+      "job": "job_008cb42d330f"
+    },
+    "controlStageResultSHA256": "97a9ee5eca24dd97ab5c960520e181aeef694ecdb5c9a8cdf2e9b5f4d8e14d71",
+    "conversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+    "currentActualPeerFutureDiskBytes": 0,
+    "currentActualPeerFutureRAMBytes": 0,
+    "currentPeerEvidenceReference": {
+      "AppleFullAt": "2026-12-12T04:26:10.156380+00:00",
+      "ApplePreflightFULL": "2fabed03411b105feb4cb646d1b91db913a3f1fa331a9920207bae27e8fa46d3",
+      "P1ParseFULL": "7a3dcca",
+      "ef97": "not entered as latest root authority; original fresh producer/locks checks mandatory"
+    },
+    "nativeAuthorized": false,
+    "owner": "/root/asana_quality_storage",
+    "peerAdditionalBudgetBytes": 3758096384,
+    "peerAdditionalRAMBytes": 2147483648,
+    "phase": "callback-bft",
+    "planSHA256": "53e9a5799d49d15936b30cb811243242ba35c25da2f7f205fb1a276026c66a2e",
+    "preparedPlanSHA256": "bf7b9911bd33aae563add6565ccfabb7b1b45d0f039080e7c52868326b5f0360",
+    "rootAdmissionReference": "/root CONTROL CONFIRMATION + ONE EXECUTION AUTHORIZATION, stage by04:38/qualification by04:40UTC; sole owner ACK3a02",
+    "rootAllocationConfirmed": true,
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "templateOnly": false
+  },
+  "preparedPlanSHA256": "bf7b9911bd33aae563add6565ccfabb7b1b45d0f039080e7c52868326b5f0360",
+  "memoryEstimateIsHardCap": false,
+  "resourceFit": {
+    "requiredDiskBytes": 5905580032,
+    "requiredRAMBytes": 3758096384,
+    "availableRAMRoundedBytes": 8074538516.48
+  },
+  "cachePlan": {
+    "workspace": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Packages/NotebookKit",
+    "workspace_lock_key": "0dd3a18084e38571f15567f7.workspace.lock",
+    "project": "NotebookKit",
+    "profile": "ios-livecontrol-callbacks-3ffe18bd",
+    "job_key": "0721da7b4bbcb2bb428dd750",
+    "package_key": "e4c21eb7ee12213e52f381db",
+    "derived": "/Users/m1/caches/managed/derived/0721da7b4bbcb2bb428dd750",
+    "sources": "/Users/m1/caches/managed/sources/0721da7b4bbcb2bb428dd750",
+    "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"
+  },
+  "compilationReusedFrom": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-02",
+  "compilerRanThisPhase": false,
+  "priorBuildResultSHA256": "ea272be89aee89fea2183df315bf14a4bc27adedb74690ce0dfc6c45239432c4",
+  "build": {
+    "startedAt": "2026-12-12T03:44:24.828526+00:00",
+    "endedAt": "2026-12-12T03:48:23.720208+00:00",
+    "exitCode": 0,
+    "stopReason": null,
+    "command": [
+      "/Users/m1/.local/bin/mac-storage",
+      "build",
+      "--workspace",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Packages/NotebookKit",
+      "--project",
+      "NotebookKit",
+      "--profile",
+      "ios-livecontrol-callbacks-3ffe18bd",
+      "--dependency-file",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/Packages/NotebookKit/Package.resolved",
+      "--need-gib",
+      "3",
+      "--margin-gib",
+      "1",
+      "--",
+      "-scheme",
+      "NotebookKit-Package",
+      "-configuration",
+      "Debug",
+      "-destination",
+      "generic/platform=iOS Simulator",
+      "-disableAutomaticPackageResolution",
+      "-onlyUsePackageVersionsFromResolvedFile",
+      "-skipPackageUpdates",
+      "-jobs",
+      "2",
+      "-resultBundlePath",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/evidence/callback-bft-mac1-02/result.xcresult",
+      "-showBuildTimingSummary",
+      "build-for-testing"
+    ],
+    "logSHA256": "0a2a6e601350afe315e5d9e325ac6795cbb5f00166a1e204c206d8a5920ce5ab",
+    "logBytes": 2109555
+  },
+  "artifactChecksSHA256": "031b7de08974470445c1f76de946400d03ca9f74987ac7fa42d6c9ea7ec21873",
+  "productFilesSHA256": "74890416edbf080a3d8331cfd4f564c53eba70ff863411c133adfe61149adf8d",
+  "sourceMismatchesAfter": [],
+  "appProductMismatchesAfter": [],
+  "endedAt": "2026-12-12T04:35:11.623813+00:00",
+  "childClosureSamples": [
+    {
+      "at": "2026-12-12T04:35:06.545861+00:00",
+      "observation": {
+        "at": "2026-12-12T04:35:06.545859+00:00",
+        "available": true,
+        "rows": [],
+        "rssBytes": 0,
+        "observations": [
+          {
+            "at": "2026-12-12T04:35:06.545809+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42646,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:06.545822+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42647,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:06.545825+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42652,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:06.545827+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42654,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:06.545830+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42655,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:06.545832+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42656,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:06.545835+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42657,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:06.545837+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42658,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:06.545840+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42660,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:06.545842+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42661,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:06.545844+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42662,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:06.545847+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42663,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:06.545849+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42664,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:06.545851+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42667,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:06.545854+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42669,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-12T04:35:11.623529+00:00",
+      "observation": {
+        "at": "2026-12-12T04:35:11.623522+00:00",
+        "available": true,
+        "rows": [],
+        "rssBytes": 0,
+        "observations": [
+          {
+            "at": "2026-12-12T04:35:11.623451+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42646,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:11.623473+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42647,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:11.623477+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42652,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:11.623481+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42654,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:11.623483+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42655,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:11.623486+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42656,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:11.623488+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42657,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:11.623496+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42658,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:11.623500+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42660,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:11.623503+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42661,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:11.623506+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42662,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:11.623509+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42663,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:11.623511+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42664,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:11.623513+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42667,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          },
+          {
+            "at": "2026-12-12T04:35:11.623515+00:00",
+            "available": true,
+            "rows": [],
+            "rssBytes": 0,
+            "pgid": 42669,
+            "absenceEvidence": "killpg(signal=0): ESRCH",
+            "attempts": 1
+          }
+        ]
+      }
+    }
+  ],
+  "freeBytesAfter": 6123671552,
+  "controllerClosureRequiresExternalTwoChecks": true,
+  "budgetsReleased": false
+}

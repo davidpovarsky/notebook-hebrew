@@ -1,0 +1,22 @@
+--- relay22f39532
++++ STREAM-SOURCE.prepared.py
+@@ -11,7 +11,9 @@
+ assert 20<end-time.time()<=120
+ active=end-20;start=time.monotonic();procs={};handles=[];entries={};terminal={};closures={}
+ assert not os.path.lexists(ev) and ev.parent.is_dir()
+-assert shutil.disk_usage(ev.parent).free>=112*1024**2
++assert isinstance(ad["peerAdditionalGCPBudgetBytes"],int) and ad["peerAdditionalGCPBudgetBytes"]>=0
++assert ad["GCPPeerScopeReference"]
++assert shutil.disk_usage(ev.parent).free>=112*1024**2+ad["peerAdditionalGCPBudgetBytes"]
+ for name,digest in plan["transportFiles"].items():assert sha(Q/name)==digest
+ small={}
+ for name in [plan["controllerFile"],"transit_launcher.py","finite_observer.py",planpath.name]:
+@@ -44,7 +46,7 @@
+  r=active-time.time();assert r>0,"Original 100-second active source window expired";return min(1,r)
+ def disk_guard():
+  assert sum(p.stat().st_size for p in ev.iterdir() if p.is_file())<=16*1024**2,"GCP metadata cap"
+- assert shutil.disk_usage(ev.parent).free>=96*1024**2
++ assert shutil.disk_usage(ev.parent).free>=96*1024**2+ad["peerAdditionalGCPBudgetBytes"]
+ def jsonlines(p):
+  found=[]
+  for b in p.read_bytes().splitlines():

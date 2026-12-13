@@ -1,0 +1,152 @@
+{
+  "outcome": "FAILED",
+  "role": "import",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "startedAt": "2026-12-11T22:58:04.802438+00:00",
+  "controllerPID": 64018,
+  "controllerPGID": 64017,
+  "groups": [
+    {
+      "pid": 64020,
+      "pgid": 64020,
+      "argv": [
+        "/bin/launchctl",
+        "managername"
+      ]
+    },
+    {
+      "pid": 64023,
+      "pgid": 64023,
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ]
+    },
+    {
+      "pid": 64024,
+      "pgid": 64024,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xcodebuild"
+      ]
+    },
+    {
+      "pid": 64025,
+      "pgid": 64025,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swift-frontend"
+      ]
+    },
+    {
+      "pid": 64026,
+      "pgid": 64026,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "clang"
+      ]
+    },
+    {
+      "pid": 64027,
+      "pgid": 64027,
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xctest"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/bin/launchctl",
+        "managername"
+      ],
+      "pid": 64020,
+      "pgid": 64020,
+      "exit": 0,
+      "stdout": "Aqua\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "pid": 64023,
+      "pgid": 64023,
+      "exit": 0,
+      "stdout": "17179869184\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xcodebuild"
+      ],
+      "pid": 64024,
+      "pgid": 64024,
+      "exit": 0,
+      "stdout": "63521\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "swift-frontend"
+      ],
+      "pid": 64025,
+      "pgid": 64025,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "clang"
+      ],
+      "pid": 64026,
+      "pgid": 64026,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/pgrep",
+        "-x",
+        "xctest"
+      ],
+      "pid": 64027,
+      "pgid": 64027,
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "absoluteDeadlineUTC": "2026-12-11T23:00:02.562094+00:00",
+  "noBuildOrAppOrResolve": true,
+  "consumerSourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "new1102Acceptance": false,
+  "automaticRetry": false,
+  "physicalClosureRequired": true,
+  "budgetsReleased": false,
+  "error": "AssertionError: ('Unjoined producer', {'xcodebuild': [63521]})",
+  "partialMustBeReconciledBeforeAnyNewAttempt": true,
+  "endedAt": "2026-12-11T22:58:05.211209+00:00",
+  "elapsedSeconds": 0.410825584,
+  "lockPaths": [
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/preserved-ios-products-02/evidence/products-transfer-01/operation.lock"
+  ],
+  "selfPeakRSSBytes": 17514496,
+  "freeBytesAfter": 7961616384
+}

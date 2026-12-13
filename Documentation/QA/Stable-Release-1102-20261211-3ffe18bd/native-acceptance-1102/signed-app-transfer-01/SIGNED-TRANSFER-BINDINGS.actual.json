@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "status": "ACTUAL_MAC1_TRANSFER_PASS_FULL_NATIVE_NOT_RUN",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "sourceInputCount": 710,
+  "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+  "version": "1.5.2/2026121102",
+  "originalWarmPlan": {
+    "path": "PLAN.warm.prepared.json",
+    "sha256": "de0c7628223fdc37e75d991469ed9cb6deaf4ec4b1870f3b2635d58530b50b1a"
+  },
+  "originalColdPlan": {
+    "path": "PLAN.cold.prepared.json",
+    "sha256": "2d57c57c1fbda7cecce4c043c149b01d01a6fac4be771eebb05bcced8c9b381d"
+  },
+  "actualBuild": {
+    "status": "PASS_FULL",
+    "appPath": "/Users/m1/caches/managed/derived/1c27976098a9f84a2c9d9f4a/Build/Products/Debug/Notebook.app",
+    "regularFiles": 131,
+    "symlinks": 3,
+    "memberCount": 134,
+    "regularFileLogicalBytes": 79086926,
+    "runtimeExecuted": false,
+    "teamCopyClaimed": false,
+    "receipts": {
+      "RESULT.json": {
+        "gcpPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac2-qa-build-01/native/RESULT.json",
+        "macPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/app-macos-qa-build-01/RESULT.json",
+        "sha256": "c142a38ef4f3ce672a7da28336cea956cdd58d4ad8d47508ce0320e19ca5324e",
+        "bytes": 7484
+      },
+      "PHYSICAL-CLOSURE.json": {
+        "gcpPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac2-qa-build-01/native/PHYSICAL-CLOSURE.json",
+        "macPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/app-macos-qa-build-01/PHYSICAL-CLOSURE.json",
+        "sha256": "cd33a7e09cda056fcb02419a3ab355f1745d2dec09c8b036eaa41b719169d7cd",
+        "bytes": 6692
+      },
+      "APP-FILES.json": {
+        "gcpPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac2-qa-build-01/native/APP-FILES.json",
+        "macPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/app-macos-qa-build-01/APP-FILES.json",
+        "sha256": "1d1809624ce272482a2cdd21ee5a03627e17382fcd258a42d9a6efe9b512ab82",
+        "bytes": 31259
+      },
+      "ARTIFACT-CHECKS.json": {
+        "gcpPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac2-qa-build-01/native/ARTIFACT-CHECKS.json",
+        "macPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/app-macos-qa-build-01/ARTIFACT-CHECKS.json",
+        "sha256": "83d38abf25ad13c9cb7eb4cff106fd60d52e5a474d2ade09a80fca5f8bce83ec",
+        "bytes": 8657
+      }
+    }
+  },
+  "signing": {
+    "owner": "/root/asana_quality_storage",
+    "preparedCommit": "32e51512f577c253ec082105f64aa76dd7f824f5",
+    "expectedOutputPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/mac-qa-team-signature-01/Notebook.app",
+    "expectedResultPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/mac-qa-team-signature-01/RESULT.json",
+    "memberInventoryJSONPointer": "/outputInventory",
+    "separateMemberManifestEmittedByOriginalSigner": false,
+    "archiveEmittedByOriginalSigner": false,
+    "actualResultSHA256": "bb2d52d4bddebe72da4b1277ba0e6694423e33003f26ff233b5b0c0ee271b69d",
+    "actualPhysicalClosurePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-mac-qa-sign-01/PHYSICAL-CLOSURE.json",
+    "actualPhysicalClosureSHA256": "4d29a217e902502d9c0abfc4355313824bf0bba6ec47d09e03088ac7edea6adb",
+    "actualSignedAppPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/mac-qa-team-signature-01/Notebook.app",
+    "actualMemberCount": 134,
+    "actualRegularFileBytes": 79343500,
+    "actualSixIdentityChecks": [
+      {
+        "path": "Contents/Frameworks/NotebookKit.framework",
+        "team": "NA6HPWARQ2",
+        "strictVerification": true
+      },
+      {
+        "path": "Contents/PlugIns/NotebookQuickLook.appex",
+        "team": "NA6HPWARQ2",
+        "strictVerification": true
+      },
+      {
+        "path": "Contents/PlugIns/NotebookShare.appex",
+        "team": "NA6HPWARQ2",
+        "strictVerification": true
+      },
+      {
+        "path": "Contents/PlugIns/NotebookThumbnail.appex",
+        "team": "NA6HPWARQ2",
+        "strictVerification": true
+      },
+      {
+        "path": "Contents/PlugIns/NotebookWidgets.appex",
+        "team": "NA6HPWARQ2",
+        "strictVerification": true
+      },
+      {
+        "path": ".",
+        "team": "NA6HPWARQ2",
+        "strictVerification": true
+      }
+    ],
+    "actualEntitlementsUnchanged": true,
+    "actualAppIntentsUnchanged": true,
+    "actualOutputInventoryReference": {
+      "path": "signer/RESULT.json",
+      "jsonPointer": "/outputInventory",
+      "sha256": "bb2d52d4bddebe72da4b1277ba0e6694423e33003f26ff233b5b0c0ee271b69d"
+    }
+  },
+  "transfer": {
+    "originalController": {
+      "gcpPath": "/mnt/development/projects/evidence/notebook-sync-quality-d2f85ca0/qa-version-mac1-transfer-02/CONTROLLER.py",
+      "gitPath": "Documentation/QA/Evidence/QA-Version-Signed-Transport-20261210/GCP-CONTROLLER.py",
+      "sha256": "c3f9c0097b92d1e6edd19abefecf88908fa11c9427b12c888cdc4dfc1b89af0d"
+    },
+    "originalAdmissionSHA256": "7db2ae97d3712065762c7e88887541d4b060fe4b7c45555ca0940d591e241715",
+    "originalReport": {
+      "gitPath": "Documentation/QA/Notebook-QA-Version-Transport-20261210.md",
+      "sha256": "67de11aebaa9d2bdd7bc6ba0d117229e1015586a3399abca6b9594bb8da95b47"
+    },
+    "originalManifestSHA256": "97fc767d1450d1bd138341d34f107c26cf34b449dca3d90c95d6e8a1572ddb38",
+    "originalGCPResultSHA256": "279f6d739492483e759ddb1a68af0bd6e8bacd4d273d0c0e79e5312f12bc4a33",
+    "originalMac1PhysicalSHA256": "10560d9cee6165c79ee01c35e72b57252352a14c7d8ca160bfe0120ed74b3234",
+    "originalGCPPhysicalSHA256": "07d1af2f99fcba13bb7b6461874c46789bfd588087151e9c565b03f83c4d8819",
+    "originalPackagingPhysicalSHA256": "edcb7e9972dbba02a1ec83a5351952c9024094943a31cde8a389f4e72abc2f1b",
+    "originalPackagingBodyRecovered": false,
+    "originalPackagingEvidenceScope": "The retained report proves the original tar.gz packaging event/layout and its physical return. The standalone packaging command body is not in the inspected GCP transfer mirror. No historical version-writing signer is reused.",
+    "proposedMac1Root": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01",
+    "proposedMac1AppPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/restored/Notebook.app",
+    "protectedQA1001Path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app",
+    "normalUID": 501,
+    "normalGID": 20,
+    "targetAbsenceVerified": true,
+    "packetPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/qa-signed-app-packet-01/notebook-qa-2026121102-57f8ff69.tar.gz",
+    "packetBytes": 28562789,
+    "packetSHA256": "cb2520b52d3ee61b464d3edbd235e66089f3ae2c181df07e6c1361a692c9476a",
+    "packetMemberCount": 217,
+    "actualTransferredMemberCount": 134,
+    "originalBounds": {
+      "wholeSeconds": 180,
+      "workBudgetSeconds": 150,
+      "remoteInitMaximumSeconds": 20,
+      "scpMaximumSeconds": 40,
+      "remoteVerifyMaximumSeconds": 85,
+      "ownNewDiskBytes": 134217728,
+      "ownRAMBytes": 268435456,
+      "osDiskBytes": 4294967296,
+      "originalOSRAMBytes": 2147483648
+    },
+    "dynamicAdmission": {
+      "rootGranted": false,
+      "startByUTC": null,
+      "currentPeerNewDiskBytes": null,
+      "currentPeerRAMBytes": null,
+      "additionalOSRAMBytes": null,
+      "actualMac1FreeBytes": null
+    },
+    "requiredBinding": [
+      "Use actual signer PASS/FULL and its complete outputInventory, not the build or QA1001 manifest.",
+      "Bind one measured immutable packet, its member layout/hash/size, and verify signed app members match before transport.",
+      "Rebind only fresh namespace, actual version1102, actual signed member count, measured packet fields and fresh peer totals in the original receiver.",
+      "Keep original strict tar path/link checks, absent target, normal501, six strict Team NA6HPWARQ2 identities, five1102 versions, exact QA bundle and actual app-byte custody.",
+      "Retain package plus restored app within original128MiB NEW; otherwise report actual requirement before admission.",
+      "Record receiver and sender terminals plus independent recorded PID/PG physical closure; uncertain transfer is reconciled, not repeated."
+    ],
+    "currentResult": {
+      "gcpPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-signed-app-transfer-01/RESULT.json",
+      "sha256": "9c2a5863620949a9da4c4f821921f4d874c82f37510a93bf852c440dd0df8144",
+      "mac1Path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/TRANSFER-RESULT.json"
+    },
+    "currentFull": {
+      "gcpPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-signed-app-transfer-01/PHYSICAL-CLOSURE.json",
+      "sha256": "f811e611bc09af443d2d1c83bdd412c52cdb74d9533568a605997d4f52b0669d",
+      "Mac1SHA256": "d29992d3bea1868d6c65d4313b442598748bbb8033d22b5abd04c702d9fabd2d",
+      "Mac2SHA256": "d61f9a2f4a7711cf84b26e7dd1f4140ff3478b74666482d8cee1e7d0f8ca4627"
+    },
+    "appLaunches": 0,
+    "appRegistrations": 0,
+    "newPackagingAdapterAuthorized": true,
+    "newPackagingAdapterDescription": "New finite adapter using native tar; historical c3f9 receive/verify semantics retained. No claim this packaging code is the historical producer.",
+    "actualPackagingResultSHA256": "ec7602acf327f3211a549bc5f66291c8a1a06ee5864dfd94265e572142895818",
+    "actualPackagingFullSHA256": "346380f4bf22f523cdda521cbe26fec18a908365273da2537ede1371243cb4ef",
+    "packetAllocatedBytes": 29257728,
+    "projectedReceivingNewBytes": 111374336,
+    "streamControllerSHA256": "1e28ade1aaeae4e2e6caacb9f86581f4ac1c77192ddcc7e07af6d63de28e4a20",
+    "streamPlanSHA256": "c4886dc58ebec5612b62631267b57f6c44e447b9d6691928db21c37fa8cc1dc8",
+    "archiveResidentOnGCP": false,
+    "targetAbsenceWasAtActualEntry": true,
+    "actualAllocationBytes": 108240896,
+    "actualAllSixIdentityChecks": [
+      {
+        "path": "Notebook.app",
+        "strict": true,
+        "team": "NA6HPWARQ2"
+      },
+      {
+        "path": "Notebook.app/Contents/Frameworks/NotebookKit.framework",
+        "strict": true,
+        "team": "NA6HPWARQ2"
+      },
+      {
+        "path": "Notebook.app/Contents/PlugIns/NotebookQuickLook.appex",
+        "strict": true,
+        "team": "NA6HPWARQ2"
+      },
+      {
+        "path": "Notebook.app/Contents/PlugIns/NotebookShare.appex",
+        "strict": true,
+        "team": "NA6HPWARQ2"
+      },
+      {
+        "path": "Notebook.app/Contents/PlugIns/NotebookThumbnail.appex",
+        "strict": true,
+        "team": "NA6HPWARQ2"
+      },
+      {
+        "path": "Notebook.app/Contents/PlugIns/NotebookWidgets.appex",
+        "strict": true,
+        "team": "NA6HPWARQ2"
+      }
+    ],
+    "actualAdmission": {
+      "gcpPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-signed-app-transfer-01-control/ADMISSION.json",
+      "sha256": "377585dd4fcc8455193078938c989274bb1f18cbc85fd6b05619a85f90b65e72"
+    }
+  },
+  "native": {
+    "wholeSeconds": 300,
+    "observationSeconds": 270,
+    "normalClosureSeconds": 30,
+    "ownNewDiskBytes": 134217728,
+    "ownRAMBytes": 1073741824,
+    "osDiskBytes": 4294967296,
+    "retainedAdmissionOSRAMBytes": 2684354560,
+    "withOnlyOrdinaryHalfGiBDiskRequiredBytes": 4966055936,
+    "withOnlyOrdinaryHalfGiBRAMRequiredBytes": 4294967296,
+    "sameBundlePolicy": "Old QA1001 preserved and absent from runningApplications; launch only the exact transferred signed path using original open -n; require unique actual PID, bundleURL and executable equality throughout; terminate only that owned app normally.",
+    "currentSignedRunnerPath": null,
+    "currentSignedRunnerSHA256": null,
+    "rootGUIAdmitted": false,
+    "warmActualResult": null,
+    "warmActualFull": null,
+    "coldActualResult": null,
+    "coldActualFull": null,
+    "originalDeltaScopeSHA256": "1c76f28ac34fa964655ec2a8443c8eb738cb27494e84440a84bb350f22b7b681",
+    "changedBinaryGates": "Use existing warm/cold routes without new criteria. Launch registration must be observed before Settings/ShowImported; four PDF chips must be distinct/readable. Real post-ACK refresh, unsaved draft/save behavior and attachment openability remain separately NOT_RUN.",
+    "GUIReadiness": "UNKNOWN_FOR_NEXT_PHASE; last owner phase refused AXFocusedApplication -25204, no geometry/Settings input; no guard correction or foreign-window interaction inferred.",
+    "independentChecksWhileGUIBlocked": [
+      "Full transferred member inventory and packet custody",
+      "Six original strict team signature checks; all five version/bundle identities",
+      "Copied AppIntents/entitlement byte custody relative to the genuine signed result"
+    ],
+    "independentChecksDoNotCloseNativeGates": true,
+    "currentSignedSourceAppPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/mac-qa-team-signature-01/Notebook.app",
+    "currentMac1AppReadiness": "TRANSFER_VERIFIED_PASS_FULL_NO_LAUNCH",
+    "currentSignedMac1AppPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/restored/Notebook.app",
+    "currentMac1MemberManifestPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/TRANSFER-APP-MEMBERS.json",
+    "currentMac1MemberManifestSHA256": "8afc237b1559a4e90f0982d35e1a860f41e42eae00725eefe658e98c7d230a9e"
+  },
+  "protectedState": {
+    "currentRetainedReceipt": {
+      "gcpPath": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery02-geometry-preparation/actual-native/LOCKED-OUTGOING-RECOVERY.json",
+      "sha256": "1be17e6fcb166c0dd1e4bd2052ab64a271c961a5159116fcd64a60b866817851",
+      "atUTC": "2026-12-11T20:01:20.829711+00:00"
+    },
+    "physicalSHA256": "3f35102e233f470da91f97011abb5d5dbf4fb8c726bbf96ac83a04869023c194",
+    "supplementSHA256": "53d1618e711a00d6423b16a97d34748ccee3d440c1fab77700a5a6d1653cbe7c",
+    "sessionSHA256": "2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067",
+    "stateSHA256": "1e092fe3fae8569c942a9949fbe23b43125e4fa3dacefedb5ab36be4db99e93b",
+    "claimGeneration": "268CA23D-A931-48DB-A74F-E21109D13706",
+    "operationID": "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5",
+    "managedFileCount": 8,
+    "protectedLocalFile": {
+      "path": "Inbox/NBQ S07 edd324e7 20261211 copy 01.md",
+      "bytes": 97,
+      "sha256": "3aad06cc98b60c777ba25f34d6a5f8a49da33e6ba289ffcea4c389fe9d5072f2"
+    },
+    "direction": "both",
+    "batchSize": 1,
+    "automatically": false,
+    "actualFreshOwnerSnapshotAtEntry": null,
+    "noReplayReleaseACKOrDefaultsWrite": true
+  }
+}

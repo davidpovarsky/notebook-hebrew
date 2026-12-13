@@ -1,0 +1,73 @@
+{
+  "GCPKnownChildren": [
+    {
+      "alive": [],
+      "at": "2026-12-12T06:18:10.004413+00:00"
+    },
+    {
+      "alive": [],
+      "at": "2026-12-12T06:18:10.104582+00:00"
+    }
+  ],
+  "children": [
+    {
+      "at": "2026-12-12T06:17:59.333430+00:00",
+      "exitCode": 1,
+      "finishedAt": "2026-12-12T06:18:03.051576+00:00",
+      "label": "entry",
+      "naturalTerminal": true,
+      "pgid": 1603301,
+      "pid": 1603301,
+      "remoteSHA256": "b55aa3502e7f34601fa2b6a65ae4d504676677512705c962365c7479b593fed3"
+    },
+    {
+      "at": "2026-12-12T06:18:03.064943+00:00",
+      "exitCode": 0,
+      "finishedAt": "2026-12-12T06:18:10.000134+00:00",
+      "label": "physical",
+      "naturalTerminal": true,
+      "pgid": 1603303,
+      "pid": 1603303,
+      "remoteSHA256": "a7eb102f543281f61bb7c634cd308f6b36bcb1713132d07076977e4a771a09a7"
+    }
+  ],
+  "elapsedSeconds": 10.681872969027609,
+  "endedUTC": "2026-12-12T06:18:10.004331+00:00",
+  "noAutomaticRetry": true,
+  "noAutomaticSuccessor": true,
+  "originalActiveSeconds": 40,
+  "originalClosureSeconds": 20,
+  "originalWholeSeconds": 60,
+  "outcome": "WORKER_AND_PHYSICAL_RETURNED",
+  "outerProviderNaturalTerminalStillRequired": true,
+  "physical": {
+    "files": {
+      "ADMISSION.actual.json": {
+        "bytes": 2921,
+        "sha256": "893ba287fb739a5ff06707cac9a83671e7a620a232ad20dfbf3801684a216d21"
+      },
+      "ENTRY.json": {
+        "bytes": 2527,
+        "sha256": "b03fb96efe12ee92f8eeccea6e3780e6e5040b68eedb1963e4947a02e12853d2"
+      },
+      "PHYSICAL-CLOSURE.json": {
+        "bytes": 2417,
+        "sha256": "4b69ac1eec8999d90b29f2dde3c3bc0c4249b34522e23dd55df01caeb53c8978"
+      }
+    },
+    "freeBytes": 6866153472,
+    "partialRequiresRootReconciliation": false,
+    "physicalObserverReadOnly": true,
+    "physicalPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/control-current0721-object-only-retirement-01/PHYSICAL-CLOSURE.json",
+    "physicalSHA256": "4b69ac1eec8999d90b29f2dde3c3bc0c4249b34522e23dd55df01caeb53c8978",
+    "retirementCompleted": false
+  },
+  "physicalClosureConfirmed": true,
+  "providerKind": "natural SSH entry and physical transports; outer provider still required",
+  "resultSHA256": "c4f792af4540a8d62dbbd9e6914583732b4f08b9f2487fb6b1f9ab1939fa6c25",
+  "retirementCompleted": false,
+  "schema": "NotebookCurrent472PersistedDispatch.v1",
+  "startedUTC": "2026-12-12T06:17:59.322494+00:00",
+  "withinOriginalWholeDeadline": true,
+  "workerOutcome": "REFUSED"
+}

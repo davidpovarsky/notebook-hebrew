@@ -1,0 +1,71 @@
+{
+  "atUTC": "2026-12-11T19:01:28.282558+00:00",
+  "entry": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/OWNED-REQUEST-LOG-02/ENTRY.json",
+    "sha256": "bcdecc4ccf3bffeb1a86c2598d8c2de3624260da83fd95492bf8895664837f69",
+    "bytes": 993
+  },
+  "process": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/OWNED-REQUEST-LOG-02/PROCESS.json",
+    "sha256": "fdaf96b69ea83eb0f0094fed789c2e33b8a3c893415a0befa61e5e36052d3523",
+    "bytes": 523
+  },
+  "observerPID": 78498,
+  "observerPGID": 78497,
+  "finishedHelperPIDs": [
+    78499,
+    78500,
+    78501,
+    78503
+  ],
+  "argv": [
+    "/usr/bin/log",
+    "show",
+    "--style",
+    "json",
+    "--start",
+    "2026-12-11 18:22:45+0000",
+    "--end",
+    "2026-12-11 19:01:22+0000",
+    "--info",
+    "--debug",
+    "--predicate",
+    "(process == \"tccd\" OR process == \"UserNotificationCenter\") AND (eventMessage CONTAINS \"AppleEvents\" OR eventMessage CONTAINS \"Notes\" OR eventMessage CONTAINS \"sshd-keygen-wrapper\")"
+  ],
+  "exitCode": 0,
+  "reason": "NATURAL_EXIT",
+  "elapsedSeconds": 6.025,
+  "raw": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/OWNED-REQUEST-LOG-02/RAW.json",
+    "sha256": "015191abf61b9d92d2a6d571d5d894663aec5a7d27cc2cbb74ba836f5acf08f6",
+    "bytes": 205997
+  },
+  "stderr": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/OWNED-REQUEST-LOG-02/STDERR.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "outputTruncated": false,
+  "parseError": null,
+  "signals": [],
+  "windowSnapshot": {
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/OWNED-REQUEST-LOG-02/CURRENT-WINDOW.json",
+    "sha256": "4e44e4464f4fb16a2a32cbcc1262b656d6d70e0fea1b75781c5127771ad51c0f",
+    "bytes": 4110
+  },
+  "noApplicationNotesOrGUIInput": true,
+  "noTCCDatabaseAccess": true,
+  "explicitNotesPrompts": [
+    {
+      "rawIndex": 10,
+      "timestamp": "2026-12-11 19:22:50.194669+0100",
+      "processID": 34210,
+      "processImagePath": "/System/Library/PrivateFrameworks/TCC.framework/Support/tccd",
+      "subsystem": "com.apple.TCC",
+      "category": "access",
+      "eventMessage": "Prompting for access to indirect object Notes by sshd-keygen-wrapper"
+    }
+  ],
+  "explicitAppleEventsRows": [],
+  "laterForeignPendingRequestsNotAutomaticallyInferredAbsent": true
+}

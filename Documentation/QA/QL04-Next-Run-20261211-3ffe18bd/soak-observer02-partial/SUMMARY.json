@@ -1,0 +1,80 @@
+{
+  "schema": "NotebookSoakPartialOutcome.v1",
+  "status": "CLOSED_PARTIAL_NO_SUCCESSOR",
+  "nativeAcceptance": "NOT_COMPLETE",
+  "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+  "startedAtUTC": "2026-12-11T10:57:46.436864+00:00",
+  "endedAtUTC": "2026-12-11T11:56:19.622184+00:00",
+  "elapsedSeconds": 3513.1935195829997,
+  "qualification": {
+    "phase": "2h",
+    "currentPhaseComplete": false,
+    "twoHourPhaseComplete": false,
+    "eightHourPhaseComplete": false,
+    "twentyFourHourPhaseComplete": false,
+    "observedSeconds": 3428.013663,
+    "phaseObservedSeconds": 3428.013663,
+    "phaseObservedSecondsRequired": 7200,
+    "activeActionSeconds": 136.061261,
+    "phaseActiveActionSeconds": 136.061261,
+    "verifiedMeaningfulActions": 220,
+    "phaseCounts": {
+      "actionsSelected": 220,
+      "actionsDispatched": 220,
+      "actionsVerified": 220,
+      "failedDispatches": 0,
+      "verificationFailures": 0,
+      "actionsFailed": 0,
+      "actionsSkipped": 0,
+      "actionsUnhittable": 0
+    },
+    "burstsCompleted": 11,
+    "phaseBurstsCompleted": 11,
+    "cleanActionBoundary": true,
+    "campaign5000EventGateComplete": false,
+    "nativeAcceptance": "REQUIRES_NATIVE_PHASE_RECEIPT_AND_CLOSED_OR_EXACTLY_TRANSFERRED_OWNERSHIP"
+  },
+  "rawGaps": [
+    {
+      "fromMonotonicNanoseconds": 67957757618000,
+      "toMonotonicNanoseconds": 67988627101000,
+      "excludedNanoseconds": 30869483000,
+      "reason": "RESOURCE_OR_IDENTITY_OBSERVATION_UNAVAILABLE"
+    },
+    {
+      "fromMonotonicNanoseconds": 67988627101000,
+      "toMonotonicNanoseconds": 68002592328000,
+      "excludedNanoseconds": 13965227000,
+      "reason": "SAMPLE_INTERVAL_EXCEEDED"
+    },
+    {
+      "fromMonotonicNanoseconds": 70432606443000,
+      "toMonotonicNanoseconds": 70443338824000,
+      "excludedNanoseconds": 10732381000,
+      "reason": "SAMPLE_INTERVAL_EXCEEDED"
+    },
+    {
+      "fromMonotonicNanoseconds": 70443338824000,
+      "toMonotonicNanoseconds": 70454253926000,
+      "excludedNanoseconds": 10915102000,
+      "reason": "SAMPLE_INTERVAL_EXCEEDED"
+    },
+    {
+      "fromMonotonicNanoseconds": 70462235427000,
+      "toMonotonicNanoseconds": 70474279365000,
+      "excludedNanoseconds": 12043938000,
+      "reason": "SAMPLE_INTERVAL_EXCEEDED"
+    }
+  ],
+  "handedOff": false,
+  "transferUncertain": false,
+  "coordinationDecisionMinuteUTC": "2026-12-11T11:55Z",
+  "decisionOwner": "/root",
+  "noSuccessorAdmissionIssued": true,
+  "reason": "Unknown Otz21 future resource forecast could not be honestly joined before original READY cutoff",
+  "noApplicationFailureClaim": true,
+  "futureCampaignMayCreditThisElapsedTime": false,
+  "allRawHostFilesRetained": true,
+  "hostPrivatePNGCount": 23,
+  "scope": "Actual partial full-app observation only; no2h/8h/24h PASS and no overallS09/S11 completion"
+}

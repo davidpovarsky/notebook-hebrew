@@ -1,0 +1,11 @@
+--- ENTRY.initial-089fe1f6.py
++++ ENTRY.template.py
+@@ -76,7 +76,7 @@
+  for name,body in FILES.items():stage(name,body)
+  assert sha(CONTROL/'METADATA-GET-CONTROL.py')==EXPECTED_CONTROLLER and sha(CONTROL/'PHASE-PLAN.json')==EXPECTED_PLAN
+  assert sha(CONTROL/'PHASE-GRANT.json')==ROOT_GRANT_SHA
+- write('ENTRY-CAPACITY.json',{'authenticPeerSupplement':'UIKit rawreader FULL653453 at02:23:17 scope0; editor committed exact1785 device retirement <=120s/.25GiB RAM/64MiB NEW, disjoint locks and noGUI/network, inside original ordinary.5/.5; extra .25RAM16MiB unchanged. Fresh root grant and census required.','freeBytes':free,'availableRAMBytes':available,'pressure':pressure,'requiredDiskBytes':requiredDisk,'requiredRAMBytes':requiredRAM,'heavyProcesses':heavy,'peers':PEERS,'rootGrantSHA256':ROOT_GRANT_SHA})
++ write('ENTRY-CAPACITY.json',{'authenticPeerSupplement':request['peerScopeEvidence'],'freeBytes':free,'availableRAMBytes':available,'pressure':pressure,'requiredDiskBytes':requiredDisk,'requiredRAMBytes':requiredRAM,'heavyProcesses':heavy,'peers':PEERS,'rootGrantSHA256':ROOT_GRANT_SHA})
+  spec=importlib.util.spec_from_file_location('original_owned_archive_outer',MODULE);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+  m.EV=CONTROL;m.PHASE='transfer-controller'
+  write('OUTER-ENTRY.json',{'at':m.utc(),'identity':m.process_identity(os.getpid()),'wholeDeadlineEpoch':DEADLINE,'source':request,'stageFiles':{k:sha(CONTROL/k) for k in FILES}})

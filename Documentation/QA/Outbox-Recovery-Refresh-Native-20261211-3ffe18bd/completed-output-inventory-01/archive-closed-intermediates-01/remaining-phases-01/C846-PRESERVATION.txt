@@ -1,0 +1,81 @@
+P=json.loads((EV/'PLAN.json').read_text())
+assert sha(EV/'PLAN.json')=='46e3ce1b3246dc646e6ff2fd41a3b12315c8b7d994a0a628916f30682c97cde6'
+D=pathlib.Path(P['scratch']);SOURCE=ROOT/'source';EXPECTED_SOURCE=P['sourceSHA']
+assert TARGET==pathlib.Path(P['target']) and EXPECTED_SOURCE=='c84682089f25ce6381a93765da13bb0c55dea557'
+def budget(cap):
+ remaining=deadline-time.time()-25
+ assert remaining>0,'Finite separately admitted phase has no remaining operation time'
+ return min(cap,remaining)
+def lease_snapshot():
+ def match(v):
+  if isinstance(v,str):return any(v==x or v.startswith(x+'/') for x in [str(ROOT),str(D),P['packages']])
+  if isinstance(v,list):return any(match(x) for x in v)
+  if isinstance(v,dict):return any(match(x) for x in v.values())
+  return False
+ paths=list(pathlib.Path('/Users/m1/.local/state/mac-storage/leases').glob('*.json'));assert len(paths)<=2048
+ rows=[];total=0
+ for p in paths:
+  budget(1);s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and s.st_size<=262144
+  total+=s.st_size;assert total<=8*1024**2
+  b=p.read_bytes();v=json.loads(b)
+  if match(v):
+   assert v.get('state')=='finished' and v.get('finished'),'Managed source/cache lease is not returned'
+   rows.append({'path':str(p),'sha256':hashlib.sha256(b).hexdigest(),'state':v['state'],'finished':v['finished']})
+ return sorted(rows,key=lambda r:r['path'])
+
+def verify_source():
+ manifest=json.loads((ROOT/'control-source-01/SOURCE-c8468208.json').read_bytes())
+ assert manifest['sourceSHA']==EXPECTED_SOURCE and len(manifest['files'])==710
+ for row in manifest['files']:
+  budget(1);rel=pathlib.PurePosixPath(row['path']);assert not rel.is_absolute() and '..' not in rel.parts
+  p=SOURCE/rel
+  assert p.is_file() and not p.is_symlink() and p.stat().st_size==row['bytes'] and sha(p)==row['sha256'] and stat.S_IMODE(p.stat().st_mode)==(int(row['mode'],8)&0o777),row['path']
+ return {'sourceSHA':EXPECTED_SOURCE,'files':710,'manifestSHA256':sha(ROOT/'control-source-01/SOURCE-c8468208.json')}
+
+def verify_pins():
+ workspace=json.loads((D/'workspace-state.json').read_bytes())
+ actual={x['packageRef']['identity']:x['state']['checkoutState']['revision'] for x in workspace['object']['dependencies'] if x['state'].get('name')=='sourceControlCheckout'}
+ assert actual=={x['identity']:x['revision'] for x in P['pins']}
+ rows=[]
+ for pin in P['pins']:
+  p=D/'checkouts'/pin['directory'];assert p.is_dir() and not p.is_symlink() and p.stat().st_uid==501
+  head=md(['/usr/bin/git','-C',str(p),'rev-parse','HEAD'],4).strip()
+  clean=md(['/usr/bin/git','-C',str(p),'status','--porcelain=v1','--untracked-files=all'],4)
+  assert head==pin['revision'] and not clean
+  rows.append({'identity':pin['identity'],'path':str(p),'revision':head,'trackedAndUntrackedClean':True})
+ return rows
+
+def protected_snapshot():
+ rows=[]
+ for folder,dirs,files in os.walk(D,followlinks=False):
+  parent=pathlib.Path(folder)
+  for n in list(dirs):
+   p=parent/n
+   if p==TARGET:dirs.remove(n);continue
+   if p.is_symlink():files.append(n);dirs.remove(n)
+  for n in sorted(files):
+   budget(1);p=parent/n;s=p.lstat();row={'path':str(p.relative_to(D)),'mode':stat.S_IMODE(s.st_mode),'uid':s.st_uid,'gid':s.st_gid,'flags':s.st_flags,'mtimeNS':s.st_mtime_ns,'inode':s.st_ino,'device':s.st_dev}
+   if stat.S_ISLNK(s.st_mode):row.update(kind='symlink',target=os.readlink(p))
+   else:
+    assert stat.S_ISREG(s.st_mode),str(p)
+    row.update(kind='file',bytes=s.st_size,sha256=sha(p))
+   rows.append(row)
+ return sorted(rows,key=lambda x:x['path'])
+
+def verify_preserved(require_out=True):
+ for path,expected in ad['inputReceipts'].items():assert sha(path)==expected,path
+ source=verify_source();pins=verify_pins()
+ assert lease_snapshot()==ad['leaseEvidence'],'Finished source/cache leases changed'
+ baseline=json.loads((EV/'PRESERVED-DERIVED-OUTSIDE-INTERMEDIATES.json').read_text())
+ assert baseline['root']==str(D) and len(baseline['files'])==7627
+ assert protected_snapshot()==baseline['files'],'Local Products/source/checkouts/repositories changed'
+ assert sha(EV/'SOURCE-METADATA.json')=='3d4bc08e200c7646d5b33061c0a06c1aaad8e3b0cc8445f221b8c88958a168a9'
+ assert sha(EV/'RESTORE-METADATA.json')=='50ef74471b84ddd1508bc4d9c1e245678d297b73fc2fb1a746cf4a3236c1b7be'
+ if require_out:
+  assert TARGET.is_dir() and not TARGET.is_symlink() and TARGET.stat().st_ino==149790217 and TARGET.stat().st_dev==16777232
+  reader=EV/'metadata-contract-reader.py'
+  assert sha(reader)=='3b805f064ff7b227f221ffe02e5ac99b0607e0baca416ad4683643ae9dc8973a'
+  spec=importlib.util.spec_from_file_location('c846_existing_metadata_contract',reader);r=importlib.util.module_from_spec(spec);spec.loader.exec_module(r)
+  assert r.collect(TARGET)==json.loads((EV/'SOURCE-METADATA.json').read_text()),'Original full metadata changed'
+ else:assert not TARGET.exists() and not TARGET.is_symlink()
+ return {'sourceFiles':710,'fourPins':pins,'retainedOutsideTargetEntries':7627,'allProductsLocal':True,'leaseEvidenceUnchanged':True}

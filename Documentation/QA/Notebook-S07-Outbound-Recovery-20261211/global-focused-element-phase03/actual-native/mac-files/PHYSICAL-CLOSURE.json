@@ -1,0 +1,80 @@
+{
+  "atUTC": "2026-12-11T21:47:46.635791+00:00",
+  "status": "PHYSICALLY_CLOSED",
+  "phaseResultSHA256": "2a432fb2db7c42832c038d7f288d4eed270c101ec91ad5d61f045bf2291f1100",
+  "launchSHA256": "ab0ae195f3bc940bd2469e2c3fc3c2ea5169ea8e40b8c713bf62ca1cd7157196",
+  "recordedPIDs": [
+    26762,
+    26788,
+    26790,
+    26965,
+    26966,
+    26967,
+    26970,
+    27113,
+    27114,
+    27115,
+    27117
+  ],
+  "recordedPGIDs": [
+    26761,
+    26788,
+    26964,
+    26966,
+    26967,
+    26970,
+    27112,
+    27114,
+    27115,
+    27117
+  ],
+  "samples": [
+    {
+      "atUTC": "2026-12-11T21:47:41.442777+00:00",
+      "remainingRecordedOwnedRows": []
+    },
+    {
+      "atUTC": "2026-12-11T21:47:46.635756+00:00",
+      "remainingRecordedOwnedRows": []
+    }
+  ],
+  "custodySources": [
+    {
+      "name": "UI-CALL-01-ENTRY.json",
+      "sha256": "715564f8af302418b4260971f5351da997ee8b07339baf281615caf418a87f9d"
+    },
+    {
+      "name": "UI-CALL-02-ENTRY.json",
+      "sha256": "bfef1768eaeb1919dfbb32cb16f2dacc51d02c0d3ae0f2f8cc742abf86fa213d"
+    },
+    {
+      "name": "UI-CALL-01-RETURN.json",
+      "sha256": "9b549e18ebd188707aa4b7cc4ada4d3a4352da417c3e67f483c9cc0405802323"
+    },
+    {
+      "name": "UI-CALL-02-RETURN.json",
+      "sha256": "d46ac6dea591f06faf3239886abe9e7f9473f301b193683df401f6ff9feae553"
+    },
+    {
+      "name": "UI-OBSERVATION-01.json",
+      "sha256": "d280259f7a095ecf0354b2be53bf5b02f997c2bebccf768ca83b668d70e9bd69"
+    },
+    {
+      "name": "NORMAL-OPEN-RESULT.json",
+      "sha256": "b8e101902e715fb429e56d72be28301a16ebee4c9e90b5168fbe67ff00715b97"
+    },
+    {
+      "name": "NORMAL-TERMINATE.json",
+      "sha256": "26ce478f14ea94e0fee6471e633fd9630c97d10442310479816fdb6f4ffb701d"
+    }
+  ],
+  "signals": 0,
+  "normalAppAbsentReported": true,
+  "noAssumedAppProcessGroup": true,
+  "helperGroupInference": "Only helpers whose reviewed run() or call() used start_new_session=True are treated as PGID=PID. Other processes use explicit recorded PGID.",
+  "noNativeOrGUIHoldAfterSuccessfulClosure": true,
+  "futureResourceReturn": {
+    "newDiskBytes": 134217728,
+    "RAMBytes": 1073741824
+  }
+}

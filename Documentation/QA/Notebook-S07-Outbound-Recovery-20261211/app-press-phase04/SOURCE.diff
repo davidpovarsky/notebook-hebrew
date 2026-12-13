@@ -1,0 +1,1013 @@
+--- before/RUNNER.py
++++ after/RUNNER.py
+@@ -3,7 +3,7 @@
+ import datetime,hashlib,json,os,pathlib,plistlib,re,signal,socket,subprocess,time
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==0
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-E=B/'notes-evidence/qa-s07-outbound-claim-recovery-03'
++E=B/'notes-evidence/qa-s07-outbound-claim-recovery-04'
+ A=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app')
+ BID='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0'
+ pre=['/bin/launchctl','asuser','501','/usr/bin/sudo','-n','-u','m1']
+@@ -52,7 +52,7 @@
+  return out
+ assert E.is_dir()
+ admission=json.loads((E/'PHASE-ADMISSION.json').read_text())
+-assert admission['phase']=='qa-s07-outbound-claim-recovery-03' and admission['authorizedByRoot'] is True
++assert admission['phase']=='qa-s07-outbound-claim-recovery-04' and admission['authorizedByRoot'] is True
+ assert admission['maxSeconds']==300 and admission['ownMaxRSSBytes']==1073741824 and admission['ownMaxNewDiskBytes']==134217728
+ assert 0<=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(admission['atUTC'])).total_seconds()<=120
+ for name in ['LAUNCH-INTENT.json','LAUNCH-PROCESS.json','PHASE-RESULT.json']:assert not (E/name).exists()
+--- before/OBSERVE-OWN-UI.py
++++ after/OBSERVE-OWN-UI.py
+@@ -1,7 +1,7 @@
+ # Existing trusted NativeAX/CG observation recipe, bound to one normal QA UI phase.
+ import pathlib,json,hashlib,datetime,time,os,subprocess,signal
+ E=pathlib.Path(UI_EVIDENCE)
+-assert E.name in ('qa-s07-outbound-claim-recovery-03',)
++assert E.name in ('qa-s07-outbound-claim-recovery-04',)
+ P=json.loads((E/'UI-PLAN.json').read_text());R=json.loads((E/'LAUNCH-PROCESS.json').read_text())
+ ad=json.loads((E/'PHASE-ADMISSION.json').read_text())
+ assert ad['phase']==E.name and ad['exclusiveNativeGUI'] is True and ad['rootConversation']=='conv-3ffe18bd91cf4ed6903e9176b701739a'
+@@ -27,7 +27,7 @@
+   raise
+  assert p.returncode==0,(p.returncode,e);return o
+ assert run(['/bin/ps','-p',str(PID),'-o','uid=,comm=']).strip().split(None,1)==['501',str(A/'Contents/MacOS/Notebook')]
+-CG="ObjC.import('CoreGraphics');ObjC.import('AppKit');var d=$.CGDisplayBounds($.CGMainDisplayID());var a=ObjC.deepUnwrap(ObjC.castRefToObject($.CGWindowListCopyWindowInfo($.kCGWindowListOptionOnScreenOnly,$.kCGNullWindowID)));JSON.stringify({frontmostPID:Number($.NSWorkspace.sharedWorkspace.frontmostApplication.processIdentifier),display:{X:d.origin.x,Y:d.origin.y,Width:d.size.width,Height:d.size.height},windows:a.map(function(w){return {number:Number(w.kCGWindowNumber),pid:Number(w.kCGWindowOwnerPID),owner:w.kCGWindowOwnerName,name:Number(w.kCGWindowOwnerPID)==="+str(PID)+"?(w.kCGWindowName||''):'',layer:Number(w.kCGWindowLayer),bounds:w.kCGWindowBounds};})});"
++CG="ObjC.import('CoreGraphics');ObjC.import('AppKit');var d=$.CGDisplayBounds($.CGMainDisplayID());var a=ObjC.deepUnwrap(ObjC.castRefToObject($.CGWindowListCopyWindowInfo($.kCGWindowListOptionOnScreenOnly,$.kCGNullWindowID)));JSON.stringify({frontmostPID:Number($.NSWorkspace.sharedWorkspace.frontmostApplication.processIdentifier),display:{X:d.origin.x,Y:d.origin.y,Width:d.size.width,Height:d.size.height},windows:a.map(function(w){return {number:Number(w.kCGWindowNumber),pid:Number(w.kCGWindowOwnerPID),owner:w.kCGWindowOwnerName,name:Number(w.kCGWindowOwnerPID)==="+str(PID)+"?(w.kCGWindowName||''):'',layer:Number(w.kCGWindowLayer),bounds:w.kCGWindowBounds,alpha:w.kCGWindowAlpha===undefined?null:Number(w.kCGWindowAlpha)};})});"
+ state=json.loads(run(PRE+['/usr/bin/osascript','-l','JavaScript','-e',CG]))
+ own=[w for w in state['windows']if w['pid']==PID and w['layer']==0]
+ assert own and len(own)<=8,own
+@@ -41,35 +41,105 @@
+ def boolean(ax,node,key):
+  try:return ax.boolean(node,key)
+  except AssertionError:return None
++
++def configure_owned_actions(ax):
++ ax.a.AXUIElementGetPid.argtypes=[C.c_void_p,C.POINTER(C.c_int)];ax.a.AXUIElementGetPid.restype=C.c_int
++ ax.a.AXUIElementCopyActionNames.argtypes=[C.c_void_p,C.POINTER(C.c_void_p)];ax.a.AXUIElementCopyActionNames.restype=C.c_int
++ ax.f.CFEqual.argtypes=[C.c_void_p,C.c_void_p];ax.f.CFEqual.restype=C.c_bool
++def owned_pid(ax,node):
++ value=C.c_int();ax.limit(node);code=ax.a.AXUIElementGetPid(node,C.byref(value))
++ assert code==0 and value.value==PID,{'AXGetPidError':code,'actualPID':value.value,'requiredPID':PID}
++ return value.value
++def action_names(ax,node):
++ owned_pid(ax,node);value=C.c_void_p();ax.limit(node)
++ code=ax.a.AXUIElementCopyActionNames(node,C.byref(value))
++ if code!=0:
++  if value.value:ax.hold(value.value)
++  return {'AXError':code,'names':None}
++ value=ax.hold(value.value);assert ax.f.CFGetTypeID(value)==ax.f.CFArrayGetTypeID()
++ count=ax.f.CFArrayGetCount(value);assert 0<=count<=32
++ names=[]
++ for i in range(count):
++  ref=ax.f.CFArrayGetValueAtIndex(value,i);assert ax.f.CFGetTypeID(ref)==ax.f.CFStringGetTypeID()
++  data=C.create_string_buffer(256);assert ax.f.CFStringGetCString(ref,data,len(data),0x08000100)
++  names.append(data.value.decode('utf-8'))
++ assert len(names)==len(set(names))
++ return {'AXError':0,'names':names}
++def shallow(ax,node,path=()):
++ role=ax.text(node,'AXRole');subrole=txt(ax,node,'AXSubrole')
++ row={'path':list(path),'role':role,'subrole':subrole,'title':txt(ax,node,'AXTitle'),'description':txt(ax,node,'AXDescription'),'identifier':txt(ax,node,'AXIdentifier'),'owningPID':owned_pid(ax,node)}
++ secure=role=='AXSecureTextField' or subrole=='AXSecureTextField'
++ if not secure:
++  if role in ('AXStaticText','AXTextField','AXTextArea','AXButton','AXRow'):row['value']=txt(ax,node,'AXValue')
++  row['document']=txt(ax,node,'AXDocument')
++  if role=='AXMenuItem':row['commandCharacter']=txt(ax,node,'AXMenuItemCmdChar')
++ for k in ['AXEnabled','AXSelected','AXExpanded','AXDisclosing','AXFocused','AXModal']:row[k]=boolean(ax,node,k)
++ try:row['bounds']=ax.geometry(node)
++ except AssertionError:pass
++ if not secure and role in ('AXButton','AXMenuBarItem','AXMenuItem'):row['supportedActions']=action_names(ax,node)
++ return row
++def application_menu(ax,app):
++ import plistlib
++ info=plistlib.loads((A/'Contents/Info.plist').read_bytes())
++ assert info['CFBundleIdentifier']==P['bundleID'] and info['CFBundleVersion']=='2026121001'
++ names={v for k,v in info.items()if k in ('CFBundleName','CFBundleDisplayName')and isinstance(v,str)and v}
++ bar=ax.copy(app,'AXMenuBar');assert ax.text(bar,'AXRole')=='AXMenuBar';owned_pid(ax,bar)
++ assert ax.f.CFEqual(ax.copy(bar,'AXParent'),app)
++ xs=ax.array(bar,'AXChildren');overview=[shallow(ax,n,(i,))for i,n in enumerate(xs)]
++ indices=[i for i,n in enumerate(xs)if ax.text(n,'AXRole')=='AXMenuBarItem'and txt(ax,n,'AXTitle')in names]
++ assert len(indices)==1,{'applicationMenuCandidates':indices,'signedAppMenuNames':sorted(names),'overview':overview}
++ index=indices[0];root=xs[index];assert ax.f.CFEqual(ax.copy(root,'AXParent'),bar)
++ return bar,root,index,overview,sorted(names)
++def positive_bounds(b):
++ import math
++ return isinstance(b,dict)and all(type(b.get(k))in(int,float)and math.isfinite(b[k])for k in ('X','Y','Width','Height'))and b['Width']>0 and b['Height']>0
++def inside(a,b):return a['X']>=b['X']and a['Y']>=b['Y']and a['X']+a['Width']<=b['X']+b['Width']and a['Y']+a['Height']<=b['Y']+b['Height']
++def intersects(a,b):return a['X']<b['X']+b['Width']and b['X']<a['X']+a['Width']and a['Y']<b['Y']+b['Height']and b['Y']<a['Y']+a['Height']
++def visible_higher(container,skip=()):
++ assert container in state['windows']
++ result=[]
++ for z in state['windows']:
++  if z['number']==container['number']:break
++  if z['number']in skip:continue
++  assert positive_bounds(z['bounds'])
++  # Apple's kCGWindowAlpha contract: only exact0 is fully transparent.
++  # Missing, positive or otherwise unknown alpha remains an obstruction.
++  if type(z.get('alpha'))in(int,float)and z['alpha']==0:continue
++  result.append(z)
++ return result
++def menu_bar_container(barBounds):
++ assert positive_bounds(barBounds)and inside(barBounds,state['display'])
++ # The public app AXMenuBar belongs to QA. Its exact display-wide CG surface
++ # may be rendered by Window Server; it is a geometry container, never input.
++ assert barBounds['X']==state['display']['X']and barBounds['Y']==state['display']['Y']and barBounds['Width']==state['display']['Width']
++ matches=[w for w in state['windows']if w['bounds']==barBounds and (w['pid']==PID or w['owner']=='Window Server')and w['layer']>0 and w.get('alpha')!=0]
++ assert len(matches)==1,{'exactMenuBarCGContainers':matches}
++ return matches[0]
++def own_menu_container(bounds):
++ assert positive_bounds(bounds)and inside(bounds,state['display'])
++ matches=[w for w in state['windows']if w['pid']==PID and w['bounds']==bounds and w.get('alpha')!=0]
++ assert len(matches)==1,{'exactOwnMenuCGContainers':matches}
++ return matches[0]
+ def scan(ax,node,path=(),rows=None):
+  if rows is None:rows=[]
+  assert len(rows)<256 and len(path)<=10,'Owned window tree limit; no completeness or absent-control claim'
+- role=ax.text(node,'AXRole')
+- row={'path':list(path),'role':role,'subrole':txt(ax,node,'AXSubrole'),'title':txt(ax,node,'AXTitle'),'description':txt(ax,node,'AXDescription'),'identifier':txt(ax,node,'AXIdentifier')}
+- secure=role=='AXSecureTextField' or row['subrole']=='AXSecureTextField'
+- if not secure:
+-  if role in ('AXStaticText','AXTextField','AXTextArea','AXButton','AXRow'):row['value']=txt(ax,node,'AXValue')
+-  row['document']=txt(ax,node,'AXDocument')
+- for k in ['AXEnabled','AXSelected','AXExpanded','AXDisclosing','AXFocused']:row[k]=boolean(ax,node,k)
+- try:row['bounds']=ax.geometry(node)
+- except AssertionError:pass
+- rows.append(row)
+- if secure:return rows
++ row=shallow(ax,node,path);rows.append(row)
++ if row['role']=='AXSecureTextField' or row['subrole']=='AXSecureTextField':return rows
+  if len(path)<10:
+   try:xs=ax.array(node,'AXChildren')
+   except AssertionError as ex:row['childrenObservationError']=str(ex);xs=[]
+   for i,x in enumerate(xs):scan(ax,x,path+(i,),rows)
+  return rows
+-out=[];observed=[];focused=[];fileMenu=[]
++out=[];observed=[];focused=[];fileMenu=[];appMenu=None
+ with NativeAX(axleft)as ax:
+- app=ax.application(PID)
++ configure_owned_actions(ax);app=ax.application(PID);owned_pid(ax,app)
+  try:focused=scan(ax,ax.copy(app,'AXFocusedUIElement'))
+  except AssertionError as ex:focused=[{'observationError':str(ex)}]
+- if (globals().get('UI_REQUEST') or {}).get('observeFileMenu',False):
+-  menu=ax.copy(app,'AXMenuBar')
+-  matches=[n for n in ax.array(menu,'AXChildren')if txt(ax,n,'AXTitle')=='File']
+-  assert len(matches)==1,'Only the actual own File menu is observed'
+-  fileMenu=scan(ax,matches[0])
++ # Observe only the exact application's standard menu, never File or a foreign menu.
++ try:
++  bar,menu,index,overview,appNames=application_menu(ax,app)
++  appMenu={'menuBar':shallow(ax,bar),'menuBarItems':overview,'applicationMenuIndex':index,'signedAppMenuNames':appNames,'AX':scan(ax,menu),'noAction':True}
++ except AssertionError as ex:appMenu={'observationError':str(ex),'noAction':True}
+  wins=ax.array(app,'AXWindows')
+  for w in own:
+   matches=[]
+@@ -89,7 +159,34 @@
+  run(PRE+['/usr/sbin/screencapture','-x','-o','-l',str(item['CG']['number']),str(p)],3)
+  assert p.stat().st_size<=2097152
+  shots.append({'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size,'windowNumber':item['CG']['number']});os.chown(p,501,20)
+-v={'atUTC':now(),'phase':E.name,'sequence':seq,'appPID':PID,'appPath':str(A),'launchProcessSHA256':hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest(),'frontmostPID':state['frontmostPID'],'windows':out,'focusedAX':focused,'fileMenuAX':fileMenu,'unsettledOwnWindows':observed,'visibleDisplayBounds':state['display'],'publicOtherWindowGeometry':[w for w in state['windows']if w['pid']!=PID],'screenshots':shots,'observerPID':os.getpid(),'observerPGID':os.getpgrp(),'finishedHelperPIDs':children,'noInput':True,'noContentOrStateChange':True}
++# Menu pictures are limited to the exact app-menu label and an actual own menu.
++# No full-screen, foreign-window or secure-field capture is introduced.
++if appMenu and 'observationError'not in appMenu and state['frontmostPID']==PID:
++ try:
++  barCG=menu_bar_container(appMenu['menuBar']['bounds']);barTarget=appMenu['AX'][0]['bounds']
++  assert positive_bounds(barTarget)and inside(barTarget,barCG['bounds'])
++  assert not [z for z in visible_higher(barCG)if intersects(barTarget,z['bounds'])]
++  b=barTarget;assert all(float(b[k]).is_integer()for k in ('X','Y','Width','Height'))
++  p=E/('UI-OBSERVATION-%02d-APPLICATION-MENU-BAR.png'%seq);assert not p.exists()
++  run(PRE+['/usr/sbin/screencapture','-x','-o','-R',','.join(str(int(b[k]))for k in ('X','Y','Width','Height')),str(p)],3)
++  assert p.stat().st_size<=2097152;os.chown(p,501,20)
++  shots.append({'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size,'appMenuOnlyBounds':b,'geometryContainer':barCG})
++  appMenu['menuBarGeometryContainer']=barCG
++  openMenus=[]
++  for row in appMenu['AX']:
++   if row['role']!='AXMenu' or not positive_bounds(row.get('bounds')):continue
++   matches=[z for z in state['windows']if z['pid']==PID and z['bounds']==row['bounds']and z.get('alpha')!=0]
++   if len(matches)==1:openMenus.append((row,matches[0]))
++  assert len(openMenus)<=1
++  if openMenus:
++   row,cg=openMenus[0];assert not [z for z in visible_higher(cg)if intersects(cg['bounds'],z['bounds'])]
++   p=E/('UI-OBSERVATION-%02d-APPLICATION-MENU-OPEN.png'%seq);assert not p.exists()
++   run(PRE+['/usr/sbin/screencapture','-x','-o','-l',str(cg['number']),str(p)],3)
++   assert p.stat().st_size<=2097152;os.chown(p,501,20)
++   shots.append({'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'bytes':p.stat().st_size,'windowNumber':cg['number'],'applicationMenuOnly':True})
++   appMenu['openMenuCG']=cg;appMenu['openMenuAXPath']=row['path']
++ except AssertionError as ex:appMenu['menuGeometryObservationError']=str(ex)
++v={'atUTC':now(),'phase':E.name,'sequence':seq,'appPID':PID,'appPath':str(A),'launchProcessSHA256':hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest(),'frontmostPID':state['frontmostPID'],'windows':out,'focusedAX':focused,'fileMenuAX':fileMenu,'applicationMenuAX':appMenu,'unsettledOwnWindows':observed,'visibleDisplayBounds':state['display'],'publicWindowOrder':state['windows'],'publicOtherWindowGeometry':[w for w in state['windows']if w['pid']!=PID],'screenshots':shots,'observerPID':os.getpid(),'observerPGID':os.getpgrp(),'finishedHelperPIDs':children,'noInput':True,'noContentOrStateChange':True}
+ p=E/('UI-OBSERVATION-%02d.json'%seq)
+ with p.open('x')as f:json.dump(v,f,indent=2,ensure_ascii=False);f.write('\n');f.flush();os.fsync(f.fileno())
+ os.chown(p,501,20)
+@@ -102,4 +199,4 @@
+    if isinstance(z.get('value'),str)and len(z['value'])>1000:z['value']=z['value'][:1000];z['valuePreviewOnly']=True
+    controls.append(z)
+  brief.append({'CG':w['CG'],'AXNodeCount':len(w['AX']),'controls':controls})
+-print(json.dumps({'observation':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'sequence':seq,'frontmostPID':state['frontmostPID'],'appPID':PID,'windows':brief,'focusedAX':focused,'fileMenuAX':fileMenu,'unsettled':observed,'screenshots':shots,'fullRawAXRetained':True},ensure_ascii=False))
++print(json.dumps({'observation':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'sequence':seq,'frontmostPID':state['frontmostPID'],'appPID':PID,'windows':brief,'focusedAX':focused,'fileMenuAX':fileMenu,'unsettled':observed,'screenshots':shots,'fullRawAXRetained':True,'applicationMenuAX':appMenu},ensure_ascii=False))
+--- before/UI-INPUT.py
++++ after/UI-INPUT.py
+@@ -1,261 +1,242 @@
+-# One normal UI action, using the existing trusted NativeAX observation recipe.
++# Explicit app-owned accessibility actions; not a SystemWide-focus fallback.
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+ observer=E/'OBSERVE-OWN-UI.py'
+-assert hashlib.sha256(observer.read_bytes()).hexdigest()=='15dbee70c6e95c8bae2c216f23fd32c26afe6689bc64bac157e67a2cbd716939'
+-# Only definitions plus fresh app/CG/trust checks; no observation capture or other action.
++assert hashlib.sha256(observer.read_bytes()).hexdigest()=='ec4d6aea1a35522fb79da7ffc0150e46fff5454fe0c73ea7d7256ba55dad1f8d'
+ exec(observer.read_text().split('out=[];observed=[]')[0],globals(),globals())
+ req=UI_REQUEST
+-LAYOUT_ACTIONS=('resizeMainWindow','positionMainWindow','positionSettingsWindow')
+-ACTIONS=('expandInbox','selectExistingNote','settings','scrollSettings','resumeInterruptedSend','confirmResumeInterruptedSend','closeSettings')+LAYOUT_ACTIONS
++ACTIONS=('openApplicationMenu','settings','selectNotesSyncTab','positionSettingsWindow','resumeInterruptedSend','confirmResumeInterruptedSend')
+ assert req['action']in ACTIONS
+-assert not any(json.loads(p.read_text())['request']['action']==req['action']for p in E.glob('UI-INPUT-*-INTENT.json')),'No repeated action in this finite new-note phase'
+-stateSource=E/'S07-STATE-FENCES.py'
+-assert hashlib.sha256(stateSource.read_bytes()).hexdigest()==P['stateFencesSHA256']
++assert not (E/'ACTION-SEQUENCE-FROZEN.json').exists(),'A previous action is unresolved; observe/reconcile only'
++prior=[]
++for p in sorted(E.glob('UI-INPUT-*-INTENT.json')):
++ x=json.loads(p.read_text());result=p.with_name(p.name.replace('-INTENT.json','-RESULT.json'))
++ assert result.is_file(),'A durable intent without result freezes all subsequent input'
++ y=json.loads(result.read_text())
++ assert y['AXError']==0 and y['qualified']is True and y['intent']['sha256']==hashlib.sha256(p.read_bytes()).hexdigest(),'No action after uncertain/failed prior input'
++ prior.append((x,y,p))
++assert not any(x['request']['action']==req['action']for x,_,_ in prior),'One request per named action; never retry'
++sequence=len(prior)+1;assert sequence<=16
++stateSource=E/'S07-STATE-FENCES.py';assert hashlib.sha256(stateSource.read_bytes()).hexdigest()==P['stateFencesSHA256']
+ stateNS={};exec(compile(stateSource.read_text(),str(stateSource),'exec'),stateNS,stateNS)
+ notes=stateNS['inspect_s07'](E,P,run)
+-
+-proof=E/req['observationName'];assert proof.parent==E and proof.name.startswith('UI-OBSERVATION-') and proof.suffix=='.json'
++def current_claimed(v):
++ assert v['outgoingLeaseState']=='CLAIMED'and v['originalExpectedClaim']==P['recovery']['expectedClaim']
++ assert v['queueOperation']==P['queueOperation']and v['configuration']==P['configuration']
++ assert v['newLocalFiles']==[P['continuation']['existingUIFile']]
++current_claimed(notes)
++proof=E/req['observationName'];assert proof.parent==E and proof.name.startswith('UI-OBSERVATION-')and proof.suffix=='.json'
+ assert hashlib.sha256(proof.read_bytes()).hexdigest()==req['observationSHA256']
+-seen=json.loads(proof.read_text());assert seen['phase']==E.name and seen['appPID']==PID and seen['launchProcessSHA256']==hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest()
++seen=json.loads(proof.read_text())
++assert seen['phase']==E.name and seen['appPID']==PID and seen['launchProcessSHA256']==hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest()
+ assert 0<=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(seen['atUTC'])).total_seconds()<=120
+ assert state['frontmostPID']==seen['frontmostPID']==PID and left()>5
+-w=next(w for w in own if w['number']==req['windowNumber'])
+-previous=[z for z in seen['windows']if z['CG']['number']==w['number']];assert len(previous)==1
+-assert previous[0]['CG']==w,'Observe the settled current own window before input'
+-scope=req.get('scope','window');assert scope=='window','Only the current own document/Settings/confirmation window'
+-recorded=previous[0]['AX']
+-reviewed=[z for z in recorded if z.get('path')==req.get('path',[])];assert len(reviewed)==1
+-sequence=len(list(E.glob('UI-INPUT-*-INTENT.json')))+1;assert sequence<=16
++assert seen['visibleDisplayBounds']==state['display'],'Observe the current display before choosing any rectangle'
+ def save(n,v):
+  p=E/n
+  with p.open('x')as f:json.dump(v,f,indent=2,ensure_ascii=False);f.write('\n');f.flush();os.fsync(f.fileno())
+  os.chown(p,501,20);return {'path':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
++def exact_label(row,label):return any(row.get(k)==label for k in ('title','description','value'))
++def successful(name):
++ xs=[(x,y,p)for x,y,p in prior if x['request']['action']==name];assert len(xs)==1
++ return xs[0]
+ with NativeAX(axleft)as ax:
+- app=ax.application(PID);wins=[]
+- for win in ax.array(app,'AXWindows'):
+-  try:
+-   if ax.geometry(win)==w['bounds']:wins.append(win)
+-  except AssertionError:pass
+- assert len(wins)==1 and ax.text(wins[0],'AXRole')=='AXWindow'
+- ax.a.AXUIElementCreateSystemWide.argtypes=[];ax.a.AXUIElementCreateSystemWide.restype=C.c_void_p
+- ax.a.AXUIElementCopyElementAtPosition.argtypes=[C.c_void_p,C.c_float,C.c_float,C.POINTER(C.c_void_p)];ax.a.AXUIElementCopyElementAtPosition.restype=C.c_int
+- ax.a.AXUIElementGetPid.argtypes=[C.c_void_p,C.POINTER(C.c_int)];ax.a.AXUIElementGetPid.restype=C.c_int
+- ax.f.CFEqual.argtypes=[C.c_void_p,C.c_void_p];ax.f.CFEqual.restype=C.c_bool
+- system=ax.hold(ax.a.AXUIElementCreateSystemWide())
+- def element_pid(element):
+-  value=C.c_int();ax.limit(element);assert ax.a.AXUIElementGetPid(element,C.byref(value))==0
+-  return value.value
+- def exact_nonsecure_role(element):
+-  role=ax.text(element,'AXRole');subrole=txt(ax,element,'AXSubrole')
+-  assert role!='AXSecureTextField' and subrole!='AXSecureTextField','No secure role or subrole; values are never read'
++ configure_owned_actions(ax);app=ax.application(PID);owned_pid(ax,app)
++ def nonsecure(node):
++  owned_pid(ax,node);role=ax.text(node,'AXRole');subrole=txt(ax,node,'AXSubrole')
++  assert role!='AXSecureTextField'and subrole!='AXSecureTextField','No secure role/subrole or value'
+   return {'role':role,'subrole':subrole}
+- def exact_keyboard_owner():
+-  assert ax.boolean(app,'AXFrontmost')
+-  # Global focus is mandatory even when a foreign panel does not activate its app.
+-  # An error, unsupported attribute, nil element or foreign PID stops; no fallback.
+-  focused=ax.copy(system,'AXFocusedUIElement')
+-  assert element_pid(focused)==PID,'Global keyboard focus belongs to another application'
+-  focusRole=exact_nonsecure_role(focused)
+-  own_focused=ax.copy(app,'AXFocusedUIElement')
+-  assert element_pid(own_focused)==PID and ax.f.CFEqual(focused,own_focused),'Global and own-app keyboard focus must name the same element'
+-  assert exact_nonsecure_role(own_focused)==focusRole,'Focused role or subrole changed during qualification'
+-  return {'focusedApplicationPID':PID,'focusedApplicationPIDSource':'AXUIElementGetPid(SystemWide.AXFocusedUIElement)','focusedElementPID':PID,'focusedElementRole':focusRole['role'],'focusedElementSubrole':focusRole['subrole'],'ownFocusedElementMatchesGlobal':True}
+- def exact_point(point,expected):
+-  hit=C.c_void_p();ax.limit(system)
+-  assert ax.a.AXUIElementCopyElementAtPosition(system,float(point[0]),float(point[1]),C.byref(hit))==0
+-  hit=ax.hold(hit.value);assert element_pid(hit)==PID,'Actual point belongs to a foreign window'
+-  exact_nonsecure_role(hit)
+-  chain=[];cursor=hit
+-  for depth in range(16):
+-   chain.append({**exact_nonsecure_role(cursor),'PID':element_pid(cursor)})
+-   assert chain[-1]['PID']==PID
+-   if ax.f.CFEqual(cursor,expected):return {'point':list(point),'ancestorChain':chain,'exactTargetAncestor':True}
+-   cursor=ax.copy(cursor,'AXParent')
+-  raise AssertionError('Point did not resolve to exact current target')
+- exact_keyboard_owner()
+- root=wins[0];node=root
+- ancestry=[(list(),root)]
++ def own_frontmost():
++  assert state['frontmostPID']==PID and ax.boolean(app,'AXFrontmost')
++  # This is app-scoped metadata, not a claim about global keyboard focus.
++  focus=ax.copy(app,'AXFocusedUIElement');nonsecure(focus)
++  return {'NSWorkspaceFrontmostPID':PID,'AXFrontmost':True,'ownFocusedElementPID':PID,'ownFocusedRole':ax.text(focus,'AXRole'),'noGlobalFocusClaim':True}
++ own_frontmost()
++ scope=req.get('scope','window');assert scope in ('applicationMenu','window')
++ menuBar=None;menuIndex=None;w=None;sheetCG=None;layout=None
++ if scope=='applicationMenu':
++  assert req['action']in ('openApplicationMenu','settings')
++  menuBar,root,menuIndex,overview,appNames=application_menu(ax,app)
++  oldMenu=seen['applicationMenuAX'];assert 'observationError'not in oldMenu and 'menuGeometryObservationError'not in oldMenu
++  assert oldMenu['applicationMenuIndex']==menuIndex and oldMenu['signedAppMenuNames']==appNames
++  assert oldMenu['menuBar']['bounds']==ax.geometry(menuBar)
++  assert ax.f.CFEqual(ax.copy(root,'AXParent'),menuBar)
++  recorded=oldMenu['AX'];ancestry=[([],root)]
++  # No unrelated own modal/sheet may be bypassed to open another menu.
++  for win in ax.array(app,'AXWindows'):
++   nonsecure(win)
++   assert boolean(ax,win,'AXModal')is not True
++   for child in ax.array(win,'AXChildren'):assert ax.text(child,'AXRole')!='AXSheet'
++ else:
++  assert req['action']not in ('openApplicationMenu','settings')
++  w=next(x for x in own if x['number']==req['windowNumber'])
++  previous=[x for x in seen['windows']if x['CG']['number']==w['number']];assert len(previous)==1 and previous[0]['CG']==w
++  matches=[win for win in ax.array(app,'AXWindows')if ax.geometry(win)==w['bounds']]
++  assert len(matches)==1 and ax.text(matches[0],'AXRole')=='AXWindow'
++  root=matches[0];nonsecure(root);recorded=previous[0]['AX'];ancestry=[([],root)]
++ node=root
+  for i in req.get('path',[]):
+-  node=ax.array(node,'AXChildren')[i];ancestry.append((ancestry[-1][0]+[i],node))
+- current=scan(ax,node)[0]
+- for key in ['role','subrole','title','description','identifier','value','bounds']:
+-  assert current.get(key)==reviewed[0].get(key),(key,current,reviewed[0])
+- targets=scan(ax,node)
+- textValues=[v for x in targets for k,v in x.items()if k in ('title','description','value')and isinstance(v,str)]
+- # Every content action is tied to the sole newly created private note, never an imported row.
+- def exact_new_note(require_saved=False, require_front_document=True):
+-  assert len(notes['newLocalFiles'])==1
+-  item=notes['newLocalFiles'][0];p=pathlib.Path(P['privateLibrary'])/item['name']
+-  assert p.stem==P['newNote']['title']
+-  if require_front_document:assert w['name']==P['newNote']['title'],'Exact new document window identity'
+-  if require_saved:assert p.read_text()==P['newNote']['markdown']
+-  return p
+- def current_claimed():
+-  assert notes['outgoingLeaseState']=='CLAIMED' and notes['originalExpectedClaim']==P['recovery']['expectedClaim']
+-  assert notes['queueOperation']==P['queueOperation'] and notes['configuration']==P['configuration']
+- def exact_label(row,label):return any(row.get(k)==label for k in ('title','description','value'))
+- layout=None
+- if req['action']in LAYOUT_ACTIONS:
+-  current_claimed()
+-  assert req.get('path',[])==[] and current['role']=='AXWindow'
+-  assert ax.f.CFEqual(ax.copy(app,'AXFocusedWindow'),root),'Only the normal currently focused own window may be placed'
+-  main=P['geometryFocus']['mainTargetBounds']
+-  if req['action']in('resizeMainWindow','positionMainWindow'):
+-   assert w['name']in('Notebook',P['newNote']['title'])
+-   desired=dict(main)
+-   if req['action']=='resizeMainWindow':
+-    assert (w['bounds']['Width'],w['bounds']['Height'])!=(main['Width'],main['Height'])
+-    attr='AXSize';value=[main['Width'],main['Height']]
+-    expectedBounds={**w['bounds'],'Width':main['Width'],'Height':main['Height']}
++  assert type(i)is int and i>=0
++  parent=node;node=ax.array(parent,'AXChildren')[i]
++  nonsecure(parent);nonsecure(node);assert ax.f.CFEqual(ax.copy(node,'AXParent'),parent),'Exact current ancestor chain required'
++  ancestry.append((ancestry[-1][0]+[i],node))
++ nonsecure(node)
++ reviewed=[x for x in recorded if x.get('path')==req.get('path',[])];assert len(reviewed)==1
++ current=shallow(ax,node)
++ for k in ['role','subrole','title','description','identifier','value','bounds','commandCharacter','owningPID']:
++  assert current.get(k)==reviewed[0].get(k),(k,current,reviewed[0])
++ target=current.get('bounds');assert positive_bounds(target)and inside(target,state['display'])
++ # Every ancestor of the target has the exact QA PID; no foreign object is acted on.
++ for _,n in ancestry:nonsecure(n)
++ if scope=='applicationMenu':nonsecure(menuBar);assert ax.f.CFEqual(ax.copy(menuBar,'AXParent'),app)
++ if req['action']=='openApplicationMenu':
++  assert req.get('path',[])==[] and current['role']=='AXMenuBarItem'and current['title']in appNames and ax.boolean(node,'AXEnabled')
++  # Opening the exact signed app menu does not assume its lazy children are exposed.
++  # The actual Settings item and comma command are required only after the menu opens.
++  container=menu_bar_container(ax.geometry(menuBar));assert container==oldMenu['menuBarGeometryContainer']
++ elif req['action']=='settings':
++  successful('openApplicationMenu')
++  assert current['role']=='AXMenuItem'and exact_label(current,P['appScopedMethod']['settingsMenuTitle'])and current.get('commandCharacter')==','and ax.boolean(node,'AXEnabled')
++  menus=[(path,n)for path,n in ancestry if ax.text(n,'AXRole')=='AXMenu']
++  assert len(menus)==1
++  container=own_menu_container(ax.geometry(menus[0][1]))
++  assert oldMenu['openMenuCG']==container and oldMenu['openMenuAXPath']==menus[0][0]
++  assert not (E/'SAVED-BYTES-CHECKPOINT.json').exists()and axleft()>2 and left()>6
++  firstTime=now();started=time.monotonic();first=dict(notes['newLocalFiles'][0]);time.sleep(.65)
++  again=stateNS['inspect_s07'](E,P,run);current_claimed(again)
++  assert time.monotonic()-started>=.6 and again['newLocalFiles']==notes['newLocalFiles']
++  assert again['stateSHA256']==notes['stateSHA256']==P['protectedState']['state.json']
++  assert again['sessionSHA256']==notes['sessionSHA256']==P['protectedState']['session-v2.json']
++  save('SAVED-BYTES-CHECKPOINT.json',{'atUTC':now(),'phase':E.name,'appPID':PID,'launchProcessSHA256':hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest(),'firstReadAtUTC':firstTime,'secondReadAtUTC':again['atUTC'],'elapsedBetweenReadsSeconds':time.monotonic()-started,'samples':[first,dict(again['newLocalFiles'][0])],'stateSHA256':again['stateSHA256'],'sessionSHA256':again['sessionSHA256'],'actualOperationID':P['queueOperation']['id'],'claimGeneration':P['recovery']['expectedClaim']['generation'],'sameExactSavedBytes':True,'readOnlyNoUIInputInCheckpoint':True,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'finishedHelperPIDs':children})
++ else:
++  container=w
++  if req['action']!='confirmResumeInterruptedSend':
++   assert txt(ax,root,'AXIdentifier')=='com_apple_SwiftUI_Settings_window'
++   assert ax.f.CFEqual(ax.copy(app,'AXFocusedWindow'),root),'Only the actual focused own Settings window'
++   assert boolean(ax,root,'AXModal')is not True
++   assert not [n for n in ax.array(root,'AXChildren')if ax.text(n,'AXRole')=='AXSheet']
++  if req['action']=='selectNotesSyncTab':
++   successful('settings')
++   assert current['role']=='AXButton'and exact_label(current,'Apple Notes Sync')and ax.boolean(node,'AXEnabled')
++   assert not any(x.get('identifier')=='notesSync.settings'for x in recorded),'No redundant tab action'
++   assert len([x for x in recorded if x['role']=='AXButton'and exact_label(x,'Apple Notes Sync')])==1
++  elif req['action']=='positionSettingsWindow':
++   successful('settings')
++   assert req.get('path',[])==[] and current['role']=='AXWindow'
++   ax.a.AXUIElementIsAttributeSettable.argtypes=[C.c_void_p,C.c_void_p,C.POINTER(C.c_bool)];ax.a.AXUIElementIsAttributeSettable.restype=C.c_int
++   can=C.c_bool();ax.limit(root)
++   assert ax.a.AXUIElementIsAttributeSettable(root,ax.string('AXPosition'),C.byref(can))==0 and can.value,'Unsupported AXPosition: stop without input'
++   higher=visible_higher(w);assert any(intersects(w['bounds'],z['bounds'])for z in higher),'No relocation without an actual obstruction'
++   b=w['bounds'];d=state['display'];xs=[d['X']+20,d['X']+d['Width']-b['Width']-20];ys=[d['Y']+40,d['Y']+d['Height']-b['Height']-20]
++   candidates=[(x,y)for y in ys for x in xs]
++   for z in higher:
++    q=z['bounds']
++    candidates.extend((x,y)for x in (q['X']+q['Width']+20,q['X']-b['Width']-20)for y in ys)
++    candidates.extend((x,y)for y in (q['Y']+q['Height']+20,q['Y']-b['Height']-20)for x in xs)
++   assert len(candidates)<=1024,'Finite public-geometry candidate bound'
++   examined=[];chosen=None
++   for x,y in dict.fromkeys(candidates):
++    proposal={**b,'X':x,'Y':y}
++    if not inside(proposal,d):continue
++    blocked=[z['number']for z in higher if intersects(proposal,z['bounds'])]
++    examined.append({'bounds':proposal,'blockedBy':blocked})
++    if not blocked:chosen=proposal;break
++   assert chosen is not None,{'noClearDisplayRectangle':True,'examined':examined}
++   layout={'attribute':'AXPosition','beforeBounds':b,'expectedBounds':chosen,'display':d,'considered':examined,'oneRequestOnly':True,'noResize':True}
++  elif req['action']=='resumeInterruptedSend':
++   successful('settings')
++   assert w['name']=='Apple Notes Sync'and current['role']=='AXButton'and exact_label(current,P['recovery']['buttonLabel'])and ax.boolean(node,'AXEnabled')
++   assert len([x for x in recorded if x['role']=='AXButton'and exact_label(x,P['recovery']['buttonLabel'])])==1
++   areas=[n for _,n in ancestry if txt(ax,n,'AXIdentifier')=='notesSync.settings'];assert len(areas)==1
++   assert inside(target,ax.geometry(areas[0])),'An offscreen recovery control cannot be pressed; no scroll fallback'
++  elif req['action']=='confirmResumeInterruptedSend':
++   successful('resumeInterruptedSend')
++   assert current['role']in('AXButton','AXMenuItem')and exact_label(current,P['recovery']['confirmationLabel'])and ax.boolean(node,'AXEnabled')
++   labels=[v for x in recorded for k,v in x.items()if k in('title','description','value')and isinstance(v,str)]
++   assert P['recovery']['buttonLabel']in labels and P['recovery']['confirmationMessage']in labels
++   assert len([x for x in recorded if x['role']in('AXButton','AXMenuItem')and exact_label(x,P['recovery']['confirmationLabel'])])==1
++   sheets=[(path,n)for path,n in ancestry if ax.text(n,'AXRole')=='AXSheet']
++   if sheets:
++    assert len(sheets)==1 and w['name']=='Apple Notes Sync'
++    path,sheet=sheets[0];nonsecure(sheet);g=ax.geometry(sheet)
++    assert ax.f.CFEqual(ax.copy(app,'AXFocusedWindow'),sheet)
++    witnesses=[x for x in recorded if x['path']==path];assert len(witnesses)==1 and witnesses[0]['bounds']==g
++    matches=[z for z in own if z['number']!=w['number']and z['bounds']==g];assert len(matches)==1
++    sheetCG=matches[0]
+    else:
+-    assert (w['bounds']['Width'],w['bounds']['Height'])==(main['Width'],main['Height'])
+-    attr='AXPosition';value=[main['X'],main['Y']]
+-    expectedBounds={**w['bounds'],'X':main['X'],'Y':main['Y']}
++    assert ax.f.CFEqual(ax.copy(app,'AXFocusedWindow'),root)
++    assert txt(ax,root,'AXIdentifier')=='com_apple_SwiftUI_Settings_window'or exact_label(shallow(ax,root),P['recovery']['buttonLabel'])
++ def check_visible():
++  assert positive_bounds(container['bounds'])and inside(container['bounds'],state['display'])
++  skipped=()if sheetCG is None else(sheetCG['number'],)
++  higher=visible_higher(container,skipped)
++  if layout is not None:
++   assert inside(layout['expectedBounds'],state['display'])
++   assert not [z for z in higher if intersects(layout['expectedBounds'],z['bounds'])],'New obstruction before own relocation'
++   return
++  bounds=[container['bounds']]
++  if sheetCG is not None:
++   assert sheetCG in state['windows'];bounds.append(sheetCG['bounds'])
++   assert inside(target,sheetCG['bounds'])
++  else:assert inside(target,container['bounds'])
++  assert not [z for z in higher if any(intersects(b,z['bounds'])for b in bounds)],'Entire own window/menu/sheet must be unobscured'
++  assert not [z for z in higher if intersects(target,z['bounds'])]
++ check_visible()
++ support=None
++ if layout is None:
++  support=action_names(ax,node)
++  assert support['AXError']==0 and 'AXPress'in support['names']
++  assert reviewed[0]['supportedActions']['AXError']==0 and 'AXPress'in reviewed[0]['supportedActions']['names'],'Actual observed action support required'
++ intent=save('UI-INPUT-%02d-INTENT.json'%sequence,{'atUTC':now(),'request':req,'reviewedObservation':str(proof),'freshCGContainer':container,'freshTarget':current,'ownedAncestorRoles':[{'path':path,**nonsecure(n)}for path,n in ancestry],'supportedActions':support,'ownWindowLayout':layout,'owningAttachedSheetCG':sheetCG,'allVisibleLayerOcclusionChecked':True,'zeroAlphaOnlyExclusion':True,'appPID':PID,'controllerPID':R['controllerPID'],'remainingSeconds':left(),'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'expectedOutboundClaim':P['recovery']['expectedClaim'],'method':'EXPLICIT_APP_AXPRESS_OR_SEPARATE_AXPOSITION','noGlobalKeyboardMouseScrollOrSystemWide':True,'noDirectModelOrLedgerWrite':True,'noNativeAppleNotesWrite':True,'noAutomaticRetry':True})
++ code=None;attempted=False;qualified=False;error=None;readback=None;dispatchSupport=None;ownFocus=None
++ try:
++  current_claimed(stateNS['inspect_s07'](E,P,run))
++  state=json.loads(run(PRE+['/usr/bin/osascript','-l','JavaScript','-e',CG]))
++  assert state['frontmostPID']==PID and container in state['windows'] and seen['visibleDisplayBounds']==state['display']
++  ownFocus=own_frontmost();nonsecure(node)
++  for index,(path,n)in enumerate(ancestry):
++   nonsecure(n)
++   if index:assert ax.f.CFEqual(ax.copy(n,'AXParent'),ancestry[index-1][1])
++  immediate=shallow(ax,node)
++  for key in ['role','subrole','title','description','identifier','value','bounds','commandCharacter','owningPID']:
++   assert immediate.get(key)==current.get(key),'The exact supplied AX object changed before dispatch'
++  if scope=='applicationMenu':
++   assert ax.f.CFEqual(ax.copy(root,'AXParent'),menuBar)and ax.f.CFEqual(ax.copy(menuBar,'AXParent'),app)
++  check_visible()
++  if layout is not None:
++   can=C.c_bool();ax.limit(root)
++   assert ax.a.AXUIElementIsAttributeSettable(root,ax.string('AXPosition'),C.byref(can))==0 and can.value
++   assert ax.f.CFEqual(ax.copy(app,'AXFocusedWindow'),root)
++   ax.a.AXValueCreate.argtypes=[C.c_int,C.c_void_p];ax.a.AXValueCreate.restype=C.c_void_p
++   q=NativeAX.Point(layout['expectedBounds']['X'],layout['expectedBounds']['Y'])
++   value=ax.hold(ax.a.AXValueCreate(1,C.byref(q)));ax.limit(root)
++   assert axleft()>.1;attempted=True
++   code=ax.a.AXUIElementSetAttributeValue(root,ax.string('AXPosition'),value)
++   if code==0:
++    observed=[]
++    for i in range(3):
++     g=ax.geometry(root);observed.append(g)
++     if g==layout['expectedBounds']:break
++     if i<2:
++      assert axleft()>.2;time.sleep(.1)
++    assert g==layout['expectedBounds'],{'positionReadbackMismatch':observed}
++    state=json.loads(run(PRE+['/usr/bin/osascript','-l','JavaScript','-e',CG]))
++    matches=[z for z in state['windows']if z['number']==w['number']and z['pid']==PID and z['bounds']==g]
++    assert len(matches)==1 and state['frontmostPID']==PID
++    assert not [z for z in visible_higher(matches[0])if intersects(g,z['bounds'])]
++    readback={'actualAXBounds':g,'actualCG':matches[0],'actualWholeWindowUnobscured':True,'readOnlyAXSamples':observed}
++    qualified=True
+   else:
+-   assert w['name']=='Apple Notes Sync'
+-   desired={**w['bounds'],**P['geometryFocus']['settingsTargetPosition']}
+-   attr='AXPosition';value=[desired['X'],desired['Y']]
+-   expectedBounds=dict(desired)
+-  display=state['display']
+-  for bounds in (expectedBounds,desired):
+-   assert bounds['X']>=display['X'] and bounds['Y']>=display['Y'] and bounds['X']+bounds['Width']<=display['X']+display['Width'] and bounds['Y']+bounds['Height']<=display['Y']+display['Height'],'Each attribute result and eventual target must fit the actual display'
+-  ax.a.AXUIElementIsAttributeSettable.argtypes=[C.c_void_p,C.c_void_p,C.POINTER(C.c_bool)];ax.a.AXUIElementIsAttributeSettable.restype=C.c_int
+-  settable=C.c_bool();ax.limit(root);assert ax.a.AXUIElementIsAttributeSettable(root,ax.string(attr),C.byref(settable))==0 and settable.value
+-  layout={'attribute':attr,'value':value,'expectedBounds':expectedBounds,'eventualTargetBounds':desired,'display':display,'oneNativeAttributeSet':True,'requiresSubsequentActualBoundsObservation':True}
+- if req['action']=='expandInbox':
+-  current_claimed()
+-  assert current['role']=='AXRow' and 'Inbox'in textValues and boolean(ax,node,'AXDisclosing')is False
+- elif req['action']=='selectExistingNote':
+-  current_claimed()
+-  assert current['role']=='AXRow' and P['newNote']['title']in textValues
+-  assert notes['newLocalFiles']==[P['continuation']['existingUIFile']] and boolean(ax,node,'AXSelected')is not None
+- elif req['action']=='settings':
+-  current_claimed();exact_new_note(True)
+-  assert req.get('path',[])==[] and current['role']=='AXWindow'
+-  assert not (E/'SAVED-BYTES-CHECKPOINT.json').exists() and axleft()>2 and left()>6
+-  firstTime=datetime.datetime.now(datetime.timezone.utc).isoformat();startSaved=time.monotonic()
+-  first=dict(notes['newLocalFiles'][0]);time.sleep(.65)
+-  again=stateNS['inspect_s07'](E,P,run)
+-  assert time.monotonic()-startSaved>=.6 and again['newLocalFiles']==notes['newLocalFiles']
+-  assert again['stateSHA256']==notes['stateSHA256']==P['protectedState']['state.json']
+-  assert again['sessionSHA256']==notes['sessionSHA256']==P['protectedState']['session-v2.json'] and again['configuration']==notes['configuration']
+-  assert ax.boolean(app,'AXFrontmost')
+-  ax.f.CFEqual.argtypes=[C.c_void_p,C.c_void_p];ax.f.CFEqual.restype=C.c_bool
+-  assert ax.f.CFEqual(ax.copy(app,'AXFocusedWindow'),root)
+-  save('SAVED-BYTES-CHECKPOINT.json',{'atUTC':now(),'phase':E.name,'appPID':PID,'launchProcessSHA256':hashlib.sha256((E/'LAUNCH-PROCESS.json').read_bytes()).hexdigest(),'firstReadAtUTC':firstTime,'secondReadAtUTC':again['atUTC'],'elapsedBetweenReadsSeconds':time.monotonic()-startSaved,'minimumOriginalAutosaveIntervalSeconds':.6,'samples':[first,dict(again['newLocalFiles'][0])],'stateSHA256':again['stateSHA256'],'sessionSHA256':again['sessionSHA256'],'direction':'both','actualOperationID':P['queueOperation']['id'],'claimGeneration':P['recovery']['expectedClaim']['generation'],'sameExactSavedBytes':True,'readOnlyNoUIInputInCheckpoint':True,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'finishedHelperPIDs':children})
+- elif req['action']=='scrollSettings':
+-  current_claimed()
+-  assert current['role']=='AXScrollArea' and current['identifier']=='notesSync.settings' and w['name']=='Apple Notes Sync'
+-  buttons=[z for z in previous[0]['AX']if z['role']=='AXButton'and exact_label(z,P['recovery']['buttonLabel'])]
+-  assert len(buttons)==1 and buttons[0]['bounds']['Y']>=current['bounds']['Y']+current['bounds']['Height']
+-  assert req['verticalPixels']==-500,'Only one finite downward gesture toward the actual offscreen recovery control'
+- elif req['action']=='resumeInterruptedSend':
+-  current_claimed()
+-  assert w['name']=='Apple Notes Sync' and current['role']=='AXButton' and exact_label(current,P['recovery']['buttonLabel']) and ax.boolean(node,'AXEnabled')
+-  assert len([z for z in previous[0]['AX']if z['role']=='AXButton'and exact_label(z,P['recovery']['buttonLabel'])])==1
+-  assert any(z.get('identifier')=='notesSync.settings'for z in previous[0]['AX'])
+- elif req['action']=='confirmResumeInterruptedSend':
+-  current_claimed()
+-  assert current['role']in('AXButton','AXMenuItem') and exact_label(current,P['recovery']['confirmationLabel']) and ax.boolean(node,'AXEnabled')
+-  labels=[v for z in previous[0]['AX']for k,v in z.items()if k in('title','description','value')and isinstance(v,str)]
+-  assert P['recovery']['buttonLabel']in labels and P['recovery']['confirmationMessage']in labels
+-  assert len([z for z in previous[0]['AX']if z['role']in('AXButton','AXMenuItem')and exact_label(z,P['recovery']['confirmationLabel'])])==1
+-  previousIntents=[p for p in E.glob('UI-INPUT-*-INTENT.json')if json.loads(p.read_text())['request']['action']=='resumeInterruptedSend']
+-  assert len(previousIntents)==1
+-  priorResult=json.loads(previousIntents[0].with_name(previousIntents[0].name.replace('-INTENT.json','-RESULT.json')).read_text())
+-  assert priorResult['AXError']==0 and priorResult['intent']['sha256']==hashlib.sha256(previousIntents[0].read_bytes()).hexdigest()
+- elif req['action']=='closeSettings':
+-  assert current['role']=='AXButton' and current['subrole']=='AXCloseButton' and ax.boolean(node,'AXEnabled') and notes['outgoingLeaseState']=='RELEASED'
+-  assert any(z.get('identifier')=='notesSync.settings'for z in previous[0]['AX'])
+-  ax.f.CFEqual.argtypes=[C.c_void_p,C.c_void_p];ax.f.CFEqual.restype=C.c_bool
+-  assert ax.f.CFEqual(node,ax.copy(root,'AXCloseButton'))
+- # Check the target against all higher visible windows, including an own Settings window; unrelated disjoint windows remain untouched.
+- target=current.get('bounds',w['bounds'])
+- def intersects(a,b):return a['X']<b['X']+b['Width'] and b['X']<a['X']+a['Width'] and a['Y']<b['Y']+b['Height'] and b['Y']<a['Y']+a['Height']
+- # A source-defined confirmation may be a current observed AXSheet with its own CG window.
+- # Only the exact recovery confirmation can use that positively bound ancestor.
+- visibleBounds=w['bounds'];owningSheetCG=None;owningSheetPath=None
+- if req['action']=='confirmResumeInterruptedSend':
+-  sheetAncestors=[(path,n)for path,n in ancestry if ax.text(n,'AXRole')=='AXSheet']
+-  if sheetAncestors:
+-   assert scope=='window' and w['name']=='Apple Notes Sync' and len(sheetAncestors)==1
+-   owningSheetPath,sheet=sheetAncestors[0]
+-   witnessed=[z for z in previous[0]['AX']if z.get('path')==owningSheetPath]
+-   assert len(witnessed)==1 and witnessed[0]['role']=='AXSheet'
+-   sheetBounds=ax.geometry(sheet);assert sheetBounds==witnessed[0]['bounds']
+-   ax.f.CFEqual.argtypes=[C.c_void_p,C.c_void_p];ax.f.CFEqual.restype=C.c_bool
+-   assert ax.f.CFEqual(ax.copy(app,'AXFocusedWindow'),sheet),'The actual own attached sheet must hold current focus'
+-   sheetWindows=[z for z in own if z['number']!=w['number'] and z['pid']==PID and z['bounds']==sheetBounds]
+-   assert len(sheetWindows)==1,'Unique live same-PID CG owner of the actual AXSheet ancestor'
+-   owningSheetCG=sheetWindows[0];visibleBounds=sheetBounds
+- higher=[]
+- for z in state['windows']:
+-  if z['number']==w['number']:break
+-  if owningSheetCG is not None and z==owningSheetCG:continue
+-  higher.append(z)
+- # All on-screen layers participate, including coreautha layer1000. None is whitelisted.
+- if layout is not None:
+-  assert not [z for z in higher if intersects(layout['eventualTargetBounds'],z['bounds'])],'Proposed eventual own bounds intersect a higher visible window'
+-  # AXSize preserves the current origin; its intermediate frame may still overlap.
+-  # This is a prediction from current geometry, not an observed unobscured-window claim.
+-  layout['expectedBoundsHigherVisibleWindows']=[z for z in higher if intersects(layout['expectedBounds'],z['bounds'])]
+-  # Window attributes are operated through an actually exposed own title-bar point.
+-  # No content action is permitted through the covered portion of the window.
+-  candidates=[(w['bounds']['X']+20,w['bounds']['Y']+14),(w['bounds']['X']+w['bounds']['Width']/2,w['bounds']['Y']+14),(w['bounds']['X']+w['bounds']['Width']-20,w['bounds']['Y']+14)]
+-  pointProof=None
+-  for point in candidates:
+-   box={'X':point[0]-1,'Y':point[1]-1,'Width':2,'Height':2}
+-   if any(intersects(box,z['bounds'])for z in higher):continue
+-   try:pointProof=exact_point(point,root)
+-   except AssertionError:continue
+-   target=box;break
+-  assert pointProof is not None,'No unobscured own title-bar point; no position/focus fallback'
+- else:
+-  if req['action']in('expandInbox','selectExistingNote','settings'):
+-   assert w['bounds']==P['geometryFocus']['mainTargetBounds'],'Main window must reach its fully unobscured layout first'
+-  else:
+-   assert all(w['bounds'][k]==v for k,v in P['geometryFocus']['settingsTargetPosition'].items()),'Settings must be normally placed before its controls'
+-  containerBlocked=[z for z in higher if intersects(w['bounds'],z['bounds']) or intersects(visibleBounds,z['bounds'])]
+-  assert not containerBlocked,{'finalOwnWindowOrSheetObscuredBy':containerBlocked}
+-  visibleBefore=[z for z in higher if intersects(target,z['bounds'])]
+-  assert not visibleBefore,{'targetObscuredBy':visibleBefore}
+-  point=(target['X']+target['Width']/2,target['Y']+target['Height']/2)
+-  pointProof=exact_point(point,node)
+- if True:
+-  assert target['X']>=visibleBounds['X'] and target['Y']>=visibleBounds['Y'] and target['X']+target['Width']<=visibleBounds['X']+visibleBounds['Width'] and target['Y']+target['Height']<=visibleBounds['Y']+visibleBounds['Height'],'Target must actually be visible inside its proven own window or attached sheet'
+- if req['action']in('expandInbox','selectExistingNote'):
+-  attr='AXDisclosing' if req['action']=='expandInbox'else'AXSelected'
+-  ax.a.AXUIElementIsAttributeSettable.argtypes=[C.c_void_p,C.c_void_p,C.POINTER(C.c_bool)];ax.a.AXUIElementIsAttributeSettable.restype=C.c_int
+-  can=C.c_bool();assert ax.a.AXUIElementIsAttributeSettable(node,ax.string(attr),C.byref(can))==0 and can.value
+-
+- intent=save('UI-INPUT-%02d-INTENT.json'%sequence,{'atUTC':now(),'request':req,'reviewedObservation':str(proof),'freshCG':w,'freshTarget':current,'owningAttachedSheetCG':owningSheetCG,'owningAttachedSheetAXPath':owningSheetPath,'allVisibleLayerOcclusionChecked':True,'actualPointProof':pointProof,'ownWindowLayout':layout,'appPID':PID,'controllerPID':R['controllerPID'],'remainingSeconds':left(),'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'ordinaryS07UIOnly':True,'expectedOutboundClaim':P['recovery']['expectedClaim'],'noDirectModelOrLedgerWrite':True,'noNativeAppleNotesWrite':True,'noAutomaticRetry':True})
+- # Recheck actual keyboard owner and hit after durable intent, immediately before dispatch.
+- assert axleft()>.1
+- keyboardProof=exact_keyboard_owner();dispatchPointProof=exact_point(pointProof['point'],root if layout is not None else node)
+- if layout is not None:
+-  class Size(C.Structure):_fields_=[('width',C.c_double),('height',C.c_double)]
+-  nativeValue=Size(*layout['value'])if layout['attribute']=='AXSize'else NativeAX.Point(*layout['value'])
+-  valueType=2 if layout['attribute']=='AXSize'else 1
+-  ax.a.AXValueCreate.argtypes=[C.c_int,C.c_void_p];ax.a.AXValueCreate.restype=C.c_void_p
+-  value=ax.hold(ax.a.AXValueCreate(valueType,C.byref(nativeValue)))
+-  ax.a.AXUIElementSetAttributeValue.argtypes=[C.c_void_p,C.c_void_p,C.c_void_p];ax.a.AXUIElementSetAttributeValue.restype=C.c_int
+-  ax.limit(root);code=ax.a.AXUIElementSetAttributeValue(root,ax.string(layout['attribute']),value)
+- elif req['action']=='settings':ax.keyboard(43,1048576);code=0
+- elif req['action']in('expandInbox','selectExistingNote'):
+-  attr='AXDisclosing' if req['action']=='expandInbox'else'AXSelected'
+-  ax.limit(node);code=ax.a.AXUIElementSetAttributeValue(node,ax.string(attr),C.c_void_p.in_dll(ax.f,'kCFBooleanTrue'))
+- elif req['action']=='scrollSettings':
+-  # Public pixel scroll is aimed only at the freshly observed unobscured own Settings area.
+-  ax.g.CGEventCreateScrollWheelEvent.argtypes=[C.c_void_p,C.c_uint,C.c_uint,C.c_int];ax.g.CGEventCreateScrollWheelEvent.restype=C.c_void_p
+-  ax.g.CGEventSetLocation.argtypes=[C.c_void_p,ax.Point];ax.g.CGEventSetLocation.restype=None
+-  event=ax.hold(ax.g.CGEventCreateScrollWheelEvent(None,0,1,req['verticalPixels']))
+-  ax.g.CGEventSetLocation(event,ax.Point(target['X']+target['Width']/2,target['Y']+target['Height']/2))
+-  assert axleft()>.1,'Original helper and phase deadlines must remain positive at actual scroll dispatch'
+-  ax.g.CGEventPost(0,event);code=0
+- else:
+-  ax.limit(node);code=ax.a.AXUIElementPerformAction(node,ax.string('AXPress'))
+-
+- result=save('UI-INPUT-%02d-RESULT.json'%sequence,{'atUTC':now(),'AXError':code,'intent':intent,'keyboardOwnerAtDispatch':keyboardProof,'actualPointAtDispatch':dispatchPointProof,'finishedHelperPIDs':children,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'noAutomaticRetry':True,'requiresFreshActualUIObservation':True})
+- assert code==0,result
+- print(json.dumps({'result':result,'action':req['action'],'ordinaryS07UIOnly':True,'noNativeAppleNotesWrite':True}))
++   dispatchSupport=action_names(ax,node);assert dispatchSupport['AXError']==0 and 'AXPress'in dispatchSupport['names']
++   assert ax.boolean(node,'AXEnabled');ax.limit(node);assert axleft()>.1;attempted=True
++   code=ax.a.AXUIElementPerformAction(node,ax.string('AXPress'))
++   qualified=code==0
++ except Exception as ex:error=repr(ex)
++ result=save('UI-INPUT-%02d-RESULT.json'%sequence,{'atUTC':now(),'AXError':code,'intent':intent,'dispatchAttempted':attempted,'qualified':qualified,'error':error,'ownFocusOnlyNotGlobal':ownFocus,'supportedActionsAtDispatch':dispatchSupport,'positionReadback':readback,'finishedHelperPIDs':children,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'noAutomaticRetry':True,'requiresFreshActualUIObservation':True})
++ if not qualified:
++  freeze=save('ACTION-SEQUENCE-FROZEN.json',{'atUTC':now(),'action':req['action'],'intent':intent,'result':result,'uncertainOutcome':attempted,'reason':'Nonzero/missing AX result or failed exact postcondition; no later input','observeAndReconcileOnly':True})
++  try:reconciled={'lockedState':stateNS['inspect_s07'](E,P,run),'error':None}
++  except Exception as ex:reconciled={'lockedState':None,'error':repr(ex)}
++  save('AFTER-ACTION-ERROR-RECONCILIATION.json',{'atUTC':now(),'freeze':freeze,**reconciled,'noFurtherAction':True,'operatorPID':os.getpid(),'operatorPGID':os.getpgrp(),'finishedHelperPIDs':children,'physicalClosureStillRequired':True})
++ assert qualified,result
++ print(json.dumps({'result':result,'action':req['action'],'method':'EXPLICIT_APP_AXPRESS_OR_SEPARATE_AXPOSITION','noNativeAppleNotesWrite':True}))
+--- before/UI-CALL.py
++++ after/UI-CALL.py
+@@ -1,11 +1,11 @@
+ # Finite trusted in-process call wrapper; records custody even if observation/input refuses.
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+-assert E.name in ('qa-s07-outbound-claim-recovery-03',)
++assert E.name in ('qa-s07-outbound-claim-recovery-04',)
+ mode=UI_MODE;assert mode in ('observe','input')
+ name='OBSERVE-OWN-UI.py' if mode=='observe'else'UI-INPUT.py'
+ source=E/name
+-expected={'OBSERVE-OWN-UI.py':'15dbee70c6e95c8bae2c216f23fd32c26afe6689bc64bac157e67a2cbd716939','UI-INPUT.py':'45cacf6799a47997ca1866ab170dad7844fcf902c7be9bb48bcd3e514129cfae'}
++expected={'OBSERVE-OWN-UI.py':'ec4d6aea1a35522fb79da7ffc0150e46fff5454fe0c73ea7d7256ba55dad1f8d','UI-INPUT.py':'27cda249a07164b911097dd6b95fb6e06f5145b2296b42dbfaddb6bc4b5ed18d'}
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expected[name]
+ seq=len(list(E.glob('UI-CALL-*-ENTRY.json')))+1;assert seq<=48
+ def mark(suffix,v):
+--- before/COMPLETE-UI.py
++++ after/COMPLETE-UI.py
+@@ -1,11 +1,11 @@
+ # Existing UI-DONE completion pattern, with positive original-outbox qualification.
+ import pathlib,json,hashlib,datetime,os,subprocess,signal,time
+-E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-03')
++E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-04')
+ P=json.loads((E/'UI-PLAN.json').read_text());A=json.loads((E/'PHASE-ADMISSION.json').read_text());R=json.loads((E/'LAUNCH-PROCESS.json').read_text())
+ assert hashlib.sha256((E/'UI-PLAN.json').read_bytes()).hexdigest()==A['planSHA256']
+ deadline=datetime.datetime.fromisoformat(R['deadlineUTC'])
+ def left():return (deadline-datetime.datetime.now(datetime.timezone.utc)).total_seconds()
+-assert left()>8 and not (E/'PHASE-RESULT.json').exists() and not (E/'UI-DONE.json').exists()
++assert left()>8 and not (E/'PHASE-RESULT.json').exists() and not (E/'UI-DONE.json').exists() and not (E/'ACTION-SEQUENCE-FROZEN.json').exists()
+ children=[];ok=False
+ def custody(name):
+  p=E/name
+@@ -36,10 +36,12 @@
+  intents=[]
+  for p in sorted(E.glob('UI-INPUT-*-INTENT.json')):
+   x=json.loads(p.read_text());r=p.with_name(p.name.replace('-INTENT.json','-RESULT.json'));assert r.is_file()
+-  y=json.loads(r.read_text());assert y['AXError']==0 and y['intent']['path']==str(p) and y['intent']['sha256']==hashlib.sha256(p.read_bytes()).hexdigest()
++  y=json.loads(r.read_text());assert y['AXError']==0 and y['qualified']is True and y['intent']['path']==str(p) and y['intent']['sha256']==hashlib.sha256(p.read_bytes()).hexdigest()
+   intents.append({'action':x['request']['action'],'atUTC':x['atUTC'],'intent':str(p),'intentSHA256':hashlib.sha256(p.read_bytes()).hexdigest(),'resultSHA256':hashlib.sha256(r.read_bytes()).hexdigest()})
+  assert len(intents)<=16
+- for name in ['settings','resumeInterruptedSend','confirmResumeInterruptedSend']:
++ assert all(x['action']in ['openApplicationMenu','settings','selectNotesSyncTab','positionSettingsWindow','resumeInterruptedSend','confirmResumeInterruptedSend']for x in intents)
++ assert len({x['action']for x in intents})==len(intents),'No repeated native action'
++ for name in ['openApplicationMenu','settings','resumeInterruptedSend','confirmResumeInterruptedSend']:
+   assert len([x for x in intents if x['action']==name])==1
+  request=next(x for x in intents if x['action']=='resumeInterruptedSend');confirm=next(x for x in intents if x['action']=='confirmResumeInterruptedSend')
+  assert datetime.datetime.fromisoformat(request['atUTC'])<datetime.datetime.fromisoformat(confirm['atUTC'])
+--- before/PHYSICAL-AND-LOCKED-RECOVERY.py
++++ after/PHYSICAL-AND-LOCKED-RECOVERY.py
+@@ -1,5 +1,5 @@
+ import pathlib,json,hashlib,os,subprocess,time,datetime,fcntl,plistlib
+-E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-03')
++E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-04')
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ def save(n,v):
+  p=E/n;b=(json.dumps(v,indent=2,ensure_ascii=False)+'\n').encode()
+@@ -8,7 +8,7 @@
+ r=json.loads((E/'PHASE-RESULT.json').read_text());launch=json.loads((E/'LAUNCH-PROCESS.json').read_text());plan=json.loads((E/'UI-PLAN.json').read_text())
+ assert r['appAbsent'] and r['closureError']is None,'Physical return is independent of functional acceptance'
+ pids={launch['appPID'],launch['controllerPID']};groups={launch['controllerPGID']};custody=[]
+-for pattern in ['UI-CALL-*-ENTRY.json','UI-CALL-*-RETURN.json','UI-OBSERVATION-*.json','UI-INPUT-*-INTENT.json','UI-INPUT-*-RESULT.json','NORMAL-OPEN-RESULT.json','NORMAL-TERMINATE.json','UI-DONE.json','UI-COMPLETION-ENTRY.json','UI-COMPLETION-RETURN.json']:
++for pattern in ['UI-CALL-*-ENTRY.json','UI-CALL-*-RETURN.json','UI-OBSERVATION-*.json','UI-INPUT-*-INTENT.json','UI-INPUT-*-RESULT.json','NORMAL-OPEN-RESULT.json','NORMAL-TERMINATE.json','UI-DONE.json','UI-COMPLETION-ENTRY.json','UI-COMPLETION-RETURN.json','AFTER-ACTION-ERROR-RECONCILIATION.json']:
+  for p in sorted(E.glob(pattern)):
+   x=json.loads(p.read_text());custody.append({'name':p.name,'sha256':sha(p)})
+   for k in ['PID','observerPID','operatorPID']:
+--- before/UI-PLAN.json
++++ after/UI-PLAN.json
+@@ -1,6 +1,6 @@
+ {
+   "rootConversation": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+-  "status": "SOURCE_READY_NOT_STAGED_NOT_ADMITTED",
++  "status": "SOURCE_PREPARED_NOT_STAGED_NOT_ADMITTED",
+   "appSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+   "appPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app",
+   "normalLaunchArguments": [
+@@ -91,27 +91,30 @@
+     "sha256": "8014333c6454fe843137799dad6e4b6e43a29a5afd3bf92beaa56050385e3aa0"
+   },
+   "route": [
+-    "Fresh actual prior physical/claim/lifecycle/zero-candidate receipts, no existing QA app or Shortcuts Privacy window, original resource admission.",
+-    "After normal QA activation, require SystemWide AXFocusedUIElement owner=QA, no secure role/subrole, and equality with the own-app focused element; retain AXFrontmost and the original NSWorkspace identity. Normally resize/place only its main window to the bounded unobscured left rectangle; after Settings opens, place only that own window left. Each attribute is a separate original input slot; never act on coreautha.",
+-    "One normal QA launch; optional current Inbox expansion/selection of the same saved97B note. One Settings shortcut from its actually focused own document.",
+-    "Observe notesSync.settings and the unique enabled Resume interrupted send control. One downward public area scroll only if this exact control is actually below the visible viewport.",
+-    "Press that recovery control once; inspect actual confirmation title/message/role/geometry. Press only The previous shortcut has ended — resume once, bound to the exact current captured generation+operationIDs.",
+-    "Observe actual Settings refresh with recovery control gone; qualify exact two-key removal with all queue/content/config/incoming fields preserved. Complete, normally close, independently prove physical return and two locked reads. No consumer successor."
++    "Fresh separate root admission, exact QA1001/source/signature, no existing QA app or stale Shortcuts Privacy, original current peer/producer/capacity guards, and exact current claimed state. One unchanged normal QA launch.",
++    "Observe the signed QA application AXMenuBar and exact application-menu item. Require its QA PID, parent equality, enabled state, live AXPress support, current NSWorkspace/AXFrontmost identity, and unobscured public menu-bar geometry. Press that exact application-menu item once; no keyboard, mouse or TipAppIcon.",
++    "Observe the actually open owned menu. Require its unique Settings… AXMenuItem with the comma command character, exact QA PID/ancestor chain and live AXPress. Two read-only exact97B saved-file/state reads at least0.6s apart precede this one Settings AXPress.",
++    "Observe Settings. If needed, select only the uniquely observed enabled Apple Notes Sync tab via AXPress. If a foreign or other-own window intersects Settings, stop content actions. Only a separately recorded AXPosition operation may place that exact focused QA Settings window into an observed clear same-display rectangle, once, when the attribute is settable. Preserve size and require exact AX/CG readback plus complete frame visibility.",
++    "Require the actual visible notesSync.settings ancestor and unique enabled Resume interrupted send control. Require live AXPress support and press it once. Observe the real confirmation title/full warning/current role/geometry, then press only The previous shortcut has ended — resume once on its exact QA-owned object.",
++    "Any nonzero action result, unsupported action, missing result or failed relocation readback freezes input. Observe/reconcile only and use original normal closure; never retry an uncertain action. No SystemWide query or global event dispatch is used by this explicitly different action method.",
++    "Observe the positive Settings refresh and exact original two-key claim release. Complete, normally close and independently verify physical return plus two locked preservation reads. No consumer or automatic successor."
+   ],
+   "limits": [
+-    "Same97B private file, eight managed files, incoming session2f26 and exact both/batch1 config remain unchanged.",
+-    "One supported outgoing recovery confirmation; no direct ledger/model/default changes, no incoming Resume4 or resumeSync, no new operation/claim/ACK.",
+-    "Exact originally claimed generation268CA23D/operationDC2C is required at every pre-confirm action; no timeout-based recovery.",
+-    "No Shortcuts/native Notes operation, no text/NewNote/queueCopy/direction/SyncNow, no foreign or secure input.",
+-    "All original300/270/30 resource/call/input/observation/current foreground/geometry/deadline guards remain.",
+-    "No replay or automatic next consumer; released operation remains non-undoable because unclaimedOutboxIDs stays empty."
++    "Exact same97B private file, eight managed files, incoming session2f26 and BOTH/batch1 configuration remain unchanged.",
++    "One original outgoing recovery confirmation for captured generation268CA23D and DC2C; no direct ledger/model/default changes, incoming Resume4/resumeSync, new operation/claim/ACK.",
++    "No text, New Note, queueCopy, direction, SyncNow, global keyboard/mouse/scroll, SystemWide query, TipAppIcon or foreign/secure action.",
++    "Original300/270/30 phase limits,1GiB/128MiB forecasts,8s AX helper budget and16/24/48 input/observation/call caps remain. Each of the six permitted named actions is at most once.",
++    "This is a separately versioned app-owned AX action method, not equivalence to or a fallback for failed global keyboard-focus acceptance. All supplied objects/ancestors must be current QA PID; live support and whole-container visibility are mandatory.",
++    "Only exact numeric CG alpha0 is non-occluding under the documented public contract. Every other higher-layer public window, regardless of owner, blocks intersections. No blanket same-PID or authentication-window exemption.",
++    "One optional QA Settings AXPosition request, preserving size, requires live settable support and exact unobscured readback. No resize, fallback position, second request or foreign-window manipulation.",
++    "Nonzero/missing/uncertain action result stops subsequent input and preserves actual state for read-only reconciliation. No replay or automatic consumer; released operation stays non-undoable because unclaimedOutboxIDs remains empty."
+   ],
+   "noAutomaticSuccessor": true,
+-  "phase": "qa-s07-outbound-claim-recovery-03",
+-  "runnerSHA256": "773b175bcb52986ef3e35d9195a1a889b52a1c2fda563ae25051dc05b1570259",
++  "phase": "qa-s07-outbound-claim-recovery-04",
++  "runnerSHA256": "1079356559a88166734028aa3a7e6121f548a8948d41599f800be80570d10ca7",
+   "runner": {
+-    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery03-global-focus-preparation/RUNNER.py",
+-    "sha256": "773b175bcb52986ef3e35d9195a1a889b52a1c2fda563ae25051dc05b1570259",
++    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery04-app-press-preparation/RUNNER.py",
++    "sha256": "1079356559a88166734028aa3a7e6121f548a8948d41599f800be80570d10ca7",
+     "bytes": 13428
+   },
+   "newNote": {
+@@ -136,9 +139,9 @@
+   "maximumNewNote": 0,
+   "maximumQueueCopy": 0,
+   "maximumDirectionBothSelection": 0,
+-  "inputSHA256": "45cacf6799a47997ca1866ab170dad7844fcf902c7be9bb48bcd3e514129cfae",
+-  "wrapperSHA256": "920d33749180ad9e2b19a149a0055168eda323eb398519210474bdc353bf1fb2",
+-  "observerSHA256": "15dbee70c6e95c8bae2c216f23fd32c26afe6689bc64bac157e67a2cbd716939",
++  "inputSHA256": "27cda249a07164b911097dd6b95fb6e06f5145b2296b42dbfaddb6bc4b5ed18d",
++  "wrapperSHA256": "29e5ad3144b6c99f304499f8b1fcf9428be42d653cc6caf391f3c6698907ff60",
++  "observerSHA256": "ec4d6aea1a35522fb79da7ffc0150e46fff5454fe0c73ea7d7256ba55dad1f8d",
+   "persistenceRequirement": {
+     "minimumSecondsBetweenSavedFileReads": 0.6,
+     "noDirectFileOrModelWrite": true,
+@@ -146,7 +149,7 @@
+     "sameExactExpectedUTF8BeforeSettingsAndRecovery": true
+   },
+   "maximumTextInput": 0,
+-  "maximumNormalScrollGestures": 1,
++  "maximumNormalScrollGestures": 0,
+   "continuation": {
+     "immutablePrivateFiles": [
+       {
+@@ -216,31 +219,45 @@
+     "bridge": "ade29e27d6b2c1de2a4c40893a01d1accecb1af48bd3e802045f06405b723bd5"
+   },
+   "bindingOnly": false,
+-  "sourceChangeScope": "Accepted separately-versioned f16 global-focused-element predicate plus namespace03, exact dependent hashes and actual closed02 receipt bindings only. No CFEqual binding repair was needed. All original Settings actions, protected claim/state/data,300/270/30 deadlines,16/24/48 counts, geometry, topmost hit and no-retry guards remain.",
++  "sourceChangeScope": "Separately versioned explicit app-owned AXPress method replaces the failed SystemWide/global-event input method. Adds exact standard app-menu observation, action/PID/parent enumeration and nonzero-result freeze; optional one public settable Settings AXPosition with observed clear rectangle and exact readback. Records CG alpha and excludes only documented exact0. Runner remains namespace-only; state predicate is byte-identical8a0; completion adds exact app-menu action/qualified-result requirements; physical custody includes the read-only error reconciliation helper. Original recovery semantics, protected bytes/config/state,300/270/30 and16/24/48 remain.",
+   "immediateControllerSource": {
+     "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-saved-copy-continuation03-preparation/RUNNER.py",
+     "sha256": "3b2014f883e860130bc9f561e35916d5311e9f3ae3d0fd0e109e861063131cf0"
+   },
+-  "completionSHA256": "ca7413b4a84d3ab06a8a5056441cee56b927b15676409680caf845e90cc64fe2",
+-  "physicalSHA256": "f9e0afc8a4d156ea44cba7f9522912bbd67e66da873aac16ab1fc2f0981cc52c",
++  "completionSHA256": "174bebf4c83055ee4ceebe2fd7e45f6e9ff3ee5a629deea3e39d70f3915fa2aa",
++  "physicalSHA256": "c4b088a280eeddf62c541571b26bd23aebb803f46bf8549e0924a8ba1f6f8c3e",
+   "previousAttempt": {
+-    "phase": "qa-s07-outbound-claim-recovery-02",
+-    "status": "BLOCKED_BEFORE_ANY_UI_INPUT",
++    "phase": "qa-s07-outbound-claim-recovery-03",
++    "status": "BLOCKED_BEFORE_ANY_UI_INPUT_GLOBAL_FOCUSED_ELEMENT_AX_CANNOT_COMPLETE",
+     "normalAppLaunches": 1,
+     "inputIntents": 0,
+     "requestCount": 0,
+     "confirmationCount": 0,
+     "capturedClaimUnchanged": true,
+-    "phaseResultSHA256": "6efe998c515302f60c28c0b399857572e3f398582caa514a2815b98dc752389b",
+-    "physicalSHA256": "3f35102e233f470da91f97011abb5d5dbf4fb8c726bbf96ac83a04869023c194",
+-    "fullSupplementSHA256": "53d1618e711a00d6423b16a97d34748ccee3d440c1fab77700a5a6d1653cbe7c",
+-    "lockedSHA256": "1be17e6fcb166c0dd1e4bd2052ab64a271c961a5159116fcd64a60b866817851",
++    "phaseResultSHA256": "2a432fb2db7c42832c038d7f288d4eed270c101ec91ad5d61f045bf2291f1100",
++    "physicalSHA256": "2cfd42deaa9c0016b6618308d7a026a72a0149a79be68367c4a3728ee7fcb162",
++    "fullSupplementSHA256": "5bb632f1bcde68a6f0a67846a1516981356999ae53d81ef066850048704f03a4",
++    "lockedSHA256": "270bf11d59bebcea3c4fd6f280674714038f3fdd4939138723ff24106ea54524",
++    "transportActionSHA256": "ffae47d8d8555d1d66fde51d3fee8d9a2deea3a2b8f70677555428dabcb9f29e",
+     "earlierAttempt": {
+-      "phase": "qa-s07-outbound-claim-recovery-01",
+-      "status": "PHASE_DEADLINE_BLOCKED_BEFORE_SETTINGS",
++      "phase": "qa-s07-outbound-claim-recovery-02",
++      "status": "BLOCKED_BEFORE_ANY_UI_INPUT",
++      "normalAppLaunches": 1,
++      "inputIntents": 0,
+       "requestCount": 0,
+       "confirmationCount": 0,
+-      "capturedClaimUnchanged": true
++      "capturedClaimUnchanged": true,
++      "phaseResultSHA256": "6efe998c515302f60c28c0b399857572e3f398582caa514a2815b98dc752389b",
++      "physicalSHA256": "3f35102e233f470da91f97011abb5d5dbf4fb8c726bbf96ac83a04869023c194",
++      "fullSupplementSHA256": "53d1618e711a00d6423b16a97d34748ccee3d440c1fab77700a5a6d1653cbe7c",
++      "lockedSHA256": "1be17e6fcb166c0dd1e4bd2052ab64a271c961a5159116fcd64a60b866817851",
++      "earlierAttempt": {
++        "phase": "qa-s07-outbound-claim-recovery-01",
++        "status": "PHASE_DEADLINE_BLOCKED_BEFORE_SETTINGS",
++        "requestCount": 0,
++        "confirmationCount": 0,
++        "capturedClaimUnchanged": true
++      }
+     }
+   },
+   "priorRequestCancellation": {
+@@ -263,40 +280,57 @@
+       "Height": 301
+     },
+     "readonlyReceiptSHA256": "3f6968da24d96bc7aa7eebe696dabb5a5e0fb30a4f4dad7107446df50c9eaabb",
+-    "status": "Known no-touch layer1000 overlay. No blanket exemption: every actual control and proposed final owned-window bounds must be unobscured. New source review and fresh native admission required."
++    "status": "Historical no-touch layer1000 overlay; current presence/geometry is not assumed. Every actual higher visible window is considered. No action targets coreautha, UserNotificationCenter or secure controls."
+   },
+   "geometryFocus": {
+-    "mainTargetBounds": {
+-      "X": 40,
+-      "Y": 100,
+-      "Width": 760,
+-      "Height": 820
+-    },
+-    "settingsTargetPosition": {
+-      "X": 40,
+-      "Y": 100
+-    },
+-    "maximumOwnResize": 1,
+-    "maximumOwnMainPosition": 1,
+-    "maximumOwnSettingsPosition": 1,
+-    "allNativeAttributeActionsCountWithinOriginal16Inputs": true,
+-    "allOnScreenLayersBlockIntersectingTargets": true,
+-    "immediateGlobalFocusedApplicationAndElementMustBeQA": true,
+-    "exactPointPIDAndAncestorMustBeReviewedTarget": true,
++    "method": "EXPLICIT_APP_OWNED_AX_ACTION_NOT_GLOBAL_EVENT_TARGETING",
++    "SystemWideQuery": false,
++    "globalKeyboardMouseScroll": false,
++    "noGlobalKeyboardFocusAcceptanceClaim": true,
++    "NSWorkspaceFrontmostAndAppAXFrontmostMustBeQA": true,
++    "ownAppFocusedElementMustBeQAAndNonSecure": true,
++    "exactSuppliedTargetAndEveryParentMustBeQA": true,
++    "supportedActionNamesMustBeObservedAndFresh": true,
++    "fullWindowMenuAndSheetOcclusion": true,
++    "allVisibleHigherLayersIncluded": true,
++    "onlyDocumentedNumericZeroAlphaExcluded": true,
+     "noForeignAuthenticationOrSecureInput": true,
+-    "minSizeIsNotAssumed": "Only actual AXIsAttributeSettable and subsequent native geometry can qualify the requested layout. Refusal or clamping stops; no fallback.",
+-    "displayBoundsMustBeFresh": true,
+-    "secureFieldExclusion": "Reject AXRole or AXSubrole AXSecureTextField on actual focused element and every direct-hit ancestor; observer does not read secure AXValue/AXDocument or descendants.",
+-    "layoutReceiptSemantics": "expectedBounds is the result of this one requested attribute: resize retains current X/Y. eventualTargetBounds is separate. Both fit the fresh display; any predicted intermediate overlap is recorded, not called unobscured. Every content action requires the final fully unobscured own parent/sheet frame.",
+-    "keyboardOwnerImplementation": {
+-      "acceptedCandidateSHA256": "f16a4a2f29e6b6128ddd0f779010d896ee4bb486fe6bcc34bef7dc17aaca60a1",
+-      "mandatoryGlobalAttribute": "AXFocusedUIElement",
+-      "globalOwnerMustEqualQA": true,
+-      "ownAppFocusedElementMustEqualGlobalByCFEqual": true,
+-      "globalQueryErrorAlwaysStops": true,
+-      "noNSWorkspaceOrAppLocalFallback": true,
+-      "CFEqualConfiguredBeforeFirstCall": true,
+-      "runtimeAvailability": "NOT_OBSERVED"
+-    }
++    "secureFieldExclusion": "Reject AXRole or AXSubrole AXSecureTextField without reading secure values; observer skips secure values/documents/descendants.",
++    "ownSettingsPosition": "Live AXPosition settable result, one exact QA window, no resize, current display clear rectangle, exact AX/CG post-readback, then unchanged complete-frame occlusion.",
++    "unknownOrClampedPositionStops": true,
++    "noAutomaticFallbackOrRetry": true,
++    "runtimeAvailability": "NOT_OBSERVED"
++  },
++  "maximumGlobalKeyboardMouseEvents": 0,
++  "maximumAppOwnedAXPress": 5,
++  "maximumOwnSettingsAXPosition": 1,
++  "appScopedMethod": {
++    "standardRoute": "Signed QA app AXMenuBar → exact application-menu AXMenuBarItem → Settings… AXMenuItem (commandCharacter comma) → Apple Notes Sync tab only if needed → original Resume and full confirmation.",
++    "settingsMenuTitle": "Settings…",
++    "settingsCommandCharacter": ",",
++    "action": "AXPress",
++    "allowedActions": [
++      "openApplicationMenu",
++      "settings",
++      "selectNotesSyncTab",
++      "positionSettingsWindow",
++      "resumeInterruptedSend",
++      "confirmResumeInterruptedSend"
++    ],
++    "noTipAppIcon": true,
++    "noGlobalInput": true,
++    "noSystemWide": true,
++    "livePrerequisites": [
++      "AXUIElementGetPid equals the actual launched QA PID for supplied target and every observed parent",
++      "CFEqual actual AXParent links match the current app/menu/window hierarchy",
++      "AXUIElementCopyActionNames succeeds and contains AXPress on the actual enabled target",
++      "Own-app AXFrontmost and NSWorkspace frontmost identity agree; own-app focused element is nonsecure",
++      "Actual AX/CG container geometry and entire frame are unobscured by every higher visible window",
++      "Settings AXPosition is optional and requires AXUIElementIsAttributeSettable plus exact post-readback"
++    ],
++    "menuGeometryQualification": "The app-level AXMenuBar must have the same bounds as a unique positive-layer CG surface spanning the actual display top/width, owned by QA or Window Server. Window Server is only a geometric compositor witness and is never an input target; the AX object/parents must all be QA. Open menu additionally requires a unique same-QA-PID CG window matching the observed AXMenu bounds. Any absent/ambiguous geometry stops.",
++    "nonzeroAction": "Durable intent/result and ACTION-SEQUENCE-FROZEN; no later input, no retry. Bounded locked reconciliation and original normal close remain.",
++    "captureScope": "Existing QA window captures plus exact app-menu label region and actual QA-owned open menu only; no full-screen or foreign-auth capture.",
++    "originalHelperReference": "NativeAX801433 remains byte-identical. Its legacy keyboard definitions are not invoked; source verification checks this new observer/input call graph for prohibited dispatch calls."
+   }
+ }
+--- before/STAGE-MAC1-FILES.py
++++ after/STAGE-MAC1-FILES.py
+@@ -1,7 +1,7 @@
+ import pathlib,json,hashlib,base64,subprocess,shlex,os
+-P=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery03-global-focus-preparation')
++P=pathlib.Path('/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/s07-outbound-claim-recovery04-app-press-preparation')
+ # Exact reviewed source bindings; no runtime admission or native action is created by this stage.
+-spec=[('RUNNER.py', 'RUNNER.py', '773b175bcb52986ef3e35d9195a1a889b52a1c2fda563ae25051dc05b1570259'), ('UI-PLAN.json', 'UI-PLAN.json', '72068c16b40bdd8e5e4acc45f1b4bb20e8e9f9438c638e05fef6b8efd35e795c'), ('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', '15dbee70c6e95c8bae2c216f23fd32c26afe6689bc64bac157e67a2cbd716939'), ('UI-INPUT.py', 'UI-INPUT.py', '45cacf6799a47997ca1866ab170dad7844fcf902c7be9bb48bcd3e514129cfae'), ('UI-CALL.py', 'UI-CALL.py', '920d33749180ad9e2b19a149a0055168eda323eb398519210474bdc353bf1fb2'), ('S07-STATE-FENCES.py', 'S07-STATE-FENCES.py', '8a0a3326fb6b34258756341f47f47b995f67c959e32271b07b34def071795600')]
++spec=[('RUNNER.py', 'RUNNER.py', '1079356559a88166734028aa3a7e6121f548a8948d41599f800be80570d10ca7'), ('UI-PLAN.json', 'UI-PLAN.json', '549b4d43ed038dd66d94758eb8433461dba567b41daed44905642e8eaeb89067'), ('OBSERVE-OWN-UI.py', 'OBSERVE-OWN-UI.py', 'ec4d6aea1a35522fb79da7ffc0150e46fff5454fe0c73ea7d7256ba55dad1f8d'), ('UI-INPUT.py', 'UI-INPUT.py', '27cda249a07164b911097dd6b95fb6e06f5145b2296b42dbfaddb6bc4b5ed18d'), ('UI-CALL.py', 'UI-CALL.py', '29e5ad3144b6c99f304499f8b1fcf9428be42d653cc6caf391f3c6698907ff60'), ('S07-STATE-FENCES.py', 'S07-STATE-FENCES.py', '8a0a3326fb6b34258756341f47f47b995f67c959e32271b07b34def071795600')]
+ files=[]
+ for name,source,h in spec:
+  b=(P/source).read_bytes();assert hashlib.sha256(b).hexdigest()==h
+@@ -25,6 +25,7 @@
+ proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/PHYSICAL-CLOSURE.json', 'sha256': '1dde1ca31cf4a97e20a52e5a585740f017d6457f5a0851b7630b4d3d00591f7d'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/LOCKED-OUTBOX-RECONCILIATION.json', 'sha256': '6a2aa7fb934ac2e024a4c5af5b525224237093f318da332e47f8df7fc1c60ef2'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/RUN-RESULT.json', 'sha256': '47dcb3e5dbc69d12923d84915f1d2cba231ec450036f66b2e3288ae3e3e55f4a'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/SOURCE-SCOPE-AFTER.json', 'sha256': 'b455127bd066297d0a85f28819ba5cdea55d4754cf8cfada01f2d4dc1fcb956f'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/OWNED-NATIVE-LIFECYCLE-01.json', 'sha256': '3443500626282bd392375f3590df00412bd8ea02507338ae0151b9b1aa36bcfa'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-dc2c86-run01/OWNED-NATIVE-LIFECYCLE-01-SELECTION.json', 'sha256': '273e750e233a8a7b137e386e49d05aaf9afa24d72e00bebb7e59456f39a5f22f'}]
+ proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/PHYSICAL-CLOSURE.json', 'sha256': '656ac558d919c0626f91e4553d9c12ad5619645932275ddd6b41dcc9ad6e7249'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/PHYSICAL-NOTIFICATION-OBSERVERS-SUPPLEMENT.json', 'sha256': '9df6161cd7e5a482afef2047143e6a709d4ce2c8878f25f0d116da3bc9d5f05b'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/LOCKED-OUTGOING-RECOVERY.json', 'sha256': 'a11c9c079a8550fd75f419589bab3f67027c87fad3bebca72c15749e8c970c64'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-01/PHASE-RESULT.json', 'sha256': 'df6f64acf5a993db59dc297aaae8d00c48b58be05da169968be51e6c95aa80e1'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-ssh-notes-request-cancel-01/RESULT.json', 'sha256': '0938b7e8bb77b3ad96915460052943cd8f34f4a9e0ed5376b896b2e6b1246a54'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-ssh-notes-request-cancel-01/PHYSICAL-CLOSURE.json', 'sha256': 'f664d2fa40e8175f991d964a99d6b23ec9f5e773c6a966df5264fa0df34a246f'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-ssh-notes-request-cancel-01/LOCKED-AFTER-PHYSICAL.json', 'sha256': '4b9016561008254ad15cba230831119004c21e06d32ebf7e420e420e5fc04a5d'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-ssh-notes-request-cancel-01/AFTER-AX.json', 'sha256': '9e8f7ad776d303b1d910007a26ff8521f0f0e300e646356694ad815a538204c1'}]
+ proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/PHASE-RESULT.json', 'sha256': '6efe998c515302f60c28c0b399857572e3f398582caa514a2815b98dc752389b'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/PHYSICAL-CLOSURE.json', 'sha256': '3f35102e233f470da91f97011abb5d5dbf4fb8c726bbf96ac83a04869023c194'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/PHYSICAL-EXTERNAL-SUPPLEMENT.json', 'sha256': '53d1618e711a00d6423b16a97d34748ccee3d440c1fab77700a5a6d1653cbe7c'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-02/LOCKED-OUTGOING-RECOVERY.json', 'sha256': '1be17e6fcb166c0dd1e4bd2052ab64a271c961a5159116fcd64a60b866817851'}]
++proofs += [{'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-03/PHASE-RESULT.json', 'sha256': '2a432fb2db7c42832c038d7f288d4eed270c101ec91ad5d61f045bf2291f1100'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-03/PHYSICAL-CLOSURE.json', 'sha256': '2cfd42deaa9c0016b6618308d7a026a72a0149a79be68367c4a3728ee7fcb162'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-03/PHYSICAL-EXTERNAL-SUPPLEMENT.json', 'sha256': '5bb632f1bcde68a6f0a67846a1516981356999ae53d81ef066850048704f03a4'}, {'path': '/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-s07-outbound-claim-recovery-03/LOCKED-OUTGOING-RECOVERY.json', 'sha256': '270bf11d59bebcea3c4fd6f280674714038f3fdd4939138723ff24106ea54524'}]
+ APP='/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app/'
+ proofs += [{'path':APP+n,'sha256':h}for n,h in {
+ 'Contents/MacOS/Notebook':'e57534a6e9a1fd75fcddb80a08e1ea28781008698ece1322451d5148a0a0eb4b',
+@@ -32,7 +33,7 @@
+ 'Contents/Resources/Metadata.appintents/extract.actionsdata':'a6b3fcd2023a5c2bf67a8cae7315ccfbb92887c8452e073b0f58f5a7c05d4c80'}.items()]
+ remote=r"""import pathlib,json,hashlib,base64,sys,os,subprocess,re,shutil,time,datetime,fcntl,resource
+ start=time.monotonic();v=json.loads(sys.stdin.buffer.read(2097152))
+-B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence');E=B/'qa-s07-outbound-claim-recovery-03'
++B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence');E=B/'qa-s07-outbound-claim-recovery-04'
+ assert not os.path.lexists(E),'Existing namespace: inspect, no overwrite/retry'
+ def read(a):return subprocess.run(a,capture_output=True,text=True,timeout=4,check=True).stdout
+ unknown=[]

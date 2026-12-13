@@ -1,0 +1,9 @@
+# Private signing-input transfer — prepared only
+
+The ten existing Mac1 inputs were actually read and physically closed: five App Store profiles plus five required-entitlement plists,66,337 bytes total. This new tiny file-stream worker binds those exact paths, devices/inodes, owners, modes, lengths and hashes. It does not create profiles or read signing credentials. Normal501/Aqua and exact host identity remain mandatory.
+
+The retained two-host strict-SSH relay carries a bounded in-memory tar directly from Mac1 to Mac2. No resident archive or profile payload appears in GCP, tool output or evidence. The receiver validates all ten members and complete bytes before creating any target file, preserves profile0600 and entitlement0644 modes, uses exclusive/no-follow creation and verifies new regular files. Existing target files are protected. Original Mac1 inputs are rehashed after streaming. Partial or ambiguous results remain preserved without retry.
+
+Destination: candidate-source-03/ios-release/{provisioning-appstore,required-entitlements}. The original current1102 signing preflight remains NOT_RUN until this copy actually passes with both host closures and natural GCP terminal. The separately reviewed audit compatibility file is not included in these ten inputs and remains a later control-stage item. No signing, keychain unlock, build, upload or app/GUI action is part of this packet.
+
+Explicit proposed envelope:60s whole/40s active/20s closure; each Mac16MiB NEW/.25GiB RAM; GCP16MiB/.25GiB and96MiB reserve. Actual peer allocations and higher OS floors are joined, with current Mac2 floor6GiB disk/2.5GiB RAM plus ordinary. All root admission and actual result fields remain false/null. Entry: python3 STREAM-SIGNING-INPUTS.prepared.py <fresh-root-admission.json> <new-GCP-evidence-directory>.

@@ -1,0 +1,25 @@
+--- focused-ebc63a94
++++ scoped-queued-alert
+@@ -55,11 +55,11 @@
+  targets=scan(ax,node)
+  textValues=[v for x in targets for k,v in x.items()if k in ('title','description','value')and isinstance(v,str)]
+  # Every content action is tied to the sole newly created private note, never an imported row.
+- def exact_new_note(require_saved=False):
++ def exact_new_note(require_saved=False, require_front_document=True):
+   assert len(notes['newLocalFiles'])==1
+   item=notes['newLocalFiles'][0];p=pathlib.Path(P['privateLibrary'])/item['name']
+   assert p.stem==P['newNote']['title']
+-  assert w['name']==P['newNote']['title'],'Exact new document window identity'
++  if require_front_document:assert w['name']==P['newNote']['title'],'Exact new document window identity'
+   if require_saved:assert p.read_text()==P['newNote']['markdown']
+   return p
+  if req['action']=='newNote':
+@@ -115,7 +115,7 @@
+   assert len(body)==1 and body[0].get('value')==P['newNote']['markdown']
+   assert w['name']==P['newNote']['title'],'The current front document must be the sole new UI note'
+  elif req['action']=='queuedOK':
+-  exact_new_note(True)
++  exact_new_note(True,require_front_document=False)
+   assert notes['queueOperation']is not None and current['role']=='AXButton' and 'OK'in textValues and ax.boolean(node,'AXEnabled')
+   labels=[v for z in previous[0]['AX']for k,v in z.items()if k in('title','description','value')and isinstance(v,str)]
+   assert 'Queued for the next sync.'in labels and 'Apple Notes Sync'in labels

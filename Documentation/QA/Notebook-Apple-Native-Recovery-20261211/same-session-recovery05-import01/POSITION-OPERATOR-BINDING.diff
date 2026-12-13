@@ -1,0 +1,10 @@
+--- original-d873
++++ current-v5-operator-path-and-hash-only
+@@ -1,6 +1,6 @@
+ import pathlib,sys,json,hashlib,ctypes as C
+ E=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-session6d04-recovery-control-v5-import01')
+-p=E/'RECOVERY-CONTROL-IMPORT.py';assert hashlib.sha256(p.read_bytes()).hexdigest()=='c92fd55652bdeec3e7edde798d7e058de79997c63ad830ff7c4f0e51e412c935'
++p=E.parent/'qa-session6d04-recovery-control-05-preparation/RECOVERY-CONTROL-IMPORT.py';assert hashlib.sha256(p.read_bytes()).hexdigest()=='d046c0369d89ec140f101a22c4493a6365289d86eae9dfe0328b18017ba7b0a8'
+ __file__=str(p);sys.argv=[str(p),'copy'];exec(p.read_text().split("try:\n if MODE=='observe':")[0])
+ MODE='position';counter=0;children=[]
+ assert not (E/'COPY-INTENT.json').exists() and not (E/'EDITOR-OBSERVATION.json').exists() and left()>30

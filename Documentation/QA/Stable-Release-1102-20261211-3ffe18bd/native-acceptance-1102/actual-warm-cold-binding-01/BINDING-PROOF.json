@@ -1,0 +1,74 @@
+{
+  "schema": "NotebookColdActualWarmPredecessorBinding.v1",
+  "status": "SOURCE_ONLY_COLD_NOT_STAGED_NOT_ADMITTED_NOT_RUN",
+  "sourceCommit": "224345313fa678ac57fb95baa4f605378a3273de",
+  "originalPlanSHA256": "8f46582fa5479208746c59ebfb986e30b1070211c2e9949106556aab4869974e",
+  "boundPlanSHA256": "9274d81124caa496a0430e2704fa09c2675466f014dae52867b209017f18fb2b",
+  "changedTopLevelFields": [
+    "actualWarmPhysicalBeforeCold",
+    "latestOwnerPreservationReceipt"
+  ],
+  "inverseRestoresOriginalPlanByteExactly": true,
+  "allExecutableSourcesUnchanged": true,
+  "unchangedProtectedFields": [
+    "protectedState",
+    "configuration",
+    "managedFiles",
+    "protectedLocalFiles",
+    "protectedCurrentClaim",
+    "protectedQueueOperation",
+    "currentProtectionReceipt"
+  ],
+  "actualWarmReceipts": {
+    "PHASE-RESULT.json": "a9f146752d726e6cf793bb4e92b09c92afa0ee677817c61399c85c25a25c0362",
+    "PHYSICAL-CLOSURE.json": "accc8885ebecaf7f728145a1fcd3394bc52b7e6801b4c09942d24476a4fb770f",
+    "LOCKED-AFTER-PHYSICAL.json": "6b965b8e1e01de87b56b92e9fcb587df075471314aa1ae945c8657ea3259ccc0"
+  },
+  "nativeWarmBodyWithin300Seconds": true,
+  "externalWarmFullProofLateBySeconds": 38.053375,
+  "coldTarget": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7/notes-evidence/qa-managed-notes-ui-1102-cold-01",
+  "stagePayload": [
+    {
+      "sourcePath": "/mnt/development/projects/notebook-stable1102-source-3ffe18bd/Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/native-acceptance-1102/actual-signed-binding-01/RUNNER-COLD.py",
+      "targetName": "RUNNER.py",
+      "bytes": 13787,
+      "sha256": "284aa19de51a773a558441ba6426135f48b043d280d09bed366aab7197372505"
+    },
+    {
+      "sourcePath": "/mnt/development/projects/notebook-stable1102-source-3ffe18bd/Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/native-acceptance-1102/actual-signed-binding-01/OBSERVE-OWN-UI.py",
+      "targetName": "OBSERVE-OWN-UI.py",
+      "bytes": 6289,
+      "sha256": "8800c77bdef8935790a4e0706e3f0ab02d23fe2fac764ef093beed78d6742ab3"
+    },
+    {
+      "sourcePath": "/mnt/development/projects/notebook-stable1102-source-3ffe18bd/Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/native-acceptance-1102/actual-signed-binding-01/UI-INPUT.py",
+      "targetName": "UI-INPUT.py",
+      "bytes": 6660,
+      "sha256": "4b9e7db1792fe3aea0f239b72712dfee111870fb845b10d118da8e8780f5119c"
+    },
+    {
+      "sourcePath": "/mnt/development/projects/notebook-stable1102-source-3ffe18bd/Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/native-acceptance-1102/actual-signed-binding-01/UI-CALL.py",
+      "targetName": "UI-CALL.py",
+      "bytes": 1455,
+      "sha256": "b0965e7c5b486db904f473b3b71693cb60b605c943cae70c43947f77ba9ef2f0"
+    },
+    {
+      "sourcePath": "/mnt/development/projects/notebook-stable1102-source-3ffe18bd/Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/native-acceptance-1102/actual-warm-cold-binding-01/UI-PLAN-COLD.json",
+      "targetName": "UI-PLAN.json",
+      "bytes": 17208,
+      "sha256": "9274d81124caa496a0430e2704fa09c2675466f014dae52867b209017f18fb2b"
+    }
+  ],
+  "stagePayloadBytes": 45399,
+  "originalLimits": {
+    "wholeSeconds": 300,
+    "observationSeconds": 270,
+    "normalClosureSeconds": 30,
+    "ownRAMBytes": 1073741824,
+    "ownNewDiskBytes": 134217728
+  },
+  "rootGUIAdmitted": false,
+  "actualColdAdmission": null,
+  "coldResult": null,
+  "coldPhysicalClosure": null
+}

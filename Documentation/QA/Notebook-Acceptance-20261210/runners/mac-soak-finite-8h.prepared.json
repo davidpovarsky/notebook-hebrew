@@ -1,6 +1,6 @@
 {
-  "schema": "NotebookMacSoakFiniteObserverPlan.v2",
-  "campaignID": "notebook-mac-soak-2h-3ffe18bd",
+  "schema": "NotebookMacSoakFiniteObserverPlan.v3",
+  "campaignID": "notebook-mac-soak-phase-budget-3ffe18bd-01",
   "sourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
   "seed": 202612100402,
   "phase": "8h",
@@ -20,25 +20,25 @@
   "plannedBursts": 96,
   "meaningfulActionsPerBurst": 20,
   "ownRSSLimitBytes": 1073741824,
-  "newDiskForecastBytes": 134217728,
+  "newDiskForecastBytes": 536870912,
   "osRAMReserveBytes": 2147483648,
   "osDiskReserveBytes": 4294967296,
   "sampleIntervalSeconds": 2,
   "maximumObservationGapSeconds": 10,
-  "runnerSHA256": "b04aa30d7b58f4431e79a641dee4f5e9b5b3bfb55edd6db71f4128486c69eda1",
+  "runnerSHA256": "b0d7873e0c4a4488c2ca4f10846bf153c9c57441f688cd2b624d22db3dbaece9",
   "protocolSHA256": "c7325f78dc8cd7a3ba77e70e53997f4f9b0aef6735a2beb0f8e5826c127e3919",
   "nativeHelperPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/runners/mac_recovery_200_trusted_observed_cd2fea9b.py",
   "nativeHelperSHA256": "cd2fea9bd48dcf89e8dee4bae0494d4d0084b6120028fbb84dac8380415b0381",
   "nativeBasePlanPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/inputs/RECOVERY200-cd2fea9b.prepared-v7.json",
   "recoveryAcceptancePath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-recovery-200-06/attempt-04/RESULT.json",
   "recoveryAcceptanceSHA256": "757596b8b316e494404c24f2c90defe0af73164cad5a4f9b54ba0652505bdd58",
-  "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-soak-2h-3ffe18bd",
+  "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-soak-phase-budget-3ffe18bd-01",
   "originalFixtureLibraryPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-5f215a58-35aa-476b-b3f3-5e45277adf96/library",
-  "libraryPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-soak-2h-3ffe18bd/library",
-  "fixtureManifestPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-fixture-1043-02/FIXTURE-MANIFEST.json",
+  "libraryPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-soak-phase-budget-3ffe18bd-01/library",
+  "fixtureManifestPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-fixture-phase-budget-01/FIXTURE-MANIFEST.json",
   "fixtureManifestSHA256": "1a5f839ceb528f26b89cf9a6bddf2b9c37b7ad55e0ff3ede945ed4f65bdc40ec",
-  "fixtureIsolationReceiptPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-fixture-1043-02/FIXTURE-ISOLATION.json",
-  "fixtureIsolationReceiptSHA256": "ab7c7e9f77b1ef1b729c369be0eeab636556d53ab0dce732d4aedf3e0ea7fc7f",
+  "fixtureIsolationReceiptPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-fixture-phase-budget-01/FIXTURE-ISOLATION.json",
+  "fixtureIsolationReceiptSHA256": null,
   "documents": [
     "acceptance-02/QA-ATTACHMENTS.md",
     "acceptance-02/F-LOCAL1000/LOCAL-000001.md",
@@ -59,8 +59,13 @@
       "pages": 64
     }
   ],
-  "policy": "PREPARED SOURCE ONLY. No Mac scope allocated. Exact fixture receipts and fresh root GUI-resource admission block execution. All 2h/8h/24h continuations use the same live app PID/start and immutable contract. Every successor is independently admitted and externally started; no automatic extension or indefinite app hold. Later phase plans require the actual sealed parent phase path and SHA256.",
+  "policy": "PREPARED NEW CAMPAIGN ONLY; no Mac scope or new fixture allocated. Fresh evidence/library paths and actual independent fixture receipts are required. Preserve closed observer02 and its mutated library; no reset, reuse, legacy-contract migration, or partial elapsed/action credit. The complete fixed 2h/8h/24h disk schedule is sealed in one contract; each phase cap requires fresh root GUI-resource admission. Same live app PID/start and exact sealed predecessor receipts remain mandatory; every finite successor is externally started, with no automatic extension or indefinite app hold.",
   "monotonicClockDomain": "POSIX_CLOCK_MONOTONIC_BOOT_EPOCH_NANOSECONDS_V1",
   "phaseParentReceiptPath": null,
-  "phaseParentReceiptSHA256": null
+  "phaseParentReceiptSHA256": null,
+  "phaseDiskBudgetBytes": {
+    "2h": 134217728,
+    "8h": 536870912,
+    "24h": 1610612736
+  }
 }

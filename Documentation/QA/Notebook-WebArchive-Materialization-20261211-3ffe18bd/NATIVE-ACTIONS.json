@@ -1,0 +1,412 @@
+{
+  "compilerCommit": "174bddee87313445c3ce16e2e27af696bbe118f5",
+  "metadataSource": "docs/apple-runtime/macos-27/builtin-actions.json",
+  "metadataSHA256": "8fb303591888bcb01fe5935b1571d590add428c9bd044f0ab52dcdf99490571a",
+  "nativeRecords": [
+    {
+      "path": "/is.workflow.actions.base64encode",
+      "value": {
+        "ActionClass": "WFBase64EncodingAction",
+        "ActionKeywords": "base|64|encode|decode",
+        "Description": {
+          "DescriptionSummary": "Encodes or decodes text or files using Base64 encoding."
+        },
+        "FillingProvider": "WFBundledActionProvider",
+        "IconColor": "Gray",
+        "IconSymbol": "octagon.fill",
+        "Input": {
+          "Multiple": true,
+          "ParameterKey": "WFInput",
+          "Required": true,
+          "Types": [
+            "WFStringContentItem",
+            "public.data"
+          ]
+        },
+        "Name": "Base64 Encode",
+        "Output": {
+          "DisclosureLevel": "Public",
+          "Multiple": true,
+          "OutputName": "Base64 Encoded",
+          "Types": [
+            "WFStringContentItem",
+            "public.data"
+          ]
+        },
+        "Parameters": [
+          {
+            "Class": "WFEnumerationParameter",
+            "DefaultValue": "Encode",
+            "Items": [
+              "Encode",
+              "Decode"
+            ],
+            "Key": "WFEncodeMode",
+            "Label": "Mode"
+          },
+          {
+            "Class": "WFEnumerationParameter",
+            "DefaultValue": "Every 76 Characters",
+            "Items": [
+              "None",
+              "Every 64 Characters",
+              "Every 76 Characters"
+            ],
+            "Key": "WFBase64LineBreakMode",
+            "Label": "Line Breaks",
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFEncodeMode",
+                "WFParameterValue": "Encode",
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ]
+          },
+          {
+            "Class": "WFVariablePickerParameter",
+            "Key": "WFInput",
+            "Label": "Input",
+            "Placeholder": "Input",
+            "PreferredTypes": [
+              "public.item"
+            ]
+          }
+        ],
+        "ParameterSummary": {
+          "format": "${WFEncodeMode} ${WFInput} with base64"
+        },
+        "ResidentCompatible": true
+      }
+    },
+    {
+      "path": "/is.workflow.actions.documentpicker.open",
+      "value": {
+        "ActionClass": "WFGetFileAction",
+        "ActionKeywords": "file|document|filepicker|select",
+        "AppDefinition": {
+          "BundleIdentifier": "com.apple.DocumentsApp"
+        },
+        "Description": {
+          "DescriptionSummary": "Gets a file or folder by a relative path, starting at a folder you choose."
+        },
+        "FillingProvider": "WFBundledActionProvider",
+        "IconColor": "Tint",
+        "IconSymbol": "folder.fill",
+        "IconSymbolColor": "Blue",
+        "Input": {
+          "Multiple": true,
+          "ParameterKey": "WFFile",
+          "Required": true,
+          "Types": [
+            "public.data"
+          ]
+        },
+        "Name": "Get File from Folder",
+        "Output": {
+          "DisclosureLevel": "Public",
+          "Multiple": true,
+          "OutputName": "File",
+          "Types": [
+            "public.data",
+            "public.folder"
+          ]
+        },
+        "Parameters": [
+          {
+            "Class": "WFSwitchParameter",
+            "DefaultValue": true,
+            "Key": "WFFileErrorIfNotFound",
+            "Label": "Error If Not Found"
+          },
+          {
+            "Class": "WFSwitchParameter",
+            "DefaultValue": false,
+            "Hidden": true,
+            "Key": "WFGetFolderContents",
+            "Label": "If Folder, Fetch Contents"
+          },
+          {
+            "Class": "WFFilePickerParameter",
+            "DefaultsToShortcutsFolder": true,
+            "FilePickerSupportedTypes": [
+              "public.folder"
+            ],
+            "Key": "WFFile",
+            "Label": "Folder",
+            "Optional": false
+          },
+          {
+            "AutocapitalizationType": "None",
+            "Class": "WFTextInputParameter",
+            "Description": "The relative path to retrieve, such as “folder/file.txt”",
+            "DisableAutocorrection": true,
+            "Key": "WFGetFilePath",
+            "KeyboardType": "WebSearch",
+            "Label": "Path",
+            "Placeholder": "example.txt",
+            "TextAlignment": "Left"
+          }
+        ],
+        "ParameterSummary": {
+          "format": "Get file from ${WFFile} at path ${WFGetFilePath}"
+        },
+        "RemoteExecuteOnPlatforms": [
+          "Watch"
+        ],
+        "RequiredResources": [
+          {
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFShowFilePicker",
+                "WFParameterValue": true,
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ],
+            "WFResourceClass": "WFUserInteractionResource"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/is.workflow.actions.documentpicker.save",
+      "value": {
+        "ActionClass": "WFSaveFileAction",
+        "ActionKeywords": "save|file|document|icloud|cloud|upload|copy",
+        "AppDefinition": {
+          "BundleIdentifier": "com.apple.DocumentsApp"
+        },
+        "Description": {
+          "DescriptionResult": "The saved files",
+          "DescriptionSummary": "Saves files to a specified folder. You can also use this action to copy a file."
+        },
+        "FillingProvider": "WFBundledActionProvider",
+        "IconColor": "Tint",
+        "IconSymbol": "doc.fill.badge.plus",
+        "IconSymbolColor": "Blue",
+        "Input": {
+          "Multiple": true,
+          "ParameterKey": "WFInput",
+          "Required": true,
+          "Types": [
+            "public.data"
+          ]
+        },
+        "Name": "Save File",
+        "Output": {
+          "DisclosureLevel": "Public",
+          "Multiple": true,
+          "OutputName": "Saved File",
+          "Types": [
+            "public.data"
+          ]
+        },
+        "Parameters": [
+          {
+            "Class": "WFFilePickerParameter",
+            "FilePickerSupportedTypes": [
+              "public.item"
+            ],
+            "Key": "WFInput",
+            "Label": "File",
+            "Placeholder": "File"
+          },
+          {
+            "Class": "WFFilePickerParameter",
+            "DefaultsToShortcutsFolder": true,
+            "FilePickerSupportedTypes": [
+              "public.folder"
+            ],
+            "Key": "WFFolder",
+            "Label": "Folder",
+            "Optional": false,
+            "Placeholder": "Folder",
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFAskWhereToSave",
+                "WFParameterValue": false,
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ]
+          },
+          {
+            "Class": "WFSwitchParameter",
+            "DefaultValue": true,
+            "Key": "WFAskWhereToSave",
+            "Label": "Ask Where To Save"
+          },
+          {
+            "AutocapitalizationType": "None",
+            "Class": "WFTextInputParameter",
+            "Description": "The path to save to, such as “/folder/file.txt”",
+            "DisableAutocorrection": true,
+            "Key": "WFFileDestinationPath",
+            "Label": "Subpath",
+            "Placeholder": "/Folder/File.txt",
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFAskWhereToSave",
+                "WFParameterValue": false,
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ],
+            "TextAlignment": "Left"
+          },
+          {
+            "Class": "WFSwitchParameter",
+            "DefaultValue": false,
+            "Key": "WFSaveFileOverwrite",
+            "Label": "Overwrite If File Exists"
+          }
+        ],
+        "ParameterSummary": {
+          "possibleValues": [
+            {
+              "format": "Save ${WFInput} to ${WFFolder}",
+              "key": "WFInput,WFFolder,WFSaveFileOverwrite,WFAskWhereToSave(0),WFFileDestinationPath",
+              "requiredValues": {
+                "WFAskWhereToSave": "0"
+              }
+            },
+            {
+              "format": "Save ${WFInput}",
+              "key": "WFInput,WFSaveFileOverwrite,WFAskWhereToSave(1)",
+              "requiredValues": {
+                "WFAskWhereToSave": "1"
+              }
+            }
+          ]
+        },
+        "RemoteExecuteOnPlatforms": [
+          "Watch"
+        ],
+        "RequiredResources": [
+          {
+            "RequiredResources": [
+              {
+                "WFParameterKey": "WFAskWhereToSave",
+                "WFParameterValue": true,
+                "WFResourceClass": "WFParameterRelationResource"
+              }
+            ],
+            "WFResourceClass": "WFUserInteractionResource"
+          }
+        ],
+        "UserInterfaceClasses": {
+          "AppKit": "WFFilePickerAppKitUserInterface",
+          "UIKit": "WFSelectFilesUIKitUserInterface"
+        },
+        "UserInterfaces": [
+          "AppKit",
+          "UIKit"
+        ]
+      }
+    },
+    {
+      "path": "/is.workflow.actions.gettypeaction",
+      "value": {
+        "ActionClass": "WFGetTypeAction",
+        "Description": {
+          "DescriptionSummary": "Returns a particular file type from the input."
+        },
+        "Discoverable": false,
+        "FillingProvider": "WFBundledActionProvider",
+        "IconColor": "Gray",
+        "IconSymbol": "gear.badge.questionmark",
+        "Input": {
+          "Multiple": true,
+          "ParameterKey": "WFInput",
+          "Required": true,
+          "Types": [
+            "WFContentItem"
+          ]
+        },
+        "Name": "Get File of Type",
+        "Output": {
+          "DisclosureLevel": "Public",
+          "Multiple": true,
+          "OutputName": "File of Type",
+          "Types": [
+            "public.data"
+          ]
+        },
+        "Parameters": [
+          {
+            "AutocapitalizationType": "None",
+            "Class": "WFTextInputParameter",
+            "DefaultValue": "public.rtf",
+            "DisableAutocorrection": true,
+            "Key": "WFFileType",
+            "KeyboardType": "URL",
+            "Label": "Type",
+            "Placeholder": "UTI"
+          },
+          {
+            "Class": "WFVariablePickerParameter",
+            "Key": "WFInput",
+            "Label": "Input",
+            "Placeholder": "Input"
+          }
+        ],
+        "ParameterSummary": {
+          "format": "Get file of type ${WFFileType} from ${WFInput}"
+        }
+      }
+    },
+    {
+      "path": "/is.workflow.actions.setitemname",
+      "value": {
+        "ActionClass": "WFSetItemNameAction",
+        "ActionKeywords": "title",
+        "Description": {
+          "DescriptionSummary": "Sets the name of the item passed as input."
+        },
+        "FillingProvider": "WFBundledActionProvider",
+        "IconColor": "Gray",
+        "IconSymbol": "character.cursor.ibeam",
+        "Input": {
+          "InputTypeDeterminesOutputType": true,
+          "Multiple": false,
+          "ParameterKey": "WFInput",
+          "Required": true,
+          "Types": [
+            "WFContentItem"
+          ]
+        },
+        "Name": "Set Name",
+        "Output": {
+          "DisclosureLevel": "Public",
+          "Multiple": false,
+          "OutputName": "Renamed Item",
+          "Types": [
+            "WFContentItem"
+          ]
+        },
+        "Parameters": [
+          {
+            "Class": "WFTextInputParameter",
+            "Key": "WFName",
+            "Label": "Name",
+            "Placeholder": "Name"
+          },
+          {
+            "Class": "WFSwitchParameter",
+            "Description": "By default, Shortcuts will automatically include a file extension if one isn’t specified. Turn this on if you want to create a file with no extension.",
+            "Key": "WFDontIncludeFileExtension",
+            "Label": "Don’t Include File Extension",
+            "Optional": true
+          },
+          {
+            "Class": "WFVariablePickerParameter",
+            "Key": "WFInput",
+            "Label": "Input",
+            "Placeholder": "Input"
+          }
+        ],
+        "ParameterSummary": {
+          "format": "Set name of ${WFInput} to ${WFName}"
+        },
+        "ResidentCompatible": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "provider": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_81caad91284a47368be1d69c07553b42/macqa_bind_commit_payload.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_81caad91284a47368be1d69c07553b42/macqa_bind_commit_payload.py\", line 9, in <module>\n    assert shutil.disk_usage(R).free >= 96*1024*1024+2*1024*1024\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "duration": 0.23,
+    "returncode": 1,
+    "hub_request_id": "hreq_2c7211d870e74962"
+  },
+  "followupReadAt": "2026-12-11T20:35:05.558770+00:00",
+  "followupFreeBytes": 76783616,
+  "gitMutationInvoked": false,
+  "macControlStageWasSeparateDirectNoGCPTransfer": true
+}

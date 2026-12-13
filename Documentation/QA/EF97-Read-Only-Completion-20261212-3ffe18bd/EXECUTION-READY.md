@@ -1,0 +1,16 @@
+# One finite ef97 read: complete controls, not admitted
+
+The read worker remains exact fb8ef57c. PLAN.initial-31580991.json preserves its prior source-only plan; the current plan adds the existing entry/launcher/physical bindings. This packet uses executed0392 entry and7dfa physical controls, original6c01 supervision with only the worker argv changed, and byte-exact6b57 observer. Full forward/inverse controls are included. No mutation helper is imported or executed.
+
+## Fresh admission fields
+Root must bind planSHA256, rootAdmissionReference, authorizedByRoot/rootAllocationConfirmed/authorizeReadOnlyQualification=true; authorizeRetirement/authorizeArchive=false; owner/rootConversation/sourceSHA/phase; rootConfirmsNoCurrentOrFutureEf97Consumer=true with currentConsumerEvidence; atUTC/startByUTC/hardDeadlineUTC; actual knownForeignScopes/authenticatedReturnedScopes/currentPeerEvidence; peerAdditionalBudgetBytes and peerAdditionalRAMBytes including at least ordinary .5/.5; joinedProducerPIDs. No claim is inferred from silence or a deadline. Worker aliases are derived from these same fields by the entry. A current consumer prevents entry.
+
+## Exact dispatch and return
+Use the retained authenticated Mac1 entry transport, bind ROOT_ADMISSION_JSON and BOUND_INPUTS_JSON only. The BOUND manifest names all five exact inputs; INPUTS.json is referenced in its existing GCP location, not copied into this repository. Base64 payload bytes are opaque and hash-checked before exclusive normal501 staging. No source substitutions may run across embedded payloads. Entry checks hostname/Aqua501, pressure/capacity, actual producers/process references and matching finished leases before creating control-ef97-readonly-completion-01. It writes only its absent owned control namespace, then executes the retained launcher. All transport/entry/work/return must fit the fresh root deadline; the entry never extends that deadline.
+
+The launcher calls unchanged qualify_ef97_readonly.py INPUTS.json PLAN.prepared.json ADMISSION.actual.json <actual admission SHA256> in normal Aqua501. The worker preserves its hardcoded evidence/ef97-readonly-completion-01 namespace and40s active/20s closure inside60whole. Own .25GiB RAM/16MiB NEW, OS4GiB disk/2.5GiB RAM plus actual peers remain.
+
+After natural provider terminal, bind the original physical template to actual result hash, actual worker PID/PG, launcher child PID/PG, provider terminal/finishedAt. The helper observes all entry/worker command IDs/groups twice, then verifies both recorded lock identities and availability. If the worker result file is absent, only its exact final INCOMPLETE stdout record after natural terminal may supply process inventory; this does not claim that the entire evidence directory is absent, and no read eligibility is credited. It writes control-ef97-readonly-completion-01/PHYSICAL-CLOSURE.json. Its own natural provider return is still required. No automatic retirement/archive/build/successor.
+
+## Status
+Source parsing and forward/inverse/field binding checks only. Mac stage/read/qualification/physical return NOT_RUN. Previous audit failures and all Products/source/pins/lease/raw evidence remain untouched. Root owns the next actual phase.

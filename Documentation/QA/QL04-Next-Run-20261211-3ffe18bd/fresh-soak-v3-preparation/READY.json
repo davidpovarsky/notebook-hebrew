@@ -1,0 +1,382 @@
+{
+  "schema": "NotebookOriginalSoakFreshEntryProposal.v1",
+  "status": "PREPARED_SOURCE_ONLY_UNSTAGED_UNADMITTED",
+  "owner": "/root/asana_quality_storage",
+  "rootOwner": "agent-e6f2288e8ca740e481a2369c4de28709",
+  "conversationID": "conv-3ffe18bd91cf4ed6903e9176b701739a",
+  "purpose": "A fresh original 2h campaign using the already approved v3 budget observer; no continuation or credit from the physically closed partial chain.",
+  "sourceCommit": "9302a9bc949c942b4248c4a86113674aaa1feb49",
+  "originalBaselineCommit": "730f2a416a3187a73f19a9fc77501488190be53a",
+  "sourceDirectory": "Documentation/QA/Notebook-Acceptance-20261210/runners",
+  "sourcePins": {
+    "observer": {
+      "file": "mac_soak_observer.py",
+      "bytes": 52836,
+      "sha256": "b0d7873e0c4a4488c2ca4f10846bf153c9c57441f688cd2b624d22db3dbaece9"
+    },
+    "protocol": {
+      "file": "soak_protocol.py",
+      "bytes": 19842,
+      "sha256": "c7325f78dc8cd7a3ba77e70e53997f4f9b0aef6735a2beb0f8e5826c127e3919"
+    },
+    "sourceControlsReceipt": {
+      "file": "soak-phase-budget-source-controls-20261211.json",
+      "sha256": "fc3ea0ddbf461d611fa2dfee9cae67003e661ce48d723302262d3d1f2459b8ad",
+      "previousActualControlsPassed": 58,
+      "newControlsRunForThisProposal": 0,
+      "nativeCreditSeconds": 0,
+      "protocolByteIdentical": true,
+      "unchangedObserverMethodBodies": 24,
+      "methodCountQualification": "The immutable receipt lists27 Observer methods:24 unchanged, with only __init__, original_preflight and observe_resources changed by the approved v3 budget patch. The earlier verbal25 count is not repeated."
+    },
+    "nativeHelper": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/runners/mac_recovery_200_trusted_observed_cd2fea9b.py",
+      "sha256": "cd2fea9bd48dcf89e8dee4bae0494d4d0084b6120028fbb84dac8380415b0381"
+    },
+    "originalBasePlan": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/inputs/RECOVERY200-cd2fea9b.prepared-v7.json",
+      "sha256": "c51650953a9169419fae0b326feb596f033c41ace006a40aa16ef0096dc10ac7"
+    }
+  },
+  "artifacts": {
+    "applicationBehaviorSourceSHA": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+    "appPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/mac-qa-artifact-01/fresh-restore-verification/Notebook.app",
+    "appBinarySHA256": "9c784ffe3b37a40683cd7f5fd0a231e456d5f0a372cbc6bac6cd85c0b4fc1566",
+    "appMemberCount": 134,
+    "appMemberBinding": "The unchanged c516 base plan contains the exact 134-member map; original preflight rechecks it and strict codesign verification.",
+    "appVersion": "1.5.2 / 2026121001",
+    "sourceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/source",
+    "sourceManifestPath": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/inputs/SOURCE-f0b1de97.json",
+    "sourceManifestSHA256": "b2e476b749f904d50e25bca91324a32c5acb82d58bff59fb4f4a8d2bd69c6b21",
+    "sourceInputCount": 710,
+    "noNewBuildOrDownload": true,
+    "currentMacLifecycleFixNotInThisBinary": true
+  },
+  "existingPrerequisite": {
+    "Recovery200Path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-recovery-200-06/attempt-04/RESULT.json",
+    "Recovery200SHA256": "757596b8b316e494404c24f2c90defe0af73164cad5a4f9b54ba0652505bdd58",
+    "physicalClosureSHA256": "8adb3094d9d8c85f9a7a40cc917c893869b47974d09fbd93aaa9b46025e47aa1",
+    "acceptedScope": "Original Mac 200 cycles / 1200 actions; reuse without rerun."
+  },
+  "closedPriorCampaign": {
+    "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-soak-2h-3ffe18bd-02",
+    "mutatedLibrary": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-soak-2h-3ffe18bd/library",
+    "resultSHA256": "597c3db700d22d01fd5b05878387037916f0d199ec49fbd7b72812f5e6b5601e",
+    "physicalClosureSHA256": "38c49a3eadbdf03aca875ff08a238fa8a613b724f9ddb87146199afbf02b5742",
+    "status": "CLOSED_PARTIAL_NO_SUCCESSOR",
+    "observedSeconds": 3428.013663,
+    "verifiedActions": 220,
+    "actionFailures": 0,
+    "gaps": 5,
+    "excludedGapSeconds": 78.526131,
+    "formerAppPID": 40268,
+    "eligibleContinuation": false,
+    "elapsedCreditToNewCampaign": 0,
+    "actionCreditToNewCampaign": 0,
+    "keepAllExistingFiles": true,
+    "resetOrMutateOldLibrary": false
+  },
+  "fixture": {
+    "immutableOriginalLibrary": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-5f215a58-35aa-476b-b3f3-5e45277adf96/library",
+    "originalColdManifestGCP": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/mac-pdf-scale-20261210/fresh-extraction/runtime/COLD-BEFORE-LIBRARY.json",
+    "originalColdManifestSHA256": "135d699594b5f26c7e1804181000303aa93053fc3cffca4e30b11ec4f349cbf0",
+    "originalCanonicalMemberMapSHA256": "6a8b5a3c3ee51f62011b0a6fd556e3b111aa445b6330be2e0b9ce41f7194fe35",
+    "originalGoldenComparisonGCP": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/ql04-next-native/SOAK-GOLDEN-ORIGINAL-COMPARISON.json",
+    "originalGoldenComparisonSHA256": "9b25f382e6646760175f40184ed177ac179d6cb1cf900caedbe177ca94d0e042",
+    "lastRecordedOriginalHostVerificationUTC": "2026-12-11T09:47:15.908803Z",
+    "manifestGCP": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/ql04-next-native/SOAK-FIXTURE-1043-PREPARED.json",
+    "manifestSHA256": "1a5f839ceb528f26b89cf9a6bddf2b9c37b7ad55e0ff3ede945ed4f65bdc40ec",
+    "manifestBytes": 121637,
+    "files": 1043,
+    "logicalBytes": 60794019,
+    "lastRecordedAllocatedFileBytes": 64757760,
+    "proposedFreshLibrary": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-soak-phase-budget-3ffe18bd-01/library",
+    "newReceiptNamespace": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-fixture-phase-budget-01",
+    "actualNewIsolationReceiptSHA256": null,
+    "copyStatus": "NOT_STAGED_NOT_ADMITTED_NOT_COPIED",
+    "requiredCopyProof": "Fresh absence; exact1043 content/modes, no symlinks/hardlinks/overwrite/merge, distinct source/destination inodes, unchanged original map and actual allocated bytes. Use a separate root file-stage grant; bind the actual new isolation receipt in all three plans before sealing the new campaign contract.",
+    "originalCopyBounds": {
+      "wholeSeconds": 60,
+      "activeSeconds": 50,
+      "closureSeconds": 10,
+      "newDiskBytes": 134217728,
+      "RAMBytes": 268435456,
+      "OSRAMReserveBytes": 2147483648,
+      "OSDiskReserveBytes": 4294967296
+    },
+    "priorMeasuredCopy": {
+      "resultSHA256": "56ebb6c1993a442087b4dc6d76487847ce6e1e09212fb1a93ab2592f23b23eff",
+      "physicalSHA256": "412b6f8cdb6d5988cc6e97c34897671c7ce90f4225ad8573a0626637a75a746b",
+      "elapsedSeconds": 0.709894084,
+      "peakOwnRSSBytes": 23691264,
+      "trackedNewAllocatedBytes": 64888832,
+      "notNewCopyEvidence": true
+    },
+    "archiveReference": {
+      "path": "/mnt/development/projects/notebook-native-evidence-d2f85ca0/mac-pdf-scale-20261210/notebook-mac-pdf-scale-f0b1de97-d2f85ca0.tar.gz",
+      "sha256": "c874084234a31f7f408ad3b0f5629f8ac9a25725e0238c4833f4687108a1f7ac",
+      "bytes": 15119709,
+      "scope": "Verified existing evidence capsule and cold-manifest custody. It references existing app/goldens; do not claim that this capsule contains the entire1043-file mutable library. Primary reuse is the already retained original Mac2 golden after fresh exact verification."
+    }
+  },
+  "freshNamespaces": {
+    "campaignID": "notebook-mac-soak-phase-budget-3ffe18bd-01",
+    "evidenceRoot": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-soak-phase-budget-3ffe18bd-01",
+    "runtimeLock": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/evidence/mac2-soak-phase-budget-3ffe18bd-01/runtime.lock",
+    "sourceStage": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-source-9302a9bc",
+    "externalAdmissionDirectory": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-source-9302a9bc/admissions",
+    "lexicalAbsenceCurrentlyVerified": false,
+    "requirement": "Initial evidence root must be absent. Keep staged scripts/plans/launch receipts outside it. Do not overwrite any existing namespace or automatically reinterpret an uncertain prior entry."
+  },
+  "transport": {
+    "host": "Mac2",
+    "originalHostIdentity": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "linkID": "link_6b11909bc164819188351f827bd80d81",
+    "hostID": "host_a7a5c99a2800101b",
+    "route": "Existing Sentinel sudo:true root Python controller, background with <=3600s tool bound; original helper routes every native subprocess through launchctl asuser501 -> sudo -n -u m1 in Aqua. No LaunchAgent or new remote trust.",
+    "firstCommand": [
+      "/usr/bin/python3",
+      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-source-9302a9bc/mac_soak_observer.py",
+      "--plan",
+      "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/soak-source-9302a9bc/admissions/soak-v3-2h-observer-01.admitted.json",
+      "--observer",
+      "soak-v3-2h-observer-01",
+      "--successor",
+      "soak-v3-2h-observer-02"
+    ],
+    "firstEntryAttachOffer": null,
+    "currentJob": null,
+    "currentControllerPID": null,
+    "currentApplicationPID": null
+  },
+  "admission": {
+    "rootGUIAdmitted": false,
+    "rootAdmissionAtUTC": null,
+    "rootAdmissionReference": null,
+    "peerRAMGrowthBytes": null,
+    "peerDiskGrowthBytes": null,
+    "mutableAdmissionFieldsOnly": [
+      "rootGUIAdmitted",
+      "rootAdmissionAtUTC",
+      "rootAdmissionReference",
+      "peerRAMGrowthBytes",
+      "peerDiskGrowthBytes"
+    ],
+    "nativeGrantRequired": true,
+    "rootStartByAndLatestWholeDeadlineRequired": true,
+    "maximumSourceAdmissionAgeSeconds": 300,
+    "ownRSSLimitBytes": 1073741824,
+    "twoHourNewDiskForecastBytes": 134217728,
+    "OSRAMReserveBytes": 2147483648,
+    "OSDiskReserveBytes": 4294967296,
+    "requiredRAMFormula": "1073741824 + actual peerRAMGrowthBytes + 2147483648",
+    "requiredDiskFormula": "134217728 + actual peerDiskGrowthBytes + 4294967296",
+    "minimumRAMWithZeroPeersBytes": 3221225472,
+    "minimumDiskWithZeroPeersBytes": 4429185024,
+    "entryPressure": "1",
+    "currentPeerForecast": "UNJOINED; root must supply actual live scope and authentic handbacks, including Hanlin/other producers.",
+    "currentCapacityObserved": false,
+    "GUIRequirement": "Sole compatible actual Mac foreground/AX owner. Existing foreign apps and unrelated simulators remain untouched.",
+    "peerForecastRuntimeQualification": "Peer forecasts qualify entry. Later allocations require root coordination; the unchanged observer does not mutate an admitted plan or continuously deduct predicted peer growth."
+  },
+  "isolationRequirements": {
+    "host": "Mac2 only",
+    "expectedConfigurationSHA256": "2780ea037807e0f95404e062d56fa09e8b539d166b8baa0cf565f300d24e2a1f",
+    "expectedQAIdentifier": "5f215a58-35aa-476b-b3f3-5e45277adf96",
+    "expectedEffectiveAppleNotesEnabled": false,
+    "expectedAutomatic": false,
+    "expectedDirection": "importOnly",
+    "expectedBatchSize": 1,
+    "expectedSyncStateDirectoryAbsent": true,
+    "freshness": "These are original retained facts, not a new host read; revalidate under the existing root pre-entry route and refuse on changed/uncertain state.",
+    "protectedMac1": "Do not launch against, copy/adopt/reset or modify the Mac1 edd324e7 Apple Notes session/ledger. NotebookLibrary override alone does not establish sync-state isolation.",
+    "AXAndScreenTrust": "Original same-context public AX trust and CGPreflightScreenCaptureAccess must both be true; no permission request, TCC change or fallback."
+  },
+  "workloadAndGates": {
+    "observedSecondsRequired": 7200,
+    "totalCampaignWallSeconds": 7440,
+    "startupMaximumSeconds": 180,
+    "plannedBursts": 24,
+    "intervalSeconds": 300,
+    "meaningfulActionsPerBurst": 20,
+    "totalVerifiedActionsRequired": 480,
+    "eachBurst": "Four document open/edit/native Cmd-S with exact AX+disk readback; one of the three real PDF fixtures open/page-marker navigation; four document reopens/readbacks; actual hide/foreground; full corpus check.",
+    "documents": [
+      "acceptance-02/QA-ATTACHMENTS.md",
+      "acceptance-02/F-LOCAL1000/LOCAL-000001.md",
+      "acceptance-02/F-LOCAL1000/LOCAL-000500.md",
+      "acceptance-02/F-LOCAL1000/LOCAL-001000.md"
+    ],
+    "PDFPages": [
+      3,
+      16,
+      64
+    ],
+    "applicationLifetime": "Same actually observed PID, public process start ticks, executable, bundle and isolated library across all observers. No periodic app reset/relaunch during the soak.",
+    "sharedClock": "POSIX_CLOCK_MONOTONIC_BOOT_EPOCH_NANOSECONDS_V1",
+    "sampleIntervalSeconds": 2,
+    "maximumCreditedGapSeconds": 10,
+    "invalidOrLongGaps": "Excluded explicitly; no wall time or startup substituted for observed time.",
+    "originalRuntimeStops": {
+      "combinedOwnRSSBytes": 1073741824,
+      "workingEvidencePlusLibraryBytes": 134217728,
+      "freeDiskFloorBytes": 2147483648,
+      "sustainedCriticalPressureSeconds": 20,
+      "sustainedUnavailableObservationSeconds": 30
+    },
+    "countedActionRule": "selected == dispatched == verified, >=480,24 verified bursts, zero failures and no unresolved action/pending edit.",
+    "acceptedResultStatus": "VERIFIED_TWO_HOUR_MAC_APP_SOAK",
+    "acceptedNativeScope": "ACTUAL_2H_MAC_SCOPE_ONLY",
+    "proof": "Exact PHASE-2h receipt plus terminal RESULT with unchanged134 app members and normal physical closure or a fully acknowledged same-PID ownership transfer. Provider exit0 alone can also mean a partial close and is not acceptance.",
+    "excludedAcceptance": "No orientation/sanitizer/pre-ACK fault/real Notes/provider/physical-iOS credit."
+  },
+  "finiteHandoffs": {
+    "observerWholeSeconds": 3600,
+    "offerAfterSeconds": 3300,
+    "readyCutoffSeconds": 3510,
+    "transferAckCutoffSeconds": 3540,
+    "closureReserveSeconds": 60,
+    "prepareCurrentRootJoinBySeconds": 3000,
+    "minimumNominalObserversForTwoHours": 3,
+    "explanation": "The original first two observers offer transfer at about55 minutes each; a third finishes the actual7200-second phase. Every observer still has a fresh finite admission, and the total7440-second campaign wall deadline never resets.",
+    "firstNamedSuccessor": "soak-v3-2h-observer-02",
+    "secondNamedSuccessor": "soak-v3-2h-observer-03",
+    "schedule": "Prepare root/current-peer join around+50min of each actual observer; consume only its actual immutable offer around+55min. READY must be accepted before+58m30s and transfer before+59min, or the original owner closes normally before+60min. Actual shared-clock/phase-clipped deadlines are authoritative.",
+    "order": [
+      "Freshly admit and start the named successor while the prior observer still owns the live app",
+      "Successor validates the exact offer SHA, source/contract/phase and same live identity, then writes READY",
+      "Prior owner stops its sample writer, verifies corpus, seals SEGMENT and releases runtime.lock with TRANSFER_PENDING",
+      "Successor obtains the lock, validates parent state and corpus, persists ownership and ACCEPTED",
+      "Prior controller completes; verify its process/helper closure without requiring the continuing app PID to disappear"
+    ],
+    "automaticSuccessor": false,
+    "failedOrMissingSuccessor": "Normal bounded close preserves partial observation; uncertain ownership is handed to root without app restart, fixture reset or foreign signal.",
+    "continuingAppAllocation": "Remains charged across an acknowledged transfer. Only the old controller/helper scope closes; do not return the app's1GiB/128MiB allocation between observers.",
+    "laterPhases": "The sealed v3 schedule128/512/1536MiB remains identical across all plans. If a later8h phase is actually coordinated before2h completion, a final2h observer may name its separately admitted8h successor and bind actual PHASE-2h/terminal receipts. Otherwise close the accepted2h normally; there is no automatic8h/24h hold."
+  },
+  "measuredDiskRisk": {
+    "sampleA": {
+      "s": 310.568,
+      "b": 65941504
+    },
+    "sampleB": {
+      "s": 2842.332,
+      "b": 89243648
+    },
+    "projectedBytes": 129351260,
+    "capBytes": 134217728,
+    "estimatedHeadroomBytes": 4866468,
+    "notAnUpperBound": true
+  },
+  "preparationEffects": {
+    "MacCalls": 0,
+    "stages": 0,
+    "fixtureCopies": 0,
+    "appLaunches": 0,
+    "testRuns": 0,
+    "builds": 0,
+    "downloads": 0,
+    "cleanup": 0,
+    "productChanges": 0,
+    "sourceRunnerChanges": 0,
+    "rootWorktreeChanges": 0
+  },
+  "remainingActualPrerequisites": [
+    "Root's current authentic Mac2 peer/foreground boundary and fresh full resource fit",
+    "Separate authorized file-only copy from the exact original golden to the absent new library, with a new isolation receipt",
+    "Small immutable source/protocol/operator-plan staging outside the absent evidence root",
+    "Bind the new isolation receipt SHA identically in all3 plans, seal their actual shared contract, then a fresh root native admission for only observer01",
+    "Fresh original source710/app134/signature/config/disabled-Notes/state/trust/ownership checks at actual entry"
+  ],
+  "latestCoordinatorCapacityHandoff": {
+    "receivedScope": "Parent's authenticated owner update msg4117c",
+    "HanlinVBuildSucceededAtUTC": "2026-12-11T14:12:53Z",
+    "HanlinVPhysicalReturnedAtUTC": "2026-12-11T14:15:45Z",
+    "physicalReceiptPrefix": "3e007",
+    "nextOriginal32": "READY_UNENTERED",
+    "reportedFreeDiskBytes": 14864601088,
+    "reportedOriginal32RequiredDiskBytes": 15569256448,
+    "reportedOriginal32DeficitBytes": 704655360,
+    "NotebookSoakAllocationHeld": false,
+    "qualification": "This is a dated owner/root handoff, not a new host observation or a soak admission."
+  },
+  "preparedAtUTC": "2026-12-11T14:42:08.603717+00:00",
+  "operatorPlans": [
+    {
+      "phase": "2h",
+      "originalPath": "Documentation/QA/Notebook-Acceptance-20261210/runners/mac-soak-finite.prepared.json",
+      "originalSHA256": "dcfbf909496d46231be175c8e7a471f8eec3335ab8d5be23501589663e19cfd6",
+      "operatorFile": "PLAN-2H.operator.prepared.json",
+      "operatorSHA256": "41752ea19f4793e9be0fdc20b4862336c03e58a3a5c418092e7c5a92dce368da",
+      "bytes": 3823,
+      "onlyChangedField": "agentID",
+      "owner": "/root/asana_quality_storage",
+      "fixtureIsolationReceiptSHA256": null,
+      "nativeAdmission": false
+    },
+    {
+      "phase": "8h",
+      "originalPath": "Documentation/QA/Notebook-Acceptance-20261210/runners/mac-soak-finite-8h.prepared.json",
+      "originalSHA256": "a3afcb4cb5fe2bc04e90b8d1bd589674945592f41cc08f707bf0a33a26a7ff9d",
+      "operatorFile": "PLAN-8H.operator.prepared.json",
+      "operatorSHA256": "8826e4771d2101dc7cacecb3c95bbf0d32d6281c9668fd3bc80859255efaba0d",
+      "bytes": 3825,
+      "onlyChangedField": "agentID",
+      "owner": "/root/asana_quality_storage",
+      "fixtureIsolationReceiptSHA256": null,
+      "nativeAdmission": false
+    },
+    {
+      "phase": "24h",
+      "originalPath": "Documentation/QA/Notebook-Acceptance-20261210/runners/mac-soak-finite-24h.prepared.json",
+      "originalSHA256": "20600c9be4b024e209f2d44e338b4df8db61a46780d19b5a13796c0708a2ef6e",
+      "operatorFile": "PLAN-24H.operator.prepared.json",
+      "operatorSHA256": "bdf2361c90a54e4ead4009c1cd978fdbf2d71b598bcb769bd67b8cabf487824d",
+      "bytes": 3828,
+      "onlyChangedField": "agentID",
+      "owner": "/root/asana_quality_storage",
+      "fixtureIsolationReceiptSHA256": null,
+      "nativeAdmission": false
+    }
+  ],
+  "currentCampaignContractSHA256": null,
+  "immutableSealBeforeAnyEntry": "Fill the genuinely new fixture-isolation SHA once consistently in all3 plans, then calculate the original campaign_contract from that final immutable input. No contract is eligible now; no old ab7c receipt/9436 contract may be relabeled.",
+  "sourceChangesInThisProposal": {
+    "runner": false,
+    "protocol": false,
+    "nativeHelper": false,
+    "threePlanOnlyDelta": "agentID -> /root/asana_quality_storage before initial campaign; all other template fields exact"
+  },
+  "documentVerification": {
+    "existingReceiptReadNotRerun": true,
+    "unchangedOriginalObserverMethods": [
+      "event",
+      "acquire",
+      "unlock",
+      "current_identity",
+      "verify_library",
+      "visible_capture",
+      "initial_start",
+      "bind_phase_deadline",
+      "write_owner",
+      "attach",
+      "native_action",
+      "acknowledge_dispatch",
+      "open_document",
+      "edit_document",
+      "save_document",
+      "pdf_observation",
+      "open_pdf",
+      "navigate_pdf",
+      "foreground_transition",
+      "burst",
+      "stop_observer",
+      "seal_phase",
+      "handoff",
+      "execute"
+    ],
+    "all3PlanDeltasOnlyOwner": true,
+    "noFullSourceOrHelperTestCampaign": true,
+    "earlierGCPPreparationCountAssertion": "Incorrect expected25 rejected before any file write; immutable primary receipt actually lists24. No Mac or source change."
+  }
+}

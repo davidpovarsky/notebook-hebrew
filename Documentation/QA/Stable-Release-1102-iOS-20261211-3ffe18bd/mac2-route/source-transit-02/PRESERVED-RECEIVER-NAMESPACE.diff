@@ -1,0 +1,24 @@
+--- a37524fc/REMOTE-ENVELOPE.prepared.py
++++ REMOTE-ENVELOPE.prepared.py
+@@ -14,6 +14,21 @@
+ assert not os.path.lexists(base),"Existing transit namespace must be reconciled, never overwritten"
+ for p in [base.parent,*base.parent.parents]:assert p.is_dir() and not p.is_symlink()
+ assert base.parent.stat().st_uid==501 and base.parent.stat().st_gid==20
++# The prior receiver wrote only control/evidence metadata. Preserve it; create a new child root.
++if AD["role"]=="import":
++ prior=cfg["priorReceiver"]
++ assert str(base.parent)==prior["root"]
++ result_path=base.parent/"evidence/source-stage-01/RESULT.json"
++ full_path=base.parent/"evidence/source-stage-01/PHYSICAL-CLOSURE.json"
++ for p in [result_path,full_path]:
++  assert p.is_file() and not p.is_symlink() and p.stat().st_uid==501
++ assert hashlib.sha256(result_path.read_bytes()).hexdigest()==prior["resultSHA256"]
++ assert hashlib.sha256(full_path.read_bytes()).hexdigest()==prior["physicalSHA256"]
++ result=json.loads(result_path.read_bytes());full=json.loads(full_path.read_bytes())
++ assert result["outcome"]=="FAILED" and result["role"]=="import" and result["sourceSHA"]==plan["sourceSHA"]
++ assert result["error"]=="TypeError: unhashable type: 'list'"
++ assert full["outcome"]=="FULL_PHYSICAL_RETURN" and full["resultSHA256"]==prior["resultSHA256"]
++ assert not os.path.lexists(base.parent/"source") and not os.path.lexists(base.parent/"inputs")
+ expected={plan["controllerFile"]:plan["controllerSHA256"],"finite_observer.py":plan["observerSHA256"],"transit_launcher.py":plan["launcherSHA256"],PLAN_NAME:AD["planSHA256"]}
+ assert set(FILES)==set(expected)
+ data={}

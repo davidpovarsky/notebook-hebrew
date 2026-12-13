@@ -1,0 +1,201 @@
+{
+  "atUTC": "2026-12-11T13:56:52.834863+00:00",
+  "status": "PASS_ACTUAL_QA177_HE_IMPORT_DURABLE_ACK_AND_RETURNED_CLI",
+  "checks": {
+    "nativeSingleExitZero": true,
+    "fullReturnedACKEqualsStoredEnvelope": true,
+    "sameSessionAndManifest": true,
+    "onlyOneNewEpochAndBatch": true,
+    "terminalCompletedFinish": true,
+    "noClaimPendingOrEntryWindow": true,
+    "exactHEManifestIdentity": true,
+    "exactThreeCommittedIdentities": true,
+    "priorTwoReceiptObjectsPreserved": true,
+    "currentReceiptAndHashMatchState": true,
+    "newReceiptIsOneCreateNoReplay": true,
+    "oldStateEntriesPreserved": true,
+    "oldCompletedMapsPreserved": true,
+    "stateOtherFieldsExact": true,
+    "onlyExpectedSessionFieldsChanged": true,
+    "priorFiveManagedFilesPreserved": true,
+    "exactEightManagedFiles": true,
+    "HEImportedHashMatchesActualMD": true,
+    "managedConfigurationOnlyLastSync": true,
+    "sourceMetadataUnchanged": true,
+    "HETextOrderExactFromActualWebArchive": true,
+    "fiveExplicitRTLParagraphTokens": true,
+    "HebrewBoldAndMixedLatinPreserved": true,
+    "heading24PointBoldPreserved": true,
+    "actualTwoImagePlacementsOneAsset": true,
+    "PNGResourceBytesPreserved": true,
+    "PNGDimensionsPreserved": true,
+    "originalSourceArchiveRetained": true,
+    "noImportLimitationsArtifact": true,
+    "actualShortcutsOutputAndNormalClosure": true,
+    "physicalAndStableLockedReadback": true
+  },
+  "checkCount": 31,
+  "batchID": "503107AE-4D86-4038-9765-520C09EF401A",
+  "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+  "epoch": 13,
+  "cursor": 3,
+  "batchNumber": 8,
+  "statusAfter": "completed",
+  "nextAction": "finish",
+  "canResume": false,
+  "sourceIdentity": "legacy:9c4348bf66404bcef2a9328a816289e1158f90d81f3b735eb3502e8a9bf8a01e",
+  "sourceSelection": [
+    {
+      "exportBasename": "nsync-07c3c140044415d7843bdb1a60f414b5c5c2c0b380055bd3aefa2df6f65be352",
+      "index": 2
+    }
+  ],
+  "sourceItem": {
+    "createdAt": "2026-12-10T16:32:04Z",
+    "folder": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7",
+    "modifiedAt": "2026-12-10T16:32:35Z",
+    "title": "NBQ edd324e7 02 עברית ותמונה"
+  },
+  "currentSessionSHA256": "2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067",
+  "currentStateSHA256": "5abc5f8e56bb059ef24a2a96222dc06786ff47ca541959372c6fdb5e7db50a0b",
+  "runResultSHA256": "54ef8b0d3930ca1b675778c633c64562cd9eacce32e298f14898a1ddaa8f2286",
+  "physicalSHA256": "bf41ade20440f4382b132bed4936abafdb37435a4691d24105a0299c114a8f4b",
+  "lockedReadbackSHA256": "45ef86cf2a9a649f70cb2284dad38545e4d56a216ab7b55919b99ada1dd8b918",
+  "returnedACK": {
+    "batchID": "503107AE-4D86-4038-9765-520C09EF401A",
+    "captureFormat": "webarchive-v1",
+    "checkpoint": {
+      "cursor": 3,
+      "leaseEpoch": 13,
+      "manifestRevision": "6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38",
+      "receiptID": "503107AE-4D86-4038-9765-520C09EF401A",
+      "schemaVersion": 2,
+      "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D"
+    },
+    "leaseEpoch": 13,
+    "manifestRevision": "6ed9f85a4d08d2f493430f4c70fbb46072a897b66b5d9443313fd790f17a4c38",
+    "nextAction": "finish",
+    "progress": {
+      "batchNumber": 8,
+      "canResume": false,
+      "committedCount": 3,
+      "deferredCount": 0,
+      "leaseEpoch": 13,
+      "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+      "status": "completed",
+      "totalCount": 3,
+      "updatedAt": "2026-12-11T13:50:56Z"
+    },
+    "receipt": {
+      "completedAt": "2026-12-11T13:50:56Z",
+      "conflicts": 0,
+      "created": 1,
+      "missingFromSource": 0,
+      "missingLocally": 0,
+      "renamed": 0,
+      "replayed": false,
+      "runID": "503107AE-4D86-4038-9765-520C09EF401A",
+      "unchanged": 0,
+      "updated": 0
+    },
+    "schemaVersion": 2,
+    "selectedEntries": [],
+    "selectedIndices": [],
+    "sessionID": "6D04AF39-6A25-4729-A2F5-E22210403E3D",
+    "status": "completed"
+  },
+  "returnedBytes": 1026,
+  "returnedSHA256": "0a4e9c615a22a6ae65ed08ef32327167370a588e10a9303f96c5b0f1be5756e5",
+  "preservedPriorFiles": [
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/6c8295e2c6b3d9b7-0001-fixture.pdf",
+      "bytes": 677,
+      "sha256": "6c8295e2c6b3d9b7aa0f10ce69d022f61917ca46387a6f03f7232c09f69f87ad"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/91591cfa16b12d91-source.webarchive",
+      "bytes": 1894,
+      "sha256": "91591cfa16b12d915eda383b9f6fef0ad52eddf3a2446544acee011699faee20"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/a524cbae9f6d8d00-source.webarchive",
+      "bytes": 2900,
+      "sha256": "a524cbae9f6d8d00a3344f3c0534648afab7e1b4e262910f25772f4c2a3d8787"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 01 English table.md",
+      "bytes": 3432,
+      "sha256": "9c84709fd485049aa126fe57e13c2c381e62a644b814253603b94993a34fd1d8"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 03 PDF.md",
+      "bytes": 1343,
+      "sha256": "4a0714f7da14494d3dcce5ac8d4f8560648d59e61a84fb384837291af4626efa"
+    }
+  ],
+  "actualFiles": [
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/6c8295e2c6b3d9b7-0001-fixture.pdf",
+      "bytes": 677,
+      "sha256": "6c8295e2c6b3d9b7aa0f10ce69d022f61917ca46387a6f03f7232c09f69f87ad"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/91591cfa16b12d91-source.webarchive",
+      "bytes": 1894,
+      "sha256": "91591cfa16b12d915eda383b9f6fef0ad52eddf3a2446544acee011699faee20"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/a524cbae9f6d8d00-source.webarchive",
+      "bytes": 2900,
+      "sha256": "a524cbae9f6d8d00a3344f3c0534648afab7e1b4e262910f25772f4c2a3d8787"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/e3a5bdde9625acef-0001-fixture.png",
+      "bytes": 81,
+      "sha256": "e3a5bdde9625acef6e340e9c288cd4c1d51717d1b14ada32dac765e092bb0f69"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/.assets/apple-notes/e4bb1b034f65de39-source.webarchive",
+      "bytes": 2883,
+      "sha256": "e4bb1b034f65de39de5a2f74ec7498ab9709936441d6202bf423710a75767355"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 01 English table.md",
+      "bytes": 3432,
+      "sha256": "9c84709fd485049aa126fe57e13c2c381e62a644b814253603b94993a34fd1d8"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 02 עברית ותמונה.md",
+      "bytes": 4364,
+      "sha256": "374e7dd426bbb6a893d5debd5e5b5a92b8927e930336f30f30e7504d54f788c1"
+    },
+    {
+      "name": "Notebook Synthetic QA edd324e7-2d29-453a-8f02-740d0aff92e7/NBQ edd324e7 03 PDF.md",
+      "bytes": 1343,
+      "sha256": "4a0714f7da14494d3dcce5ac8d4f8560648d59e61a84fb384837291af4626efa"
+    }
+  ],
+  "changedSessionFields": [
+    "batchNumber",
+    "committed",
+    "lastReceiptID",
+    "leaseEpoch",
+    "receipts",
+    "status",
+    "updatedAt"
+  ],
+  "changedConfigurationFields": [
+    "lastSync"
+  ],
+  "fidelity": {
+    "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/manual177-hebrew-batch01/ACTUAL-HE-FIDELITY.json",
+    "bytes": 13863,
+    "sha256": "d7fbb9a330ca5052b38a694ee4a530d5b343bc36d7b463ec4d0de6d8ab9005ca"
+  },
+  "applicationUIAcceptance": "NOT_RUN: no Notebook rendering/sidebar/cold-reopen acceptance is inferred from native import or stored Markdown.",
+  "shippingShortcutAcceptance": "NOT_RUN: original Sync172 and Resume4 unchanged;177 is a synthetic three-source QA copy.",
+  "originalSourcePreservationQualification": "Stored raw WebArchive and embedded/managed PNG bytes are directly inspected; no separate pre-AppIntent temporary-file hash is available.",
+  "noNotesWrite": true,
+  "noAutomaticSuccessor": true,
+  "historicalPDFCLITransportGapPreserved": true
+}

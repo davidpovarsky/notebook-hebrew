@@ -1,0 +1,277 @@
+{
+  "schema": "NotebookMac1DonorSizeReadOnlyOuter.v1",
+  "startedAt": "2026-12-11T18:58:16.794934+00:00",
+  "outerPID": 77725,
+  "outerPGID": 77724,
+  "normalChildPID": 77726,
+  "commandExit": 0,
+  "innerSHA256": "efe4cc222e54de9613352e12b5dc2d686a46b17f41251cf34e726f15cf8afdd9",
+  "noTargetFilesWritten": true,
+  "activeSeconds": 40,
+  "wholeSeconds": 60,
+  "closureReserveSeconds": 20,
+  "normalChildPGID": 77726,
+  "stderr": "",
+  "observation": {
+    "schema": "Notebook1102ExactDonorSizeRead.v1",
+    "startedAt": "2026-12-11T18:58:16.869383+00:00",
+    "controllerPID": 77727,
+    "controllerPGID": 77726,
+    "outcome": "EXACT_OWNED_SIZE_OBSERVED_NO_TRANSIT",
+    "rootGrant": "Parent requested narrow current.git+710 and qualified cache allocation read for bounded Mac2 transfer proposal; no transfer/build grant",
+    "noFilesWritten": true,
+    "newDiskBudgetBytes": 16777216,
+    "ownRAMBudgetBytes": 268435456,
+    "identity": {
+      "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "uid": 501,
+      "gid": 20,
+      "Aqua": "Aqua"
+    },
+    "resources": {
+      "at": "2026-12-11T18:58:16.887057+00:00",
+      "freeDiskBytes": 7127732224,
+      "physicalRAMBytes": 17179869184,
+      "freePercent": 45,
+      "estimatedAvailableRAMBytes": 7730941132,
+      "pressure": 1,
+      "OSDiskReserveBytes": 4294967296,
+      "OSRAMReserveBytes": 2684354560,
+      "peerDiskConservativeBytes": 1073741824,
+      "peerRAMConservativeBytes": 2147483648
+    },
+    "actualProducerCensus": [],
+    "acceptedDonor": {
+      "resultSHA256": "c56d59835b6d314f301a98c7854949f112b69461edf8da6886daab1d895d102a",
+      "physicalSHA256": "af151a019b66a7d8e67e736db5c49204f26554173a5eb9a0d854ae821d17c628",
+      "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+      "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+      "priorFullFsckSHA256": "8bf4d66fdd8d6ed6caddd082584f7da20d069d2b966a393083e5fd63d502c14d",
+      "copySHA256": "16b97730e43790d7de69c3f6e37be114944a0f66e8bea476366e7b3612c56fdb",
+      "managedPlanSHA256": "ff8ac3b99a2cbf20ef87a63507c8100cce5bb88416dd6bc0cf0be5e8f8a922aa",
+      "HEADAndTrackedCleanNow": true
+    },
+    "sourceInputs": {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+      "count": 710,
+      "logicalFileBytes": 21030363,
+      "actualFileAllocatedSumBytes": 22626304,
+      "independentRegularFile4096RoundupBytes": 22626304,
+      "fileData512RoundupBytes": 21212672,
+      "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+      "freshStatSizesAndModesMatch": true,
+      "freshContentHashesRepeated": false,
+      "byteCustodyAuthority": "Accepted immutablec56d/source710; future transfer verifies all exact file hashes before acceptance"
+    },
+    "git": {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source/.git",
+      "files": 59,
+      "directories": 20,
+      "symlinks": [],
+      "logicalFileBytes": 371816344,
+      "actualAllocatedBytesIncludingDirectories": 371982336,
+      "regularFileAllocatedSumBytes": 371982336,
+      "independentRegularFile4096RoundupBytes": 371982336,
+      "duplicateInodes": 0,
+      "owners": [
+        "501:20"
+      ],
+      "metadataInventorySHA256": "f795bfafeca8416c864fa152c9e8541851d8849abb0161520365913c25efdb80",
+      "metadataInventoryUsedForSizeOnlyNotByteCustody": true,
+      "fileData512RoundupBytes": 371833856,
+      "entryCount": 79,
+      "conservativePaxTarUpperBoundBytes": 372167680
+    },
+    "cache": {
+      "path": "/Users/m1/caches/managed/sources/a91c58bffefd76a0164b27c3",
+      "files": 1313,
+      "directories": 278,
+      "symlinks": [],
+      "logicalFileBytes": 42764760,
+      "actualAllocatedBytesIncludingDirectories": 45993984,
+      "regularFileAllocatedSumBytes": 45993984,
+      "independentRegularFile4096RoundupBytes": 45993984,
+      "duplicateInodes": 0,
+      "owners": [
+        "501:20"
+      ],
+      "metadataInventorySHA256": "2609eca0e60be6daeb41ccb125226465165b0b25db341db0c743eeeea4888d78",
+      "metadataInventoryUsedForSizeOnlyNotByteCustody": true,
+      "fileData512RoundupBytes": 43100160,
+      "entryCount": 1591,
+      "conservativePaxTarUpperBoundBytes": 49627136
+    },
+    "sourceInputDirectoryUpperBound": 812,
+    "aggregate": {
+      "sourceGitPlus710LogicalBytes": 392846707,
+      "sourceGitPlus710AllocatedBytes": 394608640,
+      "sourceGitPlus710PlusCacheLogicalBytes": 435611467,
+      "sourceGitPlus710PlusCacheAllocatedBytes": 440602624,
+      "allRegularFiles4096RoundupPlusDirectoryAllowanceBytes": 445149184,
+      "sourceUncompressedTarConservativeBytes": 399614464,
+      "notCompressedWireSize": true
+    },
+    "retainedFivePinPacket": {
+      "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-cache-import-01/five-pins15.tar.gz",
+      "exists": true,
+      "stat": {
+        "mode": "0o644",
+        "bytes": 53221539,
+        "allocatedBytes": 53223424,
+        "uid": 501,
+        "gid": 20,
+        "device": 16777232,
+        "inode": 145712184,
+        "nlink": 1
+      },
+      "previousSHA256": "a43ec6ec3db11c1319426292cdd47c072fc1e9802953b4a11f183815b5da2ce3",
+      "hashNotRepeated": true
+    },
+    "historicalPreservedProductAvailability": [
+      {
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-bft-01/preserved-products/Debug-iphonesimulator/Notebook.app",
+        "exists": true,
+        "stat": {
+          "mode": "0o755",
+          "bytes": 576,
+          "allocatedBytes": 0,
+          "uid": 501,
+          "gid": 20,
+          "device": 16777232,
+          "inode": 145863863,
+          "nlink": 18
+        },
+        "contentNotQualifiedByThisSizeRead": true
+      },
+      {
+        "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/ios-bft-01/preserved-products/Debug-iphonesimulator/NotebookUITests-Runner.app",
+        "exists": true,
+        "stat": {
+          "mode": "0o755",
+          "bytes": 224,
+          "allocatedBytes": 0,
+          "uid": 501,
+          "gid": 20,
+          "device": 16777232,
+          "inode": 145863745,
+          "nlink": 7
+        },
+        "contentNotQualifiedByThisSizeRead": true
+      }
+    ],
+    "endedAt": "2026-12-11T18:58:17.157498+00:00",
+    "elapsedSeconds": 0.288165,
+    "finishedChildPIDs": [
+      77728,
+      77729,
+      77730,
+      77731,
+      77732,
+      77734,
+      77735
+    ],
+    "commands": [
+      {
+        "argv": [
+          "/bin/launchctl",
+          "managername"
+        ],
+        "pid": 77728,
+        "exitCode": 0
+      },
+      {
+        "argv": [
+          "/usr/sbin/sysctl",
+          "-n",
+          "hw.memsize"
+        ],
+        "pid": 77729,
+        "exitCode": 0
+      },
+      {
+        "argv": [
+          "/usr/sbin/sysctl",
+          "-n",
+          "kern.memorystatus_vm_pressure_level"
+        ],
+        "pid": 77730,
+        "exitCode": 0
+      },
+      {
+        "argv": [
+          "/usr/bin/memory_pressure"
+        ],
+        "pid": 77731,
+        "exitCode": 0
+      },
+      {
+        "argv": [
+          "/bin/ps",
+          "-axo",
+          "pid=,ppid=,pgid=,uid=,rss=,comm=,args="
+        ],
+        "pid": 77732,
+        "exitCode": 0
+      },
+      {
+        "argv": [
+          "/usr/bin/git",
+          "-C",
+          "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+          "rev-parse",
+          "HEAD"
+        ],
+        "pid": 77734,
+        "exitCode": 0
+      },
+      {
+        "argv": [
+          "/usr/bin/git",
+          "-C",
+          "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/candidate-source-03/source",
+          "status",
+          "--porcelain",
+          "--untracked-files=no"
+        ],
+        "pid": 77735,
+        "exitCode": 0
+      }
+    ],
+    "ownMaxRSSBytes": 22200320,
+    "physicalClosureRequired": true
+  },
+  "closure": {
+    "knownPIDs": [
+      77726,
+      77727,
+      77728,
+      77729,
+      77730,
+      77731,
+      77732,
+      77734,
+      77735
+    ],
+    "knownPGIDs": [
+      77726
+    ],
+    "samples": [
+      {
+        "at": "2026-12-11T18:58:17.259399+00:00",
+        "remainingRecordedOwnedRows": []
+      },
+      {
+        "at": "2026-12-11T18:58:22.463135+00:00",
+        "remainingRecordedOwnedRows": []
+      }
+    ],
+    "allAbsentTwice": true,
+    "foreignSignals": 0,
+    "noForeignLeaseReleaseClaim": true
+  },
+  "closingFreeDiskBytes": 7137169408,
+  "outcome": "FULL_OWN_CHILD_RETURN",
+  "endedAt": "2026-12-11T18:58:22.463198+00:00",
+  "elapsedSeconds": 5.6682865829999995,
+  "outerReturnRequiresProviderTerminal": true
+}

@@ -173,6 +173,13 @@ extension EditorController {
         let range = NSRange(location: index, length: 1)
         let source = object.range(at: index)
         switch object.kind {
+        case .chipLead(icon: .file):
+            // A file without alt text still has the filename-backed accessibility item it had as an image.
+            guard Self.tidy(altText(at: source, line: line)).isEmpty,
+                  let target = storage.attribute(.notebookLink, at: index, effectiveRange: nil) as? LinkTarget,
+                  case .file(let url) = target.kind else { return nil }
+            return [ReadingItem(kind: .file, label: pictureName(at: source, line: line, url: url, path: url.lastPathComponent),
+                                line: line, range: range, hit: .link(.file(url)))]
         case .bullet, .checkbox, .quoteBar, .chipLead, .chipTrail, .linkEdit, .horizontalRule:
             return nil
         case .mathInline(let tex):

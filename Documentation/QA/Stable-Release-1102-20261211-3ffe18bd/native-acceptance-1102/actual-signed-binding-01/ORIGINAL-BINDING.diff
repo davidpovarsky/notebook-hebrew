@@ -1,0 +1,178 @@
+--- original/RUNNER-WARM.py
++++ bound1102/RUNNER-WARM.py
+@@ -3,8 +3,8 @@
+ import datetime,hashlib,json,os,pathlib,plistlib,re,signal,socket,subprocess,time
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==0
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-E=B/'notes-evidence/qa-managed-notes-ui-warm-01'
+-A=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app')
++E=B/'notes-evidence/qa-managed-notes-ui-1102-warm-01'
++A=pathlib.Path('/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/restored/Notebook.app')
+ BID='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0'
+ pre=['/bin/launchctl','asuser','501','/usr/bin/sudo','-n','-u','m1']
+ ledger=pathlib.Path('/Users/m1/Library/Application Support/AppleNotesSync/edd324e7-2d29-453a-8f02-740d0aff92e7')
+@@ -52,13 +52,13 @@
+  return out
+ assert E.is_dir()
+ admission=json.loads((E/'PHASE-ADMISSION.json').read_text())
+-assert admission['phase']=='qa-managed-notes-ui-warm-01' and admission['authorizedByRoot'] is True
++assert admission['phase']=='qa-managed-notes-ui-1102-warm-01' and admission['authorizedByRoot'] is True
+ assert admission['maxSeconds']==300 and admission['ownMaxRSSBytes']==1073741824 and admission['ownMaxNewDiskBytes']==134217728
+ assert 0<=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(admission['atUTC'])).total_seconds()<=120
+ for name in ['LAUNCH-INTENT.json','LAUNCH-PROCESS.json','PHASE-RESULT.json']:assert not (E/name).exists()
+ info=plistlib.loads((A/'Contents/Info.plist').read_bytes())
+-assert info['CFBundleIdentifier']==BID and info['CFBundleVersion']=='2026121001'
+-assert hashlib.sha256((A/'Contents/Resources/Metadata.appintents/extract.actionsdata').read_bytes()).hexdigest()=='a6b3fcd2023a5c2bf67a8cae7315ccfbb92887c8452e073b0f58f5a7c05d4c80'
++assert info['CFBundleIdentifier']==BID and info['CFBundleVersion']=='2026121102'
++assert hashlib.sha256((A/'Contents/Resources/Metadata.appintents/extract.actionsdata').read_bytes()).hexdigest()=='7655f56b31af59f033d4b99aeb11b7aba160753fd028e4169f3883fd70bfad35'
+ assert call(['/usr/bin/codesign','--verify','--deep','--strict',str(A)],12)['exitCode']==0
+ sig=call(['/usr/bin/codesign','-dvv',str(A)])
+ assert sig['exitCode']==0 and 'TeamIdentifier=NA6HPWARQ2' in sig['stderr']
+@@ -66,7 +66,7 @@
+ assert type(pref['AppleNotesSync.configuration.v1']) is bytes
+ configuration=json.loads(pref['AppleNotesSync.configuration.v1'])
+ assert configuration['identifier']=='edd324e7-2d29-453a-8f02-740d0aff92e7' and configuration['automatically'] is False
+-assert pref['AppleNotesSync.direction.v2']=='importOnly'
++assert pref['AppleNotesSync.direction.v2']=='both'
+ assert type(pref['AppleNotesSync.batchSize.v2']) is int and pref['AppleNotesSync.batchSize.v2']==1
+ assert not running()
+ plan=json.loads((E/'UI-PLAN.json').read_text())
+@@ -84,11 +84,20 @@
+    assert not p.is_symlink(),str(p)
+    if p.is_file():current.append({'name':str(p.relative_to(managed/'Apple Notes')),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
+   assert current==plan['managedFiles'],'Managed content changed'
++  local=[]
++  for expected in plan['protectedLocalFiles']:
++   rel=pathlib.PurePosixPath(expected['name']);assert not rel.is_absolute() and '..' not in rel.parts
++   p=library
++   assert not p.is_symlink()
++   for part in rel.parts:
++    p=p/part;assert not p.is_symlink(),str(p)
++   raw=p.read_bytes();assert len(raw)==expected['bytes'] and hashlib.sha256(raw).hexdigest()==expected['sha256'],expected['name']
++   local.append(dict(expected))
+   assert all(not os.path.lexists(ledger/n)for n in ['pending.json','entry-window.json'])
+   pref=plistlib.loads(checked(pre+['/usr/bin/defaults','export',BID,'-'],4).encode())
+   configuration={'configuration':json.loads(pref['AppleNotesSync.configuration.v1']),'direction':pref['AppleNotesSync.direction.v2'],'batchSize':pref['AppleNotesSync.batchSize.v2']}
+   assert configuration==plan['configuration'],'Sync configuration changed'
+-  return {'atUTC':now(),'sessionState':actual,'managedFiles':current,'configuration':configuration,'existingLockReadOnly':True}
++  return {'atUTC':now(),'sessionState':actual,'managedFiles':current,'configuration':configuration,'protectedLocalFiles':local,'existingLockReadOnly':True}
+  finally:os.close(fd)
+ assert hashlib.sha256((E/'UI-PLAN.json').read_bytes()).hexdigest()==admission['planSHA256']
+ assert hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()==admission['runnerSHA256']
+@@ -102,7 +111,7 @@
+ assert before['estimatedFreeRAMBytes']>=admission['osRAMReserveBytes']+admission['peerFutureRAMBytes']+admission['ownMaxRSSBytes']
+ argv=pre+['/usr/bin/open','-n',str(A),'--args','-NotebookLibrary',str(library),'-NotebookDemo','NO','-NotebookDemoExport','NO']
+ start=time.monotonic();deadline=start+270;wallDeadline=start+300;childDeadline=deadline
+-save('LAUNCH-INTENT.json',{'atUTC':now(),'argv':argv,'maximumLaunches':1,'phaseWallBudgetSeconds':300,'appObservationMaxSeconds':270,'normalClosureBudgetSeconds':30,'configuration':configuration,'sourceSHA':'f0b1de974750e5430bdfc747a3568e60aaba4f57','noShortcutRun':True,'noAppIntentCall':True,'noSyncNowResumeWidget':True})
++save('LAUNCH-INTENT.json',{'atUTC':now(),'argv':argv,'maximumLaunches':1,'phaseWallBudgetSeconds':300,'appObservationMaxSeconds':270,'normalClosureBudgetSeconds':30,'configuration':configuration,'sourceSHA':'57f8ff693807700e6dc9f177a845c5f1ebc38a91','noShortcutRun':True,'noAppIntentCall':True,'noSyncNowResumeWidget':True})
+ pid=None;reason=None;observations=[];launch=None;closureError=None
+ try:
+  launch=call(argv,8);save('NORMAL-OPEN-RESULT.json',launch)
+--- original/RUNNER-COLD.py
++++ bound1102/RUNNER-COLD.py
+@@ -3,8 +3,8 @@
+ import datetime,hashlib,json,os,pathlib,plistlib,re,signal,socket,subprocess,time
+ assert socket.gethostname()=='109bcd84-6a7a-475f-9c53-0cf427912d04' and os.getuid()==0
+ B=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/fixtures/mac-qa-edd324e7-2d29-453a-8f02-740d0aff92e7')
+-E=B/'notes-evidence/qa-managed-notes-ui-cold-01'
+-A=pathlib.Path('/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-team-signature-mac2-transfer-02/restored/Notebook.app')
++E=B/'notes-evidence/qa-managed-notes-ui-1102-cold-01'
++A=pathlib.Path('/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/qa-team-signature-mac2-transfer-01/restored/Notebook.app')
+ BID='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0'
+ pre=['/bin/launchctl','asuser','501','/usr/bin/sudo','-n','-u','m1']
+ ledger=pathlib.Path('/Users/m1/Library/Application Support/AppleNotesSync/edd324e7-2d29-453a-8f02-740d0aff92e7')
+@@ -52,13 +52,13 @@
+  return out
+ assert E.is_dir()
+ admission=json.loads((E/'PHASE-ADMISSION.json').read_text())
+-assert admission['phase']=='qa-managed-notes-ui-cold-01' and admission['authorizedByRoot'] is True
++assert admission['phase']=='qa-managed-notes-ui-1102-cold-01' and admission['authorizedByRoot'] is True
+ assert admission['maxSeconds']==300 and admission['ownMaxRSSBytes']==1073741824 and admission['ownMaxNewDiskBytes']==134217728
+ assert 0<=(datetime.datetime.now(datetime.timezone.utc)-datetime.datetime.fromisoformat(admission['atUTC'])).total_seconds()<=120
+ for name in ['LAUNCH-INTENT.json','LAUNCH-PROCESS.json','PHASE-RESULT.json']:assert not (E/name).exists()
+ info=plistlib.loads((A/'Contents/Info.plist').read_bytes())
+-assert info['CFBundleIdentifier']==BID and info['CFBundleVersion']=='2026121001'
+-assert hashlib.sha256((A/'Contents/Resources/Metadata.appintents/extract.actionsdata').read_bytes()).hexdigest()=='a6b3fcd2023a5c2bf67a8cae7315ccfbb92887c8452e073b0f58f5a7c05d4c80'
++assert info['CFBundleIdentifier']==BID and info['CFBundleVersion']=='2026121102'
++assert hashlib.sha256((A/'Contents/Resources/Metadata.appintents/extract.actionsdata').read_bytes()).hexdigest()=='7655f56b31af59f033d4b99aeb11b7aba160753fd028e4169f3883fd70bfad35'
+ assert call(['/usr/bin/codesign','--verify','--deep','--strict',str(A)],12)['exitCode']==0
+ sig=call(['/usr/bin/codesign','-dvv',str(A)])
+ assert sig['exitCode']==0 and 'TeamIdentifier=NA6HPWARQ2' in sig['stderr']
+@@ -66,7 +66,7 @@
+ assert type(pref['AppleNotesSync.configuration.v1']) is bytes
+ configuration=json.loads(pref['AppleNotesSync.configuration.v1'])
+ assert configuration['identifier']=='edd324e7-2d29-453a-8f02-740d0aff92e7' and configuration['automatically'] is False
+-assert pref['AppleNotesSync.direction.v2']=='importOnly'
++assert pref['AppleNotesSync.direction.v2']=='both'
+ assert type(pref['AppleNotesSync.batchSize.v2']) is int and pref['AppleNotesSync.batchSize.v2']==1
+ assert not running()
+ plan=json.loads((E/'UI-PLAN.json').read_text())
+@@ -84,11 +84,20 @@
+    assert not p.is_symlink(),str(p)
+    if p.is_file():current.append({'name':str(p.relative_to(managed/'Apple Notes')),'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
+   assert current==plan['managedFiles'],'Managed content changed'
++  local=[]
++  for expected in plan['protectedLocalFiles']:
++   rel=pathlib.PurePosixPath(expected['name']);assert not rel.is_absolute() and '..' not in rel.parts
++   p=library
++   assert not p.is_symlink()
++   for part in rel.parts:
++    p=p/part;assert not p.is_symlink(),str(p)
++   raw=p.read_bytes();assert len(raw)==expected['bytes'] and hashlib.sha256(raw).hexdigest()==expected['sha256'],expected['name']
++   local.append(dict(expected))
+   assert all(not os.path.lexists(ledger/n)for n in ['pending.json','entry-window.json'])
+   pref=plistlib.loads(checked(pre+['/usr/bin/defaults','export',BID,'-'],4).encode())
+   configuration={'configuration':json.loads(pref['AppleNotesSync.configuration.v1']),'direction':pref['AppleNotesSync.direction.v2'],'batchSize':pref['AppleNotesSync.batchSize.v2']}
+   assert configuration==plan['configuration'],'Sync configuration changed'
+-  return {'atUTC':now(),'sessionState':actual,'managedFiles':current,'configuration':configuration,'existingLockReadOnly':True}
++  return {'atUTC':now(),'sessionState':actual,'managedFiles':current,'configuration':configuration,'protectedLocalFiles':local,'existingLockReadOnly':True}
+  finally:os.close(fd)
+ assert hashlib.sha256((E/'UI-PLAN.json').read_bytes()).hexdigest()==admission['planSHA256']
+ assert hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()==admission['runnerSHA256']
+@@ -102,7 +111,7 @@
+ assert before['estimatedFreeRAMBytes']>=admission['osRAMReserveBytes']+admission['peerFutureRAMBytes']+admission['ownMaxRSSBytes']
+ argv=pre+['/usr/bin/open','-n',str(A),'--args','-NotebookLibrary',str(library),'-NotebookDemo','NO','-NotebookDemoExport','NO']
+ start=time.monotonic();deadline=start+270;wallDeadline=start+300;childDeadline=deadline
+-save('LAUNCH-INTENT.json',{'atUTC':now(),'argv':argv,'maximumLaunches':1,'phaseWallBudgetSeconds':300,'appObservationMaxSeconds':270,'normalClosureBudgetSeconds':30,'configuration':configuration,'sourceSHA':'f0b1de974750e5430bdfc747a3568e60aaba4f57','noShortcutRun':True,'noAppIntentCall':True,'noSyncNowResumeWidget':True})
++save('LAUNCH-INTENT.json',{'atUTC':now(),'argv':argv,'maximumLaunches':1,'phaseWallBudgetSeconds':300,'appObservationMaxSeconds':270,'normalClosureBudgetSeconds':30,'configuration':configuration,'sourceSHA':'57f8ff693807700e6dc9f177a845c5f1ebc38a91','noShortcutRun':True,'noAppIntentCall':True,'noSyncNowResumeWidget':True})
+ pid=None;reason=None;observations=[];launch=None;closureError=None
+ try:
+  launch=call(argv,8);save('NORMAL-OPEN-RESULT.json',launch)
+--- original/OBSERVE-OWN-UI.py
++++ bound1102/OBSERVE-OWN-UI.py
+@@ -1,7 +1,7 @@
+ # Existing trusted NativeAX/CG observation recipe, bound to one normal QA UI phase.
+ import pathlib,json,hashlib,datetime,time,os,subprocess,signal
+ E=pathlib.Path(UI_EVIDENCE)
+-assert E.name in ('qa-managed-notes-ui-warm-01','qa-managed-notes-ui-cold-01')
++assert E.name in ('qa-managed-notes-ui-1102-warm-01','qa-managed-notes-ui-1102-cold-01')
+ P=json.loads((E/'UI-PLAN.json').read_text());R=json.loads((E/'LAUNCH-PROCESS.json').read_text())
+ ad=json.loads((E/'PHASE-ADMISSION.json').read_text())
+ assert ad['phase']==E.name and ad['exclusiveNativeGUI'] is True and ad['rootConversation']=='conv-3ffe18bd91cf4ed6903e9176b701739a'
+--- original/UI-INPUT.py
++++ bound1102/UI-INPUT.py
+@@ -2,7 +2,7 @@
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+ observer=E/'OBSERVE-OWN-UI.py'
+-assert hashlib.sha256(observer.read_bytes()).hexdigest()=='18a64619265da5cd64e2c8246a0342cd74ddfc34844a7fe8d05a3e0d196194b0'
++assert hashlib.sha256(observer.read_bytes()).hexdigest()=='8800c77bdef8935790a4e0706e3f0ab02d23fe2fac764ef093beed78d6742ab3'
+ # Only definitions plus fresh app/CG/trust checks; no observation capture or other action.
+ exec(observer.read_text().split('out=[];observed=[]')[0],globals(),globals())
+ req=UI_REQUEST
+--- original/UI-CALL.py
++++ bound1102/UI-CALL.py
+@@ -1,11 +1,11 @@
+ # Finite trusted in-process call wrapper; records custody even if observation/input refuses.
+ import pathlib,json,hashlib,datetime,os
+ E=pathlib.Path(UI_EVIDENCE)
+-assert E.name in ('qa-managed-notes-ui-warm-01','qa-managed-notes-ui-cold-01')
++assert E.name in ('qa-managed-notes-ui-1102-warm-01','qa-managed-notes-ui-1102-cold-01')
+ mode=UI_MODE;assert mode in ('observe','input')
+ name='OBSERVE-OWN-UI.py' if mode=='observe'else'UI-INPUT.py'
+ source=E/name
+-expected={'OBSERVE-OWN-UI.py':'18a64619265da5cd64e2c8246a0342cd74ddfc34844a7fe8d05a3e0d196194b0','UI-INPUT.py':'68413d41e3ec17c7f6df324256425dd3648bb01887c4b04e733253357cd424e2'}
++expected={'OBSERVE-OWN-UI.py':'8800c77bdef8935790a4e0706e3f0ab02d23fe2fac764ef093beed78d6742ab3','UI-INPUT.py':'4b9e7db1792fe3aea0f239b72712dfee111870fb845b10d118da8e8780f5119c'}
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expected[name]
+ seq=len(list(E.glob('UI-CALL-*-ENTRY.json')))+1;assert seq<=48
+ def mark(suffix,v):

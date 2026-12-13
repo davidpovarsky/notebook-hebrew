@@ -1,0 +1,22 @@
+{
+  "preHandoffRefinementOnly": true,
+  "oldUnreviewedSHA256": "cf5d3358a12375056f8ead3cf3b260e498629c09efa398b2ea6fcebc12058dea",
+  "reviewCandidateSHA256": "5f5758d92a44a050feded95abef9df6f72f8efa8c32bdcb225c9db91758cd3a7",
+  "changes": [
+    {
+      "old": "and not a['Value'].get('attachmentsByRange') and",
+      "new": "and a['Value'].get('attachmentsByRange',{})=={} and"
+    },
+    {
+      "old": "if k=='attachmentsByRange' and present=={}:",
+      "new": "if k=='attachmentsByRange' and k in a and k not in n and present=={}:"
+    },
+    {
+      "old": "refs=outputrefs(actions);assert refs==outputrefs(expected)",
+      "new": "from collections import Counter\n  refs=outputrefs(actions);assert Counter(refs)==Counter(outputrefs(expected))"
+    }
+  ],
+  "reason": "Require genuinely empty attachment dictionaries and only observed omission direction; compare reference multiset because dictionary iteration order is not semantics while the recursive same-path comparator still checks every actual OutputUUID exactly. Array/action order unchanged.",
+  "noNativeOrTests": true,
+  "initialGeneratorRefusedBeforeAnyFiles": "Indentation binding mismatch; no operator/native phase was written or run by that failed call"
+}

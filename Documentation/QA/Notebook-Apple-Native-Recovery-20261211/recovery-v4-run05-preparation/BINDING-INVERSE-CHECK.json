@@ -1,0 +1,104 @@
+{
+  "atUTC": "2026-12-11T10:34:43.721462+00:00",
+  "inverse": {
+    "runner": true,
+    "driver": true
+  },
+  "changes": {
+    "runner": [
+      [
+        "qa-session6d04-recovery-control-run-04",
+        "qa-session6d04-recovery-control-run-05"
+      ],
+      [
+        "qa-session6d04-recovery-control-03-preparation",
+        "qa-session6d04-recovery-control-04-preparation"
+      ],
+      [
+        "qa-session6d04-recovery-control-v3-import01",
+        "qa-session6d04-recovery-control-v4-import01"
+      ],
+      [
+        "qa-manual175-recoveredbatch-04",
+        "qa-manual175-nextbatch-02"
+      ],
+      [
+        "recover-session6D04-v3",
+        "recover-session6D04-v4"
+      ],
+      [
+        "a8d953ccf97dc3bbab98b110e0e6b8a7d7f25a150ff234184aaeb41ddd038093",
+        "9703f3d8b1e3dcfd7c24d5492fda51af7c5555ea0791fe019a890045b8a20e9a"
+      ],
+      [
+        "cf65748f3313d9486a39919101f592d6b98b96b436fe3b8f4ae39c3b853b5d1e",
+        "85fc0e1f90185eab7b790df42ba8420245048d204358b3867d9973960086f7d0"
+      ],
+      [
+        "d258b90109c8cab54a4d4d31ba8627cf1705f0fcece5675e7ccaa59178b82b9f",
+        "f0b7c6bb11e94783e7ef1240330a037c93babdb1dd14b6bf0900cd2706392471"
+      ],
+      [
+        "2648828b7519006a3f79d1ae323be035bec5a77ca71718bf3fac3230c64966bf",
+        "c7d690350ec810d12187ca7aa9ac4dd3fd2d8dc47280a4b9738596f23a619f1a"
+      ],
+      [
+        "144361eb227ad816294b4bfcb7307a79f9c6715bde64aba8425d276d49c22edb",
+        "714925e17c43ebbda0867898378c1ddd6c72e385196bcd396a04bdc4a1919698"
+      ],
+      [
+        "e92725a2df5025d4077bb9bcbb97f9a2b58ab21f6b524e08bfbbc40aa33584ac",
+        "2a7d8846d5789ca97febfce2a08d2a49b23249e8b2db2d32de4fc41fcf3d2406"
+      ],
+      [
+        "session['leaseEpoch'] == 5",
+        "session['leaseEpoch'] == 9"
+      ],
+      [
+        "769DF9BE-507B-4580-A114-3E7D4CE7F457",
+        "8D7F6EF1-0DFC-44FD-ABA3-F3330F44AD43"
+      ],
+      [
+        "'leaseEpoch':5,",
+        "'leaseEpoch':9,"
+      ],
+      [
+        "before_config==json.loads((ORIGINAL04/'POST-PARTIAL-CONFIGURATION.json').read_text())",
+        "before_config==json.loads((CURRENT_PARTIAL/'LOCKED-DURABLE-RECONCILIATION.json').read_text())['configuration']"
+      ],
+      [
+        "Original SDK fences exact existing session epoch5 to6, retires claim769DF9BE, preserves batch3/manifest/data/destination; no import/ACK",
+        "Original SDK fences exact existing session epoch9 to10, retires claim8D7F6EF1, preserves batch6/manifest/two committed receipts/state/all five stored files/configuration; no new import or ACK"
+      ],
+      [
+        "same session/manifest/receipts, epoch2, no claim, waitingNext; no import/ACK expected.",
+        "same session/manifest/two receipts/state/five files/configuration, epoch10, batch6, no claim, waitingNext; no new import/ACK expected."
+      ],
+      [
+        "        assert session['committed'] == [] and session['receipts'] == {}\n        with os.scandir(LEDGER) as entries: assert sorted(x.name for x in entries) == ['session-v2.json','sync.lock']\n        with os.scandir(MANAGED) as entries: assert sorted(x.name for x in entries) == ['Apple Notes']\n        with os.scandir(MANAGED/'Apple Notes') as entries: assert list(entries) == []\n",
+        "        prior = json.loads((CURRENT_PARTIAL/'POST-BATCH-session-v2.json').read_text())\n        prior_read = json.loads((CURRENT_PARTIAL/'LOCKED-DURABLE-RECONCILIATION.json').read_text())['reads'][-1]\n        assert session == prior and session['batchNumber'] == 6 and session['status'] == 'exporting'\n        assert len(session['committed']) == len(set(session['committed'])) == len(session['receipts']) == 2\n        assert session['lastReceiptID'] == '5F0CDA06-19AE-4DCD-982E-28183647877F'\n        assert digest(LEDGER/'state.json') == '52d04e9631ea4263df4f0a3c0649c85bab4cf8c69dd32c6da0bcce7edbbcdc0f'\n        assert json.loads((LEDGER/'state.json').read_text())['outbox'] == []\n        with os.scandir(LEDGER) as entries: assert sorted(x.name for x in entries) == ['session-v2.json','state.json','sync.lock']\n        with os.scandir(MANAGED) as entries: assert sorted(x.name for x in entries) == ['Apple Notes']\n        inventory = []\n        for path in sorted((MANAGED/'Apple Notes').rglob('*')):\n            assert not path.is_symlink()\n            if path.is_file():\n                assert path.stat().st_size <= DISK_CAP\n                inventory.append({'name':str(path.relative_to(MANAGED/'Apple Notes')),'bytes':path.stat().st_size,'sha256':digest(path)})\n        assert len(inventory) == 5 and sorted(inventory,key=lambda x:x['name']) == sorted(prior_read['destinationInventory'],key=lambda x:x['name'])\n"
+      ],
+      [
+        "'managedDestinationEmpty':True,'noCreateOrProductWriteByPreflight':True",
+        "'priorTwoReceiptsAndFiveFilesPreserved':True,'session':session,'preservedFiles':inventory,'stateSHA256':digest(LEDGER/'state.json'),'noCreateOrProductWriteByPreflight':True"
+      ]
+    ],
+    "driver": [
+      [
+        "qa-session6d04-recovery-control-run-04",
+        "qa-session6d04-recovery-control-run-05"
+      ],
+      [
+        "qa-session6d04-recovery-control-v3-import01",
+        "qa-session6d04-recovery-control-v4-import01"
+      ],
+      [
+        "recover-session6D04-v3",
+        "recover-session6D04-v4"
+      ]
+    ]
+  },
+  "noOriginalDeadlineResourceSDKRouteAltered": true,
+  "currentConfigAndCommittedStateBoundRatherThanPriorEmptyState": true,
+  "nativeActions": 0
+}

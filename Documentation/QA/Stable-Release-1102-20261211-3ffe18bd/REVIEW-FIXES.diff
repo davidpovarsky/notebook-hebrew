@@ -1,0 +1,102 @@
+--- 7f36/source_stage_1102.py
++++ reviewed/source_stage_1102.py
+@@ -29,9 +29,10 @@
+ env=dict(os.environ,PYTHONDONTWRITEBYTECODE="1",GIT_OPTIONAL_LOCKS="0",GIT_TERMINAL_PROMPT="0")
+ def run(argv,cap=15):
+  global child
++ allowance=bounded_timeout(active_end,cap)
+  child=subprocess.Popen(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env,start_new_session=True)
+  groups.append({"pid":child.pid,"pgid":child.pid,"argv":argv})
+- try:a,b=child.communicate(timeout=bounded_timeout(active_end,cap))
++ try:a,b=child.communicate(timeout=bounded_timeout(active_end,allowance))
+  except BaseException:
+   terminate_owned(child,child.pid,hard_end);raise
+  steps.append({"argv":argv,"exit":child.returncode,"stdout":a[-1500:],"stderr":b[-1000:]})
+@@ -54,6 +55,7 @@
+ assert old_git_bytes+2*plan["bundleBytes"]+23068672+cache_bytes+8388608 <= plan["newDiskForecastBytes"]
+ for pin in plan["pins"]:
+  assert run(["/usr/bin/git","-C",str(cache_donor/"checkouts"/pin["directory"]),"rev-parse","HEAD"])==pin["revision"]
++ assert not run(["/usr/bin/git","-C",str(cache_donor/"checkouts"/pin["directory"]),"status","--porcelain","--untracked-files=all"]), "Pinned checkout is dirty"
+ before=shutil.disk_usage(base).free
+ assert before>=plan["newDiskForecastBytes"]+4294967296+admission["peerAdditionalBudgetBytes"]
+ ev.mkdir(parents=True)
+@@ -117,6 +119,7 @@
+  assert cache_inventory(cache_donor)==cache_before
+  for pin in plan["pins"]:
+   assert run(["/usr/bin/git","-C",str(cache_target/"checkouts"/pin["directory"]),"rev-parse","HEAD"])==pin["revision"]
++  assert not run(["/usr/bin/git","-C",str(cache_target/"checkouts"/pin["directory"]),"status","--porcelain","--untracked-files=all"]), "Pinned checkout is dirty"
+  for rel in cache_before:
+   a=cache_donor/rel;b=cache_target/rel
+   if a.is_file() and not a.is_symlink():assert (a.stat().st_dev,a.stat().st_ino)!=(b.stat().st_dev,b.stat().st_ino)
+--- 7f36/asc_get_1102.py
++++ reviewed/asc_get_1102.py
+@@ -29,10 +29,11 @@
+ r={"sourceSHA":plan["sourceSHA"],"controllerPID":os.getpid(),"controllerPGID":os.getpgrp(),"outcome":"FAILED","readOnlyGET":True,"validated":False,"uploaded":False,"noEnvironmentValuesRecorded":True}
+ try:
+  with (ev/"stdout.json").open("wb") as out,(ev/"stderr.log").open("wb") as err:
++  allowance=bounded_timeout(end,90)
+   proc=subprocess.Popen(plan["command"],cwd=src,stdout=out,stderr=err,start_new_session=True)
+   r.update(commandPID=proc.pid,commandPGID=proc.pid)
+   (ev/"ENTRY.json").write_text(json.dumps(r,indent=2)+"\n")
+-  proc.wait(timeout=bounded_timeout(end,90))
++  proc.wait(timeout=bounded_timeout(end,allowance))
+  assert proc.returncode==0,{"exit":proc.returncode}
+  observation=json.loads((ev/"stdout.json").read_bytes())
+  assert observation["sourceSHA"]==plan["sourceSHA"] and observation["appId"]=="6840483652"
+--- 7f36/mac_qa_build_1102.py
++++ reviewed/mac_qa_build_1102.py
+@@ -18,6 +18,15 @@
+   p=src/f["path"]
+   if not p.is_file() or p.stat().st_size!=f["bytes"] or sha(p)!=f["sha256"] or stat.S_IMODE(p.stat().st_mode)!=(int(f["mode"],8)&0o777):bad.append(f["path"])
+  return bad
++def verify_pins():
++ checked=[]
++ for pin in plan["pins"]:
++  checkout=Path(plan["cachePlan"]["sources"])/"checkouts"/pin["directory"]
++  head=subprocess.check_output(["/usr/bin/git","-C",str(checkout),"rev-parse","HEAD"],text=True,env=env,timeout=bounded_timeout(operation_deadline,5)).strip()
++  clean=subprocess.check_output(["/usr/bin/git","-C",str(checkout),"status","--porcelain","--untracked-files=all"],text=True,env=env,timeout=bounded_timeout(operation_deadline,5)).strip()
++  assert head==pin["revision"] and not clean, "Pinned package checkout is not exact and clean: "+pin["directory"]
++  checked.append({"directory":pin["directory"],"revision":head,"trackedAndUntrackedClean":True})
++ return checked
+ monitoring_gaps=[]
+ def rows(group):
+  if group is None:return []
+@@ -96,6 +105,7 @@
+  operation_deadline=min(operation_deadline,time.monotonic()+remaining-60)
+  lock=(root/"notebookkit.operation.lock").open("a+");fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+  package_lock=Path(plan["packageWriterLock"]).open("a+");fcntl.flock(package_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++ result["dependencyPinsBefore"]=verify_pins()
+  gui=subprocess.check_output(["/bin/launchctl","managername"],text=True,timeout=5).strip();assert gui=="Aqua",gui
+  toolchain_file=Path("/Applications/Xcode.app/Contents/version.plist")
+  assert sha(toolchain_file)==plan["exactToolchainVersionPlistSHA256"],"Toolchain version file changed"
+@@ -116,6 +126,7 @@
+  write("PREFLIGHT.json",result)
+  samples=[];peak=0;attributed_peak=0;stop_reason=None;critical_since=None;started=now();log=ev/"build.log"
+  with log.open("wb") as out:
++  bounded_timeout(operation_deadline,1)
+   proc=subprocess.Popen(plan["command"],cwd=src,env=env,stdout=out,stderr=subprocess.STDOUT,start_new_session=True)
+   phase_group=proc.pid
+   write("BUILD-RUN.json",{"startedAt":started,"pid":proc.pid,"pgid":proc.pid,"command":plan["command"]})
+@@ -151,6 +162,7 @@
+  result["build"]={k:v for k,v in phase.items() if k!="samples"}
+  assert rc==0 and stop_reason is None,"Full app build command failed"
+  assert not verify(),"Frozen source changed during build"
++ result["dependencyPinsAfter"]=verify_pins()
+  products=Path(plan["cachePlan"]["derived"])/"Build/Products"
+  app=products/"Debug/Notebook.app"
+  assert app.is_dir(),"Actual macOS QA app product missing"
+--- 7f36/READY.md
++++ reviewed/READY.md
+@@ -63,6 +63,12 @@
+ 
+ ## Original full-app Mac producer
+ 
++**Original evidence-directory prerequisite:** after the fresh build grant and before its launcher call, require that this entire new directory is lexically absent, then create that one owned directory as uid501:
++ /Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd/evidence/app-macos-qa-build-01
++Do not reuse an existing or partial namespace. This is the original c3d2 staging step; its plan used to live in this directory, while the new control packet lives separately. Source-stage and GET create their own evidence directories.
++
++Peer-review corrections check remaining active time immediately before each source-stage/GET child and the Mac build spawn, with unchanged limits. Donor/copied caches require exact pin HEADs and clean tracked/untracked status; the Mac producer repeats that before and after compilation. Dirty content causes refusal, never reset/clean/resolve.
++
+ MAC-PRODUCER-REBIND.diff records the changes from c3d2: chosen SHA/path/version/manifest, actual stage/ASC/cache bindings, genuine Git/current host/RAM checks, honest terminal status and finite waits using the unchanged source-neutral observer helpers. Original jobs1,1500-second producer,3.3125GiB disk,1.5GiB sampled RSS, original five-product signatures/resources and metadata checks remain.
+ 
+ The helper's historicalf0 constant remains byte-identical and unused for this source identity. Each actual entry binds57f8 explicitly. This build invokes no app launch, defaults setup, Shortcut/AppIntent, signing experiment, export or publication.

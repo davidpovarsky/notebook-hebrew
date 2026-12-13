@@ -68,4 +68,76 @@ final class NotesRichArchiveTableTests: XCTestCase {
         XCTAssertEqual(result.resources.first { $0.mime == "application/x-webarchive" }?.data, input)
         XCTAssertEqual(try NotesRichArchive.convert(input).markdown, result.markdown)
     }
+    func testRowStylesReachCellsWithOverridesAndRetainedAssets() throws {
+        let attachment = Data([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10, 4, 5, 6])
+        let input = try archive("""
+        <table><tr dir="rtl" style="font-weight:bold">
+        <td><p>English שלום</p><p><img src="file:///row.png" alt="row image"></p><p>tail</p></td>
+        <td dir="ltr" style="font-weight:normal"><p>Override שלום</p></td>
+        </tr></table>
+        """, resources: [[
+            "WebResourceURL": "file:///row.png",
+            "WebResourceMIMEType": "image/png",
+            "WebResourceData": attachment
+        ]])
+        let result = try NotesRichArchive.convert(input)
+        let image = try XCTUnwrap(result.resources.first { $0.mime == "image/png" })
+        var inherited = RichMarkdownStyle(); inherited.direction = "rtl"; inherited.bold = true
+        var overridden = RichMarkdownStyle(); overridden.direction = "ltr"; overridden.bold = false
+        XCTAssertTrue(result.markdown.contains(inherited.wrap("English שלום")))
+        XCTAssertTrue(result.markdown.contains(inherited.wrap("tail")))
+        XCTAssertTrue(result.markdown.contains(overridden.wrap("Override שלום")))
+        let plain = RichMarkdownStyle.plainMarkup(result.markdown)
+        XCTAssertTrue(plain.contains("English שלום\u{2028}![row image](\(image.path))\u{2028}tail"))
+        XCTAssertTrue(plain.contains("Override שלום"))
+        XCTAssertEqual(image.data, attachment)
+        XCTAssertEqual(result.resources.first { $0.mime == "application/x-webarchive" }?.data, input)
+        XCTAssertFalse(result.limitations.contains("missingEmbeddedResource"))
+
+        // The existing limited nested-table projection uses the other cell branch.
+        // Its limitation remains explicit; inherited row traits must still reach its text.
+        let nestedInput = try archive("""
+        <table><tr dir="rtl" style="font-weight:bold">
+        <td><table><tr><td>nested שלום</td></tr></table></td><td>neighbour</td>
+        </tr></table>
+        """)
+        let nested = try NotesRichArchive.convert(nestedInput)
+        XCTAssertTrue(nested.markdown.contains(inherited.wrap("nested שלום")))
+        XCTAssertTrue(nested.limitations.contains("nestedTable"))
+        XCTAssertEqual(nested.resources.first { $0.mime == "application/x-webarchive" }?.data, nestedInput)
+    }
+
+
+    func testUnusedAndDefaultLayoutRulesDoNotProduceLimitations() throws {
+        let result = try NotesRichArchive.convertHTML("""
+        <style>
+        p.unused {min-height:24px}
+        td.unused {border:1px solid red;padding:5px;vertical-align:top}
+        table.unused {border-collapse:collapse}
+        </style>
+        <p style="min-height:0px">text</p>
+        <table style="border-collapse:separate"><tr>
+        <td style="border:none;border-style:none;border-width:0px;padding:0px;vertical-align:baseline">one</td>
+        <td style="border-style:solid;border-width:0px;padding:0px">two</td>
+        </tr></table>
+        """)
+        XCTAssertTrue(result.limitations.isEmpty)
+        XCTAssertTrue(RichMarkdownStyle.plainMarkup(result.markdown).contains("| one | two |"))
+    }
+
+    func testTableLayoutDiagnosticsUseMatchedLonghandsAndKeepEveryCell() throws {
+        let result = try NotesRichArchive.convertHTML("""
+        <table><tr>
+        <td style="border-left-style:solid;border-left-width:1pt;padding-right:2px;vertical-align:bottom">first</td>
+        <td style="padding:0px;border-style:none">second</td>
+        </tr></table>
+        """)
+        XCTAssertEqual(result.limitations, [
+            "unrepresentedTableBorder", "unrepresentedTablePadding", "unrepresentedTableVerticalAlignment"
+        ])
+        let plain = RichMarkdownStyle.plainMarkup(result.markdown)
+        XCTAssertTrue(plain.contains("| first | second |"))
+        XCTAssertFalse(result.limitations.contains("unrepresentedTableBorderCollapse"))
+    }
+
 }

@@ -1,0 +1,137 @@
+{
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "hostRole": "Mac2",
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "manifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+  "runnerPID": 34483,
+  "owner": "/root/native_quality",
+  "startedAt": "2026-12-11T20:40:51.086110+00:00",
+  "outcome": "NOT_RUN",
+  "scope": "Actual original Notebook app and four extensions for macOS arm64, isolated QA bundle; not runtime UI or distribution signing",
+  "command": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+    "--project",
+    "Notebook",
+    "--profile",
+    "macos-stable-qa-2026121102-57f8ff69",
+    "--dependency-file",
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "--need-gib",
+    "3.3125",
+    "--margin-gib",
+    "4",
+    "--",
+    "-project",
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source/Notebook.xcodeproj",
+    "-scheme",
+    "Notebook",
+    "-configuration",
+    "Debug",
+    "-destination",
+    "platform=macOS",
+    "-onlyUsePackageVersionsFromResolvedFile",
+    "-skipPackageUpdates",
+    "-jobs",
+    "1",
+    "-resultBundlePath",
+    "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/app-macos-qa-build-01/result.xcresult",
+    "-showBuildTimingSummary",
+    "NOTEBOOK_BUNDLE_IDENTIFIER=com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+    "build"
+  ],
+  "dependencyPinsBefore": [
+    {
+      "directory": "beautiful-mermaid-swift",
+      "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "trackedAndUntrackedClean": true
+    },
+    {
+      "directory": "elk-swift",
+      "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "trackedAndUntrackedClean": true
+    },
+    {
+      "directory": "iTorahShortcutsKit",
+      "revision": "927141c25475f99a0f2a5e1b4e2318005bc99fa1",
+      "trackedAndUntrackedClean": true
+    },
+    {
+      "directory": "SwiftMath",
+      "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "trackedAndUntrackedClean": true
+    },
+    {
+      "directory": "SwiftSoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "trackedAndUntrackedClean": true
+    }
+  ],
+  "memoryAdmission": {
+    "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 60%\n",
+    "sysctl": "vm.swapusage: total = 2048.00M  used = 1220.19M  free = 827.81M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n",
+    "at": "2026-12-11T20:40:51.632622+00:00",
+    "available": true,
+    "freePercent": 60,
+    "pressure": 1,
+    "swapUsedMiB": 1220.19,
+    "memoryCapacityIsRoundedEstimate": true
+  },
+  "bootstrap": "Aqua",
+  "toolchain": "Xcode 27.0\nBuild version 27A266a",
+  "admission": {
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "owner": "/root/native_quality",
+    "rootAllocationConfirmed": true,
+    "rootAdmissionReference": "root conditional ONE originalMacQA grant startBy2026-12-11T20:45Z; AA authenticatedNO-FIT msg-62cd72afafe24d81bbb2bbc69f4fa0af",
+    "planSHA256": "c4c173a2dfb2a597f38b0cdfda88e294af34524f561c5d1768cfc84a79a2fa14",
+    "at": "2026-12-11T20:40:50.769878+00:00",
+    "absoluteDeadlineUTC": "2026-12-11T21:06:50.769878+00:00",
+    "startByUTC": "2026-12-11T20:45:00+00:00",
+    "peerAdditionalBudgetBytes": 2684354560,
+    "peerAdditionalRAMBytes": 1073741824,
+    "peerBreakdown": {
+      "ordinaryNewBytes": 536870912,
+      "ordinaryRAMBytes": 536870912,
+      "extraOSDiskBytesAboveOriginal4GiB": 2147483648,
+      "extraOSRAMBytesAboveOriginal2GiB": 536870912,
+      "AAFutureBytes": 0,
+      "AARAMBytes": 0,
+      "AANoFitMessage": "msg-62cd72afafe24d81bbb2bbc69f4fa0af",
+      "AANoFitReceiptSHA256": "5b26db83f304615439a23bcf0777bc63d3fbb7e4c7aa69a6253fb54b5be6f365",
+      "AARetirementFULLSHA256": "becffaef4f72ca7c60fa212d92946cc32b2def89104d0bd8d627ab5715eea879"
+    },
+    "sourceCompletionSHA256": "293ed7d2eb3d64f54c95c1f74d30a184702418044c071f4aaf9dfb747a687b62",
+    "sourceCompletionFULLSHA256": "5b4df12d19014ce0ce04d86645ad709e955bfec13584ece2bebadcbc8b62664c",
+    "controlStageSHA256": "f055b77210621f34c2991834bc9086cd87ca4833893d0e95e2168e3766126aa4",
+    "controlStageFULLSHA256": "8a712504c5fb020543a9fbd20f221fc402eafd69a4343f0c1c59197aa15a5602",
+    "buildOnly": true,
+    "noAutomaticSuccessor": true,
+    "initialFreshResources": {
+      "freeBytes": 10909483008,
+      "requiredDiskBytes": 10536091648,
+      "memoryFreePercent": 60,
+      "availableRAMBytes": 10307921510,
+      "requiredRAMBytes": 4831838208,
+      "pressure": 1,
+      "census": {
+        "xcodebuild": [],
+        "swift-frontend": [],
+        "clang": [],
+        "swiftc": [],
+        "xctest": []
+      }
+    }
+  },
+  "freeBytesBefore": 10909356032,
+  "estimatedIncrementalBytes": 3556769792,
+  "operatingMarginBytes": 4294967296,
+  "requiredAdmissionBytes": 10536091648,
+  "estimateIsEnforcedAllocation": false,
+  "rssScope": "Observed own PG plus runner and compiler requests carrying unique source or cache411 paths; deduplicated by PID; unidentifiable shared service memory is excluded",
+  "monitoredOwnedRSSLimitBytes": 1610612736,
+  "rssLimitIsOSAllocationGuarantee": false,
+  "runtimeEmergencyDiskFloorBytes": 805306368
+}

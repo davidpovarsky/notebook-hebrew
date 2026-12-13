@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_2233132bd52e",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1797018603.748353,
+    "started_at": "2026-12-11T19:50:03.780364+00:00",
+    "finished_at": "2026-12-11T19:50:12.811005+00:00",
+    "duration_s": 9.03,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 120,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"phase\": \"ACTUAL_ROOT_ADMISSION_CREATED\", \"at\": \"2026-12-11T19:50:03.877579+00:00\", \"controllerPID\": 1419450, \"controllerPGID\": 1419449, \"admissionPath\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac2-source-transit-02/ADMISSION.actual.json\", \"admissionSHA256\": \"7bc3b0547f19e1254c43c0f00d9d2584be918ed8f35ece93769d1deabd6de28c\", \"absoluteDeadlineUTC\": \"2026-12-11T19:52:03.877579+00:00\", \"rootStartByUTC\": \"2026-12-11T19:56:00+00:00\", \"gitHead\": \"489f812ad1ce01d27b0905d2400607a3b73f6960\"}\n{\"sshPID\": 1419464, \"sshPGID\": 1419464, \"role\": \"import\", \"at\": \"2026-12-11T19:50:03.954866+00:00\"}\n{\"sshPID\": 1419466, \"sshPGID\": 1419466, \"role\": \"export\", \"at\": \"2026-12-11T19:50:06.081948+00:00\"}\n{\"outcome\": \"FAILED\", \"physical\": \"HANDOFF_REQUIRED\", \"transportResultSHA256\": \"d9c5f392608f9231a3f937bc823a35cbdabdf6055f70e9acdfc21c7aa0f6b948\", \"physicalSHA256\": \"da028a144b5e8853ccafec1901e1197e4ec9510235efcb9d17223c4671f5b9d4\", \"evidence\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac2-source-transit-02/gcp-run\"}"
+  }
+}

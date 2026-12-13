@@ -1,0 +1,61 @@
+--- original175-e02ab295
++++ materialized177
+@@ -2939,6 +2939,38 @@
+       }
+     },
+     {
++      "WFWorkflowActionIdentifier": "is.workflow.actions.base64encode",
++      "WFWorkflowActionParameters": {
++        "UUID": "7FB1DC84-C10B-5580-83DC-5DC14A80B71E",
++        "WFBase64LineBreakMode": "None",
++        "WFEncodeMode": "Encode",
++        "WFInput": {
++          "Value": {
++            "OutputName": "Export whole note archive",
++            "OutputUUID": "9A0E5762-597E-5C80-A032-D7E490A1FC6B",
++            "Type": "ActionOutput"
++          },
++          "WFSerializationType": "WFTextTokenAttachment"
++        },
++        "input": "Encode"
++      }
++    },
++    {
++      "WFWorkflowActionIdentifier": "is.workflow.actions.base64encode",
++      "WFWorkflowActionParameters": {
++        "UUID": "45ACCA91-2F99-5946-BD03-C6B498469AE9",
++        "WFEncodeMode": "Decode",
++        "WFInput": {
++          "Value": {
++            "OutputName": "Encoded original rich archive",
++            "OutputUUID": "7FB1DC84-C10B-5580-83DC-5DC14A80B71E",
++            "Type": "ActionOutput"
++          },
++          "WFSerializationType": "WFTextTokenAttachment"
++        }
++      }
++    },
++    {
+       "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+       "WFWorkflowActionParameters": {
+         "UUID": "34031291-34FB-557C-A595-40B213E0B49F",
+@@ -2963,8 +2995,8 @@
+         "UUID": "125EB4B2-106F-552B-8B05-7A269EE1604A",
+         "WFInput": {
+           "Value": {
+-            "OutputName": "Export whole note archive",
+-            "OutputUUID": "9A0E5762-597E-5C80-A032-D7E490A1FC6B",
++            "OutputName": "Materialized original rich archive",
++            "OutputUUID": "45ACCA91-2F99-5946-BD03-C6B498469AE9",
+             "Type": "ActionOutput"
+           },
+           "WFSerializationType": "WFTextTokenAttachment"
+@@ -3190,7 +3222,7 @@
+   "WFWorkflowInputContentItemClasses": [],
+   "WFWorkflowMinimumClientVersion": 1113,
+   "WFWorkflowMinimumClientVersionString": "1113",
+-  "WFWorkflowName": "Notebook QA edd324e7 scoped manual v2",
++  "WFWorkflowName": "Notebook-QA-edd324e7-scoped-materialized-v3",
+   "WFWorkflowOutputContentItemClasses": [
+     "WFStringContentItem"
+   ],

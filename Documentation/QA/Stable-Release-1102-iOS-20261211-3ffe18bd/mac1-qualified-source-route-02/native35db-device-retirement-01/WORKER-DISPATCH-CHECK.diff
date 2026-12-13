@@ -1,0 +1,11 @@
+--- before/retire_exact_completed_device.py
++++ after/retire_exact_completed_device.py
+@@ -45,6 +45,8 @@
+  remaining=deadline-time.monotonic()-15
+  if remaining<=0:raise RuntimeError("No original operation time remains")
+  storage(4*1024**2)
++ remaining=deadline-time.monotonic()-15
++ if remaining<=0:raise RuntimeError("No original operation time remains")
+  p=subprocess.Popen(argv,stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True)
+  row={"label":label,"argv":argv,"pid":p.pid,"pgid":p.pid,"at":now()};commands.append(row)
+  try:

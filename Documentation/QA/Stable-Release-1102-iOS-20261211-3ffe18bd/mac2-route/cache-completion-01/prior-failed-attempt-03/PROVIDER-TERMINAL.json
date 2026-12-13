@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_3699cbb95537",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1797019361.1022022,
+    "started_at": "2026-12-11T20:02:41.133858+00:00",
+    "finished_at": "2026-12-11T20:04:25.478326+00:00",
+    "duration_s": 104.34,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 120,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"phase\": \"GCP_RELAY_ENTRY\", \"at\": \"2026-12-11T20:02:41.233043+00:00\", \"pid\": 1423722, \"pgid\": 1423721, \"planSHA256\": \"23e3c6da71765075a7a8da0c10df5d579a1d6af9fbb676c6399b84fed75bfa2f\", \"admissionSHA256\": \"ed10392f2ab902c1743ce251fe8b3f48abebd523c8bfd462acd9d79eeb5aafa0\", \"absoluteDeadlineUTC\": \"2026-12-11T20:04:41.233043+00:00\", \"evidence\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac2-source-transit-03\", \"oneAuthorizedAttempt\": 3}\n{\"sshPID\": 1423736, \"sshPGID\": 1423736, \"role\": \"import\", \"at\": \"2026-12-11T20:02:41.314027+00:00\"}\n{\"sshPID\": 1423738, \"sshPGID\": 1423738, \"role\": \"export\", \"at\": \"2026-12-11T20:02:43.313175+00:00\"}\n{\"outcome\": \"FAILED\", \"physical\": \"HANDOFF_REQUIRED\", \"transportResultSHA256\": \"f5c10e7ea182dc863da5a513468ddddff1d4f74d2ab8ffd1d8e536f1054805de\", \"physicalSHA256\": \"bc4879676264c9f14021128d2042d20f1d7d9101022bdef01ca38e21c33bee12\", \"evidence\": \"/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac2-source-transit-03/gcp-run\"}"
+  }
+}

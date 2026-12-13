@@ -1,0 +1,91 @@
+--- after/PLAN.prepared.json
++++ before/PLAN.prepared.json
+@@ -4,20 +4,16 @@
+   "actualResult": null,
+   "additionalActualFinishedLeaseBindings": [
+     {
+-      "finished": "2026-12-12T06:45:06.831409+00:00",
++      "finished": "2026-12-12T03:48:12.474816+00:00",
+       "path": "/Users/m1/.local/state/mac-storage/leases/0721da7b4bbcb2bb428dd750.json",
+-      "sha256": "f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8",
++      "sha256": "765a081b8840a553e7b284cf3ebf2919dcaf8e267531c829c052f59536e87136",
+       "state": "finished"
+     }
+   ],
+   "additionalLeaseProvenance": {
+-    "nativeOwnershipSHA256": "3d4473830acb7af345daf0c2a9795096466399d4b6e4c4b9510c1f8953dc1e07",
+-    "nativePhysicalSHA256": "66cec883b68735e3f8e9ce284ac7497d40556cea69f6c29449eda54d19f8f332",
+-    "nativeResultSHA256": "1f9961ad53684231dcac5e7380aa38c9bc3f31afc6adc020b5881361e225fdda",
+-    "publishedCommit": "fe5a1b3d5a9e86090e40098604e6ef2bac635662",
+-    "sha256": "f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8",
+-    "source": "/mnt/development/projects/notebook-ios1102-release-3ffe18bd/Documentation/QA/Stable-Release-1102-iOS-20261211-3ffe18bd/mac1-qualified-source-route-02/native-persisted-dispatch-02/actual-native-01/native/LEASE-0721.finished.json",
+-    "why": "Actual native2 PASS/FULL supersedes the prior BFT02 finished 0721 lease and retains the same workspace, source, profile and shared e4c identity. Only this current custody row changes; any later matching lease still needs genuine finished evidence and fresh runtime checks."
++    "sha256": "765a081b8840a553e7b284cf3ebf2919dcaf8e267531c829c052f59536e87136",
++    "source": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/stable-release-1102-mac1-callback-bft-02/native/MANAGED-LEASE.json",
++    "why": "Current0721 BFT02 finished after C846 archival and shares e4c. Before a future grant, replace only with genuinely superseding completed/native receipt if this lease changes; never guess or ignore a live/extra lease."
+   },
+   "archiveSHA256": "269da358af36c0e1ef10ebba65887b4c327e374e563b8ec0f8247f447ab6d419",
+   "closureReserveSeconds": 20,
+@@ -34,9 +30,9 @@
+   "evidenceRoot": "/Users/m1/builds/notebook-outbox-recovery-refresh-c8468208-3ffe18bd/c846-fresh-zip-duplicate-retirement-01",
+   "expectedFinishedMatchingLeases": [
+     {
+-      "finished": "2026-12-12T06:45:06.831409+00:00",
++      "finished": "2026-12-12T03:48:12.474816+00:00",
+       "path": "/Users/m1/.local/state/mac-storage/leases/0721da7b4bbcb2bb428dd750.json",
+-      "sha256": "f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8",
++      "sha256": "765a081b8840a553e7b284cf3ebf2919dcaf8e267531c829c052f59536e87136",
+       "state": "finished"
+     },
+     {
+--- after/ADMISSION.prepared.json
++++ before/ADMISSION.prepared.json
+@@ -17,7 +17,7 @@
+   "owner": "/root/native_quality",
+   "peerAdditionalBudgetBytes": 536870912,
+   "peerAdditionalRAMBytes": 536870912,
+-  "planSHA256": "d485573cd80d27ab9cf06e91e7aef81023464aa6c20d9089ce1bcb8889e42408",
++  "planSHA256": "8b34fd67eed688f70ef206c18539f1af57810512060790a67b39eda1a7720d75",
+   "rootAdmissionReference": null,
+   "rootAllocationConfirmed": false,
+   "rootConfirmsNoC846ArchiveWriter": false,
+--- after/README.md
++++ before/README.md
+@@ -8,7 +8,7 @@
+ 
+ Actual encrypted PUT/fresh GET efb0c331 and physical return e2503afc, strict filesystem restore 3b85ed9b/7ff4844c, and the previous two-subtree retirement 813d1a7b/68566495 are bound by full hashes in the plan. That previous operation explicitly retained both ZIPs. This new packet needs its own exact root authorization; it does not reinterpret the earlier permission. The original PACK admission's late-discovered peer omission is retained as a limitation. The later independent artifact and restore checks remain actual evidence.
+ 
+-The worker reuses 14 original conditional-leaf helpers byte-for-byte, including metadata identity, same_file, directory-FD unlink, timing/resource checks and the durable journal. Four C846 source/pin/retained-file functions are unchanged. Its preservation wrapper retains the original six matching finished-lease bindings plus the current 0721 binding for shared e4c. The actual native2 PASS (`1f9961ad`) and FULL (`66cec883`) superseded the earlier BFT02 lease (`765a081b`) with the finished lease `f645f32d` at 2026-12-12T06:45:06.831409+00:00. Only that row and its provenance change; every executable byte remains the reviewed c0d29d91 version. No active, unknown or extra matching lease is accepted. Any later superseding lease still requires its genuine completed receipt and the unchanged fresh runtime predicates. The exact forward/inverse and source-only custody proof are in native2-finished-lease-binding-01; this binding grants no Mac operation or reclaim credit.
++The worker reuses 14 original conditional-leaf helpers byte-for-byte, including metadata identity, same_file, directory-FD unlink, timing/resource checks and the durable journal. Four C846 source/pin/retained-file functions are unchanged. Its preservation wrapper changes only the expected matching finished-lease list: it retains the original six bindings and adds actual finished 0721 lease 765a081b, which now shares e4c. No active, unknown or extra matching lease is accepted. If native2 supersedes that lease before a future grant, the plan must bind its genuine completed receipt first.
+ 
+ Fresh inline qualification verifies the selected file and its independent original copy against their actual prior device/inode/size/mode/mtime/hash, with UID501:GID20, nlink1, no lexical symlinks and no file handles. All 710 source files, four pins, 7,627 retained derived files and immutable archive receipts must match before and after the unlink. The original and restored Intermediates subtrees are already absent and are never selected again. No archive, network, cache-tree or directory mutation occurs.
+ 
+--- after/SOURCE-COMPATIBILITY.json
++++ before/SOURCE-COMPATIBILITY.json
+@@ -1,6 +1,6 @@
+ {
+   "MacCalls": 0,
+-  "allOpaqueStageFilesBytes": 48586,
++  "allOpaqueStageFilesBytes": 48082,
+   "bindings": {
+     "admission": true,
+     "controller": true,
+@@ -11,18 +11,6 @@
+     "observer": true,
+     "physical": true,
+     "unadmitted": true
+-  },
+-  "currentFinishedLeaseBinding": {
+-    "allExecutableBytesUnchanged": true,
+-    "currentSHA256": "f645f32d1639d05c60efa37c17b6d3f0f31074764c7d3c084914a38af5c5daa8",
+-    "exactNativePASSFULLAndOwnerChecked": true,
+-    "finished": "2026-12-12T06:45:06.831409+00:00",
+-    "leaseHasNoOwnerField": true,
+-    "noRuntimeReadOrEligibilityClaim": true,
+-    "originalSixRowsUnchanged": true,
+-    "ownerFromActualNativeResultPhysicalAndOwnership": "/root/asana_quality_storage",
+-    "priorSHA256": "765a081b8840a553e7b284cf3ebf2919dcaf8e267531c829c052f59536e87136",
+-    "sameWorkspaceProfileSourceAndE4cIdentity": true
+   },
+   "exactOriginalC846Functions": [
+     "lease_snapshot",

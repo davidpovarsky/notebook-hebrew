@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_0c1070a5575f492e8d5c6254104a7440/script.py", line 3, in <module>
+    assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_uid==q['uid'] and s.st_gid==q['gid'] and s.st_ino==q['inode'] and s.st_dev==q['dev'] and s.st_size==q['size'] and s.st_mtime_ns==q['mtime_ns'] and stat.S_IMODE(s.st_mode)==q['mode']
+AssertionError

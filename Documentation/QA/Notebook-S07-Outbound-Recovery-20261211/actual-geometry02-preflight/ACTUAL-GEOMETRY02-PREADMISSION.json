@@ -1,0 +1,46 @@
+{
+  "atUTC": "2026-12-11T19:55:36.393810+00:00",
+  "status": "STAGE_PASSED_NATIVE_NOT_ENTERED_ADDED_PREFLIGHT_AX_FOCUS_REFUSAL",
+  "stage": {
+    "rawSHA256": "b037feee7589d10a55e7909386de55e255a516380e854f9d6991a1709d4ebe49",
+    "pairedFullSHA256": "e3372475caec11ad42b7b4c233a92b62c24364065f5ea3b7dc8df34cb0e68a9a",
+    "MacFullSHA256": "8a689fbbe92d886472bb2e9f0e3bc4f627c298ac24fa241d679ad1c3e7becbca",
+    "sixSourceFilesBytes": 64327,
+    "owner": "501:20"
+  },
+  "failedPreAdmission": {
+    "job": "job_c7256694fc99",
+    "exitCode": 1,
+    "elapsedSeconds": 0.28,
+    "atUTC": "2026-12-11T19:50:52.593893Z",
+    "exactFailedLine": 41,
+    "attribute": "AXFocusedApplication",
+    "AXError": -25204,
+    "actualAppLaunches": 0,
+    "PHASE_ADMISSIONExists": false,
+    "originalRunnerEntered": false
+  },
+  "AquaReadOnlyQualification": {
+    "receiptSHA256": "436c4ee87a4fe5156c993748cf0b22d053606ca18191e8b3261f4c0c61cac439",
+    "UID": 501,
+    "AXIsProcessTrusted": true,
+    "sameAXError": -25204,
+    "secureValuesRead": false,
+    "inputs": 0
+  },
+  "fullClosureSHA256": "931b01e459194175d2619c99771c5d817da9c9428de666e0b8cbd634a68d5688",
+  "stateSHA256": "1e092fe3fae8569c942a9949fbe23b43125e4fa3dacefedb5ab36be4db99e93b",
+  "incomingSessionSHA256": "2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067",
+  "outgoingClaimGeneration": "268CA23D-A931-48DB-A74F-E21109D13706",
+  "outgoingOperationID": "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5",
+  "sourceAssessment": {
+    "prelaunchGlobalFocusCheckWasAddedInAdmissionWrapper": true,
+    "notInOriginalRunner7998": true,
+    "approvedPlanRequiresFocusAfterNormalActivationBeforeEveryInput": true,
+    "noGuardRemoved": true,
+    "possibleSeparateBoundedObservation": "Unchanged normal one launch and own observer only, zero UI-INPUT dispatch, then normal closure; root decision required. No launch or such observation performed here."
+  },
+  "noCurrentMacHold": true,
+  "noForeignAuthenticationInput": true,
+  "noConsumerOrACK": true
+}

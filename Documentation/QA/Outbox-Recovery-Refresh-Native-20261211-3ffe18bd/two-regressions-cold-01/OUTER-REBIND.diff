@@ -1,0 +1,17 @@
+--- bcbb460f-mac-qa-launcher.py
++++ notebookkit_launcher.py
+@@ -1,4 +1,4 @@
+-"""Root supervisor; launches only the hash-bound source-bound full-app Mac QA controller in normal m1 Aqua."""
++"""Root supervisor; launches only the hash-bound original focused NotebookKit test controller in normal m1 Aqua."""
+ from pathlib import Path
+ import datetime as dt
+ import hashlib
+@@ -20,7 +20,7 @@
+ assert sha(p.parent/"finite_observer.py")==plan["observerSHA256"]
+ end=dt.datetime.fromisoformat(admission["absoluteDeadlineUTC"])
+ remaining=(end-dt.datetime.now(dt.timezone.utc)).total_seconds()
+-assert 60<remaining<=1560
++assert 60<remaining<=860
+ argv=["/bin/launchctl","asuser","501","/usr/bin/sudo","-n","-H","-u","m1","/usr/bin/env",
+       "PYTHONDONTWRITEBYTECODE=1","DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer",
+       "/usr/bin/python3",str(controller),str(p),str(a)]

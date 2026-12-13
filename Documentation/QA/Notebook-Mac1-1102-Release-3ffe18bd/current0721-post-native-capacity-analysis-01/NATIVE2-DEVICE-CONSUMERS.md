@@ -1,0 +1,13 @@
+# Completed native2 device: source consumer finding
+
+The reviewed frozen57 release chain has no downstream requirement for the continued presence or data of the exact dedicated callback simulator35DB48BE-186C-4889-A87E-44A3B8519E8B. The completed original native2 result and physical return are the inputs that later publication consumes. This is a source finding and future qualification option, not a deletion admission.
+
+Actual RESULT1f9961ad passed the two original callback cases with2PASS/0FAIL/0SKIP/0expected failures. FULL66cec883 recorded exact ownership, Shutdown and process/lock closure. The existing DEVICE-OWNERSHIPd1e250ae names the fresh dedicated device and Storage owner; DEVICE-SHUTDOWN403ae6e1 records successful shutdown and data retained. The actual current managed0721 lease isf645f32d, finished/exit0. The historical765a lease is not reused. All exact GCP paths and full hashes are in the companion JSON.
+
+Original9952 creates and uses the actual UUID only inside its finite native phase. Its dataRetained=true closure fact remains unchanged. Original publication7ec verify_gates hashes/reads RESULT and FULL, source/test identity, the two actual passed names and summary. It does not ask simctl whether the device still exists. Original Archivec263 and sign/export1571/5aaf consume the shipping archive/source/signing chain; they have no direct live simulator input. The seven frozen57 release tools were also inspected for direct simulator/UDID consumers.
+
+A future exact-owned-device retirement therefore has a concrete source basis, subject to root's separate review/admission and fresh current identity, Shutdown, holder/producer/lease/lock checks. Preserve raw xcresult and test logs, all result/ownership/closure evidence, descriptor/static proof, all Products, source/pins, current lease and per-device log evidence. No device-set-wide operation, shared runtime removal, current cache deletion or live Notes change is proposed. Storage owns any future implementation.
+
+FULL reports5,699,604,480B free,1,279,717,376B below the original ordinary-only signer threshold before receiving further payload. Its simctl fields report1,333,264,384B dataPathSize and114,688B logPathSize. Those fields are not proof of unique allocated or reclaimable bytes. No reclaim or future-fit credit is claimed; fresh post-action free space and the remaining transfer demand would still decide signing admission.
+
+The earlier capacity analysis is preserved as its historical pre-native snapshot. This new note binds the accepted actual native result for future original release admissions without changing any controller, margin or action. No Mac call, test, delete, stage or new admission was made by this source task.

@@ -1,0 +1,1014 @@
+{
+  "readOnlySourceInspection": true,
+  "testsRun": false,
+  "files": [
+    {
+      "repository": "/mnt/development/projects/notebook-sync-release-3ffe18bd",
+      "commit": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "path": "Notebook/AppleNotesSyncIntent.swift",
+      "fullFileSHA256": "3d869d13e4be03ad8bd0ab468ae8c2191ebc532b737571c3bc2994932b2bbd3b",
+      "lines": [
+        {
+          "line": 29,
+          "text": "    @MainActor"
+        },
+        {
+          "line": 30,
+          "text": "    public func perform() async throws -> some IntentResult & ReturnsValue<String> {"
+        },
+        {
+          "line": 31,
+          "text": "        #if os(iOS)"
+        },
+        {
+          "line": 32,
+          "text": "        NotesSyncHostIntegration.install()"
+        },
+        {
+          "line": 33,
+          "text": "        if action == .finishNotification {"
+        },
+        {
+          "line": 34,
+          "text": "            return .result(value: try await NotesSyncHostIntegration.finishNotification(payload))"
+        },
+        {
+          "line": 35,
+          "text": "        }"
+        },
+        {
+          "line": 36,
+          "text": "        #endif"
+        },
+        {
+          "line": 37,
+          "text": "        return .result(value: try await AppleNotesSyncBridge.perform(action: action, files: files, payload: payload))"
+        },
+        {
+          "line": 38,
+          "text": "    }"
+        }
+      ]
+    },
+    {
+      "repository": "/mnt/development/projects/notebook-sync-release-3ffe18bd",
+      "commit": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncIntent.swift",
+      "fullFileSHA256": "ade29e27d6b2c1de2a4c40893a01d1accecb1af48bd3e802045f06405b723bd5",
+      "lines": [
+        {
+          "line": 115,
+          "text": "        case .resumeSync:"
+        },
+        {
+          "line": 116,
+          "text": "            guard let payload else { throw NotesSyncBatchError.unknownSession }"
+        },
+        {
+          "line": 117,
+          "text": "            value = try await service.resumeBatchSyncJSON(payload: payload)"
+        },
+        {
+          "line": 118,
+          "text": "        case .finishNotification:"
+        },
+        {
+          "line": 119,
+          "text": "            // Only the iOS host owns the notification ledger and may complete a request."
+        },
+        {
+          "line": 120,
+          "text": "            throw NotesSyncBatchError.invalidManifest"
+        },
+        {
+          "line": 121,
+          "text": "        case .heartbeatSync:"
+        },
+        {
+          "line": 122,
+          "text": "            guard let payload else { throw NotesSyncBatchError.invalidBatch }"
+        },
+        {
+          "line": 123,
+          "text": "            value = try await service.heartbeatBatchSync(payload: payload)"
+        },
+        {
+          "line": 124,
+          "text": "        }"
+        },
+        {
+          "line": 125,
+          "text": "        return value"
+        }
+      ]
+    },
+    {
+      "repository": "/mnt/development/projects/notebook-sync-release-3ffe18bd",
+      "commit": "f0b1de974750e5430bdfc747a3568e60aaba4f57",
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncService.swift",
+      "fullFileSHA256": "501d4667d2c0b23e58d67ad808ea350edb0f9761f52c19cbc6f79c2820ac68f6",
+      "lines": [
+        {
+          "line": 494,
+          "text": "    private static func encodeBridge<T: Encodable>(_ value: T) throws -> String {"
+        },
+        {
+          "line": 495,
+          "text": "        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]; encoder.dateEncodingStrategy = .iso8601"
+        },
+        {
+          "line": 496,
+          "text": "        return String(decoding: try encoder.encode(value), as: UTF8.self)"
+        },
+        {
+          "line": 497,
+          "text": "    }"
+        },
+        {
+          "line": 689,
+          "text": "    func resumeBatchSyncJSON(payload: String) async throws -> String {"
+        },
+        {
+          "line": 690,
+          "text": "        struct Control: Decodable { var sessionID: String; var leaseEpoch: Int; var confirmedPreviousRunEnded: Bool? }"
+        },
+        {
+          "line": 691,
+          "text": "        let control = try Self.decodeBridge(Control.self, payload: payload, limit: 64 * 1024)"
+        },
+        {
+          "line": 692,
+          "text": "        let progress: NotesSyncProgress"
+        },
+        {
+          "line": 693,
+          "text": "        if control.confirmedPreviousRunEnded == true {"
+        },
+        {
+          "line": 694,
+          "text": "            progress = try await recoverInterruptedBatch(sessionID: control.sessionID, leaseEpoch: control.leaseEpoch,"
+        },
+        {
+          "line": 695,
+          "text": "                                                        confirmedPreviousRunEnded: true)"
+        },
+        {
+          "line": 696,
+          "text": "        } else { progress = try await resumeBatchSync(sessionID: control.sessionID, leaseEpoch: control.leaseEpoch) }"
+        },
+        {
+          "line": 697,
+          "text": "        return try Self.encodeBridge(progress)"
+        },
+        {
+          "line": 698,
+          "text": "    }"
+        }
+      ]
+    },
+    {
+      "repository": "/mnt/development/projects/notebook-cherri174bd-d2f85ca0",
+      "commit": "174bddee87313445c3ce16e2e27af696bbe118f5",
+      "path": "internal/language/schema/generated_registry.go",
+      "fullFileSHA256": "35a1e64f968074c5532713765314e30b4d5dc2d3689c44ef6a57e15b06c26f62",
+      "lines": [
+        {
+          "line": 17939,
+          "text": "\t\t\tCallableName: \"output\","
+        },
+        {
+          "line": 17940,
+          "text": "\t\t\tModule: \"\","
+        },
+        {
+          "line": 17941,
+          "text": "\t\t\tAppleIdentifier: \"is.workflow.actions.output\","
+        },
+        {
+          "line": 17942,
+          "text": "\t\t\tPrimaryParameterID: \"output\","
+        },
+        {
+          "line": 17943,
+          "text": "\t\t\tOutputType: types.Unknown,"
+        },
+        {
+          "line": 17944,
+          "text": "\t\t\tOutputTypeName: \"Unknown\","
+        },
+        {
+          "line": 17945,
+          "text": "\t\t\tCustom: true,"
+        },
+        {
+          "line": 17946,
+          "text": "\t\t\tCompilerConstruct: false,"
+        },
+        {
+          "line": 17947,
+          "text": "\t\t\tEvidenceStatus: EvidenceConfirmed,"
+        },
+        {
+          "line": 17948,
+          "text": "\t\t\tDocs: ActionDocs{"
+        },
+        {
+          "line": 17949,
+          "text": "\t\t\t\tTitle: \"Stop and Output\","
+        },
+        {
+          "line": 17950,
+          "text": "\t\t\t\tDescription: \"Stop and output `output`. Do nothing if there is nowhere to output.\","
+        },
+        {
+          "line": 17951,
+          "text": "\t\t\t\tCategory: \"\","
+        },
+        {
+          "line": 17952,
+          "text": "\t\t\t\tSubcategory: \"Output\","
+        },
+        {
+          "line": 17953,
+          "text": "\t\t\t\tInsertionSnippet: \"output(<#output#>)\","
+        },
+        {
+          "line": 17954,
+          "text": "\t\t\t},"
+        },
+        {
+          "line": 17955,
+          "text": "\t\t\tParameters: []ParameterSchema{"
+        },
+        {
+          "line": 17956,
+          "text": "\t\t\t\t{"
+        },
+        {
+          "line": 17957,
+          "text": "\t\t\t\t\tID: \"output\","
+        },
+        {
+          "line": 17958,
+          "text": "\t\t\t\t\tLabel: \"output\","
+        },
+        {
+          "line": 17959,
+          "text": "\t\t\t\t\tDisplayName: \"output\","
+        },
+        {
+          "line": 17960,
+          "text": "\t\t\t\t\tType: types.Text,"
+        },
+        {
+          "line": 17961,
+          "text": "\t\t\t\t\tTypeName: \"Text\","
+        },
+        {
+          "line": 17962,
+          "text": "\t\t\t\t\tRawType: \"text\","
+        },
+        {
+          "line": 17963,
+          "text": "\t\t\t\t\tOptional: false,"
+        },
+        {
+          "line": 17964,
+          "text": "\t\t\t\t\tAcceptedForms: []string{\"literal\", \"tokenString\"},"
+        },
+        {
+          "line": 17965,
+          "text": "\t\t\t\t\tWireKey: \"WFOutput\","
+        },
+        {
+          "line": 17966,
+          "text": "\t\t\t\t\tCodec: \"text\","
+        },
+        {
+          "line": 17967,
+          "text": "\t\t\t\t\tVariadic: false,"
+        },
+        {
+          "line": 17968,
+          "text": "\t\t\t\t\tEvidenceStatus: EvidenceConfirmed,"
+        },
+        {
+          "line": 17969,
+          "text": "\t\t\t\t},"
+        },
+        {
+          "line": 17970,
+          "text": "\t\t\t},"
+        }
+      ]
+    },
+    {
+      "repository": "/mnt/development/projects/notebook-cherri174bd-d2f85ca0",
+      "commit": "174bddee87313445c3ce16e2e27af696bbe118f5",
+      "path": "language_backend_adapter.go",
+      "fullFileSHA256": "70ec91455015c8490f2863b9057be38eb7e43ce5711b4f7baa7696e9ddf514cb",
+      "lines": [
+        {
+          "line": 470,
+          "text": "func (s *CanonicalBackendSession) EmitRawAction(appleIdentifier string, params map[string]any, outputUUID, outputName, groupingID string) error {"
+        },
+        {
+          "line": 471,
+          "text": "\t_, err := s.emitRaw(appleIdentifier, params, outputUUID, outputName, groupingID)"
+        },
+        {
+          "line": 472,
+          "text": "\treturn err"
+        },
+        {
+          "line": 473,
+          "text": "}"
+        },
+        {
+          "line": 474,
+          "text": ""
+        },
+        {
+          "line": 475,
+          "text": "func (s *CanonicalBackendSession) EmitExactRawAction(appleIdentifier string, params map[string]any, hasParams bool) error {"
+        },
+        {
+          "line": 476,
+          "text": "\tif strings.TrimSpace(appleIdentifier) == \"\" {"
+        },
+        {
+          "line": 477,
+          "text": "\t\treturn fmt.Errorf(\"action identifier must not be empty\")"
+        },
+        {
+          "line": 478,
+          "text": "\t}"
+        },
+        {
+          "line": 479,
+          "text": "\tidx := len(s.shortcut.WFWorkflowActions)"
+        },
+        {
+          "line": 480,
+          "text": "\tif s.exactActionParams == nil {"
+        },
+        {
+          "line": 481,
+          "text": "\t\ts.exactActionParams = make(map[int]bool)"
+        },
+        {
+          "line": 482,
+          "text": "\t}"
+        },
+        {
+          "line": 483,
+          "text": "\ts.exactActionParams[idx] = hasParams"
+        },
+        {
+          "line": 484,
+          "text": ""
+        },
+        {
+          "line": 485,
+          "text": "\tvar clonedParams map[string]any"
+        },
+        {
+          "line": 486,
+          "text": "\tif hasParams {"
+        },
+        {
+          "line": 487,
+          "text": "\t\tif params == nil {"
+        },
+        {
+          "line": 488,
+          "text": "\t\t\tclonedParams = map[string]any{}"
+        },
+        {
+          "line": 489,
+          "text": "\t\t} else {"
+        },
+        {
+          "line": 490,
+          "text": "\t\t\tclonedParams = deepClonePlistMap(params)"
+        },
+        {
+          "line": 491,
+          "text": "\t\t}"
+        },
+        {
+          "line": 492,
+          "text": "\t}"
+        },
+        {
+          "line": 493,
+          "text": ""
+        },
+        {
+          "line": 494,
+          "text": "\ts.rememberExactNativeParameters(clonedParams)"
+        },
+        {
+          "line": 495,
+          "text": "\ts.shortcut.WFWorkflowActions = append(s.shortcut.WFWorkflowActions, ShortcutAction{"
+        },
+        {
+          "line": 496,
+          "text": "\t\trequireNumberOpaque:        true,"
+        },
+        {
+          "line": 497,
+          "text": "\t\tWFWorkflowActionIdentifier: appleIdentifier,"
+        },
+        {
+          "line": 498,
+          "text": "\t\tWFWorkflowActionParameters: clonedParams,"
+        },
+        {
+          "line": 499,
+          "text": "\t})"
+        },
+        {
+          "line": 500,
+          "text": "\treturn nil"
+        },
+        {
+          "line": 501,
+          "text": "}"
+        },
+        {
+          "line": 780,
+          "text": "\tif appleIdentifier == \"is.workflow.actions.output\" {"
+        },
+        {
+          "line": 781,
+          "text": "\t\tif num, ok := cleanParams[\"WFOutput\"].(float64); ok {"
+        },
+        {
+          "line": 782,
+          "text": "\t\t\tstrVal := fmt.Sprintf(\"%v\", num)"
+        },
+        {
+          "line": 783,
+          "text": "\t\t\tif num == float64(int64(num)) {"
+        },
+        {
+          "line": 784,
+          "text": "\t\t\t\tstrVal = fmt.Sprintf(\"%d\", int64(num))"
+        },
+        {
+          "line": 785,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 786,
+          "text": "\t\t\tcleanParams[\"WFOutput\"] = map[string]any{"
+        },
+        {
+          "line": 787,
+          "text": "\t\t\t\t\"WFSerializationType\": \"WFTextTokenString\","
+        },
+        {
+          "line": 788,
+          "text": "\t\t\t\t\"Value\": map[string]any{"
+        },
+        {
+          "line": 789,
+          "text": "\t\t\t\t\t\"string\": strVal,"
+        },
+        {
+          "line": 790,
+          "text": "\t\t\t\t},"
+        },
+        {
+          "line": 791,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 792,
+          "text": "\t\t} else if num, ok := cleanParams[\"WFOutput\"].(int); ok {"
+        },
+        {
+          "line": 793,
+          "text": "\t\t\tcleanParams[\"WFOutput\"] = map[string]any{"
+        },
+        {
+          "line": 794,
+          "text": "\t\t\t\t\"WFSerializationType\": \"WFTextTokenString\","
+        },
+        {
+          "line": 795,
+          "text": "\t\t\t\t\"Value\": map[string]any{"
+        },
+        {
+          "line": 796,
+          "text": "\t\t\t\t\t\"string\": fmt.Sprintf(\"%d\", num),"
+        },
+        {
+          "line": 797,
+          "text": "\t\t\t\t},"
+        },
+        {
+          "line": 798,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 799,
+          "text": "\t\t} else if str, ok := cleanParams[\"WFOutput\"].(string); ok {"
+        },
+        {
+          "line": 800,
+          "text": "\t\t\tcleanParams[\"WFOutput\"] = map[string]any{"
+        },
+        {
+          "line": 801,
+          "text": "\t\t\t\t\"WFSerializationType\": \"WFTextTokenString\","
+        },
+        {
+          "line": 802,
+          "text": "\t\t\t\t\"Value\": map[string]any{"
+        },
+        {
+          "line": 803,
+          "text": "\t\t\t\t\t\"string\": str,"
+        },
+        {
+          "line": 804,
+          "text": "\t\t\t\t},"
+        },
+        {
+          "line": 805,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 806,
+          "text": "\t\t} else if att, ok := cleanParams[\"WFOutput\"].(map[string]any); ok && att[\"WFSerializationType\"] == \"WFTextTokenAttachment\" {"
+        },
+        {
+          "line": 807,
+          "text": "\t\t\tcleanParams[\"WFOutput\"] = map[string]any{"
+        },
+        {
+          "line": 808,
+          "text": "\t\t\t\t\"WFSerializationType\": \"WFTextTokenString\","
+        },
+        {
+          "line": 809,
+          "text": "\t\t\t\t\"Value\": map[string]any{"
+        },
+        {
+          "line": 810,
+          "text": "\t\t\t\t\t\"string\": \"\\uFFFC\","
+        },
+        {
+          "line": 811,
+          "text": "\t\t\t\t\t\"attachmentsByRange\": map[string]any{"
+        },
+        {
+          "line": 812,
+          "text": "\t\t\t\t\t\t\"{0, 1}\": att[\"Value\"],"
+        },
+        {
+          "line": 813,
+          "text": "\t\t\t\t\t},"
+        },
+        {
+          "line": 814,
+          "text": "\t\t\t\t},"
+        },
+        {
+          "line": 815,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 816,
+          "text": "\t\t} else if att, ok := cleanParams[\"WFOutput\"].(WFTextTokenAttachment); ok {"
+        },
+        {
+          "line": 817,
+          "text": "\t\t\tcleanParams[\"WFOutput\"] = map[string]any{"
+        },
+        {
+          "line": 818,
+          "text": "\t\t\t\t\"WFSerializationType\": \"WFTextTokenString\","
+        },
+        {
+          "line": 819,
+          "text": "\t\t\t\t\"Value\": map[string]any{"
+        },
+        {
+          "line": 820,
+          "text": "\t\t\t\t\t\"string\": \"\\uFFFC\","
+        },
+        {
+          "line": 821,
+          "text": "\t\t\t\t\t\"attachmentsByRange\": map[string]any{"
+        },
+        {
+          "line": 822,
+          "text": "\t\t\t\t\t\t\"{0, 1}\": att.Value,"
+        },
+        {
+          "line": 823,
+          "text": "\t\t\t\t\t},"
+        },
+        {
+          "line": 824,
+          "text": "\t\t\t\t},"
+        },
+        {
+          "line": 825,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 826,
+          "text": "\t\t}"
+        },
+        {
+          "line": 827,
+          "text": "\t}"
+        }
+      ]
+    },
+    {
+      "repository": "/mnt/development/projects/notebook-cherri174bd-d2f85ca0",
+      "commit": "174bddee87313445c3ce16e2e27af696bbe118f5",
+      "path": "internal/language/lower/lower.go",
+      "fullFileSHA256": "a8a74462753cfec7b614861d250ffe00ca61217d3c0ba24782f8a361f3d6a5db",
+      "lines": [
+        {
+          "line": 248,
+          "text": "func (l *Lowerer) emitAction(node *ir.NativeActionNode) {"
+        },
+        {
+          "line": 249,
+          "text": "\tl.prepareLiteralContainerParameters(node)"
+        },
+        {
+          "line": 250,
+          "text": "\tl.lastEmittedIdentifier = node.AppleIdentifier"
+        },
+        {
+          "line": 251,
+          "text": "\tif node.ExactRawEnvelope != nil {"
+        },
+        {
+          "line": 252,
+          "text": "\t\texactSession, ok := l.session.(interface {"
+        },
+        {
+          "line": 253,
+          "text": "\t\t\tEmitExactRawActionEnvelope(string, map[string]any) error"
+        },
+        {
+          "line": 254,
+          "text": "\t\t})"
+        },
+        {
+          "line": 255,
+          "text": "\t\tif !ok {"
+        },
+        {
+          "line": 256,
+          "text": "\t\t\tl.emitErr = fmt.Errorf(\"NATIVE_ACTION_ENVELOPE_BACKEND: exact envelopes require the canonical backend\")"
+        },
+        {
+          "line": 257,
+          "text": "\t\t} else if l.emitErr == nil {"
+        },
+        {
+          "line": 258,
+          "text": "\t\t\tl.emitErr = exactSession.EmitExactRawActionEnvelope(node.AppleIdentifier, node.ExactRawEnvelope)"
+        },
+        {
+          "line": 259,
+          "text": "\t\t}"
+        },
+        {
+          "line": 260,
+          "text": "\t\tl.workflow.AddAction(node)"
+        },
+        {
+          "line": 261,
+          "text": "\t\treturn"
+        },
+        {
+          "line": 262,
+          "text": "\t}"
+        },
+        {
+          "line": 263,
+          "text": "\tif l.session != nil && l.emitErr == nil {"
+        },
+        {
+          "line": 264,
+          "text": "\t\tif node.ExactRawParameters {"
+        },
+        {
+          "line": 265,
+          "text": "\t\t\tif exactSession, ok := l.session.(interface {"
+        },
+        {
+          "line": 266,
+          "text": "\t\t\t\tEmitExactRawAction(appleIdentifier string, params map[string]any, hasParams bool) error"
+        },
+        {
+          "line": 267,
+          "text": "\t\t\t}); ok {"
+        },
+        {
+          "line": 268,
+          "text": "\t\t\t\tif err := exactSession.EmitExactRawAction(node.AppleIdentifier, node.Parameters, node.HasExactRawParameters); err != nil {"
+        },
+        {
+          "line": 269,
+          "text": "\t\t\t\t\tl.emitErr = err"
+        },
+        {
+          "line": 270,
+          "text": "\t\t\t\t}"
+        },
+        {
+          "line": 271,
+          "text": "\t\t\t\tl.workflow.AddAction(node)"
+        },
+        {
+          "line": 272,
+          "text": "\t\t\t\treturn"
+        },
+        {
+          "line": 273,
+          "text": "\t\t\t}"
+        },
+        {
+          "line": 274,
+          "text": "\t\t}"
+        },
+        {
+          "line": 275,
+          "text": "\t\tif err := l.session.EmitRawAction(node.AppleIdentifier, node.Parameters, node.OutputUUID, node.OutputName, node.GroupingIdentifier); err != nil {"
+        },
+        {
+          "line": 276,
+          "text": "\t\t\tl.emitErr = err"
+        },
+        {
+          "line": 277,
+          "text": "\t\t}"
+        },
+        {
+          "line": 278,
+          "text": "\t}"
+        },
+        {
+          "line": 279,
+          "text": "\tl.workflow.AddAction(node)"
+        },
+        {
+          "line": 5167,
+          "text": "\t\t\t} else if arg.Label == \"parameters\" || arg.Label == \"\" {"
+        },
+        {
+          "line": 5168,
+          "text": "\t\t\t\thasParameterArgument = true"
+        },
+        {
+          "line": 5169,
+          "text": "\t\t\t\tval, err := l.lowerExpression(arg.Value)"
+        },
+        {
+          "line": 5170,
+          "text": "\t\t\t\tif err != nil {"
+        },
+        {
+          "line": 5171,
+          "text": "\t\t\t\t\treturn nil, fmt.Errorf(\"failed to lower action parameters: %w\", err)"
+        },
+        {
+          "line": 5172,
+          "text": "\t\t\t\t}"
+        },
+        {
+          "line": 5173,
+          "text": "\t\t\t\tswitch typed := val.(type) {"
+        },
+        {
+          "line": 5174,
+          "text": "\t\t\t\tcase *ir.RawPlistValue:"
+        },
+        {
+          "line": 5175,
+          "text": "\t\t\t\t\tm, ok := typed.Data.(map[string]any)"
+        },
+        {
+          "line": 5176,
+          "text": "\t\t\t\t\tif !ok {"
+        },
+        {
+          "line": 5177,
+          "text": "\t\t\t\t\t\treturn nil, fmt.Errorf(\"parameters argument to %s must be a dictionary, got %T\", actionName, typed.Data)"
+        },
+        {
+          "line": 5178,
+          "text": "\t\t\t\t\t}"
+        },
+        {
+          "line": 5179,
+          "text": "\t\t\t\t\tnode.ExactRawParameters = true"
+        },
+        {
+          "line": 5180,
+          "text": "\t\t\t\t\tnode.HasExactRawParameters = true"
+        },
+        {
+          "line": 5181,
+          "text": "\t\t\t\t\tfor k, v := range m {"
+        },
+        {
+          "line": 5182,
+          "text": "\t\t\t\t\t\tnode.Parameters[k] = cloneLowerPlistValue(v)"
+        },
+        {
+          "line": 5183,
+          "text": "\t\t\t\t\t}"
+        },
+        {
+          "line": 5184,
+          "text": "\t\t\t\tcase ir.RawPlistValue:"
+        },
+        {
+          "line": 5185,
+          "text": "\t\t\t\t\tm, ok := typed.Data.(map[string]any)"
+        },
+        {
+          "line": 5186,
+          "text": "\t\t\t\t\tif !ok {"
+        },
+        {
+          "line": 5187,
+          "text": "\t\t\t\t\t\treturn nil, fmt.Errorf(\"parameters argument to %s must be a dictionary, got %T\", actionName, typed.Data)"
+        },
+        {
+          "line": 5188,
+          "text": "\t\t\t\t\t}"
+        },
+        {
+          "line": 5189,
+          "text": "\t\t\t\t\tnode.ExactRawParameters = true"
+        },
+        {
+          "line": 5190,
+          "text": "\t\t\t\t\tnode.HasExactRawParameters = true"
+        },
+        {
+          "line": 5191,
+          "text": "\t\t\t\t\tfor k, v := range m {"
+        },
+        {
+          "line": 5192,
+          "text": "\t\t\t\t\t\tnode.Parameters[k] = cloneLowerPlistValue(v)"
+        },
+        {
+          "line": 5193,
+          "text": "\t\t\t\t\t}"
+        },
+        {
+          "line": 5194,
+          "text": "\t\t\t\tcase map[string]any:"
+        },
+        {
+          "line": 5195,
+          "text": "\t\t\t\t\tfor k, v := range typed {"
+        },
+        {
+          "line": 5196,
+          "text": "\t\t\t\t\t\tnode.Parameters[k] = l.normalizeRawActionParamValue(v)"
+        },
+        {
+          "line": 5197,
+          "text": "\t\t\t\t\t}"
+        },
+        {
+          "line": 5198,
+          "text": "\t\t\t\tdefault:"
+        },
+        {
+          "line": 5199,
+          "text": "\t\t\t\t\treturn nil, fmt.Errorf(\"parameters argument to %s must be a dictionary, got %T\", actionName, val)"
+        },
+        {
+          "line": 5200,
+          "text": "\t\t\t\t}"
+        }
+      ]
+    },
+    {
+      "repository": "/mnt/development/projects/notebook-cherri174bd-d2f85ca0",
+      "commit": "174bddee87313445c3ce16e2e27af696bbe118f5",
+      "path": "p15_empty_list_test.go",
+      "fullFileSHA256": "d9163888a5f6fa479cc9fe6df9dd5609f5daf894cdd4670615300a1e4e5d9090",
+      "lines": [
+        {
+          "line": 312,
+          "text": "func TestP15EmptyListReturnAndYield(t *testing.T) {"
+        },
+        {
+          "line": 313,
+          "text": "\tt.Run(\"return\", func(t *testing.T) {"
+        },
+        {
+          "line": 314,
+          "text": "\t\tactions := p15CompiledActions(t, \"text(\\\"PRECEDING\\\")\\nreturn []\")"
+        },
+        {
+          "line": 315,
+          "text": "\t\tlast := len(actions) - 1"
+        },
+        {
+          "line": 316,
+          "text": "\t\tif actions[last][\"WFWorkflowActionIdentifier\"] != \"is.workflow.actions.output\" {"
+        },
+        {
+          "line": 317,
+          "text": "\t\t\tt.Fatal(\"missing actual Return output\")"
+        },
+        {
+          "line": 318,
+          "text": "\t\t}"
+        },
+        {
+          "line": 319,
+          "text": "\t\t// Output's existing native field is a single token string. Assert its"
+        },
+        {
+          "line": 320,
+          "text": "\t\t// exact attachment shape before following that value's producer; this"
+        },
+        {
+          "line": 321,
+          "text": "\t\t// does not claim native List cardinality after the Output action."
+        },
+        {
+          "line": 322,
+          "text": "\t\toutput, _ := p15EmptyParams(actions[last])[\"WFOutput\"].(map[string]any)"
+        },
+        {
+          "line": 323,
+          "text": "\t\tvalue, _ := output[\"Value\"].(map[string]any)"
+        },
+        {
+          "line": 324,
+          "text": "\t\tattachments, _ := value[\"attachmentsByRange\"].(map[string]any)"
+        },
+        {
+          "line": 325,
+          "text": "\t\tif output[\"WFSerializationType\"] != \"WFTextTokenString\" || value[\"string\"] != \"\\uFFFC\" || len(attachments) != 1 {"
+        },
+        {
+          "line": 326,
+          "text": "\t\t\tt.Fatal(\"Return's existing single attachment shape changed\")"
+        },
+        {
+          "line": 327,
+          "text": "\t\t}"
+        },
+        {
+          "line": 328,
+          "text": "\t\tref := map[string]any{\"WFSerializationType\": \"WFTextTokenAttachment\", \"Value\": attachments[\"{0, 1}\"]}"
+        },
+        {
+          "line": 329,
+          "text": "\t\tif _, err := p15EmptyOrigin(actions, last, ref); err != nil {"
+        },
+        {
+          "line": 330,
+          "text": "\t\t\tt.Fatal(err)"
+        },
+        {
+          "line": 331,
+          "text": "\t\t}"
+        }
+      ]
+    },
+    {
+      "repository": "/mnt/development/projects/notebook-cherri174bd-d2f85ca0",
+      "commit": "174bddee87313445c3ce16e2e27af696bbe118f5",
+      "path": "language_emit_adapter.go",
+      "fullFileSHA256": "f42cdf1c287bd646575c5852c170f0c5aebe57885e70c9fcfa8246ffa8b48d30",
+      "lines": [
+        {
+          "line": 26,
+          "text": "// EmitNativeWorkflow converts NativeWorkflow IR into a concrete Shortcut struct for plist serialization."
+        },
+        {
+          "line": 27,
+          "text": "// QUARANTINED: Legacy/migration helper preserved for compatibility; unreachable from normal production CompileSourceToPlist()."
+        },
+        {
+          "line": 28,
+          "text": "func EmitNativeWorkflow(wf *ir.NativeWorkflow) Shortcut {"
+        }
+      ]
+    }
+  ]
+}

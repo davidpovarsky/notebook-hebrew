@@ -1,0 +1,11 @@
+--- before/PACK-PHYSICAL.template.py
++++ after/PACK-PHYSICAL.template.py
+@@ -45,6 +45,8 @@
+  lockpaths=list(result['lockPaths'])
+  if result['workerDispatched']:
+   pids.add(result['workerPID']);groups.add(result['workerPGID'])
++  # Worker probes/tar use private groups. A missing terminal inventory cannot prove them returned.
++  if not isinstance(result.get('worker'),dict):result['unknownWorkerOwnership']=True
+  if result.get('tarProcess'):
+   pids.add(result['tarProcess']['pid']);groups.add(result['tarProcess']['pgid'])
+  if result.get('worker'):

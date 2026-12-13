@@ -1,0 +1,42 @@
+[
+  {
+    "api": "AXUIElementPerformAction",
+    "url": "https://developer.apple.com/documentation/applicationservices/1462091-axuielementperformaction?language=objc",
+    "basis": "Action is requested on the supplied AX object. A nonzero result can be uncertain; this candidate freezes and never retries."
+  },
+  {
+    "api": "AXUIElementGetPid",
+    "url": "https://developer.apple.com/documentation/applicationservices/1460337-axuielementgetpid",
+    "basis": "The supplied target and each current parent must identify the actual QA process."
+  },
+  {
+    "api": "AXUIElementCopyActionNames",
+    "url": "https://developer.apple.com/documentation/applicationservices/1462053-axuielementcopyactionnames?language=objc",
+    "basis": "Live supported-action enumeration must contain AXPress before one request."
+  },
+  {
+    "api": "SwiftUI Settings",
+    "url": "https://developer.apple.com/documentation/swiftui/settings",
+    "basis": "The normal macOS Settings scene is reached through the application menu. No TipAppIcon or synthetic keyboard route."
+  },
+  {
+    "api": "kAXMenuBarAttribute",
+    "url": "https://developer.apple.com/documentation/applicationservices/kaxmenubarattribute",
+    "basis": "Application-level menu-bar object is obtained from the exact QA application."
+  },
+  {
+    "api": "AXUIElementIsAttributeSettable",
+    "url": "https://developer.apple.com/documentation/applicationservices/1459972-axuielementisattributesettable",
+    "basis": "Optional AXPosition is not assumed supported; live success and true are required."
+  },
+  {
+    "api": "AXUIElementSetAttributeValue",
+    "url": "https://developer.apple.com/documentation/applicationservices/1460434-axuielementsetattributevalue?changes=__9&language=objc",
+    "basis": "One optional position request targets only the proven own Settings window, then exact readback is required."
+  },
+  {
+    "api": "kCGWindowAlpha",
+    "url": "https://developer.apple.com/documentation/coregraphics/kcgwindowalpha",
+    "basis": "Only exact numeric0 is fully transparent; every other higher window remains an obstruction."
+  }
+]

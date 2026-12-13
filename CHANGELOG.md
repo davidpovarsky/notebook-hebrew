@@ -33,6 +33,8 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- Guard delayed Sidebar rename failures so they cannot replace a newer edit or another file’s label.
+
 - In tables, the caret in Hebrew or Arabic text sits at the letter you click, and at the start of a word on its
   right, also beside vowel points and emoji.
 - In the outline, a title or heading in Hebrew or Arabic lines up on the right and is indented from there, while

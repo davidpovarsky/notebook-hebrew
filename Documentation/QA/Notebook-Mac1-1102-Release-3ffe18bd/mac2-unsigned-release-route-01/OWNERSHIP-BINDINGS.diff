@@ -1,0 +1,137 @@
+--- original/archive/archive_execution.py
++++ operator-bound/archive/archive_execution.py
+@@ -45,7 +45,7 @@
+ admission = json.loads(admission_path.read_text())
+ assert plan["schema"] == "NotebookUnsignedArchiveExecution.v1"
+ assert plan["sourceSHA"] == admission["sourceSHA"] == "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+-assert plan["owner"] == admission["owner"] == "/root/asana_quality_storage"
++assert plan["owner"] == admission["owner"] == "/root/apple_notes_sync"
+ assert admission["phase"] == "unsigned-archive"
+ assert admission["planSHA256"] == digest(plan_path)
+ assert digest(Path(plan["preparedRecipePath"])) == plan["preparedRecipeSHA256"]
+--- original/cache-copy-02/archive_cache_copy.py
++++ operator-bound/cache-copy-02/archive_cache_copy.py
+@@ -67,7 +67,7 @@
+     return rows
+ assert plan["schema"]=="NotebookArchiveFivePinSourceCopy.v1"
+ assert plan["sourceSHA"]==ad["sourceSHA"]=="57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+-assert plan["owner"]==ad["owner"]=="/root/asana_quality_storage"
++assert plan["owner"]==ad["owner"]=="/root/apple_notes_sync"
+ assert ad["rootAllocationConfirmed"] is True and ad["rootAdmissionReference"]
+ assert ad["role"]=="import" and ad["planSHA256"]==digest(plan_path)
+ assert digest(__file__)==plan["controllerSHA256"]
+--- original/cache-copy-02/REMOTE-ENVELOPE.prepared.py
++++ operator-bound/cache-copy-02/REMOTE-ENVELOPE.prepared.py
+@@ -7,7 +7,7 @@
+ assert hashlib.sha256(planbytes).hexdigest()==AD["planSHA256"]
+ plan=json.loads(planbytes);cfg=plan["hosts"][AD["role"]];base=pathlib.Path(cfg["root"])
+ assert os.getuid()==0 and socket.gethostname()==cfg["hostname"]
+-assert AD["rootAllocationConfirmed"] is True and AD["owner"]=="/root/asana_quality_storage"
++assert AD["rootAllocationConfirmed"] is True and AD["owner"]=="/root/apple_notes_sync"
+ assert AD["sourceSHA"]==plan["sourceSHA"] and AD["rootAdmissionReference"]
+ deadline=datetime.datetime.fromisoformat(AD["absoluteDeadlineUTC"]).timestamp()
+ assert 20<deadline-time.time()<=120 and datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(AD["startByUTC"])
+--- original/cache-copy-02/RUN-CACHE-COPY.prepared.py
++++ operator-bound/cache-copy-02/RUN-CACHE-COPY.prepared.py
+@@ -5,7 +5,7 @@
+ planpath=Q/"PLAN.archive-cache-copy.prepared.json";plan=json.loads(planpath.read_bytes());ad=json.loads(ap.read_bytes())
+ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
+-assert ad["rootAllocationConfirmed"] is True and ad["planSHA256"]==sha(planpath) and ad["owner"]=="/root/asana_quality_storage"
++assert ad["rootAllocationConfirmed"] is True and ad["planSHA256"]==sha(planpath) and ad["owner"]=="/root/apple_notes_sync"
+ assert ad["sourceSHA"]==plan["sourceSHA"] and ad["rootAdmissionReference"]
+ end=datetime.datetime.fromisoformat(ad["absoluteDeadlineUTC"]).timestamp()
+ assert 20<end-time.time()<=120
+--- original/cache-copy-02/PLAN.archive-cache-copy.prepared.json
++++ operator-bound/cache-copy-02/PLAN.archive-cache-copy.prepared.json
+@@ -1,7 +1,7 @@
+ {
+   "schema": "NotebookArchiveFivePinSourceCopy.v1",
+   "status": "PREPARED_NOT_ADMITTED",
+-  "owner": "/root/asana_quality_storage",
++  "owner": "/root/apple_notes_sync",
+   "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+   "sourcePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/source",
+@@ -116,7 +116,7 @@
+   "GCPRAMForecastBytes": 268435456,
+   "GCPReserveBytes": 100663296,
+   "controllerFile": "archive_cache_copy.py",
+-  "controllerSHA256": "9ea62bf4d01e3de9cb8c5e5157fa01be7ada4f775fb68c56be7688fc2f38c9a6",
++  "controllerSHA256": "dd931ea0e73e77b8d2d53108aed38eac9101c55d5e852c9dac0579bf1eff3717",
+   "observerSHA256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+   "launcherSHA256": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a",
+   "provenance": {
+@@ -126,7 +126,7 @@
+     "explicitlyNewAdapter": true,
+     "original128MiBAllocationPreserved": true,
+     "adapter120secondEnvelopeIsExplicitProposal": true,
+-    "archiveConsumerSHA256": "50316b6671a09962adb36d78bb11985c49fcc7e6d752f094dba40d603a29bafc"
++    "archiveConsumerSHA256": "c2634d942e8b3c6d5c1dd86f79215e5ba4f499da782a3227da1eacc91fffe002"
+   },
+   "rootAllocationConfirmed": false,
+   "actualCopyResultSHA256": null,
+@@ -137,9 +137,9 @@
+   "automaticRetry": false,
+   "automaticSuccessor": false,
+   "transportFiles": {
+-    "archive_cache_copy.py": "9ea62bf4d01e3de9cb8c5e5157fa01be7ada4f775fb68c56be7688fc2f38c9a6",
+-    "RUN-CACHE-COPY.prepared.py": "aee01e427a5b2ad665bd0f75b5f1228ed41e487a4b80179542ccdb67ca203516",
+-    "REMOTE-ENVELOPE.prepared.py": "b06dba67fc8cb938fcc45e4a8b6e18fc2d47331c4f82c02cac900b75653f744b",
++    "archive_cache_copy.py": "dd931ea0e73e77b8d2d53108aed38eac9101c55d5e852c9dac0579bf1eff3717",
++    "RUN-CACHE-COPY.prepared.py": "a1b73bd2e0dcc71b3725f5e934d3274e92ec8b3d8b648436aaea90b6b50dae08",
++    "REMOTE-ENVELOPE.prepared.py": "8fcb1f845114de143bf3e300f81033dabb15afd824cbe630905315860fd6617a",
+     "PHYSICAL.prepared.py": "f472a10daaf36e2eb10b39b65884759fca7d1ea4fabbb75382233ff9b0cf1a0d",
+     "transit_launcher.py": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a",
+     "finite_observer.py": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+--- original/cache-copy-02/ADMISSION.example.json
++++ operator-bound/cache-copy-02/ADMISSION.example.json
+@@ -1,8 +1,8 @@
+ {
+   "rootAllocationConfirmed": false,
+-  "owner": "/root/asana_quality_storage",
++  "owner": "/root/apple_notes_sync",
+   "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+-  "planSHA256": "d05d57ce33fe26397e731c4e6131a625c014b5568053453a15b87432e166c001",
++  "planSHA256": "ad85cbab5abf6c663b403f9e66ad68bf4c4ea9cbf11a3cfc259c556a9060d112",
+   "rootAdmissionReference": null,
+   "startByUTC": null,
+   "absoluteDeadlineUTC": null,
+--- original/archive/PLAN.archive.prepared.json
++++ operator-bound/archive/PLAN.archive.prepared.json
+@@ -51,7 +51,7 @@
+   ],
+   "commandLimitSeconds": 3000,
+   "controllerFile": "archive_execution.py",
+-  "controllerSHA256": "50316b6671a09962adb36d78bb11985c49fcc7e6d752f094dba40d603a29bafc",
++  "controllerSHA256": "c2634d942e8b3c6d5c1dd86f79215e5ba4f499da782a3227da1eacc91fffe002",
+   "dependencyLockRelativePath": "Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+   "dependencyLockSHA256": "b72ff2f3099c6b4b8ace60565deaa68753fa6a30a8449c8c474a549f9ca56732",
+   "effectiveXcodeArgv": null,
+@@ -89,7 +89,7 @@
+   "operatingRAMMarginBytes": 2147483648,
+   "originalGitDependentAudit": "PENDING_AFTER_ACTUAL_ARCHIVE",
+   "ownRAMForecastBytes": 3221225472,
+-  "owner": "/root/asana_quality_storage",
++  "owner": "/root/apple_notes_sync",
+   "pins": [
+     {
+       "HEAD": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+--- original/archive/ADMISSION.archive.example.json
++++ operator-bound/archive/ADMISSION.archive.example.json
+@@ -1,13 +1,13 @@
+ {
+   "absoluteDeadlineUTC": null,
+   "at": null,
+-  "owner": "/root/asana_quality_storage",
++  "owner": "/root/apple_notes_sync",
+   "peerAdditionalBudgetBytes": null,
+   "peerAdditionalRAMBytes": null,
+   "peerJoinReference": null,
+   "peerScopes": [],
+   "phase": "unsigned-archive",
+-  "planSHA256": "3cb7a203ee0be6a8825d32d6df1fa17977569724e5c15b67c7bf9ae13f7c401a",
++  "planSHA256": "9712dd96110aa36314ecf002d9b3772237f82e29020cfee931ae27afb94357e1",
+   "preparedPlanHashOnly": true,
+   "requiresResealAfterActualReceiptBindings": true,
+   "rootAdmissionReference": null,

@@ -1,0 +1,112 @@
+{
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "noControllerEditsYet": true,
+  "reason": "Actual signed app and metadata do not exist; seal only one literal-binding delta after authentic build/sign custody, not placeholder hashes.",
+  "originals": {
+    "RUNNER-WARM.py": {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/managed-notes-ui-preparation/RUNNER-WARM.py",
+      "bytes": 13305,
+      "sha256": "5c0bc1fa1b04e58b96b89d920d620b6af5e5b080acdead73cd3d19588a743edc"
+    },
+    "RUNNER-COLD.py": {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/managed-notes-ui-preparation/RUNNER-COLD.py",
+      "bytes": 13305,
+      "sha256": "6c1b991c5afb22335b48fba59aa1836a67a3255fc754740d13066ffedf980fad"
+    },
+    "OBSERVE-OWN-UI.py": {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/managed-notes-ui-preparation/OBSERVE-OWN-UI.py",
+      "bytes": 6279,
+      "sha256": "18a64619265da5cd64e2c8246a0342cd74ddfc34844a7fe8d05a3e0d196194b0"
+    },
+    "UI-INPUT.py": {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/managed-notes-ui-preparation/UI-INPUT.py",
+      "bytes": 6660,
+      "sha256": "68413d41e3ec17c7f6df324256425dd3648bb01887c4b04e733253357cd424e2"
+    },
+    "UI-CALL.py": {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/managed-notes-ui-preparation/UI-CALL.py",
+      "bytes": 1445,
+      "sha256": "62ee09ce370e8c7d25a6cd98643fe7a34c322e8eea8a3056a87c0a1b6fcaa625"
+    },
+    "UI-PLAN-WARM.json": {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/managed-notes-ui-preparation/UI-PLAN-WARM.json",
+      "bytes": 7294,
+      "sha256": "cea5464b888c2e5f3b108fb97234e602c6997a4caeaf0296afd04419cc879d38"
+    },
+    "UI-PLAN-COLD.json": {
+      "path": "/mnt/development/projects/evidence/notebook-pro02-recovery-3ffe18bd/apple-notes/managed-notes-ui-preparation/UI-PLAN-COLD.json",
+      "bytes": 7294,
+      "sha256": "09a4a5adb074c02394478ea9b169466f26526a1da22fa28a3dd958536208bf7c"
+    }
+  },
+  "exactRequiredControllerDelta": [
+    {
+      "target": "RUNNER-WARM.py / RUNNER-COLD.py",
+      "change": "Unique new E phase/admission literal; actual new A path; build1001→1102; sourcef0→57f8 in receipt; actionsdata a6b3→actual new signed hash. All app identity placeholders currently NULL."
+    },
+    {
+      "target": "RUNNER-WARM.py / RUNNER-COLD.py line69",
+      "change": "Replace old hard-coded importOnly equality with equality to the sealed actual configuration.direction=BOTH. Keep automaticallyfalse and integerbatch1; no defaults write."
+    },
+    {
+      "target": "preserved_notes()",
+      "change": "Add exact byte/size/path/no-symlink readback for the one97-byte protectedLocalFiles entry, using the original file-hash guard pattern; both existing ledger hashes and eight-file map remain exact."
+    },
+    {
+      "target": "OBSERVE-OWN-UI.py",
+      "change": "Only exact two new phase names in its allowlist; actual app remains read from sealed plan. Preserve public AX/CG/PID/frontmost/geometry/trust and all original bounds."
+    },
+    {
+      "target": "UI-INPUT.py / UI-CALL.py",
+      "change": "Only dependent observer/phase source hashes if actual binding changes them. Preserve current action whitelist, anti-repeat and owned-window predicates; no new attachment action is inferred."
+    }
+  ],
+  "unchanged": [
+    "300s whole/270s observation/30s normal closure perphase",
+    "1GiB forecast/960MiB sampled app+controller/64MiB transient margin",
+    "128MiB NEW",
+    "all current pressure/swap/peer/OS guards",
+    "one normal launch and no automatic cold successor",
+    "exact QA bundle absence before open",
+    "unique appPID/bundleURL/executable afteropen and throughmonitor",
+    "normal terminate only exact ownedPID/path",
+    "all Shortcut/AppIntent/content/ledger mutation prohibitions",
+    "source inputs/pins and all product files"
+  ],
+  "appIdentity": {
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+    "sourceInputCount": 710,
+    "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+    "marketingVersion": "1.5.2",
+    "buildVersion": "2026121102",
+    "bundleIdentifier": "com.davidpovarsky.NotebookHebrew.QA.d2f85ca0",
+    "teamIdentifier": "NA6HPWARQ2",
+    "appPath": null,
+    "executableSHA256": null,
+    "frameworkSHA256": null,
+    "actionsDataSHA256": null,
+    "signedMembersManifestPath": null,
+    "signedMembersManifestSHA256": null,
+    "actualSignedMemberCount": null,
+    "historicalQA1001MemberCount": 134,
+    "actualBuildResultPath": null,
+    "actualBuildResultSHA256": null,
+    "actualBuildFullSHA256": null,
+    "actualTeamCopyResultPath": null,
+    "actualTeamCopyResultSHA256": null,
+    "actualTeamCopyFullSHA256": null,
+    "appReadiness": "UNBOUND_UNTIL_ACTUAL_BUILD_TEAM_SIGN_AND_FULL_CUSTODY"
+  },
+  "plans": [
+    {
+      "kind": "WARM",
+      "plan": "/mnt/development/projects/notebook-stable1102-source-3ffe18bd/Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/native-acceptance-1102/PLAN.warm.prepared.json",
+      "sha256": "de0c7628223fdc37e75d991469ed9cb6deaf4ec4b1870f3b2635d58530b50b1a"
+    },
+    {
+      "kind": "COLD",
+      "plan": "/mnt/development/projects/notebook-stable1102-source-3ffe18bd/Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/native-acceptance-1102/PLAN.cold.prepared.json",
+      "sha256": "2d57c57c1fbda7cecce4c043c149b01d01a6fac4be771eebb05bcced8c9b381d"
+    }
+  ]
+}

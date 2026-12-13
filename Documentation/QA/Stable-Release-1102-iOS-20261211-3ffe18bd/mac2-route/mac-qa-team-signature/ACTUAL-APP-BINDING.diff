@@ -1,0 +1,10 @@
+--- source-qualified/prepared.py
++++ actual-build-bound/sign-qa-copy.actual.py
+@@ -1,6 +1,6 @@
+ import os, pathlib, json, plistlib, subprocess, hashlib, datetime, time, signal, stat, re, resource
+ ROOT=pathlib.Path('/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03')
+-SRC=None  # Bind only the actual qualified1102 build app path before sealing this source.
++SRC=pathlib.Path('/Users/m1/caches/managed/derived/1c27976098a9f84a2c9d9f4a/Build/Products/Debug/Notebook.app')
+ OUT=ROOT/'mac-qa-team-signature-01'
+ APP=OUT/'Notebook.app'
+ BUNDLE='com.davidpovarsky.NotebookHebrew.QA.d2f85ca0'

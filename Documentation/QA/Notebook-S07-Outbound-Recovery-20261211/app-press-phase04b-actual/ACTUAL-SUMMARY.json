@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "status": "PARTIAL_SETTINGS_OPENED_NO_RECOVERY_REQUEST",
+  "sourcePublication": "3000e117a27c3275c05d120f959840b9e8644754",
+  "method": "Explicit app-owned AXPress; no global keyboard, mouse, scroll or SystemWide query",
+  "phase": "qa-s07-outbound-claim-recovery-04b",
+  "appBuild": "2026121102",
+  "appSource": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "actualStartUTC": "2026-12-11T23:06:17.656942+00:00",
+  "activeDeadlineUTC": "2026-12-11T23:10:47.656935+00:00",
+  "wholeDeadlineUTC": "2026-12-11T23:11:17.656935+00:00",
+  "normalNativeEndUTC": "2026-12-11T23:08:14.103164+00:00",
+  "fullReturnUTC": "2026-12-11T23:09:53.612464+00:00",
+  "controllerPID": 50187,
+  "controllerPGID": 50186,
+  "appPID": 50209,
+  "nativeElapsedSeconds": 116.447,
+  "providerJob": "job_ff06d0d16465",
+  "providerExitCode": 0,
+  "providerZeroIsNotFunctionalRecoveryPass": true,
+  "actions": [
+    {
+      "action": "openApplicationMenu",
+      "AXError": 0,
+      "resultSHA256": "b4ef5bbf864ce690f23a851096c9cc5013ae4c99ff79de8f32622edb568cac63"
+    },
+    {
+      "action": "settings",
+      "AXError": 0,
+      "resultSHA256": "063acbec2cf65e56fcafdf046a204e50e0456ac207a29590c5655c7088bd0509"
+    }
+  ],
+  "actionCount": 2,
+  "observationCount": 3,
+  "recoveryRequests": 0,
+  "recoveryConfirmations": 0,
+  "geometryRequests": 0,
+  "settingsObservation": {
+    "file": "native/UI-OBSERVATION-03.json",
+    "sha256": "e95622c371f581ef51ccef22932cfd37a6cb253b09d067caaa0b1097afa8e174",
+    "windowNumber": 6019,
+    "PID": 50209,
+    "recordedAXRows": 43,
+    "exactRecoveryLabelMatches": 0,
+    "screenshot": "native/UI-OBSERVATION-03-WINDOW-00.png",
+    "screenshotSHA256": "8b3b72eb11a746d33f9556c0484b0ed33ff5887823fadbda157893cff78823fc"
+  },
+  "geometryDisposition": "No relocation was attempted. Recorded higher on-screen Dock37 and NotificationCentre51 each have1920x1080 bounds and alpha1; the approved full-window occlusion predicate could not establish a clear rectangle. Auth5445 and ForceQuit2991 were untouched. Metadata is not proof of pixel opacity or the cause of the absent recovery control.",
+  "protected": {
+    "stateSHA256": "1e092fe3fae8569c942a9949fbe23b43125e4fa3dacefedb5ab36be4db99e93b",
+    "sessionSHA256": "2f26bb91194b217f56b724f1a2e67fd5c9f863fbba8cae133a713605f9988067",
+    "generation": "268CA23D-A931-48DB-A74F-E21109D13706",
+    "operationID": "DC2C004F-400B-4F56-B00C-E2EE4DB4FCD5",
+    "leaseState": "CLAIMED",
+    "privateFileBytes": 97,
+    "privateFileSHA256": "3aad06cc98b60c777ba25f34d6a5f8a49da33e6ba289ffcea4c389fe9d5072f2",
+    "managedFileCount": 8,
+    "configuration": "BOTH; automatic false; batch1; unchanged",
+    "claimReleased": false
+  },
+  "physicalSHA256": "c702de96713f8ca9bf11cd3ad86ec857390160ecbec0c6e8f3d7f2a5af4209f7",
+  "fullSupplementSHA256": "1adef141999276d49396ed9a7a8de785c71c7164b6d68b033f0d0648bd47136c",
+  "lockedSHA256": "3b730068513772b18332352c9766b23fac74953ef369c84b70deb36e302db8ee",
+  "boundsUnchanged": {
+    "wholeSeconds": 300,
+    "activeSeconds": 270,
+    "closureSeconds": 30,
+    "maxInputs": 16,
+    "maxObservations": 24,
+    "maxCalls": 48,
+    "RAMBytes": 1073741824,
+    "newDiskBytes": 134217728
+  },
+  "noShortcutOrAppIntentOrAppleNotesWriteOrACK": true,
+  "noGlobalPermissionOrForeignInput": true,
+  "noReplayOrAutomaticSuccessor": true,
+  "mirror": {
+    "fileCount": 54,
+    "bytes": 1085248,
+    "custodySHA256": "39f7d55047bbae12ffc589b1c837dc2a14433496c515b3c7dd06b2f6bc02e715",
+    "rawBytesNotReserialized": true,
+    "interruptedToolTurnRecoveredFromExistingCompleteCustody": true,
+    "repeatMacRead": false
+  },
+  "limitation": "The recorded tree has no exact recovery control. Source diagnosis is separate; this actual receipt does not establish its cause or validate the recovery action."
+}

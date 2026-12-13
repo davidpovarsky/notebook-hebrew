@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ce024e4c392144dc9d569b2024c5ae84/notebook_outbox_cache_read_01.py"
+  ],
+  "output": "{\"state\": \"ENTERED_READ_ONLY\", \"path\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/outbox-refresh-native-read-01\", \"entry\": {\"at\": \"2026-12-12T00:11:39.093884+00:00\", \"outerPID\": 67687, \"outerPGID\": 67686, \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"absoluteDeadlineUTC\": \"2026-12-12T00:12:39.093884+00:00\", \"freeBytes\": 6124376064, \"requiredDiskBytes\": 4848615424, \"memory\": {\"memory\": \"The system has 17179869184 (1048576 pages with a page size of 16384).\\nSystem-wide memory free percentage: 50%\\n\", \"sysctl\": \"vm.swapusage: total = 5632.00M  used = 5103.81M  free = 528.19M  (encrypted)\\nkern.memorystatus_vm_pressure_level: 1\\n\", \"at\": \"2026-12-12T00:11:39.106812+00:00\", \"available\": true, \"freePercent\": 50, \"pressure\": 1, \"swapUsedMiB\": 5103.81, \"memoryCapacityIsRoundedEstimate\": true}, \"requiredRAMBytes\": 3489660928, \"heavyRows\": [], \"peerReturnSHA256\": \"6807b1ab0475784875bdf0d8953da15c2ad7d5a84edd88ae55e5233af4fecbcf\", \"filesWritten\": 0}, \"controllerSHA256\": \"a497ffe98997d5d89af65b343e39250ae9966400c64277de38045a9467c87625\", \"planSHA256\": \"4a65758af62c54ff2101dcbe9a72fb29a3ad0ecf81159c82dda0f460d18d14f1\"}\n{\"at\": \"2026-12-12T00:11:39.244139+00:00\", \"launcherPID\": 67687, \"childPID\": 67692, \"childPGID\": 67692, \"argv\": [\"/bin/launchctl\", \"asuser\", \"501\", \"/usr/bin/sudo\", \"-n\", \"-H\", \"-u\", \"m1\", \"/usr/bin/env\", \"PYTHONDONTWRITEBYTECODE=1\", \"DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer\", \"/usr/bin/python3\", \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/outbox-refresh-native-read-01/qualify_notebookkit_cache.py\", \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/outbox-refresh-native-read-01/PLAN.read.prepared.json\", \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/outbox-refresh-native-read-01/ADMISSION.actual.json\"]}\n{\"outcome\": \"READ_COMPLETE_NOT_NATIVE_READY\", \"resultPath\": \"/Users/m1/builds/notebook-sync-quality-d2f85ca0/recovery-3ffe18bd/outbox-refresh-native-read-01/RESULT.json\", \"resultSHA256\": \"fa97918323655682d14ee219eada9c895f0e1dc5fcf0f150b506af0f90c4a729\", \"controllerPID\": 67693, \"controllerPGID\": 67692, \"cacheQualified\": false, \"sourceQualified\": true, \"error\": null, \"secondsRemainingForExternalClosure\": 58.538226834}\n{\"endedAt\": \"2026-12-12T00:11:40.574072+00:00\", \"childExitCode\": 0, \"outerDeadlineExceeded\": false, \"externalPhysicalClosureRequired\": true, \"budgetsReleased\": false}",
+  "duration": 1.59,
+  "returncode": 0
+}

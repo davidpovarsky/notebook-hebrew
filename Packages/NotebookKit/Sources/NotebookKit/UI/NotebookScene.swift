@@ -22,6 +22,7 @@ public struct NotebookScene: Scene {
                     DebugRemote.startIfRequested(workspace: workspace)
                     #endif
                 }
+                .modifier(AppleNotesSyncLifecycle(workspace: workspace))
         }
         .windowToolbarStyle(.unified)
         .defaultSize(width: 1280, height: 820)

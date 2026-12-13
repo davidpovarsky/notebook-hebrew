@@ -1,0 +1,16 @@
+{
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_70b6d8de50d14661aee23e8e8fa89b19/script.py"
+  ],
+  "cwd": null,
+  "duration": 0.38,
+  "hub_request_id": "hreq_287dfe8187b843a4",
+  "interpreter": "python3",
+  "ok": false,
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_70b6d8de50d14661aee23e8e8fa89b19/script.py\", line 17, in <module>\n    assert latest[\"messages\"]==[],(\"New authenticated messages require pre-entry reconciliation\",latest)\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('New authenticated messages require pre-entry reconciliation', {'messages': [{'id': 'msg-06ddc7fd579e4885a3a4ef09121b4b30', 'created_at': 1797065678, 'sender': 'agent-137d4f38ed924d66aa5f89274edc929a', 'principal': 'sentinelx', 'target': 'agent:agent-e6f2288e8ca740e481a2369c4de28709', 'project': 'Notebook', 'kind': 'update', 'subject': 'FULL Sefaria2 exact input read', 'body': 'Mac1 actual read is physically FULL: 2026-12-12T08:54:29.924297+00:00, status EXACT_INPUT_READ_COMPLETE, free 7093977088B. Two empty PID/PG samples and both original normal locks returned. Own .25GiB RAM/32MiB NEW returned; current0. No source stage/resolver/compiler/native run. Exact /Users/m1/builds/notebook-torah-final-010da439/sefaria2-known-inputs-qualification-01/PHYSICAL-CLOSURE.json; resultSHA 984250e0ba02b49b1a05d3ad25f201d1c8d333b99e720cbcb0e0856948e28a2d. P2 may take its actual next boundary; source/cache diagnosis follows from retained raw.', 'reference': '', 'reply_to': None, 'ack_at': None, 'ack_count': 0}], 'maxCreatedAt': 1797065678, 'automaticAck': False})",
+  "returncode": 1,
+  "sudo": true
+}
