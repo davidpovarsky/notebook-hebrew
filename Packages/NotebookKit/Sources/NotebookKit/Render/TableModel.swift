@@ -603,7 +603,7 @@ final class TableModel {
         guard end > start, start >= 0, end < map.count else { return [] }
         let shown = NSRange(location: map[start], length: map[end] - map[start])
         guard shown.length > 0 else { return [] }
-        return CellText.measure(text, width: frame.width) { layout, container in
+        let fragments: [SelectionFragment] = CellText.measure(text, width: frame.width) { layout, container in
             let glyphs = layout.glyphRange(forCharacterRange: shown, actualCharacterRange: nil)
             guard glyphs.length > 0 else { return [] }
             var levels = [UInt8](repeating: 0, count: glyphs.length)
@@ -645,6 +645,19 @@ final class TableModel {
                 cursor = end
             }
             return fragments
+        }
+        // UIKit's handle envelopes are distinct from the glyph-run highlight boxes above.
+        // Query its original TextKit 1 input once for this rendered cell/range, then translate
+        // value snapshots. Keep the existing TextKit fallback if no native endpoints exist.
+        let endpoints = CellSelection.endpoints(text, width: frame.width, range: shown)
+        guard endpoints.count == 2 else { return fragments }
+        return fragments.map {
+            SelectionFragment(rect: $0.rect, writingDirection: $0.writingDirection,
+                              containsStart: false, containsEnd: false)
+        } + endpoints.map {
+            SelectionFragment(rect: $0.rect.offsetBy(dx: frame.minX, dy: frame.minY),
+                              writingDirection: $0.writingDirection,
+                              containsStart: $0.containsStart, containsEnd: $0.containsEnd)
         }
     }
 
@@ -851,6 +864,59 @@ enum CellText {
         return body(layout, container)
     }
 }
+
+
+#if !os(macOS)
+/// UIKit owns the geometry and affinity of selection handles. This private TextKit 1 view
+/// measures only the current rendered cell; it never joins an editor's window or text storage.
+/// Keeping its stack separate leaves CellText's drawing, caret and hit-test caches untouched.
+@MainActor
+private enum CellSelection {
+    private static let view: UITextView = {
+        let storage = NSTextStorage()
+        let layout = NSLayoutManager()
+        let container = NSTextContainer(size: CGSize(width: 100, height: 10_000))
+        container.lineFragmentPadding = 0
+        layout.usesFontLeading = true
+        layout.addTextContainer(container)
+        storage.addLayoutManager(layout)
+        let view = UITextView(frame: CGRect(x: 0, y: 0, width: 100, height: 10_000),
+                              textContainer: container)
+        view.textContainerInset = .zero
+        view.contentInset = .zero
+        view.isScrollEnabled = false
+        return view
+    }()
+
+    static func endpoints(_ text: NSAttributedString, width: CGFloat,
+                          range: NSRange) -> [TableModel.SelectionFragment] {
+        guard width > 0, range.location >= 0, range.length > 0,
+              range.upperBound <= text.length else { return [] }
+        let view = self.view
+        if view.bounds.width != width {
+            view.frame = CGRect(x: 0, y: 0, width: width, height: 10_000)
+        }
+        let storage = view.textStorage
+        if storage.length != text.length || !storage.isEqual(to: text) {
+            storage.setAttributedString(text)
+        }
+        view.layoutIfNeeded()
+        view.layoutManager.ensureLayout(for: view.textContainer)
+        guard let first = view.position(from: view.beginningOfDocument, offset: range.location),
+              let last = view.position(from: view.beginningOfDocument, offset: range.upperBound),
+              let selected = view.textRange(from: first, to: last) else { return [] }
+        let native = view.selectionRects(for: selected)
+        return [true, false].compactMap { start in
+            guard let endpoint = native.first(where: { start ? $0.containsStart : $0.containsEnd }) else { return nil }
+            let right = start == (endpoint.writingDirection == .rightToLeft)
+            let box = CGRect(x: right ? endpoint.rect.maxX : endpoint.rect.minX,
+                             y: endpoint.rect.minY, width: 0, height: endpoint.rect.height)
+            return TableModel.SelectionFragment(rect: box, writingDirection: endpoint.writingDirection,
+                                                containsStart: start, containsEnd: !start)
+        }
+    }
+}
+#endif
 
 extension NSLayoutManager {
     /// Where the caret can go on the line fragment with this character, as TextKit places it: in the order of the
