@@ -30,7 +30,8 @@ All copied/canonical source bytes and runtime driver identity stayed unchanged.
 ## Bounds and custody
 
 One 600-second whole / 540-second work / 60-second cleanup phase, with
-2 GiB aggregate observed RSS, 1 GiB owned new disk, and two build jobs.
+2 GiB declared RSS cap monitored for recorded PIDs/private groups, 1 GiB owned
+new disk, and two build jobs. See the explicit descendant-scope limitation below.
 Original GCP OS floors and the ordinary, Shortcuts e57b, and unknown902
 allocations are recorded in ADMISSION.json. Pre-entry peer notice:
 msg-af005f4b0bb94a63810f432ac07e8e0d.
@@ -45,3 +46,19 @@ There is no global-idle or unrecorded-descendant claim.
 Retained source/dependency/build/cache/artifact allocation at terminal:
 89,681,920 bytes. This is retained evidence, not freed disk.
 No compiled binaries or private user WebArchive contents are published here.
+
+## Process-scope limitation
+
+The saved inventory contains only the 14 direct bootstrap/command PIDs and
+private groups. No Swift frontend descendant PIDs were captured. The reused
+PID-or-private-group census does not discover descendants launched into new
+private groups, so the observed 135,933,952-byte RSS maximum does not establish
+the full SwiftPM family's memory use. The two absence checks establish only the
+recorded groups' return, not unrecorded descendants' closure. The declared 2 GiB
+RAM bound is therefore not fully verified by this telemetry. Root owns the
+remaining allocation disposition; no additional host probe or compiler run was
+performed to make this note.
+
+The genuine natural-zero target compilation, artifacts, exact source/pin checks,
+and NOT_RUN test status are unchanged. All original execution receipts and the
+initial evidence-check refusal remain byte-exact. See SCOPE-LIMITATION.json.
