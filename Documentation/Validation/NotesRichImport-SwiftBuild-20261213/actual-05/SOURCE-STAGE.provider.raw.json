@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": "/mnt/development/projects/evidence",
+  "cleanup": true,
+  "command": [
+    "python3",
+    "-c",
+    "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_08a4681fcaf34c37bd712c5b9f947376/notebook-rich-import-integrated11-stage05.py"
+  ],
+  "output": "{\"event\": \"INERT_STAGE_ENTRY\", \"pid\": 629933, \"pgid\": 629933, \"birthTicks\": 4508601, \"files\": 5, \"compiler\": false, \"service\": false}\n{\"receipt\": {\"allocatedBytes\": 188416, \"bytes\": 176657, \"children\": 0, \"compilerInvoked\": false, \"endedEpoch\": 1797155740.5111864, \"files\": [{\"allocatedBytes\": 53248, \"bytes\": 52849, \"device\": 2049, \"inode\": 9782846, \"name\": \"CONTROL.py\", \"sha256\": \"2194ef41664d06bde1d05473d2a43a6b31a42cf5a8f2f525d56806385dccc8ff\"}, {\"allocatedBytes\": 94208, \"bytes\": 94054, \"device\": 2049, \"inode\": 9782847, \"name\": \"PLAN.json\", \"sha256\": \"d66fd1d9c482a909b818046e74149e310a1cd151226d373f89f629d0332c0183\"}, {\"allocatedBytes\": 4096, \"bytes\": 2063, \"device\": 2049, \"inode\": 9782869, \"name\": \"DISPATCH.template.py\", \"sha256\": \"3099747efd8ad42778bb95a8ec1bbf4f114e64f5cbf0f09e9401bea0f2e1127c\"}, {\"allocatedBytes\": 4096, \"bytes\": 1899, \"device\": 2049, \"inode\": 9782870, \"name\": \"ADMISSION.example.json\", \"sha256\": \"d1aede3011134251e6d3f21aa9c5482810296989b73ce877bc6a06a9eadb481e\"}, {\"allocatedBytes\": 28672, \"bytes\": 25792, \"device\": 2049, \"inode\": 9782871, \"name\": \"PREFLIGHT.json\", \"sha256\": \"e939b1012795d66dba6067642012f364b0d41345d3f32850f178888f23426179\"}], \"maxRSS\": 69996544, \"outcome\": \"STAGED_NOT_EXECUTED\", \"pgid\": 629933, \"pid\": 629933, \"root\": \"/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-05\", \"schema\": \"NotebookRichImportIntegratedElevenInertStage.v1\", \"serviceCreated\": false, \"tests\": \"NOT_RUN\"}, \"receiptSHA256\": \"7ab6bf14efaae7d029a2a7dc4dc832664b981a84fa001a52d4fd86a777b7c18c\"}",
+  "duration": 0.13,
+  "returncode": 0
+}
