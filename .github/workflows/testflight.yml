@@ -21,6 +21,8 @@ on:
       - Notebook.xcodeproj/**
       - Packages/**
       - Config/**
+      - Tools/Hanlin/**
+      - Vendor/UnifiedDocuments
       - fastlane/Fastfile
       - Gemfile
       - Gemfile.lock
@@ -58,6 +60,11 @@ jobs:
         with:
           # The tags say whether the version in Config/Shared.xcconfig is out already.
           fetch-depth: 0
+
+      - name: Set up Python for the original SDK installer
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
 
       - uses: ruby/setup-ruby@v1
         with:

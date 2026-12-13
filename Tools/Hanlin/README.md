@@ -45,3 +45,34 @@ gate must succeed before the unchanged publisher/readback can adopt a catalog
 successor. Until then the
 original installer correctly rejects the stale catalog. Source wiring and
 prepared artifacts are not Apple compilation, runtime or full-app acceptance.
+
+## Complete app build entry
+
+The normal Fastlane archive entry now runs `prepare-app.py` before signing or
+archiving. The CI workflow supplies Python 3.12. Local builds can select an
+already installed Python 3.11+ through `NOTEBOOK_HANLIN_PYTHON`.
+
+```bash
+python3 Tools/Hanlin/prepare-app.py
+python3 Tools/Hanlin/prepare-app.py --check
+```
+
+This app entry follows the same explicit SDK-root precedence as both Swift
+manifests. An explicit SDK root is checked read-only by the unchanged original
+installer against Notebook's full20 lock; it is never overwritten. Without an
+explicit root, the original installer prepares and checks `Vendor/HanlinSDK`.
+A cold app checkout then initializes only the original UnifiedDocuments Git
+submodule and verifies its exact committed revision and clean source. Existing
+changes or a different checked-out revision are preserved and reported.
+Explicit document roots retain their existing original package contract.
+
+The generic wrapper's `--destination` is passed directly to the original
+installer. `prepare-app.py --check` does not install or initialize anything.
+These checks do not qualify Apple compilation, native behavior or distribution.
+The current catalog blocker described above still applies; the app build entry
+does not bypass it.
+
+The installer and its sibling native_artifacts.py are both copied byte-for-byte
+from the same original SDK commit and verified before invocation. The sibling
+is required by the original generated/native ownership checks. Python bytecode
+output and Git optional index refresh are suppressed for app preparation checks.

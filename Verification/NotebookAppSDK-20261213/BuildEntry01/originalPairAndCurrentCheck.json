@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_5576a3ff690d45029fc5002407458116/script.py"
+  ],
+  "output": "{\"sidecarImport\": {\"at\": \"2026-12-13T17:29:29.454341+00:00\", \"originalInstallerSHA256\": \"5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301\", \"originalHelperSHA256\": \"08b6e367c2deb42c460656c478af66283e375b18b9fd6d50a44a027e239c3fb2\", \"originalSidecarLoader\": \"RETURNED_ORIGINAL_MODULE\", \"installFunctionInvoked\": false, \"checkFunctionInvoked\": false, \"AppleCompile\": false}}\n{\"currentReadOnlyProfileRejection\": {\"at\": \"2026-12-13T17:29:30.272785+00:00\", \"exit\": 1, \"seconds\": 0.8175574609922478, \"stderr\": \"Hanlin SDK installation: SDK installation does not match the host lock and generated profile\\nTraceback (most recent call last):\\n  File \\\"/mnt/development/projects/notebook-pro01-gilad-v3-3ebed39c/Tools/Hanlin/prepare-app.py\\\", line 93, in <module>\\n    main()\\n  File \\\"/mnt/development/projects/notebook-pro01-gilad-v3-3ebed39c/Tools/Hanlin/prepare-app.py\\\", line 55, in main\\n    run(*prepare, \\\"--check\\\")\\n  File \\\"/mnt/development/projects/notebook-pro01-gilad-v3-3ebed39c/Tools/Hanlin/prepare-app.py\\\", line 15, in run\\n    return subprocess.run(command, check=True, text=True, env=environment,\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/subprocess.py\\\", line 571, in run\\n    raise CalledProcessError(retcode, process.args,\\nsubprocess.CalledProcessError: Command '('/usr/bin/python3', '/mnt/development/projects/notebook-pro01-gilad-v3-3ebed39c/Tools/Hanlin/prepare.py', '--host-root', '/mnt/development/projects/notebook-sdk13dc-native59-yoav-v3-3ebed39c-recovery02/Vendor', '--destination', 'HanlinSDK', '--check')' returned non-zero exit status 1.\\n\", \"explicitSDK\": \"/mnt/development/projects/notebook-sdk13dc-native59-yoav-v3-3ebed39c-recovery02/Vendor/HanlinSDK\", \"expectedRejection\": true, \"installerOrDownloadInvoked\": false, \"wrapperSHA256\": \"70cedbe31e799014612d54d81f228f29a8accae8c559b854dc9aca8e583bdea5\", \"appSHA256\": \"f0683c1c333e5fdbf6d587c940ce1f0d05bc707b3539127e7425075adbc48efb\"}}\n{\"workflowYAMLSyntax\": \"PASS\", \"releaseInvoked\": false}",
+  "duration": 1.18,
+  "returncode": 0
+}

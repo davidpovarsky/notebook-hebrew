@@ -304,11 +304,19 @@ def what_to_test
   "#{text}\nhttps://github.com/lukaskaibel/notebook/commit/#{commit}"
 end
 
+# Prepare the same original SDK and document source selected by the app packages.
+# Validation subsets are not silently used as a full application distribution.
+def prepare_original_app_dependencies
+  python = ENV.fetch("NOTEBOOK_HANLIN_PYTHON", "python3")
+  sh(python, File.join(ROOT, "Tools", "Hanlin", "prepare-app.py"), "--host-root", ROOT)
+end
+
 # Archives one platform for the App Store and returns the .ipa or .pkg. TestFlight builds take beta_version.
 def archive_for_store(platform, marketing_version: version)
   config = PLATFORMS.fetch(platform)
   folder = File.join(OUTPUT, platform.to_s)
   UI.header("#{config[:name]}: Notebook #{marketing_version} (#{build_number})")
+  prepare_original_app_dependencies
   export_options = store_signing(platform)
   give_target_profiles(export_options[:provisioningProfiles]) if signs_for_store_from_start?(platform)
   package = build_app(

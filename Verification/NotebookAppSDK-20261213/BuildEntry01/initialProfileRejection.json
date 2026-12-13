@@ -1,0 +1,20 @@
+[
+  {
+    "partialProfileActualCheck": {
+      "scope": "Actual original full20 check against existing original13dc union10 installation; rejection required",
+      "command": [
+        "python3",
+        "Tools/Hanlin/prepare-app.py",
+        "--check"
+      ],
+      "explicitSDK": "/mnt/development/projects/notebook-sdk13dc-native59-yoav-v3-3ebed39c-recovery02/Vendor/HanlinSDK",
+      "exit": 1,
+      "seconds": 0.889174305004417,
+      "stdout": "",
+      "stderr": "Hanlin SDK installation: SDK installation does not match the host lock and generated profile\nTraceback (most recent call last):\n  File \"/mnt/development/projects/notebook-pro01-gilad-v3-3ebed39c/Tools/Hanlin/prepare-app.py\", line 92, in <module>\n    main()\n  File \"/mnt/development/projects/notebook-pro01-gilad-v3-3ebed39c/Tools/Hanlin/prepare-app.py\", line 54, in main\n    run(*prepare, \"--check\")\n  File \"/mnt/development/projects/notebook-pro01-gilad-v3-3ebed39c/Tools/Hanlin/prepare-app.py\", line 14, in run\n    return subprocess.run(command, check=True, text=True,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '('/usr/bin/python3', '/mnt/development/projects/notebook-pro01-gilad-v3-3ebed39c/Tools/Hanlin/prepare.py', '--host-root', '/mnt/development/projects/notebook-sdk13dc-native59-yoav-v3-3ebed39c-recovery02/Vendor', '--destination', 'HanlinSDK', '--check')' returned non-zero exit status 1.\n",
+      "expectedProfileRejection": true,
+      "installationInvoked": false,
+      "appleCompile": false
+    }
+  }
+]
