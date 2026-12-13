@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "originalCoordinatorNativeStatus": "NOT_RUN",
+  "originalClosureNativeStatus": "NOT_RUN",
+  "originalNativeReceiptOutcome": "FAILED",
+  "originalNativeExitCode": 1,
+  "derivedActualExecutionStatus": "25_EXECUTED_20_PASSED_5_FAILED",
+  "explanation": "The coordinator initializes nativeStatus=NOT_RUN and updates it only after the entire test phase passes. Its original NOT_RUN is retained unchanged; raw native.log and RESULT independently prove actual execution. This derived classification does not rewrite either original receipt.",
+  "startedExactlyOnce": 25,
+  "passedExactlyOnce": 20,
+  "failedExactlyOnce": 5,
+  "skipped": 0,
+  "unexpected": 0,
+  "passed": [
+    "NotebookHanlinMiniAppsTests.NotebookMiniAppTests/testAccountRevisionAndUnsavedDraftChangesRefuseBeforeCommit",
+    "NotebookHanlinMiniAppsTests.NotebookMiniAppTests/testCanonicallyEquivalentIdentitiesCannotCrossResultFence",
+    "NotebookHanlinMiniAppsTests.NotebookMiniAppTests/testCommitPreservesOriginalRichResultsAndAcknowledgesOnlyDurability",
+    "NotebookHanlinMiniAppsTests.NotebookMiniAppTests/testDisplayFailureRetainsThenDisplaysOriginalResult",
+    "NotebookHanlinMiniAppsTests.NotebookMiniAppTests/testDisplayResultCannotEscalateToDocumentReplacement",
+    "NotebookHanlinMiniAppsTests.NotebookMiniAppTests/testLostHostAcknowledgementReusesOriginalRequestAndRetainsResult",
+    "NotebookHanlinMiniAppsTests.NotebookMiniAppTests/testOriginalTransportKeepsInstancesSeparateAndSelectionPrivate",
+    "NotebookHanlinMiniAppsTests.NotebookMiniAppTests/testUTF16SurrogateSplitIsRejected",
+    "NotebookHanlinMiniAppsTests.NotebookMiniAppTests/testUnknownRecoveryCannotAcknowledgeOrRetryAWrite",
+    "NotebookHanlinMiniAppsTests.NotebookMiniAppTests/testWrongReceiptDoesNotAcknowledge",
+    "NotebookInlineMiniAppsTests.NotebookInlineNativeStagingTests/testActualAppKitRefusalRetainsDraftAndAllowsExactOwnerRetry",
+    "NotebookInlineMiniAppsTests.NotebookInlineNativeStagingTests/testAppliedNativeEffectSurvivesSynchronousCloseAndTaskCancellation",
+    "NotebookInlineMiniAppsTests.NotebookInlineNativeStagingTests/testAuthoritativeNativeRestoreRetiresOriginalAuthoringAndMountsCurrentSnapshot",
+    "NotebookInlineMiniAppsTests.NotebookInlineNativeStagingTests/testOriginalAuthoringStagesConsecutiveRevisionsAndOnlyOuterFlushPersists",
+    "NotebookInlineMiniAppsTests.NotebookInlineNativeStagingTests/testPublicBoundFactoryRequiresActualNativeSnapshotAndRevokesWithItsOwner",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppWebLinkTests/testDispatchFailureIsPreserved",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppWebLinkTests/testEachInvocationRevalidatesAndAStaleContextHasNoEffect",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppWebLinkTests/testOriginalWebURLDispatchPreservesAddressAndValidatesBeforeEffect",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppWebLinkTests/testOtherOriginalEventsAndSavedActionIDsDoNotGrantWebDispatch",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppWebLinkTests/testRelativeOpaqueMissingAndOtherSchemeURLsCannotDispatch"
+  ],
+  "failed": [
+    "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testDefaultDenialAndExplicitNonconsumingServiceForwardExactIdentity",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testDelayedWindowWitnessAndLateOldMountCannotBorrowAReplacementRoot",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testInFlightServiceRechecksOriginalPrecommitAfterDetachReconfigureUndoOrRevoke",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testLivePermissionAndProviderErrorsAreForwardedWithoutGrantingNativeEdits",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testNativeNoteReplacementAndSynchronousFactoryReconfigurationRemainStale"
+  ]
+}

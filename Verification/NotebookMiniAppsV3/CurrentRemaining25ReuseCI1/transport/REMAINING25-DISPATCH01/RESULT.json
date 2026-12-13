@@ -1,0 +1,427 @@
+{
+  "status": "SINGLE_NORMAL_PUSH_REMOTE_VERIFIED",
+  "startedAt": "2026-12-13T20:09:53.108879+00:00",
+  "sourceSHA": "9a2a7bf01c66c597f3f6b7e3293199571227973b",
+  "controlSHA": "6a3c925f3d35fb85f86dbf6e970c877790964a82",
+  "branch": "test/notebook-miniapps-remaining25-reuse02-yoav-20261213-3ebed39c",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "label": "head",
+      "startedAt": "2026-12-13T20:09:53.109017+00:00",
+      "pid": 1257892,
+      "pgid": 1257892,
+      "birthTicks": 8193873,
+      "exitCode": 0,
+      "seconds": 0.0091048670001328,
+      "stdoutSHA256": "7fab6886e3498a6e6ef3798d4ef25917228b3035c1f608660c0f946bb469244a",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "closureSamples": [
+        {
+          "at": "2026-12-13T20:09:53.118329+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-13T20:09:53.277435+00:00",
+          "members": []
+        }
+      ],
+      "returnCodeObserved": 0
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD^"
+      ],
+      "label": "parent",
+      "startedAt": "2026-12-13T20:09:53.286224+00:00",
+      "pid": 1257893,
+      "pgid": 1257893,
+      "birthTicks": 8193891,
+      "exitCode": 0,
+      "seconds": 0.009214055011398159,
+      "stdoutSHA256": "92b7ee301122db07ccb3d92850d1ef4fb695c510ecb94f8495d027432804d1a1",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "closureSamples": [
+        {
+          "at": "2026-12-13T20:09:53.295576+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-13T20:09:53.454518+00:00",
+          "members": []
+        }
+      ],
+      "returnCodeObserved": 0
+    },
+    {
+      "command": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "label": "branch",
+      "startedAt": "2026-12-13T20:09:53.464723+00:00",
+      "pid": 1257895,
+      "pgid": 1257895,
+      "birthTicks": 8193908,
+      "exitCode": 0,
+      "seconds": 0.009371685999212787,
+      "stdoutSHA256": "77d63b456f480396be7873924c65ca20eb353db4b8559d010a79bb7fbbf625c3",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "closureSamples": [
+        {
+          "at": "2026-12-13T20:09:53.474297+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-13T20:09:53.634894+00:00",
+          "members": []
+        }
+      ],
+      "returnCodeObserved": 0
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "label": "status",
+      "startedAt": "2026-12-13T20:09:53.643676+00:00",
+      "pid": 1257896,
+      "pgid": 1257896,
+      "birthTicks": 8193926,
+      "exitCode": 0,
+      "seconds": 0.06596967199584469,
+      "stdoutSHA256": "486d71421a7dc9fbb6539510c36e93e9ad3492c2796e0eaf90ce59040b740115",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "closureSamples": [
+        {
+          "at": "2026-12-13T20:09:53.709801+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-13T20:09:53.868540+00:00",
+          "members": []
+        }
+      ],
+      "returnCodeObserved": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--name-only",
+        "9a2a7bf01c66c597f3f6b7e3293199571227973b",
+        "HEAD",
+        "--",
+        "Packages"
+      ],
+      "label": "product-diff",
+      "startedAt": "2026-12-13T20:09:53.877224+00:00",
+      "pid": 1257918,
+      "pgid": 1257918,
+      "birthTicks": 8193950,
+      "exitCode": 0,
+      "seconds": 0.009591790003469214,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "closureSamples": [
+        {
+          "at": "2026-12-13T20:09:53.887010+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-13T20:09:54.045803+00:00",
+          "members": []
+        }
+      ],
+      "returnCodeObserved": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff-tree",
+        "--no-commit-id",
+        "--name-only",
+        "-r",
+        "HEAD"
+      ],
+      "label": "files",
+      "startedAt": "2026-12-13T20:09:54.054339+00:00",
+      "pid": 1257919,
+      "pgid": 1257919,
+      "birthTicks": 8193967,
+      "exitCode": 0,
+      "seconds": 0.06631596700754017,
+      "stdoutSHA256": "fe9bfaf72d110e937daede14555b7d5069722de86fdb3870c98356d1c6105c33",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "closureSamples": [
+        {
+          "at": "2026-12-13T20:09:54.120822+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-13T20:09:54.279296+00:00",
+          "members": []
+        }
+      ],
+      "returnCodeObserved": 0
+    },
+    {
+      "command": [
+        "git",
+        "ls-remote",
+        "--heads",
+        "origin",
+        "refs/heads/test/notebook-miniapps-remaining25-reuse02-yoav-20261213-3ebed39c"
+      ],
+      "label": "remote-before",
+      "startedAt": "2026-12-13T20:09:54.288019+00:00",
+      "pid": 1257920,
+      "pgid": 1257920,
+      "birthTicks": 8193991,
+      "exitCode": 0,
+      "seconds": 0.36704066999664064,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "closureSamples": [
+        {
+          "at": "2026-12-13T20:09:54.655322+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-13T20:09:54.816307+00:00",
+          "members": []
+        }
+      ],
+      "returnCodeObserved": 0
+    },
+    {
+      "command": [
+        "gh",
+        "api",
+        "--method",
+        "GET",
+        "repos/davidpovarsky/notebook-hebrew/actions/runs",
+        "-f",
+        "branch=test/notebook-miniapps-remaining25-reuse02-yoav-20261213-3ebed39c",
+        "-f",
+        "event=push",
+        "-f",
+        "per_page=100"
+      ],
+      "label": "existing-runs",
+      "startedAt": "2026-12-13T20:09:54.826772+00:00",
+      "pid": 1257924,
+      "pgid": 1257924,
+      "birthTicks": 8194045,
+      "exitCode": 0,
+      "seconds": 0.5176666240004124,
+      "stdoutSHA256": "a2790a384d7d281e7395679000c35d27768d89dbd7052f725b8f4688beb59915",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "closureSamples": [
+        {
+          "at": "2026-12-13T20:09:55.344601+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-13T20:09:55.503306+00:00",
+          "members": []
+        }
+      ],
+      "returnCodeObserved": 0
+    },
+    {
+      "command": [
+        "gh",
+        "api",
+        "repos/davidpovarsky/notebook-hebrew/actions/runs/49152274784"
+      ],
+      "label": "donor-run",
+      "startedAt": "2026-12-13T20:09:55.511726+00:00",
+      "pid": 1257939,
+      "pgid": 1257939,
+      "birthTicks": 8194113,
+      "exitCode": 0,
+      "seconds": 0.4181146170012653,
+      "stdoutSHA256": "78665551d2fbfde86df24ebdfba0a9672c5614cefc79f401148644d08a0a2401",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "closureSamples": [
+        {
+          "at": "2026-12-13T20:09:55.930141+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-13T20:09:56.088903+00:00",
+          "members": []
+        }
+      ],
+      "returnCodeObserved": 0
+    },
+    {
+      "command": [
+        "gh",
+        "api",
+        "repos/davidpovarsky/notebook-hebrew/actions/artifacts/16692564102"
+      ],
+      "label": "donor-artifact",
+      "startedAt": "2026-12-13T20:09:56.099988+00:00",
+      "pid": 1257945,
+      "pgid": 1257945,
+      "birthTicks": 8194172,
+      "exitCode": 0,
+      "seconds": 0.41730196500429884,
+      "stdoutSHA256": "99383331d26fc002302b5fae31b791b4a46197278d4575361f30854ca27dc466",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "closureSamples": [
+        {
+          "at": "2026-12-13T20:09:56.517443+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-13T20:09:56.676137+00:00",
+          "members": []
+        }
+      ],
+      "returnCodeObserved": 0
+    },
+    {
+      "command": [
+        "git",
+        "push",
+        "origin",
+        "HEAD:refs/heads/test/notebook-miniapps-remaining25-reuse02-yoav-20261213-3ebed39c"
+      ],
+      "label": "single-push",
+      "startedAt": "2026-12-13T20:09:56.684504+00:00",
+      "pid": 1257951,
+      "pgid": 1257951,
+      "birthTicks": 8194230,
+      "exitCode": 0,
+      "seconds": 2.0738480470026843,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "9631b43e99c8b28eb56b8f43d1b30bf90f81fcd22b4a5d7a2a695365168ac042",
+      "closureSamples": [
+        {
+          "at": "2026-12-13T20:09:58.758486+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-13T20:09:58.917829+00:00",
+          "members": []
+        }
+      ],
+      "returnCodeObserved": 0
+    },
+    {
+      "command": [
+        "git",
+        "ls-remote",
+        "--heads",
+        "origin",
+        "refs/heads/test/notebook-miniapps-remaining25-reuse02-yoav-20261213-3ebed39c"
+      ],
+      "label": "remote-after",
+      "startedAt": "2026-12-13T20:09:58.926326+00:00",
+      "pid": 1257975,
+      "pgid": 1257975,
+      "birthTicks": 8194455,
+      "exitCode": 0,
+      "seconds": 0.3167681639897637,
+      "stdoutSHA256": "cb0504b008f50f86867fac629588b0eaa0810243686d672798e410d6cf663dff",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "closureSamples": [
+        {
+          "at": "2026-12-13T20:09:59.243272+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-13T20:09:59.402847+00:00",
+          "members": []
+        }
+      ],
+      "returnCodeObserved": 0
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "label": "head-after",
+      "startedAt": "2026-12-13T20:09:59.410827+00:00",
+      "pid": 1257979,
+      "pgid": 1257979,
+      "birthTicks": 8194503,
+      "exitCode": 0,
+      "seconds": 0.00944656399951782,
+      "stdoutSHA256": "7fab6886e3498a6e6ef3798d4ef25917228b3035c1f608660c0f946bb469244a",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "closureSamples": [
+        {
+          "at": "2026-12-13T20:09:59.420436+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-13T20:09:59.579143+00:00",
+          "members": []
+        }
+      ],
+      "returnCodeObserved": 0
+    },
+    {
+      "command": [
+        "gh",
+        "api",
+        "--method",
+        "GET",
+        "repos/davidpovarsky/notebook-hebrew/actions/runs",
+        "-f",
+        "branch=test/notebook-miniapps-remaining25-reuse02-yoav-20261213-3ebed39c",
+        "-f",
+        "event=push",
+        "-f",
+        "per_page=100"
+      ],
+      "label": "runs-after",
+      "startedAt": "2026-12-13T20:09:59.587571+00:00",
+      "pid": 1257980,
+      "pgid": 1257980,
+      "birthTicks": 8194521,
+      "exitCode": 0,
+      "seconds": 0.5178927470115013,
+      "stdoutSHA256": "a2790a384d7d281e7395679000c35d27768d89dbd7052f725b8f4688beb59915",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "closureSamples": [
+        {
+          "at": "2026-12-13T20:10:00.105621+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-13T20:10:00.263704+00:00",
+          "members": []
+        }
+      ],
+      "returnCodeObserved": 0
+    }
+  ],
+  "pushAttempted": true,
+  "nativeClaim": false,
+  "donorArtifactAvailable": true,
+  "pushStartedAt": "2026-12-13T20:09:56.684472+00:00",
+  "pushEndedAt": "2026-12-13T20:09:58.926294+00:00",
+  "initialRuns": {
+    "total_count": 0,
+    "workflow_runs": []
+  },
+  "observedRun": null,
+  "endedAt": "2026-12-13T20:10:00.272792+00:00"
+}
