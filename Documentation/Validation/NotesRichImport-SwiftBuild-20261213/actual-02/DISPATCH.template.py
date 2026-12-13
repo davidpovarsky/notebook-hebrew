@@ -1,0 +1,34 @@
+import sys
+sys.dont_write_bytecode=True
+import os,json,time,hashlib,stat
+from pathlib import Path
+ROOT=Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02')
+AD=json.loads(__RUNTIME_ADMISSION_JSON__)
+assert AD['admitted'] is True and AD['authority']=='ROOT-GCP-NOTESRICHIMPORT-TESTS43-02'
+assert AD['sourceCommit']=='43d15a35ad0ccd773c73b8f75cd3dba18da3c852'
+assert AD['controllerSHA256']=='42c3c1f7e3af69c0d559a0b5d4fc08e0625cfe94516c0a024dc166d00a3582c3'
+assert AD['planSHA256']=='8b3dd28ded0a7856234a0b01c435678e9ada91bb12cb535c92fccbd841bd30bd' and AD['preflightSHA256']=='e939b1012795d66dba6067642012f364b0d41345d3f32850f178888f23426179'
+assert isinstance(AD['rootBroadcastReceipt'],str) and AD['rootBroadcastReceipt']
+assert time.time()>=AD['admittedEpoch'] and time.time()<AD['activeEpoch']
+assert abs(AD['deadlineEpoch']-AD['admittedEpoch']-600)<0.001 and abs(AD['activeEpoch']-AD['admittedEpoch']-540)<0.001
+assert os.getuid()==999 and 1003 in os.getgroups()
+for name,pin in [('CONTROL.py',AD['controllerSHA256']),('PLAN.json',AD['planSHA256']),('PREFLIGHT.json',AD['preflightSHA256'])]:
+ p=ROOT/name;s=os.lstat(p);assert stat.S_ISREG(s.st_mode) and s.st_uid==999 and s.st_size<1048576
+ fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)
+ try:
+  b=os.read(fd,1048577);assert len(b)==s.st_size and hashlib.sha256(b).hexdigest()==pin
+  assert os.fstat(fd).st_ino==s.st_ino==os.lstat(p).st_ino
+ finally:os.close(fd)
+raw=(json.dumps(AD,sort_keys=True,indent=2)+'\n').encode()
+fd=os.open(ROOT/'ADMISSION.json',os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+try:
+ view=memoryview(raw)
+ while view:
+  n=os.write(fd,view);view=view[n:]
+ os.fsync(fd)
+finally:os.close(fd)
+fd=os.open(ROOT,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+try:os.fsync(fd)
+finally:os.close(fd)
+print(json.dumps({'event':'ADMISSION_BOUND','pid':os.getpid(),'epoch':time.time(),'deadline':AD['deadlineEpoch'],'sha256':hashlib.sha256(raw).hexdigest()}),flush=True)
+os.execv('/usr/bin/python3',['/usr/bin/python3','-B',str(ROOT/'CONTROL.py'),'controller'])
