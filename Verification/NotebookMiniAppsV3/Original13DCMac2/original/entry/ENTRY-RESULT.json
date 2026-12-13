@@ -1,0 +1,75 @@
+{
+  "at": "2026-12-13T15:51:38.854499+00:00",
+  "state": "COMPLETE",
+  "originalControllerSHA256": "34bd2dc4535855ff7ce321c893866a5ecda224d28bd88abadc6c34a1b01f71f9",
+  "originalCloserSHA256": "27119eb998a743721567b9cded62120cc3232889465d6fed0354e718f09fff13",
+  "originalCustodySHA256": "f8714617ac9e4a61a58756ec0be7191b254c72afbe2f6f1cac3a7ccce793eb68",
+  "peersSHA256": "5dfdae6410fe83d1ab5b9a46ddb9412e87fdb7556b5478cf79deccfbf1ee43f3",
+  "deadlineSeconds": 220,
+  "children": [
+    {
+      "phase": "original-install-controller",
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-13T15:51:51.753248+00:00",
+        "phase": "original-install-controller",
+        "identity": {
+          "pid": 44330,
+          "ppid": 44326,
+          "pgid": 44330,
+          "birth": [
+            1797177098,
+            855145
+          ]
+        },
+        "pid": 44330,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 12.898346166,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "4b0fc8a4536c1c77f8fcb834867b001133933f043a44a1a13349ed0c3ecd15c3"
+      }
+    },
+    {
+      "phase": "original-independent-close",
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-13T15:51:53.242234+00:00",
+        "phase": "original-independent-close",
+        "identity": {
+          "pid": 44965,
+          "ppid": 44326,
+          "pgid": 44965,
+          "birth": [
+            1797177111,
+            755451
+          ]
+        },
+        "pid": 44965,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 1.4872000829999994,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "8544ec87dfd3cf3674eba31255acec4374cb0b675f9420f37bbc8278fec36d74"
+      }
+    }
+  ],
+  "nativeTests": false,
+  "build": false,
+  "originalResult": "PASS_ORIGINAL_UNION10_INSTALL_CHECK",
+  "originalResultSHA256": "729052c978f0f50592d166582560d2ef4a21eb7645e95fb8872bad68e4536a76",
+  "physicalStatus": "PHYSICALLY_CLOSED_AND_SOURCE_REVERIFIED",
+  "physicalSHA256": "064e574981795f66c4333cb61ebeaa39649f8c1b5960f10d514354243ffe93a9",
+  "finishedAt": "2026-12-13T15:51:53.243256+00:00",
+  "elapsedSeconds": 14.389271458
+}
