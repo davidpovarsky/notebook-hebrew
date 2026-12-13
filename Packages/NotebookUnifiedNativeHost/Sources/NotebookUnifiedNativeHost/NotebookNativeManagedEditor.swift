@@ -140,6 +140,7 @@ final class NotebookNativeWorkspaceOperations: NotebookUnifiedOperationProvider 
     private let workspace: AnyNativeManagedWorkspace
     private let workspaceID: String
     private var admitsOperations = true
+    private var richDocumentScopeOpen = false
     private(set) var activeOperationCount = 0
 
     init(workspace: AnyNativeManagedWorkspace, workspaceID: String) {
@@ -169,6 +170,20 @@ final class NotebookNativeWorkspaceOperations: NotebookUnifiedOperationProvider 
                 scope: adapter.scope, journal: journal)
             return try await operation(adapter, queue)
         }
+    }
+
+    /// Preserve one original rich Store lifetime for this child. Other child
+    /// editors retain their own independent admission and original native checks.
+    func withRichDocumentOperation<Value: Sendable>(
+        _ operation: @escaping @Sendable (
+            AnyManagedWorkspaceService, AnyStructuralIntentJournal
+        ) async throws -> Value
+    ) async throws -> Value {
+        try requireCurrent()
+        guard !richDocumentScopeOpen else { throw NotebookUnifiedEditorError.busy }
+        richDocumentScopeOpen = true
+        defer { richDocumentScopeOpen = false }
+        return try await withNativeOperation(operation)
     }
 
     /// The same operation slot also hosts the original source-v1 and structural
