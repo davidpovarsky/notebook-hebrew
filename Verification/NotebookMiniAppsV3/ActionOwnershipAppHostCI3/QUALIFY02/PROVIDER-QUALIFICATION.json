@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "at": "2026-12-13T22:40:07.711257+00:00",
+  "status": "QUALIFIED_PROVIDER_NOT_ACQUIRED_NO_NATIVE_EXECUTION",
+  "runID": 49171836256,
+  "runAttempt": 1,
+  "jobID": 151264192459,
+  "headSHA": "8f14cb43fa32be30a8ff8db5f88c3b431d7bd356",
+  "sourceSHA": "bd550698e0cb80ffe3c5aeb39471cce46cb95c3d",
+  "productBase": "9a2a7bf01c66c597f3f6b7e3293199571227973b",
+  "producerSHA": "621ab8ce82f122063c0c879219cfa1b1d93fd229",
+  "runtimeFilesVerified": 11,
+  "manifestSHA256": "9a4b2793802af353c78640b89244c2c02d2946c3bca081d04d732f396d291338",
+  "sourceCount": 2151,
+  "nativeSourceWasExecuted": false,
+  "providerOutcome": {
+    "runConclusion": "failure",
+    "jobConclusion": "cancelled",
+    "runnerID": 0,
+    "steps": [],
+    "createdAt": "2026-12-13T22:21:04Z",
+    "completedAt": "2026-12-13T22:36:05Z",
+    "annotation": "The job was not acquired by Runner of type hosted even after multiple attempts",
+    "annotationSHA256": "82e7876b69ffe4720b16df2bc75e3ce8b0ebd6ee76ad85230a3fa1070fa32fe0",
+    "artifacts": []
+  },
+  "phaseDisposition": {
+    "resolve": "NOT_ENTERED",
+    "buildSettings": "NOT_ENTERED",
+    "buildForTesting": "NOT_ENTERED",
+    "nativeAction5": "NOT_ENTERED",
+    "retention": "NOT_ENTERED"
+  },
+  "observerClosure": {
+    "pid": 1357468,
+    "identity": {
+      "pid": 1357468,
+      "ppid": 1357448,
+      "pgid": 1357468,
+      "session": 1357468,
+      "birthTicks": 8983649,
+      "uid": 999
+    },
+    "reaped": true,
+    "exitCode": 1,
+    "signals": [],
+    "observations": [
+      {
+        "at": "2026-12-13T22:36:22.936581+00:00",
+        "sample": 1,
+        "groupIdentities": []
+      },
+      {
+        "at": "2026-12-13T22:36:23.149010+00:00",
+        "sample": 2,
+        "groupIdentities": []
+      }
+    ],
+    "futureRAMGiB": 0,
+    "futureNEWGiB": 0,
+    "resultSHA256": "c4d6d5757815c1ce1a49ce52904cbf8f18a5e68f2196c1f1f8535ce84ef4e590"
+  },
+  "scopeLimit": "Provider API proves no runner acquisition/steps/artifact. Observer closure is the separate GCP gh watcher, not an Apple app/test closure or a native acceptance. No code regression inferred. Original attempts and controls are unchanged.",
+  "sourceRecords": [
+    {
+      "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/CI-RUN49171836256/TERMINAL01/SUMMARY.json",
+      "bytes": 2463,
+      "sha256": "6de4e98415a5ecbcb3cf23c131ce7263e5d489b1758fec01626cbff22a3a0371"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/CI-RUN49171836256/TERMINAL01/annotations-151264192459.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/CI-RUN49171836256/TERMINAL01/annotations-151264192459.stdout",
+      "bytes": 351,
+      "sha256": "82e7876b69ffe4720b16df2bc75e3ce8b0ebd6ee76ad85230a3fa1070fa32fe0"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/CI-RUN49171836256/TERMINAL01/artifacts.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/CI-RUN49171836256/TERMINAL01/artifacts.stdout",
+      "bytes": 32,
+      "sha256": "244563f989470892c537c9a4622920af0d228ee4528f7d00c64a06d6cd95856c"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/CI-RUN49171836256/TERMINAL01/check-run-151264192459.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/CI-RUN49171836256/TERMINAL01/check-run-151264192459.stdout",
+      "bytes": 3095,
+      "sha256": "b718327ac0024aeead241abfdcb814ebf7240340bc78bd33bd3fa4391ccace98"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/CI-RUN49171836256/TERMINAL01/jobs.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/CI-RUN49171836256/TERMINAL01/jobs.stdout",
+      "bytes": 998,
+      "sha256": "0e7429fc8f580c7713efa808c9514426b6ff444897277ca1af4b233db94dd6d1"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/CI-RUN49171836256/TERMINAL01/run.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/CI-RUN49171836256/TERMINAL01/run.stdout",
+      "bytes": 13859,
+      "sha256": "2190ed706bcea08e5b49030e69d544600758ecd599fe5d986132220f59b525bf"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/CI-RUN49171836256/WATCH01/ENTRY.json",
+      "bytes": 675,
+      "sha256": "7da7e5272ecf04a9921dd71e522971cb83433e8c65c653b326835bcd4a2c115e"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/CI-RUN49171836256/WATCH01/RESULT.json",
+      "bytes": 1455,
+      "sha256": "c4d6d5757815c1ce1a49ce52904cbf8f18a5e68f2196c1f1f8535ce84ef4e590"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/CI-RUN49171836256/WATCH01/RUN-TERMINAL-OR-ACTUAL.json",
+      "bytes": 15188,
+      "sha256": "fc8f96f05133c350d8d010ff28a463a7e3dbbde53e8655eca92d12ea18653a6b"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/CI-RUN49171836256/WATCH01/observer.py",
+      "bytes": 3696,
+      "sha256": "7583f66b867f012d275d67ccb20a856eb7a0a9082b4ece054939673cc8cde1d6"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/CI-RUN49171836256/WATCH01/watch.log",
+      "bytes": 8002,
+      "sha256": "7817aa6ef1ce99040fc198e4e535ba21879f300536b061ff88e71d5ed98f68f3"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/ACTION5-APPHOST04-DISPATCH01/DISPATCH.json",
+      "bytes": 2032,
+      "sha256": "cb229336013e60b093d073588a06fb7200b6467a9b6ee7232738a8531d8ff97d"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/ACTION5-APPHOST04-DISPATCH01/PRECHECK.json",
+      "bytes": 1253,
+      "sha256": "63439305c168d0c1b3563744917e0b171534cee020ead839877ef9b9484b36d0"
+    },
+    {
+      "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/ACTION5-APPHOST04-DISPATCH01/RUN-READBACK01.json",
+      "bytes": 16959,
+      "sha256": "ea941bc8e61dc77190c98345b2045e7e68ff5d89a60a4b63feabdf2e912ffba5"
+    }
+  ],
+  "reader01FailurePreserved": true,
+  "sourceReviewWorkflowMetadataErratum": "WORKFLOW-REVIEW-METADATA-ERRATUM.json"
+}
