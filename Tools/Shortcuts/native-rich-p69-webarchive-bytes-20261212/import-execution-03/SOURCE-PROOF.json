@@ -218,5 +218,53 @@
     "historicalOutcomeUnchanged": "UNCERTAIN_DO_NOT_RETRY_CLOSE",
     "newRuntimeAuthority": false,
     "freshPeerDeclarationRequired": true
+  },
+  "standardUnifiedPatchValidation": {
+    "allSixPairsExact": true,
+    "zeroCountPositionConvention": "Zero-count ranges insert after the numbered original line; nonzero ranges begin at the numbered line.",
+    "documentationOnlyCorrection": {
+      "forwardHeader": {
+        "before": "@@ -26,0 +47,1 @@",
+        "after": "@@ -25,0 +47,1 @@"
+      },
+      "inverseHeader": {
+        "before": "@@ -47,1 +26,0 @@",
+        "after": "@@ -47,1 +25,0 @@"
+      },
+      "reason": "Published client correctly validates absence before admission mint; standard diff coordinates now reproduce that exact order.",
+      "operationalChanges": 0
+    },
+    "checks": [
+      {
+        "file": "PLAN.import.json",
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "file": "ADMISSION.import.example.json",
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "file": "OBSERVE-PREPARED.expired.py",
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "file": "PRELOAD-PLAN.json",
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "file": "PRELOADED-DISPATCH.js",
+        "forward": true,
+        "inverse": true
+      },
+      {
+        "file": "OBSERVE-TO-IMAGE.js",
+        "forward": true,
+        "inverse": true
+      }
+    ]
   }
 }
