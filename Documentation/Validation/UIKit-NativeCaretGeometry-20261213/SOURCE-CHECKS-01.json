@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "createdAt": "2026-12-13T20:23:37.667328+00:00",
+  "parentSHA": "b8709ea7bebe41ebd852884a32bbc7c19ae526fc",
+  "paths": {
+    "Packages/NotebookKit/Sources/NotebookKit/Render/TableModel.swift": {
+      "sha256": "174b96ef528dd82911928402e0a180e3d47921ff4ea98ee2286544333deb7d69",
+      "bytes": 57216
+    },
+    "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift": {
+      "sha256": "298b2e978f8ba6084f74a62a709eb61e36eb1fa352408d7ea9ed7931954a4011",
+      "bytes": 75399
+    }
+  },
+  "sourceChecks": {
+    "allOther14HostMethodsAndSurroundingFixtureBytes": true,
+    "hostMethodCount15": true,
+    "CellTextStackByteExact": true,
+    "layoutManagerInsertionAndEmptyBaselineHelpersByteExact": true,
+    "originalHitTestByteExact": true,
+    "originalEmptyAndMissingUIKitCaretFallbackByteExact": true,
+    "originalSelectionEndpointMappingByteExact": true,
+    "originalHorizontalCandidateFilteringAndLineNavigationByteExact": true,
+    "noSelectedRangeSetterInProductDelta": true,
+    "noAdditionalPrivateUITextView": true,
+    "onlyTwoProductFixtureFilesChanged": true,
+    "originalRichTableAndDirectionTestsByteExact": true
+  },
+  "nativeSelectors": [
+    "EditorSDKUIKitHostIdentityTests/testUIKitTableCaretUsesRequestedPositionWithoutChangingSelection",
+    "EditorSDKUIKitHostIdentityTests/testUIKitTableCaretKeepsGridGeometryWhileTextIsSelected",
+    "EditorSDKUIKitHostIdentityTests/testUIKitTableArrowsEnterTheVisibleRichCellEdge",
+    "EditorSDKUIKitHostIdentityTests/testUIKitTableSelectionPreservesNativeWritingDirection",
+    "EditorSDKUIKitHostIdentityTests/testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+    "EditorSDKUIKitHostIdentityTests/testUIKitTableSelectionTracksWrappedNativeLines",
+    "RichTableLayoutTests/testVerticalAlignmentKeepsHebrewCaretsAndHitTestingInTheDrawnText",
+    "RichTextDirectionTests/testAutomaticCellAlignmentUsesVisibleTextInsteadOfRichMetadata",
+    "RichTextDirectionTests/testExplicitCellDirectionOverridesTheFirstVisibleCharacter"
+  ],
+  "Native9": "NOT_RUN",
+  "AppleCompile": "NOT_RUN",
+  "fallbackScope": "Empty/hidden-only rendered strings use the original empty-cell branch. Missing/nonfinite/zero-height native caret falls back to the original CellText branch. Verified by source comparison only; no new empty-cell native acceptance is claimed.",
+  "AppKitScope": "UIKit additions are under !os(macOS). Original caret body, point computation and candidate/line navigation are preserved; composed candidate collection is moved before point(current) without changing its content."
+}

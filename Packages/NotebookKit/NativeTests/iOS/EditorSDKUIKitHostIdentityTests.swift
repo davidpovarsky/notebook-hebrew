@@ -832,10 +832,44 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
         let previous = NotebookSettings.shared.editsTablesAsMarkdown
         NotebookSettings.shared.editsTablesAsMarkdown = false
         defer { NotebookSettings.shared.editsTablesAsMarkdown = previous }
-        // A paragraph direction does not override the intrinsic direction of
-        // the letters in a word. Both directions still use native TextKit.
-        for (word, direction, hebrew) in [("שלום", "auto", true), ("שלום", "ltr", true),
-                                          ("hello", "auto", false), ("hello", "rtl", false)] {
+        // Notebook enters a neighbour at the physical text-frame edge and the
+        // current caret's y. Query that point in a separate native view, keeping
+        // its logical position and caret affinity together. This is Notebook's
+        // point-entry contract, not an assertion about UIKit keyboard navigation.
+        @MainActor
+        func nativeEntry(_ text: NSAttributedString, frame: CGRect, right: Bool,
+                         y: CGFloat) throws -> (offset: Int, caret: CGRect) {
+            let storage = NSTextStorage()
+            let layout = NSLayoutManager()
+            let container = NSTextContainer(size: CGSize(width: frame.width, height: 10_000))
+            container.lineFragmentPadding = 0
+            layout.usesFontLeading = true
+            layout.addTextContainer(container)
+            storage.addLayoutManager(layout)
+            let native = UITextView(frame: CGRect(x: 0, y: 0, width: frame.width, height: 10_000),
+                                    textContainer: container)
+            native.textContainerInset = .zero
+            native.contentInset = .zero
+            native.isScrollEnabled = false
+            storage.setAttributedString(text)
+            native.layoutIfNeeded()
+            container.size = CGSize(width: frame.width, height: 10_000)
+            layout.ensureLayout(for: container)
+            let point = CGPoint(x: right ? 0 : frame.width,
+                                y: min(max(y - frame.minY, 0), max(0, layout.usedRect(for: container).height - 1)))
+            let position = try XCTUnwrap(native.closestPosition(to: point))
+            let offset = native.offset(from: native.beginningOfDocument, to: position)
+            return (offset, native.caretRect(for: position).offsetBy(dx: frame.minX, dy: frame.minY))
+        }
+        func assertCaret(_ actual: CGRect, _ expected: CGRect, context: String,
+                         file: StaticString = #filePath, line: UInt = #line) {
+            XCTAssertEqual(actual.minX, expected.minX, accuracy: 0.5, context, file: file, line: line)
+            XCTAssertEqual(actual.minY, expected.minY, accuracy: 0.5, context, file: file, line: line)
+            XCTAssertEqual(actual.width, expected.width, accuracy: 0.5, context, file: file, line: line)
+            XCTAssertEqual(actual.height, expected.height, accuracy: 0.5, context, file: file, line: line)
+        }
+        for (word, direction) in [("שלום", "auto"), ("שלום", "ltr"),
+                                  ("hello", "auto"), ("hello", "rtl")] {
             let converted = try NotesRichArchive.convertHTML("""
             <table><tr><td>before</td>
             <td dir="\(direction)" style="text-align:start">\(word)</td>
@@ -862,6 +896,9 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
                 XCTAssertEqual(drawn.model.rows[0][1].string, word)
                 XCTAssertGreaterThan(grid.contents[0][1].length, word.utf16.count,
                                      "The original cell must contain hidden rich metadata")
+                let targetFrame = try XCTUnwrap(drawn.model.textFrame(row: 0, column: 1, in: drawn.rect))
+                let entryY = try XCTUnwrap(editor.tableCaretRect(at: value.selectedRange.location)).midY
+                let expected = try nativeEntry(drawn.model.rows[0][1], frame: targetFrame, right: right, y: entryY)
                 try sendGridArrow(right, in: view)
                 let selection = value.selectedRange
                 XCTAssertEqual(selection.length, 0)
@@ -872,21 +909,15 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
                 let sourceOffset = selection.location - grid.contents[0][1].location
                 XCTAssertTrue(map.indices.contains(sourceOffset))
                 guard map.indices.contains(sourceOffset) else { continue }
-                let expected = right == hebrew ? word.utf16.count : 0
-                XCTAssertEqual(map[sourceOffset], expected,
-                               "The native arrow must enter the physical edge, not the metadata's direction: \(word), dir=\(direction), right=\(right)")
-                // A separate native UITextView supplies the visible run edge;
-                // the original assertions above still require the same source offset.
-                let frame = try XCTUnwrap(current.model.textFrame(row: 0, column: 1, in: current.rect))
-                let native = try nativeCellSelection(current.model.rows[0][1], width: frame.width,
-                    range: NSRange(location: 0, length: word.utf16.count))
-                let start = expected == 0
-                let endpoint = try XCTUnwrap(native.first { start ? $0.containsStart : $0.containsEnd })
-                let physicalRight = start == (endpoint.writingDirection == .rightToLeft)
-                let nativeX = physicalRight ? endpoint.rect.maxX : endpoint.rect.minX
+                let context = "Notebook physical entry: \(word), dir=\(direction), right=\(right)"
+                XCTAssertEqual(map[sourceOffset], expected.offset, context)
                 let caret = try XCTUnwrap(editor.tableCaretRect(at: selection.location))
-                XCTAssertEqual(caret.minX, frame.minX + nativeX, accuracy: 0.5,
-                               "The cell caret must sit at the actual native run edge: \(word), dir=\(direction), right=\(right)")
+                assertCaret(caret, expected.caret, context: context)
+                selectionDiagnostic("native-caret-entry", [
+                    "context": context, "expectedOffset": expected.offset, "actualOffset": map[sourceOffset],
+                    "expectedCaret": selectionDiagnosticRect(expected.caret),
+                    "actualCaret": selectionDiagnosticRect(caret)
+                ])
                 try assertNativeTableCaret(view, editor: editor, at: selection.location)
                 XCTAssertEqual(value.source, converted.markdown)
                 XCTAssertEqual(store.writes, 0)
@@ -896,15 +927,28 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
             // into a rich cell within a row.
             let grid = try XCTUnwrap(editor.activeGrid)
             try value.select(NSRange(location: grid.contents[0][2].upperBound, length: 0))
+            let beforeRow = try XCTUnwrap(editor.gridDrawing(grid))
+            let nextFrame = try XCTUnwrap(beforeRow.model.textFrame(row: 1, column: 0, in: beforeRow.rect))
+            let entryY = try XCTUnwrap(editor.tableCaretRect(at: value.selectedRange.location)).midY
+            let expectedRow = try nativeEntry(beforeRow.model.rows[1][0], frame: nextFrame, right: true, y: entryY)
             try sendGridArrow(true, in: view)
             XCTAssertEqual(grid.cell(at: value.selectedRange.location).map { [$0.row, $0.column] }, [1, 0])
             let lower = try XCTUnwrap(editor.gridDrawing(grid))
             XCTAssertEqual(lower.model.rows[1][0].string, word)
             let map = lower.model.maps[1][0]
-            let leftEdge = hebrew ? word.utf16.count : 0
+            let leftEdge = expectedRow.offset
             let landed = value.selectedRange.location - grid.contents[1][0].location
             XCTAssertTrue(map.indices.contains(landed))
             if map.indices.contains(landed) { XCTAssertEqual(map[landed], leftEdge) }
+            let rowCaret = try XCTUnwrap(editor.tableCaretRect(at: value.selectedRange.location))
+            let rowContext = "Notebook next-row physical entry: \(word), dir=\(direction), right=true"
+            assertCaret(rowCaret, expectedRow.caret, context: rowContext)
+            selectionDiagnostic("native-caret-entry", [
+                "context": rowContext, "expectedOffset": expectedRow.offset,
+                "actualOffset": map.indices.contains(landed) ? map[landed] : -1,
+                "expectedCaret": selectionDiagnosticRect(expectedRow.caret),
+                "actualCaret": selectionDiagnosticRect(rowCaret)
+            ])
             let leftSource = try XCTUnwrap(map.firstIndex(of: leftEdge))
             try value.select(NSRange(location: grid.contents[1][0].location + leftSource, length: 0))
             try sendGridArrow(false, in: view)

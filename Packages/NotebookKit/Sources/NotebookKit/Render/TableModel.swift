@@ -451,6 +451,14 @@ final class TableModel {
     /// The caret at a place in what a cell shows: as tall as its text, from above the letters to below them.
     func caretRect(row: Int, column: Int, at offset: Int, in rect: CGRect) -> CGRect? {
         guard let frame = textFrame(row: row, column: column, in: rect), let text = rows[safe: row]?[safe: column] else { return nil }
+        #if !os(macOS)
+        // Use UIKit's caret for this logical position, including its bidi affinity
+        // and pixel rounding. The empty-cell fallback remains below.
+        let place = min(max(0, offset), text.length)
+        if text.length > 0, let caret = CellSelection.carets(text, width: frame.width, offsets: [place])[place] {
+            return caret.offsetBy(dx: frame.minX, dy: frame.minY)
+        }
+        #endif
         let fallback = row == 0 && hasHeader ? Self.headerFont : Self.font
         return CellText.measure(text, width: frame.width) { layout, container in
             let length = text.length
@@ -513,15 +521,6 @@ final class TableModel {
     func horizontalOffset(row: Int, column: Int, from offset: Int, right: Bool, in rect: CGRect) -> Int? {
         guard let frame = textFrame(row: row, column: column, in: rect), let text = rows[safe: row]?[safe: column], text.length > 0 else { return nil }
         return CellText.measure(text, width: frame.width) { layout, container in
-            func point(_ place: Int) -> CGPoint {
-                let glyph = layout.glyphIndexForCharacter(at: min(place, text.length - 1))
-                let character = min(place, text.length - 1)
-                let line = layout.lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil)
-                let location = layout.location(forGlyphAt: glyph)
-                let insertion = layout.insertionPoint(forCharacterAt: character, at: place, in: container)
-                return CGPoint(x: line.minX + (insertion?.x ?? location.x), y: line.midY)
-            }
-            let current = point(min(max(0, offset), text.length))
             let string = text.string as NSString
             var places = [0]
             var index = 0
@@ -529,6 +528,24 @@ final class TableModel {
                 index = string.rangeOfComposedCharacterSequence(at: index).upperBound
                 places.append(index)
             }
+            let currentPlace = min(max(0, offset), text.length)
+            #if !os(macOS)
+            // Prepare the same private UIKit cache once for the whole cell. Keep
+            // TextKit's original line grouping while using the drawn caret's x.
+            let carets = CellSelection.carets(text, width: frame.width, offsets: places + [currentPlace])
+            #endif
+            func point(_ place: Int) -> CGPoint {
+                let glyph = layout.glyphIndexForCharacter(at: min(place, text.length - 1))
+                let character = min(place, text.length - 1)
+                let line = layout.lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil)
+                #if !os(macOS)
+                if let caret = carets[place] { return CGPoint(x: caret.minX, y: line.midY) }
+                #endif
+                let location = layout.location(forGlyphAt: glyph)
+                let insertion = layout.insertionPoint(forCharacterAt: character, at: place, in: container)
+                return CGPoint(x: line.minX + (insertion?.x ?? location.x), y: line.midY)
+            }
+            let current = point(currentPlace)
             let candidates = places.filter { $0 != offset }.map { ($0, point($0)) }
             let sameLine = candidates.filter { abs($0.1.y - current.y) < 1 && (right ? $0.1.x > current.x + 0.5 : $0.1.x < current.x - 0.5) }
             if let nearest = sameLine.min(by: { abs($0.1.x - current.x) < abs($1.1.x - current.x) }) { return nearest.0 }
@@ -867,9 +884,9 @@ enum CellText {
 
 
 #if !os(macOS)
-/// UIKit owns the geometry and affinity of selection handles. This private TextKit 1 view
+/// UIKit owns the geometry and affinity of carets and selection handles. This private TextKit 1 view
 /// measures only the current rendered cell; it never joins an editor's window or text storage.
-/// Keeping its stack separate leaves CellText's drawing, caret and hit-test caches untouched.
+/// Keeping its stack separate leaves CellText's drawing and hit-test cache untouched.
 @MainActor
 private enum CellSelection {
     private static let view: UITextView = {
@@ -888,10 +905,7 @@ private enum CellSelection {
         return view
     }()
 
-    static func endpoints(_ text: NSAttributedString, width: CGFloat,
-                          range: NSRange) -> [TableModel.SelectionFragment] {
-        guard width > 0, range.location >= 0, range.length > 0,
-              range.upperBound <= text.length else { return [] }
+    private static func preparedView(_ text: NSAttributedString, width: CGFloat) -> UITextView {
         let view = self.view
         if view.bounds.width != width {
             view.frame = CGRect(x: 0, y: 0, width: width, height: 10_000)
@@ -904,6 +918,28 @@ private enum CellSelection {
         let size = CGSize(width: width, height: 10_000)
         if view.textContainer.size != size { view.textContainer.size = size }
         view.layoutManager.ensureLayout(for: view.textContainer)
+        return view
+    }
+
+    /// Snapshot values only; UIKit positions never outlive this cell measurement.
+    static func carets(_ text: NSAttributedString, width: CGFloat, offsets: [Int]) -> [Int: CGRect] {
+        guard width > 0, text.length > 0 else { return [:] }
+        let view = preparedView(text, width: width)
+        var result: [Int: CGRect] = [:]
+        for offset in offsets where offset >= 0 && offset <= text.length {
+            guard let position = view.position(from: view.beginningOfDocument, offset: offset) else { continue }
+            let caret = view.caretRect(for: position)
+            guard !caret.isNull, !caret.isInfinite, caret.height > 0 else { continue }
+            result[offset] = caret
+        }
+        return result
+    }
+
+    static func endpoints(_ text: NSAttributedString, width: CGFloat,
+                          range: NSRange) -> [TableModel.SelectionFragment] {
+        guard width > 0, range.location >= 0, range.length > 0,
+              range.upperBound <= text.length else { return [] }
+        let view = preparedView(text, width: width)
         guard let first = view.position(from: view.beginningOfDocument, offset: range.location),
               let last = view.position(from: view.beginningOfDocument, offset: range.upperBound),
               let selected = view.textRange(from: first, to: last) else { return [] }
