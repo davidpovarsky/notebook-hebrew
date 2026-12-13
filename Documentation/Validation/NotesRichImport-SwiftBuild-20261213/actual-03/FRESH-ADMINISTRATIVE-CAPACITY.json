@@ -1,0 +1,61 @@
+{
+  "at": "2026-12-13T08:51:12.969389+00:00",
+  "callerGID": 991,
+  "callerGroups": [
+    991,
+    1003
+  ],
+  "callerUID": 999,
+  "counts": {
+    "hostTasks": 266,
+    "pidMax": 4194304,
+    "processes": 159,
+    "threadsMax": 115675,
+    "uidTasks": 11,
+    "vanished": 0
+  },
+  "limits": {
+    "RLIMIT_AS": [
+      -1,
+      -1
+    ],
+    "RLIMIT_NOFILE": [
+      1024,
+      524288
+    ],
+    "RLIMIT_NPROC": [
+      57837,
+      57837
+    ],
+    "RLIMIT_STACK": [
+      8388608,
+      -1
+    ]
+  },
+  "outsideTaskReserve": 16,
+  "parentCgroups": [
+    {
+      "memory.current": "3389333504",
+      "memory.max": "max",
+      "path": "/sys/fs/cgroup/system.slice/sentinelx-cloud-core.service",
+      "pids.current": "8",
+      "pids.max": "17351"
+    },
+    {
+      "memory.current": "5686620160",
+      "memory.max": "max",
+      "path": "/sys/fs/cgroup/system.slice",
+      "pids.current": "144",
+      "pids.max": "max"
+    },
+    {
+      "path": "/sys/fs/cgroup"
+    }
+  ],
+  "pass": true,
+  "serviceGroup": {
+    "id": 1003,
+    "name": "chatgpt-agent"
+  },
+  "serviceTasksMax": 256
+}
