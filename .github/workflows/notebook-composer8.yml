@@ -1,0 +1,73 @@
+name: Notebook original AppKit action and composer lifetime host (8)
+
+on:
+  push:
+    branches:
+      - test/notebook-miniapps-composer8-apphost01-yoav-20261213-3ebed39c
+    paths:
+      - Tools/Validation/composer8/DISPATCH-V3-20261213.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notebook-composer8-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  composer8:
+    if: github.ref == 'refs/heads/test/notebook-miniapps-composer8-apphost01-yoav-20261213-3ebed39c' && github.event.repository.private == false
+    runs-on: xcode-27
+    timeout-minutes: 35
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the immutable native source and CI controls
+        id: checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Packages/NotebookKit/
+            /Packages/NotesSyncKit/
+            /Packages/NotebookHanlinMiniApps/
+            /Tools/Validation/composer8/
+            /.github/workflows/notebook-composer8.yml
+
+      - name: Check out the original published nested Hanlin source
+        id: producer
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: davidpovarsky/hanlin-ai
+          ref: 621ab8ce82f122063c0c879219cfa1b1d93fd229
+          path: original-hanlin
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Packages/HanlinPlatform/
+            /Packages/HanlinPresentationSDK/
+            /Packages/HanlinMiniAppsBridge/
+            /Packages/HanlinTextStudioMiniApp/
+            /Packages/HanlinAgentSDK/
+
+      - name: Resolve, build and execute the original five action and three composer AppKit cases
+        run: python3 -B Tools/Validation/composer8/coordinator.py run
+
+      - name: Close the owned GUI jobs and process groups; emit original logs and receipts
+        if: always() && steps.checkout.outcome == 'success'
+        run: python3 -B Tools/Validation/composer8/coordinator.py close
+
+
+      - name: Preserve original Products and complete source-bound receipts
+        if: always() && steps.checkout.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: notebook-composer8-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/notebook-composer8-3e87dfad136e-${{ github.run_id }}-${{ github.run_attempt }}/delivery/
+          if-no-files-found: warn
+          retention-days: 1
+          compression-level: 0

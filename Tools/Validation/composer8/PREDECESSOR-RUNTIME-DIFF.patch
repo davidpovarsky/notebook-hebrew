@@ -1,0 +1,313 @@
+--- 8f14cb43fa32be30a8ff8db5f88c3b431d7bd356:Tools/Validation/action5/build_only.py
++++ Tools/Validation/composer8/build_only.py
+@@ -8,7 +8,7 @@
+ 
+ def main(root):
+     result = {"schema":1,"sourceSHA":SOURCE_SHA,"outcome":"FAILED","testOutcome":"NOT_RUN",
+-              "executedTests":0,"expectedTests":5,"phase":"preflight","startedAt":now(),"commands":[]}
++              "executedTests":0,"expectedTests":8,"phase":"preflight","startedAt":now(),"commands":[]}
+     source = allocation = None
+     try:
+         c = worker_entry(root,"build")
+--- 8f14cb43fa32be30a8ff8db5f88c3b431d7bd356:Tools/Validation/action5/ci_support.py
++++ Tools/Validation/composer8/ci_support.py
+@@ -2,12 +2,12 @@
+ from pathlib import Path
+ import datetime, hashlib, json, os, re, signal, subprocess, time
+ 
+-SOURCE_SHA = "bd550698e0cb80ffe3c5aeb39471cce46cb95c3d"
+-MANIFEST_SHA = "9a4b2793802af353c78640b89244c2c02d2946c3bca081d04d732f396d291338"
+-BRANCH = "refs/heads/test/notebook-miniapps-action5-apphost04-yoav-20261213-3ebed39c"
++SOURCE_SHA = "3e87dfad136ee74914293e0b8d6a0b3667e67fda"
++MANIFEST_SHA = "aefe8f9a7e546ed960da8707d147339b43e7b9c2e3ee5e895b4d33d5e57bea93"
++BRANCH = "refs/heads/test/notebook-miniapps-composer8-apphost01-yoav-20261213-3ebed39c"
+ DEVELOPER = "/Applications/Xcode_27.0.app/Contents/Developer"
+ GIB = 1024 ** 3
+-SOURCE_PARENT_SHA = "9a2a7bf01c66c597f3f6b7e3293199571227973b"
++SOURCE_PARENT_SHA = "7f8476d01685a2b03dd1ef4a2024cb57ce8eb1af"
+ CI_RAM_PROFILE = "isolated-github-vm-serial-2gib-work-512mib-reserve"
+ PRODUCER_SHA = "621ab8ce82f122063c0c879219cfa1b1d93fd229"
+ PRODUCER_PARENT_SHA = "5e95475217ff1531d1c7017c6c909a1fb1d1cbdc"
+@@ -76,12 +76,12 @@
+ def verify_ci(root):
+     c = context(root)
+     source = Path(c["source"])
+-    manifest_path = source / "Tools/Validation/action5/manifest.json"
++    manifest_path = source / "Tools/Validation/composer8/manifest.json"
+     assert sha(manifest_path) == MANIFEST_SHA
+     manifest = json.loads(manifest_path.read_text())
+     assert manifest["sourceSHA"] == SOURCE_SHA
+-    assert manifest["sourceFileCount"] == len(manifest["files"]) == 2151
+-    assert manifest["expectedTests"] == len(set(manifest["testNames"])) == 5
++    assert manifest["sourceFileCount"] == len(manifest["files"]) == 2154
++    assert manifest["expectedTests"] == len(set(manifest["testNames"])) == 8
+     assert checked_output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD"]).strip() == c["ciCommit"]
+     producer = source / "original-hanlin"
+     assert c["producerSource"] == str(producer.resolve(strict=True))
+--- 8f14cb43fa32be30a8ff8db5f88c3b431d7bd356:Tools/Validation/action5/coordinator.py
++++ Tools/Validation/composer8/coordinator.py
+@@ -1,4 +1,4 @@
+-"""Run the original AppKit host build and five cases once; close their real owned scope."""
++"""Run the original AppKit host build and eight cases once; close their real owned scope."""
+ from pathlib import Path
+ from product_retention import retain_products, deliver_receipts
+ from app_process import close_apps
+@@ -24,7 +24,7 @@
+     run_id, attempt = os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"]
+     assert re.fullmatch(r"[0-9]+", run_id) and re.fullmatch(r"[0-9]+", attempt)
+     temp = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+-    return temp / ("notebook-action5-" + SOURCE_SHA[:12] + "-" + run_id + "-" + attempt)
++    return temp / ("notebook-composer8-" + SOURCE_SHA[:12] + "-" + run_id + "-" + attempt)
+ 
+ def ps_rows():
+     return process_rows()
+@@ -184,14 +184,14 @@
+     for name in ("derived", "sources", "packages", "tmp", "GUI"):
+         (root / name).mkdir(mode=0o700)
+     source = Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True)
+-    assert HERE == source / "Tools/Validation/action5"
++    assert HERE == source / "Tools/Validation/composer8"
+     head = output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD"]).strip()
+     assert head == os.environ["GITHUB_SHA"]
+     assert output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD^"]).strip() == SOURCE_SHA
+     assert output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD^^"]).strip() == SOURCE_PARENT_SHA
+     changed = output(["/usr/bin/git", "-C", str(source), "diff", "--name-only", SOURCE_SHA, "HEAD"]).splitlines()
+-    assert changed and all(p == ".github/workflows/notebook-action5.yml" or
+-                           p.startswith("Tools/Validation/action5/") for p in changed)
++    assert changed and all(p == ".github/workflows/notebook-composer8.yml" or
++                           p.startswith("Tools/Validation/composer8/") for p in changed)
+     producer = (source / "original-hanlin").resolve(strict=True)
+     assert producer.parent == source and not (source / "original-hanlin").is_symlink()
+     assert output(["/usr/bin/git", "-C", str(producer), "rev-parse", "HEAD"]).strip() == PRODUCER_SHA
+@@ -209,9 +209,9 @@
+          "githubRef": os.environ["GITHUB_REF"], "githubRepository": os.environ["GITHUB_REPOSITORY"],
+          "runnerName": os.environ.get("RUNNER_NAME"), "runnerEnvironment": os.environ["RUNNER_ENVIRONMENT"],
+          "developerDir": DEVELOPER, "python": str(Path(sys.executable).resolve(strict=True)),
+-         "controlFiles": {"Tools/Validation/action5/" + n: sha(HERE / n) for n in CONTROL_NAMES},
++         "controlFiles": {"Tools/Validation/composer8/" + n: sha(HERE / n) for n in CONTROL_NAMES},
+          "createdAt": now(), "canonicalMacCacheOrLeaseUsed": False}
+-    c["controlFiles"][".github/workflows/notebook-action5.yml"] = sha(source / ".github/workflows/notebook-action5.yml")
++    c["controlFiles"][".github/workflows/notebook-composer8.yml"] = sha(source / ".github/workflows/notebook-composer8.yml")
+     save(root, "CI-CONTEXT.json", c)
+     verify_ci(root)
+     plan = {"workspace": str(source), "derived": str(root / "derived"),
+@@ -245,7 +245,7 @@
+     allocation(root, phase)
+     path = root / "GUI-JOBS.json"
+     items = json.loads(path.read_text()) if path.exists() else []
+-    item = {"phase": phase, "label": "com.notebook.qa.action5." + c["runKey"] + "-" + phase,
++    item = {"phase": phase, "label": "com.notebook.qa.composer8." + c["runKey"] + "-" + phase,
+             "absenceVerified": False, "submitted": False}
+     items.append(item); save(root, "GUI-JOBS.json", items)
+     assert not gui_state(root, item)["present"], "Owned GUI label already exists"
+@@ -293,7 +293,7 @@
+         prepare(root); entered = True
+         launch_phase(root, "build", 1260, result)  # One natural resolve240, original build900, return reserve120.
+         native = launch_phase(root, "test", 480, result)
+-        assert native["testCountPassed"] == 5 and not native["missingOrFailed"] and not native["unexpectedCases"]
++        assert native["testCountPassed"] == 8 and not native["missingOrFailed"] and not native["unexpectedCases"]
+         result["nativeStatus"] = "PASSED"
+         result["status"] = "TESTS_PASSED_PHYSICAL_HANDOFF_PENDING"
+     except BaseException as error:
+@@ -340,14 +340,14 @@
+     allowed_suffixes = {".json", ".jsonl", ".log", ".txt", ".stdout", ".stderr"}
+     for p in sorted(root.iterdir()):
+         if p.is_file() and (p.suffix in allowed_suffixes or p.name == "Package.resolved"):
+-            print("::group::action5/" + p.name, flush=True)
++            print("::group::composer8/" + p.name, flush=True)
+             print(p.read_text(errors="replace"), flush=True)
+             print("::endgroup::", flush=True)
+     gui = root / "GUI"
+     if gui.exists():
+         for p in sorted(gui.iterdir()):
+             if p.suffix in {".stdout", ".stderr"}:
+-                print("::group::action5/GUI/" + p.name, flush=True)
++                print("::group::composer8/GUI/" + p.name, flush=True)
+                 print(p.read_text(errors="replace"), flush=True)
+                 print("::endgroup::", flush=True)
+ 
+--- 8f14cb43fa32be30a8ff8db5f88c3b431d7bd356:Tools/Validation/action5/test_only.py
++++ Tools/Validation/composer8/test_only.py
+@@ -1,15 +1,15 @@
+-"""Execute only the five unchanged original ActionOwnership cases in the real app."""
++"""Execute only the unchanged original ActionOwnership5 and new composer3 cases in the real app."""
+ from pathlib import Path
+ import fcntl, json, os, subprocess, sys, time, traceback
+ from ci_support import (SOURCE_SHA, DEVELOPER, now, sha, save, worker_entry, verify_ci,
+                         capacity, run_owned, verify_dependencies, growth)
+-from xcode_support import (TARGET, TEST_CLASS, verify_built_host, seed_metadata,
++from xcode_support import (TARGET, TEST_CLASSES, verify_built_host, seed_metadata,
+                            observed_cases, qualify_xcresult)
+ from app_process import AppHostMonitor, close_apps
+ 
+ def main(root):
+     result={"schema":1,"sourceSHA":SOURCE_SHA,"phase":"preflight","outcome":"FAILED",
+-            "nativeStatus":"NOT_RUN","expectedTests":5,"executedCases":0,"testCountPassed":0,
++            "nativeStatus":"NOT_RUN","expectedTests":8,"executedCases":0,"testCountPassed":0,
+             "missingOrFailed":[],"unexpectedCases":[],"commands":[],"startedAt":now()}
+     source=allocation=None
+     try:
+@@ -25,7 +25,7 @@
+             result["bootstrap"]={"manager":manager,"uid":manageruid}
+             build=json.loads((root/"BUILD-RESULT.json").read_text())
+             assert build["sourceSHA"]==SOURCE_SHA and build["outcome"]=="BUILD_PASSED_TESTS_NOT_RUN"
+-            assert build["executedTests"]==0 and build["expectedTests"]==5
++            assert build["executedTests"]==0 and build["expectedTests"]==8
+             assert build["hostReceiptSHA256"]==sha(root/"BUILT-HOST.json")
+             result["buildReceiptSHA256"]=sha(root/"BUILD-RESULT.json")
+             allocation=json.loads((root/"TEST-ALLOCATION.json").read_text())
+@@ -36,13 +36,14 @@
+             assert deps==json.loads((root/"RESOLVE-RESULT.json").read_text())["dependencies"]
+             seed_metadata(root,source,require_resolved=True)
+             host=verify_built_host(root,admission=True)
+-            methods=[x.rsplit("/",1)[1] for x in manifest["testNames"]]
+-            assert len(methods)==len(set(methods))==5
++            methods=[x.split(".",1)[1] for x in manifest["testNames"]]
++            assert {x.split("/",1)[0] for x in methods}==set(TEST_CLASSES)
++            assert len(methods)==len(set(methods))==8
+             command=["/usr/bin/xcodebuild","test-without-building","-xctestrun",host["descriptor"]["path"],
+                      "-destination","platform=macOS,arch=arm64","-destination-timeout","60",
+                      "-parallel-testing-enabled","NO","-resultBundlePath",str(root/"Tests.xcresult")]
+-            command+=["-only-testing:"+TARGET+"/"+TEST_CLASS+"/"+name for name in methods]
+-            save(root,"TEST-COMMAND.json",{"command":command,"timeoutSeconds":300,"expectedTests":5,
++            command+=["-only-testing:"+TARGET+"/"+name for name in methods]
++            save(root,"TEST-COMMAND.json",{"command":command,"timeoutSeconds":300,"expectedTests":8,
+                  "sourceSHA":SOURCE_SHA,"methods":methods,"newBuildReceiptSHA256":result["buildReceiptSHA256"],
+                  "actualLifecycleGate":"Original setup and fixture require NSApplication.isRunning/regular and active visible NSWindow; no host-state mutation by control"})
+             result["phase"]="test"
+@@ -66,7 +67,7 @@
+             assert result["extract-summary-exit"]==result["extract-tests-exit"]==0
+             qualification=qualify_xcresult(json.loads((root/"XCRESULT-summary.json").read_text()),
+                 json.loads((root/"XCRESULT-tests.json").read_text()),(root/"native.log").read_text(errors="replace"),methods)
+-            save(root,"EXACT5-QUALIFICATION.json",qualification);result["qualification"]=qualification
++            save(root,"EXACT8-QUALIFICATION.json",qualification);result["qualification"]=qualification
+             assert verify_dependencies(root,source,plan)==deps
+             seed_metadata(root,source,require_resolved=True)
+             verify_built_host(root,admission=True)
+--- 8f14cb43fa32be30a8ff8db5f88c3b431d7bd356:Tools/Validation/action5/xcode_support.py
++++ Tools/Validation/composer8/xcode_support.py
+@@ -1,4 +1,4 @@
+-"""Explicit macOS Xcode binding for the original five application-hosted cases."""
++"""Explicit macOS Xcode binding for the original five action and three composer application-hosted cases."""
+ from pathlib import Path
+ from collections import Counter
+ import json, os, plistlib, re, subprocess, time
+@@ -8,7 +8,7 @@
+ HOST = "NotebookMiniAppsActionNativeHost"
+ TARGET = "NotebookMiniAppsActionNativeTests"
+ MODULE = "NotebookInlineMiniAppsTests"
+-TEST_CLASS = "NotebookMiniAppActionOwnershipTests"
++TEST_CLASSES = ("NotebookMiniAppActionOwnershipTests", "NotebookMiniAppComposerLifecycleTests")
+ PROJECT_REL = "Packages/NotebookHanlinMiniApps/NativeTests/macOS/" + HOST + ".xcodeproj"
+ SEED_REL = PROJECT_REL + "/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+ SEED_SHA = "af310a76bacc76462ec56ce03593c27b9deab00aab35553740f352df337a2bdd"
+@@ -387,17 +387,17 @@
+ def case_method(identifier):
+     assert isinstance(identifier, str)
+     value = identifier.removesuffix("()")
+-    match = re.fullmatch(r"(?:(?:NotebookInlineMiniAppsTests[./])?NotebookMiniAppActionOwnershipTests/)(test\w+)", value)
++    match = re.fullmatch(r"(?:(?:NotebookInlineMiniAppsTests[./])?(NotebookMiniAppActionOwnershipTests|NotebookMiniAppComposerLifecycleTests)/)(test\w+)", value)
+     if not match:
+         raise ValueError("Unknown or foreign XCTest identity: " + value)
+-    return match.group(1)
++    return match.group(1) + "/" + match.group(2)
+ 
+ def qualify_xcresult(summary, tree, log_text, methods):
+     expected = Counter(methods)
+-    assert len(expected) == len(methods) == 5 and all(count == 1 for count in expected.values())
+-    assert summary["passedTests"] == 5 and summary["failedTests"] == summary["skippedTests"] == 0
++    assert len(expected) == len(methods) == 8 and all(count == 1 for count in expected.values())
++    assert summary["passedTests"] == 8 and summary["failedTests"] == summary["skippedTests"] == 0
+     if "totalTestCount" in summary:
+-        assert summary["totalTestCount"] == 5
++        assert summary["totalTestCount"] == 8
+     cases = []
+     def walk(node):
+         if isinstance(node, dict):
+@@ -416,7 +416,7 @@
+     assert all(row["result"]=="Passed" for row in cases)
+     raw = observed_cases(log_text)
+     assert not raw["rejected"] and Counter(raw["started"])==expected and Counter(raw["passed"])==expected
+-    return {"exactCaseCount":5,"cases":cases,"startedExactlyOnce":True,"passedExactlyOnce":True,
++    return {"exactCaseCount":8,"cases":cases,"startedExactlyOnce":True,"passedExactlyOnce":True,
+             "skipped":0,"unexpectedCases":[],"testCaseLines":raw["testCaseLines"]}
+ 
+ def observed_cases(text):
+@@ -428,7 +428,8 @@
+             continue
+         module, case_class, method, outcome = match.groups()
+         lines.append(line)
+-        assert module in (None,MODULE) and case_class==TEST_CLASS, line
++        assert module in (None,MODULE) and case_class in TEST_CLASSES, line
++        method=case_class+"/"+method
+         if outcome=="started":
+             started.append(method)
+         elif outcome=="passed":
+--- 8f14cb43fa32be30a8ff8db5f88c3b431d7bd356:.github/workflows/notebook-action5.yml
++++ .github/workflows/notebook-composer8.yml
+@@ -1,22 +1,22 @@
+-name: Notebook original AppKit action ownership host (5)
++name: Notebook original AppKit action and composer lifetime host (8)
+ 
+ on:
+   push:
+     branches:
+-      - test/notebook-miniapps-action5-apphost04-yoav-20261213-3ebed39c
++      - test/notebook-miniapps-composer8-apphost01-yoav-20261213-3ebed39c
+     paths:
+-      - Tools/Validation/action5/DISPATCH-V3-20261213.json
++      - Tools/Validation/composer8/DISPATCH-V3-20261213.json
+ 
+ permissions:
+   contents: read
+ 
+ concurrency:
+-  group: notebook-action5-${{ github.ref }}
++  group: notebook-composer8-${{ github.ref }}
+   cancel-in-progress: false
+ 
+ jobs:
+-  action5:
+-    if: github.ref == 'refs/heads/test/notebook-miniapps-action5-apphost04-yoav-20261213-3ebed39c' && github.event.repository.private == false
++  composer8:
++    if: github.ref == 'refs/heads/test/notebook-miniapps-composer8-apphost01-yoav-20261213-3ebed39c' && github.event.repository.private == false
+     runs-on: xcode-27
+     timeout-minutes: 35
+     env:
+@@ -34,8 +34,8 @@
+             /Packages/NotebookKit/
+             /Packages/NotesSyncKit/
+             /Packages/NotebookHanlinMiniApps/
+-            /Tools/Validation/action5/
+-            /.github/workflows/notebook-action5.yml
++            /Tools/Validation/composer8/
++            /.github/workflows/notebook-composer8.yml
+ 
+       - name: Check out the original published nested Hanlin source
+         id: producer
+@@ -54,20 +54,20 @@
+             /Packages/HanlinTextStudioMiniApp/
+             /Packages/HanlinAgentSDK/
+ 
+-      - name: Resolve, build and execute the original five AppKit cases
+-        run: python3 -B Tools/Validation/action5/coordinator.py run
++      - name: Resolve, build and execute the original five action and three composer AppKit cases
++        run: python3 -B Tools/Validation/composer8/coordinator.py run
+ 
+       - name: Close the owned GUI jobs and process groups; emit original logs and receipts
+         if: always() && steps.checkout.outcome == 'success'
+-        run: python3 -B Tools/Validation/action5/coordinator.py close
++        run: python3 -B Tools/Validation/composer8/coordinator.py close
+ 
+ 
+       - name: Preserve original Products and complete source-bound receipts
+         if: always() && steps.checkout.outcome == 'success'
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: notebook-action5-${{ github.run_id }}-${{ github.run_attempt }}
+-          path: ${{ runner.temp }}/notebook-action5-bd550698e0cb-${{ github.run_id }}-${{ github.run_attempt }}/delivery/
++          name: notebook-composer8-${{ github.run_id }}-${{ github.run_attempt }}
++          path: ${{ runner.temp }}/notebook-composer8-3e87dfad136e-${{ github.run_id }}-${{ github.run_attempt }}/delivery/
+           if-no-files-found: warn
+           retention-days: 1
+           compression-level: 0
