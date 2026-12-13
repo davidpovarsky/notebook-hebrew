@@ -1,0 +1,72 @@
+# Hosted consumer validation
+
+`prepare-host.py` creates a new Xcode validation project for the existing
+Notebook native consumer test. It copies these **unchanged original** files
+from anytype-swift `e16c4ddffa7b6e594e50a2296b36556398c902c3`:
+
+- `NativeApp/TestHost/AnyNativeTestHostApp.swift`
+- `NativeApp/TestHost/NativeTestHost.entitlements`
+- `NativeApp/Info.plist`
+
+The host stays empty and does not start a second runtime. Its original Keychain
+entitlements, Swift 6/Cxx unit-test configuration, bundle loader and runpaths
+remain in use. The generated project changes only the isolated host identities
+and the local consumer package bindings. No producer project, product entry
+point or runtime is rewritten.
+
+The preparer requires explicit absolute source roots and exact Notebook,
+Unified Documents and TorahInspectorKit Git revisions. It compares each used
+manifest, the test source and the copied host files against their selected
+Git objects. It refuses an existing output directory. `PREPARED.json` records
+the exact source hashes and environment; its status is
+`SOURCE_ONLY_NOT_BUILT`.
+
+The current prepared source uses Notebook
+`98d52e3c95e81324c96666a7741aaaa5119a4a93`, including NotebookKit tree
+`86b8af429c191f1e3ea95784f1a6a5b2fd6e35cf`, original anytype `e16c4d`
+and original TorahInspectorKit `fc4b0aca347e6ad9f9172231b3f06d0fba184fea`.
+The hosted test blob `5208ceb2302b7d9dfa19101bb7207084b8640c9b` is identical
+to the reviewed Notebook consumer in `b9d4a08e`.
+
+## Preparing an owned validation project
+
+Run the preparer with the already verified original source roots:
+
+```text
+python3 prepare-host.py
+  --notebook-root <absolute Notebook checkout>
+  --notebook-revision <full exact Notebook commit>
+  --unified-root <absolute original e16 checkout>
+  --torah-root <absolute original fc4 checkout>
+  --output <new private validation directory>
+```
+
+The one selected XCTest method is:
+
+`NotebookUnifiedNativeHostTests/NotebookNativeManagedEditorHostedTests/testOriginalWorkspaceRevokesMountedEditorAndRetainsCommittedCreationAcrossReopen`
+
+Before actual Apple work, the owning controller must separately verify the
+original installed Hanlin application profile, original
+`verified-unified-managed-complete-rich-v1` native artifact, physical source
+inventory, available resources and exact build/test descriptor. Use the original
+application-source producer/checker at the actual host path; the application
+marker binds absolute paths and is not a relocation receipt.
+
+The prepared environment uses only the original supported source-root and
+artifact selectors. No additional capability flag, test skip, replacement
+transport or producer schema is supplied. The selected complete-rich archive is
+`ee7d4d9942dbd336d64fdab7056b0170297ad6a36b62895acc1219322dfdd76f`;
+the prior source/artifact verification remains under
+`../Verification/NativeCompleteRich/`.
+
+## Current status
+
+The original SDK73ff application installer and a separate unchanged
+`application-v1 --check` **passed on GCP** after recovery of original Git
+objects. Exact receipts and the full application inventory are preserved under
+`../Verification/SDK73ff/Recovery02/`.
+
+The generated Xcode project is source preparation only. Apple compilation,
+module type checking, linking and execution of the hosted test are still
+**NOT_RUN**. The original failed installation and rejected donor copies remain
+documented separately; they were not converted into passing receipts.
