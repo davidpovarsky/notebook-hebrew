@@ -14,6 +14,8 @@ public enum NoteExporter {
 
     /// Asks where to save, then writes the note there.
     public static func export(_ editor: EditorController, title: String, as format: Format, from window: NSWindow?) {
+        // The chosen title and document must still belong together when the panel returns.
+        let request = SaveRequest(editor: editor, title: title, format: format)
         let panel = NSSavePanel()
         panel.allowedContentTypes = [format.type]
         panel.nameFieldStringValue = title.isEmpty ? String(localized: "Untitled", bundle: .module) : title
@@ -21,15 +23,38 @@ public enum NoteExporter {
         let save: (NSApplication.ModalResponse) -> Void = { response in
             guard response == .OK, let url = panel.url else { return }
             Task { @MainActor in
-                let data = await self.data(for: editor, title: title, as: format)
                 do {
-                    try data?.write(to: url, options: .atomic)
+                    try await request.write(to: url)
                 } catch {
                     NSAlert(error: error).runModal()
                 }
             }
         }
         if let window { panel.beginSheetModal(for: window, completionHandler: save) } else { save(panel.runModal()) }
+    }
+
+    /// One save panel's original note. A later load or owner cannot use its chosen filename.
+    @MainActor
+    final class SaveRequest {
+        private let context: ResolvingDelegate
+        private let title: String
+        private let format: Format
+
+        init(editor: EditorController, title: String, format: Format) {
+            context = ResolvingDelegate(source: editor)
+            self.title = title
+            self.format = format
+        }
+
+        @discardableResult
+        func write(to url: URL) async throws -> Bool {
+            guard let editor = context.currentSource else { return false }
+            let data = await NoteExporter.data(for: editor, title: title, as: format)
+            // Rendering may wait for assets or re-enter a host callback.
+            guard context.currentSource === editor, let data else { return false }
+            try data.write(to: url, options: .atomic)
+            return true
+        }
     }
 
     /// The system's print panel, with its preview and Save as PDF.
@@ -133,6 +158,15 @@ public enum NoteExporter {
             hadDelegate = source.delegate != nil
             load = source.loadCount
             folder = source.folder?.standardizedFileURL
+        }
+
+        /// A save request also needs the captured owner before it creates a rendering copy.
+        var currentSource: EditorController? {
+            guard !invalidated, let source, isCurrent(source, delegate: sourceDelegate) else {
+                invalidated = true
+                return nil
+            }
+            return source
         }
 
         private func isCurrent(_ source: EditorController,

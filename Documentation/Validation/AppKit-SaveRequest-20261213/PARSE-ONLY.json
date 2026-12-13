@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-13T23:23:32.601769+00:00",
+  "checks": [
+    {
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-frontend",
+        "-parse",
+        "-target",
+        "arm64-apple-macos27.0",
+        "Packages/NotebookKit/Sources/NotebookKit/Editor/NoteExporter.swift",
+        "Packages/NotebookKit/Tests/NotebookKitTests/NoteExporterSaveRequestTests.swift"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-frontend",
+        "-parse",
+        "-target",
+        "arm64-apple-ios27.0-simulator",
+        "Packages/NotebookKit/Sources/NotebookKit/Editor/NoteExporter.swift",
+        "Packages/NotebookKit/Tests/NotebookKitTests/NoteExporterSaveRequestTests.swift"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "sourceSHA256": {
+    "Packages/NotebookKit/Sources/NotebookKit/Editor/NoteExporter.swift": "1d3fd14aa33f27c2f2f4e9cdfbad563612e7de7002b854d5605ebcdc7e180f6a",
+    "Packages/NotebookKit/Tests/NotebookKitTests/NoteExporterSaveRequestTests.swift": "e7fd04282263c4517aa6144af49fabe0de97bd35f6dcb6a826385d81e437b591"
+  },
+  "scope": "Linux Swift6.4.3 syntax parse only; Apple typecheck/compile/runtime NOT_RUN"
+}
