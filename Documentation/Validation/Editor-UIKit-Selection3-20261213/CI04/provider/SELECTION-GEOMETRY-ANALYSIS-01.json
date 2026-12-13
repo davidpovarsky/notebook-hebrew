@@ -1,0 +1,4208 @@
+{
+  "schema": 1,
+  "analysisOnly": true,
+  "sourceSHA": "df5fdbae15ae625c54a4e2a2c3e42edab298e666",
+  "input": {
+    "path": "/mnt/development/projects/evidence/notebook-uikit-selection3-ci-ilan-3ebed39c/diagnostic01/artifact-16690926099/evidence/uikit-test/test.log",
+    "bytes": 94227,
+    "sha256": "cfb5e388d3f3bda750880f45972ddc5a237977bfbc091400b03d4d241feffc9a"
+  },
+  "status": "DIAGNOSTIC_RECORDS_PRESENT",
+  "recordCounts": {
+    "case": 8,
+    "native": 9,
+    "endpoint-comparison": 16
+  },
+  "malformed": [],
+  "records": [
+    {
+      "line": 28,
+      "method": "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "kind": "case",
+      "value": {
+        "column": 0,
+        "name": "mixed-single-cell"
+      }
+    },
+    {
+      "line": 29,
+      "method": "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "kind": "native",
+      "value": {
+        "alignment": "Optional(__C.NSTextAlignment)",
+        "bidiLevelCount": 13,
+        "bidiLevels": [
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4
+        ],
+        "caretEnd": [
+          16,
+          -1,
+          2,
+          21
+        ],
+        "caretStart": [
+          102,
+          -1,
+          2,
+          21
+        ],
+        "displayScale": 2,
+        "glyphBounds": [
+          -9.7109375,
+          -0.078125,
+          132.265625,
+          19.71875
+        ],
+        "glyphRange": [
+          1,
+          13
+        ],
+        "inWindow": false,
+        "lines": [
+          {
+            "fragment": [
+              0,
+              0,
+              113,
+              19.09375
+            ],
+            "glyphRange": [
+              0,
+              15
+            ],
+            "used": [
+              0.6171875,
+              0,
+              112.3828125,
+              19.09375
+            ]
+          }
+        ],
+        "paragraphDirection": "Optional(__C.NSWritingDirection)",
+        "range": [
+          1,
+          13
+        ],
+        "rectangles": [
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              25.5,
+              -1,
+              77.5,
+              20.5
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              0.5,
+              -1,
+              16.5,
+              20.5
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              102.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              17.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "selectedRange": [
+          0,
+          0
+        ],
+        "text": "אבג abc דהו xyz",
+        "textLength": 15,
+        "width": 113
+      }
+    },
+    {
+      "line": 30,
+      "method": "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "kind": "endpoint-comparison",
+      "value": {
+        "actualCount": 4,
+        "actualEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              160.1015625,
+              118,
+              19.8515625,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 1
+          }
+        ],
+        "nativeCount": 4,
+        "nativeEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              102.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          77,
+          118
+        ],
+        "sourceLine": 1115,
+        "start": true
+      }
+    },
+    {
+      "line": 34,
+      "method": "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "kind": "endpoint-comparison",
+      "value": {
+        "actualCount": 4,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              77.6171875,
+              118,
+              16.453125,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "nativeCount": 4,
+        "nativeEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              17.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          77,
+          118
+        ],
+        "sourceLine": 1116,
+        "start": false
+      }
+    },
+    {
+      "line": 37,
+      "method": "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "kind": "case",
+      "value": {
+        "column": 1,
+        "name": "mixed-single-cell"
+      }
+    },
+    {
+      "line": 38,
+      "method": "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "kind": "native",
+      "value": {
+        "alignment": "Optional(__C.NSTextAlignment)",
+        "bidiLevelCount": 13,
+        "bidiLevels": [
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3
+        ],
+        "caretEnd": [
+          91.5,
+          -1,
+          2,
+          21
+        ],
+        "caretStart": [
+          7.5,
+          -1,
+          2,
+          21
+        ],
+        "displayScale": 2,
+        "glyphBounds": [
+          -1.8125,
+          -0.078125,
+          125.84375,
+          19.71875
+        ],
+        "glyphRange": [
+          1,
+          13
+        ],
+        "inWindow": false,
+        "lines": [
+          {
+            "fragment": [
+              0,
+              0,
+              112,
+              19.09375
+            ],
+            "glyphRange": [
+              0,
+              15
+            ],
+            "used": [
+              0,
+              0,
+              111.4375,
+              19.09375
+            ]
+          }
+        ],
+        "paragraphDirection": "Optional(__C.NSWritingDirection)",
+        "range": [
+          1,
+          13
+        ],
+        "rectangles": [
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              8.5,
+              -1,
+              80.5,
+              20.5
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              92.5,
+              -1,
+              19,
+              20.5
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              8,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              93,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "selectedRange": [
+          0,
+          0
+        ],
+        "text": "abc אבג def דהו",
+        "textLength": 15,
+        "width": 112
+      }
+    },
+    {
+      "line": 39,
+      "method": "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "kind": "endpoint-comparison",
+      "value": {
+        "actualCount": 4,
+        "actualEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              234.515625,
+              122,
+              22.34375,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "nativeCount": 4,
+        "nativeEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              8,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          226,
+          122
+        ],
+        "sourceLine": 1115,
+        "start": true
+      }
+    },
+    {
+      "line": 43,
+      "method": "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "kind": "endpoint-comparison",
+      "value": {
+        "actualCount": 4,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              318.546875,
+              122,
+              18.890625,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 1
+          }
+        ],
+        "nativeCount": 4,
+        "nativeEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              93,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          226,
+          122
+        ],
+        "sourceLine": 1116,
+        "start": false
+      }
+    },
+    {
+      "line": 47,
+      "method": "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "kind": "case",
+      "value": {
+        "name": "mixed-multiple-cells"
+      }
+    },
+    {
+      "line": 48,
+      "method": "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "kind": "native",
+      "value": {
+        "alignment": "Optional(__C.NSTextAlignment)",
+        "bidiLevelCount": 14,
+        "bidiLevels": [
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4
+        ],
+        "caretEnd": [
+          0,
+          -1,
+          2,
+          21
+        ],
+        "caretStart": [
+          102,
+          -1,
+          2,
+          21
+        ],
+        "displayScale": 2,
+        "glyphBounds": [
+          -9.7109375,
+          -0.078125,
+          132.265625,
+          19.71875
+        ],
+        "glyphRange": [
+          1,
+          14
+        ],
+        "inWindow": false,
+        "lines": [
+          {
+            "fragment": [
+              0,
+              0,
+              113,
+              19.09375
+            ],
+            "glyphRange": [
+              0,
+              15
+            ],
+            "used": [
+              0.6171875,
+              0,
+              112.3828125,
+              19.09375
+            ]
+          }
+        ],
+        "paragraphDirection": "Optional(__C.NSWritingDirection)",
+        "range": [
+          1,
+          14
+        ],
+        "rectangles": [
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              0.5,
+              -1,
+              102.5,
+              20.5
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              102.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              1.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "selectedRange": [
+          0,
+          0
+        ],
+        "text": "אבג abc דהו xyz",
+        "textLength": 15,
+        "width": 113
+      }
+    },
+    {
+      "line": 49,
+      "method": "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "kind": "endpoint-comparison",
+      "value": {
+        "actualCount": 4,
+        "actualEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              179.953125,
+              118,
+              0,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 1
+          }
+        ],
+        "nativeCount": 3,
+        "nativeEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              102.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          77,
+          118
+        ],
+        "sourceLine": 1134,
+        "start": true
+      }
+    },
+    {
+      "line": 53,
+      "method": "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "kind": "native",
+      "value": {
+        "alignment": "Optional(__C.NSTextAlignment)",
+        "bidiLevelCount": 14,
+        "bidiLevels": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3
+        ],
+        "caretEnd": [
+          91.5,
+          -1,
+          2,
+          21
+        ],
+        "caretStart": [
+          0,
+          -1,
+          2,
+          21
+        ],
+        "displayScale": 2,
+        "glyphBounds": [
+          -10.328125,
+          -0.078125,
+          134.359375,
+          19.71875
+        ],
+        "glyphRange": [
+          0,
+          14
+        ],
+        "inWindow": false,
+        "lines": [
+          {
+            "fragment": [
+              0,
+              0,
+              112,
+              19.09375
+            ],
+            "glyphRange": [
+              0,
+              15
+            ],
+            "used": [
+              0,
+              0,
+              111.4375,
+              19.09375
+            ]
+          }
+        ],
+        "paragraphDirection": "Optional(__C.NSWritingDirection)",
+        "range": [
+          0,
+          14
+        ],
+        "rectangles": [
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              0,
+              -1,
+              89,
+              20.5
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              92.5,
+              -1,
+              19,
+              20.5
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              0.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              93,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "selectedRange": [
+          0,
+          0
+        ],
+        "text": "abc אבג def דהו",
+        "textLength": 15,
+        "width": 112
+      }
+    },
+    {
+      "line": 54,
+      "method": "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "kind": "endpoint-comparison",
+      "value": {
+        "actualCount": 4,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              318.546875,
+              122,
+              0,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 1
+          }
+        ],
+        "nativeCount": 4,
+        "nativeEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              93,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          226,
+          122
+        ],
+        "sourceLine": 1134,
+        "start": false
+      }
+    },
+    {
+      "line": 102,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "kind": "case",
+      "value": {
+        "direction": "auto",
+        "name": "single-cell",
+        "word": "שלום"
+      }
+    },
+    {
+      "line": 118,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "kind": "native",
+      "value": {
+        "alignment": "Optional(__C.NSTextAlignment)",
+        "bidiLevelCount": 4,
+        "bidiLevels": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "caretEnd": [
+          0,
+          -1,
+          2,
+          21
+        ],
+        "caretStart": [
+          34,
+          -1,
+          2,
+          21
+        ],
+        "displayScale": 2,
+        "glyphBounds": [
+          -3.6640625,
+          0,
+          41.859375,
+          19.09375
+        ],
+        "glyphRange": [
+          0,
+          4
+        ],
+        "inWindow": false,
+        "lines": [
+          {
+            "fragment": [
+              0,
+              0,
+              35,
+              19.09375
+            ],
+            "glyphRange": [
+              0,
+              4
+            ],
+            "used": [
+              0.015625,
+              0,
+              34.984375,
+              19.09375
+            ]
+          }
+        ],
+        "paragraphDirection": "Optional(__C.NSWritingDirection)",
+        "range": [
+          0,
+          4
+        ],
+        "rectangles": [
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              0,
+              -1,
+              35,
+              20.5
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              34.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              1.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "selectedRange": [
+          0,
+          0
+        ],
+        "text": "שלום",
+        "textLength": 4,
+        "width": 35
+      }
+    },
+    {
+      "line": 119,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "kind": "endpoint-comparison",
+      "value": {
+        "actualCount": 1,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": true,
+            "rect": [
+              73.015625,
+              116,
+              34.984375,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 1
+          }
+        ],
+        "nativeCount": 3,
+        "nativeEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              34.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          73,
+          116
+        ],
+        "sourceLine": 1071,
+        "start": true
+      }
+    },
+    {
+      "line": 123,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "kind": "endpoint-comparison",
+      "value": {
+        "actualCount": 1,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": true,
+            "rect": [
+              73.015625,
+              116,
+              34.984375,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 1
+          }
+        ],
+        "nativeCount": 3,
+        "nativeEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              1.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          73,
+          116
+        ],
+        "sourceLine": 1072,
+        "start": false
+      }
+    },
+    {
+      "line": 128,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "kind": "case",
+      "value": {
+        "direction": "ltr",
+        "name": "single-cell",
+        "word": "שלום"
+      }
+    },
+    {
+      "line": 139,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "kind": "native",
+      "value": {
+        "alignment": "Optional(__C.NSTextAlignment)",
+        "bidiLevelCount": 4,
+        "bidiLevels": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "caretEnd": [
+          34,
+          -1,
+          2,
+          21
+        ],
+        "caretStart": [
+          0,
+          -1,
+          2,
+          21
+        ],
+        "displayScale": 2,
+        "glyphBounds": [
+          -3.6796875,
+          0,
+          41.859375,
+          19.09375
+        ],
+        "glyphRange": [
+          0,
+          4
+        ],
+        "inWindow": false,
+        "lines": [
+          {
+            "fragment": [
+              0,
+              0,
+              35,
+              19.09375
+            ],
+            "glyphRange": [
+              0,
+              4
+            ],
+            "used": [
+              0,
+              0,
+              34.984375,
+              19.09375
+            ]
+          }
+        ],
+        "paragraphDirection": "Optional(__C.NSWritingDirection)",
+        "range": [
+          0,
+          4
+        ],
+        "rectangles": [
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              0,
+              -1,
+              35,
+              20.5
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              0.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              35.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "selectedRange": [
+          0,
+          0
+        ],
+        "text": "שלום",
+        "textLength": 4,
+        "width": 35
+      }
+    },
+    {
+      "line": 140,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "kind": "endpoint-comparison",
+      "value": {
+        "actualCount": 1,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": true,
+            "rect": [
+              73,
+              116,
+              34.984375,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 1
+          }
+        ],
+        "nativeCount": 3,
+        "nativeEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              0.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          73,
+          116
+        ],
+        "sourceLine": 1071,
+        "start": true
+      }
+    },
+    {
+      "line": 145,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "kind": "endpoint-comparison",
+      "value": {
+        "actualCount": 1,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": true,
+            "rect": [
+              73,
+              116,
+              34.984375,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 1
+          }
+        ],
+        "nativeCount": 3,
+        "nativeEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              35.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          73,
+          116
+        ],
+        "sourceLine": 1072,
+        "start": false
+      }
+    },
+    {
+      "line": 150,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "kind": "case",
+      "value": {
+        "direction": "auto",
+        "name": "single-cell",
+        "word": "hello"
+      }
+    },
+    {
+      "line": 161,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "kind": "native",
+      "value": {
+        "alignment": "Optional(__C.NSTextAlignment)",
+        "bidiLevelCount": 5,
+        "bidiLevels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "caretEnd": [
+          33.5,
+          -1,
+          2,
+          21
+        ],
+        "caretStart": [
+          0,
+          -1,
+          2,
+          21
+        ],
+        "displayScale": 2,
+        "glyphBounds": [
+          0,
+          0,
+          34.5390625,
+          19.09375
+        ],
+        "glyphRange": [
+          0,
+          5
+        ],
+        "inWindow": false,
+        "lines": [
+          {
+            "fragment": [
+              0,
+              0,
+              35,
+              19.09375
+            ],
+            "glyphRange": [
+              0,
+              5
+            ],
+            "used": [
+              0,
+              0,
+              34.5390625,
+              19.09375
+            ]
+          }
+        ],
+        "paragraphDirection": "Optional(__C.NSWritingDirection)",
+        "range": [
+          0,
+          5
+        ],
+        "rectangles": [
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              0,
+              -1,
+              34.5,
+              20.5
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              0.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              35,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "selectedRange": [
+          0,
+          0
+        ],
+        "text": "hello",
+        "textLength": 5,
+        "width": 35
+      }
+    },
+    {
+      "line": 162,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "kind": "endpoint-comparison",
+      "value": {
+        "actualCount": 1,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": true,
+            "rect": [
+              73,
+              116,
+              34.5390625,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "nativeCount": 3,
+        "nativeEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              0.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          73,
+          116
+        ],
+        "sourceLine": 1071,
+        "start": true
+      }
+    },
+    {
+      "line": 165,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "kind": "endpoint-comparison",
+      "value": {
+        "actualCount": 1,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": true,
+            "rect": [
+              73,
+              116,
+              34.5390625,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "nativeCount": 3,
+        "nativeEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              35,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          73,
+          116
+        ],
+        "sourceLine": 1072,
+        "start": false
+      }
+    },
+    {
+      "line": 168,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "kind": "case",
+      "value": {
+        "direction": "rtl",
+        "name": "single-cell",
+        "word": "hello"
+      }
+    },
+    {
+      "line": 179,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "kind": "native",
+      "value": {
+        "alignment": "Optional(__C.NSTextAlignment)",
+        "bidiLevelCount": 5,
+        "bidiLevels": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "caretEnd": [
+          34,
+          -1,
+          2,
+          21
+        ],
+        "caretStart": [
+          0,
+          -1,
+          2,
+          21
+        ],
+        "displayScale": 2,
+        "glyphBounds": [
+          0.4609375,
+          0,
+          34.5390625,
+          19.09375
+        ],
+        "glyphRange": [
+          0,
+          5
+        ],
+        "inWindow": false,
+        "lines": [
+          {
+            "fragment": [
+              0,
+              0,
+              35,
+              19.09375
+            ],
+            "glyphRange": [
+              0,
+              5
+            ],
+            "used": [
+              0.4609375,
+              0,
+              34.5390625,
+              19.09375
+            ]
+          }
+        ],
+        "paragraphDirection": "Optional(__C.NSWritingDirection)",
+        "range": [
+          0,
+          5
+        ],
+        "rectangles": [
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              0.5,
+              -1,
+              34.5,
+              20.5
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              0.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              35.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "selectedRange": [
+          0,
+          0
+        ],
+        "text": "hello",
+        "textLength": 5,
+        "width": 35
+      }
+    },
+    {
+      "line": 180,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "kind": "endpoint-comparison",
+      "value": {
+        "actualCount": 1,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": true,
+            "rect": [
+              73.4609375,
+              116,
+              34.5390625,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "nativeCount": 3,
+        "nativeEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              0.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          73,
+          116
+        ],
+        "sourceLine": 1071,
+        "start": true
+      }
+    },
+    {
+      "line": 183,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "kind": "endpoint-comparison",
+      "value": {
+        "actualCount": 1,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": true,
+            "rect": [
+              73.4609375,
+              116,
+              34.5390625,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "nativeCount": 3,
+        "nativeEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              35.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          73,
+          116
+        ],
+        "sourceLine": 1072,
+        "start": false
+      }
+    },
+    {
+      "line": 214,
+      "method": "testUIKitTableSelectionTracksWrappedNativeLines",
+      "kind": "case",
+      "value": {
+        "name": "wrapped-cell"
+      }
+    },
+    {
+      "line": 235,
+      "method": "testUIKitTableSelectionTracksWrappedNativeLines",
+      "kind": "native",
+      "value": {
+        "alignment": "Optional(__C.NSTextAlignment)",
+        "bidiLevelCount": 806,
+        "bidiLevels": [
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4
+        ],
+        "caretEnd": [
+          273,
+          190,
+          2,
+          21
+        ],
+        "caretStart": [
+          561.5,
+          -1,
+          2,
+          21
+        ],
+        "displayScale": 2,
+        "glyphBounds": [
+          -1.6875,
+          -0.078125,
+          618.6640625,
+          210.65625
+        ],
+        "glyphRange": [
+          2,
+          806
+        ],
+        "inWindow": false,
+        "lines": [
+          {
+            "fragment": [
+              0,
+              0,
+              583,
+              19.09375
+            ],
+            "glyphRange": [
+              0,
+              77
+            ],
+            "used": [
+              8.640625,
+              0,
+              574.359375,
+              19.09375
+            ]
+          },
+          {
+            "fragment": [
+              0,
+              19.09375,
+              583,
+              19.09375
+            ],
+            "glyphRange": [
+              77,
+              76
+            ],
+            "used": [
+              16.953125,
+              19.09375,
+              566.046875,
+              19.09375
+            ]
+          },
+          {
+            "fragment": [
+              0,
+              38.1875,
+              583,
+              19.09375
+            ],
+            "glyphRange": [
+              153,
+              77
+            ],
+            "used": [
+              12.0546875,
+              38.1875,
+              570.9453125,
+              19.09375
+            ]
+          },
+          {
+            "fragment": [
+              0,
+              57.28125,
+              583,
+              19.09375
+            ],
+            "glyphRange": [
+              230,
+              76
+            ],
+            "used": [
+              19.8046875,
+              57.28125,
+              563.1953125,
+              19.09375
+            ]
+          },
+          {
+            "fragment": [
+              0,
+              76.375,
+              583,
+              19.09375
+            ],
+            "glyphRange": [
+              306,
+              77
+            ],
+            "used": [
+              8.640625,
+              76.375,
+              574.359375,
+              19.09375
+            ]
+          },
+          {
+            "fragment": [
+              0,
+              95.46875,
+              583,
+              19.09375
+            ],
+            "glyphRange": [
+              383,
+              76
+            ],
+            "used": [
+              16.953125,
+              95.46875,
+              566.046875,
+              19.09375
+            ]
+          },
+          {
+            "fragment": [
+              0,
+              114.5625,
+              583,
+              19.09375
+            ],
+            "glyphRange": [
+              459,
+              77
+            ],
+            "used": [
+              12.0546875,
+              114.5625,
+              570.9453125,
+              19.09375
+            ]
+          },
+          {
+            "fragment": [
+              0,
+              133.65625,
+              583,
+              19.09375
+            ],
+            "glyphRange": [
+              536,
+              76
+            ],
+            "used": [
+              19.8046875,
+              133.65625,
+              563.1953125,
+              19.09375
+            ]
+          },
+          {
+            "fragment": [
+              0,
+              152.75,
+              583,
+              19.09375
+            ],
+            "glyphRange": [
+              612,
+              77
+            ],
+            "used": [
+              8.640625,
+              152.75,
+              574.359375,
+              19.09375
+            ]
+          },
+          {
+            "fragment": [
+              0,
+              171.84375,
+              583,
+              19.09375
+            ],
+            "glyphRange": [
+              689,
+              76
+            ],
+            "used": [
+              16.953125,
+              171.84375,
+              566.046875,
+              19.09375
+            ]
+          },
+          {
+            "fragment": [
+              0,
+              190.9375,
+              583,
+              19.09375
+            ],
+            "glyphRange": [
+              765,
+              45
+            ],
+            "used": [
+              251.640625,
+              190.9375,
+              331.359375,
+              19.09375
+            ]
+          }
+        ],
+        "paragraphDirection": "Optional(__C.NSWritingDirection)",
+        "range": [
+          2,
+          806
+        ],
+        "rectangles": [
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              0,
+              -1,
+              562.5,
+              20
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              0,
+              19,
+              583,
+              19
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              0,
+              38,
+              583,
+              19.5
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              0,
+              57.5,
+              583,
+              19
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              0,
+              76.5,
+              583,
+              19
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              0,
+              95.5,
+              583,
+              19
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              0,
+              114.5,
+              583,
+              19
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              0,
+              133.5,
+              583,
+              19.5
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              0,
+              153,
+              583,
+              19
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              0,
+              172,
+              583,
+              19
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              279.5,
+              191,
+              303.5,
+              19.5
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": false,
+            "rect": [
+              256,
+              191,
+              18,
+              19.5
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              562,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          },
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              274.5,
+              190,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "selectedRange": [
+          0,
+          0
+        ],
+        "text": "שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def שלום abc עולם def ",
+        "textLength": 810,
+        "width": 583
+      }
+    },
+    {
+      "line": 236,
+      "method": "testUIKitTableSelectionTracksWrappedNativeLines",
+      "kind": "endpoint-comparison",
+      "value": {
+        "actualCount": 185,
+        "actualEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              624.828125,
+              120,
+              18.59375,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 1
+          }
+        ],
+        "nativeCount": 14,
+        "nativeEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              562,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          81,
+          120
+        ],
+        "sourceLine": 1178,
+        "start": true
+      }
+    },
+    {
+      "line": 240,
+      "method": "testUIKitTableSelectionTracksWrappedNativeLines",
+      "kind": "endpoint-comparison",
+      "value": {
+        "actualCount": 185,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              336.828125,
+              310.9375,
+              18.34375,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "nativeCount": 14,
+        "nativeEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              274.5,
+              190,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          81,
+          120
+        ],
+        "sourceLine": 1179,
+        "start": false
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "line": 30,
+      "method": "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "case": {
+        "column": 0,
+        "name": "mixed-single-cell"
+      },
+      "nativeRecordIndex": 1,
+      "rawComparison": {
+        "actualCount": 4,
+        "actualEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              160.1015625,
+              118,
+              19.8515625,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 1
+          }
+        ],
+        "nativeCount": 4,
+        "nativeEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              102.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          77,
+          118
+        ],
+        "sourceLine": 1115,
+        "start": true
+      },
+      "measurements": {
+        "actualRect": [
+          160.1015625,
+          118,
+          19.8515625,
+          19.09375
+        ],
+        "nativeRectLocal": [
+          102.5,
+          -1,
+          0,
+          21
+        ],
+        "actualWritingDirection": 1,
+        "nativeWritingDirection": 0,
+        "nativeWidthIsExactlyZero": true,
+        "actualMinusNativeEdgeX": 0.453125,
+        "actualMinusNativeY": 1,
+        "actualMinusNativeHeight": -1.90625,
+        "nativeCaretLocal": [
+          102,
+          -1,
+          2,
+          21
+        ],
+        "nativeEndpointMinusCaretMinX": 0.5,
+        "nativeEndpointMinusCaretMidX": -0.5,
+        "nativeEndpointMinusCaretMaxX": -1.5,
+        "nativeEndpointMinusCaretY": 0,
+        "nativeEndpointMinusCaretHeight": 0
+      }
+    },
+    {
+      "line": 34,
+      "method": "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "case": {
+        "column": 0,
+        "name": "mixed-single-cell"
+      },
+      "nativeRecordIndex": 1,
+      "rawComparison": {
+        "actualCount": 4,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              77.6171875,
+              118,
+              16.453125,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "nativeCount": 4,
+        "nativeEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              17.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          77,
+          118
+        ],
+        "sourceLine": 1116,
+        "start": false
+      },
+      "measurements": {
+        "actualRect": [
+          77.6171875,
+          118,
+          16.453125,
+          19.09375
+        ],
+        "nativeRectLocal": [
+          17.5,
+          -1,
+          0,
+          21
+        ],
+        "actualWritingDirection": 0,
+        "nativeWritingDirection": 0,
+        "nativeWidthIsExactlyZero": true,
+        "actualMinusNativeEdgeX": -0.4296875,
+        "actualMinusNativeY": 1,
+        "actualMinusNativeHeight": -1.90625,
+        "nativeCaretLocal": [
+          16,
+          -1,
+          2,
+          21
+        ],
+        "nativeEndpointMinusCaretMinX": 1.5,
+        "nativeEndpointMinusCaretMidX": 0.5,
+        "nativeEndpointMinusCaretMaxX": -0.5,
+        "nativeEndpointMinusCaretY": 0,
+        "nativeEndpointMinusCaretHeight": 0
+      }
+    },
+    {
+      "line": 39,
+      "method": "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "case": {
+        "column": 1,
+        "name": "mixed-single-cell"
+      },
+      "nativeRecordIndex": 5,
+      "rawComparison": {
+        "actualCount": 4,
+        "actualEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              234.515625,
+              122,
+              22.34375,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "nativeCount": 4,
+        "nativeEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              8,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          226,
+          122
+        ],
+        "sourceLine": 1115,
+        "start": true
+      },
+      "measurements": {
+        "actualRect": [
+          234.515625,
+          122,
+          22.34375,
+          19.09375
+        ],
+        "nativeRectLocal": [
+          8,
+          -1,
+          0,
+          21
+        ],
+        "actualWritingDirection": 0,
+        "nativeWritingDirection": 0,
+        "nativeWidthIsExactlyZero": true,
+        "actualMinusNativeEdgeX": 0.515625,
+        "actualMinusNativeY": 1,
+        "actualMinusNativeHeight": -1.90625,
+        "nativeCaretLocal": [
+          7.5,
+          -1,
+          2,
+          21
+        ],
+        "nativeEndpointMinusCaretMinX": 0.5,
+        "nativeEndpointMinusCaretMidX": -0.5,
+        "nativeEndpointMinusCaretMaxX": -1.5,
+        "nativeEndpointMinusCaretY": 0,
+        "nativeEndpointMinusCaretHeight": 0
+      }
+    },
+    {
+      "line": 43,
+      "method": "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "case": {
+        "column": 1,
+        "name": "mixed-single-cell"
+      },
+      "nativeRecordIndex": 5,
+      "rawComparison": {
+        "actualCount": 4,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              318.546875,
+              122,
+              18.890625,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 1
+          }
+        ],
+        "nativeCount": 4,
+        "nativeEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              93,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          226,
+          122
+        ],
+        "sourceLine": 1116,
+        "start": false
+      },
+      "measurements": {
+        "actualRect": [
+          318.546875,
+          122,
+          18.890625,
+          19.09375
+        ],
+        "nativeRectLocal": [
+          93,
+          -1,
+          0,
+          21
+        ],
+        "actualWritingDirection": 1,
+        "nativeWritingDirection": 0,
+        "nativeWidthIsExactlyZero": true,
+        "actualMinusNativeEdgeX": -0.453125,
+        "actualMinusNativeY": 1,
+        "actualMinusNativeHeight": -1.90625,
+        "nativeCaretLocal": [
+          91.5,
+          -1,
+          2,
+          21
+        ],
+        "nativeEndpointMinusCaretMinX": 1.5,
+        "nativeEndpointMinusCaretMidX": 0.5,
+        "nativeEndpointMinusCaretMaxX": -0.5,
+        "nativeEndpointMinusCaretY": 0,
+        "nativeEndpointMinusCaretHeight": 0
+      }
+    },
+    {
+      "line": 49,
+      "method": "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "case": {
+        "name": "mixed-multiple-cells"
+      },
+      "nativeRecordIndex": 9,
+      "rawComparison": {
+        "actualCount": 4,
+        "actualEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              179.953125,
+              118,
+              0,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 1
+          }
+        ],
+        "nativeCount": 3,
+        "nativeEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              102.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          77,
+          118
+        ],
+        "sourceLine": 1134,
+        "start": true
+      },
+      "measurements": {
+        "actualRect": [
+          179.953125,
+          118,
+          0,
+          19.09375
+        ],
+        "nativeRectLocal": [
+          102.5,
+          -1,
+          0,
+          21
+        ],
+        "actualWritingDirection": 1,
+        "nativeWritingDirection": 0,
+        "nativeWidthIsExactlyZero": true,
+        "actualMinusNativeEdgeX": 0.453125,
+        "actualMinusNativeY": 1,
+        "actualMinusNativeHeight": -1.90625,
+        "nativeCaretLocal": [
+          102,
+          -1,
+          2,
+          21
+        ],
+        "nativeEndpointMinusCaretMinX": 0.5,
+        "nativeEndpointMinusCaretMidX": -0.5,
+        "nativeEndpointMinusCaretMaxX": -1.5,
+        "nativeEndpointMinusCaretY": 0,
+        "nativeEndpointMinusCaretHeight": 0
+      }
+    },
+    {
+      "line": 54,
+      "method": "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "case": {
+        "name": "mixed-multiple-cells"
+      },
+      "nativeRecordIndex": 11,
+      "rawComparison": {
+        "actualCount": 4,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              318.546875,
+              122,
+              0,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 1
+          }
+        ],
+        "nativeCount": 4,
+        "nativeEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              93,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          226,
+          122
+        ],
+        "sourceLine": 1134,
+        "start": false
+      },
+      "measurements": {
+        "actualRect": [
+          318.546875,
+          122,
+          0,
+          19.09375
+        ],
+        "nativeRectLocal": [
+          93,
+          -1,
+          0,
+          21
+        ],
+        "actualWritingDirection": 1,
+        "nativeWritingDirection": 0,
+        "nativeWidthIsExactlyZero": true,
+        "actualMinusNativeEdgeX": -0.453125,
+        "actualMinusNativeY": 1,
+        "actualMinusNativeHeight": -1.90625,
+        "nativeCaretLocal": [
+          91.5,
+          -1,
+          2,
+          21
+        ],
+        "nativeEndpointMinusCaretMinX": 1.5,
+        "nativeEndpointMinusCaretMidX": 0.5,
+        "nativeEndpointMinusCaretMaxX": -0.5,
+        "nativeEndpointMinusCaretY": 0,
+        "nativeEndpointMinusCaretHeight": 0
+      }
+    },
+    {
+      "line": 119,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "case": {
+        "direction": "auto",
+        "name": "single-cell",
+        "word": "שלום"
+      },
+      "nativeRecordIndex": 14,
+      "rawComparison": {
+        "actualCount": 1,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": true,
+            "rect": [
+              73.015625,
+              116,
+              34.984375,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 1
+          }
+        ],
+        "nativeCount": 3,
+        "nativeEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              34.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          73,
+          116
+        ],
+        "sourceLine": 1071,
+        "start": true
+      },
+      "measurements": {
+        "actualRect": [
+          73.015625,
+          116,
+          34.984375,
+          19.09375
+        ],
+        "nativeRectLocal": [
+          34.5,
+          -1,
+          0,
+          21
+        ],
+        "actualWritingDirection": 1,
+        "nativeWritingDirection": 0,
+        "nativeWidthIsExactlyZero": true,
+        "actualMinusNativeEdgeX": 0.5,
+        "actualMinusNativeY": 1,
+        "actualMinusNativeHeight": -1.90625,
+        "nativeCaretLocal": [
+          34,
+          -1,
+          2,
+          21
+        ],
+        "nativeEndpointMinusCaretMinX": 0.5,
+        "nativeEndpointMinusCaretMidX": -0.5,
+        "nativeEndpointMinusCaretMaxX": -1.5,
+        "nativeEndpointMinusCaretY": 0,
+        "nativeEndpointMinusCaretHeight": 0
+      }
+    },
+    {
+      "line": 123,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "case": {
+        "direction": "auto",
+        "name": "single-cell",
+        "word": "שלום"
+      },
+      "nativeRecordIndex": 14,
+      "rawComparison": {
+        "actualCount": 1,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": true,
+            "rect": [
+              73.015625,
+              116,
+              34.984375,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 1
+          }
+        ],
+        "nativeCount": 3,
+        "nativeEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              1.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          73,
+          116
+        ],
+        "sourceLine": 1072,
+        "start": false
+      },
+      "measurements": {
+        "actualRect": [
+          73.015625,
+          116,
+          34.984375,
+          19.09375
+        ],
+        "nativeRectLocal": [
+          1.5,
+          -1,
+          0,
+          21
+        ],
+        "actualWritingDirection": 1,
+        "nativeWritingDirection": 0,
+        "nativeWidthIsExactlyZero": true,
+        "actualMinusNativeEdgeX": -1.484375,
+        "actualMinusNativeY": 1,
+        "actualMinusNativeHeight": -1.90625,
+        "nativeCaretLocal": [
+          0,
+          -1,
+          2,
+          21
+        ],
+        "nativeEndpointMinusCaretMinX": 1.5,
+        "nativeEndpointMinusCaretMidX": 0.5,
+        "nativeEndpointMinusCaretMaxX": -0.5,
+        "nativeEndpointMinusCaretY": 0,
+        "nativeEndpointMinusCaretHeight": 0
+      }
+    },
+    {
+      "line": 140,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "case": {
+        "direction": "ltr",
+        "name": "single-cell",
+        "word": "שלום"
+      },
+      "nativeRecordIndex": 18,
+      "rawComparison": {
+        "actualCount": 1,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": true,
+            "rect": [
+              73,
+              116,
+              34.984375,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 1
+          }
+        ],
+        "nativeCount": 3,
+        "nativeEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              0.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          73,
+          116
+        ],
+        "sourceLine": 1071,
+        "start": true
+      },
+      "measurements": {
+        "actualRect": [
+          73,
+          116,
+          34.984375,
+          19.09375
+        ],
+        "nativeRectLocal": [
+          0.5,
+          -1,
+          0,
+          21
+        ],
+        "actualWritingDirection": 1,
+        "nativeWritingDirection": 0,
+        "nativeWidthIsExactlyZero": true,
+        "actualMinusNativeEdgeX": 34.484375,
+        "actualMinusNativeY": 1,
+        "actualMinusNativeHeight": -1.90625,
+        "nativeCaretLocal": [
+          0,
+          -1,
+          2,
+          21
+        ],
+        "nativeEndpointMinusCaretMinX": 0.5,
+        "nativeEndpointMinusCaretMidX": -0.5,
+        "nativeEndpointMinusCaretMaxX": -1.5,
+        "nativeEndpointMinusCaretY": 0,
+        "nativeEndpointMinusCaretHeight": 0
+      }
+    },
+    {
+      "line": 145,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "case": {
+        "direction": "ltr",
+        "name": "single-cell",
+        "word": "שלום"
+      },
+      "nativeRecordIndex": 18,
+      "rawComparison": {
+        "actualCount": 1,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": true,
+            "rect": [
+              73,
+              116,
+              34.984375,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 1
+          }
+        ],
+        "nativeCount": 3,
+        "nativeEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              35.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          73,
+          116
+        ],
+        "sourceLine": 1072,
+        "start": false
+      },
+      "measurements": {
+        "actualRect": [
+          73,
+          116,
+          34.984375,
+          19.09375
+        ],
+        "nativeRectLocal": [
+          35.5,
+          -1,
+          0,
+          21
+        ],
+        "actualWritingDirection": 1,
+        "nativeWritingDirection": 0,
+        "nativeWidthIsExactlyZero": true,
+        "actualMinusNativeEdgeX": -35.5,
+        "actualMinusNativeY": 1,
+        "actualMinusNativeHeight": -1.90625,
+        "nativeCaretLocal": [
+          34,
+          -1,
+          2,
+          21
+        ],
+        "nativeEndpointMinusCaretMinX": 1.5,
+        "nativeEndpointMinusCaretMidX": 0.5,
+        "nativeEndpointMinusCaretMaxX": -0.5,
+        "nativeEndpointMinusCaretY": 0,
+        "nativeEndpointMinusCaretHeight": 0
+      }
+    },
+    {
+      "line": 162,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "case": {
+        "direction": "auto",
+        "name": "single-cell",
+        "word": "hello"
+      },
+      "nativeRecordIndex": 22,
+      "rawComparison": {
+        "actualCount": 1,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": true,
+            "rect": [
+              73,
+              116,
+              34.5390625,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "nativeCount": 3,
+        "nativeEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              0.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          73,
+          116
+        ],
+        "sourceLine": 1071,
+        "start": true
+      },
+      "measurements": {
+        "actualRect": [
+          73,
+          116,
+          34.5390625,
+          19.09375
+        ],
+        "nativeRectLocal": [
+          0.5,
+          -1,
+          0,
+          21
+        ],
+        "actualWritingDirection": 0,
+        "nativeWritingDirection": 0,
+        "nativeWidthIsExactlyZero": true,
+        "actualMinusNativeEdgeX": -0.5,
+        "actualMinusNativeY": 1,
+        "actualMinusNativeHeight": -1.90625,
+        "nativeCaretLocal": [
+          0,
+          -1,
+          2,
+          21
+        ],
+        "nativeEndpointMinusCaretMinX": 0.5,
+        "nativeEndpointMinusCaretMidX": -0.5,
+        "nativeEndpointMinusCaretMaxX": -1.5,
+        "nativeEndpointMinusCaretY": 0,
+        "nativeEndpointMinusCaretHeight": 0
+      }
+    },
+    {
+      "line": 165,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "case": {
+        "direction": "auto",
+        "name": "single-cell",
+        "word": "hello"
+      },
+      "nativeRecordIndex": 22,
+      "rawComparison": {
+        "actualCount": 1,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": true,
+            "rect": [
+              73,
+              116,
+              34.5390625,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "nativeCount": 3,
+        "nativeEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              35,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          73,
+          116
+        ],
+        "sourceLine": 1072,
+        "start": false
+      },
+      "measurements": {
+        "actualRect": [
+          73,
+          116,
+          34.5390625,
+          19.09375
+        ],
+        "nativeRectLocal": [
+          35,
+          -1,
+          0,
+          21
+        ],
+        "actualWritingDirection": 0,
+        "nativeWritingDirection": 0,
+        "nativeWidthIsExactlyZero": true,
+        "actualMinusNativeEdgeX": -0.4609375,
+        "actualMinusNativeY": 1,
+        "actualMinusNativeHeight": -1.90625,
+        "nativeCaretLocal": [
+          33.5,
+          -1,
+          2,
+          21
+        ],
+        "nativeEndpointMinusCaretMinX": 1.5,
+        "nativeEndpointMinusCaretMidX": 0.5,
+        "nativeEndpointMinusCaretMaxX": -0.5,
+        "nativeEndpointMinusCaretY": 0,
+        "nativeEndpointMinusCaretHeight": 0
+      }
+    },
+    {
+      "line": 180,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "case": {
+        "direction": "rtl",
+        "name": "single-cell",
+        "word": "hello"
+      },
+      "nativeRecordIndex": 26,
+      "rawComparison": {
+        "actualCount": 1,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": true,
+            "rect": [
+              73.4609375,
+              116,
+              34.5390625,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "nativeCount": 3,
+        "nativeEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              0.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          73,
+          116
+        ],
+        "sourceLine": 1071,
+        "start": true
+      },
+      "measurements": {
+        "actualRect": [
+          73.4609375,
+          116,
+          34.5390625,
+          19.09375
+        ],
+        "nativeRectLocal": [
+          0.5,
+          -1,
+          0,
+          21
+        ],
+        "actualWritingDirection": 0,
+        "nativeWritingDirection": 0,
+        "nativeWidthIsExactlyZero": true,
+        "actualMinusNativeEdgeX": -0.0390625,
+        "actualMinusNativeY": 1,
+        "actualMinusNativeHeight": -1.90625,
+        "nativeCaretLocal": [
+          0,
+          -1,
+          2,
+          21
+        ],
+        "nativeEndpointMinusCaretMinX": 0.5,
+        "nativeEndpointMinusCaretMidX": -0.5,
+        "nativeEndpointMinusCaretMaxX": -1.5,
+        "nativeEndpointMinusCaretY": 0,
+        "nativeEndpointMinusCaretHeight": 0
+      }
+    },
+    {
+      "line": 183,
+      "method": "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "case": {
+        "direction": "rtl",
+        "name": "single-cell",
+        "word": "hello"
+      },
+      "nativeRecordIndex": 26,
+      "rawComparison": {
+        "actualCount": 1,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": true,
+            "rect": [
+              73.4609375,
+              116,
+              34.5390625,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "nativeCount": 3,
+        "nativeEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              35.5,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          73,
+          116
+        ],
+        "sourceLine": 1072,
+        "start": false
+      },
+      "measurements": {
+        "actualRect": [
+          73.4609375,
+          116,
+          34.5390625,
+          19.09375
+        ],
+        "nativeRectLocal": [
+          35.5,
+          -1,
+          0,
+          21
+        ],
+        "actualWritingDirection": 0,
+        "nativeWritingDirection": 0,
+        "nativeWidthIsExactlyZero": true,
+        "actualMinusNativeEdgeX": -0.5,
+        "actualMinusNativeY": 1,
+        "actualMinusNativeHeight": -1.90625,
+        "nativeCaretLocal": [
+          34,
+          -1,
+          2,
+          21
+        ],
+        "nativeEndpointMinusCaretMinX": 1.5,
+        "nativeEndpointMinusCaretMidX": 0.5,
+        "nativeEndpointMinusCaretMaxX": -0.5,
+        "nativeEndpointMinusCaretY": 0,
+        "nativeEndpointMinusCaretHeight": 0
+      }
+    },
+    {
+      "line": 236,
+      "method": "testUIKitTableSelectionTracksWrappedNativeLines",
+      "case": {
+        "name": "wrapped-cell"
+      },
+      "nativeRecordIndex": 30,
+      "rawComparison": {
+        "actualCount": 185,
+        "actualEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              624.828125,
+              120,
+              18.59375,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 1
+          }
+        ],
+        "nativeCount": 14,
+        "nativeEndpoints": [
+          {
+            "containsEnd": false,
+            "containsStart": true,
+            "rect": [
+              562,
+              -1,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          81,
+          120
+        ],
+        "sourceLine": 1178,
+        "start": true
+      },
+      "measurements": {
+        "actualRect": [
+          624.828125,
+          120,
+          18.59375,
+          19.09375
+        ],
+        "nativeRectLocal": [
+          562,
+          -1,
+          0,
+          21
+        ],
+        "actualWritingDirection": 1,
+        "nativeWritingDirection": 0,
+        "nativeWidthIsExactlyZero": true,
+        "actualMinusNativeEdgeX": 0.421875,
+        "actualMinusNativeY": 1,
+        "actualMinusNativeHeight": -1.90625,
+        "nativeCaretLocal": [
+          561.5,
+          -1,
+          2,
+          21
+        ],
+        "nativeEndpointMinusCaretMinX": 0.5,
+        "nativeEndpointMinusCaretMidX": -0.5,
+        "nativeEndpointMinusCaretMaxX": -1.5,
+        "nativeEndpointMinusCaretY": 0,
+        "nativeEndpointMinusCaretHeight": 0
+      }
+    },
+    {
+      "line": 240,
+      "method": "testUIKitTableSelectionTracksWrappedNativeLines",
+      "case": {
+        "name": "wrapped-cell"
+      },
+      "nativeRecordIndex": 30,
+      "rawComparison": {
+        "actualCount": 185,
+        "actualEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              336.828125,
+              310.9375,
+              18.34375,
+              19.09375
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "nativeCount": 14,
+        "nativeEndpoints": [
+          {
+            "containsEnd": true,
+            "containsStart": false,
+            "rect": [
+              274.5,
+              190,
+              0,
+              21
+            ],
+            "vertical": false,
+            "writingDirection": 0
+          }
+        ],
+        "origin": [
+          81,
+          120
+        ],
+        "sourceLine": 1179,
+        "start": false
+      },
+      "measurements": {
+        "actualRect": [
+          336.828125,
+          310.9375,
+          18.34375,
+          19.09375
+        ],
+        "nativeRectLocal": [
+          274.5,
+          190,
+          0,
+          21
+        ],
+        "actualWritingDirection": 0,
+        "nativeWritingDirection": 0,
+        "nativeWidthIsExactlyZero": true,
+        "actualMinusNativeEdgeX": -0.328125,
+        "actualMinusNativeY": 0.9375,
+        "actualMinusNativeHeight": -1.90625,
+        "nativeCaretLocal": [
+          273,
+          190,
+          2,
+          21
+        ],
+        "nativeEndpointMinusCaretMinX": 1.5,
+        "nativeEndpointMinusCaretMidX": 0.5,
+        "nativeEndpointMinusCaretMaxX": -0.5,
+        "nativeEndpointMinusCaretY": 0,
+        "nativeEndpointMinusCaretHeight": 0
+      }
+    }
+  ],
+  "acceptanceClaim": "NONE; original raw/xcresult strict qualification remains authoritative",
+  "interpretation": "Numeric differences are observations only. No direction, pixel or assertion normalization."
+}
