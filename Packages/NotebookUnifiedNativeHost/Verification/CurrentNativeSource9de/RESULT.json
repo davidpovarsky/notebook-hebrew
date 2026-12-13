@@ -1,0 +1,192 @@
+{
+  "state": "FAILED",
+  "entry": {
+    "path": "/mnt/development/projects/notebook-native-current9de-daniel-3ebed39c/ENTRY.json",
+    "bytes": 829,
+    "sha256": "c29acd167c88c3f657f0917947acf31b1de625c5a9c89b92f21c706054df4d8d"
+  },
+  "sourceBefore": {
+    "path": "/mnt/development/projects/notebook-native-current9de-daniel-3ebed39c/SOURCE-BEFORE.json",
+    "bytes": 1174947,
+    "sha256": "8776f3c4b067374975b309fd9b95bd2f7e0c62be888936e0162248c7654425f9"
+  },
+  "sourceControlSHA256": "bbf9a9848cbb663afb6e2ce4675ba89021231ce9098342056f1cdf1951ea860d",
+  "installer": "NOT_RUN",
+  "Apple": "NOT_RUN",
+  "Native": "NOT_RUN",
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_fce41247cfd04d70996e21d2fca16eb1/script.py\", line 91, in <module>\n    assert not (DEST/'.git/objects/info/alternates').exists()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "finishedAt": "2026-12-13T19:00:05.060884+00:00",
+  "elapsedSeconds": 6.826591901990469,
+  "commands": [
+    {
+      "args": [
+        "git",
+        "clone",
+        "--no-checkout",
+        "--local",
+        "--no-hardlinks",
+        "/mnt/development/projects/notebook-native-ud73ff-daniel-3ebed39c-recovery02/source",
+        "/mnt/development/projects/notebook-native-current9de-daniel-3ebed39c/source-e16"
+      ],
+      "cwd": "/mnt/development/projects/notebook-native-current9de-daniel-3ebed39c",
+      "startedAt": "2026-12-13T19:00:03.533361+00:00",
+      "pid": 1201044,
+      "pgid": 1201044,
+      "birth": {
+        "pid": 1201044,
+        "startTicks": 7774915
+      },
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Cloning into '/mnt/development/projects/notebook-native-current9de-daniel-3ebed39c/source-e16'...\ndone.\n",
+      "finishedAt": "2026-12-13T19:00:03.555846+00:00"
+    },
+    {
+      "args": [
+        "git",
+        "config",
+        "core.sparseCheckout",
+        "true"
+      ],
+      "cwd": "/mnt/development/projects/notebook-native-current9de-daniel-3ebed39c/source-e16",
+      "startedAt": "2026-12-13T19:00:03.555885+00:00",
+      "pid": 1201048,
+      "pgid": 1201048,
+      "birth": {
+        "pid": 1201048,
+        "startTicks": 7774918
+      },
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "finishedAt": "2026-12-13T19:00:03.563176+00:00"
+    },
+    {
+      "args": [
+        "git",
+        "config",
+        "core.sparseCheckoutCone",
+        "false"
+      ],
+      "cwd": "/mnt/development/projects/notebook-native-current9de-daniel-3ebed39c/source-e16",
+      "startedAt": "2026-12-13T19:00:03.563217+00:00",
+      "pid": 1201049,
+      "pgid": 1201049,
+      "birth": {
+        "pid": 1201049,
+        "startTicks": 7774918
+      },
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "finishedAt": "2026-12-13T19:00:03.567596+00:00"
+    },
+    {
+      "args": [
+        "git",
+        "checkout",
+        "--detach",
+        "e16c4ddffa7b6e594e50a2296b36556398c902c3"
+      ],
+      "cwd": "/mnt/development/projects/notebook-native-current9de-daniel-3ebed39c/source-e16",
+      "startedAt": "2026-12-13T19:00:03.567842+00:00",
+      "pid": 1201050,
+      "pgid": 1201050,
+      "birth": {
+        "pid": 1201050,
+        "startTicks": 7774919
+      },
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "HEAD is now at e16c4ddffa7 Fix Sefaria quote request edition qualification\n",
+      "finishedAt": "2026-12-13T19:00:04.854850+00:00"
+    }
+  ],
+  "groupObservations": [
+    {
+      "at": "2026-12-13T19:00:04.860312+00:00",
+      "workerChildren": [
+        {
+          "pid": 1201044,
+          "originalBirth": {
+            "pid": 1201044,
+            "startTicks": 7774915
+          },
+          "presentBirth": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1201048,
+          "originalBirth": {
+            "pid": 1201048,
+            "startTicks": 7774918
+          },
+          "presentBirth": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1201049,
+          "originalBirth": {
+            "pid": 1201049,
+            "startTicks": 7774918
+          },
+          "presentBirth": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1201050,
+          "originalBirth": {
+            "pid": 1201050,
+            "startTicks": 7774919
+          },
+          "presentBirth": null,
+          "groupPresent": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-13T19:00:05.060626+00:00",
+      "workerChildren": [
+        {
+          "pid": 1201044,
+          "originalBirth": {
+            "pid": 1201044,
+            "startTicks": 7774915
+          },
+          "presentBirth": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1201048,
+          "originalBirth": {
+            "pid": 1201048,
+            "startTicks": 7774918
+          },
+          "presentBirth": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1201049,
+          "originalBirth": {
+            "pid": 1201049,
+            "startTicks": 7774918
+          },
+          "presentBirth": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1201050,
+          "originalBirth": {
+            "pid": 1201050,
+            "startTicks": 7774919
+          },
+          "presentBirth": null,
+          "groupPresent": false
+        }
+      ]
+    }
+  ],
+  "allKnownChildGroupsClosed": true,
+  "outerWorkerClosure": "PENDING_INDEPENDENT_READBACK"
+}

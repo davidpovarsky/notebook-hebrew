@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "state": "QUALIFIED_PRIVATE_SOURCE_WITH_RETAINED_GIT_DEPENDENCY",
+  "at": "2026-12-13T19:06:37.481087+00:00",
+  "reviewer": "Daniel / agent-c46aa53883d943cba57c7588e09e625b",
+  "scope": "Original e16 consumer files only; not independent Git object storage, installed SDK or runtime acceptance",
+  "sourceRevision": "e16c4ddffa7b6e594e50a2296b36556398c902c3",
+  "original": "/mnt/development/projects/notebook-native-ud73ff-daniel-3ebed39c-recovery02/source",
+  "candidate": "/mnt/development/projects/notebook-native-current9de-daniel-3ebed39c/source-e16",
+  "originalFailure": {
+    "path": "RESULT.json",
+    "sha256": "3910107094c54c6ee50feec5f935184f9904bb8a500358f03fbd434bce135391",
+    "state": "FAILED",
+    "reason": "Extra no-alternates condition was a preparation assumption, not an original host-source requirement; no original guard modified"
+  },
+  "metadataInspectionFailure": {
+    "path": "QUALIFICATION02-FAILED.original.json",
+    "bytes": 859,
+    "sha256": "83f5b1d2c405894720890cf3b9585494bde758731527f00e7542a5de2345248f"
+  },
+  "metadataInspectionDiagnosis": {
+    "path": "QUALIFICATION02-DIAGNOSIS.json",
+    "bytes": 297,
+    "sha256": "8e36a1de4b1586bc0d8a5c8254b44caa596f3e6bf19cc8a1abe81dd2b163d3ce"
+  },
+  "metadataCorrection": "Do not confuse RLIMIT_AS with resident RAM: own256MiB virtual cap refused Git threaded lstat. Original Git status returned0 with measured20.44MB child maximum RSS; no product source/guard changed.",
+  "originalPhysicalReturn": {
+    "path": "PHYSICAL-CLOSURE.json",
+    "sha256": "15eebe0f3e986dde47c8d6467d1dc25ec520346cf42af3140fa78c3bb874eb39"
+  },
+  "sharedGitObjectDependency": {
+    "path": "/mnt/development/projects/pinkha-shira-v3-49d39a71.git/objects",
+    "alternatesSHA256": "ed1d5495b8e119fb078fb35c0c574360bb8ed4ad4a352a17e68541223cbf6c2b",
+    "readOnly": true,
+    "mutated": false,
+    "independentObjectStoreClaim": false
+  },
+  "requirementsReview": {
+    "applicationSource": {
+      "path": "Tools/Hanlin/application_source.py",
+      "sha256": "f014ab627b7cd96036032d82394c14abcfd1dbbb794650e7e0d3c921b61502d7",
+      "originalMeaning": "Host root must exist and ignore Dependencies/Hanlin. Independent canonical repository conditions belong to the installed Hanlin checkout. Installer is unchanged."
+    },
+    "prepareHost": {
+      "sha256": "ea5297dd62cbce9d9590f86a792114adc715159de67785ab8897e12b0585c7fa",
+      "originalMeaning": "Absolute nonsymlink root, exact HEAD and original physical file bytes; no host object-store independence requirement."
+    }
+  },
+  "sourceInventory": {
+    "originalBeforeFile": "SOURCE-BEFORE.json",
+    "originalBeforeFileSHA256": "8776f3c4b067374975b309fd9b95bd2f7e0c62be888936e0162248c7654425f9",
+    "canonicalBeforeSHA256": "7590ac1115e7e6658d6b8a137012d7b89966e0a9cf48c29ffe5f44518b3ded93",
+    "canonicalOriginalAfterSHA256": "7590ac1115e7e6658d6b8a137012d7b89966e0a9cf48c29ffe5f44518b3ded93",
+    "canonicalCandidateSHA256": "7590ac1115e7e6658d6b8a137012d7b89966e0a9cf48c29ffe5f44518b3ded93",
+    "regularFiles": 4403,
+    "symlinks": 6,
+    "regularBytes": 55268420,
+    "trackedStatusClean": true,
+    "originalFilesUnchanged": true,
+    "kindModeHashOrLinkTargetEqual": true
+  },
+  "commands": [
+    {
+      "root": "/mnt/development/projects/notebook-native-ud73ff-daniel-3ebed39c-recovery02/source",
+      "args": [
+        "rev-parse",
+        "HEAD^{commit}"
+      ],
+      "pid": 1205264,
+      "startTicks": 7814023,
+      "pgid": 1205264,
+      "returncode": 0,
+      "stdoutSHA256": "d227797290c41e4b6576d9d0ffef046877e9625c67add0f10626620bc8158da1",
+      "stderr": ""
+    },
+    {
+      "root": "/mnt/development/projects/notebook-native-current9de-daniel-3ebed39c/source-e16",
+      "args": [
+        "rev-parse",
+        "HEAD^{commit}"
+      ],
+      "pid": 1205265,
+      "startTicks": 7814023,
+      "pgid": 1205265,
+      "returncode": 0,
+      "stdoutSHA256": "d227797290c41e4b6576d9d0ffef046877e9625c67add0f10626620bc8158da1",
+      "stderr": ""
+    },
+    {
+      "root": "/mnt/development/projects/notebook-native-ud73ff-daniel-3ebed39c-recovery02/source",
+      "args": [
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=normal"
+      ],
+      "pid": 1205266,
+      "startTicks": 7814024,
+      "pgid": 1205266,
+      "returncode": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "root": "/mnt/development/projects/notebook-native-current9de-daniel-3ebed39c/source-e16",
+      "args": [
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=normal"
+      ],
+      "pid": 1205287,
+      "startTicks": 7814031,
+      "pgid": 1205287,
+      "returncode": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "root": "/mnt/development/projects/notebook-native-current9de-daniel-3ebed39c/source-e16",
+      "args": [
+        "check-ignore",
+        "--quiet",
+        "--",
+        "Dependencies/Hanlin/"
+      ],
+      "pid": 1205343,
+      "startTicks": 7814070,
+      "pgid": 1205343,
+      "returncode": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "root": "/mnt/development/projects/notebook-native-ud73ff-daniel-3ebed39c-recovery02/source",
+      "args": [
+        "ls-files",
+        "-z"
+      ],
+      "pid": 1205344,
+      "startTicks": 7814072,
+      "pgid": 1205344,
+      "returncode": 0,
+      "stdoutSHA256": "a967819bd4b884337001c388da71ac7c6017b5e58f9f486442ff991cc678cdd9",
+      "stderr": ""
+    },
+    {
+      "root": "/mnt/development/projects/notebook-native-current9de-daniel-3ebed39c/source-e16",
+      "args": [
+        "ls-files",
+        "-z"
+      ],
+      "pid": 1205351,
+      "startTicks": 7814175,
+      "pgid": 1205351,
+      "returncode": 0,
+      "stdoutSHA256": "a967819bd4b884337001c388da71ac7c6017b5e58f9f486442ff991cc678cdd9",
+      "stderr": ""
+    },
+    {
+      "root": "/mnt/development/projects/notebook-native-ud73ff-daniel-3ebed39c-recovery02/source",
+      "args": [
+        "show",
+        "e16c4ddffa7b6e594e50a2296b36556398c902c3:Tools/Hanlin/application_source.py"
+      ],
+      "pid": 1205382,
+      "startTicks": 7814289,
+      "pgid": 1205382,
+      "returncode": 0,
+      "stdoutSHA256": "f014ab627b7cd96036032d82394c14abcfd1dbbb794650e7e0d3c921b61502d7",
+      "stderr": ""
+    }
+  ],
+  "commandGroupsClosed": [
+    {
+      "at": "2026-12-13T19:06:37.280502+00:00",
+      "commands": [
+        {
+          "pid": 1205264,
+          "observedStartTicks": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1205265,
+          "observedStartTicks": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1205266,
+          "observedStartTicks": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1205287,
+          "observedStartTicks": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1205343,
+          "observedStartTicks": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1205344,
+          "observedStartTicks": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1205351,
+          "observedStartTicks": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1205382,
+          "observedStartTicks": null,
+          "groupPresent": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-13T19:06:37.481054+00:00",
+      "commands": [
+        {
+          "pid": 1205264,
+          "observedStartTicks": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1205265,
+          "observedStartTicks": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1205266,
+          "observedStartTicks": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1205287,
+          "observedStartTicks": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1205343,
+          "observedStartTicks": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1205344,
+          "observedStartTicks": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1205351,
+          "observedStartTicks": null,
+          "groupPresent": false
+        },
+        {
+          "pid": 1205382,
+          "observedStartTicks": null,
+          "groupPresent": false
+        }
+      ]
+    }
+  ],
+  "worker": {
+    "pid": 1205263,
+    "startTicks": 7814016
+  },
+  "elapsedSeconds": 2.9321474570024293,
+  "maximumSelfResidentBytes": 70758400,
+  "maximumChildResidentBytes": 45629440,
+  "sdkInstallation": "NOT_RUN",
+  "Apple": "NOT_RUN",
+  "Native": "NOT_RUN",
+  "futureSDKRule": "Only unchanged original application-v1 installer in this new source root after original producer/catalog qualification. No copied marker."
+}
