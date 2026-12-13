@@ -1,0 +1,101 @@
+{
+  "schema": "NotebookRetainedArchiveCacheRestoreActual.v1",
+  "sourceCommit": "ecfe7ed1d1bb4ada9e310bae6897dce4f9861539",
+  "sourceDirectory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-01",
+  "rootAuthority": "ROOT-MAC2-ECFE-NEW-CACHE-RESTORE-01-3ffe18bd",
+  "jobID": "job_0bee69364932",
+  "admissionSHA256": "b01afe8a8412be2d9a784f12aaa7525b551427038fc2386e97026a885a93876c",
+  "createdAtUTC": "2026-12-13T01:34:14.715+00:00",
+  "startByUTC": "2026-12-13T01:34:24.715+00:00",
+  "absoluteDeadlineUTC": "2026-12-13T01:36:14.715+00:00",
+  "provider": {
+    "status": "failed",
+    "exitCode": 1,
+    "startedAt": "2026-12-13T01:34:16.503754+00:00",
+    "finishedAt": "2026-12-13T01:34:22.803063+00:00",
+    "error": null,
+    "outputTruncated": false
+  },
+  "result": {
+    "outcome": "FAILED",
+    "error": "AssertionError: ",
+    "cacheCopyStarted": false,
+    "partialDestinationPreserved": false,
+    "sourceUnchangedQualified": false,
+    "sourcePacketUnchangedQualified": false,
+    "resolverInvoked": false,
+    "archiveDispatched": false,
+    "peakRSSBytes": 22708224
+  },
+  "failureBoundary": {
+    "source": "archive_cache_copy.py",
+    "sourceSHA256": "7faad245feba5e4a1811c8fae829b5ee252861a49f9e4b3571e8b69c08c1fcb2",
+    "line": 158,
+    "predicate": "assert not probe(label+'-clean', git status --porcelain=v1 --untracked-files=all).strip()",
+    "actualStdout": "?? Tools/Localization/ui-he.json.zst\n",
+    "HEADMatchesFrozenSource": true,
+    "beforeSource710": true,
+    "beforeArchivePacketOpenOrHash": true,
+    "beforeCacheIntentOrDestinationCreation": true,
+    "untrackedFileOriginUnknown": true,
+    "untrackedFileNotModified": true
+  },
+  "closure": {
+    "independent": "FULL_PHYSICAL_RETURN",
+    "aggregate": "FULL_RECORDED_CHILD_RETURN",
+    "PIDCount": 8,
+    "PGCount": 7,
+    "twoCompleteEmptySamples": true,
+    "fourLocksFreeTwice": true,
+    "externalObserverNaturalExit": 0,
+    "providerNaturalTerminal": true,
+    "RootProspectiveBudgetReturnSeparate": true,
+    "globalClosureClaim": false,
+    "retainedBytesNotFreed": true
+  },
+  "freshAdmission": {
+    "at": "2026-12-13T01:34:18.480532+00:00",
+    "freeBytes": 65536049152,
+    "memory": {
+      "at": "2026-12-13T01:34:18.379622+00:00",
+      "available": true,
+      "freePercent": 63,
+      "memory": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 63%\n",
+      "memoryCapacityIsRoundedEstimate": true,
+      "pressure": 1,
+      "swapUsedMiB": 1837.19,
+      "sysctl": "vm.swapusage: total = 3072.00M  used = 1837.19M  free = 1234.81M  (encrypted)\nkern.memorystatus_vm_pressure_level: 1\n"
+    },
+    "peerReference": "Root one ecfe restore grant/current01:31 owner join: MainC warm02 bridge2GiB/4GiB entry/return unknown; Niv9c BFT3GiB/2GiB selected/unentered at01:06, conservative unresolved forecast retained; SDKcustody.25GiB/64MiB; ordinary.5GiB/512MiB; historicalCoreH andSDKunknown .25GiB/4MiB each. Asaf actualreturned/noallocation. DBC unquantified retained, never zero/globalclosure. Only actual owner PIDs may be joined; none newly provided, original census rejects unjoined producers.",
+    "producers": [],
+    "requiredDiskBytes": 13631488000,
+    "requiredRAMBytes": 9663676416
+  },
+  "checks": {
+    "resultHash": true,
+    "physicalHash": true,
+    "physicalRecordExact": true,
+    "full": true,
+    "twoEmpty": true,
+    "noCopy": true,
+    "noSuccessor": true,
+    "aggregate": true,
+    "gcpTwoEmpty": true,
+    "provider": true,
+    "providerTimely": true,
+    "noDeadlineExtension": true,
+    "cleanErrorExact": true,
+    "headExact": true,
+    "cleanNatural0": true,
+    "headNatural0": true,
+    "GCPADExact": true,
+    "providerLinks": true,
+    "spacing": true
+  },
+  "stage": {
+    "commit": "3dc1408fe8dd0871df36c1ccff8901efbac64494",
+    "directory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-01/actual-gcp-stage-01",
+    "receiptSHA256": "93f697d4cc0ccf0a77b6bdededcffe111da190eb48d646eb7ef8f5e4a59e36ae"
+  },
+  "noAutomaticRetryOrSuccessor": true
+}
