@@ -1,0 +1,47 @@
+--- run_union10_native_host.predecessor733.py
++++ run_union10_native_host.late-resolve-v3.py
+@@ -453,0 +454,18 @@
++    prior = json.loads(result_path.read_text())
++    late = ADMISSION.get('lateResolvePhysicalQualification', False)
++    if late:
++        # Explicit new physical qualification of this one already resolved graph.
++        # Preserve the failed original close and its unsatisfied old deadline.
++        assert PHASE == 'build' and mode == 'resolve' and attempt == 2
++        assert expected_state == prior['state'] == 'RESOLVED'
++        assert sha(result_path) == '1180ddd8f81330916b0bb59cf3c9f221ccdc7f7d2792eabe5f1bfd07f33b418a'
++        assert prior['controllerSHA256'] == '7337fc607b1d34851d8bb2a9102066dc14d5a680760e95c3a4f71cdac7a058bc'
++        failed_path = full_path
++        assert sha(failed_path) == 'f1ee537f8b7e6914898d76f0e2352eba8f7a280dac61c5943aec312e186a325d'
++        failed = json.loads(failed_path.read_text())
++        assert failed['state'] == 'PHYSICAL_RETURN_UNQUALIFIED'
++        assert failed['nextPhaseEligible'] is False
++        assert failed['failure']['error'] == 'AssertionError()'
++        assert datetime.datetime.fromisoformat(prior['finishedAt']).timestamp() < prior['wholeDeadlineUnix']
++        assert prior['elapsedSeconds'] < prior['wholeDeadlineSeconds']
++        full_path = prior_ev / 'PHYSICAL-CLOSURE-LATE-V3-01.json'
+@@ -457 +474,0 @@
+-    prior = json.loads(result_path.read_text())
+@@ -459 +476,22 @@
+-    assert full['nextPhaseEligible'] is True and full['originalWholeSatisfied'] is True
++    if late:
++        assert full['qualificationKind'] == 'LATE_PHYSICAL_VERIFICATION_AFTER_LOCK_METADATA_FAILURE'
++        assert full['adapterSHA256'] == '385bab87c5d378dbc33ace6b706170d44cd9dbd4f64e0e08eaca8c49566876d2'
++        assert full['predecessorPhysicalPath'] == str(failed_path)
++        assert full['predecessorPhysicalSHA256'] == sha(failed_path)
++        assert full['originalFailedAttemptStatusRetained'] is True
++        assert full['originalWholeSatisfied'] is False and full['nextPhaseEligible'] is False
++        assert full['newBuildAdmissionEligible'] is True
++        assert full['qualificationBoundSatisfied'] is True and full['qualificationBoundSeconds'] == 80
++        assert full['qualificationStartedUnix'] > prior['wholeDeadlineUnix']
++        assert full['qualificationDeadlineUnix'] - full['qualificationStartedUnix'] == 80
++        assert full['installedManagedHelperSHA256'] == sha('/Users/m1/.local/share/mac-storage/mac_storage.py') == '612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9'
++        outer_path = ROOT / 'entry-late-return-v3-01/OUTER-PHYSICAL-READBACK.json'
++        assert str(outer_path) == ADMISSION['lateQualificationOuterReceipt']
++        assert sha(outer_path) == ADMISSION['lateQualificationOuterReceiptSHA256']
++        outer = json.loads(outer_path.read_text())
++        assert outer['state'] == 'PHYSICALLY_CLOSED'
++        assert outer['lateReceiptSHA256'] == sha(full_path)
++        assert outer['naturalExitCode'] == 0 and outer['knownControllersAndChildrenAbsentTwice'] is True
++        assert outer['ownFutureRAMGiB'] == outer['ownFutureNewGiB'] == 0
++    else:
++        assert full['nextPhaseEligible'] is True and full['originalWholeSatisfied'] is True

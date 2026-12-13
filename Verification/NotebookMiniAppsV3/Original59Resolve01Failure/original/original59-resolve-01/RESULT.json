@@ -1,0 +1,301 @@
+{
+  "startedAt": "2026-12-13T16:38:37.531017+00:00",
+  "phase": "resolve",
+  "sourceSHA": "13dcbbf42c4d30126716c17632b8866a6dc2ccee",
+  "hostSourceCommit": "4ace59ad94b5a31a29b396b3a99d4abbfa1a0f8b",
+  "state": "FAIL",
+  "controllerPID": 90080,
+  "controllerSHA256": "7337fc607b1d34851d8bb2a9102066dc14d5a680760e95c3a4f71cdac7a058bc",
+  "maintainedOriginalControllerSHA256": "9370af21f7bbac148251b9bc305e36c9846ea3e0ba1a201e56e4f061cf6167fa",
+  "actualClosureProtocolSHA256": "91368bebd071548b9378e1d41d09f9e8222146b9af79e42c51005da37f33c8b8",
+  "exact65728ExecutedControllerIdentity": "NOT_RECOVERED; explicitly nonidentical continuation",
+  "nativeTests": "NOT_RUN",
+  "expectedNativeInvocations": 59,
+  "declaredMethods": 36,
+  "wholeDeadlineSeconds": 360,
+  "wholeDeadlineUnix": 1797180277.531014,
+  "physicalClosureReserveSeconds": 30,
+  "installationBindingSHA256": "944f34ead86869176305caf20ff324b4b1f1531876c0fef78a752cc8715c36a1",
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6/control/run_union10_native_host.py\", line 769, in main\n    require_returned_phase('prepare',args.preparation_attempt,'PREPARED_ORIGINAL_HOST')\n  File \"/Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6/control/run_union10_native_host.py\", line 454, in require_returned_phase\n    assert str(full_path) == ADMISSION['sourceCustodyReceipt']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "finishedAt": "2026-12-13T16:38:38.857704+00:00",
+  "elapsedSeconds": 1.3266995419980958,
+  "phases": [
+    {
+      "name": "launch-manager",
+      "command": [
+        "/bin/launchctl",
+        "managername"
+      ],
+      "startedAt": "2026-12-13T16:38:37.532464+00:00",
+      "timeoutSeconds": 30,
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-13T16:38:37.544056+00:00",
+        "phase": "launch-manager",
+        "identity": {
+          "pid": 90081,
+          "ppid": 90080,
+          "pgid": 90081,
+          "birth": [
+            1797179917,
+            532754
+          ]
+        },
+        "pid": 90081,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.011475250008516014,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "f331546b2cd54016f45e418995000ecd8a6dbece30b5085337f3cfc897124768"
+      },
+      "finishedAt": "2026-12-13T16:38:37.544416+00:00",
+      "elapsedSeconds": 0.011960249976255,
+      "logSHA256": "f331546b2cd54016f45e418995000ecd8a6dbece30b5085337f3cfc897124768"
+    },
+    {
+      "name": "launch-manager-uid",
+      "command": [
+        "/bin/launchctl",
+        "manageruid"
+      ],
+      "startedAt": "2026-12-13T16:38:37.544738+00:00",
+      "timeoutSeconds": 30,
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-13T16:38:37.555710+00:00",
+        "phase": "launch-manager-uid",
+        "identity": {
+          "pid": 90082,
+          "ppid": 90080,
+          "pgid": 90082,
+          "birth": [
+            1797179917,
+            545000
+          ]
+        },
+        "pid": 90082,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.010904791008215398,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "8f7780eb97bf581bd67489c46eba7b1ff7c933ecf26c7c609705841d48cbfca2"
+      },
+      "finishedAt": "2026-12-13T16:38:37.556247+00:00",
+      "elapsedSeconds": 0.01151504201698117,
+      "logSHA256": "8f7780eb97bf581bd67489c46eba7b1ff7c933ecf26c7c609705841d48cbfca2"
+    },
+    {
+      "name": "admission-process-census",
+      "command": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,pgid=,comm="
+      ],
+      "startedAt": "2026-12-13T16:38:37.556633+00:00",
+      "timeoutSeconds": 10,
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-13T16:38:37.676854+00:00",
+        "phase": "admission-process-census",
+        "identity": {
+          "pid": 90084,
+          "ppid": 90080,
+          "pgid": 90084,
+          "birth": [
+            1797179917,
+            556982
+          ]
+        },
+        "pid": 90084,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.12005504200351425,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "c6af5991113c0469ff1426b0ce9890459f455dc779ae51fe2ecb7bd75c6b1dde"
+      },
+      "finishedAt": "2026-12-13T16:38:37.677594+00:00",
+      "elapsedSeconds": 0.12096762500004843,
+      "logSHA256": "c6af5991113c0469ff1426b0ce9890459f455dc779ae51fe2ecb7bd75c6b1dde"
+    },
+    {
+      "name": "sdk-head-before",
+      "command": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK",
+        "rev-parse",
+        "HEAD"
+      ],
+      "startedAt": "2026-12-13T16:38:37.892788+00:00",
+      "timeoutSeconds": 30,
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-13T16:38:37.922555+00:00",
+        "phase": "sdk-head-before",
+        "identity": {
+          "pid": 90088,
+          "ppid": 90080,
+          "pgid": 90088,
+          "birth": [
+            1797179917,
+            893126
+          ]
+        },
+        "pid": 90088,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.029608042008476332,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "9876912f5d3c51bcd91947e60e394bcfd9d2b5d696b0ea066a32e9a367a68d8f"
+      },
+      "finishedAt": "2026-12-13T16:38:37.922978+00:00",
+      "elapsedSeconds": 0.0301987920247484,
+      "logSHA256": "9876912f5d3c51bcd91947e60e394bcfd9d2b5d696b0ea066a32e9a367a68d8f"
+    },
+    {
+      "name": "sdk-status-before",
+      "command": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "startedAt": "2026-12-13T16:38:37.923178+00:00",
+      "timeoutSeconds": 30,
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-13T16:38:38.137266+00:00",
+        "phase": "sdk-status-before",
+        "identity": {
+          "pid": 90089,
+          "ppid": 90080,
+          "pgid": 90089,
+          "birth": [
+            1797179917,
+            923462
+          ]
+        },
+        "pid": 90089,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.21398374999989755,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "03bf88c10fe6931d238680d7fdb75f3a0b6263f26f5b56f95869d1cf58c508fb"
+      },
+      "finishedAt": "2026-12-13T16:38:38.138039+00:00",
+      "elapsedSeconds": 0.21486999999615364,
+      "logSHA256": "03bf88c10fe6931d238680d7fdb75f3a0b6263f26f5b56f95869d1cf58c508fb"
+    },
+    {
+      "name": "xcode-version",
+      "command": [
+        "/usr/bin/xcodebuild",
+        "-version"
+      ],
+      "startedAt": "2026-12-13T16:38:38.138606+00:00",
+      "timeoutSeconds": 30,
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-13T16:38:38.570387+00:00",
+        "phase": "xcode-version",
+        "identity": {
+          "pid": 90094,
+          "ppid": 90080,
+          "pgid": 90094,
+          "birth": [
+            1797179918,
+            138911
+          ]
+        },
+        "pid": 90094,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.43167066600290127,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+      },
+      "finishedAt": "2026-12-13T16:38:38.570976+00:00",
+      "elapsedSeconds": 0.43238004102022387,
+      "logSHA256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    },
+    {
+      "name": "managed-plan",
+      "command": [
+        "/Users/m1/.local/bin/mac-storage",
+        "plan",
+        "--workspace",
+        "/Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6",
+        "--project",
+        "HanlinPresentationSDK",
+        "--profile",
+        "notebook-reviewed13dc-union10-27.0-5d1c1ec6",
+        "--dependency-file",
+        "/Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6/native-original59/HanlinReviewedMediaPolicyNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+      ],
+      "startedAt": "2026-12-13T16:38:38.571744+00:00",
+      "timeoutSeconds": 30,
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-13T16:38:38.854169+00:00",
+        "phase": "managed-plan",
+        "identity": {
+          "pid": 90096,
+          "ppid": 90080,
+          "pgid": 90096,
+          "birth": [
+            1797179918,
+            572030
+          ]
+        },
+        "pid": 90096,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.28234312499989755,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "5347e99eb78650f84a61e7e62d80cdc2859855278c3ea2a3594fc80388c32a09"
+      },
+      "finishedAt": "2026-12-13T16:38:38.854672+00:00",
+      "elapsedSeconds": 0.2829364170029294,
+      "logSHA256": "5347e99eb78650f84a61e7e62d80cdc2859855278c3ea2a3594fc80388c32a09"
+    }
+  ],
+  "physicalClosure": "Independent physical closer and its provider terminal still required."
+}
