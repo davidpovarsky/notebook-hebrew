@@ -1,0 +1,73 @@
+name: Notebook original component requirement Sets (2)
+
+on:
+  push:
+    branches:
+      - feat/notebook-miniapps-component-sets2-yoav-20261213-3ebed39c
+    paths:
+      - Tools/Validation/component-sets2/DISPATCH-V3-20261213.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notebook-component-sets2-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  component-sets2:
+    if: github.ref == 'refs/heads/feat/notebook-miniapps-component-sets2-yoav-20261213-3ebed39c' && github.event.repository.private == false
+    runs-on: xcode-27
+    timeout-minutes: 35
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out the immutable native source and CI controls
+        id: checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Packages/NotebookKit/
+            /Packages/NotesSyncKit/
+            /Packages/NotebookHanlinMiniApps/
+            /Tools/Validation/component-sets2/
+            /.github/workflows/notebook-component-sets2.yml
+
+      - name: Check out the original published nested Hanlin source
+        id: producer
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: davidpovarsky/hanlin-ai
+          ref: 621ab8ce82f122063c0c879219cfa1b1d93fd229
+          path: original-hanlin
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Packages/HanlinPlatform/
+            /Packages/HanlinPresentationSDK/
+            /Packages/HanlinMiniAppsBridge/
+            /Packages/HanlinTextStudioMiniApp/
+            /Packages/HanlinAgentSDK/
+
+      - name: Resolve, build, discover and execute the two new component requirement Set cases
+        run: python3 -B Tools/Validation/component-sets2/coordinator.py run
+
+      - name: Close the owned GUI jobs and process groups; emit original logs and receipts
+        if: always() && steps.checkout.outcome == 'success'
+        run: python3 -B Tools/Validation/component-sets2/coordinator.py close
+
+
+      - name: Preserve original Products and complete source-bound receipts
+        if: always() && steps.checkout.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: notebook-component-sets2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/notebook-component-sets2-9a2a7bf01c66-${{ github.run_id }}-${{ github.run_attempt }}/delivery/
+          if-no-files-found: warn
+          retention-days: 1
+          compression-level: 0

@@ -1,0 +1,768 @@
+{
+  "sourceOnly": true,
+  "originalControllerCommit": "e63df83c34965e858d34199f57b5d6e85977f404",
+  "sourceSHA": "9a2a7bf01c66c597f3f6b7e3293199571227973b",
+  "sourceParentSHA": "dce965bcdb26c13cdae14708fbf801f844c4694f",
+  "producerSHA": "621ab8ce82f122063c0c879219cfa1b1d93fd229",
+  "sourceFileCount": 2145,
+  "manifestSHA256": "4895040751603e55151a7f148a07cfc6a423ac8306c248d25ccf7eea0ac2d7fe",
+  "newNativeIdentities": [
+    "NotebookInlineMiniAppsTests.NotebookComponentRequirementSetTests/testOriginalComponentRequirementSetOrderDoesNotRefuseSupportedFields",
+    "NotebookInlineMiniAppsTests.NotebookComponentRequirementSetTests/testComponentSetComparisonRetainsDuplicatesUnknownArrayOrderAndUTF8"
+  ],
+  "priorAcceptedTestsSelected": 0,
+  "controls": [
+    {
+      "name": "build_only.py",
+      "beforeSHA256": "54e29b8cbd22161049ad9a84aee0f43b16b67e0dfa2f82b6c583c492e1b4135a",
+      "afterSHA256": "42773c516c8cf132c126f1a6a3fa0d36736f782bb069e7d09e065a71f8809528",
+      "replacements": [
+        {
+          "before": "inline-adapter14",
+          "after": "component-sets2",
+          "count": 1,
+          "beforePositions": [
+            709
+          ]
+        },
+        {
+          "before": "60cb8f5f1a24920123fe1bc163593ad2caaf13db",
+          "after": "9a2a7bf01c66c597f3f6b7e3293199571227973b",
+          "count": 1,
+          "beforePositions": [
+            1883
+          ]
+        },
+        {
+          "before": "1c6f25bbee5f08312ac10d449b0b430914aac91abae8499edeab3a5b9f20b643",
+          "after": "4895040751603e55151a7f148a07cfc6a423ac8306c248d25ccf7eea0ac2d7fe",
+          "count": 1,
+          "beforePositions": [
+            1753
+          ]
+        },
+        {
+          "before": "len(manifest[\"files\"])==2122",
+          "after": "len(manifest[\"files\"])==2145",
+          "count": 1,
+          "beforePositions": [
+            1967
+          ]
+        },
+        {
+          "before": "manifest[\"expectedTests\"]==14",
+          "after": "manifest[\"expectedTests\"]==2",
+          "count": 1,
+          "beforePositions": [
+            1933
+          ]
+        },
+        {
+          "before": "\"expectedTests\":14",
+          "after": "\"expectedTests\":2",
+          "count": 1,
+          "beforePositions": [
+            1115
+          ]
+        }
+      ],
+      "diff": "--- inline-adapter14/build_only.py\n+++ component-sets2/build_only.py\n@@ -8,10 +8,10 @@\n assert os.environ.get(\"NOTEBOOK_HANLIN_BRIDGE_PACKAGE\")==ci[\"producerSource\"]+\"/Packages/HanlinMiniAppsBridge\"\n assert os.environ.get(\"NOTEBOOK_HANLIN_PRESENTATION_PACKAGE\")==ci[\"producerSource\"]+\"/Packages/HanlinPresentationSDK\"\n ev=root;source=Path(ci[\"source\"])\n-manifestPath=source/\"Tools/Validation/inline-adapter14/manifest.json\"\n+manifestPath=source/\"Tools/Validation/component-sets2/manifest.json\"\n manifest=json.loads(manifestPath.read_text())\n plan=json.loads((ev/\"storage-plan.json\").read_text())\n-result={\"executedTests\":0,\"testOutcome\":\"NOT_RUN\",\"derivedPath\":plan[\"derived\"],\"schema\":1,\"sourceSHA\":manifest[\"sourceSHA\"],\"outcome\":\"BLOCKED\",\"phase\":\"preflight\",\"startedAt\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"sourceFileCount\":len(manifest[\"files\"]),\"expectedTests\":14}\n+result={\"executedTests\":0,\"testOutcome\":\"NOT_RUN\",\"derivedPath\":plan[\"derived\"],\"schema\":1,\"sourceSHA\":manifest[\"sourceSHA\"],\"outcome\":\"BLOCKED\",\"phase\":\"preflight\",\"startedAt\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"sourceFileCount\":len(manifest[\"files\"]),\"expectedTests\":2}\n lock=(ev/\".run.lock\").open(\"a\")\n fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)\n def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()\n@@ -24,9 +24,9 @@\n \n try:\n  assert os.uname().nodename==ci[\"host\"],\"CI host changed\"\n- assert digest(manifestPath)==\"1c6f25bbee5f08312ac10d449b0b430914aac91abae8499edeab3a5b9f20b643\",\"Frozen input manifest changed\"\n- assert manifest[\"sourceSHA\"]==\"60cb8f5f1a24920123fe1bc163593ad2caaf13db\"\n- assert manifest[\"expectedTests\"]==14 and len(manifest[\"files\"])==2122\n+ assert digest(manifestPath)==\"4895040751603e55151a7f148a07cfc6a423ac8306c248d25ccf7eea0ac2d7fe\",\"Frozen input manifest changed\"\n+ assert manifest[\"sourceSHA\"]==\"9a2a7bf01c66c597f3f6b7e3293199571227973b\"\n+ assert manifest[\"expectedTests\"]==2 and len(manifest[\"files\"])==2145\n  assert plan[\"derived\"]==str(ev/\"derived\") and plan[\"packages\"]==str(ev/\"packages\")\n  assert plan[\"owner\"]==ci[\"runKey\"]\n  verify_ci(ev)\n"
+    },
+    {
+      "name": "test_only.py",
+      "beforeSHA256": "e36f2218fac832f8d7c37cccb63239238e416d9c82b67ff94178287dff4804de",
+      "afterSHA256": "f36d84f05afff7a93324d585c6ee16358181e45c9abd87dbdc534a9ad818d07b",
+      "replacements": [
+        {
+          "before": "inline-adapter14",
+          "after": "component-sets2",
+          "count": 1,
+          "beforePositions": [
+            708
+          ]
+        },
+        {
+          "before": "60cb8f5f1a24920123fe1bc163593ad2caaf13db",
+          "after": "9a2a7bf01c66c597f3f6b7e3293199571227973b",
+          "count": 1,
+          "beforePositions": [
+            1804
+          ]
+        },
+        {
+          "before": "1c6f25bbee5f08312ac10d449b0b430914aac91abae8499edeab3a5b9f20b643",
+          "after": "4895040751603e55151a7f148a07cfc6a423ac8306c248d25ccf7eea0ac2d7fe",
+          "count": 1,
+          "beforePositions": [
+            1674
+          ]
+        },
+        {
+          "before": "len(manifest[\"files\"])==2122",
+          "after": "len(manifest[\"files\"])==2145",
+          "count": 1,
+          "beforePositions": [
+            1888
+          ]
+        },
+        {
+          "before": "manifest[\"expectedTests\"]==14",
+          "after": "manifest[\"expectedTests\"]==2",
+          "count": 1,
+          "beforePositions": [
+            1854
+          ]
+        },
+        {
+          "before": "assert len(selected)==14,",
+          "after": "assert len(selected)==2,",
+          "count": 1,
+          "beforePositions": [
+            6277
+          ]
+        },
+        {
+          "before": "\"expectedTests\":14",
+          "after": "\"expectedTests\":2",
+          "count": 1,
+          "beforePositions": [
+            1042
+          ]
+        }
+      ],
+      "diff": "--- inline-adapter14/test_only.py\n+++ component-sets2/test_only.py\n@@ -8,10 +8,10 @@\n assert os.environ.get(\"NOTEBOOK_HANLIN_BRIDGE_PACKAGE\")==ci[\"producerSource\"]+\"/Packages/HanlinMiniAppsBridge\"\n assert os.environ.get(\"NOTEBOOK_HANLIN_PRESENTATION_PACKAGE\")==ci[\"producerSource\"]+\"/Packages/HanlinPresentationSDK\"\n ev=root;source=Path(ci[\"source\"])\n-manifestPath=source/\"Tools/Validation/inline-adapter14/manifest.json\"\n+manifestPath=source/\"Tools/Validation/component-sets2/manifest.json\"\n manifest=json.loads(manifestPath.read_text())\n plan=json.loads((ev/\"storage-plan.json\").read_text())\n-result={\"schema\":1,\"sourceSHA\":manifest[\"sourceSHA\"],\"outcome\":\"BLOCKED\",\"phase\":\"preflight\",\"startedAt\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"sourceFileCount\":len(manifest[\"files\"]),\"expectedTests\":14}\n+result={\"schema\":1,\"sourceSHA\":manifest[\"sourceSHA\"],\"outcome\":\"BLOCKED\",\"phase\":\"preflight\",\"startedAt\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"sourceFileCount\":len(manifest[\"files\"]),\"expectedTests\":2}\n lock=(ev/\".run.lock\").open(\"a\")\n fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)\n def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()\n@@ -24,9 +24,9 @@\n \n try:\n  assert os.uname().nodename==ci[\"host\"],\"CI host changed\"\n- assert digest(manifestPath)==\"1c6f25bbee5f08312ac10d449b0b430914aac91abae8499edeab3a5b9f20b643\",\"Frozen input manifest changed\"\n- assert manifest[\"sourceSHA\"]==\"60cb8f5f1a24920123fe1bc163593ad2caaf13db\"\n- assert manifest[\"expectedTests\"]==14 and len(manifest[\"files\"])==2122\n+ assert digest(manifestPath)==\"4895040751603e55151a7f148a07cfc6a423ac8306c248d25ccf7eea0ac2d7fe\",\"Frozen input manifest changed\"\n+ assert manifest[\"sourceSHA\"]==\"9a2a7bf01c66c597f3f6b7e3293199571227973b\"\n+ assert manifest[\"expectedTests\"]==2 and len(manifest[\"files\"])==2145\n  assert plan[\"derived\"]==str(ev/\"derived\") and plan[\"packages\"]==str(ev/\"packages\")\n  assert plan[\"owner\"]==ci[\"runKey\"]\n  verify_ci(ev)\n@@ -77,7 +77,7 @@\n  if rc:raise RuntimeError(\"Original test discovery failed\")\n  discovered=re.findall(r\"^(NotebookInlineMiniAppsTests\\.(\\w+)/(test[^\\s]+))$\",listed,re.M)\n  selected=sorted({full for full,cls,method in discovered if cls in manifest[\"testClasses\"] or full in manifest[\"testNames\"]})\n- assert len(selected)==14,(len(selected),selected)\n+ assert len(selected)==2,(len(selected),selected)\n  assert set(selected)==set(manifest[\"testNames\"]),(\"Different native test identity\",selected)\n  assert set(manifest[\"testNames\"]).issubset(selected)\n  result[\"selectedTests\"]=selected\n"
+    },
+    {
+      "name": "ci_support.py",
+      "beforeSHA256": "e949e00654dfbca42456f333315dc2374891dc99153f3d80377778953c3722a7",
+      "afterSHA256": "710d0d5ef9c30a81d650bb7db433db02bfd4fe37362516c3221df4f82c516571",
+      "replacements": [
+        {
+          "before": "feat/notebook-miniapps-adapter14-v3-yoav-20261213-3ebed39c",
+          "after": "feat/notebook-miniapps-component-sets2-yoav-20261213-3ebed39c",
+          "count": 1,
+          "beforePositions": [
+            323
+          ]
+        },
+        {
+          "before": "inline-adapter14",
+          "after": "component-sets2",
+          "count": 1,
+          "beforePositions": [
+            2926
+          ]
+        },
+        {
+          "before": "60cb8f5f1a24920123fe1bc163593ad2caaf13db",
+          "after": "9a2a7bf01c66c597f3f6b7e3293199571227973b",
+          "count": 1,
+          "beforePositions": [
+            178
+          ]
+        },
+        {
+          "before": "529b92295617c40861db4378a152c7647a578f99",
+          "after": "dce965bcdb26c13cdae14708fbf801f844c4694f",
+          "count": 1,
+          "beforePositions": [
+            485
+          ]
+        },
+        {
+          "before": "1c6f25bbee5f08312ac10d449b0b430914aac91abae8499edeab3a5b9f20b643",
+          "after": "4895040751603e55151a7f148a07cfc6a423ac8306c248d25ccf7eea0ac2d7fe",
+          "count": 1,
+          "beforePositions": [
+            236
+          ]
+        },
+        {
+          "before": "assert manifest[\"sourceFileCount\"] == len(manifest[\"files\"]) == 2122",
+          "after": "assert manifest[\"sourceFileCount\"] == len(manifest[\"files\"]) == 2145",
+          "count": 1,
+          "beforePositions": [
+            3107
+          ]
+        },
+        {
+          "before": "assert manifest[\"expectedTests\"] == len(set(manifest[\"testNames\"])) == 14",
+          "after": "assert manifest[\"expectedTests\"] == len(set(manifest[\"testNames\"])) == 2",
+          "count": 1,
+          "beforePositions": [
+            3180
+          ]
+        }
+      ],
+      "diff": "--- inline-adapter14/ci_support.py\n+++ component-sets2/ci_support.py\n@@ -2,12 +2,12 @@\n from pathlib import Path\n import datetime, hashlib, json, os, re, signal, subprocess, time\n \n-SOURCE_SHA = \"60cb8f5f1a24920123fe1bc163593ad2caaf13db\"\n-MANIFEST_SHA = \"1c6f25bbee5f08312ac10d449b0b430914aac91abae8499edeab3a5b9f20b643\"\n-BRANCH = \"refs/heads/feat/notebook-miniapps-adapter14-v3-yoav-20261213-3ebed39c\"\n+SOURCE_SHA = \"9a2a7bf01c66c597f3f6b7e3293199571227973b\"\n+MANIFEST_SHA = \"4895040751603e55151a7f148a07cfc6a423ac8306c248d25ccf7eea0ac2d7fe\"\n+BRANCH = \"refs/heads/feat/notebook-miniapps-component-sets2-yoav-20261213-3ebed39c\"\n DEVELOPER = \"/Applications/Xcode_27.0.app/Contents/Developer\"\n GIB = 1024 ** 3\n-SOURCE_PARENT_SHA = \"529b92295617c40861db4378a152c7647a578f99\"\n+SOURCE_PARENT_SHA = \"dce965bcdb26c13cdae14708fbf801f844c4694f\"\n CI_RAM_PROFILE = \"isolated-github-vm-serial-2gib-work-512mib-reserve\"\n PRODUCER_SHA = \"621ab8ce82f122063c0c879219cfa1b1d93fd229\"\n PRODUCER_PARENT_SHA = \"5e95475217ff1531d1c7017c6c909a1fb1d1cbdc\"\n@@ -67,12 +67,12 @@\n def verify_ci(root):\n     c = context(root)\n     source = Path(c[\"source\"])\n-    manifest_path = source / \"Tools/Validation/inline-adapter14/manifest.json\"\n+    manifest_path = source / \"Tools/Validation/component-sets2/manifest.json\"\n     assert sha(manifest_path) == MANIFEST_SHA\n     manifest = json.loads(manifest_path.read_text())\n     assert manifest[\"sourceSHA\"] == SOURCE_SHA\n-    assert manifest[\"sourceFileCount\"] == len(manifest[\"files\"]) == 2122\n-    assert manifest[\"expectedTests\"] == len(set(manifest[\"testNames\"])) == 14\n+    assert manifest[\"sourceFileCount\"] == len(manifest[\"files\"]) == 2145\n+    assert manifest[\"expectedTests\"] == len(set(manifest[\"testNames\"])) == 2\n     assert checked_output([\"/usr/bin/git\", \"-C\", str(source), \"rev-parse\", \"HEAD\"]).strip() == c[\"ciCommit\"]\n     producer = source / \"original-hanlin\"\n     assert c[\"producerSource\"] == str(producer.resolve(strict=True))\n"
+    },
+    {
+      "name": "coordinator.py",
+      "beforeSHA256": "19d5dcaa56888a1d8337f6e7df9ffa154436bafef8d6a14b2110ad5aa92364d9",
+      "afterSHA256": "3ebef564ba7819468ba92c57a70c5634f5a40a539e5226ea78bbd77f77c5f9f4",
+      "replacements": [
+        {
+          "before": "inline-adapter14",
+          "after": "component-sets2",
+          "count": 11,
+          "beforePositions": [
+            20,
+            1437,
+            9589,
+            10115,
+            10198,
+            11785,
+            11966,
+            12032,
+            14355,
+            19260,
+            19575
+          ]
+        },
+        {
+          "before": "assert native[\"testCountPassed\"] == 14 and",
+          "after": "assert native[\"testCountPassed\"] == 2 and",
+          "count": 1,
+          "beforePositions": [
+            17014
+          ]
+        },
+        {
+          "before": "61,220,939 B pinned source",
+          "after": "61,417,712 B pinned source",
+          "count": 1,
+          "beforePositions": [
+            13520
+          ]
+        }
+      ],
+      "diff": "--- inline-adapter14/coordinator.py\n+++ component-sets2/coordinator.py\n@@ -1,4 +1,4 @@\n-\"\"\"Run the original inline-adapter14 phases once, then independently close their owned scope.\"\"\"\n+\"\"\"Run the original component-sets2 phases once, then independently close their owned scope.\"\"\"\n from pathlib import Path\n from product_retention import retain_products, deliver_receipts\n import datetime, fcntl, json, os, platform, re, signal, subprocess, sys, time, traceback\n@@ -21,7 +21,7 @@\n     run_id, attempt = os.environ[\"GITHUB_RUN_ID\"], os.environ[\"GITHUB_RUN_ATTEMPT\"]\n     assert re.fullmatch(r\"[0-9]+\", run_id) and re.fullmatch(r\"[0-9]+\", attempt)\n     temp = Path(os.environ[\"RUNNER_TEMP\"]).resolve(strict=True)\n-    return temp / (\"notebook-inline-adapter14-\" + SOURCE_SHA[:12] + \"-\" + run_id + \"-\" + attempt)\n+    return temp / (\"notebook-component-sets2-\" + SOURCE_SHA[:12] + \"-\" + run_id + \"-\" + attempt)\n \n def ps_rows():\n     return process_rows()\n@@ -181,14 +181,14 @@\n     for name in (\"derived\", \"packages\", \"tmp\", \"GUI\"):\n         (root / name).mkdir(mode=0o700)\n     source = Path(os.environ[\"GITHUB_WORKSPACE\"]).resolve(strict=True)\n-    assert HERE == source / \"Tools/Validation/inline-adapter14\"\n+    assert HERE == source / \"Tools/Validation/component-sets2\"\n     head = output([\"/usr/bin/git\", \"-C\", str(source), \"rev-parse\", \"HEAD\"]).strip()\n     assert head == os.environ[\"GITHUB_SHA\"]\n     assert output([\"/usr/bin/git\", \"-C\", str(source), \"rev-parse\", \"HEAD^\"]).strip() == SOURCE_SHA\n     assert output([\"/usr/bin/git\", \"-C\", str(source), \"rev-parse\", \"HEAD^^\"]).strip() == SOURCE_PARENT_SHA\n     changed = output([\"/usr/bin/git\", \"-C\", str(source), \"diff\", \"--name-only\", SOURCE_SHA, \"HEAD\"]).splitlines()\n-    assert changed and all(p == \".github/workflows/notebook-inline-adapter14.yml\" or\n-                           p.startswith(\"Tools/Validation/inline-adapter14/\") for p in changed)\n+    assert changed and all(p == \".github/workflows/notebook-component-sets2.yml\" or\n+                           p.startswith(\"Tools/Validation/component-sets2/\") for p in changed)\n     producer = (source / \"original-hanlin\").resolve(strict=True)\n     assert producer.parent == source and not (source / \"original-hanlin\").is_symlink()\n     assert output([\"/usr/bin/git\", \"-C\", str(producer), \"rev-parse\", \"HEAD\"]).strip() == PRODUCER_SHA\n@@ -206,9 +206,9 @@\n          \"githubRef\": os.environ[\"GITHUB_REF\"], \"githubRepository\": os.environ[\"GITHUB_REPOSITORY\"],\n          \"runnerName\": os.environ.get(\"RUNNER_NAME\"), \"runnerEnvironment\": os.environ[\"RUNNER_ENVIRONMENT\"],\n          \"developerDir\": DEVELOPER, \"python\": str(Path(sys.executable).resolve(strict=True)),\n-         \"controlFiles\": {\"Tools/Validation/inline-adapter14/\" + n: sha(HERE / n) for n in CONTROL_NAMES},\n+         \"controlFiles\": {\"Tools/Validation/component-sets2/\" + n: sha(HERE / n) for n in CONTROL_NAMES},\n          \"createdAt\": now(), \"canonicalMacCacheOrLeaseUsed\": False}\n-    c[\"controlFiles\"][\".github/workflows/notebook-inline-adapter14.yml\"] = sha(source / \".github/workflows/notebook-inline-adapter14.yml\")\n+    c[\"controlFiles\"][\".github/workflows/notebook-component-sets2.yml\"] = sha(source / \".github/workflows/notebook-component-sets2.yml\")\n     save(root, \"CI-CONTEXT.json\", c)\n     verify_ci(root)\n     plan = {\"workspace\": str(source), \"derived\": str(root / \"derived\"),\n@@ -230,7 +230,7 @@\n            \"resourceProfile\": CI_RAM_PROFILE, \"swiftJobs\": 1,\n            \"RAMPolicyBasis\": \"Disposable unique GitHub VM: unchanged 2 GiB work allowance plus 512 MiB additional reserve; no lower measured footprint or hard cap claim\",\n            \"cacheState\": \"fresh, empty, no warm claim\" if build else \"this run's authenticated build\",\n-           \"dependencyBudgetBasis\": \"Cold combined 8-local-package graph: 4 GiB dependency fetch, 4 GiB build growth and 1 GiB transient allowance; 61,220,939 B pinned source. Provisioning budgets, not measured footprints; no four-pin/warm-cache credit\",\n+           \"dependencyBudgetBasis\": \"Cold combined 8-local-package graph: 4 GiB dependency fetch, 4 GiB build growth and 1 GiB transient allowance; 61,417,712 B pinned source. Provisioning budgets, not measured footprints; no four-pin/warm-cache credit\",\n            \"RAMScopeLimit\": \"The established disposable-VM 2 GiB work plus 512 MiB reserve is an admission policy, not a proven peak for this wider graph. OOM, non-normal pressure or growth-budget failure remains a failed attempt\",\n            \"standardUniqueVM\": True, \"phase\": phase}\n     save(root, \"EXECUTION-ALLOCATION.json\", row)\n@@ -242,7 +242,7 @@\n     allocation(root, phase)\n     path = root / \"GUI-JOBS.json\"\n     items = json.loads(path.read_text()) if path.exists() else []\n-    item = {\"phase\": phase, \"label\": \"com.notebook.qa.inline-adapter14.\" + c[\"runKey\"] + \"-\" + phase,\n+    item = {\"phase\": phase, \"label\": \"com.notebook.qa.component-sets2.\" + c[\"runKey\"] + \"-\" + phase,\n             \"absenceVerified\": False, \"submitted\": False}\n     items.append(item); save(root, \"GUI-JOBS.json\", items)\n     assert not gui_state(root, item)[\"present\"], \"Owned GUI label already exists\"\n@@ -289,7 +289,7 @@\n         prepare(root); entered = True\n         launch_phase(root, \"build\", 1260, result)  # One natural resolve240, original build900, return reserve120.\n         native = launch_phase(root, \"test\", 480, result)\n-        assert native[\"testCountPassed\"] == 14 and not native[\"missingOrFailed\"] and not native[\"unexpectedCases\"]\n+        assert native[\"testCountPassed\"] == 2 and not native[\"missingOrFailed\"] and not native[\"unexpectedCases\"]\n         result[\"nativeStatus\"] = \"PASSED\"\n         result[\"status\"] = \"TESTS_PASSED_PHYSICAL_HANDOFF_PENDING\"\n     except BaseException as error:\n@@ -328,14 +328,14 @@\n     allowed_suffixes = {\".json\", \".jsonl\", \".log\", \".txt\", \".stdout\", \".stderr\"}\n     for p in sorted(root.iterdir()):\n         if p.is_file() and (p.suffix in allowed_suffixes or p.name == \"Package.resolved\"):\n-            print(\"::group::inline-adapter14/\" + p.name, flush=True)\n+            print(\"::group::component-sets2/\" + p.name, flush=True)\n             print(p.read_text(errors=\"replace\"), flush=True)\n             print(\"::endgroup::\", flush=True)\n     gui = root / \"GUI\"\n     if gui.exists():\n         for p in sorted(gui.iterdir()):\n             if p.suffix in {\".stdout\", \".stderr\"}:\n-                print(\"::group::inline-adapter14/GUI/\" + p.name, flush=True)\n+                print(\"::group::component-sets2/GUI/\" + p.name, flush=True)\n                 print(p.read_text(errors=\"replace\"), flush=True)\n                 print(\"::endgroup::\", flush=True)\n \n"
+    },
+    {
+      "name": "product_retention.py",
+      "beforeSHA256": "7c262cc8a4c598b500721aeb63e5ad0120e4fa3631f6626cd96f2f805aaf2806",
+      "afterSHA256": "f6d91939b597d8e496a392e6d1cfe128d8ea9a37120aa97fbda97aec7977300d",
+      "replacements": [
+        {
+          "before": "inline-adapter14",
+          "after": "component-sets2",
+          "count": 1,
+          "beforePositions": [
+            6879
+          ]
+        }
+      ],
+      "diff": "--- inline-adapter14/product_retention.py\n+++ component-sets2/product_retention.py\n@@ -120,7 +120,7 @@\n             if path.is_file() and path.suffix in {\".stdout\", \".stderr\"}:\n                 shutil.copy2(path, destination / \"GUI\" / path.name)\n     c = context(root)\n-    shutil.copy2(Path(c[\"source\"]) / \"Tools/Validation/inline-adapter14/manifest.json\", destination / \"SOURCE-MANIFEST.json\")\n+    shutil.copy2(Path(c[\"source\"]) / \"Tools/Validation/component-sets2/manifest.json\", destination / \"SOURCE-MANIFEST.json\")\n     index = [{\"path\": str(p.relative_to(destination)), \"bytes\": p.stat().st_size,\n               \"sha256\": file_sha(p)} for p in sorted(destination.rglob(\"*\")) if p.is_file()]\n     save(root / \"delivery\", \"RECEIPTS-INDEX.json\", {\"sourceSHA\": SOURCE_SHA, \"files\": index})\n"
+    },
+    {
+      "name": "submit_gui_job.py",
+      "beforeSHA256": "2a6cf0a39a514d6d8059f11cb7bd174ce20ecbaf039212bde06ab22322719d44",
+      "afterSHA256": "53fc42659fd87c4360184025e8f9e50cb870a2c61b353f0a54ab81c696fff07e",
+      "replacements": [
+        {
+          "before": "inline-adapter14",
+          "after": "component-sets2",
+          "count": 2,
+          "beforePositions": [
+            513,
+            611
+          ]
+        }
+      ],
+      "diff": "--- inline-adapter14/submit_gui_job.py\n+++ component-sets2/submit_gui_job.py\n@@ -13,8 +13,8 @@\n assert re.fullmatch(r\"[a-z0-9-]+\", name)\n q = d / (name + \".plist\")\n assert not q.exists()\n-label = \"com.notebook.qa.inline-adapter14.\" + name\n-program = [c[\"python\"], \"-B\", str(Path(c[\"source\"]) / \"Tools/Validation/inline-adapter14\" /\n+label = \"com.notebook.qa.component-sets2.\" + name\n+program = [c[\"python\"], \"-B\", str(Path(c[\"source\"]) / \"Tools/Validation/component-sets2\" /\n                                     (phase + \"_only.py\")), str(root)]\n q.write_bytes(plistlib.dumps({\n     \"Label\": label, \"ProgramArguments\": program, \"RunAtLoad\": True,\n"
+    }
+  ],
+  "workflowBeforeSHA256": "8d4578f56b47c2cc57f046e59a9fa1a81de6364660af460f449614c338104061",
+  "workflowAfterSHA256": "938a72d2682faaa7b8c2ffdfa9545d9b7733d26e65ed660dee3858fb1000f164",
+  "workflowDiff": "--- notebook-inline-adapter14.yml\n+++ notebook-component-sets2.yml\n@@ -1,22 +1,22 @@\n-name: Notebook original current inline adapter (14)\n+name: Notebook original component requirement Sets (2)\n \n on:\n   push:\n     branches:\n-      - feat/notebook-miniapps-adapter14-v3-yoav-20261213-3ebed39c\n+      - feat/notebook-miniapps-component-sets2-yoav-20261213-3ebed39c\n     paths:\n-      - Tools/Validation/inline-adapter14/DISPATCH-V3-20261213.json\n+      - Tools/Validation/component-sets2/DISPATCH-V3-20261213.json\n \n permissions:\n   contents: read\n \n concurrency:\n-  group: notebook-inline-adapter14-${{ github.ref }}\n+  group: notebook-component-sets2-${{ github.ref }}\n   cancel-in-progress: false\n \n jobs:\n-  inline-adapter14:\n-    if: github.ref == 'refs/heads/feat/notebook-miniapps-adapter14-v3-yoav-20261213-3ebed39c' && github.event.repository.private == false\n+  component-sets2:\n+    if: github.ref == 'refs/heads/feat/notebook-miniapps-component-sets2-yoav-20261213-3ebed39c' && github.event.repository.private == false\n     runs-on: xcode-27\n     timeout-minutes: 35\n     env:\n@@ -34,8 +34,8 @@\n             /Packages/NotebookKit/\n             /Packages/NotesSyncKit/\n             /Packages/NotebookHanlinMiniApps/\n-            /Tools/Validation/inline-adapter14/\n-            /.github/workflows/notebook-inline-adapter14.yml\n+            /Tools/Validation/component-sets2/\n+            /.github/workflows/notebook-component-sets2.yml\n \n       - name: Check out the original published nested Hanlin source\n         id: producer\n@@ -54,20 +54,20 @@\n             /Packages/HanlinTextStudioMiniApp/\n             /Packages/HanlinAgentSDK/\n \n-      - name: Resolve, build, discover and execute the original fourteen current adapter cases\n-        run: python3 -B Tools/Validation/inline-adapter14/coordinator.py run\n+      - name: Resolve, build, discover and execute the two new component requirement Set cases\n+        run: python3 -B Tools/Validation/component-sets2/coordinator.py run\n \n       - name: Close the owned GUI jobs and process groups; emit original logs and receipts\n         if: always() && steps.checkout.outcome == 'success'\n-        run: python3 -B Tools/Validation/inline-adapter14/coordinator.py close\n+        run: python3 -B Tools/Validation/component-sets2/coordinator.py close\n \n \n       - name: Preserve original Products and complete source-bound receipts\n         if: always() && steps.checkout.outcome == 'success'\n         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n         with:\n-          name: notebook-inline-adapter14-${{ github.run_id }}-${{ github.run_attempt }}\n-          path: ${{ runner.temp }}/notebook-inline-adapter14-60cb8f5f1a24-${{ github.run_id }}-${{ github.run_attempt }}/delivery/\n+          name: notebook-component-sets2-${{ github.run_id }}-${{ github.run_attempt }}\n+          path: ${{ runner.temp }}/notebook-component-sets2-9a2a7bf01c66-${{ github.run_id }}-${{ github.run_attempt }}/delivery/\n           if-no-files-found: warn\n           retention-days: 1\n           compression-level: 0\n",
+  "changedInputsSinceAdapter14": [
+    {
+      "path": "Packages/NotebookHanlinMiniApps/Package.swift",
+      "before": {
+        "path": "Packages/NotebookHanlinMiniApps/Package.swift",
+        "gitMode": "100644",
+        "gitBlob": "c68a020a3e4d304bb85fcd91f382fa573f3640a1",
+        "sha256": "eb4cc5b9f1e63b8563325e8b24111161accd2a31684c4689876548f02a2648ef",
+        "bytes": 7560,
+        "mode": "0644"
+      },
+      "after": {
+        "path": "Packages/NotebookHanlinMiniApps/Package.swift",
+        "gitMode": "100644",
+        "gitBlob": "2d76e9111d694c87b759e5524af18fadb8203f22",
+        "sha256": "a34d3cc6cd4b06474b7b184e3164b5662cf19a51eb799e0c2a4501c01cec48b2",
+        "bytes": 9176,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookHanlinMiniApps/Sources/NotebookInlineMiniApps/NotebookInlineMiniApps.swift",
+      "before": {
+        "path": "Packages/NotebookHanlinMiniApps/Sources/NotebookInlineMiniApps/NotebookInlineMiniApps.swift",
+        "gitMode": "100644",
+        "gitBlob": "60b887324aeda06cb50997a334d1698d308bbec2",
+        "sha256": "159f4579d9f79d8990fe9de4ae5c96d5eac3a16f71a503fcda7d44bfa56118ee",
+        "bytes": 19416,
+        "mode": "0644"
+      },
+      "after": {
+        "path": "Packages/NotebookHanlinMiniApps/Sources/NotebookInlineMiniApps/NotebookInlineMiniApps.swift",
+        "gitMode": "100644",
+        "gitBlob": "629e615109de05f70957f5d0891ea117215ce44c",
+        "sha256": "898d960eb28f1a01c743bf75795a059c50aa5778bcf47603f6066a43b68b029d",
+        "bytes": 19797,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookComponentRequirementSetTests.swift",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookComponentRequirementSetTests.swift",
+        "gitMode": "100644",
+        "gitBlob": "d8bad78f4d70b3cc2a76e675d2c454592e606d65",
+        "sha256": "bb1c2da2b0d4e6a65670af967121bb105cd188f5f82b1ade85edb7046afff34e",
+        "bytes": 4466,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+        "gitMode": "100644",
+        "gitBlob": "4a8602f300049b641f54cdc4502c294282496acf",
+        "sha256": "03ed2cfb28e41f89d38251b2f9f396e4a0d5dd38643e15921cf7f1dfe2e29afc",
+        "bytes": 72532,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadObservation.swift",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadObservation.swift",
+        "gitMode": "100644",
+        "gitBlob": "d55c27507699d0faa2c8930ae6ec0ea33fdafe6f",
+        "sha256": "0e78cc8520c9693016d7fa4b62db2bac9ea5033c0c228e7cc6f3f80d7046f5b0",
+        "bytes": 1565,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadScenario.swift",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadScenario.swift",
+        "gitMode": "100644",
+        "gitBlob": "23d4fd5b55626a3ce9a4d2d08e27438aebb806d8",
+        "sha256": "669ce63ad1c3479cb6b3a6e5536060abcf379c662a29abe90285e77574dbb5dc",
+        "bytes": 14758,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadUITests.swift",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadUITests.swift",
+        "gitMode": "100644",
+        "gitBlob": "b198d60d400ab7f5cd68f0c0e10c3f03ef668dc2",
+        "sha256": "2e95a8d8be17e440440c8d05bc0a97596d2ace05aaecf6a8375061a600130783",
+        "bytes": 14827,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/Historical-UIKit2/INPUTS.json",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/NativeTests/iOS/Historical-UIKit2/INPUTS.json",
+        "gitMode": "100644",
+        "gitBlob": "cd3ec38fbfd35d3149040aa8478f2e241a6a9037",
+        "sha256": "5baeb5fd2ffe05f03933eea438d54a99f7c7c131747ded49904b713f714007d1",
+        "bytes": 2319,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/Historical-UIKit2/README.md",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/NativeTests/iOS/Historical-UIKit2/README.md",
+        "gitMode": "100644",
+        "gitBlob": "7fd7f61b195df8e99699e896b6832064d51861d1",
+        "sha256": "43dfe8dbf3d02d7cce5557520691e6105046be8d53e219ffa70c38a0022072c2",
+        "bytes": 3596,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/Historical-UIKit2/SOURCE-REVIEW.json",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/NativeTests/iOS/Historical-UIKit2/SOURCE-REVIEW.json",
+        "gitMode": "100644",
+        "gitBlob": "bfc6526c75ed15ccb14baf329f413ed0a0571b3a",
+        "sha256": "b90eeea9dc414649371f4d8ff4df8e6c911adbddda057e8aeba341e029d2a02d",
+        "bytes": 3514,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/Historical-UIKit3/ACTUAL-ACCEPTANCE.json",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/NativeTests/iOS/Historical-UIKit3/ACTUAL-ACCEPTANCE.json",
+        "gitMode": "100644",
+        "gitBlob": "04e5c97b135a587d698f18530d6b57b88cf737ac",
+        "sha256": "91e1f5504533a24ef1787bbfbcb2f64a0d588a8c08f3b9712f4b262f5254b69b",
+        "bytes": 3461,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/Historical-UIKit3/INPUTS.json",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/NativeTests/iOS/Historical-UIKit3/INPUTS.json",
+        "gitMode": "100644",
+        "gitBlob": "bf4ed26b5548a9453890a972ec7dfc395a62b168",
+        "sha256": "c087e99dfb4c3c3180b49f893167295a0a816b977c7967c61d6f16cb73ddbffb",
+        "bytes": 3341,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/Historical-UIKit3/README.md",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/NativeTests/iOS/Historical-UIKit3/README.md",
+        "gitMode": "100644",
+        "gitBlob": "250cd5e00ea28f3f8ec3d8efe6323fc0070dcbe5",
+        "sha256": "a5b0a9f49ce111b84ee901bc62af10e383ce8164680c3d42c5731bf6e683ae4d",
+        "bytes": 2854,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/Historical-UIKit3/SOURCE-REVIEW.json",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/NativeTests/iOS/Historical-UIKit3/SOURCE-REVIEW.json",
+        "gitMode": "100644",
+        "gitBlob": "a74897fc2366658194bda0e580007e0c9edaa974",
+        "sha256": "a8ffa8af8b2d46699f033c4e852608ad05c93ec0e8fe1571db3990cfc0edc7e0",
+        "bytes": 1557,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/INPUTS.json",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/NativeTests/iOS/INPUTS.json",
+        "gitMode": "100644",
+        "gitBlob": "9036000a5a7b3d33a769f3cc248da9b881e757a0",
+        "sha256": "567813f81ccd19760ce3b02428240a51d54b1cecdc9fd38acae98b1cf6b4a764",
+        "bytes": 8171,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.swift",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.swift",
+        "gitMode": "100644",
+        "gitBlob": "6a8c2dd7d7d8ed079b4f1c6e4df4f1b85ed54370",
+        "sha256": "36fea5935e185b76b454d32863f3b591a8bc2b0e30d85131816943a8b25b1ab4",
+        "bytes": 530,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/project.pbxproj",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/project.pbxproj",
+        "gitMode": "100644",
+        "gitBlob": "515ef93e5096b92a04ea921244490317c31a08c1",
+        "sha256": "ce8bb420d0a63ef25315cbd27d3a1f480d070c23dcb98c58ed1da8ba385ea844",
+        "bytes": 18858,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "gitMode": "100644",
+        "gitBlob": "6654dd6f0833ac4973586af0843e9b899c9b305f",
+        "sha256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+        "bytes": 1203,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/xcshareddata/xcschemes/NotebookEditorSDKNativeHost.xcscheme",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/xcshareddata/xcschemes/NotebookEditorSDKNativeHost.xcscheme",
+        "gitMode": "100644",
+        "gitBlob": "974b6534665ffb11f5d40a4b51f66f16b0c4e686",
+        "sha256": "675da2977a2527db7675e73b964089f40e2a51e34b734eae34870321d0ef9cc3",
+        "bytes": 2871,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/xcshareddata/xcschemes/NotebookEditorSDKReloadUI.xcscheme",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/xcshareddata/xcschemes/NotebookEditorSDKReloadUI.xcscheme",
+        "gitMode": "100644",
+        "gitBlob": "b918dcce507c8b37e0e1925fe1bdbfdc36135519",
+        "sha256": "a338a9108cd2913eb3c3cd3764693cd500dd362d0637e83f4135f1383007ef88",
+        "bytes": 2880,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/README.md",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/NativeTests/iOS/README.md",
+        "gitMode": "100644",
+        "gitBlob": "c58ac60fd1761b90dd5262640a50af6f70de55a1",
+        "sha256": "9bbc6ed565d59a8216b87a9674b097f2db82837826c6cb1fe7b659c3c874ba34",
+        "bytes": 1807,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/SOURCE-REVIEW.json",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/NativeTests/iOS/SOURCE-REVIEW.json",
+        "gitMode": "100644",
+        "gitBlob": "b5c340993b073f6c8e4b43ef80f78df80039d741",
+        "sha256": "9196974d0c463ae31c68997a5867c0c545c3769427f9110340bddf012a0a4c8e",
+        "bytes": 2648,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Tables.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Tables.swift",
+        "gitMode": "100644",
+        "gitBlob": "f98af32beafbef4031e49bf0c058e8bc0a65570c",
+        "sha256": "e805d8ec27536e36845af3dbb75fc1e7eaa7a86ad5be38595d761d90106d829f",
+        "bytes": 54236,
+        "mode": "0644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Tables.swift",
+        "gitMode": "100644",
+        "gitBlob": "478028b29155a4214c651ea479d06ed050a8ca97",
+        "sha256": "838db1c8b446ba4216e3132c409d6e98bd777d61bcb0feadc1b9edc6fd91ca6e",
+        "bytes": 55163,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownStyler.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownStyler.swift",
+        "gitMode": "100644",
+        "gitBlob": "5fe2bcb349ee1f022e423097677b33b375882b55",
+        "sha256": "958b3644c8a23cb4cb57bbcfc393e6c46a369bf768283fa3f89cdd91fc24ee06",
+        "bytes": 57619,
+        "mode": "0644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownStyler.swift",
+        "gitMode": "100644",
+        "gitBlob": "c8b7440f06d9c2da47c8b8d1bc8ee9ca610a675f",
+        "sha256": "7d74c69c458be3f41efaa9a5e18e8ae4176507ef7284ac490252f847a3f659a3",
+        "bytes": 57667,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownTextView+UIKit.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownTextView+UIKit.swift",
+        "gitMode": "100644",
+        "gitBlob": "00a2a1a42370518b81fa6755f646c8e98dec5231",
+        "sha256": "8980d1338b169e92467ce52b9b9fe23abb8ba1b82abff2e20e0c31539ca09eda",
+        "bytes": 30146,
+        "mode": "0644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownTextView+UIKit.swift",
+        "gitMode": "100644",
+        "gitBlob": "b616029693616467b3ade69f4a2d6f0589bff05c",
+        "sha256": "7063bcdc53428a637df3b288da24178ffe035f38bdda1918b20bbbf5e2debf60",
+        "bytes": 30326,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/RichStyleRenderer.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/RichStyleRenderer.swift",
+        "gitMode": "100644",
+        "gitBlob": "ecdfc1a7896918af4db6c80abca550cfb6190428",
+        "sha256": "4188c1c2f70a470c5fa39913e6a7dd7e74c94360fcd1ad45f53238adf8a0b331",
+        "bytes": 5736,
+        "mode": "0644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/RichStyleRenderer.swift",
+        "gitMode": "100644",
+        "gitBlob": "8928ea02e94f07870f1005a0efff134ff531736d",
+        "sha256": "6f288d7df2ce4a5a494cb7ffab29477c6b468e3c55c9f54ae06fafdf7b843548",
+        "bytes": 6129,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Files/FolderAccess.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Files/FolderAccess.swift",
+        "gitMode": "100644",
+        "gitBlob": "91c7d03296afd660c1e039a4a160cf88e318ff47",
+        "sha256": "7dce0cea1d3ba9ddb85bb1f4efda0cb68f6e09f884f9a29d583dc5ededd9111c",
+        "bytes": 12934,
+        "mode": "0644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Files/FolderAccess.swift",
+        "gitMode": "100644",
+        "gitBlob": "692636be6e3895824535fdcdeb568396c84d10a1",
+        "sha256": "ab4f3775c97c5d908e239cf663c9a580d4ce968abd58c3e906fd6eac2b507ac7",
+        "bytes": 14205,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Render/InlineRenderer.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Render/InlineRenderer.swift",
+        "gitMode": "100644",
+        "gitBlob": "74680f69a39a0efc14cc9609b0b218e25555b011",
+        "sha256": "0978cf34d4e2c4c15a27f275071494af6ff14dfc587e13e44aaaaa3bd51d7290",
+        "bytes": 8452,
+        "mode": "0644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Render/InlineRenderer.swift",
+        "gitMode": "100644",
+        "gitBlob": "aa93f8b6ff4cbc21a24b3f1c03666aeb78219eac",
+        "sha256": "253524e744e93bbe500aa6463e1501102e3a6c0ed45c0be84c25dde53f6afb2b",
+        "bytes": 8452,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Render/TableModel.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Render/TableModel.swift",
+        "gitMode": "100644",
+        "gitBlob": "6f1fbdbdcc56171eef8f256796f842b25f463107",
+        "sha256": "eef8aa18446278ad1195536adeee75d2ac027e77185496152c624a00a0ad1e9f",
+        "bytes": 42335,
+        "mode": "0644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/Render/TableModel.swift",
+        "gitMode": "100644",
+        "gitBlob": "0d1a0ee8dc12e0a65ccd8d8c808b0c764272cbdb",
+        "sha256": "6d52e10c140f445289f263776b7ae045e7bafe89a18f853c5f01ee2617f6329f",
+        "bytes": 51632,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace.swift",
+        "gitMode": "100644",
+        "gitBlob": "9ad7846b4568ee4c15ccc0d1ccee69f6207cb36b",
+        "sha256": "e7dcb9e4bcc7a985f46e562ba2a13073d1dc8d7812590b98c518c40021c21940",
+        "bytes": 173201,
+        "mode": "0644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace.swift",
+        "gitMode": "100644",
+        "gitBlob": "f0ea06585fcddb73461d1d28ef17e28b823ef146",
+        "sha256": "d436900bd36b0f6df6d16dec28656aab98f07d4503b679ac197be5b868759d72",
+        "bytes": 173443,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/UI/iOS/FileOpener.swift",
+      "before": {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/UI/iOS/FileOpener.swift",
+        "gitMode": "100644",
+        "gitBlob": "e44c47dc14c9de435463d6e87c74f646f81c6d5b",
+        "sha256": "68af01917de43db8cd7b5baa91ade4ca87e35ca5b554e9c5ec0cb7a98d645d49",
+        "bytes": 1547,
+        "mode": "0644"
+      },
+      "after": {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/UI/iOS/FileOpener.swift",
+        "gitMode": "100644",
+        "gitBlob": "4eb5cddd4909cab1bb4a1c40684e86fbc4148694",
+        "sha256": "d436c099953da204706cf67039786c1ab933b54a59ca2a6dd01ff8f99fac996d",
+        "bytes": 2023,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/FileOpenerTests.swift",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/FileOpenerTests.swift",
+        "gitMode": "100644",
+        "gitBlob": "8f38d39f334d8ceef5989808aa5e09b0cd5baab4",
+        "sha256": "21d8bcf9848280037aad8f5ef6c8ac3b465ef44f45354c89e6a933da4cf5e6aa",
+        "bytes": 2393,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/FolderAccessTests.swift",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/FolderAccessTests.swift",
+        "gitMode": "100644",
+        "gitBlob": "05b643547a2861a13a28308e15b5b55d0e40b24e",
+        "sha256": "25dc2612ca4e1c5ca60ae539439fb800643a0a2aa16537db614ef28259dc697e",
+        "bytes": 5996,
+        "mode": "0644"
+      }
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/RichTextDirectionTests.swift",
+      "before": null,
+      "after": {
+        "path": "Packages/NotebookKit/Tests/NotebookKitTests/RichTextDirectionTests.swift",
+        "gitMode": "100644",
+        "gitBlob": "babbb11f0194be25e16a75a62c6473df2a3cba52",
+        "sha256": "24e382ef8e3d2fb4020ab985b3aa82a2e9b43647bfa8a5ed83884f07731e07eb",
+        "bytes": 5795,
+        "mode": "0644"
+      }
+    }
+  ],
+  "retentionPhasePreflightPreserved": true,
+  "originalCommandsTimeoutsPinsCapacityAndClosurePreserved": true,
+  "nativeResult": "NOT_RUN"
+}

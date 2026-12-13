@@ -1,0 +1,5 @@
+# Focused component requirement Set qualification
+
+Source 9a2a7bf01c66c597f3f6b7e3293199571227973b; original SDK621; original adapter14 CI controls adapted only for the new source identity, exact two new XCTest identities, namespace, file count and source byte budget description. All original resolver/build/discovery/test commands, pins, timeouts, unique-VM/Aqua/capacity checks, physical closure and retention remain unchanged. The native body is the new NotebookComponentRequirementSetTests class; previously accepted Native15 and adapter14 methods are not selected.
+
+This source handoff is NOT_RUN. A single reviewed normal push of DISPATCH-V3-20261213.json to the named branch is the only trigger. No workflow_dispatch or shared Mac stage/build exists for this candidate. Current parent product source includes its later original NotebookKit changes; SOURCE-REVIEW records all 34 input differences from accepted adapter14, including 23 additional files. This run does not qualify those other features or the original iOS Native59/UIKit mounted14 cohorts.
