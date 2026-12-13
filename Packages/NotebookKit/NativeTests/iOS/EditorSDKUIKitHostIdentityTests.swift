@@ -796,6 +796,12 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
         XCTAssertTrue(view.becomeFirstResponder())
         let text = source as NSString
         let selected = NSRange(location: text.range(of: "שלום").location, length: 2)
+        // A nonempty selection deliberately preserves the active block. Establish
+        // the real collapsed caret first, as selecting text from a grid does.
+        try value.select(NSRange(location: selected.location, length: 0))
+        try await until("The original caret must activate the foreground grid before selection") {
+            editor.activeGrid.flatMap { editor.gridDrawing($0) } != nil && view.isFirstResponder
+        }
         try value.select(selected)
         try await until("The selected rich grid must retain its real foreground UIKit geometry") {
             editor.activeGrid.flatMap { editor.gridDrawing($0) } != nil && view.isFirstResponder
