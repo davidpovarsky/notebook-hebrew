@@ -147,7 +147,11 @@ public enum NotebookInlineMiniApps {
         "snapshot.expandedActivityIDs",
         "snapshot.profile.capabilities", "snapshot.profile.renderTargets",
         "snapshot.profile.profile.capabilities", "snapshot.profile.profile.renderTargets",
-        "snapshot.profile.catalogs.*.renderTargets"
+        "snapshot.profile.catalogs.*.renderTargets",
+        "snapshot.profile.catalogs.*.componentDefinitions.*.requirements.platforms",
+        "snapshot.profile.catalogs.*.componentDefinitions.*.requirements.renderTargets",
+        "snapshot.profile.catalogs.*.componentDefinitions.*.requirements.requiredHostCapabilities",
+        "snapshot.profile.catalogs.*.componentDefinitions.*.requirements.accessibility.requiredBehaviors"
     ]
 
     static func normalizedJSON(_ value: Any, path: [String] = []) -> Any {
