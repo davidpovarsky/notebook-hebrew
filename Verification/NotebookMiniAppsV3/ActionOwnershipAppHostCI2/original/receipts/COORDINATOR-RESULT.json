@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "status": "FAILED",
+  "nativeStatus": "NOT_RUN",
+  "phase": "submit-build",
+  "startedAt": "2026-12-13T22:05:04.963743+00:00",
+  "sourceSHA": "bd550698e0cb80ffe3c5aeb39471cce46cb95c3d",
+  "commands": [
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/action5/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-action5-bd550698e0cb-49169934023-1",
+        "build"
+      ],
+      "log": "submit-build.log",
+      "exitCode": 0,
+      "seconds": 0.13500529200000244,
+      "sha256": "53e6c2efe6e6d924cebcb92dad57f2853f09be656ac99e96d68e84778adb353d",
+      "pid": 1661,
+      "processGroup": 1661,
+      "error": null
+    }
+  ],
+  "build": {
+    "receipt": "BUILD-RESULT.json",
+    "sha256": "03828a0033baddbb898fee105738335674384e55f10c001c9bd3bb9dd95b4f6b",
+    "outcome": "FAILED",
+    "guiTerminal": {
+      "present": true,
+      "target": "gui/501/com.notebook.qa.action5.sbd550698e0cb-49169934023-1-build",
+      "pid": null,
+      "lastExitCode": 1
+    },
+    "absenceSamples": [
+      {
+        "sample": 1,
+        "at": "2026-12-13T22:08:32.345905+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-13T22:08:33.485795+00:00",
+        "matched": []
+      }
+    ],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.action5.sbd550698e0cb-49169934023-1-build",
+        "absent": true,
+        "at": "2026-12-13T22:08:33.535182+00:00"
+      }
+    ],
+    "appClosure": {
+      "schema": 1,
+      "observerPID": 1630,
+      "at": "2026-12-13T22:08:34.982967+00:00",
+      "hostExecutable": "/Users/runner/work/_temp/notebook-action5-bd550698e0cb-49169934023-1/derived/Build/Products/Debug/NotebookMiniAppsActionNativeHost.app/Contents/MacOS/NotebookMiniAppsActionNativeHost",
+      "knownIdentities": [],
+      "signals": [],
+      "samples": [
+        {
+          "at": "2026-12-13T22:08:33.864479+00:00",
+          "sample": 1,
+          "matched": []
+        },
+        {
+          "at": "2026-12-13T22:08:34.982912+00:00",
+          "sample": 2,
+          "matched": []
+        }
+      ],
+      "status": "CLOSED",
+      "witnessFiles": [
+        "APP-HOST-CLOSURE-WITNESSES-1630-1797199713551639000-1.json"
+      ],
+      "receipt": "APP-HOST-CLOSURE-1630-1797199713551639000.json"
+    }
+  },
+  "error": "AssertionError({'receipt': 'BUILD-RESULT.json', 'sha256': '03828a0033baddbb898fee105738335674384e55f10c001c9bd3bb9dd95b4f6b', 'outcome': 'FAILED', 'guiTerminal': {'present': True, 'target': 'gui/501/com.notebook.qa.action5.sbd550698e0cb-49169934023-1-build', 'pid': None, 'lastExitCode': 1}, 'absenceSamples': [{'sample': 1, 'at': '2026-12-13T22:08:32.345905+00:00', 'matched': []}, {'sample': 2, 'at': '2026-12-13T22:08:33.485795+00:00', 'matched': []}], 'guiClosure': [{'phase': 'build', 'label': 'com.notebook.qa.action5.sbd550698e0cb-49169934023-1-build', 'absent': True, 'at': '2026-12-13T22:08:33.535182+00:00'}], 'appClosure': {'schema': 1, 'observerPID': 1630, 'at': '2026-12-13T22:08:34.982967+00:00', 'hostExecutable': '/Users/runner/work/_temp/notebook-action5-bd550698e0cb-49169934023-1/derived/Build/Products/Debug/NotebookMiniAppsActionNativeHost.app/Contents/MacOS/NotebookMiniAppsActionNativeHost', 'knownIdentities': [], 'signals': [], 'samples': [{'at': '2026-12-13T22:08:33.864479+00:00', 'sample': 1, 'matched': []}, {'at': '2026-12-13T22:08:34.982912+00:00', 'sample': 2, 'matched': []}], 'status': 'CLOSED', 'witnessFiles': ['APP-HOST-CLOSURE-WITNESSES-1630-1797199713551639000-1.json'], 'receipt': 'APP-HOST-CLOSURE-1630-1797199713551639000.json'}})",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/action5/coordinator.py\", line 294, in run\n    launch_phase(root, \"build\", 1260, result)  # One natural resolve240, original build900, return reserve120.\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/action5/coordinator.py\", line 278, in launch_phase\n    assert actual[\"outcome\"] == expected and state[\"lastExitCode\"] == 0, result[phase]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'receipt': 'BUILD-RESULT.json', 'sha256': '03828a0033baddbb898fee105738335674384e55f10c001c9bd3bb9dd95b4f6b', 'outcome': 'FAILED', 'guiTerminal': {'present': True, 'target': 'gui/501/com.notebook.qa.action5.sbd550698e0cb-49169934023-1-build', 'pid': None, 'lastExitCode': 1}, 'absenceSamples': [{'sample': 1, 'at': '2026-12-13T22:08:32.345905+00:00', 'matched': []}, {'sample': 2, 'at': '2026-12-13T22:08:33.485795+00:00', 'matched': []}], 'guiClosure': [{'phase': 'build', 'label': 'com.notebook.qa.action5.sbd550698e0cb-49169934023-1-build', 'absent': True, 'at': '2026-12-13T22:08:33.535182+00:00'}], 'appClosure': {'schema': 1, 'observerPID': 1630, 'at': '2026-12-13T22:08:34.982967+00:00', 'hostExecutable': '/Users/runner/work/_temp/notebook-action5-bd550698e0cb-49169934023-1/derived/Build/Products/Debug/NotebookMiniAppsActionNativeHost.app/Contents/MacOS/NotebookMiniAppsActionNativeHost', 'knownIdentities': [], 'signals': [], 'samples': [{'at': '2026-12-13T22:08:33.864479+00:00', 'sample': 1, 'matched': []}, {'at': '2026-12-13T22:08:34.982912+00:00', 'sample': 2, 'matched': []}], 'status': 'CLOSED', 'witnessFiles': ['APP-HOST-CLOSURE-WITNESSES-1630-1797199713551639000-1.json'], 'receipt': 'APP-HOST-CLOSURE-1630-1797199713551639000.json'}}\n",
+  "cleanupSignals": [],
+  "guiClosure": [
+    {
+      "phase": "build",
+      "label": "com.notebook.qa.action5.sbd550698e0cb-49169934023-1-build",
+      "absent": true,
+      "at": "2026-12-13T22:08:35.183438+00:00"
+    }
+  ],
+  "ownedPhaseAbsenceSamples": [
+    {
+      "sample": 1,
+      "at": "2026-12-13T22:08:35.242333+00:00",
+      "matched": []
+    },
+    {
+      "sample": 2,
+      "at": "2026-12-13T22:08:36.326233+00:00",
+      "matched": []
+    }
+  ],
+  "appClosure": {
+    "schema": 1,
+    "observerPID": 1630,
+    "at": "2026-12-13T22:08:37.507631+00:00",
+    "hostExecutable": "/Users/runner/work/_temp/notebook-action5-bd550698e0cb-49169934023-1/derived/Build/Products/Debug/NotebookMiniAppsActionNativeHost.app/Contents/MacOS/NotebookMiniAppsActionNativeHost",
+    "knownIdentities": [],
+    "signals": [],
+    "samples": [
+      {
+        "at": "2026-12-13T22:08:36.402685+00:00",
+        "sample": 1,
+        "matched": []
+      },
+      {
+        "at": "2026-12-13T22:08:37.507557+00:00",
+        "sample": 2,
+        "matched": []
+      }
+    ],
+    "status": "CLOSED",
+    "witnessFiles": [
+      "APP-HOST-CLOSURE-WITNESSES-1630-1797199716327609000-1.json"
+    ],
+    "receipt": "APP-HOST-CLOSURE-1630-1797199716327609000.json"
+  },
+  "productsRetention": {
+    "status": "NO_PRODUCTS_CREATED",
+    "sourceSHA": "bd550698e0cb80ffe3c5aeb39471cce46cb95c3d"
+  },
+  "endedAt": "2026-12-13T22:08:38.135251+00:00",
+  "coordinatorExitMustBeObservedByFollowingStep": true
+}
