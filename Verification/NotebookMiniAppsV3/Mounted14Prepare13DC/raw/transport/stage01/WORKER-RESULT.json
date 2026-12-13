@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "phase": "mounted14-original-source-stage-prepare",
+  "state": "FAILED_PRESERVED",
+  "sourceSHA": "a84def779c90a5d6f1009c2e44ef8959e2757a15",
+  "sdkSHA": "13dcbbf42c4d30126716c17632b8866a6dc2ccee",
+  "startedAt": "2026-12-13T18:03:49.974870+00:00",
+  "identity": {
+    "pid": 56761,
+    "ppid": 56760,
+    "pgid": 56761,
+    "birth": [
+      1797185029,
+      911356
+    ]
+  },
+  "AppleBuild": "NOT_RUN",
+  "native14": "NOT_RUN",
+  "native59": "NOT_RUN",
+  "ownRAMGiB": 0.25,
+  "ownNewGiB": 0.05,
+  "wholeWorkSeconds": 90,
+  "sourceGeneratorCommandSeconds": 25,
+  "admission": {
+    "at": "2026-12-13T18:03:50.067710+00:00",
+    "memory": {
+      "physicalBytes": 17179869184,
+      "pressureLevel": 1,
+      "freePercent": 61,
+      "availableEstimateBytes": 10479720202
+    },
+    "freeDiskBytes": 24417693696,
+    "requiredRAMBytes": 6710886400,
+    "requiredDiskBytes": 8643621683,
+    "peerRAMGiB": 3.5,
+    "peerNewGiB": 4,
+    "osRAMGiB": 2.5,
+    "osDiskGiB": 4,
+    "joinedPeerRoots": [],
+    "basis": "Source only .25RAM/.05NEW. SQC2.5RAM per actual family with minimumone, SQC3NEW, ordinary.5/.5 and Lilach.5/.5 retained. Root f56 preboot Otz correction affects only historical future6NEW. No native59 build is active."
+  },
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/NOTEBOOK-MOUNTED14-13DC-A84-3EBED39C/stage01/worker.py\", line 46, in <module>\n    assert sha(R/'HanlinSDK.lock.json')=='a8d121e6433b11f220aa82d55b3702c72eea4f836cb0041590ce4ad14e74e4be'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "finishedAt": "2026-12-13T18:03:50.070407+00:00",
+  "elapsedSeconds": 0.09554729203227907
+}
