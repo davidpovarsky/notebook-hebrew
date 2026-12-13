@@ -1,6 +1,6 @@
 from pathlib import Path
 import os,sys,subprocess,json,hashlib,time,datetime,re,signal,traceback,fcntl
-from ci_support import worker_entry, verify_ci, capacity, run_owned, verify_dependencies, growth, DEVELOPER
+from ci_support import worker_entry, verify_ci, capacity, run_owned, verify_dependencies, growth, DEVELOPER, original_pin_resolution_command
 os.environ["DEVELOPER_DIR"]=DEVELOPER
 root=Path(sys.argv[1]).resolve(strict=True)
 ci=worker_entry(root,"test")
@@ -24,8 +24,8 @@ def run(cmd,name,timeout):
 
 try:
  assert os.uname().nodename==ci["host"],"CI host changed"
- assert digest(manifestPath)=="c722cb5d29506fc4e8f58c661d032f6be34c6610935ec002120f9065dedd6aa3","Frozen input manifest changed"
- assert manifest["sourceSHA"]=="93c66cb2d009f300f512bfa633f1d8cb0a17cbc7"
+ assert digest(manifestPath)=="aba4b2517dfe834978d8fdd413b88dfc5031d8e2072f77019e008ef6f23db070","Frozen input manifest changed"
+ assert manifest["sourceSHA"]=="be6318ff628e1c67a1aabb7466393e45812856c3"
  assert manifest["expectedTests"]==15 and len(manifest["files"])==2122
  assert plan["derived"]==str(ev/"derived") and plan["packages"]==str(ev/"packages")
  assert plan["owner"]==ci["runKey"]
@@ -57,16 +57,19 @@ try:
  assert build["derivedPath"]==plan["derived"] and build["sourceMismatches"]==[] and build["executedTests"]==0
  assert build["toolchain"]==result["toolchain"] and build["xcode"]==result["xcode"]
  resolveCommon=["--package-path",str(source/"Packages/NotebookHanlinMiniApps"),"--scratch-path",plan["derived"],"--cache-path",plan["packages"]]
- assert len(build["commands"])==2
+ assert len(build["commands"])==3
  assert build["commands"][0]["command"]==["/usr/bin/swift","package",*resolveCommon,"resolve"]
  assert build["commands"][0]["exitCode"]==0 and digest(ev/"resolve.log")==build["commands"][0]["sha256"]
- assert build["commands"][1]["command"]==["/usr/bin/swift","build",*common,"--build-tests"]
- assert build["commands"][1]["exitCode"]==0 and digest(ev/"build.log")==build["commands"][1]["sha256"]
+ assert build["commands"][1]["command"]==original_pin_resolution_command(source,plan)
+ assert build["commands"][1]["exitCode"]==0 and digest(ev/"resolve-original-pin.log")==build["commands"][1]["sha256"]
+ assert build["combinedResolveSeconds"]<=240
+ assert build["commands"][2]["command"]==["/usr/bin/swift","build",*common,"--build-tests"]
+ assert build["commands"][2]["exitCode"]==0 and digest(ev/"build.log")==build["commands"][2]["sha256"]
  assert build["naturalResolution"]["sourceSHA"]==manifest["sourceSHA"] and build["naturalResolution"]["producerSHA"]==ci["producerSHA"]
  assert digest(source/"Packages/NotebookHanlinMiniApps/Package.resolved")==build["naturalResolution"]["lockSHA256"]==digest(ev/"Package.resolved")
  for executable in build["builtTestExecutables"]:
   assert digest(Path(executable["path"]))==executable["sha256"]
- result["reusedBuild"]={"receipt":"BUILD-RESULT.json","sha256":digest(buildPath),"buildLogSHA256":build["commands"][1]["sha256"],"builtTestExecutables":build["builtTestExecutables"]}
+ result["reusedBuild"]={"receipt":"BUILD-RESULT.json","sha256":digest(buildPath),"buildLogSHA256":build["commands"][2]["sha256"],"builtTestExecutables":build["builtTestExecutables"]}
  result["dependenciesBefore"]=verify_dependencies(ev,source,plan)
  assert result["dependenciesBefore"]==build["dependencies"]
  result["phase"]="discovery"

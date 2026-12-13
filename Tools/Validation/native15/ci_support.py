@@ -2,12 +2,12 @@
 from pathlib import Path
 import datetime, hashlib, json, os, re, signal, subprocess, time
 
-SOURCE_SHA = "93c66cb2d009f300f512bfa633f1d8cb0a17cbc7"
-MANIFEST_SHA = "c722cb5d29506fc4e8f58c661d032f6be34c6610935ec002120f9065dedd6aa3"
+SOURCE_SHA = "be6318ff628e1c67a1aabb7466393e45812856c3"
+MANIFEST_SHA = "aba4b2517dfe834978d8fdd413b88dfc5031d8e2072f77019e008ef6f23db070"
 BRANCH = "refs/heads/feat/notebook-miniapps-v3-yoav-20261213-3ebed39c"
 DEVELOPER = "/Applications/Xcode_27.0.app/Contents/Developer"
 GIB = 1024 ** 3
-SOURCE_PARENT_SHA = "d65345ab21232229688776b9c637460378a7e1b5"
+SOURCE_PARENT_SHA = "93c66cb2d009f300f512bfa633f1d8cb0a17cbc7"
 CI_RAM_PROFILE = "isolated-github-vm-serial-2gib-work-512mib-reserve"
 PRODUCER_SHA = "621ab8ce82f122063c0c879219cfa1b1d93fd229"
 PRODUCER_PARENT_SHA = "5e95475217ff1531d1c7017c6c909a1fb1d1cbdc"
@@ -259,6 +259,19 @@ def worker_entry(root, phase):
     signal.signal(signal.SIGINT, stopped)
     signal.signal(signal.SIGTERM, stopped)
     return c
+
+def original_pin_resolution_command(source, plan):
+    # A local dependency's Package.resolved is not the root package's lock.
+    # Ask the original resolver to apply its existing SwiftMath version after
+    # the ordinary resolve has created managed dependency state.
+    pins = json.loads((Path(source) / "Packages/NotebookKit/Package.resolved").read_text())["pins"]
+    pin = next(p for p in pins if p["identity"] == "swiftmath")
+    assert pin["state"] == {
+        "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7", "version": "1.7.3"}
+    return ["/usr/bin/swift", "package",
+            "--package-path", str(Path(source) / PACKAGE_PATH),
+            "--scratch-path", plan["derived"], "--cache-path", plan["packages"],
+            "--skip-update", "resolve", "swiftmath", "--version", pin["state"]["version"]]
 
 def verify_dependencies(root, source, plan):
     lock = Path(source) / PACKAGE_PATH / "Package.resolved"

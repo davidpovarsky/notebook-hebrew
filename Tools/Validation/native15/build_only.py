@@ -1,6 +1,6 @@
 from pathlib import Path
 import os,sys,subprocess,json,hashlib,time,datetime,re,signal,traceback,fcntl
-from ci_support import worker_entry, verify_ci, capacity, run_owned, verify_dependencies, growth, DEVELOPER
+from ci_support import worker_entry, verify_ci, capacity, run_owned, verify_dependencies, growth, DEVELOPER, original_pin_resolution_command
 os.environ["DEVELOPER_DIR"]=DEVELOPER
 root=Path(sys.argv[1]).resolve(strict=True)
 ci=worker_entry(root,"build")
@@ -24,8 +24,8 @@ def run(cmd,name,timeout):
 
 try:
  assert os.uname().nodename==ci["host"],"CI host changed"
- assert digest(manifestPath)=="c722cb5d29506fc4e8f58c661d032f6be34c6610935ec002120f9065dedd6aa3","Frozen input manifest changed"
- assert manifest["sourceSHA"]=="93c66cb2d009f300f512bfa633f1d8cb0a17cbc7"
+ assert digest(manifestPath)=="aba4b2517dfe834978d8fdd413b88dfc5031d8e2072f77019e008ef6f23db070","Frozen input manifest changed"
+ assert manifest["sourceSHA"]=="be6318ff628e1c67a1aabb7466393e45812856c3"
  assert manifest["expectedTests"]==15 and len(manifest["files"])==2122
  assert plan["derived"]==str(ev/"derived") and plan["packages"]==str(ev/"packages")
  assert plan["owner"]==ci["runKey"]
@@ -56,9 +56,28 @@ try:
  resolveCommon=["--package-path",str(source/"Packages/NotebookHanlinMiniApps"),"--scratch-path",plan["derived"],"--cache-path",plan["packages"]]
  naturalLock=source/"Packages/NotebookHanlinMiniApps/Package.resolved"
  assert not naturalLock.exists(),"A fresh combined lock must be produced by the original resolver"
+ resolveStarted=time.monotonic()
  rc,_=run(["/usr/bin/swift","package",*resolveCommon,"resolve"],"resolve.log",240)
  if rc:raise RuntimeError("Original natural combined package resolution failed")
+ # Preserve the actual natural lock before any pin validation, including a failure.
+ (ev/"NATURAL-ROOT-BEFORE-PIN.json").write_bytes(naturalLock.read_bytes())
+ (ev/"WORKSPACE-BEFORE-PIN.json").write_bytes((Path(plan["derived"])/"workspace-state.json").read_bytes())
+ originalPins=json.loads((source/"Packages/NotebookKit/Package.resolved").read_text())["pins"]
+ actualPins={p["identity"]:p for p in json.loads(naturalLock.read_text())["pins"]}
+ result["originalPinsBeforeCorrection"]=[
+  {"identity":p["identity"],"expected":p,"actual":actualPins.get(p["identity"])}
+  for p in originalPins]
+ assert all(p["identity"] in actualPins for p in originalPins),"Original dependency missing from natural graph"
+ result["phase"]="resolve-original-swiftmath-pin"
+ remainingResolveSeconds=240-(time.monotonic()-resolveStarted)
+ assert remainingResolveSeconds>0,"Original combined resolve240 deadline exhausted"
+ rc,_=run(original_pin_resolution_command(source,plan),"resolve-original-pin.log",remainingResolveSeconds)
+ if rc:raise RuntimeError("Original SwiftMath1.7.3 resolution failed; inspect real dependency conflict")
  lockBytes=naturalLock.read_bytes()
+ (ev/"Package.resolved").write_bytes(lockBytes)
+ result["combinedResolveSeconds"]=time.monotonic()-resolveStarted
+ assert result["combinedResolveSeconds"]<=240,"Original combined resolve240 deadline exceeded"
+ result["phase"]="verify-original-four-pins"
  resolved=verify_dependencies(ev,source,plan)
  resolution={"sourceSHA":manifest["sourceSHA"],"producerSHA":ci["producerSHA"],"lockSHA256":digest(naturalLock),
              "pins":json.loads(lockBytes)["pins"],"dependencies":resolved,

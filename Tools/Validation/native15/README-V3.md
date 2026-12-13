@@ -8,3 +8,8 @@ Current frozen inputs are Notebook93c66 and Hanlin621; the Notebook MiniApps pac
 This declared original nested-package route is separate from the failing canonical SDK621 full20 installation and does not establish full20/App integration. No native PASS is claimed by source preparation. The previous Mac controls are retained separately, unentered; no Mac resolve/build/test runs while this CI candidate executes. Native59 and mounted14 on their historical sources remain distinct.
 
 Notebook PR14/9a493e64 is already an ancestor of this source. Owner baseline ACK1221445745070605 was read back. No reset, force push, pin rewrite or source cleanup is part of this candidate.
+
+## Second candidate: preserve the original SwiftMath pin
+Run49120877456 genuinely resolved the graph, but selected SwiftMath1.8.0 while the unchanged NotebookKit lock requires1.7.3. The original guard stopped before build/tests; both the GUI and independent physical closure completed. The complete original log is retained in evidence/Run49120877456/job151101663434.raw.log.gz, and the full22 emitted files remain in the recorded GCP evidence directory.
+
+The successor uses sourcebe6318, whose2122 product inputs are byte-identical to93c66. It keeps the first natural resolve, then invokes the original named resolver for SwiftMath1.7.3 inside the remaining portion of the original240seconds. Every original revision/version guard remains. No Package.swift or source Package.resolved changes, synthetic union lock, altered native case, cache deletion, or extended deadline is used. The actual lock/workspace before correction are emitted, and test reuse requires both real resolution receipts plus the original build.
