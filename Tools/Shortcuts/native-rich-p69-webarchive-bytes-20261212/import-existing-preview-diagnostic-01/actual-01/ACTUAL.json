@@ -1,0 +1,162 @@
+{
+  "schema": "NotebookP69ExistingPreviewDiagnosticActual.v1",
+  "sourceCommit": "9d85f5865c6b55fcbe63bb2abcbfde8347068d60",
+  "phase": "p69-existing-preview-diagnostic-01",
+  "providerJobID": "job_eb6eeb2d5447",
+  "providerNaturalStatus": "failed",
+  "providerNaturalExitCode": 1,
+  "window": {
+    "receivedAtUTC": "2026-12-13T07:33:39.431Z",
+    "earliestEntryUTC": "2026-12-13T07:35:39.431Z",
+    "entryLatestUTC": "2026-12-13T07:43:00Z",
+    "ownerMessage": "1c65aa7c1ef144d1bab01b005fc7bff7",
+    "phaseSelected": false,
+    "runtimeAD": null
+  },
+  "admissionMintUTC": "2026-12-13T07:36:17.876+00:00",
+  "dispatchRequestUTC": "2026-12-13T07:36:18.072Z",
+  "dispatchResponseUTC": "2026-12-13T07:36:20.374Z",
+  "entryUTC": "2026-12-13T07:36:20.381021+00:00",
+  "actor": {
+    "birth": [
+      1797147380,
+      298978
+    ],
+    "gid": 0,
+    "kernelSeconds": 0.000008292000000000022,
+    "path": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+    "pathSeconds": 0.000006791000000005987,
+    "pgid": 61171,
+    "pid": 61171,
+    "ppid": 61168,
+    "status": "PRESENT",
+    "uid": 0
+  },
+  "finishedUTC": "2026-12-13T07:36:21.206843+00:00",
+  "outcome": "CURRENT_GUARD_OR_READ_REFUSED",
+  "stage": "current CG discovery",
+  "error": {
+    "frames": [
+      {
+        "file": "READ.actual.py",
+        "function": "<module>",
+        "line": 434
+      },
+      {
+        "file": "READ.actual.py",
+        "function": "ui_read",
+        "line": 375
+      }
+    ],
+    "localsIncluded": false,
+    "message": "Current candidate is absent or ambiguous; no old window number substituted",
+    "stage": "current CG discovery",
+    "type": "AssertionError"
+  },
+  "currentCG": {
+    "candidateCount": 25,
+    "frontmostPID": 79088,
+    "qaAppCount": 0,
+    "windowNumbers": [
+      6092,
+      5913,
+      5668,
+      5660,
+      5620,
+      5518,
+      5477,
+      5417,
+      5243,
+      5167,
+      5145,
+      5074,
+      5028,
+      4965,
+      4964,
+      4963,
+      4962,
+      4960,
+      4954,
+      4968,
+      4961,
+      5522,
+      5320,
+      4967,
+      5133
+    ],
+    "fullTuples": "Exact RESULT.raw.json / CGDiscovery.targetCandidates; no candidate accepted as the carrier."
+  },
+  "AXReadReached": false,
+  "currentCarrierIdentityEstablished": false,
+  "historicalFailingOperandIdentified": false,
+  "sourceGuardPassedBeforeUI": true,
+  "sourceFileCount": 64,
+  "beforeAddPNG": {
+    "contentRead": false,
+    "exists": false,
+    "lexists": false,
+    "originalShotAbsentPredicate": true,
+    "path": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-03/BEFORE-ADD.png",
+    "symlinkAncestors": []
+  },
+  "resourcesBefore": {
+    "RAMPredicate": true,
+    "atUTC": "2026-12-13T07:36:20.483258+00:00",
+    "availableRAMBytes": 9620726743,
+    "diskPredicate": true,
+    "freeDiskBytes": 30501072896,
+    "pressure": 1,
+    "pressurePredicate": true,
+    "requiredDiskBytes": 9575596032,
+    "requiredRAMBytes": 6845104128
+  },
+  "completeProducerCensus": {
+    "atUTC": "2026-12-13T07:36:20.562282+00:00",
+    "complete": true,
+    "originalVetoMatches": [],
+    "ownedRSSBytes": 21184512,
+    "rowCount": 1706,
+    "stdoutBytes": 386126,
+    "stdoutSHA256": "ad9f462edd64ada60dabbb922ed6c3fdb9bf4531b0afaab77efb7090b8075ee7"
+  },
+  "sixMetadataChildrenNatural0": true,
+  "twoCompleteRecordedScopeEmptySamples": true,
+  "metadataChildReturnStatus": "RECORDED_METADATA_CHILDREN_RETURNED",
+  "closureCheckTimes": [
+    "2026-12-13T07:36:20.823978+00:00",
+    "2026-12-13T07:36:21.152708+00:00"
+  ],
+  "originalImport03Commit": "efaf51b1c23fc29242b41bd63acd2f3df0ceffa5",
+  "originalImportOutcome": "FAILED_DO_NOT_RETRY_OPEN",
+  "originalProtectedPostflight": false,
+  "assignedNativeUUID": null,
+  "payloadAcceptance": false,
+  "GUIAdmissionForImport": false,
+  "sourceAfterUIRecheckReached": false,
+  "noActions": true,
+  "hostFileWrites": 0,
+  "automaticRetry": false,
+  "automaticSuccessor": false,
+  "prospectiveBudgetRelease": "Root decision; no expiry-based release",
+  "globalClosure": false,
+  "checks": {
+    "providerRepresentationExact": true,
+    "sourceHash": true,
+    "admissionExact": true,
+    "entryBeforeStartBy": true,
+    "entryAfterLead": true,
+    "entryBeforeWindowEnd": true,
+    "terminalBeforeWhole": true,
+    "sixNaturalMetadataChildren": true,
+    "twoCompleteEmpty": true,
+    "closureSeparation": true,
+    "outputBound": true,
+    "captureBound": true,
+    "noActions": true,
+    "statusRefused": true,
+    "originalFailedPreserved": true,
+    "sourceBeforeUIPassed": true,
+    "candidateAmbiguityRecorded": true,
+    "noAXConclusion": true
+  }
+}
