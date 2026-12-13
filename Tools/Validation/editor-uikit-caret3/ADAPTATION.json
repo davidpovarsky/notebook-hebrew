@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "sourceSHA": "df604230ac3c15e2ffcc1f65206211b4702bd241",
+  "sourceParent": "06387ef017c1f239e4ab6583e784d68ff013d2fa",
+  "sourceFiles": 449,
+  "sourceBytes": 9031520,
+  "originalUnitDriver": {
+    "commit": "b8b10bafcfd68a5f8003a26c9d2c1fad9fd8cb96",
+    "path": "Documentation/Validation/UIKit-Rich3-20261211/run_uikit3.py",
+    "SHA256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "byteIdentical": true
+  },
+  "controllerBasis": {
+    "retainedBFT": "a2ced725d1add7e66767d178da0479913cda9a28",
+    "currentSourceAndSelectors": "31e69dc0a7589d0221c7915f458afe5f222b9e2f",
+    "nativeWaitAndDeadlinesUnchanged": true
+  },
+  "cohort": [
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitTableCaretUsesRequestedPositionWithoutChangingSelection",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitTableCaretKeepsGridGeometryWhileTextIsSelected",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitTableArrowsEnterTheVisibleRichCellEdge"
+  ],
+  "originalHostMethodsPreserved": 15,
+  "originalHostFixtureSHA256": "bf5ce922d24b0f318db4f32bd3fce385d87b034b73f977b9bd31f9feeacb5b53",
+  "originalHostFixtureReconstruction": "Remove the pinned caret-and-selection insertion section plus NotesRichImport import to reproduce original9 f92; selection3 section remains byte-identical f983 and is not selected.",
+  "freshBFTRequired": false,
+  "retainedProductsUsed": true,
+  "deadlines": {
+    "resolve": 240,
+    "build": 900,
+    "boot": 60,
+    "bootstatus": 180,
+    "test": 360,
+    "extractEach": 60,
+    "shutdown": 60,
+    "termGrace": 10,
+    "killGrace": 10
+  },
+  "resourceForecast": {
+    "sourceBytes": 9031520,
+    "buildJobs": 1,
+    "workRAMGiB": 2,
+    "additionalTestDiagnosticBytes": 134217728,
+    "separateRAMReserveBytes": 536870912,
+    "sharedMacAllocation": 0
+  },
+  "diagnostic": {
+    "byteIdenticalToB4": true,
+    "noOutputThresholdSeconds": 180,
+    "sampleSeconds": 1,
+    "sampleDeadlineSeconds": 15,
+    "noNativeWaitCallback": true,
+    "failureAffectsAcceptance": false
+  },
+  "coverage": [
+    "requested caret offset does not mutate selection",
+    "selected-grid original foreground precondition and geometry",
+    "physical cell-edge hit testing, rich Hebrew/Latin content, horizontal and line-boundary navigation",
+    "existing UITextView TextKit1 oracle checks physical caret X independently"
+  ],
+  "limitations": [
+    "No exhaustive mixed-bidi, wrapped or ligature affinity proof",
+    "Empty or hidden-only cells retain the original fallback; no new coverage claim",
+    "No original historical failure is assigned to an unlabelled word/direction case"
+  ],
+  "acceptedCohortsNotInvoked": [
+    "UIKitTable3",
+    "FileOpener2",
+    "reloadXCUI3",
+    "serializedUIKit3",
+    "RichTableLayoutMac4",
+    "Kit141",
+    "RichTextDirection3"
+  ],
+  "sourceReview": "Reviewed df604 source unchanged; original fresh BFT passed, zero cases started before the unchanged native deadline. This successor requalifies immutable Products and invokes only the same caret3.",
+  "nativeStatus": "NOT_RUN",
+  "CIStatus": "NOT_TRIGGERED",
+  "separateFrozenCohorts": [
+    {
+      "name": "Selection3",
+      "sourceSHA": "20df503b2fddeda67655e65321ea084c8ef31533",
+      "runID": 49144533828
+    },
+    {
+      "name": "FolderAccess2",
+      "sourceSHA": "4f4f78264a4e5a831940639667d08613e3c0cb5f",
+      "runID": 49144540644
+    }
+  ],
+  "regressionReason": "Shared native insertion-point and hit-test helpers changed after actual caret3 had one pass and two failed cases; all three original caret cases remain required.",
+  "retainedBuild": {
+    "schema": 1,
+    "sourceSHA": "df604230ac3c15e2ffcc1f65206211b4702bd241",
+    "ciSHA": "31e69dc0a7589d0221c7915f458afe5f222b9e2f",
+    "runID": 49145564343,
+    "runAttempt": 1,
+    "artifactID": 16690143331,
+    "artifactName": "notebook-uikit-caret3-49145564343-1",
+    "artifactSHA256": "7da2d32a68ccb8120099968dcca916299ab1b5bc1bf7510e98226f00cd372178",
+    "productsSHA256": "87cbf82d9c20ac07ff1a177435695c56523f9a27443f49a30b5d88397dd839c8",
+    "productsBytes": 81342854,
+    "productsCount": 319,
+    "productsLogicalBytes": 253597034,
+    "evidenceIndexSHA256": "e54a94604284ce05de4ee2bd4fd707fd460121e33f1b1d2b261d510c66a2898e",
+    "evidenceFileCount": 98,
+    "pinnedReceipts": {
+      "BUILD-RESULT.json": "e28d76c761efc936ee1021e978ea76cf0f51a4add108ceb784935d8e0b84713d",
+      "COORDINATOR-RESULT.json": "484b19839d2535e59a628866824738f012487577835312e3f3ce00a4cb263365",
+      "PHYSICAL-CLOSURE.json": "eb974c6a676c45f3790082cf52229ef94d466c04e80c69900409d4b29d97e2ab",
+      "PRODUCTS-RETENTION.json": "beed693c1142b59481e62cfff6ac9bce4dbaa369d2ebe27df614e5b826c8736f",
+      "CURRENT-PRODUCTS-MANIFEST.json": "77de91b4896eba1e00913f5dbe93c87d27c859ba764e2171646e8f2e497fb5c2",
+      "CI-CONTEXT.json": "3166057b8470093d957667ba760390f3ce0fceba57301087fef822ff4d64ef1a",
+      "HOST-CAPABILITY.json": "fa9c54cdf2bc3741bd1e5f5782d8ace9a57ee8a6e7cf480631702496dfcf9584",
+      "uikit-build/GENERATED-DESCRIPTOR.json": "3199c059fe097f0cbfc7bf2e810bc9eb27197f5efc46c627b7c3aa6d11dfd808",
+      "uikit-build/RESOLVED-GRAPH.json": "8af1ceac6d3d0086793ffd9d9067c713494c861da6dd8893b243ec9a4da65cc4",
+      "uikit-build/APP-BUNDLE-MANIFEST.json": "3ddfb83149060c3208914fa04ef5a3667db924d69fa07ecce5d437e98d5e35c1",
+      "uikit-build/FRAMEWORK-RESOURCES.json": "57b8c9f91b9221e71e1c58d7bed9dcf417bdfef82bd6a285da51b10eb3db1e0c",
+      "RESULT.json": "db3c35bdf5ba9d44920fa8ae33df70d1c13f0b5214ed0f554fc203151021603d",
+      "uikit-test/PROCESS-test.json": "2a23e49a3f98d4bdf0a07a088250ad3be319b21f5f069e730130195950324a7b",
+      "uikit-test/OWNED-PHASE-EXIT-test.json": "ec65f8bd7f03d1ae0ab56855613fdcd2bc3cd424b20be0d35aaef86d3a87b9c4",
+      "uikit-test/bootstatus.log": "ba305090082e117b6a13ae32ac45798c5063fea9c5e82dc10b70e7d593cadd0b"
+    },
+    "xcode": "Xcode 27.0\nBuild version 27A266a",
+    "sdk": "27.0",
+    "runtime": {
+      "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+      "version": "27.0",
+      "buildversion": "24A434",
+      "supportedArchitectures": [
+        "arm64"
+      ]
+    },
+    "priorNativeTestsExecuted": 0,
+    "priorBuildResult": "BUILD_PASSED_TESTS_NOT_RUN",
+    "priorPhysicalStatus": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+    "GCPArchiveCustody": "/mnt/development/projects/evidence/notebook-uikit-caret3-ci-ilan-3ebed39c/bidi-attempt01/artifact-16690143331",
+    "old301CustodyRestored": false
+  },
+  "separateFrozenSelectionSource": "df5fdbae15ae625c54a4e2a2c3e42edab298e666"
+}

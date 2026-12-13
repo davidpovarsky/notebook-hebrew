@@ -1,0 +1,243 @@
+{
+  "at": "2026-12-13T18:43:02.127551+00:00",
+  "sourceSHA": "df604230ac3c15e2ffcc1f65206211b4702bd241",
+  "controlParentIsExactSource": true,
+  "sourceFiles": 449,
+  "sourceBytes": 9031520,
+  "syntaxOnly": true,
+  "native": "NOT_RUN",
+  "sourceAndConfigDelta": [],
+  "originalBuildReuseRuntimeByteIdentical": true,
+  "originalNativeDriverByteIdentical": true,
+  "originalDiagnosticByteIdentical": true,
+  "strictQualifierIdenticalToFresh31": true,
+  "donorCustodyQualification": {
+    "at": "2026-12-13T18:39:33.214803+00:00",
+    "sourceSHA": "df604230ac3c15e2ffcc1f65206211b4702bd241",
+    "controlSHA": "31e69dc0a7589d0221c7915f458afe5f222b9e2f",
+    "runID": 49145564343,
+    "attempt": 1,
+    "artifactID": 16690143331,
+    "evidenceIndexSHA256": "e54a94604284ce05de4ee2bd4fd707fd460121e33f1b1d2b261d510c66a2898e",
+    "allEvidenceFilesVerified": 98,
+    "allControlFilesVerified": 13,
+    "productsMembersVerified": 319,
+    "productsLogicalBytes": 253597034,
+    "productsZipSHA256": "87cbf82d9c20ac07ff1a177435695c56523f9a27443f49a30b5d88397dd839c8",
+    "productsManifestSHA256": "77de91b4896eba1e00913f5dbe93c87d27c859ba764e2171646e8f2e497fb5c2",
+    "build": "PASS_BFT_SIGNATURES_RESOURCES",
+    "buildSeconds": 450.877604458,
+    "native": "NOT_RUN",
+    "actualXCTestStarts": 0,
+    "nativeReason": "original 360s test-without-building deadline; raw invocation only, no cases",
+    "testLogSHA256": "b6532bd9b9985bedf80b1f3f3cd750b7d61a343dbc2762eff98fd951c2a3f5f7",
+    "ownedPhaseExits": [
+      {
+        "path": "uikit-build/OWNED-PHASE-EXIT-build.json",
+        "phase": "build",
+        "pid": 2305,
+        "identity": {
+          "pid": 2305,
+          "ppid": 1535,
+          "pgid": 2305,
+          "birth": [
+            1797185837,
+            230484
+          ]
+        },
+        "returncode": 0,
+        "timedOut": false,
+        "seconds": 450.877604458,
+        "cleanupActions": []
+      },
+      {
+        "path": "uikit-build/OWNED-PHASE-EXIT-resolve.json",
+        "phase": "resolve",
+        "pid": 1615,
+        "identity": {
+          "pid": 1615,
+          "ppid": 1535,
+          "pgid": 1615,
+          "birth": [
+            1797185806,
+            155254
+          ]
+        },
+        "returncode": 0,
+        "timedOut": false,
+        "seconds": 28.893469332999985,
+        "cleanupActions": []
+      },
+      {
+        "path": "uikit-test/OWNED-PHASE-EXIT-boot.json",
+        "phase": "boot",
+        "pid": 17088,
+        "identity": {
+          "pid": 17088,
+          "ppid": 16904,
+          "pgid": 17088,
+          "birth": [
+            1797186300,
+            309923
+          ]
+        },
+        "returncode": 0,
+        "timedOut": false,
+        "seconds": 3.6175831670000207,
+        "cleanupActions": []
+      },
+      {
+        "path": "uikit-test/OWNED-PHASE-EXIT-bootstatus.json",
+        "phase": "bootstatus",
+        "pid": 17454,
+        "identity": {
+          "pid": 17454,
+          "ppid": 16904,
+          "pgid": 17454,
+          "birth": [
+            1797186303,
+            928386
+          ]
+        },
+        "returncode": 0,
+        "timedOut": false,
+        "seconds": 67.92429029200002,
+        "cleanupActions": []
+      },
+      {
+        "path": "uikit-test/OWNED-PHASE-EXIT-diagnostic-sample.json",
+        "phase": "diagnostic-sample",
+        "pid": 18319,
+        "identity": {
+          "pid": 18319,
+          "ppid": 16904,
+          "pgid": 18319,
+          "birth": [
+            1797186643,
+            874264
+          ]
+        },
+        "returncode": -15,
+        "timedOut": true,
+        "seconds": 18.716717625,
+        "cleanupActions": [
+          {
+            "signal": "SIGTERM",
+            "scope": "owned-process-group",
+            "identity": {
+              "pid": 18319,
+              "ppid": 16904,
+              "pgid": 18319,
+              "birth": [
+                1797186643,
+                874264
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "path": "uikit-test/OWNED-PHASE-EXIT-shutdown.json",
+        "phase": "shutdown",
+        "pid": 18736,
+        "identity": {
+          "pid": 18736,
+          "ppid": 16904,
+          "pgid": 18736,
+          "birth": [
+            1797186732,
+            760668
+          ]
+        },
+        "returncode": 0,
+        "timedOut": false,
+        "seconds": 10.062476125000103,
+        "cleanupActions": []
+      },
+      {
+        "path": "uikit-test/OWNED-PHASE-EXIT-test.json",
+        "phase": "test",
+        "pid": 17762,
+        "identity": {
+          "pid": 17762,
+          "ppid": 16904,
+          "pgid": 17762,
+          "birth": [
+            1797186371,
+            936291
+          ]
+        },
+        "returncode": -15,
+        "timedOut": true,
+        "seconds": 360.664262916,
+        "cleanupActions": [
+          {
+            "signal": "SIGTERM",
+            "scope": "owned-process-group",
+            "identity": {
+              "pid": 17762,
+              "ppid": 16904,
+              "pgid": 17762,
+              "birth": [
+                1797186371,
+                936291
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "physicalClosure": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+    "physicalClosureSHA256": "eb974c6a676c45f3790082cf52229ef94d466c04e80c69900409d4b29d97e2ab",
+    "newNativeActions": 0
+  },
+  "preparationFailurePreserved": {
+    "request": "hreq_219e96a387374d6e",
+    "reason": "source-only anchor assumed reporting in run(); actual original reporting is in launch_phase()",
+    "nativeActions": 0,
+    "sourceMutation": 0,
+    "resolution": "copied the exact already-reviewed three reporting lines at their original launch_phase location; no runtime logic invented"
+  },
+  "runtimeFiles": [
+    {
+      "path": "Tools/Validation/editor-uikit-caret3/build_only.py",
+      "sha256": "07e27be6e385c54dacfeafc26c153f4ef06350ec3bc4f61cc0df3124a462e010"
+    },
+    {
+      "path": "Tools/Validation/editor-uikit-caret3/ci_binding.py",
+      "sha256": "2733e58ef1754ac9088bf97f1630446bc4476ca07a95295f5ec01270ffbe51e9"
+    },
+    {
+      "path": "Tools/Validation/editor-uikit-caret3/ci_support.py",
+      "sha256": "a1350cac6cc451b3f74e72b3a1cd8f99ca37e02941f481a92520a74b472db965"
+    },
+    {
+      "path": "Tools/Validation/editor-uikit-caret3/coordinator.py",
+      "sha256": "ca56facd1ca50cda17158acd72ead5daecb4ee839a6ff2726110b5cdc75f82dc"
+    },
+    {
+      "path": "Tools/Validation/editor-uikit-caret3/original_uikit.py",
+      "sha256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4"
+    },
+    {
+      "path": "Tools/Validation/editor-uikit-caret3/reuse_products.py",
+      "sha256": "995ba4b0f5167f9816aa710f796dae41a987b38fa723c9c1ceed5774f61239ea"
+    },
+    {
+      "path": "Tools/Validation/editor-uikit-caret3/startup_diagnostic.py",
+      "sha256": "d69412c0b8cd723bc5aaad95e92721cad90330b4d07c218b389d01343be34c4e"
+    },
+    {
+      "path": "Tools/Validation/editor-uikit-caret3/submit_gui_job.py",
+      "sha256": "0987eed0ce809ba7aa930ba1bc983df65eb2a13291417594562fb4c55700dff4"
+    },
+    {
+      "path": "Tools/Validation/editor-uikit-caret3/test_only.py",
+      "sha256": "427e7a5455d26d8897ae238d90f675a4e00c999665dfeb7bfab0000ad4db42f1"
+    },
+    {
+      "path": "Tools/Validation/editor-uikit-caret3/unit_acceptance.py",
+      "sha256": "18efda1a5e0f41a40e876d22784f8a4b4b3d75ccd1e1bfd8ded1b0753f3663c3"
+    }
+  ]
+}
