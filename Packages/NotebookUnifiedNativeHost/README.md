@@ -258,7 +258,7 @@ This entry does not create an account, native runtime, document store, identity
 provider or durable reference registry. The original root owns account opening,
 backup acknowledgement, Space selection, authorization and background shutdown.
 The production Notebook account/provider configuration and existing importer
-mapping still require their actual owner handoff. The App does not yet call this
+mapping must still be located and connected through their original source. The App does not yet call this
 view, and no default mapping is supplied. Native Space IDs and the separate
 Hanlin local account/workspace labels must not be substituted for that mapping.
 

@@ -2,7 +2,8 @@
 
 Status: **SOURCE ONLY**. No Apple typecheck, UI mounting, provider RPC or Native
 test was executed for this view. This is not App activation or a shared-write
-acceptance. The production mapping/provider handoff remains outstanding.
+acceptance. The production mapping/provider source and configuration must still be located
+and connected; this is not an ownership or authorization wait.
 
 ## Source and owner joins
 
