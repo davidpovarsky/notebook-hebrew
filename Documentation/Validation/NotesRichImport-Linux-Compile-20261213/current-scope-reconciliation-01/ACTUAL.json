@@ -1,0 +1,173 @@
+{
+  "schema": "NotebookRichImportCurrentScopeActual.v1",
+  "recordKind": "Derived join of exact provider/stdout; no new host read",
+  "sourceCommit": "43d15a35ad0ccd773c73b8f75cd3dba18da3c852",
+  "originalEvidenceCommit": "ea907d5c173e8cbc2b516533c52b706b75513c98",
+  "originalEvidenceDirectory": "Documentation/Validation/NotesRichImport-Linux-Compile-20261213/actual-01",
+  "originalProviderJob": "job_0b5fb0dfa921",
+  "originalPrincipalPins": [
+    {
+      "bytes": 18298,
+      "gitBlob": "e822f2ef629fe8dd7a84116668763251e9acb65b",
+      "path": "CONTROLLER.py",
+      "sha256": "25bd764c3ef09c1528a1e037bc3a0152b21ae5d4f7cef8b4bbd584d799040898"
+    },
+    {
+      "bytes": 316,
+      "gitBlob": "2e45cbb4461e987eb92089fff9229e8ed5deffe0",
+      "path": "ENTRY.json",
+      "sha256": "ef5488966bc34511bb84ddd2c2e9ab9160d330766eba1acdbb63f5f454b9aec1"
+    },
+    {
+      "bytes": 1614,
+      "gitBlob": "da89b6d6aa6df187e31b01166d13e75475b2be0c",
+      "path": "PHYSICAL-CLOSURE.json",
+      "sha256": "973c912550d2ce052cf09999803f9bf37af15fd2d78b260ea3d94aa01ccc7cc0"
+    },
+    {
+      "bytes": 5508,
+      "gitBlob": "7716e771f62c666e465e12c4259aeeb618ee437b",
+      "path": "PROVIDER-TERMINAL.raw.json",
+      "sha256": "f4a8f0417ebbe7eb76f65fb8e1f28069e44eaf318cecbfc33d84caa1d64fa029"
+    },
+    {
+      "bytes": 18516,
+      "gitBlob": "a7a38dedeed398e05e81cc39dc8278438b6870ca",
+      "path": "RESULT.json",
+      "sha256": "3b73f96e6085f3f5ecc7a73e98470e1d006d40fe2d27bb47604cb2a522e844ed"
+    },
+    {
+      "bytes": 1499,
+      "gitBlob": "4028ca685384e58d264ec7b3307d697bce64178f",
+      "path": "SCOPE-LIMITATION.json",
+      "sha256": "7cf88cb1a48b307897ba74b1b764c7da06d92234280fd7d60bc9c4f7fe2f54e5"
+    }
+  ],
+  "provider": {
+    "kind": "Synchronous Sentinel exec",
+    "returncode": 0,
+    "durationSeconds": 5.13,
+    "rawSHA256": "da4f993579a6044e1bae142fad4d4a5875c8cb928ec6faa2e2ad5865eec8fe63",
+    "rawBytes": 5199,
+    "structuredContentAgrees": true
+  },
+  "entry": {
+    "at": "2026-12-13T06:48:00.363742+00:00",
+    "euid": 0,
+    "event": "ENTRY",
+    "host": "development-server",
+    "limits": {
+      "RAMBytes": 268435456,
+      "cmdlineBytes": 2097152,
+      "internalSeconds": 40,
+      "maxPIDs": 65536,
+      "outputBytes": 1048576,
+      "sampleSpacingSeconds": 5,
+      "wholeSeconds": 45
+    },
+    "namespace": "/mnt/development/projects/evidence/notebook-rich-import-linux-compile43-3ffe18bd",
+    "normalUIDScope": 999,
+    "observer": {
+      "birthTicks": 3382593,
+      "pgid": 527456,
+      "pid": 527463,
+      "ppid": 527456,
+      "sid": 527456,
+      "state": "R"
+    },
+    "originalCgroupRecorded": false,
+    "originalEvidenceCommit": "ea907d5c173e8cbc2b516533c52b706b75513c98",
+    "sourceWorktree": "/mnt/development/projects/notebook-rich-import-layout-fidelity-20261213-3ffe18bd",
+    "uid": 0
+  },
+  "observations": [
+    {
+      "startedAt": "2026-12-13T06:48:00.363898+00:00",
+      "endedAt": "2026-12-13T06:48:00.376503+00:00",
+      "enumeratedPIDs": 159,
+      "uid999ReadCount": 4,
+      "complete": true,
+      "errorCount": 0,
+      "vanished": 0,
+      "owned": 0,
+      "groupHits": 0,
+      "knownPIDCount": 16
+    },
+    {
+      "startedAt": "2026-12-13T06:48:05.376804+00:00",
+      "endedAt": "2026-12-13T06:48:05.390392+00:00",
+      "enumeratedPIDs": 159,
+      "uid999ReadCount": 4,
+      "complete": true,
+      "errorCount": 0,
+      "vanished": 0,
+      "owned": 0,
+      "groupHits": 0,
+      "knownPIDCount": 16
+    }
+  ],
+  "terminal": {
+    "at": "2026-12-13T06:48:05.390556+00:00",
+    "compilerInvoked": false,
+    "currentProjectBoundScopeAbsent": true,
+    "elapsedSeconds": 5.026982572999259,
+    "event": "TERMINAL",
+    "filesWritten": 0,
+    "historicalFullDescendantInventoryEstablished": false,
+    "historicalPeakRAMBoundEstablished": false,
+    "limitations": [
+      "Non-atomic current UID999 observations only",
+      "Detached work with no recorded ancestry/group and no owned argv/cwd reference cannot be attributed",
+      "A UID change or rewritten argv/cwd cannot be excluded by this scope",
+      "No original cgroup was recorded; no shared cgroup is claimed",
+      "No historical peak-memory or descendant-graph proof"
+    ],
+    "observer": {
+      "birthTicks": 3382593,
+      "pgid": 527456,
+      "pid": 527463,
+      "ppid": 527456,
+      "sid": 527456,
+      "state": "R"
+    },
+    "observerChildrenSpawned": 0,
+    "observerMaxRSSBytes": 13148160,
+    "originalCgroup": null,
+    "outcome": "CURRENT_PROJECT_BOUND_SCOPE_ABSENT",
+    "providerNaturalTerminalRequired": true,
+    "signalsSent": 0,
+    "testAssertionsExecuted": false,
+    "twoCompleteSamples": true,
+    "uniqueOriginalCgroupEstablished": false
+  },
+  "limits": {
+    "wholeSeconds": 45,
+    "internalSeconds": 40,
+    "RAMBytes": 268435456,
+    "outputBytes": 1048576,
+    "cmdlineBytes": 2097152,
+    "maxPIDs": 65536,
+    "sampleSpacingSeconds": 5
+  },
+  "executedSource": {
+    "path": "OBSERVE.dispatched.py",
+    "bytes": 9509,
+    "sha256": "c02feb70263e96f2ef8d465516f0feb282fa652bf4c0744c08e52cf30493b065"
+  },
+  "stdout": {
+    "path": "STDOUT.raw.log",
+    "bytes": 4734,
+    "sha256": "60a49b764b42a1be771efb14c3fa8fc697d09efa652dd8ebc57ce4e9ad341a92",
+    "terminalEventSubstringSHA256": "c5914cd1e573035a43c833b4678a41b371c4f22adcf8a722452e685d828065a7"
+  },
+  "currentProjectBoundScopeAbsent": true,
+  "historicalFullResourceGuardPassEstablished": false,
+  "rootAcceptedDisposition": {
+    "rootAccepted": "Current project-bound prospective return only; historical full-family graph/RSS not upgraded",
+    "prospectiveCompileRAMBytes": 2147483648,
+    "prospectiveCompileNewBytes": 1073741824,
+    "retainedAllocatedBytes": 89681920,
+    "retainedBytesFreed": false,
+    "old902Scope": "Separate and unchanged"
+  }
+}
