@@ -1,0 +1,329 @@
+{
+  "at": "2026-12-13T19:42:53.149548+00:00",
+  "reports": {
+    "window": {
+      "commit": "81cc4c90d8118576518cfe291ffcd337e0ea53dd",
+      "deliveryFilesVerified": 140,
+      "producerFilesVerified": 125,
+      "indexSHA256": "99eaad4ce13b31256084b0a3d12d5e915d47b3bfb9032425a817554ffcef1c89",
+      "readme": "# UIKit FolderAccess window ownership — CI02 actual two passes\n\nFrozen source049abbceec00b53026e6985d71d741616ed495a7; controller3e60de588115663a4436436f00bdb46ec2926377. GitHub run49153242836, attempt1, job151204725830, runner1000033773. This is the reviewed test-only continuation of the immutable CI01 BFT from run49149276702; no new compilation was invoked.\n\n## Actual Native result\n\nBoth selected original methods started and passed exactly once, with0 failures,0 skips and0 unexpected cases:\n\n- FolderAccessTests/testPresentationRefusesHiddenOriginWithoutSwitchingWindows.\n- FolderAccessTests/testPresentationUsesItsOriginalWindowWhenAnotherWindowIsKey.\n\nRaw XCTest durations are0.123s and0.786s respectively. Original xcodebuild test-without-building PID2811/birth[1797190132,183958] returned0 naturally after182.273855s, within its unchanged360s limit. Raw log, xcresult summary/test tree and the frozen strict two-case qualifier agree. Independent re-execution of that original qualifier against the retained raw data produced exactly the stored result. No assertion, selector or tolerance was changed.\n\nThe test covers two real UIWindows in one foreground scene: the source window remains the presentation owner when another window is key, and an explicitly hidden origin is refused without switching to another window. This does not add proof of multiple scenes, user-driven Files permission or security-scoped bookmark behavior. The earlier accepted delegate-lifetime cohort is separate and was not rerun. Two UIKit unbalanced-appearance warnings are retained in the original raw log; they did not fail either assertion.\n\n## Exact reuse and custody\n\nThe retained Products were admitted only after original Xcode27/SDK27/runtime27.0-build24A434, all four pins, unmodified generated descriptor, four signatures and original resource checks. The original donor input and physical receipt remain pinned. All125 producer evidence files,15 exact control hashes and449 original source inputs (9039150B) were independently verified.\n\nAll319 Products contain253768234 logical bytes and exactly match the donor manifest8202cc0101f1f9e1967de05af1e81df6bed94bf29701c03ae9be37ca0dd903e5. Every member mode/size/SHA and archive CRC passed; the two original AppleDouble entries remain separate. The repackaged Products.zip is81376526B/SHA25627b21f720b92a8842df4cea57aed190ca4e3b44c9ccdb8e57aec1faab086dea6. Repackaging changes archive bytes, not the319 products.\n\nArtifact16692658889 is83262730B/SHA2560e07b0afb7eddfbfddb8a65b2652f178d085a0ba8ed9e815754115a61e6fc023. Full raw job log is2687509B/SHA256c77cb1a0a30f017e8ad483cf33196a11b6fed4cc74365b68c2acb5becc2373d8. Archives and exact Products are retained at /mnt/development/projects/evidence/notebook-uikit-folder-window2-ci-ilan-3ebed39c/reuse01/. This proof contains complete raw test xcresult, full logs, phase/provider/custody records and the independent qualification; large archives are not duplicated into Git.\n\n## Physical return and scope\n\nIndependent qualificatione122d7c3 joins all eight original command PID/birth records to natural0/reap/group-closure receipts. Both actual GUI plist labels/program paths match those checked and unloaded. Physical3607b5013c57f207e349cf306b93cc2b0213ab3d7ce15377b4edf8ba8f112dfc records both labels absent, two process-absence samples before and after the owned simulator returned Shutdown, the original lock available and all449 source inputs unchanged. The startup sampler did not run because output was present. There was no native timeout or signal. The GCP custody worker and its five children also have two independent absence samples. Next allocation0; shared Mac allocation0.\n\nOriginal CI01 BFT PASS, native0 timeout and sampler-overrun evidence remain unchanged. Arrow14050 and Selection783 are separate frozen cohorts. No app-wide, historical301 Products restoration, signing, archive or release acceptance is claimed.\n",
+      "qualificationPaths": [
+        "QUALIFICATION-01.json"
+      ],
+      "qualification": {
+        "schema": 1,
+        "at": "2026-12-13T19:37:52.559325+00:00",
+        "sourceSHA": "049abbceec00b53026e6985d71d741616ed495a7",
+        "controlSHA": "3e60de588115663a4436436f00bdb46ec2926377",
+        "runID": 49153242836,
+        "jobID": 151204725830,
+        "runnerID": 1000033773,
+        "providerConclusion": "success",
+        "producerFileCount": 125,
+        "producerIndexSHA256": "2180f8f01d4f60a156c802776c0a3b6519b6461acf2e744feeeb735cd2ff1cb4",
+        "everyProducerFileSHAAndSizeVerified": true,
+        "controlsCheckedAgainstExactGitCommit": 15,
+        "sourceFilesVerified": 449,
+        "sourceBytesVerified": 9039150,
+        "sourceGitModesBlobsBytesAndSHA256Verified": true,
+        "physicalRawSHA256": "3607b5013c57f207e349cf306b93cc2b0213ab3d7ce15377b4edf8ba8f112dfc",
+        "rawPhysicalStatus": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+        "originalRawUnchanged": true,
+        "fullJobRawSHA256": "c77cb1a0a30f017e8ad483cf33196a11b6fed4cc74365b68c2acb5becc2373d8",
+        "nativeStatus": "PASSED",
+        "qualification": "NATIVE2_PASS_WITH_ORIGINAL_STRICT_QUALIFIER_AND_PHYSICAL_CLOSURE",
+        "executedCases": 2,
+        "passedCases": 2,
+        "failedCases": 0,
+        "skippedCases": 0,
+        "originalQualifierReadback": {
+          "exactCaseCount": 2,
+          "cases": [
+            {
+              "identity": "FolderAccessTests/testPresentationRefusesHiddenOriginWithoutSwitchingWindows()",
+              "case": "FolderAccessTests/testPresentationRefusesHiddenOriginWithoutSwitchingWindows",
+              "result": "Passed"
+            },
+            {
+              "identity": "FolderAccessTests/testPresentationUsesItsOriginalWindowWhenAnotherWindowIsKey()",
+              "case": "FolderAccessTests/testPresentationUsesItsOriginalWindowWhenAnotherWindowIsKey",
+              "result": "Passed"
+            }
+          ],
+          "startedExactlyOnce": true,
+          "passedExactlyOnce": true,
+          "skipped": 0,
+          "unexpectedCases": [],
+          "testCaseLines": [
+            "Test Case '-[NotebookEditorSDKNativeTests.FolderAccessTests testPresentationRefusesHiddenOriginWithoutSwitchingWindows]' started.",
+            "Test Case '-[NotebookEditorSDKNativeTests.FolderAccessTests testPresentationRefusesHiddenOriginWithoutSwitchingWindows]' passed (0.123 seconds).",
+            "Test Case '-[NotebookEditorSDKNativeTests.FolderAccessTests testPresentationUsesItsOriginalWindowWhenAnotherWindowIsKey]' started.",
+            "Test Case '-[NotebookEditorSDKNativeTests.FolderAccessTests testPresentationUsesItsOriginalWindowWhenAnotherWindowIsKey]' passed (0.786 seconds)."
+          ]
+        },
+        "retainedBuildRequalified": true,
+        "newCompileInvoked": false,
+        "donorRunID": 49149276702,
+        "donorProductsManifestUnchanged": true,
+        "signatureCount": 4,
+        "productMembers": 319,
+        "productsLogicalBytes": 253768234,
+        "productsArchiveBytes": 81376526,
+        "productsSHA256": "27b21f720b92a8842df4cea57aed190ca4e3b44c9ccdb8e57aec1faab086dea6",
+        "productsManifestSHA256": "8202cc0101f1f9e1967de05af1e81df6bed94bf29701c03ae9be37ca0dd903e5",
+        "everyProductSizeModeSHA256CRCVerified": true,
+        "AppleDoubleEntries": [
+          "__MACOSX/Products/Debug-iphonesimulator/._PackageFrameworks",
+          "__MACOSX/Products/._Debug-iphonesimulator"
+        ],
+        "testLogBytes": 3306,
+        "testLogSHA256": "70ff88b298c313342f0664871931506bd636e05534db3d7be60c97598454eeaf",
+        "nativeOriginalDeadlineSeconds": 360,
+        "phases": [
+          {
+            "path": "uikit-build/OWNED-PHASE-EXIT-resolve.json",
+            "phase": "resolve",
+            "pid": 1534,
+            "identity": {
+              "pid": 1534,
+              "ppid": 1498,
+              "pgid": 1534,
+              "birth": [
+                1797190031,
+                381220
+              ]
+            },
+            "seconds": 23.08972,
+            "returncode": 0,
+            "timedOut": false
+          },
+          {
+            "path": "uikit-build/OWNED-PHASE-EXIT-retained-products-extract.json",
+            "phase": "retained-products-extract",
+            "pid": 2357,
+            "identity": {
+              "pid": 2357,
+              "ppid": 1498,
+              "pgid": 2357,
+              "birth": [
+                1797190059,
+                139045
+              ]
+            },
+            "seconds": 0.6753812919999973,
+            "returncode": 0,
+            "timedOut": false
+          },
+          {
+            "path": "uikit-test/OWNED-PHASE-EXIT-boot.json",
+            "phase": "boot",
+            "pid": 2483,
+            "identity": {
+              "pid": 2483,
+              "ppid": 2411,
+              "pgid": 2483,
+              "birth": [
+                1797190065,
+                905226
+              ]
+            },
+            "seconds": 4.529932583000004,
+            "returncode": 0,
+            "timedOut": false
+          },
+          {
+            "path": "uikit-test/OWNED-PHASE-EXIT-bootstatus.json",
+            "phase": "bootstatus",
+            "pid": 2560,
+            "identity": {
+              "pid": 2560,
+              "ppid": 2411,
+              "pgid": 2560,
+              "birth": [
+                1797190070,
+                438905
+              ]
+            },
+            "seconds": 61.660633291999986,
+            "returncode": 0,
+            "timedOut": false
+          },
+          {
+            "path": "uikit-test/OWNED-PHASE-EXIT-extract-summary.json",
+            "phase": "extract-summary",
+            "pid": 4256,
+            "identity": {
+              "pid": 4256,
+              "ppid": 2411,
+              "pgid": 4256,
+              "birth": [
+                1797190314,
+                471745
+              ]
+            },
+            "seconds": 7.956178207999983,
+            "returncode": 0,
+            "timedOut": false
+          },
+          {
+            "path": "uikit-test/OWNED-PHASE-EXIT-extract-tests.json",
+            "phase": "extract-tests",
+            "pid": 4598,
+            "identity": {
+              "pid": 4598,
+              "ppid": 2411,
+              "pgid": 4598,
+              "birth": [
+                1797190322,
+                461172
+              ]
+            },
+            "seconds": 0.07778833300000088,
+            "returncode": 0,
+            "timedOut": false
+          },
+          {
+            "path": "uikit-test/OWNED-PHASE-EXIT-shutdown.json",
+            "phase": "shutdown",
+            "pid": 4603,
+            "identity": {
+              "pid": 4603,
+              "ppid": 2411,
+              "pgid": 4603,
+              "birth": [
+                1797190322,
+                551623
+              ]
+            },
+            "seconds": 4.872996040999965,
+            "returncode": 0,
+            "timedOut": false
+          },
+          {
+            "path": "uikit-test/OWNED-PHASE-EXIT-test.json",
+            "phase": "test",
+            "pid": 2811,
+            "identity": {
+              "pid": 2811,
+              "ppid": 2411,
+              "pgid": 2811,
+              "birth": [
+                1797190132,
+                183958
+              ]
+            },
+            "seconds": 182.273855041,
+            "returncode": 0,
+            "timedOut": false
+          }
+        ],
+        "diagnosticStatus": "NOT_SAMPLED",
+        "qualifiedFullPhysicalClosure": true,
+        "allGUIPlistsJoinActualCheckedLabels": true,
+        "allOriginalPhaseChildrenReapedAndGroupsClosed": true,
+        "sourceUnchanged": true,
+        "nextPhaseAllocation": 0,
+        "rawUIWarningsPreserved": [
+          "2026-12-13 19:31:51.732142+0000 NotebookEditorSDKNativeHost[3911:17717] Unbalanced calls to begin/end appearance transitions for <UIViewController: 0x103e31400>.",
+          "2026-12-13 19:31:51.732535+0000 NotebookEditorSDKNativeHost[3911:17717] Unbalanced calls to begin/end appearance transitions for <UIViewController: 0x103e31c00>."
+        ],
+        "scope": "Original two UIWindows in one foreground scene; original hidden-origin refusal. No new multi-scene or real Files permission/bookmark claim."
+      },
+      "rawEvents": [
+        [
+          "testPresentationRefusesHiddenOriginWithoutSwitchingWindows",
+          "started"
+        ],
+        [
+          "testPresentationRefusesHiddenOriginWithoutSwitchingWindows",
+          "passed"
+        ],
+        [
+          "testPresentationUsesItsOriginalWindowWhenAnotherWindowIsKey",
+          "started"
+        ],
+        [
+          "testPresentationUsesItsOriginalWindowWhenAnotherWindowIsKey",
+          "passed"
+        ]
+      ],
+      "rootOriginalStrictQualification": {
+        "exactCaseCount": 2,
+        "cases": [
+          {
+            "identity": "FolderAccessTests/testPresentationRefusesHiddenOriginWithoutSwitchingWindows()",
+            "case": "FolderAccessTests/testPresentationRefusesHiddenOriginWithoutSwitchingWindows",
+            "result": "Passed"
+          },
+          {
+            "identity": "FolderAccessTests/testPresentationUsesItsOriginalWindowWhenAnotherWindowIsKey()",
+            "case": "FolderAccessTests/testPresentationUsesItsOriginalWindowWhenAnotherWindowIsKey",
+            "result": "Passed"
+          }
+        ],
+        "startedExactlyOnce": true,
+        "passedExactlyOnce": true,
+        "skipped": 0,
+        "unexpectedCases": [],
+        "testCaseLines": [
+          "Test Case '-[NotebookEditorSDKNativeTests.FolderAccessTests testPresentationRefusesHiddenOriginWithoutSwitchingWindows]' started.",
+          "Test Case '-[NotebookEditorSDKNativeTests.FolderAccessTests testPresentationRefusesHiddenOriginWithoutSwitchingWindows]' passed (0.123 seconds).",
+          "Test Case '-[NotebookEditorSDKNativeTests.FolderAccessTests testPresentationUsesItsOriginalWindowWhenAnotherWindowIsKey]' started.",
+          "Test Case '-[NotebookEditorSDKNativeTests.FolderAccessTests testPresentationUsesItsOriginalWindowWhenAnotherWindowIsKey]' passed (0.786 seconds)."
+        ]
+      },
+      "physicalSHA256": "3607b5013c57f207e349cf306b93cc2b0213ab3d7ce15377b4edf8ba8f112dfc",
+      "rawSHA256": "70ff88b298c313342f0664871931506bd636e05534db3d7be60c97598454eeaf"
+    },
+    "arrowFailure": {
+      "commit": "aff0a3b22810cbbe9b7e666d2e7d6f59e1d0d86d",
+      "deliveryFilesVerified": 36,
+      "producerFilesVerified": 21,
+      "indexSHA256": "04613d63d37f3516b362511dad6cc8e4ea59d16fff4edff9468f390f6cc7f104",
+      "readme": "# UIKit arrow affinity diagnostic — CI01 infrastructure failure\n\nFrozen source14050a391cea4867a7d4b98644ee671a7238fdb7; controller980f6aad86fa02ae68d2ecf7e25c58299749149d. GitHub run49152408560, attempt1, job151202088352, runner1000033771.\n\n## Actual outcome and the incorrect closure claim\n\nThe coordinator failed during submit-build. The unchanged helper still emitted label com.notebook.qa.editor-uikit-caret3.s14050a391cea-49152408560-1-build and a ProgramArguments path ending Tools/Validation/editor-uikit-caret3/build_only.py. That path was absent from the narrow sparse checkout. The retained GUI stderr283B records Python failing to open it. No original BUILD-WORKER, BUILD-RESULT, TEST-WORKER or RESULT receipt was created; no Products were created. BFT and Native remain NOT_RUN and no affinity diagnostic records exist.\n\nThe submit child PID/PG2046 returned0, was reaped, and its recorded group was empty. This proves completion of the bootstrap command only. The actual launchd worker PID/birth and actual submitted-label unload were not captured.\n\nPHYSICAL-CLOSURE.json is preserved byte-exact, including its original OWNED_SCOPE_PHYSICALLY_CLOSED status. Its GUI checks refer only to the unsubmitted arrow-affinity1 label. Its process samples cover the recorded submit/coordinator scopes, not an unrecorded launchd worker. Independent qualification therefore records GUI_UNLOAD_NOT_PROVEN and qualifiedFullPhysicalClosure=false. Provider terminal/close-step success does not repair this evidence gap; no retrospective full physical closure is claimed.\n\nBoth Ilan preparation and Gilad source review missed the two hard-coded literals while treating byte identity of submit0987 as sufficient. The narrow successorb048276d changes only those namespace references and trigger bindings, with the same source14050, original assertion set,0.5 tolerance and strict one-method900/360 route. It enters a distinct hosted VM and does not modify this failed attempt.\n\n## Verified custody\n\nAll21 producer-index files,13 exact control hashes and449 source inputs (9039445B, Git mode/blob/SHA/size) were independently checked. QUALIFICATION-01.json18c923c5 reports the limited outcome above. Original PHYSICAL-CLOSURE SHA256 is3d47d472ef8e096d8059492cb8c0a302c4a5dc4a815c38d9263cab614c9240c5.\n\nArtifact16692631159 is406565B with SHA256fc6bf694e6c6c0c12912432d720bf3b11cb077fabde21e7021e37e20dea6cab3. Full job raw is691695B/SHA2564d76c18b833a88573791a307aa452f903e8ccd0e1cb2cf69f2a01e2b7da12450. The archive remains retained at /mnt/development/projects/evidence/notebook-uikit-arrow-affinity1-ci-ilan-3ebed39c/fresh01/. This Git proof contains every original producer receipt, full job log and provider/trigger/custody records; archive is not duplicated. The separate GCP custody worker has two independent absence samples and allocation0.\n\nNo source defect, Native acceptance, shared Mac allocation, old301 restoration or release conclusion follows from this controller failure.\n",
+      "qualificationPaths": [
+        "QUALIFICATION-01.json"
+      ],
+      "qualification": {
+        "schema": 1,
+        "at": "2026-12-13T19:31:28.657073+00:00",
+        "sourceSHA": "14050a391cea4867a7d4b98644ee671a7238fdb7",
+        "controlSHA": "980f6aad86fa02ae68d2ecf7e25c58299749149d",
+        "runID": 49152408560,
+        "jobID": 151202088352,
+        "runnerID": 1000033771,
+        "providerConclusion": "failure",
+        "producerFileCount": 21,
+        "producerIndexSHA256": "1353ab503002cf175599033c4c10207fee494667343b87793485f765d24ad5ba",
+        "everyProducerFileSHAAndSizeVerified": true,
+        "controlsCheckedAgainstExactGitCommit": 13,
+        "sourceFilesVerified": 449,
+        "sourceBytesVerified": 9039445,
+        "sourceGitModesBlobsBytesAndSHA256Verified": true,
+        "physicalRawSHA256": "3d47d472ef8e096d8059492cb8c0a302c4a5dc4a815c38d9263cab614c9240c5",
+        "rawPhysicalStatus": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+        "originalRawUnchanged": true,
+        "fullJobRawSHA256": "4d76c18b833a88573791a307aa452f903e8ccd0e1cb2cf69f2a01e2b7da12450",
+        "nativeStatus": "NOT_RUN",
+        "qualification": "CONTROL_FAILURE_BEFORE_BUILD; GUI_UNLOAD_NOT_PROVEN",
+        "BFTStatus": "NOT_RUN",
+        "executedCases": 0,
+        "diagnosticRecords": 0,
+        "actualSubmittedLabel": "com.notebook.qa.editor-uikit-caret3.s14050a391cea-49152408560-1-build",
+        "plannedLabel": "com.notebook.qa.editor-uikit-arrow-affinity1.s14050a391cea-49152408560-1-build",
+        "actualProgramArguments": [
+          "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+          "-B",
+          "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-caret3/build_only.py",
+          "/Users/runner/work/_temp/notebook-editor-uikit-arrow-affinity1-14050a391cea-49152408560-1"
+        ],
+        "submitChildPID": 2046,
+        "submitChildReapedAndGroupClosed": true,
+        "GUIWorkerIdentityNotCaptured": true,
+        "actualSubmittedLabelUnloadNotProven": true,
+        "qualifiedFullPhysicalClosure": false,
+        "reviewGap": "Ilan preparation and Gilad review missed the two hard-coded caret3 literals in byte-identical submit0987. Source14050 and all raw records are unchanged."
+      }
+    }
+  }
+}
