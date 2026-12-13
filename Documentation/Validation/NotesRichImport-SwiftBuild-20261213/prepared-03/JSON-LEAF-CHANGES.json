@@ -1,0 +1,174 @@
+{
+  "PLAN.json": [
+    {
+      "path": [
+        "evidenceRoot"
+      ],
+      "oldPresent": true,
+      "newPresent": true,
+      "oldValue": "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02",
+      "newValue": "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03"
+    },
+    {
+      "path": [
+        "unit"
+      ],
+      "oldPresent": true,
+      "newPresent": true,
+      "oldValue": "notebook-richimport-tests43-3ffe18bd-02.service",
+      "newValue": "notebook-richimport-tests43-3ffe18bd-03.service"
+    },
+    {
+      "path": [
+        "processPlan",
+        "allocationAccounting"
+      ],
+      "oldPresent": false,
+      "newPresent": true,
+      "newValue": {
+        "api": "Integer allocated-byte count from one completed traversal only",
+        "mutableRetrySubtree": "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/build/out",
+        "retryErrno": "ENOENT only",
+        "completeAttemptsPerCall": 3,
+        "secondsPerCall": 1,
+        "absoluteDeadline": "Clipped to original fixed whole END; no deadline reset",
+        "discardPartialCount": true,
+        "otherErrors": "Fatal, including os.walk errors; no missing-entry skip",
+        "metadata": {
+          "recordsPerRole": 32,
+          "bytesPerRecord": 1024,
+          "existingRoles": 3,
+          "maximumPhaseRecords": 96,
+          "workerAndController": "Existing flushed stdout events",
+          "observer": "Bounded array in its one final JSON object",
+          "maximumPhaseEventPayloadBytes": 98304,
+          "copiedReceiptAndContainerBytes": "Remain charged by original complete footprint and unchanged CAP/reserve; the96KiB figure bounds event payloads, not all serialized receipt copies."
+        },
+        "limitation": "Elapsed deadline checks cannot preempt a blocking filesystem call; a late traversal is refused. Accounting remains sampled, not an atomic snapshot or historical kernel disk peak.",
+        "capBytes": 1073741824,
+        "reserveBytes": 2097152
+      }
+    },
+    {
+      "path": [
+        "command"
+      ],
+      "oldPresent": true,
+      "newPresent": true,
+      "oldValue": [
+        "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--build-system",
+        "swiftbuild",
+        "--test-product",
+        "NotesRichImportTests",
+        "--package-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/source/NotesSyncKit",
+        "--scratch-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/build",
+        "--cache-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/spm-cache",
+        "--config-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/config",
+        "--security-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/security",
+        "--manifest-cache",
+        "local",
+        "--force-resolved-versions",
+        "--skip-update",
+        "--jobs",
+        "2",
+        "--enable-xctest",
+        "--disable-swift-testing",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTests/testStyledEmptyParagraphRetainsOneMarkerWithoutPlaceholderText$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTests/testEachStyledEmptyParagraphSurvivesIncludingUnrepresentedMinimumHeight$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTests/testUnstyledEmptyParagraphsKeepTheirExistingBehavior$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTests/testLayoutLossReportUsesFixedCodesAndRetainsOriginalArchiveAndResource$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTableTests/testUnusedAndDefaultLayoutRulesDoNotProduceLimitations$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTableTests/testTableLayoutDiagnosticsUseMatchedLonghandsAndKeepEveryCell$"
+      ],
+      "newValue": [
+        "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--build-system",
+        "swiftbuild",
+        "--test-product",
+        "NotesRichImportTests",
+        "--package-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/source/NotesSyncKit",
+        "--scratch-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/build",
+        "--cache-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/spm-cache",
+        "--config-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/config",
+        "--security-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/security",
+        "--manifest-cache",
+        "local",
+        "--force-resolved-versions",
+        "--skip-update",
+        "--jobs",
+        "2",
+        "--enable-xctest",
+        "--disable-swift-testing",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTests/testStyledEmptyParagraphRetainsOneMarkerWithoutPlaceholderText$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTests/testEachStyledEmptyParagraphSurvivesIncludingUnrepresentedMinimumHeight$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTests/testUnstyledEmptyParagraphsKeepTheirExistingBehavior$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTests/testLayoutLossReportUsesFixedCodesAndRetainsOriginalArchiveAndResource$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTableTests/testUnusedAndDefaultLayoutRulesDoNotProduceLimitations$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTableTests/testTableLayoutDiagnosticsUseMatchedLonghandsAndKeepEveryCell$"
+      ]
+    },
+    {
+      "path": [
+        "controllerSHA256"
+      ],
+      "oldPresent": true,
+      "newPresent": true,
+      "oldValue": "42c3c1f7e3af69c0d559a0b5d4fc08e0625cfe94516c0a024dc166d00a3582c3",
+      "newValue": "5e3f1d31f2548d27dbd6f337f8c528ffbe6e7c4a33a4e6b85359c26a84344f84"
+    }
+  ],
+  "ADMISSION.example.json": [
+    {
+      "path": [
+        "authority"
+      ],
+      "oldPresent": true,
+      "newPresent": true,
+      "oldValue": "ROOT-GCP-NOTESRICHIMPORT-TESTS43-02",
+      "newValue": "ROOT-GCP-NOTESRICHIMPORT-TESTS43-03"
+    },
+    {
+      "path": [
+        "controllerSHA256"
+      ],
+      "oldPresent": true,
+      "newPresent": true,
+      "oldValue": "42c3c1f7e3af69c0d559a0b5d4fc08e0625cfe94516c0a024dc166d00a3582c3",
+      "newValue": "5e3f1d31f2548d27dbd6f337f8c528ffbe6e7c4a33a4e6b85359c26a84344f84"
+    },
+    {
+      "path": [
+        "planSHA256"
+      ],
+      "oldPresent": true,
+      "newPresent": true,
+      "oldValue": "8b3dd28ded0a7856234a0b01c435678e9ada91bb12cb535c92fccbd841bd30bd",
+      "newValue": "0d21209102fc04ccf41b57ca5c7d5878a683802555253277f30f3a7c134189d3"
+    }
+  ]
+}

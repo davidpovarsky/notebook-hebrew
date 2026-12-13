@@ -1,0 +1,75 @@
+--- a/PLAN.json
++++ b/PLAN.json
+@@ -376,8 +376,8 @@
+     "childrenStarted": 0,
+     "filesWritten": 0
+   },
+-  "evidenceRoot": "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02",
+-  "unit": "notebook-richimport-tests43-3ffe18bd-02.service",
++  "evidenceRoot": "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03",
++  "unit": "notebook-richimport-tests43-3ffe18bd-03.service",
+   "budgetProposal": {
+     "wholeSeconds": 600,
+     "workSeconds": 540,
+@@ -432,7 +432,30 @@
+       ]
+     },
+     "unitIdentity": "Pin actual InvocationID and cgroup inode; never stop a different invocation or an unqualified identity",
+-    "rawOutput": "Write stdout/stderr directly to exclusive raw logs as drained; preserve all collected bytes and reject incomplete output"
++    "rawOutput": "Write stdout/stderr directly to exclusive raw logs as drained; preserve all collected bytes and reject incomplete output",
++    "allocationAccounting": {
++      "api": "Integer allocated-byte count from one completed traversal only",
++      "mutableRetrySubtree": "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/build/out",
++      "retryErrno": "ENOENT only",
++      "completeAttemptsPerCall": 3,
++      "secondsPerCall": 1,
++      "absoluteDeadline": "Clipped to original fixed whole END; no deadline reset",
++      "discardPartialCount": true,
++      "otherErrors": "Fatal, including os.walk errors; no missing-entry skip",
++      "metadata": {
++        "recordsPerRole": 32,
++        "bytesPerRecord": 1024,
++        "existingRoles": 3,
++        "maximumPhaseRecords": 96,
++        "workerAndController": "Existing flushed stdout events",
++        "observer": "Bounded array in its one final JSON object",
++        "maximumPhaseEventPayloadBytes": 98304,
++        "copiedReceiptAndContainerBytes": "Remain charged by original complete footprint and unchanged CAP/reserve; the96KiB figure bounds event payloads, not all serialized receipt copies."
++      },
++      "limitation": "Elapsed deadline checks cannot preempt a blocking filesystem call; a late traversal is refused. Accounting remains sampled, not an atomic snapshot or historical kernel disk peak.",
++      "capBytes": 1073741824,
++      "reserveBytes": 2097152
++    }
+   },
+   "command": [
+     "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift",
+@@ -442,15 +465,15 @@
+     "--test-product",
+     "NotesRichImportTests",
+     "--package-path",
+-    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/source/NotesSyncKit",
++    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/source/NotesSyncKit",
+     "--scratch-path",
+-    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/build",
++    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/build",
+     "--cache-path",
+-    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/spm-cache",
++    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/spm-cache",
+     "--config-path",
+-    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/config",
++    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/config",
+     "--security-path",
+-    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/security",
++    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/security",
+     "--manifest-cache",
+     "local",
+     "--force-resolved-versions",
+@@ -544,7 +567,7 @@
+       -1
+     ]
+   },
+-  "controllerSHA256": "42c3c1f7e3af69c0d559a0b5d4fc08e0625cfe94516c0a024dc166d00a3582c3",
++  "controllerSHA256": "5e3f1d31f2548d27dbd6f337f8c528ffbe6e7c4a33a4e6b85359c26a84344f84",
+   "preflight": {
+     "rawSHA256": "e939b1012795d66dba6067642012f364b0d41345d3f32850f178888f23426179",
+     "endedAt": "2026-12-13T07:45:22.144237+00:00",

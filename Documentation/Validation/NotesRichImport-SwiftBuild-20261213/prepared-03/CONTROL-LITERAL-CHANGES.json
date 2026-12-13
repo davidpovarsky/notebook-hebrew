@@ -1,0 +1,32 @@
+[
+  {
+    "label": "fresh evidence namespace",
+    "oldText": "ROOT = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02')",
+    "newText": "ROOT = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03')"
+  },
+  {
+    "label": "fresh own transient unit",
+    "oldText": "UNIT = 'notebook-richimport-tests43-3ffe18bd-02.service'",
+    "newText": "UNIT = 'notebook-richimport-tests43-3ffe18bd-03.service'"
+  },
+  {
+    "label": "separate false future admission",
+    "oldText": "AD['authority'] == 'ROOT-GCP-NOTESRICHIMPORT-TESTS43-02'",
+    "newText": "AD['authority'] == 'ROOT-GCP-NOTESRICHIMPORT-TESTS43-03'"
+  },
+  {
+    "label": "bounded per-role retry metadata",
+    "oldText": "KNOWN = {}\nCOMMANDS = []\n",
+    "newText": "KNOWN = {}\nCOMMANDS = []\nACCOUNTING_RESCANS = []\n"
+  },
+  {
+    "label": "complete accounting restart only for mutable-output ENOENT",
+    "oldText": "def footprint():\n    total = 0\n    for path, dirs, names in os.walk(ROOT, followlinks=False):\n        total += os.lstat(path).st_blocks * 512\n        for name in names + dirs:\n            s = os.lstat(Path(path) / name)\n            if not stat.S_ISDIR(s.st_mode):\n                total += s.st_blocks * 512\n    return total\n",
+    "newText": "def footprint():\n    cutoff = time.monotonic() + min(1.0, max(0.0, END - time.time()))\n    mutable = ROOT / 'build/out'\n    def check_time():\n        assert time.monotonic() < cutoff and time.time() < END, 'Complete allocation accounting deadline exhausted'\n    def walk_error(error):\n        raise error\n    for attempt in range(1, 4):\n        total = 0\n        try:\n            check_time()\n            for path, dirs, names in os.walk(ROOT, followlinks=False, onerror=walk_error):\n                check_time()\n                total += os.lstat(path).st_blocks * 512\n                for name in names + dirs:\n                    check_time()\n                    s = os.lstat(Path(path) / name)\n                    if not stat.S_ISDIR(s.st_mode):\n                        total += s.st_blocks * 512\n            check_time()\n            return total\n        except FileNotFoundError as error:\n            missing = Path(error.filename) if isinstance(error.filename, str) else None\n            if error.errno != errno.ENOENT or missing is None or not missing.is_absolute():\n                raise\n            try:\n                relative = missing.relative_to(mutable)\n            except ValueError:\n                raise error\n            if '..' in relative.parts:\n                raise error\n            event = {'event':'ACCOUNTING_RESCAN','role':ROLE,'at':NOW(),'attempt':attempt,'errno':error.errno,'path':str(missing),'partialBytesDiscarded':total,'completePassRequired':True,'accountingIsSampledNotAtomic':True}\n            assert len(ACCOUNTING_RESCANS) < 32 and len((json.dumps(event, sort_keys=True)+'\\n').encode()) <= 1024, 'Allocation accounting retry metadata bound exhausted'\n            ACCOUNTING_RESCANS.append(event)\n            if ROLE != 'observer':\n                emit(event)\n            if attempt == 3 or time.monotonic() >= cutoff or time.time() >= END:\n                raise RuntimeError('Complete allocation accounting unavailable after bounded transient disappearance') from error\n    raise RuntimeError('Complete allocation accounting unavailable')\n"
+  },
+  {
+    "label": "preserve observer single-JSON stdout with additive accounting metadata",
+    "oldText": "'ownReaping':reaping,'testsAcceptanceSeparate':True",
+    "newText": "'ownReaping':reaping,'accountingRescans':ACCOUNTING_RESCANS,'allocationAccountingIsSampled':True,'testsAcceptanceSeparate':True"
+  }
+]

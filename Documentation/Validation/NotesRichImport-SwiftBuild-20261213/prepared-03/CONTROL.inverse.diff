@@ -1,0 +1,96 @@
+--- a/CONTROL.py
++++ b/CONTROL.py
+@@ -3,12 +3,12 @@
+ import os, json, time, datetime, hashlib, stat, resource, socket, subprocess, select, signal, ctypes, re, shutil, traceback, errno, grp
+ from pathlib import Path
+ 
+-ROOT = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03')
++ROOT = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02')
+ WORK = Path('/mnt/development/projects/notebook-rich-import-layout-fidelity-20261213-3ffe18bd')
+ OLD = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-compile43-3ffe18bd')
+ RUNTIME = Path('/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02')
+ BIN = RUNTIME / 'expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin'
+-UNIT = 'notebook-richimport-tests43-3ffe18bd-03.service'
++UNIT = 'notebook-richimport-tests43-3ffe18bd-02.service'
+ SOURCE = '43d15a35ad0ccd773c73b8f75cd3dba18da3c852'
+ PIN = '8397a860c6955924b584c50c5265c6aac0970015'
+ CAP = 1073741824
+@@ -21,7 +21,7 @@
+ ACTIVE = AD['activeEpoch']
+ PLAN = json.loads((ROOT / 'PLAN.json').read_bytes())
+ ROLE = sys.argv[1]
+-assert AD['sourceCommit'] == SOURCE and AD['authority'] == 'ROOT-GCP-NOTESRICHIMPORT-TESTS43-03'
++assert AD['sourceCommit'] == SOURCE and AD['authority'] == 'ROOT-GCP-NOTESRICHIMPORT-TESTS43-02'
+ assert isinstance(AD['rootBroadcastReceipt'],str) and AD['rootBroadcastReceipt']
+ assert abs(END-AD['admittedEpoch']-600)<0.001 and abs(ACTIVE-AD['admittedEpoch']-540)<0.001
+ assert AD['ownRAMBytes']==2415919104 and AD['newBytesCap']==CAP
+@@ -30,7 +30,6 @@
+ assert AD['peerRAMBytes']>=2550136832 and AD['peerDiskBytes']>=2231369728
+ KNOWN = {}
+ COMMANDS = []
+-ACCOUNTING_RESCANS = []
+ 
+ def emit(obj):
+     print(json.dumps(obj, sort_keys=True), flush=True)
+@@ -71,44 +70,14 @@
+     return (row, b''.join(chunks)) if raw else row
+ 
+ def footprint():
+-    cutoff = time.monotonic() + min(1.0, max(0.0, END - time.time()))
+-    mutable = ROOT / 'build/out'
+-    def check_time():
+-        assert time.monotonic() < cutoff and time.time() < END, 'Complete allocation accounting deadline exhausted'
+-    def walk_error(error):
+-        raise error
+-    for attempt in range(1, 4):
+-        total = 0
+-        try:
+-            check_time()
+-            for path, dirs, names in os.walk(ROOT, followlinks=False, onerror=walk_error):
+-                check_time()
+-                total += os.lstat(path).st_blocks * 512
+-                for name in names + dirs:
+-                    check_time()
+-                    s = os.lstat(Path(path) / name)
+-                    if not stat.S_ISDIR(s.st_mode):
+-                        total += s.st_blocks * 512
+-            check_time()
+-            return total
+-        except FileNotFoundError as error:
+-            missing = Path(error.filename) if isinstance(error.filename, str) else None
+-            if error.errno != errno.ENOENT or missing is None or not missing.is_absolute():
+-                raise
+-            try:
+-                relative = missing.relative_to(mutable)
+-            except ValueError:
+-                raise error
+-            if '..' in relative.parts:
+-                raise error
+-            event = {'event':'ACCOUNTING_RESCAN','role':ROLE,'at':NOW(),'attempt':attempt,'errno':error.errno,'path':str(missing),'partialBytesDiscarded':total,'completePassRequired':True,'accountingIsSampledNotAtomic':True}
+-            assert len(ACCOUNTING_RESCANS) < 32 and len((json.dumps(event, sort_keys=True)+'\n').encode()) <= 1024, 'Allocation accounting retry metadata bound exhausted'
+-            ACCOUNTING_RESCANS.append(event)
+-            if ROLE != 'observer':
+-                emit(event)
+-            if attempt == 3 or time.monotonic() >= cutoff or time.time() >= END:
+-                raise RuntimeError('Complete allocation accounting unavailable after bounded transient disappearance') from error
+-    raise RuntimeError('Complete allocation accounting unavailable')
++    total = 0
++    for path, dirs, names in os.walk(ROOT, followlinks=False):
++        total += os.lstat(path).st_blocks * 512
++        for name in names + dirs:
++            s = os.lstat(Path(path) / name)
++            if not stat.S_ISDIR(s.st_mode):
++                total += s.st_blocks * 512
++    return total
+ 
+ def save(name, data):
+     assert '/' not in name and len(data) <= LOG_CAP
+@@ -592,7 +561,7 @@
+     full=all(s['liveEmpty'] and not s['exactUnitAndKnownIdentities']for s in samples)
+     reaping=reap_all(min(END-2,time.time()+1))
+     full=full and reaping['ECHILD']
+-    obj={'schema':'NotebookRichImportCgroupPhysical.v1','outcome':'FULL_TEST_SERVICE_FAMILY_RETURN'if full else'HANDOFF_REQUIRED','samples':samples,'unit':UNIT,'cgroup':cg,'workerResultSHA256':req['workerResultSHA256'],'ownCommands':COMMANDS,'ownReaping':reaping,'accountingRescans':ACCOUNTING_RESCANS,'allocationAccountingIsSampled':True,'testsAcceptanceSeparate':True,'providerNaturalTerminalRequired':True,'observedAt':NOW()}
++    obj={'schema':'NotebookRichImportCgroupPhysical.v1','outcome':'FULL_TEST_SERVICE_FAMILY_RETURN'if full else'HANDOFF_REQUIRED','samples':samples,'unit':UNIT,'cgroup':cg,'workerResultSHA256':req['workerResultSHA256'],'ownCommands':COMMANDS,'ownReaping':reaping,'testsAcceptanceSeparate':True,'providerNaturalTerminalRequired':True,'observedAt':NOW()}
+     emit(obj)
+     return 0 if full else 1
+ 

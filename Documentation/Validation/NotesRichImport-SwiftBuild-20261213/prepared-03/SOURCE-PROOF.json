@@ -1,0 +1,305 @@
+{
+  "schema": "NotebookRichImportCompleteAccountingRestart.v1",
+  "baseline": {
+    "repository": "davidpovarsky/notebook-hebrew",
+    "commit": "3db0f644f73dcf464470c32c1471a098434bfcac",
+    "directory": "Documentation/Validation/NotesRichImport-SwiftBuild-20261213/actual-02",
+    "files": {
+      "CONTROL.py": {
+        "bytes": 42886,
+        "sha256": "42c3c1f7e3af69c0d559a0b5d4fc08e0625cfe94516c0a024dc166d00a3582c3"
+      },
+      "PLAN.json": {
+        "bytes": 24117,
+        "sha256": "8b3dd28ded0a7856234a0b01c435678e9ada91bb12cb535c92fccbd841bd30bd"
+      },
+      "DISPATCH.template.py": {
+        "bytes": 2058,
+        "sha256": "fc54ae0f86a9fbc1dfb7af1f252fd7d78e8b76b44aa030d33ebde307ba01ec45"
+      },
+      "ADMISSION.example.json": {
+        "bytes": 1727,
+        "sha256": "754c6df84e6c52c1a7c5581a38a358e88f4bc9416f3cf2e0aafd667b853b48cd"
+      }
+    }
+  },
+  "sourceCommit": "43d15a35ad0ccd773c73b8f75cd3dba18da3c852",
+  "operationalFiles": {
+    "CONTROL.py": {
+      "bytes": 44739,
+      "sha256": "5e3f1d31f2548d27dbd6f337f8c528ffbe6e7c4a33a4e6b85359c26a84344f84"
+    },
+    "PLAN.json": {
+      "bytes": 25439,
+      "sha256": "0d21209102fc04ccf41b57ca5c7d5878a683802555253277f30f3a7c134189d3"
+    },
+    "DISPATCH.template.py": {
+      "bytes": 2058,
+      "sha256": "8e235e1168c6673689dbc956685c050b1961ba90ad162ae5b3b19c3c52963954"
+    },
+    "ADMISSION.example.json": {
+      "bytes": 1727,
+      "sha256": "b8ba56185c3a2d9488c63e149035b425e6b7c886a66f068128136b8f0ab25d08"
+    },
+    "PREFLIGHT.json": {
+      "bytes": 25792,
+      "sha256": "e939b1012795d66dba6067642012f364b0d41345d3f32850f178888f23426179"
+    }
+  },
+  "newRuntimeEntered": false,
+  "runtimeAdmission": false,
+  "actualFailure": {
+    "job": "job_283477cdcdea",
+    "providerNaturalExit": 1,
+    "resultSHA256": "3b7dcdd0edaf68693a77cc963019c5b39e9ad44c9a142fc5c21d38295fe6c941",
+    "physicalSHA256": "7bb76500b1de4f378bc7791afcb32ee8713c717a8fb0fca96b3f73944b2fac57",
+    "providerSHA256": "fcf873ded2f19ea33268c887919ee59ceabbf2ad4d0be78cc4a0ff811f1e572f",
+    "custodySHA256": "5e42f40c0e138e006c5002abfcf9b8c16e7c615fbffdaff9a5227a8ff3d6dbb2",
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/build/out/Intermediates.noindex/SwiftSoup.build/Debug-linux/SwiftSoup.build/Objects-normal/x86_64/TreeBuilder-830d7511.swiftdeps.tmp'",
+    "traceback": "Traceback (most recent call last):\n  File \"/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/CONTROL.py\", line 635, in controller\n    assert_capacity(False)\n  File \"/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/CONTROL.py\", line 221, in assert_capacity\n    remaining = CAP if initial else max(0, CAP - footprint())\n                                                 ^^^^^^^^^^^\n  File \"/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/CONTROL.py\", line 77, in footprint\n    s = os.lstat(Path(path) / name)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/build/out/Intermediates.noindex/SwiftSoup.build/Debug-linux/SwiftSoup.build/Objects-normal/x86_64/TreeBuilder-830d7511.swiftdeps.tmp'\n",
+    "exactBoundary": "controller635 -> assert_capacity221 -> footprint77 lstat; full scan raced a disappearing compiler temporary entry",
+    "testStderrSHA256": "6adc91837ecdcc8772bb4c8c7d49fe9c111bbae8ed4049426f5e5e6d58062f3f",
+    "testStderrBytes": 437,
+    "workerResultPresent": false,
+    "unitTerminalReceiptPresent": false,
+    "tests": "NOT_RUN",
+    "prospectiveReturnAcceptedByRoot": "msg-cec1550b725d48bfaf0ee7754e7d61ad",
+    "retainedBytesNotFreed": 89571328
+  },
+  "changes": [
+    "fresh evidence namespace",
+    "fresh own transient unit",
+    "separate false future admission",
+    "bounded per-role retry metadata",
+    "complete accounting restart only for mutable-output ENOENT",
+    "preserve observer single-JSON stdout with additive accounting metadata"
+  ],
+  "accounting": {
+    "api": "Integer allocated-byte count from one completed traversal only",
+    "mutableRetrySubtree": "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/build/out",
+    "retryErrno": "ENOENT only",
+    "completeAttemptsPerCall": 3,
+    "secondsPerCall": 1,
+    "absoluteDeadline": "Clipped to original fixed whole END; no deadline reset",
+    "discardPartialCount": true,
+    "otherErrors": "Fatal, including os.walk errors; no missing-entry skip",
+    "metadata": {
+      "recordsPerRole": 32,
+      "bytesPerRecord": 1024,
+      "existingRoles": 3,
+      "maximumPhaseRecords": 96,
+      "workerAndController": "Existing flushed stdout events",
+      "observer": "Bounded array in its one final JSON object",
+      "maximumPhaseEventPayloadBytes": 98304,
+      "copiedReceiptAndContainerBytes": "Remain charged by original complete footprint and unchanged CAP/reserve; the96KiB figure bounds event payloads, not all serialized receipt copies."
+    },
+    "limitation": "Elapsed deadline checks cannot preempt a blocking filesystem call; a late traversal is refused. Accounting remains sampled, not an atomic snapshot or historical kernel disk peak.",
+    "capBytes": 1073741824,
+    "reserveBytes": 2097152
+  },
+  "isolatedFunction": {
+    "file": "ACCOUNTING-FUNCTION.py",
+    "sha256": "c63f4bb38685e2fbd0a473a6e233e77ba13b17418a958a394a3e44b5a36279a8",
+    "supportingNames": [
+      "os",
+      "json",
+      "time",
+      "stat",
+      "errno",
+      "Path",
+      "ROOT",
+      "END",
+      "ROLE",
+      "NOW",
+      "emit"
+    ],
+    "executedByThisPacket": false,
+    "meaning": "Exact extracted function and supporting mutable global only; caller may inject stdlib/fake filesystem values for the separately assigned function-only check. It is not an alternative product-test harness."
+  },
+  "preserved": [
+    "Original integer API; return only one completed traversal's total",
+    "All six product tests and exact selectors; source35/dependency8397/runtime identity and SWIFT_EXEC",
+    "Original1GiB CAP /2MiB reserve and all per-file/raw-output/source identity rules",
+    "600/540/60 fixed clocks;2GiB service +0.25GiB outside; original administrative limits",
+    "All process/cgroup admission and final closure predicates",
+    "Observer stdout remains one JSON object; its accounting array is additive evidence only",
+    "Both previous FAILED records remain unchanged; no compiler/test failure is inferred from the accounting traceback"
+  ],
+  "jsonLeafChanges": {
+    "PLAN.json": [
+      {
+        "path": [
+          "evidenceRoot"
+        ],
+        "oldPresent": true,
+        "newPresent": true,
+        "oldValue": "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02",
+        "newValue": "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03"
+      },
+      {
+        "path": [
+          "unit"
+        ],
+        "oldPresent": true,
+        "newPresent": true,
+        "oldValue": "notebook-richimport-tests43-3ffe18bd-02.service",
+        "newValue": "notebook-richimport-tests43-3ffe18bd-03.service"
+      },
+      {
+        "path": [
+          "processPlan",
+          "allocationAccounting"
+        ],
+        "oldPresent": false,
+        "newPresent": true,
+        "newValue": {
+          "api": "Integer allocated-byte count from one completed traversal only",
+          "mutableRetrySubtree": "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/build/out",
+          "retryErrno": "ENOENT only",
+          "completeAttemptsPerCall": 3,
+          "secondsPerCall": 1,
+          "absoluteDeadline": "Clipped to original fixed whole END; no deadline reset",
+          "discardPartialCount": true,
+          "otherErrors": "Fatal, including os.walk errors; no missing-entry skip",
+          "metadata": {
+            "recordsPerRole": 32,
+            "bytesPerRecord": 1024,
+            "existingRoles": 3,
+            "maximumPhaseRecords": 96,
+            "workerAndController": "Existing flushed stdout events",
+            "observer": "Bounded array in its one final JSON object",
+            "maximumPhaseEventPayloadBytes": 98304,
+            "copiedReceiptAndContainerBytes": "Remain charged by original complete footprint and unchanged CAP/reserve; the96KiB figure bounds event payloads, not all serialized receipt copies."
+          },
+          "limitation": "Elapsed deadline checks cannot preempt a blocking filesystem call; a late traversal is refused. Accounting remains sampled, not an atomic snapshot or historical kernel disk peak.",
+          "capBytes": 1073741824,
+          "reserveBytes": 2097152
+        }
+      },
+      {
+        "path": [
+          "command"
+        ],
+        "oldPresent": true,
+        "newPresent": true,
+        "oldValue": [
+          "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift",
+          "test",
+          "--build-system",
+          "swiftbuild",
+          "--test-product",
+          "NotesRichImportTests",
+          "--package-path",
+          "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/source/NotesSyncKit",
+          "--scratch-path",
+          "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/build",
+          "--cache-path",
+          "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/spm-cache",
+          "--config-path",
+          "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/config",
+          "--security-path",
+          "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/security",
+          "--manifest-cache",
+          "local",
+          "--force-resolved-versions",
+          "--skip-update",
+          "--jobs",
+          "2",
+          "--enable-xctest",
+          "--disable-swift-testing",
+          "--filter",
+          "^NotesRichImportTests\\.NotesRichArchiveTests/testStyledEmptyParagraphRetainsOneMarkerWithoutPlaceholderText$",
+          "--filter",
+          "^NotesRichImportTests\\.NotesRichArchiveTests/testEachStyledEmptyParagraphSurvivesIncludingUnrepresentedMinimumHeight$",
+          "--filter",
+          "^NotesRichImportTests\\.NotesRichArchiveTests/testUnstyledEmptyParagraphsKeepTheirExistingBehavior$",
+          "--filter",
+          "^NotesRichImportTests\\.NotesRichArchiveTests/testLayoutLossReportUsesFixedCodesAndRetainsOriginalArchiveAndResource$",
+          "--filter",
+          "^NotesRichImportTests\\.NotesRichArchiveTableTests/testUnusedAndDefaultLayoutRulesDoNotProduceLimitations$",
+          "--filter",
+          "^NotesRichImportTests\\.NotesRichArchiveTableTests/testTableLayoutDiagnosticsUseMatchedLonghandsAndKeepEveryCell$"
+        ],
+        "newValue": [
+          "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift",
+          "test",
+          "--build-system",
+          "swiftbuild",
+          "--test-product",
+          "NotesRichImportTests",
+          "--package-path",
+          "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/source/NotesSyncKit",
+          "--scratch-path",
+          "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/build",
+          "--cache-path",
+          "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/spm-cache",
+          "--config-path",
+          "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/config",
+          "--security-path",
+          "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03/security",
+          "--manifest-cache",
+          "local",
+          "--force-resolved-versions",
+          "--skip-update",
+          "--jobs",
+          "2",
+          "--enable-xctest",
+          "--disable-swift-testing",
+          "--filter",
+          "^NotesRichImportTests\\.NotesRichArchiveTests/testStyledEmptyParagraphRetainsOneMarkerWithoutPlaceholderText$",
+          "--filter",
+          "^NotesRichImportTests\\.NotesRichArchiveTests/testEachStyledEmptyParagraphSurvivesIncludingUnrepresentedMinimumHeight$",
+          "--filter",
+          "^NotesRichImportTests\\.NotesRichArchiveTests/testUnstyledEmptyParagraphsKeepTheirExistingBehavior$",
+          "--filter",
+          "^NotesRichImportTests\\.NotesRichArchiveTests/testLayoutLossReportUsesFixedCodesAndRetainsOriginalArchiveAndResource$",
+          "--filter",
+          "^NotesRichImportTests\\.NotesRichArchiveTableTests/testUnusedAndDefaultLayoutRulesDoNotProduceLimitations$",
+          "--filter",
+          "^NotesRichImportTests\\.NotesRichArchiveTableTests/testTableLayoutDiagnosticsUseMatchedLonghandsAndKeepEveryCell$"
+        ]
+      },
+      {
+        "path": [
+          "controllerSHA256"
+        ],
+        "oldPresent": true,
+        "newPresent": true,
+        "oldValue": "42c3c1f7e3af69c0d559a0b5d4fc08e0625cfe94516c0a024dc166d00a3582c3",
+        "newValue": "5e3f1d31f2548d27dbd6f337f8c528ffbe6e7c4a33a4e6b85359c26a84344f84"
+      }
+    ],
+    "ADMISSION.example.json": [
+      {
+        "path": [
+          "authority"
+        ],
+        "oldPresent": true,
+        "newPresent": true,
+        "oldValue": "ROOT-GCP-NOTESRICHIMPORT-TESTS43-02",
+        "newValue": "ROOT-GCP-NOTESRICHIMPORT-TESTS43-03"
+      },
+      {
+        "path": [
+          "controllerSHA256"
+        ],
+        "oldPresent": true,
+        "newPresent": true,
+        "oldValue": "42c3c1f7e3af69c0d559a0b5d4fc08e0625cfe94516c0a024dc166d00a3582c3",
+        "newValue": "5e3f1d31f2548d27dbd6f337f8c528ffbe6e7c4a33a4e6b85359c26a84344f84"
+      },
+      {
+        "path": [
+          "planSHA256"
+        ],
+        "oldPresent": true,
+        "newPresent": true,
+        "oldValue": "8b3dd28ded0a7856234a0b01c435678e9ada91bb12cb535c92fccbd841bd30bd",
+        "newValue": "0d21209102fc04ccf41b57ca5c7d5878a683802555253277f30f3a7c134189d3"
+      }
+    ]
+  },
+  "futureAdmission": null,
+  "tests": "NOT_RUN",
+  "newBackendOrCompilerInvoked": false
+}
