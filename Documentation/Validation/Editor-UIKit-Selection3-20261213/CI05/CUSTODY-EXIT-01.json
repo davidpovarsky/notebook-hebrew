@@ -1,0 +1,115 @@
+{
+  "at": "2026-12-13T19:22:35.084896+00:00",
+  "entry": {
+    "at": "2026-12-13T19:22:16.435024+00:00",
+    "pid": 1215488,
+    "pgid": 1215488,
+    "birthTicks": 7908198,
+    "base": "/mnt/development/projects/evidence/notebook-uikit-selection-endpoints3-ci-ilan-3ebed39c/fresh01",
+    "run": 49150539650,
+    "job": 151196172660,
+    "attempt": 1,
+    "control": "9b0cae2775e0c520ab701f7112bb9ce78b2f58e9",
+    "source": "783493cf6230b55a321b36184f65264fb8e2e669",
+    "forecastRAMBytes": 536870912,
+    "forecastNewDiskBytes": 1073741824,
+    "deadlineSeconds": 300,
+    "freeBytes": 14675136512,
+    "memAvailableBytes": 9141202944
+  },
+  "children": [
+    {
+      "args": [
+        "/usr/bin/gh",
+        "api",
+        "repos/davidpovarsky/notebook-hebrew/actions/runs/49150539650"
+      ],
+      "pid": 1215489,
+      "pgid": 1215489,
+      "birthTicks": 7908206,
+      "startedAt": "2026-12-13T19:22:16.437249+00:00",
+      "endedAt": "2026-12-13T19:22:16.793649+00:00",
+      "exit": 0,
+      "timedOut": false,
+      "groupPresentAfterReap": false,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/gh",
+        "api",
+        "repos/davidpovarsky/notebook-hebrew/actions/runs/49150539650/jobs?per_page=100"
+      ],
+      "pid": 1215496,
+      "pgid": 1215496,
+      "birthTicks": 7908241,
+      "startedAt": "2026-12-13T19:22:16.795631+00:00",
+      "endedAt": "2026-12-13T19:22:17.272901+00:00",
+      "exit": 0,
+      "timedOut": false,
+      "groupPresentAfterReap": false,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/gh",
+        "api",
+        "repos/davidpovarsky/notebook-hebrew/actions/runs/49150539650/artifacts?per_page=100"
+      ],
+      "pid": 1215504,
+      "pgid": 1215504,
+      "birthTicks": 7908289,
+      "startedAt": "2026-12-13T19:22:17.274818+00:00",
+      "endedAt": "2026-12-13T19:22:17.614163+00:00",
+      "exit": 0,
+      "timedOut": false,
+      "groupPresentAfterReap": false,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/gh",
+        "api",
+        "repos/davidpovarsky/notebook-hebrew/actions/artifacts/16691269299/zip"
+      ],
+      "pid": 1215510,
+      "pgid": 1215510,
+      "birthTicks": 7908323,
+      "startedAt": "2026-12-13T19:22:17.615684+00:00",
+      "endedAt": "2026-12-13T19:22:33.232053+00:00",
+      "exit": 0,
+      "timedOut": false,
+      "groupPresentAfterReap": false,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/gh",
+        "api",
+        "--allow-escape-sequences",
+        "repos/davidpovarsky/notebook-hebrew/actions/jobs/151196172660/logs"
+      ],
+      "pid": 1215561,
+      "pgid": 1215561,
+      "birthTicks": 7909916,
+      "startedAt": "2026-12-13T19:22:33.538388+00:00",
+      "endedAt": "2026-12-13T19:22:34.716088+00:00",
+      "exit": 0,
+      "timedOut": false,
+      "groupPresentAfterReap": false,
+      "stderr": ""
+    }
+  ],
+  "result": {
+    "status": "DOWNLOAD_AND_SAFE_EXTRACTION_PASS",
+    "artifact": 16691269299,
+    "artifactBytes": 84462424,
+    "artifactSHA256": "6903919221d68d6850b19e3a5fa1707a03c06eff8911cb21955315f01e71704c",
+    "destination": "/mnt/development/projects/evidence/notebook-uikit-selection-endpoints3-ci-ilan-3ebed39c/fresh01/artifact-16691269299",
+    "fullLogBytes": 4178500,
+    "fullLogSHA256": "9e19545fce6ebafd68bdf043a0ee6c9b689949bbd3fe840bd4ca313cf076cd5a",
+    "finishedAt": "2026-12-13T19:22:35.084606+00:00",
+    "nativeQualified": false
+  },
+  "independentWorkerExitCheckRequired": true
+}
