@@ -15,7 +15,7 @@
       "skipped": 0,
       "exitCode": 65
     },
-    "successorStatus": "INSTALL_NOT_RUN_BFT_NOT_RUN_NATIVE_NOT_RUN",
+    "successorStatus": "GCP_ORIGINAL_INSTALL_CHECK_PASSED; APPLE_BFT_AND_NATIVE_NOT_RUN",
     "oldEvidence": {
       "handoffPath": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-mac2-12-actual/FINAL-NATIVE12-HANDOFF.json",
       "handoffSHA256": "4463c80f81066b9bb25203fcefbdb8b62a0bd215d0c3a2333e75cd5c3284452c",
@@ -1043,7 +1043,29 @@
       }
     ],
     "relevantSuccessorChange": "Original13dc changes bundled media HTML self→file policy and original accessibility fixture source. Old52 passes remain truthful for b318; no new13dc acceptance is inferred. Original whole36/59 reconciler/gates are retained.",
-    "futureReuse": "Must first obtain genuine installed13dc original10 SDK plus original17host/736SDK-source and20pins, build/sign/descriptor; original test-without-building may reuse that exact build. MacOS Native15 Products are a different target/platform and cannot supply this."
+    "futureReuse": "Must first obtain genuine installed13dc original10 SDK plus original17host/736SDK-source and20pins, build/sign/descriptor; original test-without-building may reuse that exact build. MacOS Native15 Products are a different target/platform and cannot supply this.",
+    "GCPSourceInstallation": {
+      "root": "/mnt/development/projects/notebook-sdk13dc-native59-yoav-v3-3ebed39c-recovery02",
+      "installerSHA256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301",
+      "helperSHA256": "fad044e7a60c72a40c59795a83b4394dc163715122282054c8713c29265d9e3b",
+      "lockSHA256": "a8d121e6433b11f220aa82d55b3702c72eea4f836cb0041590ce4ad14e74e4be",
+      "installSeconds": 33.476226,
+      "checkSeconds": 0.540658,
+      "installClosureSHA256": "fa65c0075d8ea848df06151b7d29b3aff3edeb9d14e8d5d15164a7cac9774ab9",
+      "checkClosureSHA256": "e298c8a95cd3382659567ed6a5dcb7aae4c7a251923bff856640495be29221e5",
+      "qualificationSHA256": "d9b25e18ada402ffced20d588e1e6e314cf4c257c3e959373e3a0f1977e3627d",
+      "selectedFiles": 736,
+      "selectedBytes": 30223817,
+      "allOriginalInputsMatched": 806,
+      "generatedFilesVerified": 2,
+      "products": 10,
+      "targetOwners": 15,
+      "binaryTargets": [],
+      "managedNativeTargets": [],
+      "filesystemPackages": [],
+      "macInstallationClaimed": false,
+      "nativeAcceptanceClaimed": false
+    }
   },
   "mounted14": {
     "sourceSHA": "0d3892b1ff5149685481bbb9155431460bf29cf0",
@@ -1195,7 +1217,7 @@
       "NotebookTextStudioInstanceAccessTests": 8,
       "NotebookTextStudioMountedPresentationTests": 7
     },
-    "status": "15_NOT_RUN; CI1 resolve mismatch corrected; CI2 build failed loadCount visibility; CI3 source repaired and being prepared",
+    "status": "EXECUTED_PASS_15_FAIL0_SKIP0_PHYSICALLY_CLOSED",
     "exactIdentityOverlapWithNative59": 0,
     "exactIdentityOverlapWithMounted14": 0,
     "credit": "No native59 or mounted14 acceptance comes from these15; similar lifecycle concepts do not make test identities or platform coverage interchangeable.",
@@ -1232,7 +1254,99 @@
         }
       ],
       "allOther2121InputsUnchanged": true
-    }
+    },
+    "actual": {
+      "atUTC": "2026-12-13T15:29:00.502097+00:00",
+      "rawBytes": 899386,
+      "rawSHA256": "58d21d7605899ee906ce19001a95a2ccf85c4b1a23529d2987b564103114bbac",
+      "artifactDigest": "8af480f24b2fe090e7bbf069666a7458d40df41fcc72550d81577b7681aa4edc",
+      "decodedFiles": 50,
+      "artifactCompared": 50,
+      "artifactMissingGroups": [],
+      "buildResultSHA256": "591009a538f5afe537cf69aa188365f10fdac8352430e3a74b5bae6c97fc6d96",
+      "nativeResultSHA256": "8e885807b6efbd807aa85fb82b5fa68b5e5b56396105971f6f0aeca08238767b",
+      "closureSHA256": "bbaa4e632ee740a35c7c797b5ead79dc63fc8cd85cbdac5c8e66c60a7b6e0e45",
+      "coordinatorSHA256": "105ac0e6d7d2cfd211a8b2b397e78faa554a59fc9ac318de373396d39bd42719",
+      "commands": [
+        {
+          "path": "resolve.log",
+          "sha256": "0273d2145bc91bb5e65c952a81f800fd28eebe3fb21fb53d4c5285036a58dcda",
+          "pid": 2026,
+          "exit": 0,
+          "seconds": 154.67307625
+        },
+        {
+          "path": "resolve-original-pin.log",
+          "sha256": "974af6852591b5181209cc5d787f038916a56056248d17ce4a478c50488982f5",
+          "pid": 6704,
+          "exit": 0,
+          "seconds": 16.76297658300001
+        },
+        {
+          "path": "build.log",
+          "sha256": "d7a52845da7b7bae41e724768ac44a0dcf1cf86adb5499ef8fbd88cd3e2ddaf6",
+          "pid": 7578,
+          "exit": 0,
+          "seconds": 645.228759333
+        },
+        {
+          "path": "test-list.log",
+          "sha256": "4630af8c4455dd2f6d1bb469abfa19cfca949e319935114258bb6c278a3bd87e",
+          "pid": 32170,
+          "exit": 0,
+          "seconds": 6.330647875000068
+        },
+        {
+          "path": "native.log",
+          "sha256": "67f119633cbff5e4d42fe2e7b2f2056ce7a79daa85501b997ef768c7fbf8de89",
+          "pid": 32320,
+          "exit": 0,
+          "seconds": 7.6668169589999025
+        },
+        {
+          "path": "submit-build.log",
+          "sha256": "a955f625f84d874a3aa6e9424ef8226e93ffbeab514cb4f12319db35650e13d0",
+          "pid": 1994,
+          "exit": 0,
+          "seconds": 0.15874379199999566
+        },
+        {
+          "path": "submit-test.log",
+          "sha256": "f1800e27eb1630b2e84ff1b6f51f21e1e709564a2f8116f37916c1ec6e623ce9",
+          "pid": 31827,
+          "exit": 0,
+          "seconds": 0.5845312500000546
+        }
+      ],
+      "testsPassed": 15,
+      "testsFailed": 0,
+      "testsSkipped": 0,
+      "nativeLogSHA256": "67f119633cbff5e4d42fe2e7b2f2056ce7a79daa85501b997ef768c7fbf8de89",
+      "originalProductsRetentionStatus": "RETENTION_FAILED",
+      "sourceRevision": "60cb8f5f1a24920123fe1bc163593ad2caaf13db",
+      "producerRevision": "621ab8ce82f122063c0c879219cfa1b1d93fd229"
+    },
+    "retention": {
+      "status": "FAILED_PARTIAL_ARCHIVE_PRESERVED",
+      "artifactID": 16681442087,
+      "originalRetentionError": "KeyError('phase')",
+      "independentReadbackSHA256": "26ff5316b8281e0928db8fe8b0ca08f1b0ba0fa1d8ed8f712d002d6686e21de5",
+      "nativeRerun": "Not required for packaging; no native15 rerun is authorized by this metadata-only fix."
+    },
+    "historicalAttempts": [
+      {
+        "runID": 49120877456,
+        "stage": "resolve",
+        "status": "FAILED_PIN_ROUTE",
+        "testsExecuted": 0
+      },
+      {
+        "runID": 49122315774,
+        "stage": "build",
+        "status": "FAILED_LOADCOUNT_VISIBILITY",
+        "testsExecuted": 0
+      }
+    ]
   },
   "currentInlineAdapterSource": {
     "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookInlineMiniAppsTests.swift",
@@ -1255,5 +1369,29 @@
     ],
     "oldMounted14AdapterFileMatches": false,
     "limits": "Source declarations only; current adapter source is not the unchanged historical mounted14 adapter11 receipt."
+  },
+  "acceptedPreservation10": {
+    "evidenceCommit": "463976f2499e8cc64504635b75a1dbbaaf3dac90",
+    "sourceSHA": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+    "sourceTarget": "NotebookKitTests.NotebookEmbeddedContentTransitionTests",
+    "status": "EXECUTED_PASS10_HISTORICAL_COMPONENT",
+    "runID": 48980703567,
+    "jobID": 150652632260,
+    "resultSHA256": "f72b8981a637bf5be0de37251960ab7c244d197023b09fe9ca235a59e427e30a",
+    "closureSHA256": "f7d82573b0081d70df428b1406d08651f801906bb8ee1f6845ae7a040479ae31",
+    "nativeLogSHA256": "158e1a70b5193d492faa86ed5235a8b999d21a1a13c2d5ca2e895e4f98b4e371",
+    "testNames": [
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testCancelledPreservedTransitionRetainsAppliedDraftAndSameOwner",
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testDefaultTransitionsStillRecreateAndRevokeOldAccess",
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testHeldNativeWriteKeepsPreservedPresentationUntilDurableRetry",
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testNativeUndoRedoAndCloseStillRevokePreservedAccess",
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testPreservedCommandsCannotMoveAReplacementInstalledBeforeTheirTask",
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testPreservedRoundTripKeepsOnePresentationAndPersistsBothInputFrontiers",
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testPreservedRouteIsScopedToActualWindowAndInstance",
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testRejectedPreservedInputKeepsItsRouteAndCanRetry",
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testSuspendedPreservedCommandCannotMoveSameIdentityInANewBinding",
+      "NotebookKitTests.NotebookEmbeddedContentTransitionTests/testSuspendedPreservedCommandsCannotMoveAuthoritativeReplacement"
+    ],
+    "limits": "This is original NotebookKit/AppKit transition10, not the first10 current inline-adapter tests. No rerun or iOS59/mounted14 credit is implied."
   }
 }
