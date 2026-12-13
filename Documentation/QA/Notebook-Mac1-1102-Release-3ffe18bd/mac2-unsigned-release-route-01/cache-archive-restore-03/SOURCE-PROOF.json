@@ -1,0 +1,316 @@
+{
+  "schema": "NotebookBothCacheRestoreSourceProof.v1",
+  "sourceOnly": true,
+  "hostExecution": false,
+  "PythonExecution": false,
+  "runtimeAdmission": false,
+  "coreCommit": "73ffda825138046bd762827024542ca39916c3bb",
+  "coreReadback": {
+    "files": 20,
+    "bytes": 446534,
+    "allExact": true
+  },
+  "baseline": {
+    "commit": "fe7be612f32a9cade7131832e4cf652ef02ac9f8",
+    "workerSHA256": "aed0ebbae7a716cf5c7d784968ab0c635b2a3d8384c5bca49a46cdbcdaa4f7cb",
+    "directory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-02"
+  },
+  "operationalPins": [
+    {
+      "name": "archive_cache_copy.py",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-03/archive_cache_copy.py",
+      "bytes": 43480,
+      "sha256": "648f29a0acbde0641ee5699faddd3449e7c4d60a018bd03691c46278af07dc0f"
+    },
+    {
+      "name": "RUN-CACHE-COPY.prepared.py",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-03/RUN-CACHE-COPY.prepared.py",
+      "bytes": 8900,
+      "sha256": "a1b73bd2e0dcc71b3725f5e934d3274e92ec8b3d8b648436aaea90b6b50dae08"
+    },
+    {
+      "name": "REMOTE-ENVELOPE.prepared.py",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-03/REMOTE-ENVELOPE.prepared.py",
+      "bytes": 4045,
+      "sha256": "499d5962e99ee354d484b15f452da4b35dc96dba591196210d57453a039ab50f"
+    },
+    {
+      "name": "PHYSICAL.prepared.py",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-03/PHYSICAL.prepared.py",
+      "bytes": 7112,
+      "sha256": "a773023a64187c55ebed4120e814aa4c2744c561887f5b21f84daa6016079f80"
+    },
+    {
+      "name": "transit_launcher.py",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-03/transit_launcher.py",
+      "bytes": 1960,
+      "sha256": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a"
+    },
+    {
+      "name": "finite_observer.py",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-03/finite_observer.py",
+      "bytes": 8311,
+      "sha256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0"
+    },
+    {
+      "name": "PLAN.archive-cache-copy.prepared.json",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-03/PLAN.archive-cache-copy.prepared.json",
+      "bytes": 23135,
+      "sha256": "16f952cb28672b7f049bcdd73e349a3d8d65084d22793f98c0adff00e08e1cd7"
+    },
+    {
+      "name": "ADMISSION.example.json",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-03/ADMISSION.example.json",
+      "bytes": 970,
+      "sha256": "a5efc40430156687c3a07d5db090c8b026f0db2a5ae474a662d92b1a25aa7a1a"
+    }
+  ],
+  "inputsSHA256": "83226f317854e27a2b0bcdc12a3f1e2ae342904127448e442c498a46dc067166",
+  "inverseChecks": [
+    {
+      "name": "archive_cache_copy.py",
+      "forward": true,
+      "inverse": true
+    },
+    {
+      "name": "REMOTE-ENVELOPE.prepared.py",
+      "forward": true,
+      "inverse": true
+    },
+    {
+      "name": "PHYSICAL.prepared.py",
+      "forward": true,
+      "inverse": true
+    },
+    {
+      "name": "PLAN.archive-cache-copy.prepared.json",
+      "forward": true,
+      "inverse": true
+    },
+    {
+      "name": "ADMISSION.example.json",
+      "forward": true,
+      "inverse": true
+    }
+  ],
+  "retainedHelpers": [
+    {
+      "name": "digest",
+      "exact": true,
+      "sha256": "ca5e52e7dfcbdfc8cff3f0b82b376e6307fb2d11b15629f88d8d2d4470ff7824"
+    },
+    {
+      "name": "tree_manifest",
+      "exact": true,
+      "sha256": "7ca73e20c5742c57a5139715b1d8bdf5abc01bbda832d762a51453d1dd12e966"
+    },
+    {
+      "name": "verify_source",
+      "exact": true,
+      "sha256": "f770312eef9012a0c8da18cb7acc641e8dce5733790623fa3f125803fab3c8df"
+    },
+    {
+      "name": "verify_pins",
+      "exact": true,
+      "sha256": "94dc4c8644ec7fbc9019c64b3ff91f1c99a50e10e206b1387c8ccaa2a500eb6c"
+    },
+    {
+      "name": "ordinary",
+      "exact": true,
+      "sha256": "de6420a1114d93e5a3b68161b9f8606863e16b4fa9864af594b56039640813eb"
+    },
+    {
+      "name": "write",
+      "exact": true,
+      "sha256": "c12d41056720b94d7b8025a10cb23cd7a637bb561f01fff7adf3b44eb8991efc"
+    },
+    {
+      "name": "timeout_signal",
+      "exact": true,
+      "sha256": "1f6751e6fe6319fe8b7140d4a3707fac8e4c7567994ab3749d3279a816eb7867"
+    },
+    {
+      "name": "guard",
+      "exact": true,
+      "sha256": "74a8948f4aab6967f3c7b0e1ca9480736417835084501572cd3862a4f084425f"
+    },
+    {
+      "name": "probe",
+      "exact": true,
+      "sha256": "23959f9148940f1172e4c2698768a636461241d8e814a0e9fbf5793591a50f09"
+    },
+    {
+      "name": "receipt",
+      "exact": true,
+      "sha256": "cdb9766f7ee9b8426a37647f1c1eebbbc742533533d58e7099abc9fc7da9836b"
+    },
+    {
+      "name": "allocated",
+      "exact": true,
+      "sha256": "772a4c66618c0ef3dd8ef3ae387e9438f2e86394d05f00b3c97e70e27142599f"
+    },
+    {
+      "name": "check_owners",
+      "exact": true,
+      "sha256": "ac68c9c7f520c87e48348361997f103ee0c5a5d30e2c03a482c1306f82aabdec"
+    },
+    {
+      "name": "clean_all",
+      "exact": true,
+      "sha256": "be9b9e7252fcc300ecb91e3bd5281b5ebde81d928b082016129f132fbbc0d9a3"
+    },
+    {
+      "name": "source_identity",
+      "exact": true,
+      "sha256": "94f5dc8763a9417416444e8a5e1759c18bbba7e10940eb030046c4750d568bfd"
+    },
+    {
+      "name": "packet_state",
+      "exact": true,
+      "sha256": "81c31efd2509b7a2705b00511c0215330cff4118b9609888da7406b293d2d07a"
+    },
+    {
+      "name": "hash_packet_handle",
+      "exact": true,
+      "sha256": "700432392ee14838579fc3f81eec4e7e971b2e842bbc1cc3ce6095cc7abe0013"
+    },
+    {
+      "name": "artifact_metadata",
+      "exact": true,
+      "sha256": "f2ebc207f594a7e95211ea89348bc7b20a4b14dfc9e5d6b43769bab38e82601f"
+    }
+  ],
+  "originalFullImporter": {
+    "commit": "fae81f7f7a22e3ffdeb2509c756f5f39cb9fbb5f",
+    "path": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/cache-source-restore-01/original-cache_import_mac1.py",
+    "sha256": "e0761c2d028b209df1a14d3d55fb7d12d1ee9dfab3bc99e0393a95cecbc6a4be",
+    "bytes": 6854,
+    "original54SecondWorkCap": true,
+    "originalFiveSourceAndPackageRepositoryQualification": true,
+    "existingPackageSiblingSupportIsNewComposition": true
+  },
+  "fullPacketManifestSHA256": "463987371b0749c93a961867243f0d6fc40ab94d27077a331828f18e002e1265",
+  "exactPayload": {
+    "allArchiveRows": 1743,
+    "selectedRoots": 15,
+    "sourceRows": 1588,
+    "newSourceRowsWithScaffolds": 1590,
+    "sourceFiles": 1313,
+    "sourceDirectories": 275,
+    "sourceLogicalBytes": 42764760,
+    "packageRows": 155,
+    "packageFiles": 110,
+    "packageDirectories": 45,
+    "packageLogicalBytes": 21472824,
+    "allPayloadBytes": 64237584,
+    "exactPinnedCheckoutProductFiles": 1077,
+    "exactPinnedCheckoutProductBytes": 20976482,
+    "fiveRevisionsUnchanged": true
+  },
+  "preWriteOrder": [
+    "Original host/resource/peer/lease/receipt/four-lock guards",
+    "Consume actual fe4 preservation and fresh in-place hash/identity; no move",
+    "Original frozen710 HEAD/clean/pins/toolchain checks",
+    "Observe actual owned package root and complete sibling rows inside the operation",
+    "Authenticate complete a43 packet and exact463 manifest/all1743 headers",
+    "Classify matching/missing/conflicting package entries and calculate actual prospective allocation",
+    "Refuse conflicts/overcap before cache creation; publish/fsync owned copy intent",
+    "Exclusive missing-only source/package extraction and original five source alternate rewrites"
+  ],
+  "packageExistingState": {
+    "wholeKeyAbsenceNotAssumed": true,
+    "existingMatchingRowsReusedWithoutOverwrite": true,
+    "otherOwnedSiblingsRetainedAndCompared": true,
+    "differingSelectedEntriesAndExtraInsideSelectedRepositoriesRefuse": true,
+    "onlyNewDirectoriesReceiveModeChanges": true,
+    "actualBeforeState": null
+  },
+  "artifactCustody": {
+    "actualPriorCommit": "fe4dc50aa150f9c64a595b5a416e9d1c4feeaec8",
+    "priorCacheOutcome": "FAILED",
+    "priorPreserved": true,
+    "priorFinalCacheQualifier": false,
+    "bytes": 51892,
+    "allocatedBytes": 53248,
+    "sha256": "b5f67ae81565962aa65641bf28ff59cc8376acca11824ee8027cbaad09973e81",
+    "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-restore-02/preserved-ui-he.json.zst",
+    "identity": {
+      "allocatedBytes": 53248,
+      "atimeNS": "1796760291695849895",
+      "birthTimeSeconds": "1796760291.0",
+      "bytes": 51892,
+      "ctimeNS": "1797127131230237417",
+      "device": 16777233,
+      "gid": 20,
+      "inode": 69083052,
+      "mode": 420,
+      "mtimeNS": "1796760291695849895",
+      "nlink": 1,
+      "uid": 501
+    },
+    "currentRequalification": "Bounded no-follow stable FD hash plus exact old result/FULL/intent/preserved receipts",
+    "renameFunctionAbsent": true,
+    "renameAPIAbsent": true,
+    "opaquePayloadPublication": false,
+    "origin": "UNKNOWN"
+  },
+  "finalQualification": [
+    "All exact source rows after five original alternates",
+    "All exact155 package rows plus unchanged existing sibling rows",
+    "Five source and five package repositories resolve the same original commits with no foreign alternates and pass connectivity",
+    "Original source710/HEAD/clean/pins/toolchain/lease and old evidence remain exact",
+    "Prior preserved artifact rehashed in place, no source reappearance",
+    "Actual both-cache/packet/evidence/control/artifact allocation within160MiB",
+    "Independent original recorded PID/PG/two-sample/lock closure plus genuine natural provider"
+  ],
+  "budget": {
+    "priorConsumedCapBytes": 134217728,
+    "newExplicitCombinedCapBytes": 167772160,
+    "allocation": {
+      "sourceAllocatedForecastBytes": 47132672,
+      "packagePayloadAllocatedForecastBytes": 21975040,
+      "maximumPackageScaffoldBytes": 8192,
+      "retainedPacketLogicalBytes": 53221539,
+      "retainedPacketRoundedForecastBytes": 53223424,
+      "retainedArtifactAllocatedBytes": 53248,
+      "metadataAllowanceBytes": 16777216,
+      "controlAllowanceBytes": 131072,
+      "combinedForecastBytes": 139300864,
+      "capBytes": 167772160,
+      "headroomBytes": 28471296,
+      "currentExistingPackageBytes": null,
+      "actualPacketBlocks": null,
+      "actualFinalCombinedBytes": null,
+      "forecastOnly": true,
+      "beforeWrites": "Add actual existing package allocation and only missing row forecast; use actual packet and retained-artifact blocks; all retained package siblings are charged",
+      "priorConsumedCapBytes": 134217728,
+      "newCapExplicitlyAuthorized": true
+    },
+    "wholeSeconds": 120,
+    "activeSeconds": 100,
+    "closureSeconds": 20,
+    "cacheWorkSeconds": 54,
+    "ownRAMBytes": 268435456
+  },
+  "staticSerialization": {
+    "expiredStaticOnly": true,
+    "noPythonOrHostExecution": true,
+    "rendererMatchesAcceptedActualRemoteExactly": true,
+    "acceptedActualCommit": "fe4dc50aa150f9c64a595b5a416e9d1c4feeaec8",
+    "acceptedActualRemoteSHA256": "9cd8cf35ebfcd3b054ca4422185ceb8b14981520d8841471403d99f04e73e522",
+    "acceptedActualADSHA256": "fb265d01cda09d8d6dac5278ee4cbb4e3df7265668be77be952dc961c34408e4",
+    "acceptedActualRemoteBytes": 97135,
+    "smallFileBytes": 76886,
+    "remoteSourceBytes": 110214,
+    "sshArgumentBytes": 110948,
+    "individualArgumentLimitBytes": 131072,
+    "allFit": true
+  },
+  "exampleAdmissionCannotPassRootAllocationPredicate": true,
+  "actualNewCacheResult": null,
+  "actualNewCacheManifest": null,
+  "actualPhysical": null,
+  "actualProvider": null,
+  "automaticRetry": false,
+  "automaticArchive": false
+}
