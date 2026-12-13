@@ -1,0 +1,47 @@
+{
+  "schema": "NotebookRestore04TypeErrorBoundary.v1",
+  "sourceCommit": "126cc5a952c2842a29c5e415413d5f480a1cc000",
+  "workerSHA256": "8f68ceda73da74620633d0c30e41373d02f4df0c570f6f988e2ffa786b739365",
+  "actualError": "TypeError: string indices must be integers",
+  "lastCompletedProbe": "005-source-before-clean",
+  "lastCompletedProbePID": 916,
+  "originalResourceAdmission": {
+    "path": "FRESH-ADMISSION.mac-raw.json",
+    "sha256": "654a864c6cd849f818346b67ba9a28d9fdcb82ea8801cebbfeab11918d6b2859",
+    "gatesPassed": true
+  },
+  "retainedArtifactBefore": {
+    "path": "RETAINED-SOURCE-ARTIFACT-BEFORE.mac-raw.json",
+    "sha256": "f23d621e668fb2b52fe849948b13cfa8005a0ff4c7c2bf0a120898491e54ac9d",
+    "qualification": "Before-phase verification only",
+    "relocationAttempted": false
+  },
+  "packageBefore": {
+    "path": "PACKAGE-BEFORE.mac-raw.json",
+    "sha256": "5da0a32f2c89c5e990de67bc3fc6dcd53cc87ebaec9670e9e5fd3c1aec069d3c",
+    "rootExisted": false,
+    "rows": [],
+    "mutationPerformed": false
+  },
+  "source710Preflight": {
+    "completedByOriginalControlFlowInference": true,
+    "basis": "source_identity/verify_source at lines292/38-51 precede the saved PACKAGE-BEFORE record at306; final sourceUnchanged remains false/unqualified, not rewritten."
+  },
+  "sourceFinding": {
+    "reportedBy": "/root/asana_quality_storage",
+    "authenticatedPacketManifestSHA256": "463987371b0749c93a961867243f0d6fc40ab94d27077a331828f18e002e1265",
+    "selectedDirectoriesShape": "15 plain strings",
+    "statementLine": 352,
+    "statement": "            assert {x[\"path\"][len(package_prefix):] for x in original[\"selectedDirectories\"] if x.startswith(package_prefix)}==package_repositories",
+    "mismatchedExpression": "x[\"path\"]",
+    "proposedSourceOnlyCorrection": "x[len(package_prefix):]",
+    "sourceChangedByThisPublication": false,
+    "rawTracebackAvailable": false
+  },
+  "ruledOutCandidate": "The original731751 source manifest contains710 objects; do not attribute this TypeError to iteration over a dictionary-shaped source files map.",
+  "finalCachePackageOrPacketQualification": false,
+  "cacheCopyStarted": false,
+  "packageRestoreStarted": false,
+  "partialDestinationPreserved": false,
+  "noAutomaticRetry": true
+}

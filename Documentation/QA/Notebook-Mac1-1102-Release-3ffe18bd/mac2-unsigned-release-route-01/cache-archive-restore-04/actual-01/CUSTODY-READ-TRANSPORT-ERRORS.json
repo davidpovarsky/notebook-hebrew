@@ -1,0 +1,61 @@
+{
+  "schema": "NotebookExistingReceiptReadTransportErrors.v1",
+  "scope": "Read-only collection of existing operation metadata; no new measurement or replay",
+  "errors": [
+    {
+      "name": "RETAINED-SOURCE-ARTIFACT-BEFORE.json",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_read`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+          }
+        ],
+        "isError": true
+      },
+      "retryResponseMetadata": {
+        "ok": true,
+        "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-restore-04/RETAINED-SOURCE-ARTIFACT-BEFORE.json",
+        "size_bytes": 1268,
+        "truncated": false
+      }
+    },
+    {
+      "name": "004-source-before-head.stderr",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_read`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+          }
+        ],
+        "isError": true
+      },
+      "retryResponseMetadata": {
+        "ok": true,
+        "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-restore-04/004-source-before-head.stderr",
+        "size_bytes": 0,
+        "truncated": false
+      }
+    },
+    {
+      "name": "005-source-before-clean.json",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_read`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+          }
+        ],
+        "isError": true
+      },
+      "retryResponseMetadata": {
+        "ok": true,
+        "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-restore-04/005-source-before-clean.json",
+        "size_bytes": 261,
+        "truncated": false
+      }
+    }
+  ],
+  "recovery": "One exact read-only retry for each affected known path; all three subsequently returned complete existing bytes."
+}

@@ -1,0 +1,11 @@
+# Restore04 actual failure and recorded return
+
+The one authorized restore04 operation, job `job_6592430da02d`, returned naturally with exit1 at 2026-12-13T02:51:34.294334+00:00. The exact error is `TypeError: string indices must be integers`. The original controller did not start source-cache copying or package restoration, created no package entries, retained no partial destination and attempted no artifact relocation. No resolver or Archive ran.
+
+The saved FRESH-ADMISSION record establishes the original fresh resource and producer gates passed. The retained-artifact BEFORE record verifies the existing preserved artifact in place; its opaque bytes are not included. The saved PACKAGE-BEFORE record reports an absent package root and no mutation. Its position in the original source establishes completion of the preceding source710 and toolchain preflight, while the final failed result's source/packet/cache flags remain unqualified.
+
+Storage's source-only audit identifies a matching TypeError in the package selected-directory check: the authenticated packet manifest has directory-name strings, while line352 indexes each string as an object. SOURCE-FAILURE-BOUNDARY.json preserves the finding and the earlier manifest-shape candidate that was ruled out. This publication applies no source correction and authorizes no retry.
+
+The independent closure observed the exact8 recorded PIDs and7 groups absent twice, more than2 seconds apart, with all4 acquired locks free. The external observer returned naturally0; the original GCP aggregate observed its recorded children absent twice. The genuine provider returned failed1 without transport error or truncation before the original deadline. Twenty-four joined principal checks pass. This is recorded-scope return, not global closure or cache acceptance; Root decides prospective resource release.
+
+All files are existing operation evidence or source-derived custody metadata. Three exact companion file reads initially returned internal API errors; one read-only retry recovered each, with the original error responses preserved. The generated remote-source file was not separately reread; RUNTIME-SOURCE-PROVENANCE.json states that limitation. Old902 and foreign unknown scopes remain separate, and retained files are not claimed freed.
