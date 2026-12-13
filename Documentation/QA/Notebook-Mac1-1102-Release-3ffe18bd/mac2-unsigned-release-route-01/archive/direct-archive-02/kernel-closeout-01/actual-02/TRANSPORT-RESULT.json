@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-12T23:47:39.663551+00:00",
+  "automaticRetry": false,
+  "automaticSuccessor": false,
+  "controllerPGID": 12074,
+  "controllerPID": 12074,
+  "directChildExitCode": 1,
+  "elapsedSeconds": 5.302173208999999,
+  "mode": "archive",
+  "noResidentArchive": true,
+  "outcome": "ORIGINAL_ROUTE_TERMINAL",
+  "physicalClosureRequired": true,
+  "remoteTerminal": {
+    "budgetsReleased": false,
+    "childExitCode": 1,
+    "endedAt": "2026-12-12T23:47:44.953591+00:00",
+    "externalPhysicalClosureRequired": true,
+    "outerDeadlineExceeded": false
+  },
+  "rootEntry": {
+    "admissionSHA256": "9f0ee9901afa5bd3a486e6b066c6c1836fee17011cc92a7518b206a53cf38e0a",
+    "argv": [
+      "/bin/launchctl",
+      "asuser",
+      "501",
+      "/usr/bin/sudo",
+      "-n",
+      "-H",
+      "-u",
+      "m1",
+      "/usr/bin/env",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer",
+      "/usr/bin/python3",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-attempt-02/archive_execution.py",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-attempt-02/PLAN.archive.actual.json",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-attempt-02/ADMISSION.archive.actual.json"
+    ],
+    "at": "2026-12-12T23:47:39.749963+00:00",
+    "childPGID": 12080,
+    "childPID": 12080,
+    "launcherPID": 12079,
+    "phase": "ROOT_ARCHIVE_ENTRY",
+    "planSHA256": "3099a751bafa67beab704e63c8d663230292244c72bbac43e8da02843fb2e5b5",
+    "rootPGID": 12079,
+    "rootPID": 12079
+  },
+  "transportEndedAt": "2026-12-12T23:47:44.961866+00:00"
+}

@@ -1,0 +1,37 @@
+{
+  "archiveDispatched": false,
+  "budgetsReleased": false,
+  "controllerClosureRequiresExternalTwoChecks": true,
+  "controllerPGID": 12080,
+  "controllerPID": 12081,
+  "endedAt": "2026-12-12T23:47:44.912990+00:00",
+  "error": "[Errno 2] No such file or directory: '/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/SOURCE-57f8ff69.json'",
+  "exported": false,
+  "freeBytesAfter": 52927627264,
+  "observedProcessGroups": [],
+  "outcome": "FAILED",
+  "owner": "/root/apple_notes_sync",
+  "processGroupClosure": [
+    {
+      "at": "2026-12-12T23:47:39.856754+00:00",
+      "available": true,
+      "observations": [],
+      "rows": [],
+      "rssBytes": 0
+    },
+    {
+      "at": "2026-12-12T23:47:44.912877+00:00",
+      "available": true,
+      "observations": [],
+      "rows": [],
+      "rssBytes": 0
+    }
+  ],
+  "releaseAccepted": false,
+  "runtimeTestsExecuted": false,
+  "signed": false,
+  "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91",
+  "startedAt": "2026-12-12T23:47:39.855660+00:00",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-attempt-02/archive_execution.py\", line 180, in <module>\n    source_manifest = verify_source(work_deadline)\n  File \"/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-attempt-02/archive_execution.py\", line 116, in verify_source\n    assert digest(Path(plan[\"sourceManifestPath\"]), deadline) == plan[\"sourceManifestSHA256\"]\n  File \"/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-attempt-02/archive_execution.py\", line 25, in digest\n    with Path(path).open(\"rb\") as f:\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1242, in open\n    return io.open(self, mode, buffering, encoding, errors, newline,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1110, in _opener\n    return self._accessor.open(self, flags, mode)\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/SOURCE-57f8ff69.json'\n",
+  "uploaded": false
+}

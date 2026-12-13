@@ -1,0 +1,129 @@
+{
+  "schema": "NotebookMac2ArchiveAttempt02Actual.v1",
+  "sourceCommit": "1e993a58b9380a61e7747f0d373cdbb068ded164",
+  "namespaceCommit": "2239f6a5b0120f7ea3e25e0d9de8974c959de4fd",
+  "owner": "/root/apple_notes_sync",
+  "jobID": "job_7188e1758840",
+  "outcome": "FAILED_BEFORE_SOURCE_QUALIFICATION_WITH_RECORDED_SCOPE_RETURN",
+  "archiveDispatched": false,
+  "sourceQualifiedByThisAttempt": false,
+  "ArchiveAccepted": false,
+  "actualError": "[Errno 2] No such file or directory: '/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/SOURCE-57f8ff69.json'",
+  "causeOfPathAbsence": null,
+  "provider": {
+    "status": "failed",
+    "exitCode": 1,
+    "error": null,
+    "outputTruncated": false,
+    "startedAt": "2026-12-12T23:47:39.384735+00:00",
+    "finishedAt": "2026-12-12T23:47:47.775904+00:00",
+    "sha256": "58cee1c88d6f6c9461b82abefb1ea32ce0abef049b6870e0880a1bd43caafac5"
+  },
+  "timing": {
+    "admission": "2026-12-12T23:47:28.125+00:00",
+    "startBy": "2026-12-12T23:47:58.125+00:00",
+    "absoluteDeadline": "2026-12-13T00:40:28.125+00:00",
+    "dispatchRequested": "2026-12-12T23:47:37.070Z",
+    "dispatchReturned": "2026-12-12T23:47:40.888Z",
+    "providerReceived": "2026-12-12T23:48:10.845Z"
+  },
+  "execution": {
+    "sourceSHA256": "9cccd4c81ec32fd10c67e72fb6f186bf608875fcb69c9c384130852f74bfc09c",
+    "sourceBytes": 96120,
+    "bootstrapBytes": 128427,
+    "commandBytes": 128497,
+    "custodyOrigin": "Exact in-memory bytes passed in the actual provider call; not a separate Mac reread of the full dispatched supervisor."
+  },
+  "entry": {
+    "at": "2026-12-12T23:47:39.662104+00:00",
+    "availableRAMBytes": 8246337208,
+    "freeBytes": 52931018752,
+    "identity": {
+      "birth": [
+        1797119259,
+        439845
+      ],
+      "pgid": 12074,
+      "pid": 12074,
+      "ppid": 12071
+    },
+    "noGCPWrites": true,
+    "pressure": 1,
+    "requiredDiskBytes": 10343153664,
+    "requiredRAMBytes": 7247757312
+  },
+  "rootEntry": {
+    "admissionSHA256": "9f0ee9901afa5bd3a486e6b066c6c1836fee17011cc92a7518b206a53cf38e0a",
+    "argv": [
+      "/bin/launchctl",
+      "asuser",
+      "501",
+      "/usr/bin/sudo",
+      "-n",
+      "-H",
+      "-u",
+      "m1",
+      "/usr/bin/env",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer",
+      "/usr/bin/python3",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-attempt-02/archive_execution.py",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-attempt-02/PLAN.archive.actual.json",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-attempt-02/ADMISSION.archive.actual.json"
+    ],
+    "at": "2026-12-12T23:47:39.749963+00:00",
+    "childPGID": 12080,
+    "childPID": 12080,
+    "launcherPID": 12079,
+    "phase": "ROOT_ARCHIVE_ENTRY",
+    "planSHA256": "3099a751bafa67beab704e63c8d663230292244c72bbac43e8da02843fb2e5b5",
+    "rootPGID": 12079,
+    "rootPID": 12079
+  },
+  "independentPhysical": {
+    "filename": "PHYSICAL-CLOSURE.mac-raw.json",
+    "sha256": "c88ed4d659b109edfa69d32368c1c664031cf404a4617378eee8c2eae8c19308",
+    "outcome": "FULL_PHYSICAL_RETURN"
+  },
+  "aggregatePhysical": {
+    "filename": "PHYSICAL-CLOSURE.json",
+    "sha256": "e076c58d124bd412fdf2711f627cac4d697da9acb9981b0057db94dc03d40b9a",
+    "outcome": "FULL_RECORDED_CHILD_RETURN"
+  },
+  "priorHistoryUnchanged": true,
+  "managedLeaseAbsenceSampleObtained": false,
+  "managedInvocationReached": false,
+  "resourceDisposition": {
+    "rootAcceptedRecordedScopeReturn": true,
+    "prospectiveRAMReleasedBytes": 3221225472,
+    "prospectiveNEWReleasedBytes": 5368709120,
+    "currentP2MacExecutionScopes": 0,
+    "currentP2MacReservations": 0,
+    "retainedFilesNotFreed": true,
+    "observedActualAllocationBytes": 348160,
+    "scope": "Prospective release accepted by parent Root from actual closure and pinned pre-build source order; no global process or lease-absence claim."
+  },
+  "noGCPFilesystemWrites": true,
+  "noNewHostReadForPublication": true,
+  "noRetry": true,
+  "noAutomaticSuccessor": true,
+  "sourceRepairOrArchiveSuccessorAuthorizedByThisRecord": false,
+  "checks": {
+    "sourceHash": true,
+    "rawResultLink": true,
+    "rawPhysicalLink": true,
+    "rawAggregateLink": true,
+    "physicalResultLink": true,
+    "aggregatePhysicalLink": true,
+    "aggregateResultLink": true,
+    "priorHistoryExact": true,
+    "nativeAdmissionExact": true,
+    "sourceQualifiedFalse": true,
+    "physicalFull": true,
+    "aggregateFull": true,
+    "providerFailedNatural1": true,
+    "providerTerminalExact": true,
+    "finalBeforeWhole": true,
+    "allocationBounded": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "NotebookArchive02EarlyRefusalSourceFlow.v1",
+  "originalControllerSHA256": "c2634d942e8b3c6d5c1dd86f79215e5ba4f499da782a3227da1eacc91fffe002",
+  "executedControllerPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-attempt-02/archive_execution.py",
+  "failurePoint": "First verify_source(work_deadline), opening the pinned source manifest at line 116 before SOURCE-BEFORE publication.",
+  "sourceManifestPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/SOURCE-57f8ff69.json",
+  "observedError": "[Errno 2] No such file or directory: '/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/SOURCE-57f8ff69.json'",
+  "originalOrder": [
+    "operation lock",
+    "first verify_source",
+    "SOURCE-BEFORE receipt",
+    "cache validation",
+    "managed tool/plan",
+    "toolchain and pins",
+    "fresh admission",
+    "ONE-RUN-INTENT",
+    "managed build invocation"
+  ],
+  "managedInvocationReached": false,
+  "ownManagedLeaseCreatedByThisAttempt": false,
+  "basisForManagedClaims": "Pinned original source order joined to actual traceback; no fresh lease-absence sample was taken.",
+  "currentManifestLeafVersusParentAbsenceDetermined": false,
+  "reasonForPathAbsenceKnown": false,
+  "sourceQualifiedByThisAttempt": false
+}
