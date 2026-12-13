@@ -60,3 +60,14 @@ jobs:
       - name: Close the owned GUI jobs and process groups; emit original logs and receipts
         if: always() && steps.checkout.outcome == 'success'
         run: python3 -B Tools/Validation/native15/coordinator.py close
+
+
+      - name: Preserve original Products and complete source-bound receipts
+        if: always() && steps.checkout.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: notebook-native15-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/notebook-native15-60cb8f5f1a24-${{ github.run_id }}-${{ github.run_attempt }}/delivery/
+          if-no-files-found: warn
+          retention-days: 1
+          compression-level: 0

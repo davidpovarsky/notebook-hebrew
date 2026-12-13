@@ -24,8 +24,8 @@ def run(cmd,name,timeout):
 
 try:
  assert os.uname().nodename==ci["host"],"CI host changed"
- assert digest(manifestPath)=="aba4b2517dfe834978d8fdd413b88dfc5031d8e2072f77019e008ef6f23db070","Frozen input manifest changed"
- assert manifest["sourceSHA"]=="be6318ff628e1c67a1aabb7466393e45812856c3"
+ assert digest(manifestPath)=="1b878d89c407a1b2074462b47b26fca33ced84fb2fc37839559445b0d8137784","Frozen input manifest changed"
+ assert manifest["sourceSHA"]=="60cb8f5f1a24920123fe1bc163593ad2caaf13db"
  assert manifest["expectedTests"]==15 and len(manifest["files"])==2122
  assert plan["derived"]==str(ev/"derived") and plan["packages"]==str(ev/"packages")
  assert plan["owner"]==ci["runKey"]

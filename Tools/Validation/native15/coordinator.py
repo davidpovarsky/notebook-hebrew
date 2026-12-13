@@ -1,5 +1,6 @@
 """Run the original native15 phases once, then independently close their owned scope."""
 from pathlib import Path
+from product_retention import retain_products, deliver_receipts
 import datetime, fcntl, json, os, platform, re, signal, subprocess, sys, time, traceback
 from ci_support import (SOURCE_SHA, MANIFEST_SHA, BRANCH, DEVELOPER, GIB, SOURCE_PARENT_SHA, CI_RAM_PROFILE, PRODUCER_SHA, PRODUCER_PARENT_SHA,
                         now, sha, save, context, verify_ci, capacity, run_owned,
@@ -7,7 +8,7 @@ from ci_support import (SOURCE_SHA, MANIFEST_SHA, BRANCH, DEVELOPER, GIB, SOURCE
 
 HERE = Path(__file__).resolve().parent
 CONTROL_NAMES = ("manifest.json", "ci_support.py", "submit_gui_job.py",
-                 "build_only.py", "test_only.py", "coordinator.py")
+                 "build_only.py", "test_only.py", "coordinator.py", "product_retention.py")
 
 def output(command, timeout=20):
     return subprocess.check_output(command, text=True, timeout=timeout)
@@ -229,7 +230,7 @@ def allocation(root, phase):
            "resourceProfile": CI_RAM_PROFILE, "swiftJobs": 1,
            "RAMPolicyBasis": "Disposable unique GitHub VM: unchanged 2 GiB work allowance plus 512 MiB additional reserve; no lower measured footprint or hard cap claim",
            "cacheState": "fresh, empty, no warm claim" if build else "this run's authenticated build",
-           "dependencyBudgetBasis": "Cold combined 8-local-package graph: 4 GiB dependency fetch, 4 GiB build growth and 1 GiB transient allowance; 61,220,757 B pinned source. Provisioning budgets, not measured footprints; no four-pin/warm-cache credit",
+           "dependencyBudgetBasis": "Cold combined 8-local-package graph: 4 GiB dependency fetch, 4 GiB build growth and 1 GiB transient allowance; 61,220,939 B pinned source. Provisioning budgets, not measured footprints; no four-pin/warm-cache credit",
            "RAMScopeLimit": "The established disposable-VM 2 GiB work plus 512 MiB reserve is an admission policy, not a proven peak for this wider graph. OOM, non-normal pressure or growth-budget failure remains a failed attempt",
            "standardUniqueVM": True, "phase": phase}
     save(root, "EXECUTION-ALLOCATION.json", row)
@@ -305,6 +306,13 @@ def run():
             except BaseException as error:
                 result["status"] = "FAILED"
                 result["cleanupError"] = repr(error)
+            try:
+                assert not result.get("cleanupError"), "Products retained only after original phase closure"
+                assert len(result["ownedPhaseAbsenceSamples"]) == 2
+                assert all(not sample["matched"] for sample in result["ownedPhaseAbsenceSamples"])
+                result["productsRetention"] = retain_products(root)
+            except BaseException as error:
+                result["productsRetentionError"] = repr(error)
             result["endedAt"] = now()
             result["coordinatorExitMustBeObservedByFollowingStep"] = True
             save(root, "COORDINATOR-RESULT.json", result)
@@ -312,7 +320,11 @@ def run():
     return 0 if result["status"] == "TESTS_PASSED_PHYSICAL_HANDOFF_PENDING" else 1
 
 def emit(root):
-    # Existing Actions logs are the transport; no external artifact or storage upload.
+    # Full raw logs remain in Actions; exact receipts and Products are retained separately.
+    try:
+        deliver_receipts(root)
+    except BaseException as error:
+        print(json.dumps({"receiptDeliveryError": repr(error)}), flush=True)
     allowed_suffixes = {".json", ".jsonl", ".log", ".txt", ".stdout", ".stderr"}
     for p in sorted(root.iterdir()):
         if p.is_file() and (p.suffix in allowed_suffixes or p.name == "Package.resolved"):

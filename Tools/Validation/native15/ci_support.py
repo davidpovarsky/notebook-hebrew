@@ -2,12 +2,12 @@
 from pathlib import Path
 import datetime, hashlib, json, os, re, signal, subprocess, time
 
-SOURCE_SHA = "be6318ff628e1c67a1aabb7466393e45812856c3"
-MANIFEST_SHA = "aba4b2517dfe834978d8fdd413b88dfc5031d8e2072f77019e008ef6f23db070"
+SOURCE_SHA = "60cb8f5f1a24920123fe1bc163593ad2caaf13db"
+MANIFEST_SHA = "1b878d89c407a1b2074462b47b26fca33ced84fb2fc37839559445b0d8137784"
 BRANCH = "refs/heads/feat/notebook-miniapps-v3-yoav-20261213-3ebed39c"
 DEVELOPER = "/Applications/Xcode_27.0.app/Contents/Developer"
 GIB = 1024 ** 3
-SOURCE_PARENT_SHA = "93c66cb2d009f300f512bfa633f1d8cb0a17cbc7"
+SOURCE_PARENT_SHA = "529b92295617c40861db4378a152c7647a578f99"
 CI_RAM_PROFILE = "isolated-github-vm-serial-2gib-work-512mib-reserve"
 PRODUCER_SHA = "621ab8ce82f122063c0c879219cfa1b1d93fd229"
 PRODUCER_PARENT_SHA = "5e95475217ff1531d1c7017c6c909a1fb1d1cbdc"
