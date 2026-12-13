@@ -1,0 +1,25 @@
+{
+  "schema": "NotebookArchive03CacheComparisonSourceFlow.v1",
+  "originalControllerSHA256": "c2634d942e8b3c6d5c1dd86f79215e5ba4f499da782a3227da1eacc91fffe002",
+  "actualAssertionLine": 189,
+  "assertion": "actual_cache_rows == source_cache_rows",
+  "actualError": "Prepared private cache changed",
+  "order": [
+    "First frozen57/manifest731751 source verification completed and SOURCE-BEFORE was written.",
+    "Pinned cache-stage receipt7825293b hash/outcome/destination/source-preservation/independent-inode/alternate-owner predicates.",
+    "Pinned cache manifest ebc5d5fc hash; load destinationAfter.",
+    "Compute tree_manifest(cache.sources); assert exact equality at line189.",
+    "Managed tool hash checks and managed-plan invocation follow at190 and193; neither was reached.",
+    "Toolchain, pins, package repositories, final runtime admission and managed Archive invocation occur later."
+  ],
+  "cacheStageReceiptPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-source-stage-02/RESULT.json",
+  "cacheStageReceiptSHA256": "7825293b8223e52bf4d0d5ae7ad6d33dbf1586eff8447abdf7ec986a4bb98e1f",
+  "cacheManifestSHA256": "ebc5d5fcc23a9013f23ad83ca1cd210d3e2cd71fb1b84d9ba839be8abd9d86e3",
+  "changedRowsIdentified": false,
+  "actualCacheRowsPersistedBeforeAssertion": false,
+  "reasonForMismatch": null,
+  "managedInvocationReached": false,
+  "ownManagedLeaseCreatedByThisAttempt": false,
+  "leaseAbsenceSampleObtained": false,
+  "managedClaimsBasis": "Pinned source order plus the exact original traceback; no new lease or cache observation."
+}

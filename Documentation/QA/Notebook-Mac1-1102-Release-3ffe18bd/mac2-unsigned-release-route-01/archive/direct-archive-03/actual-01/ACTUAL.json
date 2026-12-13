@@ -1,0 +1,142 @@
+{
+  "schema": "NotebookMac2ArchiveAttempt03Actual.v1",
+  "sourceCommit": "e17b1f23d6804ba9c0b521f98c3e7aab316fc5e0",
+  "owner": "/root/apple_notes_sync",
+  "jobID": "job_1e340d111cd6",
+  "outcome": "FAILED_AT_PRIVATE_CACHE_COMPARISON_WITH_RECORDED_SCOPE_RETURN",
+  "ArchiveAccepted": false,
+  "archiveDispatched": false,
+  "productManifest710FirstCheckPassed": true,
+  "overallArchiveInputQualificationPassed": false,
+  "error": "Prepared private cache changed",
+  "cacheMismatchCause": null,
+  "changedCacheRows": null,
+  "provider": {
+    "status": "failed",
+    "exitCode": 1,
+    "error": null,
+    "outputTruncated": false,
+    "startedAt": "2026-12-13T00:16:54.445728+00:00",
+    "finishedAt": "2026-12-13T00:17:03.353524+00:00",
+    "rawSHA256": "18607bc70a3a3110e7ac4fccf7306383ee532b9307ef4615d73bd6c7b9ffd91b"
+  },
+  "timing": {
+    "admission": "2026-12-13T00:16:52.383+00:00",
+    "startBy": "2026-12-13T00:17:22.383+00:00",
+    "absoluteDeadline": "2026-12-13T01:09:52.383+00:00",
+    "dispatchRequested": "2026-12-13T00:16:52.534Z",
+    "dispatchReturned": "2026-12-13T00:16:54.603Z",
+    "providerReceived": "2026-12-13T00:17:19.605Z"
+  },
+  "execution": {
+    "sourceSHA256": "01f86e132a2c43aee3a9edc140fe8867844be8422fff7dfec989a0de3f95f05c",
+    "sourceBytes": 94796,
+    "bootstrapBytes": 126663,
+    "commandBytes": 126733,
+    "origin": "Exact held client dispatch bytes; no separate full native supervisor reread."
+  },
+  "entry": {
+    "at": "2026-12-13T00:16:54.735868+00:00",
+    "availableRAMBytes": 7902739824,
+    "freeBytes": 58334126080,
+    "identity": {
+      "birth": [
+        1797121014,
+        497811
+      ],
+      "pgid": 23313,
+      "pid": 23313,
+      "ppid": 23304
+    },
+    "noGCPWrites": true,
+    "pressure": 1,
+    "requiredDiskBytes": 10347347968,
+    "requiredRAMBytes": 7516192768
+  },
+  "rootEntry": {
+    "admissionSHA256": "95856b1ca5ed97a1e4108da9abc057b291fd50168fe5a84079158e40e42557c8",
+    "argv": [
+      "/bin/launchctl",
+      "asuser",
+      "501",
+      "/usr/bin/sudo",
+      "-n",
+      "-H",
+      "-u",
+      "m1",
+      "/usr/bin/env",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer",
+      "/usr/bin/python3",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-attempt-03/archive_execution.py",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-attempt-03/PLAN.archive.actual.json",
+      "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-attempt-03/ADMISSION.archive.actual.json"
+    ],
+    "at": "2026-12-13T00:16:54.848611+00:00",
+    "childPGID": 23357,
+    "childPID": 23357,
+    "launcherPID": 23345,
+    "phase": "ROOT_ARCHIVE_ENTRY",
+    "planSHA256": "12ec518f1b018c4056664936971e761a7550a99d94971de0d966e70b419aaec5",
+    "rootPGID": 23345,
+    "rootPID": 23345
+  },
+  "sourceBefore": {
+    "files": 710,
+    "manifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+    "mismatches": [],
+    "sourceMirrorHasGitIdentity": false,
+    "sourceSHA": "57f8ff693807700e6dc9f177a845c5f1ebc38a91"
+  },
+  "independentPhysical": {
+    "filename": "PHYSICAL-CLOSURE.mac-raw.json",
+    "sha256": "25d7975c049c339fc2fc5cd799a11a42cc501f5f83148d68f497cf1c99b694e7",
+    "outcome": "FULL_PHYSICAL_RETURN"
+  },
+  "aggregatePhysical": {
+    "filename": "PHYSICAL-CLOSURE.json",
+    "sha256": "c27572fed1d1aea6ae584ace2ce08b8839d48a7cfbcaeabac02de91e5a81dcb4",
+    "outcome": "FULL_RECORDED_CHILD_RETURN"
+  },
+  "previousAttemptHistoryUnchanged": true,
+  "managedInvocationReached": false,
+  "managedLeaseAbsenceSampleObtained": false,
+  "resourceDisposition": {
+    "recordedScopeReturned": true,
+    "prospectiveBudgetDispositionOwnedByRoot": true,
+    "retainedFilesNotFreed": true,
+    "observedAllocationBytes": 380928,
+    "noGlobalClosureClaim": true,
+    "rootAcceptedProspectiveReturn": true,
+    "prospectiveRAMReleasedBytes": 3221225472,
+    "prospectiveNEWReleasedBytes": 5368709120,
+    "currentP2MacExecutionScopes": 0,
+    "currentP2MacReservations": 0,
+    "acceptanceBasis": "Root accepted genuine recorded-scope return plus original pre-managed-plan source order; original FAILED result remains unchanged."
+  },
+  "GCPFilesystemWrites": false,
+  "automaticRetry": false,
+  "automaticSuccessor": false,
+  "cacheRepairAuthorizedByThisRecord": false,
+  "checks": {
+    "sourceHash": true,
+    "rawResultLink": true,
+    "rawPhysicalLink": true,
+    "rawAggregateLink": true,
+    "physicalResultLink": true,
+    "aggregatePhysicalLink": true,
+    "aggregateResultLink": true,
+    "sourceBeforeLink": true,
+    "all710FirstCheck": true,
+    "admissionRootEntryLink": true,
+    "priorHistoryExact": true,
+    "failedBeforeArchive": true,
+    "physicalFull": true,
+    "aggregateFull": true,
+    "providerNatural1": true,
+    "providerTerminalExact": true,
+    "withinWhole": true,
+    "actualArgumentCaps": true,
+    "allocationWithinLimit": true
+  }
+}
