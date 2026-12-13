@@ -1,0 +1,133 @@
+{
+  "at": "2026-12-13T21:36:22.860103+00:00",
+  "artifact": 16697623692,
+  "bytes": 879893,
+  "sha256": "bb6df8819c6a657fa53f0dce472dc4ffab3c3857cd6835dcc98208ebe323c1a9",
+  "members": 34,
+  "uncompressedBytes": 874291,
+  "selectedNames": [
+    "RECEIPTS-INDEX.json",
+    "receipts/BUILD-RESULT.json",
+    "receipts/COORDINATOR-RESULT.json",
+    "receipts/PHYSICAL-CLOSURE.json",
+    "receipts/PRODUCTS-RETENTION.json",
+    "receipts/PROJECT-LOCK-AFTER-RESOLVE.json",
+    "receipts/RESOLVE-COMMAND.json",
+    "receipts/resolve.log"
+  ],
+  "summaries": [
+    {
+      "path": "receipts/BUILD-RESULT.json",
+      "keys": [
+        "schema",
+        "sourceSHA",
+        "outcome",
+        "testOutcome",
+        "executedTests",
+        "expectedTests",
+        "phase",
+        "startedAt",
+        "commands",
+        "bootstrap",
+        "xcode",
+        "swift",
+        "macOSSDK",
+        "capacityBudget",
+        "actualCapacity",
+        "derivedPath",
+        "resolveExitCode",
+        "combinedResolveSeconds",
+        "error",
+        "traceback",
+        "sourceFileCountAfter",
+        "resourceReturnObservation",
+        "endedAt"
+      ],
+      "status": "FAILED",
+      "nativeStatus": null,
+      "error": "AssertionError()",
+      "commands": [
+        {
+          "phase": null,
+          "exitCode": 0,
+          "seconds": 155.37745954200003,
+          "log": "resolve.log"
+        }
+      ]
+    },
+    {
+      "path": "receipts/COORDINATOR-RESULT.json",
+      "keys": [
+        "schema",
+        "status",
+        "nativeStatus",
+        "phase",
+        "startedAt",
+        "sourceSHA",
+        "commands",
+        "build",
+        "error",
+        "traceback",
+        "cleanupSignals",
+        "guiClosure",
+        "ownedPhaseAbsenceSamples",
+        "appClosure",
+        "productsRetention",
+        "endedAt",
+        "coordinatorExitMustBeObservedByFollowingStep"
+      ],
+      "status": "FAILED",
+      "nativeStatus": "NOT_RUN",
+      "error": "AssertionError({'receipt': 'BUILD-RESULT.json', 'sha256': 'd1628c7f27e15d382f910720cabc0dcc3ab36f89d667254a5d562218c3ade891', 'outcome': 'FAILED', 'guiTerminal': {'present': True, 'target': 'gui/501/com.notebook.qa.action5.sbd550698e0cb-49166594344-1-build', 'pid': None, 'lastExitCode': 1}, 'absenceSamples': [{'sample': 1, 'at': '2026-12-13T21:34:58.066878+00:00', 'matched': []}, {'sample': 2, 'at': '2026-12-13T21:34:59.193856+00:00', 'matched': []}], 'guiClosure': [{'phase': 'build', 'label': 'com.notebook.qa.action5.sbd550698e0cb-49166594344-1-build', 'absent': True, 'at': '2026-12-13T21:34:59.234530+00:00'}], 'appClosure': {'schema': 1, 'observerPID': 1607, 'at': '2026-12-13T21:35:00.718408+00:00', 'hostExecutable': '/Users/runner/work/_temp/notebook-action5-bd550698e0cb-49166594344-1/derived/Build/Products/Debug/NotebookMiniAppsActionNativeHost.app/Contents/MacOS/NotebookMiniAppsActionNativeHost', 'knownIdentities': [], 'signals': [], 'samples': [{'at': '2026-12-13T21:34:59.607992+00:00', 'sample': 1, 'matched': []}, {'at': '2026-12-13T21:35:00.718376+00:00', 'sample': 2, 'matched': []}], 'status': 'CLOSED', 'witnessFiles': ['APP-HOST-CLOSURE-WITNESSES-1607-1797197699241865000-1.json'], 'receipt': 'APP-HOST-CLOSURE-1607-1797197699241865000.json'}})",
+      "commands": [
+        {
+          "phase": null,
+          "exitCode": 0,
+          "seconds": 0.22679991700000812,
+          "log": "submit-build.log"
+        }
+      ]
+    },
+    {
+      "path": "receipts/PHYSICAL-CLOSURE.json",
+      "keys": [
+        "schema",
+        "status",
+        "nativeStatus",
+        "observerPID",
+        "observerPGID",
+        "startedAt",
+        "cleanupSignals",
+        "guiClosure",
+        "samples",
+        "appClosure",
+        "originalLocalLockAvailable",
+        "processesAndGUIPhysicallyClosed",
+        "nextPhaseAllocation",
+        "coordinatorResultSHA256",
+        "sourceUnchanged",
+        "productAndTestSourcesUnchanged",
+        "projectLockMetadata",
+        "coordinatorAndPrivateGroupsAbsent",
+        "closureObserverReturnsWithThisActionsStep",
+        "endedAt"
+      ],
+      "status": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+      "nativeStatus": "NOT_RUN",
+      "error": null,
+      "commands": []
+    },
+    {
+      "path": "receipts/PRODUCTS-RETENTION.json",
+      "keys": [
+        "status",
+        "sourceSHA"
+      ],
+      "status": "NO_PRODUCTS_CREATED",
+      "nativeStatus": null,
+      "error": null,
+      "commands": []
+    }
+  ],
+  "path": "/mnt/development/projects/notebook-miniapps-set-order-inputs-yoav-3ebed39c/CI-RUN49166594344/DOWNLOAD01/artifact16697623692.zip"
+}
