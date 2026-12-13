@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "FAILED",
+  "nativeStatus": "NOT_RUN",
+  "phase": "submit-build",
+  "startedAt": "2026-12-13T19:19:15.885123+00:00",
+  "sourceSHA": "14050a391cea4867a7d4b98644ee671a7238fdb7",
+  "commands": [
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-arrow-affinity1/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-editor-uikit-arrow-affinity1-14050a391cea-49152408560-1",
+        "build"
+      ],
+      "log": "submit-build.log",
+      "exitCode": 0,
+      "seconds": 0.12982424999998443,
+      "sha256": "dc72546e27c669561f767460952763fdadd49923eddca341d2b81378f1f1eb57",
+      "pid": 2046,
+      "processGroup": 2046,
+      "error": null
+    }
+  ],
+  "error": "AssertionError('com.notebook.qa.editor-uikit-caret3.s14050a391cea-49152408560-1-build\\n')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-arrow-affinity1/coordinator.py\", line 428, in run\n    launch_phase(root, \"build\", 1440, result)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-arrow-affinity1/coordinator.py\", line 294, in launch_phase\n    assert rc == 0 and submitted.strip() == item[\"label\"], submitted\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: com.notebook.qa.editor-uikit-caret3.s14050a391cea-49152408560-1-build\n\n",
+  "cleanupSignals": [],
+  "guiClosure": [
+    {
+      "phase": "build",
+      "label": "com.notebook.qa.editor-uikit-arrow-affinity1.s14050a391cea-49152408560-1-build",
+      "absent": true,
+      "at": "2026-12-13T19:19:23.162631+00:00"
+    }
+  ],
+  "ownedPhaseAbsenceSamples": [
+    {
+      "sample": 1,
+      "at": "2026-12-13T19:19:23.191560+00:00",
+      "matched": []
+    },
+    {
+      "sample": 2,
+      "at": "2026-12-13T19:19:24.243263+00:00",
+      "matched": []
+    }
+  ],
+  "retentionAbsenceSamples": [
+    {
+      "sample": 1,
+      "at": "2026-12-13T19:19:24.286110+00:00",
+      "matched": []
+    },
+    {
+      "sample": 2,
+      "at": "2026-12-13T19:19:25.350251+00:00",
+      "matched": []
+    }
+  ],
+  "endedAt": "2026-12-13T19:19:25.350331+00:00",
+  "coordinatorExitMustBeObservedByFollowingStep": true
+}
