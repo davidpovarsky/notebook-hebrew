@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "status": "FAILED",
+  "nativeStatus": "NOT_RUN",
+  "phase": "retain-products",
+  "startedAt": "2026-12-13T16:24:55.356152+00:00",
+  "sourceSHA": "eb9fd00f35a96b4775d5d25721c4a1aad9cee102",
+  "commands": [
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-caret3/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-editor-uikit-caret3-eb9fd00f35a9-49132463867-1",
+        "build"
+      ],
+      "log": "submit-build.log",
+      "exitCode": 0,
+      "seconds": 0.24533158399999877,
+      "sha256": "42df63f56a31c129e67f4583d52e84acd4a0b10869d40ad6db463090bbb225f3",
+      "pid": 1493,
+      "processGroup": 1493,
+      "error": null
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-caret3/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-editor-uikit-caret3-eb9fd00f35a9-49132463867-1",
+        "test"
+      ],
+      "log": "submit-test.log",
+      "exitCode": 0,
+      "seconds": 0.14768541600005847,
+      "sha256": "bfc1705902e888e1d816b8b8f525e99c0604b65e4cca4b6a7d62074c99e2937e",
+      "pid": 17212,
+      "processGroup": 17212,
+      "error": null
+    },
+    {
+      "command": [
+        "/usr/bin/ditto",
+        "-c",
+        "-k",
+        "--sequesterRsrc",
+        "--keepParent",
+        "/Users/runner/work/_temp/notebook-editor-uikit-caret3-eb9fd00f35a9-49132463867-1/derived/Build/Products",
+        "/Users/runner/work/_temp/notebook-editor-uikit-caret3-eb9fd00f35a9-49132463867-1/delivery/Products.zip"
+      ],
+      "log": "retain-products.log",
+      "exitCode": 0,
+      "seconds": 15.653258124999866,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pid": 19524,
+      "processGroup": 19524,
+      "error": null
+    }
+  ],
+  "build": {
+    "receipt": "BUILD-RESULT.json",
+    "sha256": "ec8edaacf98205654a9bbe7e3e90878447d2410850c80f55a997055f6ee63e33",
+    "outcome": "BUILD_PASSED_TESTS_NOT_RUN",
+    "guiTerminal": {
+      "present": true,
+      "target": "gui/501/com.notebook.qa.editor-uikit-caret3.seb9fd00f35a9-49132463867-1-build",
+      "pid": null,
+      "lastExitCode": 0
+    },
+    "originalWorkerIdentity": {
+      "pid": 1519,
+      "ppid": 1,
+      "pgid": 1519,
+      "birth": [
+        1797179107,
+        596776
+      ]
+    },
+    "originalWorkerAbsent": true,
+    "absenceSamples": [
+      {
+        "sample": 1,
+        "at": "2026-12-13T16:33:24.307351+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-13T16:33:25.393494+00:00",
+        "matched": []
+      }
+    ],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.editor-uikit-caret3.seb9fd00f35a9-49132463867-1-build",
+        "absent": true,
+        "at": "2026-12-13T16:33:25.412570+00:00"
+      }
+    ]
+  },
+  "test": {
+    "receipt": "RESULT.json",
+    "sha256": "658ca0de4baa08997dfb6040410c74fe93e64046ece32d045997b3ee8d174a7f",
+    "outcome": "FAILED",
+    "guiTerminal": {
+      "present": true,
+      "target": "gui/501/com.notebook.qa.editor-uikit-caret3.seb9fd00f35a9-49132463867-1-test",
+      "pid": null,
+      "lastExitCode": 1
+    },
+    "originalWorkerIdentity": {
+      "pid": 17216,
+      "ppid": 1,
+      "pgid": 17216,
+      "birth": [
+        1797179605,
+        541794
+      ]
+    },
+    "originalWorkerAbsent": true,
+    "absenceSamples": [
+      {
+        "sample": 1,
+        "at": "2026-12-13T16:42:26.453550+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-13T16:42:27.695959+00:00",
+        "matched": []
+      }
+    ],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.editor-uikit-caret3.seb9fd00f35a9-49132463867-1-build",
+        "absent": true,
+        "at": "2026-12-13T16:42:27.853768+00:00"
+      },
+      {
+        "phase": "test",
+        "label": "com.notebook.qa.editor-uikit-caret3.seb9fd00f35a9-49132463867-1-test",
+        "absent": true,
+        "at": "2026-12-13T16:42:27.909099+00:00"
+      }
+    ]
+  },
+  "error": "AssertionError({'receipt': 'RESULT.json', 'sha256': '658ca0de4baa08997dfb6040410c74fe93e64046ece32d045997b3ee8d174a7f', 'outcome': 'FAILED', 'guiTerminal': {'present': True, 'target': 'gui/501/com.notebook.qa.editor-uikit-caret3.seb9fd00f35a9-49132463867-1-test', 'pid': None, 'lastExitCode': 1}, 'originalWorkerIdentity': {'pid': 17216, 'ppid': 1, 'pgid': 17216, 'birth': [1797179605, 541794]}, 'originalWorkerAbsent': True, 'absenceSamples': [{'sample': 1, 'at': '2026-12-13T16:42:26.453550+00:00', 'matched': []}, {'sample': 2, 'at': '2026-12-13T16:42:27.695959+00:00', 'matched': []}], 'guiClosure': [{'phase': 'build', 'label': 'com.notebook.qa.editor-uikit-caret3.seb9fd00f35a9-49132463867-1-build', 'absent': True, 'at': '2026-12-13T16:42:27.853768+00:00'}, {'phase': 'test', 'label': 'com.notebook.qa.editor-uikit-caret3.seb9fd00f35a9-49132463867-1-test', 'absent': True, 'at': '2026-12-13T16:42:27.909099+00:00'}]})",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-caret3/coordinator.py\", line 425, in run\n    native = launch_phase(root, \"test\", 1020, result)\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-caret3/coordinator.py\", line 330, in launch_phase\n    assert actual[\"outcome\"] == expected and state[\"lastExitCode\"] == 0, result[phase]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'receipt': 'RESULT.json', 'sha256': '658ca0de4baa08997dfb6040410c74fe93e64046ece32d045997b3ee8d174a7f', 'outcome': 'FAILED', 'guiTerminal': {'present': True, 'target': 'gui/501/com.notebook.qa.editor-uikit-caret3.seb9fd00f35a9-49132463867-1-test', 'pid': None, 'lastExitCode': 1}, 'originalWorkerIdentity': {'pid': 17216, 'ppid': 1, 'pgid': 17216, 'birth': [1797179605, 541794]}, 'originalWorkerAbsent': True, 'absenceSamples': [{'sample': 1, 'at': '2026-12-13T16:42:26.453550+00:00', 'matched': []}, {'sample': 2, 'at': '2026-12-13T16:42:27.695959+00:00', 'matched': []}], 'guiClosure': [{'phase': 'build', 'label': 'com.notebook.qa.editor-uikit-caret3.seb9fd00f35a9-49132463867-1-build', 'absent': True, 'at': '2026-12-13T16:42:27.853768+00:00'}, {'phase': 'test', 'label': 'com.notebook.qa.editor-uikit-caret3.seb9fd00f35a9-49132463867-1-test', 'absent': True, 'at': '2026-12-13T16:42:27.909099+00:00'}]}\n",
+  "cleanupSignals": [],
+  "guiClosure": [
+    {
+      "phase": "build",
+      "label": "com.notebook.qa.editor-uikit-caret3.seb9fd00f35a9-49132463867-1-build",
+      "absent": true,
+      "at": "2026-12-13T16:42:28.794710+00:00"
+    },
+    {
+      "phase": "test",
+      "label": "com.notebook.qa.editor-uikit-caret3.seb9fd00f35a9-49132463867-1-test",
+      "absent": true,
+      "at": "2026-12-13T16:42:28.876356+00:00"
+    }
+  ],
+  "ownedPhaseAbsenceSamples": [
+    {
+      "sample": 1,
+      "at": "2026-12-13T16:42:29.003275+00:00",
+      "matched": []
+    },
+    {
+      "sample": 2,
+      "at": "2026-12-13T16:42:30.396347+00:00",
+      "matched": []
+    }
+  ],
+  "retentionAbsenceSamples": [
+    {
+      "sample": 1,
+      "at": "2026-12-13T16:42:50.200160+00:00",
+      "matched": []
+    },
+    {
+      "sample": 2,
+      "at": "2026-12-13T16:42:51.314250+00:00",
+      "matched": []
+    }
+  ],
+  "endedAt": "2026-12-13T16:42:51.318413+00:00",
+  "coordinatorExitMustBeObservedByFollowingStep": true
+}
