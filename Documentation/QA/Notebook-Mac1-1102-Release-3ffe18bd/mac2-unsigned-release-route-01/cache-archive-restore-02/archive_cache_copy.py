@@ -223,6 +223,7 @@ def preserve_source_artifact():
                 "frozen710Before":before_source,"exactSoleUntrackedStatus":expected_status.decode(),"origin":"UNKNOWN",
                 "operation":"renameatx_np(RENAME_EXCL=4)","noOverwrite":True,"sameFilesystem":True,"automaticRetry":False}
         intent_sha=write(ev/"SOURCE-ARTIFACT-MOVE-INTENT.json",intent)
+        os.fsync(evidence_dir)
         result.update(sourceArtifactMoveAttempted=True,sourceArtifactPreserved=False,sourceArtifactRelocationState="DISPATCHED_RECONCILE_ON_FAILURE",
                       sourceArtifactMoveIntentSHA256=intent_sha,sourceArtifactOriginal=str(source),sourceArtifactDestination=str(target),
                       sourceArtifactSHA256=content_sha,sourceArtifactBefore=before)

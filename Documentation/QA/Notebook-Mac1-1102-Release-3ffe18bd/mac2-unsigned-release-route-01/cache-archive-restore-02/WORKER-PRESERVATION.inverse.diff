@@ -1,6 +1,6 @@
 --- a/archive_cache_copy.py
 +++ b/archive_cache_copy.py
-@@ -1,478 +1,388 @@
+@@ -1,479 +1,388 @@
 -"""New verified b6d cache artifact from the retained original five-pin archive; old copy02 bytes stay historical."""
 -from pathlib import Path, PurePosixPath
 -import os,sys,json,hashlib,time,datetime as dt,subprocess,signal,stat,fcntl,socket,resource,shutil,tarfile,ctypes
@@ -226,6 +226,7 @@
 -                "frozen710Before":before_source,"exactSoleUntrackedStatus":expected_status.decode(),"origin":"UNKNOWN",
 -                "operation":"renameatx_np(RENAME_EXCL=4)","noOverwrite":True,"sameFilesystem":True,"automaticRetry":False}
 -        intent_sha=write(ev/"SOURCE-ARTIFACT-MOVE-INTENT.json",intent)
+-        os.fsync(evidence_dir)
 -        result.update(sourceArtifactMoveAttempted=True,sourceArtifactPreserved=False,sourceArtifactRelocationState="DISPATCHED_RECONCILE_ON_FAILURE",
 -                      sourceArtifactMoveIntentSHA256=intent_sha,sourceArtifactOriginal=str(source),sourceArtifactDestination=str(target),
 -                      sourceArtifactSHA256=content_sha,sourceArtifactBefore=before)
