@@ -1,14 +1,54 @@
 import AppIntents
+import NotebookHanlinIntegration
 import NotebookKit
+import NotebookMiniAppsHost
+import NotebookTorahIntegration
 import SwiftUI
 
 @main
 struct NotebookApp: App {
+    @State private var miniApps: NotebookMiniAppsHost = {
+        let actions = NotebookMiniAppsHost.webLinkActions(in: Workspace.shared)
+        #if canImport(AI_Hanlin) && canImport(UIKit)
+        let application = NotebookHanlinApplication.shared
+        return NotebookMiniAppsHost(
+            makeActionHandler: actions,
+            makeNativeServices: { try application.nativeMiniAppsServices() },
+            makeNativeLibrary: { onSelect in
+                try application.nativeMiniAppsLibrary(
+                    catalogFilter: NotebookMiniAppsHost.supportsNativeDocumentItem,
+                    onSelect: onSelect)
+            })
+        #else
+        return NotebookMiniAppsHost(makeActionHandler: actions)
+        #endif
+    }()
+    @State private var torah: NotebookWorkspaceTorahHost
+    @State private var hanlin = NotebookHanlinApplication.shared
     #if os(macOS)
     @NSApplicationDelegateAdaptor(NotebookAppDelegate.self) private var appDelegate
     #endif
 
     init() {
+        let torah = NotebookWorkspaceTorahHost()
+        do {
+            try torah.installSefariaIfNeeded(authorizeInsertion: { requested, _ in
+                // The original Inspector's Insert gesture authorizes only the
+                // same current native note/selection. A URL is not a shared ID.
+                let current = try Workspace.shared.captureNativeSelection()
+                defer { current.invalidate() }
+                let selected = current.selection
+                return selected.fileURL.absoluteString.utf8.elementsEqual(requested.fileURL.absoluteString.utf8)
+                    && selected.lastSavedModification == requested.lastSavedModification
+                    && selected.selectedRange == requested.selectedRange
+                    && selected.selectedText.utf8.elementsEqual(requested.selectedText.utf8)
+            }, makeAI: NotebookHanlinWorkspace.makeAI)
+        } catch {
+            // Preserve the original host's visible error surface if its
+            // registered public-source owner cannot be constructed.
+            torah.notice = error.localizedDescription
+        }
+        _torah = State(initialValue: torah)
         NotebookSettings.importFolioSettings()
         QuickCapture.start()
         #if os(iOS)
@@ -18,6 +58,9 @@ struct NotebookApp: App {
     }
 
     var body: some Scene {
-        NotebookScene()
+        NotebookScene(workspaceExtensions: [
+            miniApps.workspaceExtension,
+            hanlin.workspaceExtension(torahHost: torah),
+        ], settingsContributions: hanlin.settingsContributions)
     }
 }

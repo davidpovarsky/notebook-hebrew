@@ -3,6 +3,7 @@ import AppKit
 #else
 import UIKit
 #endif
+import NotesRichImport
 
 /// A Markdown table, ready to draw: the cells as styled text and, for each, where its Markdown is, so a click on a
 /// cell can put the caret in it.
@@ -17,6 +18,40 @@ final class TableModel {
     let weights: [CGFloat]
     /// The first row is a header, tinted. AsciiDoc tables may have none.
     let hasHeader: Bool
+    private let cellLayouts: [[CellLayout]]
+
+    private struct CellLayout {
+        let top: CGFloat
+        let right: CGFloat
+        let bottom: CGFloat
+        let left: CGFloat
+        let verticalAlignment: String
+
+        @MainActor init(_ style: RichMarkdownStyle? = nil) {
+            top = style?.cellPaddingTop.map { CGFloat($0) } ?? TableModel.padding.height
+            right = style?.cellPaddingRight.map { CGFloat($0) } ?? TableModel.padding.width
+            bottom = style?.cellPaddingBottom.map { CGFloat($0) } ?? TableModel.padding.height
+            left = style?.cellPaddingLeft.map { CGFloat($0) } ?? TableModel.padding.width
+            verticalAlignment = style?.cellVerticalAlignment ?? "top"
+        }
+    }
+
+    private static func cellLayout(in source: String) -> CellLayout {
+        let units = Array(source.utf16)
+        for span in InlineParser.spans(in: units, range: NSRange(location: 0, length: units.count)) {
+            if case .richStyle(let style) = span.kind,
+               style.cellPaddingTop != nil || style.cellPaddingRight != nil ||
+               style.cellPaddingBottom != nil || style.cellPaddingLeft != nil ||
+               style.cellVerticalAlignment != nil {
+                return CellLayout(style)
+            }
+        }
+        return CellLayout()
+    }
+
+    private func cellLayout(row: Int, column: Int) -> CellLayout {
+        cellLayouts[safe: row]?[safe: column] ?? CellLayout()
+    }
 
     /// Typed in as a grid (a Markdown table whose rows all have its columns): for each drawn row and column, where
     /// its text is in the note, or for an empty cell where typing goes, and for each place in that text the place in
@@ -44,6 +79,7 @@ final class TableModel {
         var contents: [[NSRange]] = []
         var maps: [[[Int]]] = []
         var signature = ""
+        var cellLayouts: [[CellLayout]] = []
         let grid = Self.fitsGrid(units, lines: lines, columns: alignments.count)
         var headerless = false
         for line in lines where line.kind != .tableDelimiter {
@@ -60,6 +96,7 @@ final class TableModel {
             let rowIndex = rows.count
             var row: [NSAttributedString] = []
             var rowMaps: [[Int]] = []
+            var layouts: [CellLayout] = []
             for index in 0..<alignments.count {
                 let source = index < cells.count ? text.substring(with: cells[index]) : ""
                 let revealing = focus.flatMap { $0.row == rowIndex && $0.column == index ? $0.revealing : nil } ?? []
@@ -67,9 +104,11 @@ final class TableModel {
                                                            color: isHeader ? Theme.text : Theme.textBody, revealing: revealing)
                 row.append(rendered.shown)
                 rowMaps.append(rendered.map)
+                layouts.append(Self.cellLayout(in: source))
             }
             rows.append(row)
             ranges.append(cells)
+            cellLayouts.append(layouts)
             if grid {
                 contents.append(zip(slots, cells).map { slot, cell in Self.content(of: cell, in: slot, units) })
                 maps.append(rowMaps)
@@ -79,6 +118,7 @@ final class TableModel {
         self.rows = Self.aligned(rows, columns: alignments)
         self.alignments = alignments
         self.cellRanges = ranges
+        self.cellLayouts = cellLayouts
         self.contents = contents
         self.maps = maps
         self.focus = grid ? focus : nil
@@ -159,6 +199,7 @@ final class TableModel {
         self.rows = Self.aligned(rows, columns: alignments)
         self.alignments = Array((alignments + Array(repeating: .leading, count: columns)).prefix(columns))
         cellRanges = ranges
+        cellLayouts = []
         contents = []
         maps = []
         focus = nil
@@ -205,10 +246,14 @@ final class TableModel {
         if let cached = cachedLayouts.first(where: { abs($0.width - maxWidth) < 0.5 }) { return cached.layout }
         let columns = alignments.count
         var natural = Array(repeating: CGFloat(40), count: columns)
-        for row in rows {
+        var minimums = Array(repeating: CGFloat(72), count: columns)
+        for (rowIndex, row) in rows.enumerated() {
             for (index, cell) in row.enumerated() where index < columns {
+                let insets = cellLayout(row: rowIndex, column: index)
+                let horizontal = insets.left + insets.right
                 let width = ceil(cell.boundingRect(with: CGSize(width: 10_000, height: 1_000), options: [.usesLineFragmentOrigin], context: nil).width)
-                natural[index] = max(natural[index], width + Self.padding.width * 2)
+                natural[index] = max(natural[index], width + horizontal, horizontal + 10)
+                minimums[index] = max(minimums[index], horizontal + 10)
             }
         }
         var widths = natural
@@ -220,28 +265,28 @@ final class TableModel {
             let over = widths.reduce(0, +) - maxWidth
             if over > 0, let widest = widths.indices.max(by: { widths[$0] < widths[$1] }) { widths[widest] -= over }
         } else if total > maxWidth {
-            let minimum: CGFloat = 72
             var excess = total - maxWidth
             while excess > 0.5 {
-                let shrinkable = widths.indices.filter { widths[$0] > minimum }
+                let shrinkable = widths.indices.filter { widths[$0] > minimums[$0] }
                 guard !shrinkable.isEmpty else { break }
                 let share = excess / CGFloat(shrinkable.count)
                 for index in shrinkable {
-                    let cut = min(share, widths[index] - minimum)
+                    let cut = min(share, widths[index] - minimums[index])
                     widths[index] -= cut
                     excess -= cut
                 }
             }
         }
         var heights: [CGFloat] = []
-        for row in rows {
+        for (rowIndex, row) in rows.enumerated() {
             var height: CGFloat = 0
             for (index, cell) in row.enumerated() where index < columns {
-                let textWidth = widths[index] - Self.padding.width * 2
+                let insets = cellLayout(row: rowIndex, column: index)
+                let textWidth = widths[index] - insets.left - insets.right
                 let rect = cell.boundingRect(with: CGSize(width: max(10, textWidth), height: 10_000), options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
-                height = max(height, ceil(rect.height))
+                height = max(height, max(ceil(rect.height), 18) + insets.top + insets.bottom)
             }
-            heights.append(max(height, 18) + Self.padding.height * 2)
+            heights.append(height)
         }
         let layout = Layout(columnWidths: widths, rowHeights: heights, size: CGSize(width: ceil(widths.reduce(0, +)), height: ceil(heights.reduce(0, +))))
         cachedLayouts.append((maxWidth, layout))
@@ -309,18 +354,12 @@ final class TableModel {
             x += width
         }
 
-        y = frame.minY
         for (rowIndex, row) in rows.enumerated() {
-            x = frame.minX
-            let height = layout.rowHeights[rowIndex]
             for (index, cell) in row.enumerated() where index < layout.columnWidths.count {
-                let width = layout.columnWidths[index]
-                let textWidth = width - Self.padding.width * 2
-                cell.draw(with: CGRect(x: x + Self.padding.width, y: y + Self.padding.height, width: textWidth, height: height - Self.padding.height * 2),
-                          options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
-                x += width
+                if let textFrame = textFrame(row: rowIndex, column: index, in: rect) {
+                    cell.draw(with: textFrame, options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
+                }
             }
-            y += height
         }
         NSGraphicsContext.restoreGraphicsState()
 
@@ -395,8 +434,18 @@ final class TableModel {
     /// Where a cell's text is drawn: inside its padding. The cell's paragraph style lines it up in there (`aligned`).
     func textFrame(row: Int, column: Int, in rect: CGRect) -> CGRect? {
         guard let cell = cellFrame(row: row, column: column, in: rect) else { return nil }
-        let width = max(10, cell.width - Self.padding.width * 2)
-        return CGRect(x: cell.minX + Self.padding.width, y: cell.minY + Self.padding.height, width: width, height: cell.height - Self.padding.height * 2)
+        let insets = cellLayout(row: row, column: column)
+        let width = max(10, cell.width - insets.left - insets.right)
+        let availableHeight = max(0, cell.height - insets.top - insets.bottom)
+        var offset: CGFloat = 0
+        if insets.verticalAlignment != "top", let text = rows[safe: row]?[safe: column] {
+            let measured = text.boundingRect(with: CGSize(width: width, height: 10_000),
+                                             options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
+            let extra = max(0, availableHeight - max(ceil(measured.height), 18))
+            offset = insets.verticalAlignment == "middle" ? extra / 2 : extra
+        }
+        return CGRect(x: cell.minX + insets.left, y: cell.minY + insets.top + offset,
+                      width: width, height: availableHeight - offset)
     }
 
     /// The caret at a place in what a cell shows: as tall as its text, from above the letters to below them.
