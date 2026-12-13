@@ -1,0 +1,82 @@
+{
+  "at": "2026-12-13T21:46:26.927122+00:00",
+  "compiler": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n",
+  "parseOnly": true,
+  "AppleCompilation": "NOT_RUN",
+  "Native": "NOT_RUN",
+  "rows": [
+    {
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-frontend",
+        "-parse",
+        "-target",
+        "arm64-apple-ios18.0-simulator",
+        "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace.swift"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "",
+      "sourceSHA256": "e96874ea731ded24b4595b6ccc938a4a3553ebd3563cbbf7c9a2ddfa846d0c4f"
+    },
+    {
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-frontend",
+        "-parse",
+        "-target",
+        "arm64-apple-macos14.0",
+        "Packages/NotebookKit/Sources/NotebookKit/UI/Workspace.swift"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "",
+      "sourceSHA256": "e96874ea731ded24b4595b6ccc938a4a3553ebd3563cbbf7c9a2ddfa846d0c4f"
+    },
+    {
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-frontend",
+        "-parse",
+        "-target",
+        "arm64-apple-ios18.0-simulator",
+        "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "",
+      "sourceSHA256": "66be1fcc1a0f0d05eed9bb6896462611091260d36c1cd63b5248097bbd6aad21"
+    }
+  ],
+  "fixtureFollowup": {
+    "at": "2026-12-13T21:47:21.471531+00:00",
+    "command": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "-frontend",
+      "-parse",
+      "-target",
+      "arm64-apple-ios18.0-simulator",
+      "/mnt/development/projects/notebook-workspace-scroll-ilan-3ebed39c/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": "",
+    "reason": "Explicit pre-barrier viewport baseline added; unchanged assertion tolerance0.5",
+    "sourceSHA256": "d08f9d0b53ddf51556fd3da73f333083375ad58b3c6636c1c6b92f19d997a687"
+  },
+  "finalFixture": {
+    "at": "2026-12-13T21:47:53.199249+00:00",
+    "command": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "-frontend",
+      "-parse",
+      "-target",
+      "arm64-apple-ios18.0-simulator",
+      "/mnt/development/projects/notebook-workspace-scroll-ilan-3ebed39c/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": "",
+    "sourceSHA256": "7dc33ebee8579a7596c6025772f922d5955c58501f34bc35c114b9407698a5c2"
+  }
+}

@@ -417,6 +417,206 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
         assertForeground(window, session: editor)
     }
 
+    // MARK: - Original Workspace navigation and deferred restoration
+
+    private enum WorkspaceRestorationChange: String {
+        case current, navigate, reload, close
+    }
+
+    private enum WorkspaceRestorationFailure: Error {
+        case editorDidNotDetach
+    }
+
+    private func checkWorkspaceRestoration(_ change: WorkspaceRestorationChange) async throws {
+        let folder = FileManager.default.temporaryDirectory
+            .appendingPathComponent("notebook-uikit-workspace-restore-\(UUID().uuidString)", isDirectory: true)
+            .standardizedFileURL
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let urls = ["Original.md", "Elsewhere.md", "Replacement.md"].map {
+            folder.appendingPathComponent($0)
+        }
+        let texts = [
+            (1...140).map { "שורה \($0) במקור Hebrew and English" }.joined(separator: "\n"),
+            (1...140).map { "Elsewhere line \($0) is independently loaded" }.joined(separator: "\n"),
+            (1...140).map { "Replacement \($0) מסמך אחר" }.joined(separator: "\n")
+        ]
+        let defaults = UserDefaults.standard
+        let keys = ["recents", "lastOpened"]
+        let previous = keys.map { defaults.object(forKey: $0) }
+        defer {
+            for (key, value) in zip(keys, previous) {
+                if let value { defaults.set(value, forKey: key) }
+                else { defaults.removeObject(forKey: key) }
+            }
+            try? FileManager.default.removeItem(at: folder)
+        }
+        for (url, text) in zip(urls, texts) {
+            try text.write(to: url, atomically: true, encoding: .utf8)
+        }
+
+        let workspace = Workspace()
+        let editor = workspace.editor
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive })
+        if let previousWindow = scene.windows.first(where: \.isKeyWindow) {
+            previousKeyWindows.append(previousWindow)
+        }
+        let window = UIWindow(windowScene: scene)
+        window.frame = scene.coordinateSpace.bounds
+        let host = UIHostingController(rootView: NoteEditorHost(editor: editor))
+        window.rootViewController = host
+        windows.append(window)
+        window.makeKeyAndVisible()
+        defer {
+            window.endEditing(true)
+            window.isHidden = true
+            window.rootViewController = nil
+        }
+
+        do {
+            try await until("The original Workspace editor must mount in the owned native window") {
+                UIApplication.shared.applicationState == .active &&
+                    scene.activationState == .foregroundActive &&
+                    window.isKeyWindow && !window.isHidden && editor.textView.window === window
+            }
+            workspace.open(urls[0])
+            XCTAssertTrue(try XCTUnwrap(workspace.note).isLoaded)
+            XCTAssertEqual(editor.text, texts[0])
+            window.layoutIfNeeded()
+            editor.textView.layoutManager.ensureLayout(for: editor.textView.textContainer)
+            XCTAssertGreaterThan(editor.maxScrollTop, 1_000)
+            let requested = EditorController.Place(top: 640,
+                selection: NSRange(location: 64, length: 0), caretWasPlaced: true)
+            editor.restore(requested)
+            try await until("The remembered original note must have its actual selection and viewport") {
+                editor.selection == requested.selection && abs(editor.scrollTop - requested.top) <= 0.5
+            }
+            let remembered = editor.place
+            XCTAssertEqual(remembered.selection, requested.selection)
+            XCTAssertEqual(remembered.top, requested.top, accuracy: 0.5)
+
+            workspace.open(urls[1])
+            XCTAssertEqual(workspace.currentURL, urls[1])
+            XCTAssertEqual(editor.text, texts[1])
+            XCTAssertEqual(editor.selection, NSRange(location: 0, length: 0))
+            // Real UIKit detachment chooses Workspace's original deferred branch.
+            // Keep this same original host alive for the subsequent native remount.
+            window.rootViewController = UIViewController()
+            window.layoutIfNeeded()
+            guard !editor.isInWindow, editor.textView.window == nil else {
+                XCTFail("The original editor must actually leave its window before Back")
+                throw WorkspaceRestorationFailure.editorDidNotDetach
+            }
+
+            workspace.goBack()
+            let queuedDocument = try XCTUnwrap(workspace.note)
+            let queuedLoad = editor.loadCount
+            XCTAssertEqual(workspace.currentURL, urls[0])
+            XCTAssertEqual(editor.text, texts[0])
+            XCTAssertTrue(queuedDocument.isLoaded)
+            XCTAssertFalse(queuedDocument.isClosed)
+            XCTAssertEqual(editor.selection, NSRange(location: 0, length: 0))
+            XCTAssertNil(editor.pendingPlace, "The queued Workspace restore has not run yet")
+
+            // No await occurs between Back and these public lifetime-changing actions.
+            // Their pre-barrier assertions prove the change precedes the queued restore.
+            switch change {
+            case .current:
+                XCTAssertTrue(workspace.note === queuedDocument)
+                XCTAssertEqual(editor.loadCount, queuedLoad)
+            case .navigate:
+                workspace.open(urls[2])
+                XCTAssertEqual(workspace.currentURL, urls[2])
+                XCTAssertFalse(workspace.note === queuedDocument)
+                XCTAssertTrue(queuedDocument.isClosed)
+                XCTAssertEqual(editor.loadCount, queuedLoad + 1)
+            case .reload:
+                editor.load(text: texts[0], folder: urls[0].deletingLastPathComponent(),
+                            title: "Reloaded original")
+                XCTAssertTrue(workspace.note === queuedDocument)
+                XCTAssertFalse(queuedDocument.isClosed)
+                XCTAssertEqual(editor.loadCount, queuedLoad + 1)
+            case .close:
+                workspace.closeFile()
+                XCTAssertNil(workspace.currentURL)
+                XCTAssertNil(workspace.note)
+                XCTAssertTrue(queuedDocument.isClosed)
+                XCTAssertEqual(editor.loadCount, queuedLoad,
+                               "Closing the original note does not require another editor load")
+            }
+            XCTAssertEqual(editor.selection, NSRange(location: 0, length: 0))
+            XCTAssertNil(editor.pendingPlace)
+            XCTAssertFalse(editor.caretWasPlaced)
+            XCTAssertEqual(editor.scrollTop, 0, accuracy: 0.5,
+                           "The public transition reset the viewport before the queued block")
+
+            if change != .close {
+                window.rootViewController = host
+                window.layoutIfNeeded()
+            }
+            await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+                DispatchQueue.main.async { continuation.resume() }
+            }
+            window.layoutIfNeeded()
+            XCTAssertEqual(UIApplication.shared.applicationState, .active)
+            XCTAssertEqual(scene.activationState, .foregroundActive)
+            XCTAssertTrue(window.isKeyWindow && !window.isHidden)
+            if change == .current {
+                XCTAssertTrue(workspace.note === queuedDocument)
+                XCTAssertEqual(editor.loadCount, queuedLoad)
+                XCTAssertEqual(editor.selection, remembered.selection)
+                XCTAssertEqual(editor.scrollTop, remembered.top, accuracy: 0.5)
+                XCTAssertEqual(editor.caretWasPlaced, remembered.caretWasPlaced)
+            } else {
+                XCTAssertEqual(editor.selection, NSRange(location: 0, length: 0),
+                               "The retired Workspace block must not restore its previous selection")
+                XCTAssertNil(editor.pendingPlace,
+                             "A retired Workspace block must not create a new inset restoration")
+                XCTAssertFalse(editor.caretWasPlaced)
+                XCTAssertEqual(editor.scrollTop, 0, accuracy: 0.5)
+                if change == .close {
+                    XCTAssertNil(workspace.note)
+                    XCTAssertNil(workspace.currentURL)
+                    XCTAssertTrue(queuedDocument.isClosed)
+                    XCTAssertEqual(editor.loadCount, queuedLoad)
+                } else {
+                    XCTAssertTrue(editor.textView.window === window)
+                    XCTAssertTrue(editor.view.isDescendant(of: window))
+                    XCTAssertEqual(workspace.currentURL, change == .navigate ? urls[2] : urls[0])
+                }
+            }
+            XCTAssertEqual(editor.text, change == .navigate ? texts[2] : texts[0])
+            print("[workspace-restoration] change=\(change.rawValue) queuedLoad=\(queuedLoad) currentLoad=\(editor.loadCount) originalClosed=\(queuedDocument.isClosed) originalIsCurrent=\(workspace.note === queuedDocument) selection=\(editor.selection) top=\(editor.scrollTop) inWindow=\(editor.isInWindow)")
+            for (url, text) in zip(urls, texts) {
+                XCTAssertEqual(try Data(contentsOf: url), Data(text.utf8),
+                               "Navigation and restoration must not rewrite any source document")
+            }
+        } catch {
+            workspace.closeFile()
+            await NoteDocument.allWritten()
+            throw error
+        }
+        workspace.closeFile()
+        await NoteDocument.allWritten()
+    }
+
+    func testUIKitWorkspaceBackRestoresOnlyItsCurrentDocument() async throws {
+        try await checkWorkspaceRestoration(.current)
+    }
+
+    func testUIKitWorkspaceDeferredBackCannotRestoreAnotherDocument() async throws {
+        try await checkWorkspaceRestoration(.navigate)
+    }
+
+    func testUIKitWorkspaceDeferredBackCannotRestoreAnotherLoadOfTheSameDocument() async throws {
+        try await checkWorkspaceRestoration(.reload)
+    }
+
+    func testUIKitWorkspaceClosingBeforeDeferredBackRetiresRestorationWithoutAnotherLoad() async throws {
+        try await checkWorkspaceRestoration(.close)
+    }
+
     /// A delayed bar/inset adjustment must never reuse the place of a superseded load.
     func testUIKitNewLoadRetiresPendingScrollRestoration() async throws {
         let source = (1...140).map { "Original line \($0) שלום" }.joined(separator: "\n")
