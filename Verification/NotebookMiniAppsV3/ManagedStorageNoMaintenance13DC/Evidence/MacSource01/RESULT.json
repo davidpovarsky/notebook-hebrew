@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-13T18:35:22.777464+00:00",
+  "phase": "private-managed-helper-source-check",
+  "state": "FAILED_SOURCE_CONTROL_CHECKS",
+  "identity": {
+    "pid": 97839,
+    "ppid": 363,
+    "pgid": 97839,
+    "birth": [
+      1797186916,
+      545475
+    ]
+  },
+  "availableBytes": 7215545057,
+  "freeBytes": 16091377664,
+  "ownRAMGiB": 0.25,
+  "ownNewGiB": 0.05,
+  "nativeAppleTests": "NOT_RUN",
+  "actualXcodeProcesses": 0,
+  "globalHelperWrites": 0,
+  "sharedCacheWrites": 0,
+  "error": "AttributeError(\"'types.SimpleNamespace' object has no attribute 'run'\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_d81ddd315bef45babbd7f7b9f45c14b2/script.py\", line 23, in <module>\n    sys.path.insert(0,str(D));spec=importlib.util.spec_from_file_location('source_checks',D/'verify_source_control.py');v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v);sys.argv=[str(D/'verify_source_control.py'),str(EV/'synthetic-fixtures')];v.main()\n  File \"/Users/m1/builds/notebook-mounted14-13dc-yoav-v3-3ebed39c/managed-storage-no-maintenance13dc/verify_source_control.py\", line 59, in main\n    try:code=b.run_build(args)\n  File \"/Users/m1/builds/notebook-mounted14-13dc-yoav-v3-3ebed39c/managed-storage-no-maintenance13dc/mac_storage_no_maintenance.py\", line 494, in run_build\n    p=plan(args);argsv=list(args.command)\n  File \"/Users/m1/builds/notebook-mounted14-13dc-yoav-v3-3ebed39c/managed-storage-no-maintenance13dc/mac_storage_no_maintenance.py\", line 491, in plan\n    job,pkg=key_for(w,args.project,args.profile,args.dependency_file or [])\n  File \"/Users/m1/builds/notebook-mounted14-13dc-yoav-v3-3ebed39c/managed-storage-no-maintenance13dc/mac_storage_no_maintenance.py\", line 467, in key_for\n    tool=ok(['/usr/bin/xcodebuild','-version'],15)\n  File \"/Users/m1/builds/notebook-mounted14-13dc-yoav-v3-3ebed39c/managed-storage-no-maintenance13dc/mac_storage_no_maintenance.py\", line 37, in ok\n    r=cmd(args,timeout)\n  File \"/Users/m1/builds/notebook-mounted14-13dc-yoav-v3-3ebed39c/managed-storage-no-maintenance13dc/mac_storage_no_maintenance.py\", line 35, in cmd\n    return subprocess.run(list(map(str,args)),capture_output=True,text=True,timeout=timeout)\nAttributeError: 'types.SimpleNamespace' object has no attribute 'run'\n",
+  "finishedAt": "2026-12-13T18:35:38.052752+00:00"
+}
