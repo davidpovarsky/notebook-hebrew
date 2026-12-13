@@ -1,0 +1,9 @@
+# Archive04: original frozen57 Archive with a fresh namespace
+
+Source only. This packet succeeds reviewed e17b without changing c263, 6242, 6b57, the accepted kernel physical observer, frozen57/710, five dependency pins, original copy02 cache table, toolchain, archive/derived paths, or 3180/3000/180 seconds and 3 GiB RAM/5 GiB NEW.
+
+Only the attempt04 control/provider/evidence/result-bundle namespaces and latest failed-attempt linkage change. Original01/02 history predicates remain exact. Attempt03's FAILED result, independent return, aggregate and SOURCE-BEFORE are bound to actual95929. Its external provider hash is retained as custody rather than an invented Mac file. The same history function captures every current03 file and requires identical membership, identity and bytes afterward; this source does not claim a previously observed complete03 namespace. The control directory's required subset is empty because complete native membership was not recorded; it must still exist and every actual member is included in both bounded snapshots.
+
+The compact CFG wire encoding is unchanged and reconstructs the exact pinned pretty JSON. An expired actual03-shaped admission renders 96802 source bytes, 129339 bootstrap bytes and 129409 shell bytes, below the original131072 individual-argument guard. Final actual admission is checked again by that unchanged guard.
+
+Use bindDirectUnsignedArchiveAttempt04 with the five exact strings in INPUTS.json and a separately authorized fresh admission. Current admission and actual04 fields are unset. A genuine successful cache restoration, Niv return, Core22/SDK coordination and fresh original fit are still required for Root's later runtime decision. No old control stage, source transfer, cache repair, Archive, Mac or GCP operation was performed to prepare this source.
