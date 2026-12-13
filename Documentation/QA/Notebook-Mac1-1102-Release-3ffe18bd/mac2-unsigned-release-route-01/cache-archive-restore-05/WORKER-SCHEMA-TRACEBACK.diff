@@ -1,0 +1,372 @@
+--- a/archive_cache_copy.py
++++ b/archive_cache_copy.py
+@@ -349,185 +349,190 @@
+             assert sum(x["kind"]=="directory" for x in package_selected)==45 and sum(x.get("bytes",0) for x in package_selected)==21472824
+             package_selected_map={x["path"]:x for x in package_selected};assert len(package_selected_map)==155
+             package_repositories={"repositories/"+x for x in plan["repositoryNames"]}
+-            assert {x["path"][len(package_prefix):] for x in original["selectedDirectories"] if x.startswith(package_prefix)}==package_repositories
+-            for item in package_before:
+-                targeted=any(item["path"]==r or item["path"].startswith(r+"/") for r in package_repositories)
+-                if targeted:assert package_selected_map.get(item["path"])==item,"Existing selected package entry conflicts with exact archive"
+-            for item in package_selected:
+-                if item["path"] in package_before_map:
+-                    assert package_before_map[item["path"]]==item
+-                    current=ordinary(package_root/item["path"],"file" if item["kind"]=="file" else "directory")
+-                    if item["kind"]=="file":assert current.st_nlink==1
+-            package_missing=[x for x in package_selected if x["path"] not in package_before_map]
+-            package_repositories_missing="repositories" not in package_before_map
+-            package_expected_map=dict(package_before_map)
+-            if package_repositories_missing:package_expected_map["repositories"]={"path":"repositories","kind":"directory","mode":0o755}
+-            package_expected_map.update({x["path"]:x for x in package_missing})
+-            package_expected=sorted(package_expected_map.values(),key=lambda x:x["path"])
+-            product_rows=[x for x in historical_rows if x["kind"]=="file" and x["path"].startswith("checkouts/") and "/.git/" not in x["path"]]
+-            assert len(product_rows)==1077 and sum(x["bytes"] for x in product_rows)==20976482
+-            assert all(selected_map.get(x["path"])==x for x in product_rows),"Pinned checkout product/resource bytes differ from accepted historical source"
+-            raw_expected=selected+[{"path":"checkouts","kind":"directory","mode":0o755},{"path":"repositories","kind":"directory","mode":0o755}]
+-            raw_expected.sort(key=lambda x:x["path"]);expected=[dict(x) for x in raw_expected];alternates=[]
+-            assert len(expected)==plan["packet"]["newDestinationEntries"]==1590
+-            for pin in original["pins"]:
+-                rel="checkouts/"+pin["checkout"]+"/.git/objects/info/alternates"
+-                before=(pin["alternate"]+"\n").encode()
+-                after=(str(dest/"repositories"/pin["repository"]/"objects")+"\n").encode()
+-                row=next(x for x in expected if x["path"]==rel)
+-                assert row["kind"]=="file" and row["mode"]==0o444 and row["bytes"]==len(before) and row["sha256"]==hashlib.sha256(before).hexdigest()
+-                row.update(bytes=len(after),sha256=hashlib.sha256(after).hexdigest())
+-                alternates.append({"path":rel,"beforeSHA256":hashlib.sha256(before).hexdigest(),"afterSHA256":hashlib.sha256(after).hexdigest(),
+-                                   "originalMode":0o444,"newBytes":after.decode(),"target":str(dest/"repositories"/pin["repository"]/"objects")})
+-            source_forecast=sum(max(4096,((x.get("bytes",0)+4095)//4096)*4096) for x in expected)+4096
+-            package_forecast=package_before_allocated+sum(max(4096,((x.get("bytes",0)+4095)//4096)*4096) for x in package_missing)
+-            package_forecast+=4096*int(not package_root_existed)+4096*int(package_repositories_missing)
+-            forecast=source_forecast+package_forecast+packet_stat.st_blocks*512+plan["evidenceAllowanceBytes"]+131072+retained_before["after"]["allocatedBytes"]
+-            assert plan["newDiskForecastBytes"]==167772160 and forecast<=plan["newDiskForecastBytes"],"Both caches, packet, retained artifact and evidence exceed explicit160MiB"
+-            assert tree_manifest(package_root,work_deadline)==package_before and os.path.lexists(package_root)==package_root_existed
+-            assert not os.path.lexists(dest) and not os.path.lexists(plan["newManagedLeasePath"])
+-            write(ev/"COPY-INTENT.json",{"at":now(),"operationKind":plan["operationKind"],"packet":packet_before,"packetSHA256":plan["packet"]["sha256"],
+-                  "originalArchiveManifestSHA256":plan["packet"]["manifestSHA256"],"destination":str(dest),"selectedEntries":len(selected),
+-                  "forecastAllocatedBytes":forecast,"sourceIdentity":source_before,"productFileCount":len(product_rows),"productBytes":20976482,
+-                  "samePinnedCheckoutProducts":True,"historicalBaselineSHA256":baseline["cacheFiles"]["sha256"],
+-                  "oldByteBaselineRecreated":False,"freshAbsentDestination":True,"packageRoot":str(package_root),
+-                  "packageRootExisted":package_root_existed,"packageMissingRows":package_missing,"packageExistingRowsPreserved":len(package_before),
+-                  "packageForecastAllocatedBytes":package_forecast,"retainedArtifact":retained_before["path"],"retainedArtifactSHA256":retained_before["sha256"]})
+-            for intent_parent in (ev,ev.parent):
+-                intent_fd=os.open(intent_parent,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+-                try:os.fsync(intent_fd)
+-                finally:os.close(intent_fd)
+-            guard();assert not os.path.lexists(dest);dest.mkdir(mode=0o700);copy_started=True;result["cacheCopyStarted"]=True
+-            for rootname in ("checkouts","repositories"):(dest/rootname).mkdir(mode=0o700)
+-            inodes=set()
+-            for item in selected:
+-                guard();target=dest/item["path"];assert not os.path.lexists(target)
+-                ordinary(target.parent)
+-                if item["kind"]=="directory":
+-                    target.mkdir(mode=0o700);continue
+-                outfd=os.open(target,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+-                try:
+-                    h=hashlib.sha256();count=0
+-                    with tar.extractfile(by_name[oldprefix+item["path"]]) as incoming:
+-                        while True:
+-                            guard();chunk=incoming.read(1048576)
+-                            if not chunk:break
+-                            count+=len(chunk);assert count<=item["bytes"];h.update(chunk);view=memoryview(chunk)
+-                            while view:guard();n=os.write(outfd,view);assert n>0;view=view[n:]
+-                    assert count==item["bytes"] and h.hexdigest()==item["sha256"]
+-                    os.fchmod(outfd,item["mode"]);os.fsync(outfd);s=os.fstat(outfd);key=(s.st_dev,s.st_ino)
+-                    assert stat.S_ISREG(s.st_mode) and (s.st_uid,s.st_gid)==(501,20) and s.st_nlink==1
+-                    assert key not in inodes and key!=(packet_stat.st_dev,packet_stat.st_ino);inodes.add(key)
+-                finally:os.close(outfd)
+-            # Exact original full-import package payload; existing matching entries and other siblings are never overwritten.
+-            if not package_root_existed:
+-                assert not os.path.lexists(package_root);package_root.mkdir(mode=0o755);result["packageDirectoriesCreated"]+=1
+-            if package_repositories_missing:
+-                assert not os.path.lexists(package);package.mkdir(mode=0o755);result["packageDirectoriesCreated"]+=1
+-            result["packageRestoreStarted"]=bool(package_missing or not package_root_existed or package_repositories_missing)
+-            package_created_dirs=[]
+-            for item in package_missing:
+-                guard();target=package_root/item["path"];assert not os.path.lexists(target);ordinary(target.parent)
+-                if item["kind"]=="directory":
+-                    target.mkdir(mode=0o700);package_created_dirs.append(item);result["packageDirectoriesCreated"]+=1;continue
+-                outfd=os.open(target,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+-                try:
+-                    h=hashlib.sha256();count=0
+-                    with tar.extractfile(by_name[package_prefix+item["path"]]) as incoming:
+-                        while True:
+-                            guard();chunk=incoming.read(1048576)
+-                            if not chunk:break
+-                            count+=len(chunk);assert count<=item["bytes"];h.update(chunk);view=memoryview(chunk)
+-                            while view:guard();n=os.write(outfd,view);assert n>0;view=view[n:]
+-                    assert count==item["bytes"] and h.hexdigest()==item["sha256"]
+-                    os.fchmod(outfd,item["mode"]);os.fsync(outfd);current=os.fstat(outfd)
+-                    assert stat.S_ISREG(current.st_mode) and (current.st_uid,current.st_gid)==(501,20) and current.st_nlink==1
+-                    assert (current.st_dev,current.st_ino) not in inodes and (current.st_dev,current.st_ino)!=(packet_stat.st_dev,packet_stat.st_ino)
+-                    result["packageFilesCreated"]+=1
+-                finally:os.close(outfd)
+-            for item in sorted(package_created_dirs,key=lambda x:len(PurePosixPath(x["path"]).parts),reverse=True):
+-                guard();os.chmod(package_root/item["path"],item["mode"])
+-            # Original five owned absolute-alternate rewrites; no config/ref/index rewrite.
+-            for item in alternates:
+-                guard();p=dest/item["path"];s=ordinary(p,"file")
+-                assert digest(p,work_deadline)==item["beforeSHA256"]
+-                mode=stat.S_IMODE(s.st_mode)
+-                try:
+-                    os.chmod(p,mode|stat.S_IWUSR)
+-                    outfd=os.open(p,os.O_WRONLY|os.O_TRUNC|os.O_NOFOLLOW)
+-                    try:
+-                        b=item["newBytes"].encode();n=os.write(outfd,b);assert n==len(b);os.fsync(outfd)
+-                    finally:os.close(outfd)
+-                finally:os.chmod(p,mode)
+-                assert mode==item["originalMode"] and digest(p,work_deadline)==item["afterSHA256"] and p.lstat().st_ino==s.st_ino
+-            for item in sorted(expected,key=lambda x:len(PurePosixPath(x["path"]).parts),reverse=True):
+-                if item["kind"]=="directory":guard();os.chmod(dest/item["path"],item["mode"])
+-            os.chmod(dest,0o755)
+-        cache["sources"]=str(dest)
+-        pins_after=verify_pins("pins-after",work_deadline);clean_all(dest/"checkouts","all-clean-after")
+-        for pin in original["pins"]:
+-            bare=dest/"repositories"/pin["repository"];ordinary(bare)
+-            assert not os.path.lexists(bare/"objects/info/alternates"),"Foreign bare-object alternate"
+-            probe("commit-"+pin["checkout"],["/usr/bin/git","--git-dir",str(bare),"cat-file","-e",pin["revision"]+"^{commit}"],5)
+-            probe("connectivity-"+pin["checkout"],["/usr/bin/git","--git-dir",str(bare),"fsck","--no-reflogs","--connectivity-only"],5)
+-            package_bare=package/pin["repository"];ordinary(package_bare)
+-            assert not os.path.lexists(package_bare/"objects/info/alternates"),"Package repository borrows external objects"
+-            probe("package-commit-"+pin["checkout"],["/usr/bin/git","--git-dir",str(package_bare),"cat-file","-e",pin["revision"]+"^{commit}"],5)
+-            probe("package-connectivity-"+pin["checkout"],["/usr/bin/git","--git-dir",str(package_bare),"fsck","--no-reflogs","--connectivity-only"],5)
+-        after=tree_manifest(dest,work_deadline);assert after==expected,"Archive materialization differs beyond original five alternates"
+-        check_owners(dest,after)
+-        final_inodes=set()
+-        for item in after:
+-            if item["kind"]=="file":
+-                guard();s=(dest/item["path"]).lstat();key=(s.st_dev,s.st_ino)
+-                assert s.st_nlink==1 and key in inodes and key not in final_inodes;final_inodes.add(key)
+-        assert len(final_inodes)==1313
+-        hash_packet_handle(packet_handle)
+-        assert packet_state(os.fstat(packet_handle.fileno()))==packet_before==packet_state(ordinary(packet,"file"))
+-    package_after=tree_manifest(package_root,work_deadline)
+-    assert package_after==package_expected,"Package tree differs beyond exact missing archive entries"
+-    assert all(next(x for x in package_after if x["path"]==old["path"])==old for old in package_before)
+-    check_owners(package_root,package_after)
+-    package_inodes=set()
+-    for item in package_selected:
+-        if item["kind"]=="file":
+-            guard();current=ordinary(package_root/item["path"],"file");key=(current.st_dev,current.st_ino)
+-            assert current.st_nlink==1 and key not in package_inodes and key not in final_inodes and key!=(packet_stat.st_dev,packet_stat.st_ino)
+-            package_inodes.add(key)
+-    assert len(package_inodes)==110
+-    write(ev/"PACKAGE-AFTER.json",{"at":now(),"root":str(package_root),"rows":package_after,"existingRowsPreserved":True,
+-          "exactArchivedPackageRows":155,"fivePinnedRepositoriesConnected":True})
+-    assert source_identity("source-after")==source_before
+-    assert digest(Path(toolchain["path"]),work_deadline)==toolchain["sha256"]
+-    assert digest(Path(plan["donorManagedLease"]["path"]),work_deadline)==plan["donorManagedLease"]["sha256"]
+-    assert not os.path.lexists(plan["newManagedLeasePath"])
+-    for binding in [plan[k] for k in ("sourceStageResult","sourceStageFull","archiveProfileRead","archiveProfileFull","archiveManagedPlan","priorCopyResult","priorCopyFull")]+[baseline[k] for k in ("copyResult","copyPhysical","cacheFiles","absentResult","absentPhysical","absentDirect")]+[plan["failedCopy03"][k] for k in ("result","physical")]+[prior_restore[k] for k in ("result","physical","soleUntrackedStatus")]:
+-        assert digest(Path(binding["path"]),work_deadline)==binding["sha256"],"Prior source/copy/absence receipt changed"
+-    result["priorCopyEvidenceUnchanged"]=True
+-    retained_after=verify_retained_source_artifact("AFTER")
+-    assert all(retained_after["after"][k]==retained_before["after"][k] for k in ("device","inode","bytes","mode","uid","gid","nlink","mtimeNS","birthTimeSeconds"))
+-    result.update(sourceArtifactFinalQualified=True,retainedSourceArtifact=retained_after,existingPackageEntriesPreserved=True)
+-    manifest={"schema":"NotebookVerifiedRetainedArchiveCache.v1","source":str(packet),"sourcePacketSHA256":plan["packet"]["sha256"],
+-              "sourceArchiveManifestSHA256":plan["packet"]["manifestSHA256"],"sourceBefore":raw_expected,
+-              "destination":str(dest),"destinationAfter":after,"alternateRebindings":[{k:v for k,v in x.items() if k!="newBytes"} for x in alternates],
+-              "historicalBaselineSHA256":baseline["cacheFiles"]["sha256"],"oldByteBaselineRecreated":False,
+-              "samePinnedCheckoutProductFiles":1077,"samePinnedCheckoutProductBytes":20976482,"gitMetadataOrigin":"Exact retained archive with only original five alternate path rebindings",
+-              "packageRoot":str(package_root),"packageBefore":package_before,"packageAfter":package_after,"archivedPackageRows":package_selected,
+-              "existingPackageRowsPreserved":True,"packageMissingRowsRestored":package_missing,"full15RootPacketQualified":True}
+-    mp=ev/"CACHE-FILES.json";mh=write(mp,manifest)
+-    allocated_now=allocated(dest)+allocated(package_root)+allocated(ev)+allocated(plan_path.parent)+packet.stat().st_blocks*512+Path(retained_after["path"]).stat().st_blocks*512
+-    assert allocated_now<=plan["newDiskForecastBytes"],"Both caches, packet, retained artifact and metadata exceed explicit160MiB"
+-    guard()
+-    result.update(outcome="PASS",manifestPath=str(mp),manifestSHA256=mh,sourceUnchanged=True,sourcePacketUnchanged=True,packageCacheUnchanged=not result["packageRestoreStarted"],
+-                  packageCacheQualified=True,packageRoot=str(package_root),packageEntryCount=len(package_after),packageArchivedEntries=155,packageConnectivityVerified=True,
+-                  independentFileInodes=True,alternateTargetsOwned=True,pinsAfter=pins_after,connectivityVerified=True,
+-                  allocatedBytes=allocated_now,forecastAllocatedBytes=forecast,entryCount=len(after),samePinnedCheckoutProductFiles=1077,
+-                  samePinnedCheckoutProductBytes=20976482,sourceArchiveManifestSHA256=plan["packet"]["manifestSHA256"],
+-                  packetBefore=packet_before,packetAfter=packet_before,
+-                  sourceUnchangedScope="Frozen710 tracked inputs, Git HEAD/pins, archive packet and prior preserved artifact verified in place",copyOperation="NEW artifact: exact missing source/package archive entries and original five source alternate rebindings")
+-
+-except BaseException as exc:
+-    result.update(error=type(exc).__name__+": "+str(exc),partialDestinationPreserved=copy_started)
++            assert {x[len(package_prefix):] for x in original["selectedDirectories"] if x.startswith(package_prefix)}==package_repositories
++            for item in package_before:
++                targeted=any(item["path"]==r or item["path"].startswith(r+"/") for r in package_repositories)
++                if targeted:assert package_selected_map.get(item["path"])==item,"Existing selected package entry conflicts with exact archive"
++            for item in package_selected:
++                if item["path"] in package_before_map:
++                    assert package_before_map[item["path"]]==item
++                    current=ordinary(package_root/item["path"],"file" if item["kind"]=="file" else "directory")
++                    if item["kind"]=="file":assert current.st_nlink==1
++            package_missing=[x for x in package_selected if x["path"] not in package_before_map]
++            package_repositories_missing="repositories" not in package_before_map
++            package_expected_map=dict(package_before_map)
++            if package_repositories_missing:package_expected_map["repositories"]={"path":"repositories","kind":"directory","mode":0o755}
++            package_expected_map.update({x["path"]:x for x in package_missing})
++            package_expected=sorted(package_expected_map.values(),key=lambda x:x["path"])
++            product_rows=[x for x in historical_rows if x["kind"]=="file" and x["path"].startswith("checkouts/") and "/.git/" not in x["path"]]
++            assert len(product_rows)==1077 and sum(x["bytes"] for x in product_rows)==20976482
++            assert all(selected_map.get(x["path"])==x for x in product_rows),"Pinned checkout product/resource bytes differ from accepted historical source"
++            raw_expected=selected+[{"path":"checkouts","kind":"directory","mode":0o755},{"path":"repositories","kind":"directory","mode":0o755}]
++            raw_expected.sort(key=lambda x:x["path"]);expected=[dict(x) for x in raw_expected];alternates=[]
++            assert len(expected)==plan["packet"]["newDestinationEntries"]==1590
++            for pin in original["pins"]:
++                rel="checkouts/"+pin["checkout"]+"/.git/objects/info/alternates"
++                before=(pin["alternate"]+"\n").encode()
++                after=(str(dest/"repositories"/pin["repository"]/"objects")+"\n").encode()
++                row=next(x for x in expected if x["path"]==rel)
++                assert row["kind"]=="file" and row["mode"]==0o444 and row["bytes"]==len(before) and row["sha256"]==hashlib.sha256(before).hexdigest()
++                row.update(bytes=len(after),sha256=hashlib.sha256(after).hexdigest())
++                alternates.append({"path":rel,"beforeSHA256":hashlib.sha256(before).hexdigest(),"afterSHA256":hashlib.sha256(after).hexdigest(),
++                                   "originalMode":0o444,"newBytes":after.decode(),"target":str(dest/"repositories"/pin["repository"]/"objects")})
++            source_forecast=sum(max(4096,((x.get("bytes",0)+4095)//4096)*4096) for x in expected)+4096
++            package_forecast=package_before_allocated+sum(max(4096,((x.get("bytes",0)+4095)//4096)*4096) for x in package_missing)
++            package_forecast+=4096*int(not package_root_existed)+4096*int(package_repositories_missing)
++            forecast=source_forecast+package_forecast+packet_stat.st_blocks*512+plan["evidenceAllowanceBytes"]+131072+retained_before["after"]["allocatedBytes"]
++            assert plan["newDiskForecastBytes"]==167772160 and forecast<=plan["newDiskForecastBytes"],"Both caches, packet, retained artifact and evidence exceed explicit160MiB"
++            assert tree_manifest(package_root,work_deadline)==package_before and os.path.lexists(package_root)==package_root_existed
++            assert not os.path.lexists(dest) and not os.path.lexists(plan["newManagedLeasePath"])
++            write(ev/"COPY-INTENT.json",{"at":now(),"operationKind":plan["operationKind"],"packet":packet_before,"packetSHA256":plan["packet"]["sha256"],
++                  "originalArchiveManifestSHA256":plan["packet"]["manifestSHA256"],"destination":str(dest),"selectedEntries":len(selected),
++                  "forecastAllocatedBytes":forecast,"sourceIdentity":source_before,"productFileCount":len(product_rows),"productBytes":20976482,
++                  "samePinnedCheckoutProducts":True,"historicalBaselineSHA256":baseline["cacheFiles"]["sha256"],
++                  "oldByteBaselineRecreated":False,"freshAbsentDestination":True,"packageRoot":str(package_root),
++                  "packageRootExisted":package_root_existed,"packageMissingRows":package_missing,"packageExistingRowsPreserved":len(package_before),
++                  "packageForecastAllocatedBytes":package_forecast,"retainedArtifact":retained_before["path"],"retainedArtifactSHA256":retained_before["sha256"]})
++            for intent_parent in (ev,ev.parent):
++                intent_fd=os.open(intent_parent,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
++                try:os.fsync(intent_fd)
++                finally:os.close(intent_fd)
++            guard();assert not os.path.lexists(dest);dest.mkdir(mode=0o700);copy_started=True;result["cacheCopyStarted"]=True
++            for rootname in ("checkouts","repositories"):(dest/rootname).mkdir(mode=0o700)
++            inodes=set()
++            for item in selected:
++                guard();target=dest/item["path"];assert not os.path.lexists(target)
++                ordinary(target.parent)
++                if item["kind"]=="directory":
++                    target.mkdir(mode=0o700);continue
++                outfd=os.open(target,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
++                try:
++                    h=hashlib.sha256();count=0
++                    with tar.extractfile(by_name[oldprefix+item["path"]]) as incoming:
++                        while True:
++                            guard();chunk=incoming.read(1048576)
++                            if not chunk:break
++                            count+=len(chunk);assert count<=item["bytes"];h.update(chunk);view=memoryview(chunk)
++                            while view:guard();n=os.write(outfd,view);assert n>0;view=view[n:]
++                    assert count==item["bytes"] and h.hexdigest()==item["sha256"]
++                    os.fchmod(outfd,item["mode"]);os.fsync(outfd);s=os.fstat(outfd);key=(s.st_dev,s.st_ino)
++                    assert stat.S_ISREG(s.st_mode) and (s.st_uid,s.st_gid)==(501,20) and s.st_nlink==1
++                    assert key not in inodes and key!=(packet_stat.st_dev,packet_stat.st_ino);inodes.add(key)
++                finally:os.close(outfd)
++            # Exact original full-import package payload; existing matching entries and other siblings are never overwritten.
++            if not package_root_existed:
++                assert not os.path.lexists(package_root);package_root.mkdir(mode=0o755);result["packageDirectoriesCreated"]+=1
++            if package_repositories_missing:
++                assert not os.path.lexists(package);package.mkdir(mode=0o755);result["packageDirectoriesCreated"]+=1
++            result["packageRestoreStarted"]=bool(package_missing or not package_root_existed or package_repositories_missing)
++            package_created_dirs=[]
++            for item in package_missing:
++                guard();target=package_root/item["path"];assert not os.path.lexists(target);ordinary(target.parent)
++                if item["kind"]=="directory":
++                    target.mkdir(mode=0o700);package_created_dirs.append(item);result["packageDirectoriesCreated"]+=1;continue
++                outfd=os.open(target,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
++                try:
++                    h=hashlib.sha256();count=0
++                    with tar.extractfile(by_name[package_prefix+item["path"]]) as incoming:
++                        while True:
++                            guard();chunk=incoming.read(1048576)
++                            if not chunk:break
++                            count+=len(chunk);assert count<=item["bytes"];h.update(chunk);view=memoryview(chunk)
++                            while view:guard();n=os.write(outfd,view);assert n>0;view=view[n:]
++                    assert count==item["bytes"] and h.hexdigest()==item["sha256"]
++                    os.fchmod(outfd,item["mode"]);os.fsync(outfd);current=os.fstat(outfd)
++                    assert stat.S_ISREG(current.st_mode) and (current.st_uid,current.st_gid)==(501,20) and current.st_nlink==1
++                    assert (current.st_dev,current.st_ino) not in inodes and (current.st_dev,current.st_ino)!=(packet_stat.st_dev,packet_stat.st_ino)
++                    result["packageFilesCreated"]+=1
++                finally:os.close(outfd)
++            for item in sorted(package_created_dirs,key=lambda x:len(PurePosixPath(x["path"]).parts),reverse=True):
++                guard();os.chmod(package_root/item["path"],item["mode"])
++            # Original five owned absolute-alternate rewrites; no config/ref/index rewrite.
++            for item in alternates:
++                guard();p=dest/item["path"];s=ordinary(p,"file")
++                assert digest(p,work_deadline)==item["beforeSHA256"]
++                mode=stat.S_IMODE(s.st_mode)
++                try:
++                    os.chmod(p,mode|stat.S_IWUSR)
++                    outfd=os.open(p,os.O_WRONLY|os.O_TRUNC|os.O_NOFOLLOW)
++                    try:
++                        b=item["newBytes"].encode();n=os.write(outfd,b);assert n==len(b);os.fsync(outfd)
++                    finally:os.close(outfd)
++                finally:os.chmod(p,mode)
++                assert mode==item["originalMode"] and digest(p,work_deadline)==item["afterSHA256"] and p.lstat().st_ino==s.st_ino
++            for item in sorted(expected,key=lambda x:len(PurePosixPath(x["path"]).parts),reverse=True):
++                if item["kind"]=="directory":guard();os.chmod(dest/item["path"],item["mode"])
++            os.chmod(dest,0o755)
++        cache["sources"]=str(dest)
++        pins_after=verify_pins("pins-after",work_deadline);clean_all(dest/"checkouts","all-clean-after")
++        for pin in original["pins"]:
++            bare=dest/"repositories"/pin["repository"];ordinary(bare)
++            assert not os.path.lexists(bare/"objects/info/alternates"),"Foreign bare-object alternate"
++            probe("commit-"+pin["checkout"],["/usr/bin/git","--git-dir",str(bare),"cat-file","-e",pin["revision"]+"^{commit}"],5)
++            probe("connectivity-"+pin["checkout"],["/usr/bin/git","--git-dir",str(bare),"fsck","--no-reflogs","--connectivity-only"],5)
++            package_bare=package/pin["repository"];ordinary(package_bare)
++            assert not os.path.lexists(package_bare/"objects/info/alternates"),"Package repository borrows external objects"
++            probe("package-commit-"+pin["checkout"],["/usr/bin/git","--git-dir",str(package_bare),"cat-file","-e",pin["revision"]+"^{commit}"],5)
++            probe("package-connectivity-"+pin["checkout"],["/usr/bin/git","--git-dir",str(package_bare),"fsck","--no-reflogs","--connectivity-only"],5)
++        after=tree_manifest(dest,work_deadline);assert after==expected,"Archive materialization differs beyond original five alternates"
++        check_owners(dest,after)
++        final_inodes=set()
++        for item in after:
++            if item["kind"]=="file":
++                guard();s=(dest/item["path"]).lstat();key=(s.st_dev,s.st_ino)
++                assert s.st_nlink==1 and key in inodes and key not in final_inodes;final_inodes.add(key)
++        assert len(final_inodes)==1313
++        hash_packet_handle(packet_handle)
++        assert packet_state(os.fstat(packet_handle.fileno()))==packet_before==packet_state(ordinary(packet,"file"))
++    package_after=tree_manifest(package_root,work_deadline)
++    assert package_after==package_expected,"Package tree differs beyond exact missing archive entries"
++    assert all(next(x for x in package_after if x["path"]==old["path"])==old for old in package_before)
++    check_owners(package_root,package_after)
++    package_inodes=set()
++    for item in package_selected:
++        if item["kind"]=="file":
++            guard();current=ordinary(package_root/item["path"],"file");key=(current.st_dev,current.st_ino)
++            assert current.st_nlink==1 and key not in package_inodes and key not in final_inodes and key!=(packet_stat.st_dev,packet_stat.st_ino)
++            package_inodes.add(key)
++    assert len(package_inodes)==110
++    write(ev/"PACKAGE-AFTER.json",{"at":now(),"root":str(package_root),"rows":package_after,"existingRowsPreserved":True,
++          "exactArchivedPackageRows":155,"fivePinnedRepositoriesConnected":True})
++    assert source_identity("source-after")==source_before
++    assert digest(Path(toolchain["path"]),work_deadline)==toolchain["sha256"]
++    assert digest(Path(plan["donorManagedLease"]["path"]),work_deadline)==plan["donorManagedLease"]["sha256"]
++    assert not os.path.lexists(plan["newManagedLeasePath"])
++    for binding in [plan[k] for k in ("sourceStageResult","sourceStageFull","archiveProfileRead","archiveProfileFull","archiveManagedPlan","priorCopyResult","priorCopyFull")]+[baseline[k] for k in ("copyResult","copyPhysical","cacheFiles","absentResult","absentPhysical","absentDirect")]+[plan["failedCopy03"][k] for k in ("result","physical")]+[prior_restore[k] for k in ("result","physical","soleUntrackedStatus")]:
++        assert digest(Path(binding["path"]),work_deadline)==binding["sha256"],"Prior source/copy/absence receipt changed"
++    result["priorCopyEvidenceUnchanged"]=True
++    retained_after=verify_retained_source_artifact("AFTER")
++    assert all(retained_after["after"][k]==retained_before["after"][k] for k in ("device","inode","bytes","mode","uid","gid","nlink","mtimeNS","birthTimeSeconds"))
++    result.update(sourceArtifactFinalQualified=True,retainedSourceArtifact=retained_after,existingPackageEntriesPreserved=True)
++    manifest={"schema":"NotebookVerifiedRetainedArchiveCache.v1","source":str(packet),"sourcePacketSHA256":plan["packet"]["sha256"],
++              "sourceArchiveManifestSHA256":plan["packet"]["manifestSHA256"],"sourceBefore":raw_expected,
++              "destination":str(dest),"destinationAfter":after,"alternateRebindings":[{k:v for k,v in x.items() if k!="newBytes"} for x in alternates],
++              "historicalBaselineSHA256":baseline["cacheFiles"]["sha256"],"oldByteBaselineRecreated":False,
++              "samePinnedCheckoutProductFiles":1077,"samePinnedCheckoutProductBytes":20976482,"gitMetadataOrigin":"Exact retained archive with only original five alternate path rebindings",
++              "packageRoot":str(package_root),"packageBefore":package_before,"packageAfter":package_after,"archivedPackageRows":package_selected,
++              "existingPackageRowsPreserved":True,"packageMissingRowsRestored":package_missing,"full15RootPacketQualified":True}
++    mp=ev/"CACHE-FILES.json";mh=write(mp,manifest)
++    allocated_now=allocated(dest)+allocated(package_root)+allocated(ev)+allocated(plan_path.parent)+packet.stat().st_blocks*512+Path(retained_after["path"]).stat().st_blocks*512
++    assert allocated_now<=plan["newDiskForecastBytes"],"Both caches, packet, retained artifact and metadata exceed explicit160MiB"
++    guard()
++    result.update(outcome="PASS",manifestPath=str(mp),manifestSHA256=mh,sourceUnchanged=True,sourcePacketUnchanged=True,packageCacheUnchanged=not result["packageRestoreStarted"],
++                  packageCacheQualified=True,packageRoot=str(package_root),packageEntryCount=len(package_after),packageArchivedEntries=155,packageConnectivityVerified=True,
++                  independentFileInodes=True,alternateTargetsOwned=True,pinsAfter=pins_after,connectivityVerified=True,
++                  allocatedBytes=allocated_now,forecastAllocatedBytes=forecast,entryCount=len(after),samePinnedCheckoutProductFiles=1077,
++                  samePinnedCheckoutProductBytes=20976482,sourceArchiveManifestSHA256=plan["packet"]["manifestSHA256"],
++                  packetBefore=packet_before,packetAfter=packet_before,
++                  sourceUnchangedScope="Frozen710 tracked inputs, Git HEAD/pins, archive packet and prior preserved artifact verified in place",copyOperation="NEW artifact: exact missing source/package archive entries and original five source alternate rebindings")
++
++except BaseException as exc:
++    frames=[];trace=exc.__traceback__
++    while trace is not None and len(frames)<8:
++        frames.append({"file":trace.tb_frame.f_code.co_filename[-256:],"line":trace.tb_lineno,"function":trace.tb_frame.f_code.co_name[:128]})
++        trace=trace.tb_next
++    result.update(error=type(exc).__name__+": "+str(exc),partialDestinationPreserved=copy_started,
++                  failureTraceback=frames,failureTracebackTruncated=trace is not None)
+ finally:
+     signal.setitimer(signal.ITIMER_REAL,0)
+     for f in reversed(locks):fcntl.flock(f,fcntl.LOCK_UN);f.close()

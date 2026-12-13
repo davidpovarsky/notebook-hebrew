@@ -1,0 +1,11 @@
+--- a/PHYSICAL.prepared.py
++++ b/PHYSICAL.prepared.py
+@@ -66,7 +66,7 @@
+ def remaining(cap=3):
+  r=end-time.time();assert r>0,"Closure deadline exhausted";return min(r,cap)
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+-ev=P/"ios-cache-archive-restore-04";rp=ev/"RESULT.json"
++ev=P/"ios-cache-archive-restore-05";rp=ev/"RESULT.json"
+ result=json.loads(rp.read_bytes());assert sha(rp)==REQUEST["resultSHA256"]
+ pids={result["controllerPID"],REQUEST["launcherPID"],REQUEST["childPID"]}
+ groups={result["controllerPGID"],REQUEST["launcherPGID"],REQUEST["childPGID"]}

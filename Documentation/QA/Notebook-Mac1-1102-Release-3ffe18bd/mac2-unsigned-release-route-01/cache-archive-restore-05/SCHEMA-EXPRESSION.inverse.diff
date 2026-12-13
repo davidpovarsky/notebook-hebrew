@@ -1,0 +1,11 @@
+--- b/archive_cache_copy.py
++++ a/archive_cache_copy.py
+@@ -349,7 +349,7 @@
+             assert sum(x["kind"]=="directory" for x in package_selected)==45 and sum(x.get("bytes",0) for x in package_selected)==21472824
+             package_selected_map={x["path"]:x for x in package_selected};assert len(package_selected_map)==155
+             package_repositories={"repositories/"+x for x in plan["repositoryNames"]}
+-            assert {x[len(package_prefix):] for x in original["selectedDirectories"] if x.startswith(package_prefix)}==package_repositories
++            assert {x["path"][len(package_prefix):] for x in original["selectedDirectories"] if x.startswith(package_prefix)}==package_repositories
+             for item in package_before:
+                 targeted=any(item["path"]==r or item["path"].startswith(r+"/") for r in package_repositories)
+                 if targeted:assert package_selected_map.get(item["path"])==item,"Existing selected package entry conflicts with exact archive"

@@ -1,0 +1,130 @@
+{
+  "manifestSHA256": "463987371b0749c93a961867243f0d6fc40ab94d27077a331828f18e002e1265",
+  "manifestBytes": 481813,
+  "selectedDirectoriesCount": 15,
+  "allSelectedDirectoriesAreStrings": true,
+  "packageStringCount": 5,
+  "packageStrings": [
+    "packages/7395facf8adaf75d2e6598e8/repositories/iTorahShortcutsKit-66b07a33",
+    "packages/7395facf8adaf75d2e6598e8/repositories/SwiftSoup-04d4e63a",
+    "packages/7395facf8adaf75d2e6598e8/repositories/elk-swift-c0e11bee",
+    "packages/7395facf8adaf75d2e6598e8/repositories/SwiftMath-843ed1ef",
+    "packages/7395facf8adaf75d2e6598e8/repositories/beautiful-mermaid-swift-b33dfee2"
+  ],
+  "priorPythonExpression": "{x[\"path\"][len(package_prefix):] for x in original[\"selectedDirectories\"] if x.startswith(package_prefix)}",
+  "sourceFailureMeaning": "For every matching value, x is a string; Python string indexing with the string key 'path' raises TypeError before this set assertion can compare.",
+  "correctedPythonExpression": "{x[len(package_prefix):] for x in original[\"selectedDirectories\"] if x.startswith(package_prefix)}",
+  "correctedSet": [
+    "repositories/SwiftMath-843ed1ef",
+    "repositories/SwiftSoup-04d4e63a",
+    "repositories/beautiful-mermaid-swift-b33dfee2",
+    "repositories/elk-swift-c0e11bee",
+    "repositories/iTorahShortcutsKit-66b07a33"
+  ],
+  "expectedSet": [
+    "repositories/SwiftMath-843ed1ef",
+    "repositories/SwiftSoup-04d4e63a",
+    "repositories/beautiful-mermaid-swift-b33dfee2",
+    "repositories/elk-swift-c0e11bee",
+    "repositories/iTorahShortcutsKit-66b07a33"
+  ],
+  "equal": true,
+  "verificationMethod": "Pure JavaScript actual JSON shape and substring/set comparison; Python/controller/host not invoked",
+  "sourceFilesShape": {
+    "sha256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+    "array": true,
+    "count": 710,
+    "everyEntryObject": true
+  },
+  "archiveEntriesArray": true,
+  "oldFailureNotReclassified": true,
+  "manifestLocator": {
+    "commit": "fae81f7f7a22e3ffdeb2509c756f5f39cb9fbb5f",
+    "path": "Documentation/QA/Stable-Release-1102-20261211-3ffe18bd/cache-source-restore-01/actual-restore/native/CACHE-TRANSFER-MANIFEST.json"
+  },
+  "actualBoundary": {
+    "sourceCommit": "126cc5a952c2842a29c5e415413d5f480a1cc000",
+    "jobID": "job_6592430da02d",
+    "reportedError": "TypeError: string indices must be integers",
+    "reportedProviderExitCode": 1,
+    "reportedProviderFinishedAtUTC": "2026-12-13T02:51:34.294334+00:00",
+    "lastCompletedProbe": "005-source-before-clean",
+    "probeExitCode": 0,
+    "probeStdoutBytes": 0,
+    "probeStderrBytes": 0,
+    "retainedArtifactBefore": {
+      "bytes": 1268,
+      "sha256": "f23d621e668fb2b52fe849948b13cfa8005a0ff4c7c2bf0a120898491e54ac9d",
+      "relocationAttempted": false
+    },
+    "packageBefore": {
+      "bytes": 210,
+      "sha256": "5da0a32f2c89c5e990de67bc3fc6dcd53cc87ebaec9670e9e5fd3c1aec069d3c",
+      "rootExisted": false,
+      "rows": [],
+      "allocatedBytes": 0,
+      "mutationPerformed": false
+    },
+    "publishedActualCommit": "e9130eb402226833fbcbbbd2ab83edb3d0d36486",
+    "publishedRawReceiptJoinPending": false,
+    "noOldTracebackClaim": true,
+    "noCacheWritesReported": true,
+    "immutableRawBindings": [
+      {
+        "commit": "e9130eb402226833fbcbbbd2ab83edb3d0d36486",
+        "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-04/actual-01/RESULT.mac-raw.json",
+        "bytes": 2403,
+        "sha256": "ae918766e63ca52ce92f0e153c9dfba6dbabcae0967035816a98a1450dbb062c"
+      },
+      {
+        "commit": "e9130eb402226833fbcbbbd2ab83edb3d0d36486",
+        "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-04/actual-01/PHYSICAL-CLOSURE.mac-raw.json",
+        "bytes": 9855,
+        "sha256": "b9277e71beaba6cccdac24545143215314ee3e91cd316d260b62c846b32d0ae4"
+      },
+      {
+        "commit": "e9130eb402226833fbcbbbd2ab83edb3d0d36486",
+        "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-04/actual-01/PHYSICAL-CLOSURE.json",
+        "bytes": 14277,
+        "sha256": "a3bbd08a991a3215d97072ec1372ef8d0acd72f8a66409e2cde3e3ca2f5aeb17"
+      },
+      {
+        "commit": "e9130eb402226833fbcbbbd2ab83edb3d0d36486",
+        "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-04/actual-01/PROVIDER-TERMINAL.raw.json",
+        "bytes": 1398,
+        "sha256": "3a58c4d32fc3cf4b17ab3d1577a9fcdbf57bf4e92de404c144540ef950311002"
+      },
+      {
+        "commit": "e9130eb402226833fbcbbbd2ab83edb3d0d36486",
+        "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-04/actual-01/RETAINED-SOURCE-ARTIFACT-BEFORE.mac-raw.json",
+        "bytes": 1268,
+        "sha256": "f23d621e668fb2b52fe849948b13cfa8005a0ff4c7c2bf0a120898491e54ac9d"
+      },
+      {
+        "commit": "e9130eb402226833fbcbbbd2ab83edb3d0d36486",
+        "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-04/actual-01/PACKAGE-BEFORE.mac-raw.json",
+        "bytes": 210,
+        "sha256": "5da0a32f2c89c5e990de67bc3fc6dcd53cc87ebaec9670e9e5fd3c1aec069d3c"
+      },
+      {
+        "commit": "e9130eb402226833fbcbbbd2ab83edb3d0d36486",
+        "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-04/actual-01/FRESH-ADMISSION.mac-raw.json",
+        "bytes": 1466,
+        "sha256": "654a864c6cd849f818346b67ba9a28d9fdcb82ea8801cebbfeab11918d6b2859"
+      }
+    ],
+    "custodySHA256": "4a334be85f33377852eed36ca2a0452e236c6778ee581ffea5ad3113713e45d6",
+    "actualReadbackChecks": {
+      "failedType": true,
+      "noCacheWrites": true,
+      "noArtifactMove": true,
+      "retainedArtifactVerified": true,
+      "packageBefore": true,
+      "originalFourLocks": true,
+      "physicalResultHash": true,
+      "naturalProvider": true
+    },
+    "exactFailureLineRecorded": false,
+    "causalEvidence": "Exact code's string-key access is deterministically invalid for the authenticated selectedDirectories strings. Existing package-before receipt proves the preceding source710/toolchain/package qualification boundary was reached. No old traceback is invented; new catch adds bounded code locations."
+  }
+}

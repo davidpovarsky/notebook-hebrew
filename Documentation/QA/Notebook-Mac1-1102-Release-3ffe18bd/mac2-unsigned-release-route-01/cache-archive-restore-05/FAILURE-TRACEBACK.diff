@@ -1,0 +1,16 @@
+--- a/archive_cache_copy.py
++++ b/archive_cache_copy.py
+@@ -527,7 +527,12 @@
+                   sourceUnchangedScope="Frozen710 tracked inputs, Git HEAD/pins, archive packet and prior preserved artifact verified in place",copyOperation="NEW artifact: exact missing source/package archive entries and original five source alternate rebindings")
+ 
+ except BaseException as exc:
+-    result.update(error=type(exc).__name__+": "+str(exc),partialDestinationPreserved=copy_started)
++    frames=[];trace=exc.__traceback__
++    while trace is not None and len(frames)<8:
++        frames.append({"file":trace.tb_frame.f_code.co_filename[-256:],"line":trace.tb_lineno,"function":trace.tb_frame.f_code.co_name[:128]})
++        trace=trace.tb_next
++    result.update(error=type(exc).__name__+": "+str(exc),partialDestinationPreserved=copy_started,
++                  failureTraceback=frames,failureTracebackTruncated=trace is not None)
+ finally:
+     signal.setitimer(signal.ITIMER_REAL,0)
+     for f in reversed(locks):fcntl.flock(f,fcntl.LOCK_UN);f.close()
