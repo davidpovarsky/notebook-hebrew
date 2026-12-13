@@ -1,0 +1,39 @@
+{
+  "argv": [
+    "sudo",
+    "-H",
+    "-n",
+    "-u",
+    "sentinelx",
+    "git",
+    "--no-optional-locks",
+    "-c",
+    "gc.auto=0",
+    "-c",
+    "core.preloadIndex=false",
+    "-c",
+    "pack.threads=1",
+    "-C",
+    "/mnt/development/projects/notebook-rich-import-layout-fidelity-20261213-3ffe18bd",
+    "diff",
+    "--cached",
+    "--binary",
+    "09441331ffd8646eeb5bfd529df4ff3856a00210",
+    "--",
+    "Packages/NotesSyncKit/Sources/NotesRichImport/NotesRichArchive.swift",
+    "Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTests.swift",
+    "Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTableTests.swift"
+  ],
+  "exit": 0,
+  "identity": {
+    "birthTicks": 4445645,
+    "pgid": 626411,
+    "pid": 626411
+  },
+  "name": "integrated-diff",
+  "natural": true,
+  "stderrBytes": 0,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutBytes": 14239,
+  "stdoutSHA256": "fc789f3d15bd32f499d73cfa5b0da7192d3836f891c05d61db3b479f8abc72b2"
+}

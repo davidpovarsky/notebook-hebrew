@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "sudo",
+    "-H",
+    "-n",
+    "-u",
+    "sentinelx",
+    "git",
+    "--no-optional-locks",
+    "-c",
+    "gc.auto=0",
+    "-c",
+    "core.preloadIndex=false",
+    "-c",
+    "pack.threads=1",
+    "-C",
+    "/mnt/development/projects/notebook-rich-import-layout-fidelity-20261213-3ffe18bd",
+    "ls-tree",
+    "-r",
+    "-l",
+    "-z",
+    "HEAD",
+    "--",
+    "Packages/NotesSyncKit"
+  ],
+  "exit": 0,
+  "identity": {
+    "birthTicks": 4445727,
+    "pgid": 626435,
+    "pid": 626435
+  },
+  "name": "integrated-package-tree",
+  "natural": true,
+  "stderrBytes": 0,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutBytes": 4365,
+  "stdoutSHA256": "7e6c11b38fee7ed56468eaf370fc676f3bde06edc2a23b75920e2b8987426883"
+}

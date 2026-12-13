@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "sudo",
+    "-H",
+    "-n",
+    "-u",
+    "sentinelx",
+    "git",
+    "--no-optional-locks",
+    "-c",
+    "gc.auto=0",
+    "-c",
+    "core.preloadIndex=false",
+    "-c",
+    "pack.threads=1",
+    "-C",
+    "/mnt/development/projects/notebook-rich-import-layout-fidelity-20261213-3ffe18bd",
+    "rev-parse",
+    "HEAD"
+  ],
+  "exit": 0,
+  "identity": {
+    "birthTicks": 4445711,
+    "pgid": 626427,
+    "pid": 626427
+  },
+  "name": "integrated-head",
+  "natural": true,
+  "stderrBytes": 0,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutBytes": 41,
+  "stdoutSHA256": "a814f2b3e3ab1e9e64768699544b346323706ecb7602fb46f28e51167ba20de2"
+}

@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "sudo",
+    "-H",
+    "-n",
+    "-u",
+    "sentinelx",
+    "git",
+    "--no-optional-locks",
+    "-c",
+    "gc.auto=0",
+    "-c",
+    "core.preloadIndex=false",
+    "-c",
+    "pack.threads=1",
+    "-C",
+    "/mnt/development/projects/notebook-rich-import-layout-fidelity-20261213-3ffe18bd",
+    "push",
+    "origin",
+    "HEAD:refs/heads/fix/notebook-rich-import-layout-fidelity-20261213-3ffe18bd"
+  ],
+  "exit": 0,
+  "identity": {
+    "birthTicks": 4445763,
+    "pgid": 626445,
+    "pid": 626445
+  },
+  "name": "push-pr-branch",
+  "natural": true,
+  "stderrBytes": 146,
+  "stderrSHA256": "9ca7dca4a293f11eff9fcb9fb7a323de42f581340f79af5426e3389dc5bacc7f",
+  "stdoutBytes": 0,
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

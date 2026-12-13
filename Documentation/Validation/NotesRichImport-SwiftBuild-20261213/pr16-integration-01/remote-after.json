@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "sudo",
+    "-H",
+    "-n",
+    "-u",
+    "sentinelx",
+    "git",
+    "--no-optional-locks",
+    "-c",
+    "gc.auto=0",
+    "-c",
+    "core.preloadIndex=false",
+    "-c",
+    "pack.threads=1",
+    "-C",
+    "/mnt/development/projects/notebook-rich-import-layout-fidelity-20261213-3ffe18bd",
+    "ls-remote",
+    "--heads",
+    "origin",
+    "refs/heads/fix/notebook-rich-import-layout-fidelity-20261213-3ffe18bd",
+    "refs/heads/release/notebook-sync-recovery-20261211-3ffe18bd"
+  ],
+  "exit": 0,
+  "identity": {
+    "birthTicks": 4445931,
+    "pgid": 626467,
+    "pid": 626467
+  },
+  "name": "remote-after",
+  "natural": true,
+  "stderrBytes": 0,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutBytes": 212,
+  "stdoutSHA256": "25ac3caafb71388fd80f531217c9ef5fa5576efcf19d60fc0cb8f9235c9c2d49"
+}

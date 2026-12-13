@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "sudo",
+    "-H",
+    "-n",
+    "-u",
+    "sentinelx",
+    "git",
+    "--no-optional-locks",
+    "-c",
+    "gc.auto=0",
+    "-c",
+    "core.preloadIndex=false",
+    "-c",
+    "pack.threads=1",
+    "-C",
+    "/mnt/development/projects/notebook-rich-import-layout-fidelity-20261213-3ffe18bd",
+    "merge",
+    "--no-ff",
+    "--no-commit",
+    "--no-edit",
+    "--no-autostash",
+    "09441331ffd8646eeb5bfd529df4ff3856a00210"
+  ],
+  "exit": 1,
+  "identity": {
+    "birthTicks": 4445477,
+    "pgid": 626396,
+    "pid": 626396
+  },
+  "name": "merge-base-into-pr",
+  "natural": true,
+  "stderrBytes": 0,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutBytes": 568,
+  "stdoutSHA256": "6c6f1aea4391c2d4086676aa095f160c39e25dab08befdd1e5462083021c1564"
+}
