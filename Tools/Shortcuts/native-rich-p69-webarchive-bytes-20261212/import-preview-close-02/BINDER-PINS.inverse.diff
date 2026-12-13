@@ -1,0 +1,15 @@
+--- b/DIRECT-DISPATCH.js
++++ a/DIRECT-DISPATCH.js
+@@ -9,9 +9,9 @@
+  return H.map(x=>x.toString(16).padStart(8,"0")).join("");
+ }
+ const fixed={
+-  "CLOSE.template.py": "f565cf91df7cacd104e323df46a63d367605eb43b4e8bbdd770d91fe02792ac0",
+-  "NATIVE-AX-ORIGINAL.py": "291745fe18050ab5b00b12f39c467448e09077e8c129246c08a8a8f86b970e89",
+-  "PLAN.close.json": "9ac0720eb57ed9699d0d9d6d3b5f5f3f0ae6eb3b05735a93e5fa6c9b3bf112ee"
++  "CLOSE.template.py": "83c5633a6a3a89cb0cdfef4fe74d5fe74c844d8efd32d546bd82ca1d17a1f68a",
++  "NATIVE-AX-ORIGINAL.py": "291745fe18050ab5b00b12f39c467448e09077e8c129246c08a8a8f86b970e89",
++  "PLAN.close.json": "1cab445e6cf11415bf6b69ac3e2fd1e53473fe4e40df57404df284b5b7a6d70f"
+ };
+ const byteLength=s=>{let n=0;for(const c of s){const p=c.codePointAt(0);n+=p<128?1:p<2048?2:p<65536?3:4;}return n;};
+ const sorted=v=>Array.isArray(v)?v.map(sorted):v&&typeof v==="object"?Object.fromEntries(Object.keys(v).sort().map(k=>[k,sorted(v[k])])):v;

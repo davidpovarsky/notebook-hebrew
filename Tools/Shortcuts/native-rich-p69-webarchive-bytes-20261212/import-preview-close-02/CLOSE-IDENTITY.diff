@@ -1,0 +1,11 @@
+--- a/CLOSE.template.py
++++ b/CLOSE.template.py
+@@ -149,7 +149,7 @@
+ 
+ try:
+  assert sys.platform=="darwin" and os.getuid()==os.geteuid()==0 and socket.gethostname()==PLAN["hostname"],"Host/caller mismatch"
+- assert PLAN["phase"]=="p69-owned-preview-close-01" and PLAN["target"]["pid"]==79088 and PLAN["target"]["number"]==6047
++ assert PLAN["phase"]=="p69-owned-preview-close-02" and PLAN["target"]["pid"]==79088 and PLAN["target"]["number"]==6084
+  assert AD["authorized"] is True and AD["limitedProfileRootAccepted"] is True and isinstance(AD["rootAuthority"],str) and AD["rootAuthority"]
+  assert AD["phase"]==PLAN["phase"] and AD["planCanonicalSHA256"]==hashlib.sha256(json.dumps(PLAN,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode("utf-8")).hexdigest()
+  assert AD["currentPeerCompatibility"] and AD["noOtherP2MacPhase"] is True
