@@ -1,0 +1,58 @@
+{
+  "status": "SOURCE_PARSE_ONLY",
+  "native": "NOT_RUN",
+  "typecheck": "NOT_RUN",
+  "sourceSHA256": "966563613a26c58f8dc0a8b6e197f7510bab2b2506f9fe7b2d7c8f11af78a0a6",
+  "manifestSHA256": "1eec6b2d0c6ddfd3e312cd78f64ca4a5b934069cc5b5a9897f03ccbf15ebf54f",
+  "commands": [
+    {
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-version"
+      ],
+      "exitCode": 0,
+      "stdout": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n",
+      "stderr": "",
+      "durationSeconds": 2.307
+    },
+    {
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-frontend",
+        "-parse",
+        "-target",
+        "arm64-apple-ios27.0",
+        "/mnt/development/projects/notebook-native-live-host-daniel-3ebed39c/source/Packages/NotebookUnifiedNativeHost/Sources/NotebookUnifiedNativeHost/NotebookNativeDocumentsView.swift"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "durationSeconds": 0.183
+    },
+    {
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-frontend",
+        "-parse",
+        "/mnt/development/projects/notebook-native-live-host-daniel-3ebed39c/source/Packages/NotebookUnifiedNativeHost/Package.swift"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "durationSeconds": 0.073
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/mnt/development/projects/notebook-native-live-host-daniel-3ebed39c/source",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "",
+      "durationSeconds": 0.35
+    }
+  ]
+}
