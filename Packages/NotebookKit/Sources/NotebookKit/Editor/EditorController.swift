@@ -1163,7 +1163,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         guard !isLoading else { return }
         let old = document
         document = MarkdownParser.parse(storage.mutableString, typing: typing, syntax: syntax)
-        let changed = document.lines.indices.filter { $0 >= old.lines.count || old.lines[$0].spans != document.lines[$0].spans }
+        let changed = document.lines.indices.filter { $0 >= old.lines.count || old.lines[$0].kind != document.lines[$0].kind || old.lines[$0].spans != document.lines[$0].spans }
         if !changed.isEmpty { restyle(lines: changed) }
     }
 

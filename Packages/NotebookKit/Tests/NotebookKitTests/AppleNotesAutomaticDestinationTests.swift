@@ -242,10 +242,16 @@ final class AppleNotesAutomaticDestinationTests: XCTestCase {
 
         let old = NotesSyncTrigger(purpose: "nextBatch", sessionID: progress.sessionID, leaseEpoch: progress.leaseEpoch,
                                    requestID: UUID().uuidString)
-        do {
-            _ = try await prepare(service, trigger: String(decoding: try JSONEncoder().encode(old), as: UTF8.self))
-            XCTFail("An older notification must not claim the manually resumed batch")
-        } catch NotesSyncBatchError.staleLease {}
+        // The engine fences stale leases. The Shortcut bridge turns a known
+        // obsolete notification into a no-op without granting a new claim.
+        let obsolete = try await prepare(service, trigger: String(decoding: try JSONEncoder().encode(old), as: UTF8.self)).1
+        XCTAssertEqual(obsolete.nextAction, "wait")
+        XCTAssertTrue(obsolete.selectedEntries.isEmpty)
+        XCTAssertEqual(obsolete.sessionID, progress.sessionID)
+        XCTAssertEqual(obsolete.leaseEpoch, trigger.leaseEpoch)
+        XCTAssertEqual(obsolete.checkpoint.cursor, 100)
+        let afterObsolete = try await service.refreshBatchProgress()
+        XCTAssertNil(try XCTUnwrap(afterObsolete).batchID)
         let second = try await prepare(service, trigger: route)
         let secondAck = try await commit(service, second)
         XCTAssertEqual(secondAck.checkpoint.cursor, 200)

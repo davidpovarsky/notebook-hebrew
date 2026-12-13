@@ -98,7 +98,10 @@ extension Workspace {
         guard !isLoose(note), note.lastPathComponent == LooseTodos.fileName, editorShowing(note) == nil else { return }
         chainTodoWrite { [weak self] in
             let removed = await Task.detached(priority: .userInitiated) { FileOperations.removeEmptyNote(note) }.value
-            if removed { self?.showChanges(in: [note.deletingLastPathComponent()], removing: [note]) }
+            if removed {
+                self?.todos.didRemoveEmptyNote(note)
+                self?.showChanges(in: [note.deletingLastPathComponent()], removing: [note])
+            }
         }
     }
 }

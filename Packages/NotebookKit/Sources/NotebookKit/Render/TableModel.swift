@@ -424,7 +424,19 @@ final class TableModel {
             // Hebrew word is at its right end.
             let points = layout.insertionPoints(forCharacterAt: character)
             let point = points.first { $0.index == place } ?? points.last { $0.index < place }
-            let x = line.minX + (point?.x ?? location.x)
+            // At a bidi boundary the primary position can belong to the preceding run.
+            // Use the leading edge of the following LTR glyph for downstream affinity.
+            var position = point?.x ?? location.x
+            if place > 0, place < length, layout.characterIndexForGlyph(at: glyph) == place {
+                var level: UInt8 = 0
+                layout.getGlyphs(in: NSRange(location: glyph, length: 1), glyphs: nil, properties: nil, characterIndexes: nil, bidiLevels: &level)
+                if level % 2 == 0,
+                   let other = layout.insertionPoints(forCharacterAt: character, alternate: true).first(where: { $0.index == place }),
+                   abs(other.x - location.x) < abs(position - location.x) {
+                    position = other.x
+                }
+            }
+            let x = line.minX + position
             let font = (text.attribute(.font, at: character, effectiveRange: nil) as? NSFont) ?? fallback
             return Self.caret(x: frame.minX + x, baseline: frame.minY + line.minY + location.y, font: font)
         }
@@ -690,12 +702,12 @@ enum CellText {
 extension NSLayoutManager {
     /// Where the caret can go on the line fragment with this character, as TextKit places it: in the order of the
     /// text, each with its distance from the fragment's left edge, between whole characters only.
-    func insertionPoints(forCharacterAt index: Int) -> [(index: Int, x: CGFloat)] {
-        let count = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: false, inDisplayOrder: false, positions: nil, characterIndexes: nil)
+    func insertionPoints(forCharacterAt index: Int, alternate: Bool = false) -> [(index: Int, x: CGFloat)] {
+        let count = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: alternate, inDisplayOrder: false, positions: nil, characterIndexes: nil)
         guard count > 0 else { return [] }
         var positions = [CGFloat](repeating: 0, count: count)
         var indexes = [Int](repeating: 0, count: count)
-        _ = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: false, inDisplayOrder: false, positions: &positions, characterIndexes: &indexes)
+        _ = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: alternate, inDisplayOrder: false, positions: &positions, characterIndexes: &indexes)
         return zip(indexes, positions).map { (index: $0, x: $1) }
     }
 

@@ -178,6 +178,19 @@ final class TodoList {
         onChange?()
     }
 
+    /// An index read begun before the delete can have restored the last item.
+    /// Retain pending additions queued after the write, including a new note at the same path.
+    func didRemoveEmptyNote(_ note: URL) {
+        var current = items.filter { !FileNode.samePath($0.url, note) }
+        for patch in patches where patch.added != nil && FileNode.samePath(patch.url, note) {
+            if let item = patch.added { current.append(item) }
+        }
+        if current != items {
+            items = current
+            onChange?()
+        }
+    }
+
     /// A change that couldn't be written: the note, read again, shows what is there.
     func unpatch(_ todo: TodoReference) {
         patches.removeAll { FileNode.samePath($0.url, todo.url) && $0.source == todo.source }
