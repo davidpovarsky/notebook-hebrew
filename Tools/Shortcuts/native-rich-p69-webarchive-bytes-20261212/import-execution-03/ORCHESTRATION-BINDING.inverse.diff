@@ -1,0 +1,39 @@
+--- a/OBSERVE-TO-IMAGE.js
++++ b/OBSERVE-TO-IMAGE.js
+@@ -18,23 +18,2 @@
+-function p69AcceptedPreviewAbsence(raw,facts,plan) {
+- const accepted=facts.previousPreviewAbsence;
+- if(!accepted||accepted.sourceCommit!=="e022d2f18217aa6b86bd7b44faac20dead186b7e"||typeof accepted.rootAcceptanceReference!=="string"||!accepted.rootAcceptanceReference.trim())throw Error("Actual Root-accepted6084 readback required");
+- if(typeof raw!=="string"||utf8Bytes(raw).length>65536||hash256(raw)!==accepted.providerSHA256||!/^[0-9a-f]{64}$/.test(accepted.executedSourceSHA256))throw Error("Exact accepted readback custody required");
+- const pv=JSON.parse(raw),job=pv.job;
+- if(pv.ok!==true||!job||job.id!==accepted.jobID||job.host!==plan.hostID||job.status!=="succeeded"||job.exit_code!==0||job.error!==null||job.output_truncated!==false||typeof job.output!=="string")throw Error("Readback provider did not return naturally");
+- const lines=job.output.trimEnd().split("\n"),records=[];
+- for(const line of lines){try{records.push(JSON.parse(line));}catch{}}
+- const matches=records.filter(x=>x&&x.phase==="OWNED_PREVIEW_READBACK_TERMINAL");
+- if(matches.length!==1||JSON.stringify(JSON.parse(lines[lines.length-1]))!==JSON.stringify(matches[0]))throw Error("Unique final readback terminal required");
+- const r=matches[0].result,a=r?.admission,s=r?.postWindowSamples;
+- if(r?.schema!=="NotebookP69OwnedPreviewReadbackResult.v1"||r.status!=="EXACT_WINDOW_ABSENT_CONFIRMED"||r.windowAbsentBothSamples!==true||r.executedSourceSHA256!==accepted.executedSourceSHA256)throw Error("Exact6084 absence is not qualified");
+- if(a?.phase!=="p69-owned-preview-close-readback-02"||a.planCanonicalSHA256!=="aaaf1eff9ce52ac1ab52af217facdbb4e805cf048093d3a82e0891aadcd2b2d8"||r.priorCloseAttempt?.jobID!=="job_e306b8fc16e3"||r.originalCloseOutcomeUnchanged!==true)throw Error("Readback source/close binding differs");
+- if(!Array.isArray(s)||s.length!==2||s.some(x=>x.windowNumber!==6084||x.count!==0||x.windowServerAvailable!==true||!Number.isFinite(x.querySeconds)||x.querySeconds<0||x.querySeconds>4)||!Number.isFinite(s[0].monotonic)||!Number.isFinite(s[1].monotonic)||s[1].monotonic-s[0].monotonic<.25)throw Error("Two complete original exact-window absence samples required");
+- if(r.observationBefore?.sha256!=="acb0830b8d276f038235b61900cb7a158aff6fb752b0b6eb8ea4b64551cdca73"||JSON.stringify(canonical(r.observationBefore))!==JSON.stringify(canonical(r.observationAfter)))throw Error("Original6084 observation custody changed");
+- for(const k of ["closeDispatchAttempts","newChildren","AXCalls","Open","Add","Run","NotesCalls","NotebookActions"])if(r[k]!==0)throw Error("Readback exceeded zero-action scope");
+- if(r.controllerFilesystemWrites!==false||r.signalsSent!==false||r.automaticRetry!==false||r.automaticSuccessor!==false)throw Error("Readback scope differs");
+- if(!Number.isFinite(Date.parse(job.finished_at))||!Number.isFinite(Date.parse(a.absoluteDeadlineUTC))||Date.parse(job.finished_at)>Date.parse(a.absoluteDeadlineUTC)||Date.parse(job.finished_at)>Date.now())throw Error("Readback completion/deadline unqualified");
+- return {sourceCommit:accepted.sourceCommit,jobID:job.id,providerSHA256:accepted.providerSHA256,executedSourceSHA256:accepted.executedSourceSHA256,rootAcceptanceReference:accepted.rootAcceptanceReference,status:r.status};
+-}
+-
+-async function observeP69UntilImage(files,admissionFacts,stageProviderRaw,previousPreviewReadbackProviderRaw=null) {
+- const stateKey="notebook-p69-import03-observe-01";
++async function observeP69UntilImage(files,admissionFacts,stageProviderRaw) {
++ const stateKey="notebook-p69-import02-instrumented-observe-03";
+@@ -42,1 +21,1 @@
+- if(hash256(files["PRELOADED-DISPATCH.js"])!=="7ad29a2a95bb8c523e7c25194e9e64898edfc0e320bb7d823abc8169177ad96b")throw Error("Reviewed preload binder required");
++ if(hash256(files["PRELOADED-DISPATCH.js"])!=="440a894912facc5407ff616313888825733fba2cb1333e28b7f29212fd473d96")throw Error("Reviewed preload binder required");
+@@ -44,1 +23,1 @@
+- if(plan.phase!=="p69-carrier-import-03"||plan.controlRoot!==plan.cohortRoot+"/carrier-import-control-03"||plan.evidenceRoot!==plan.cohortRoot+"/carrier-import-03")throw Error("Exclusive prepared03 namespace required");
++ if(plan.phase!=="p69-carrier-import-02"||plan.controlRoot!==plan.cohortRoot+"/carrier-import-control-02"||plan.evidenceRoot!==plan.cohortRoot+"/carrier-import-02")throw Error("Exclusive prepared02 namespace required");
+@@ -47,1 +26,0 @@
+- const priorAbsence=p69AcceptedPreviewAbsence(previousPreviewReadbackProviderRaw,admissionFacts,plan);
+@@ -58,1 +36,1 @@
+-  command:bound.command,byteCounts:bound.byteCounts,stageProviderRaw,priorAbsence,previousPreviewReadbackProviderRaw,
++  command:bound.command,byteCounts:bound.byteCounts,stageProviderRaw,

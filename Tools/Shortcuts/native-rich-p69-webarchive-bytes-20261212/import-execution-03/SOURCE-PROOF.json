@@ -1,0 +1,188 @@
+{
+  "schema": "NotebookP69FreshImport03SourceProof.v1",
+  "sourceOnly": true,
+  "priorRuntimeResultsUnchanged": true,
+  "baselines": {
+    "planCommit": "0ba54ebff68dda0ec3604549c2d120cd57769d9e",
+    "planSHA256": "1ac6b6b81be8257d44de1a7c734df2a230df4c3df4a30376ffc0c01cfe264c91",
+    "preloadBinderCommit": "d73528bdc028f74bf0797e68de402d97e0a252db",
+    "preloadBinderSHA256": "440a894912facc5407ff616313888825733fba2cb1333e28b7f29212fd473d96",
+    "mediaAdapterCommit": "6a10ca2787949b45734b898ca0a87bb95c48d33f",
+    "mediaAdapterSHA256": "7dcdd7e9bce9b4508da64e8f2c57cb5aaa7e46896354c1deaaf643a0db5e38eb",
+    "readbackSourceCommit": "e022d2f18217aa6b86bd7b44faac20dead186b7e"
+  },
+  "operationalFiles": [
+    {
+      "name": "PLAN.import.json",
+      "bytes": 20448,
+      "sha256": "c2801df878912a6a2ec6231facacf8dc3558921729f4db2e9988d4c0d8fb9bd4"
+    },
+    {
+      "name": "ADMISSION.import.example.json",
+      "bytes": 1507,
+      "sha256": "6a7e0656dc3537a5a73d1ab5bb17df891c5fb58ba7e239d4555bdd5506b1c841"
+    },
+    {
+      "name": "OBSERVE-PREPARED.expired.py",
+      "bytes": 122905,
+      "sha256": "e573bb4812121f95b6e798bcfdbad11b1a1b0d9400ef926c7f776cdb4503b2a6"
+    },
+    {
+      "name": "PRELOAD-PLAN.json",
+      "bytes": 3612,
+      "sha256": "b62bf59ea938f7d351b43fb158b77180ca19104ccfa4ea29c61d4f804098fc72"
+    },
+    {
+      "name": "PRELOADED-DISPATCH.js",
+      "bytes": 18765,
+      "sha256": "7ad29a2a95bb8c523e7c25194e9e64898edfc0e320bb7d823abc8169177ad96b"
+    },
+    {
+      "name": "OBSERVE-TO-IMAGE.js",
+      "bytes": 16280,
+      "sha256": "2d5c05229ca455cf76ad9938f0794c3eadd990e993a6f8cbce91ec2869eb30d4"
+    }
+  ],
+  "derivations": [
+    {
+      "file": "PLAN.import.json",
+      "forward": true,
+      "inverse": true,
+      "forwardBytes": 736,
+      "inverseBytes": 736
+    },
+    {
+      "file": "ADMISSION.import.example.json",
+      "forward": true,
+      "inverse": true,
+      "forwardBytes": 465,
+      "inverseBytes": 465
+    },
+    {
+      "file": "OBSERVE-PREPARED.expired.py",
+      "forward": true,
+      "inverse": true,
+      "forwardBytes": 39658,
+      "inverseBytes": 39658
+    },
+    {
+      "file": "PRELOAD-PLAN.json",
+      "forward": true,
+      "inverse": true,
+      "forwardBytes": 2096,
+      "inverseBytes": 2096
+    },
+    {
+      "file": "PRELOADED-DISPATCH.js",
+      "forward": true,
+      "inverse": true,
+      "forwardBytes": 1180,
+      "inverseBytes": 1180
+    },
+    {
+      "file": "OBSERVE-TO-IMAGE.js",
+      "forward": true,
+      "inverse": true,
+      "forwardBytes": 4787,
+      "inverseBytes": 4787
+    }
+  ],
+  "exactNativeBodies": {
+    "supervisorCommit": "54c01c45f6b91fdd0b5e212c866608239297444d",
+    "supervisorSHA256": "fc5f2945db57379b26e2298053fd40ba0589fccdb51b287a2e0b9a06f1c21e33",
+    "operatorSHA256": "036e188537854bfb9dd165324b3cc24f68916280bb5a3f2a9f885806b4726fd3",
+    "physicalSHA256": "da1dd57f222f40d7ca73b462f46caad6c6853a7a27143c51a5581e2473067ef1",
+    "AXSHA256": "291745fe18050ab5b00b12f39c467448e09077e8c129246c08a8a8f86b970e89",
+    "allBodiesUnchanged": true
+  },
+  "planLeafChanges": [
+    {
+      "path": "phase",
+      "before": "p69-carrier-import-02",
+      "after": "p69-carrier-import-03"
+    },
+    {
+      "path": "controlRoot",
+      "before": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-control-02",
+      "after": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-control-03"
+    },
+    {
+      "path": "evidenceRoot",
+      "before": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-02",
+      "after": "/Users/m1/builds/notebook-sync-quality-d2f85ca0/qa-rich-fixtures-283615b0-6031-4a7d-b555-bb2f9fc22b2c/carrier-import-03"
+    }
+  ],
+  "preparedPayload": {
+    "sourceBytes": 122905,
+    "sha256": "e573bb4812121f95b6e798bcfdbad11b1a1b0d9400ef926c7f776cdb4503b2a6",
+    "onlyChangedLines": [
+      "PLAN=json.loads(...)",
+      "AD=json.loads(...)"
+    ],
+    "expiredAtUTC": "2026-12-12T20:11:59.239+00:00",
+    "rootAllocationConfirmed": false,
+    "previousPreviewAbsence": null,
+    "unchangedPAYLOAD_MODE_REVIEWAndAllOtherLines": true
+  },
+  "sameShortMechanism": {
+    "readerSHA256": "961c32860533f93ac74bf78cd6f71655a8a536bad69225f9cd1b774f007ae624",
+    "readerUnchanged": true,
+    "preloadReadCount": 1,
+    "onlyFreshADLineMayDiffer": true,
+    "fullActualSourceLengthAndSHARequired": true,
+    "ACTUAL_SOURCEBound": true,
+    "timestampEventsUnchangedFromD735": true,
+    "noCompressionOrNewRunner": true
+  },
+  "clientBinding": {
+    "oneUseKey": "notebook-p69-import03-observe-01",
+    "oldKeysUntouched": true,
+    "mediaAdapterBlockByteExact": true,
+    "providerPollingAndImageByteHashPredicatesByteExact": true,
+    "readbackValidatedBeforeFreshAdmissionMint": true,
+    "rootAcceptedActualReadbackRequired": true,
+    "acceptedSourceCommit": "e022d2f18217aa6b86bd7b44faac20dead186b7e",
+    "readbackCanonicalPlanSHA256": "aaaf1eff9ce52ac1ab52af217facdbb4e805cf048093d3a82e0891aadcd2b2d8",
+    "requiredWindow": 6084,
+    "requiredSamples": 2,
+    "sampleGapSeconds": 0.25,
+    "oldCloseOutcomeUnchanged": true,
+    "automaticAdd": false
+  },
+  "staticVerification": {
+    "expiredActualShapeOnly": true,
+    "actualShapeCommit": "f9052a34aff2bd222abe6d35a7baddbe4aa0a796",
+    "actualADSHA256": "0c9b858ef7c9c38bf7a96acc3a55a2be26fd8ef062797150c9e64efceb7c51bf",
+    "actualADModifiedOnlyPhasePlanAndNullAbsence": true,
+    "boundNativeSHA256": "f63fb497935659968bcad22fe6408c83f5931797d3885fca3a42536e03df9db6",
+    "byteCounts": {
+      "sourceBytes": 123983,
+      "rootPythonCodeBytes": 128264,
+      "shellCommandBytes": 128342
+    },
+    "preparedSourceBytes": 122905,
+    "preparedToBoundOnlyADLine": true,
+    "falseADRefuses": true,
+    "missingAbsenceRefuses": true,
+    "actualFutureReadbackOrStageNotInvented": true,
+    "unexecuted": true
+  },
+  "originalLimits": {
+    "startBySeconds": 10,
+    "wholeSeconds": 60,
+    "operationSeconds": 40,
+    "closureReserveSeconds": 20,
+    "minimumBeforeAddSeconds": 18,
+    "ownRAMBytes": 268435456,
+    "ownNEWBytes": 33554432,
+    "maximumSourceBytes": 131072,
+    "maximumIndividualArgumentBytes": 131072
+  },
+  "limitations": [
+    "No actual e022 absence receipt, new03 stage receipt, GUI window or runtime authority is fabricated.",
+    "The old02 payload remains unchanged and cannot satisfy the new exact03 PLAN with AD-only replacement.",
+    "Static expired F905 admission shape measures a representation only; future real accepted metadata must satisfy the unchanged actual argument limits.",
+    "No claim that startup latency or the original10-second entry refusal is cured.",
+    "No host, upload, UI, media, Python or native execution occurred."
+  ]
+}
