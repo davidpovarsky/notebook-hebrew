@@ -1,0 +1,42 @@
+{
+  "schema": "NotebookP69ImportPreEntryStartByRefusal.v1",
+  "sourceCommit": "0ba54ebff68dda0ec3604549c2d120cd57769d9e",
+  "preloadCommit": "6d47ebf011e602eda3ef9fd0c35ccd6794309646",
+  "sourceSHA256": "1be23417abcac15d97ce7ccfc6b52345f24ae966ea3798fc6d2634b230639393",
+  "sourceBytes": 124179,
+  "bootstrapSHA256": "9a919ec13a754dd79520d0dacd3052d80b6a261c2204a21e4a8e8660dfaca824",
+  "bootstrapBytes": 11468,
+  "providerSHA256": "3b711e3f0980445b8036d07af98ebcce2e1235d705556f899428d4d7431ade65",
+  "sourceBoundEvent": {
+    "actualSourceSHA256": "1be23417abcac15d97ce7ccfc6b52345f24ae966ea3798fc6d2634b230639393",
+    "atUTC": "2026-12-13T01:02:30.911972+00:00",
+    "payloadFileChanged": false,
+    "phase": "P69_PRELOADED_SOURCE_BOUND",
+    "preloadSHA256": "8828447207fce267a2afa29237ff0b36120c09f26fa6a3e44664b41651fe1ef7",
+    "stageProviderSHA256": "d67ea6bdef69269bd1282ace4c525f05c7cbb416452b997887774cd34d2ab0a2"
+  },
+  "failureLine": 38,
+  "sourceLine": " assert datetime.datetime.now(datetime.timezone.utc)<=datetime.datetime.fromisoformat(ad[\"startByUTC\"])",
+  "priorNamespaceAbsenceLine": 37,
+  "nextIdentityModuleHashLine": 42,
+  "nextIdentityModuleImportLine": 43,
+  "nextControlledSetsidLine": 44,
+  "nextProviderEntryLine": 46,
+  "sourceInference": "The exact uncaught assertion precedes importing the process-identity helper, controlled setsid, provider ENTRY, metadata children, control/evidence creation and the import operator. Line37's Q/E absence predicate preceded it. No new preview, Open, Add or assigned UUID is established. This is a limited pre-entry source-flow qualification; no Mac physical FULL, protection postflight or global closure is claimed.",
+  "checks": {
+    "exactOnlyAdmissionChanged": true,
+    "actualSourceBound": true,
+    "stageBound": true,
+    "withinOwnerWindow": true,
+    "originalClock": true,
+    "sourceBoundAlreadyLate": true,
+    "exactSourceAssertion": true,
+    "beforeControlledIdentityAndGroup": true,
+    "naturalFailure": true,
+    "exactTraceback": true,
+    "noOperatorEvent": true,
+    "oneDispatch": true,
+    "noImageOrReview": true,
+    "argumentCaps": true
+  }
+}
