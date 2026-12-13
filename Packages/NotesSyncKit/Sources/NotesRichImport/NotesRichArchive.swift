@@ -243,6 +243,74 @@ public enum NotesRichArchive {
             return ["black":"000000", "white":"ffffff", "red":"ff0000", "blue":"0000ff", "yellow":"ffff00", "green":"008000", "transparent":"00000000"][s]
         }
 
+        private static func positiveLayoutLength(_ value: String) -> Bool {
+            let value = value.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
+            if let parsed = length(value) { return parsed > 0 }
+            guard let range = value.range(of: #"^\+?(?:\d+(?:\.\d*)?|\.\d+)"#, options: .regularExpression),
+                  let number = Double(value[range]), number.isFinite, number > 0 else { return false }
+            // Diagnose declared geometry without adding it to the rendering schema.
+            return ["%", "em", "rem", "ex", "ch", "lh", "rlh", "vw", "vh", "vmin", "vmax",
+                    "cm", "mm", "q", "in", "pc"].contains(String(value[range.upperBound...]))
+        }
+
+        private static func sideValue(_ value: String?, side: Int) -> String? {
+            guard let value else { return nil }
+            let parts = value.lowercased().split(whereSeparator: \.isWhitespace).map(String.init)
+            switch parts.count {
+            case 1: return parts[0]
+            case 2: return parts[side % 2]
+            case 3: return parts[side == 0 ? 0 : (side == 2 ? 2 : 1)]
+            case 4: return parts[side]
+            default: return nil
+            }
+        }
+
+        private static func hasDeclaredBorder(_ properties: [String: String]) -> Bool {
+            let activeStyles = ["dotted", "dashed", "solid", "double", "groove", "ridge", "inset", "outset"]
+            let widthNames = ["thin", "medium", "thick"]
+            for (index, side) in ["top", "right", "bottom", "left"].enumerated() {
+                let shorthand = (properties["border-\(side)"] ?? properties["border"] ?? "")
+                    .lowercased().split(whereSeparator: \.isWhitespace).map(String.init)
+                let style = properties["border-\(side)-style"]?.lowercased()
+                    ?? sideValue(properties["border-style"], side: index)
+                    ?? shorthand.first { activeStyles.contains($0) || ["none", "hidden"].contains($0) }
+                guard let style, activeStyles.contains(style) else { continue }
+                let width = properties["border-\(side)-width"]?.lowercased()
+                    ?? sideValue(properties["border-width"], side: index)
+                    ?? shorthand.first { widthNames.contains($0) || length($0) != nil || positiveLayoutLength($0) }
+                if let width, !widthNames.contains(width), !positiveLayoutLength(width) { continue }
+                return true
+            }
+            return false
+        }
+
+        private func recordLayoutLimitations(_ element: Element, properties: [String: String]) {
+            // Fixed codes describe lost representation, not a measured rendering failure.
+            // Only matched declarations on visited elements reach this method.
+            if let value = properties["min-height"], Self.positiveLayoutLength(value) {
+                limitations.insert("unrepresentedMinimumHeight")
+            }
+            let tag = element.tagName().lowercased()
+            guard ["table", "td", "th"].contains(tag) else { return }
+            if Self.hasDeclaredBorder(properties) { limitations.insert("unrepresentedTableBorder") }
+            for (index, side) in ["top", "right", "bottom", "left"].enumerated() {
+                if let value = properties["padding-\(side)"] ?? Self.sideValue(properties["padding"], side: index),
+                   Self.positiveLayoutLength(value) {
+                    limitations.insert("unrepresentedTablePadding")
+                }
+            }
+            if ["td", "th"].contains(tag) {
+                let value = (properties["vertical-align"] ?? attr(element, "valign")).lowercased()
+                if ["top", "middle", "bottom", "text-top", "text-bottom", "sub", "super"].contains(value)
+                    || Self.positiveLayoutLength(value) || Self.length(value).map({ $0 < 0 }) == true {
+                    limitations.insert("unrepresentedTableVerticalAlignment")
+                }
+            }
+            if tag == "table", properties["border-collapse"]?.lowercased() == "collapse" {
+                limitations.insert("unrepresentedTableBorderCollapse")
+            }
+        }
+
         private func styled(_ element: Element, inherited: RichMarkdownStyle) -> RichMarkdownStyle {
             var style = inherited
             style.paragraph = nil; style.spacingBefore = nil; style.spacingAfter = nil
@@ -253,6 +321,7 @@ public enum NotesRichArchive {
             if ["s","strike","del"].contains(tag) { style.strike = true }
             if tag == "mark" { style.background = "ffff00" }
             let props = css(element)
+            recordLayoutLimitations(element, properties: props)
             if let font = props["font"],
                let range = font.range(of: #"\d+(?:\.\d+)?(?:px|pt)"#, options: .regularExpression),
                let size = Self.length(String(font[range])) {
@@ -372,12 +441,17 @@ public enum NotesRichArchive {
             return value
         }
 
-        private func paragraph(_ body: String, style: RichMarkdownStyle) -> String {
+        private func paragraph(_ body: String, style: RichMarkdownStyle, preserveEmpty: Bool = false) -> String {
             var meta = RichMarkdownStyle()
             meta.direction = style.direction; meta.alignment = style.alignment
             meta.spacingBefore = style.spacingBefore; meta.spacingAfter = style.spacingAfter; meta.fontSize = style.fontSize
             let lines = body.split(separator:"\n",omittingEmptySubsequences:false).map(String.init)
-            guard lines.contains(where: {!$0.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty}) else { return "" }
+            guard lines.contains(where: {!$0.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty}) else {
+                guard !meta.isEmpty || preserveEmpty else { return "" }
+                // One HTML paragraph is one marker, including an empty paragraph containing <br>.
+                meta.paragraph = true
+                return meta.wrap("")
+            }
             if meta.isEmpty { return body }
             meta.paragraph = true
             return lines.map { line in
@@ -433,7 +507,8 @@ public enum NotesRichArchive {
                 }
             }
             if tag == "p" || ["div","section","article","main","body","td","th"].contains(tag) {
-                return [paragraph(try children(e,style:style,depth:depth),style:style)]
+                let preserveEmpty = tag == "p" && css(e)["min-height"].map(Self.positiveLayoutLength) == true
+                return [paragraph(try children(e,style:style,depth:depth),style:style,preserveEmpty:preserveEmpty)]
             }
             return [try inline(node,style:inherited,depth:depth+1)]
         }

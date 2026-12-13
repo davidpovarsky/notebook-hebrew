@@ -68,4 +68,37 @@ final class NotesRichArchiveTableTests: XCTestCase {
         XCTAssertEqual(result.resources.first { $0.mime == "application/x-webarchive" }?.data, input)
         XCTAssertEqual(try NotesRichArchive.convert(input).markdown, result.markdown)
     }
+
+    func testUnusedAndDefaultLayoutRulesDoNotProduceLimitations() throws {
+        let result = try NotesRichArchive.convertHTML("""
+        <style>
+        p.unused {min-height:24px}
+        td.unused {border:1px solid red;padding:5px;vertical-align:top}
+        table.unused {border-collapse:collapse}
+        </style>
+        <p style="min-height:0px">text</p>
+        <table style="border-collapse:separate"><tr>
+        <td style="border:none;border-style:none;border-width:0px;padding:0px;vertical-align:baseline">one</td>
+        <td style="border-style:solid;border-width:0px;padding:0px">two</td>
+        </tr></table>
+        """)
+        XCTAssertTrue(result.limitations.isEmpty)
+        XCTAssertTrue(RichMarkdownStyle.plainMarkup(result.markdown).contains("| one | two |"))
+    }
+
+    func testTableLayoutDiagnosticsUseMatchedLonghandsAndKeepEveryCell() throws {
+        let result = try NotesRichArchive.convertHTML("""
+        <table><tr>
+        <td style="border-left-style:solid;border-left-width:1pt;padding-right:2px;vertical-align:bottom">first</td>
+        <td style="padding:0px;border-style:none">second</td>
+        </tr></table>
+        """)
+        XCTAssertEqual(result.limitations, [
+            "unrepresentedTableBorder", "unrepresentedTablePadding", "unrepresentedTableVerticalAlignment"
+        ])
+        let plain = RichMarkdownStyle.plainMarkup(result.markdown)
+        XCTAssertTrue(plain.contains("| first | second |"))
+        XCTAssertFalse(result.limitations.contains("unrepresentedTableBorderCollapse"))
+    }
+
 }

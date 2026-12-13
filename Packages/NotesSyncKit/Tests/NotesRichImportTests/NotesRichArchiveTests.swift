@@ -103,4 +103,74 @@ final class NotesRichArchiveTests: XCTestCase {
         XCTAssertEqual(RichMarkdownStyle.normalizeAppleDirectionBlocks("<div dir=\"rtl\">\ntext"),"<div dir=\"rtl\">\ntext")
     }
 
+
+    func testStyledEmptyParagraphRetainsOneMarkerWithoutPlaceholderText() throws {
+        let result = try NotesRichArchive.convertHTML("""
+        <p>before</p><p dir="rtl" style="font-size:19px;margin:0px 0px 3px 0px;min-height:24px"><span></span><br></p><p>after</p>
+        """)
+        let paragraphs = try styles(result.markdown).filter { $0.paragraph == true }
+        XCTAssertEqual(paragraphs.count, 1)
+        let paragraph = try XCTUnwrap(paragraphs.first)
+        XCTAssertEqual(paragraph.direction, "rtl")
+        XCTAssertEqual(paragraph.fontSize, 19)
+        XCTAssertEqual(paragraph.spacingAfter, 3)
+        XCTAssertEqual(result.markdown.components(separatedBy: "\n").filter { $0 == paragraph.wrap("") }.count, 1)
+        XCTAssertEqual(RichMarkdownStyle.plainMarkup(result.markdown), "before\n\n\n\nafter")
+        for scalar in ["\u{00a0}", "\u{200b}", "\u{200c}", "\u{200d}", "\u{2060}", "\u{feff}"] {
+            XCTAssertFalse(result.markdown.contains(scalar))
+        }
+        XCTAssertEqual(result.limitations, ["unrepresentedMinimumHeight"])
+    }
+
+    func testEachStyledEmptyParagraphSurvivesIncludingUnrepresentedMinimumHeight() throws {
+        let result = try NotesRichArchive.convertHTML("""
+        <p style="margin-bottom:4px"></p><p style="min-height:24px"><br></p>
+        """)
+        let paragraphs = try styles(result.markdown).filter { $0.paragraph == true }
+        var spaced = RichMarkdownStyle(); spaced.paragraph = true; spaced.spacingAfter = 4
+        var heightUnrepresented = RichMarkdownStyle(); heightUnrepresented.paragraph = true
+        XCTAssertEqual(paragraphs, [spaced, heightUnrepresented])
+        XCTAssertEqual(RichMarkdownStyle.plainMarkup(result.markdown), "\n\n")
+        XCTAssertEqual(result.limitations, ["unrepresentedMinimumHeight"])
+    }
+
+    func testUnstyledEmptyParagraphsKeepTheirExistingBehavior() throws {
+        let result = try NotesRichArchive.convertHTML("<p><br></p><p>text</p><p></p>")
+        XCTAssertEqual(result.markdown, "\n\ntext\n\n")
+        XCTAssertTrue(try styles(result.markdown).isEmpty)
+        XCTAssertTrue(result.limitations.isEmpty)
+    }
+
+    func testLayoutLossReportUsesFixedCodesAndRetainsOriginalArchiveAndResource() throws {
+        let png = Data([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10, 7, 8, 9])
+        let original = try archive("""
+        <style>
+        p.gap {font-size:19px;min-height:24px}
+        table.grid {border-collapse:collapse}
+        td.cell {border-style:solid;border-width:1px;border-color:#aaaaaa;padding:1px 5px}
+        </style>
+        <p class="gap" dir="rtl"><span></span><br></p>
+        <p><a href="https://example.org/kept">private-synthetic-label</a></p>
+        <table class="grid"><tr><td class="cell" valign="top">one</td><td class="cell" valign="top">two</td></tr></table>
+        <p><img src="file:///picture.png"></p>
+        """, [resource("file:///picture.png", "image/png", png)])
+        let result = try NotesRichArchive.convert(original)
+        let expected = [
+            "unrepresentedMinimumHeight", "unrepresentedTableBorder",
+            "unrepresentedTableBorderCollapse", "unrepresentedTablePadding",
+            "unrepresentedTableVerticalAlignment"
+        ]
+        XCTAssertEqual(result.limitations, expected)
+        let report = try XCTUnwrap(result.resources.first { $0.path == "rich-assets/import-limitations.json" })
+        XCTAssertEqual(report.mime, "application/json")
+        XCTAssertEqual(try JSONDecoder().decode([String].self, from: report.data), expected)
+        XCTAssertFalse(String(decoding: report.data, as: UTF8.self).contains("private-synthetic-label"))
+        XCTAssertEqual(result.resources.first { $0.mime == "application/x-webarchive" }?.data, original)
+        XCTAssertEqual(result.resources.first { $0.mime == "image/png" }?.data, png)
+        let plain = RichMarkdownStyle.plainMarkup(result.markdown)
+        XCTAssertTrue(plain.contains("[private-synthetic-label](<https://example.org/kept>)"))
+        XCTAssertTrue(plain.contains("| one | two |"))
+        XCTAssertEqual(try NotesRichArchive.convert(original).resources, result.resources)
+    }
+
 }
