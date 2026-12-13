@@ -1,0 +1,144 @@
+{
+  "sourceSHA": "b7d5a7fa98dda27c34873b32fb8e011323bdb8d2",
+  "fixturePath": "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+  "fixtureSHA256": "6863282b8d3c324f58a3d52bda83abd1800eb17e97cbc0142a13603eff57a165",
+  "allDeclaredMethods": [
+    "testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+    "testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+    "testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+    "testUIKitPendingFocusRestoresTitleAndTextInItsWindow",
+    "testUIKitPendingFocusCannotRefocusALaterLoad",
+    "testUIKitPendingFocusCannotOverrideANewerFocusRequest",
+    "testUIKitCurrentWritingAccessibilityActionUsesOriginalToggleAndUndo",
+    "testUIKitRetainedWritingAccessibilityActionRejectsAnotherSelection",
+    "testUIKitRetainedWritingAccessibilityActionRejectsLaterLoads",
+    "testUIKitWorkspaceBackRestoresOnlyItsCurrentDocument",
+    "testUIKitWorkspaceDeferredBackCannotRestoreAnotherDocument",
+    "testUIKitWorkspaceDeferredBackCannotRestoreAnotherLoadOfTheSameDocument",
+    "testUIKitWorkspaceClosingBeforeDeferredBackRetiresRestorationWithoutAnotherLoad",
+    "testUIKitNewLoadRetiresPendingScrollRestoration",
+    "testUIKitNewerScrollRestorationSurvivesEarlierTimeout",
+    "testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping",
+    "testSamePositionReplacementMountsNewOriginalUIKitEditor",
+    "testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo",
+    "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+    "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+    "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft",
+    "testUIKitExportSnapshotKeepsExactTargetsAndUnresolvedResults",
+    "testUIKitExportCopyRetainsOldLinksAndRejectsRetiredMisses",
+    "testUIKitExportRefusesReentrantResolverRetirement",
+    "testUIKitTableCaretUsesRequestedPositionWithoutChangingSelection",
+    "testUIKitTableCaretKeepsGridGeometryWhileTextIsSelected",
+    "testUIKitTableArrowsEnterTheVisibleRichCellEdge",
+    "testUIKitTableSelectionPreservesNativeWritingDirection",
+    "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+    "testUIKitTableSelectionTracksWrappedNativeLines"
+  ],
+  "priorHostMethods": 27,
+  "selectedOriginalMethods": [
+    {
+      "method": "testUIKitCurrentWritingAccessibilityActionUsesOriginalToggleAndUndo",
+      "originSource": "99ae2757d777b71937f7ea809a1038ab03c9448f",
+      "originalAndCurrentSHA256": "dbb215b049911db1b763cc162310b5e77b17a5a85c12d0ac38dcc69dc25d8e57",
+      "bytes": 2099,
+      "exactOriginalBody": true
+    },
+    {
+      "method": "testUIKitRetainedWritingAccessibilityActionRejectsAnotherSelection",
+      "originSource": "99ae2757d777b71937f7ea809a1038ab03c9448f",
+      "originalAndCurrentSHA256": "a9b4a136768dd1d326bf0668ea2785f17f738ab501518a9b0e85f48cc192f1ed",
+      "bytes": 2271,
+      "exactOriginalBody": true
+    },
+    {
+      "method": "testUIKitRetainedWritingAccessibilityActionRejectsLaterLoads",
+      "originSource": "99ae2757d777b71937f7ea809a1038ab03c9448f",
+      "originalAndCurrentSHA256": "977bf76abd471b0225ca92564971a2fa5a8fc0427944a8d958e88fbe2f2cd891",
+      "bytes": 2890,
+      "exactOriginalBody": true
+    },
+    {
+      "method": "testUIKitPendingFocusRestoresTitleAndTextInItsWindow",
+      "originSource": "8bbb4dc8abe1e84e81bd221f2ebfb1ab0bbe8ddb",
+      "originalAndCurrentSHA256": "08e56d259bba7aaf60605c30826f4eabfbed10b4313e52a02ab01ce551d3ed73",
+      "bytes": 1542,
+      "exactOriginalBody": true
+    },
+    {
+      "method": "testUIKitPendingFocusCannotRefocusALaterLoad",
+      "originSource": "8bbb4dc8abe1e84e81bd221f2ebfb1ab0bbe8ddb",
+      "originalAndCurrentSHA256": "6900a3b6c4eb4548ca8facef2eefd2e55ea26432d2e42f5cd64d9e9420862a5e",
+      "bytes": 2224,
+      "exactOriginalBody": true
+    },
+    {
+      "method": "testUIKitPendingFocusCannotOverrideANewerFocusRequest",
+      "originSource": "8bbb4dc8abe1e84e81bd221f2ebfb1ab0bbe8ddb",
+      "originalAndCurrentSHA256": "9cfc9ed9451dc03435bf59089f6192086853c69589fa20c14174b26d18b25be5",
+      "bytes": 2064,
+      "exactOriginalBody": true
+    },
+    {
+      "method": "testUIKitExportSnapshotKeepsExactTargetsAndUnresolvedResults",
+      "originSource": "b7d5a7fa98dda27c34873b32fb8e011323bdb8d2",
+      "originalAndCurrentSHA256": "4a957a2a170b09a8cdba99b97772a80ca1934ec4976dd708424765c286bf4146",
+      "bytes": 3669,
+      "exactOriginalBody": true
+    },
+    {
+      "method": "testUIKitExportCopyRetainsOldLinksAndRejectsRetiredMisses",
+      "originSource": "b7d5a7fa98dda27c34873b32fb8e011323bdb8d2",
+      "originalAndCurrentSHA256": "0140a4b659fcfb6a810834c75f2228683b68e86ea216e28f70fdee2c05713e35",
+      "bytes": 3896,
+      "exactOriginalBody": true
+    },
+    {
+      "method": "testUIKitExportRefusesReentrantResolverRetirement",
+      "originSource": "b7d5a7fa98dda27c34873b32fb8e011323bdb8d2",
+      "originalAndCurrentSHA256": "f8a9eaa8b14bdabb09f9e74cfa764cf0244a2ecc0bd1b0af04a59f33f08e114c",
+      "bytes": 2238,
+      "exactOriginalBody": true
+    }
+  ],
+  "extractionRule": "Exact original method signature through the matching original four-space-indented closing brace; each original/current slice compared byte-for-byte. Full450-source and whole-fixture hash checks remain authoritative.",
+  "groups": [
+    {
+      "name": "WritingAccessibility3",
+      "sourceSHA": "99ae2757d777b71937f7ea809a1038ab03c9448f",
+      "controlSHA": "2bf5b58fa6f597524b55597cc2d6d0c32450247f",
+      "runID": 49172669701,
+      "proofSHA": "6f2d1f2edf532e9f99bbf146c6258f46fcecb3be",
+      "priorStatus": "CI01_PROVIDER_NOT_ENTERED_NO_RUNNER_ZERO_STEPS_ZERO_ARTIFACTS",
+      "methods": [
+        "testUIKitCurrentWritingAccessibilityActionUsesOriginalToggleAndUndo",
+        "testUIKitRetainedWritingAccessibilityActionRejectsAnotherSelection",
+        "testUIKitRetainedWritingAccessibilityActionRejectsLaterLoads"
+      ]
+    },
+    {
+      "name": "PendingFocus3",
+      "sourceSHA": "8bbb4dc8abe1e84e81bd221f2ebfb1ab0bbe8ddb",
+      "controlSHA": "b0f13a93897e760cf229f9be8e5102da2d9ef6ae",
+      "runID": 49174499917,
+      "proofSHA": "7566e1585b2f226a9bfbfac21b1f15571815417a",
+      "priorStatus": "CI01_PROVIDER_NOT_ENTERED_NO_RUNNER_ZERO_STEPS_ZERO_ARTIFACTS",
+      "methods": [
+        "testUIKitPendingFocusRestoresTitleAndTextInItsWindow",
+        "testUIKitPendingFocusCannotRefocusALaterLoad",
+        "testUIKitPendingFocusCannotOverrideANewerFocusRequest"
+      ]
+    },
+    {
+      "name": "ExportContext3",
+      "sourceSHA": "b7d5a7fa98dda27c34873b32fb8e011323bdb8d2",
+      "controlSHA": "8835c44f0e9593bc4d7c37cd9de1847f85261223",
+      "priorStatus": "ISOLATED_CONTROLLER_NOT_TRIGGERED_NATIVE_NOT_RUN",
+      "methods": [
+        "testUIKitExportSnapshotKeepsExactTargetsAndUnresolvedResults",
+        "testUIKitExportCopyRetainsOldLinksAndRejectsRetiredMisses",
+        "testUIKitExportRefusesReentrantResolverRetirement"
+      ]
+    }
+  ],
+  "native": "NOT_RUN"
+}
