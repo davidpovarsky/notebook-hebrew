@@ -6,7 +6,7 @@ This is the Notebook consumer recovery for **original Anytype source b849ee4f42d
 
 The eight original consumer files were restored byte-for-byte from Notebook `7162a75e0c8d5783959aac69b7e049fea2c61165` at recovery commit `b1f04d9c068c287d9dabc948a6d8fc87a1467bfc`; those package bytes also equal P2 `022276248f25c4041483f8219d73e379e2ec737a`. The original NotesSync source-ID fix is outside this package and must remain in the assembled product; this recovery does not overwrite it.
 
-**The seven new component methods are NOT_RUN.** No native/compiler, simulator, installed-app or live SDK acceptance is claimed by this delivery. The earlier 14 consumer cases retain their original sources/results; the async/lifetime change requires affected regression acceptance on the assembled current graph before activation.
+**Historical component acceptance:** all seven scoped methods and the 14 affected original controls passed in native21 at Notebook `74a7d49cec5f31a6f19c5738fa394a790b7f28b6` with original b849 / contract 0.1.6. Their initial source-only delivery was NOT_RUN; the later [native gate report](NativeGate-20261209.md) records the actual results and preserved raw failures. This historical component receipt does not qualify the new original native-workspace host, a changed producer graph, installed-app behavior or shared activation.
 
 ## Why the public scoped initializer is required
 
@@ -35,7 +35,7 @@ The original workspace requires all service/journal work to finish inside its aw
 
 ## Concrete host composition
 
-The following code belongs to the host that already owns the authenticated original workspace. It is an exact API composition recipe, **not a claim this host has been compiled or mounted**. Importing PinkhaAnyNative into the headless package would introduce its iOS27/Cxx/Hanlin/runtime graph and historical Torah96c94 pin; this patch deliberately keeps that assembly with the existing host owner.
+The following historical recipe belongs to the host that already owns the authenticated original workspace. The executable consumer composition now lives separately in [NotebookUnifiedNativeHost](../NotebookUnifiedNativeHost/README.md), including original session revocation and child admission. Its new Apple/native acceptance remains NOT_RUN. PinkhaAnyNative brings the original iOS27/Cxx/Hanlin/runtime graph, so it stays outside this headless package. The current e16 manifests consistently use fc4 and their original Torah override; the historical Torah96c94 mismatch is not a current graph blocker.
 
 ```swift
 import Foundation
@@ -107,7 +107,7 @@ For ordinary child unmount, the host uses its existing dirty/pending navigation 
 
 ## Manifest and dependency ownership
 
-Package.swift remains byte-identical to the original consumer. It requires the explicit absolute `NOTEBOOK_UNIFIED_DOCUMENTS_ROOT` and the original local Modules/UnifiedDocumentsSDK, PinkhaAnyEngine and PinkhaAnyHost; NotebookKit remains the original sibling package. Swift tools6.0 and the Notebook macOS/iOS27 floor remain unchanged.
+Package.swift remains the restored original consumer manifest. It selects the explicit absolute `NOTEBOOK_UNIFIED_DOCUMENTS_ROOT` when provided, otherwise the original `Vendor/UnifiedDocuments` fallback, and consumes local Modules/UnifiedDocumentsSDK, PinkhaAnyEngine and PinkhaAnyHost. NotebookKit remains the original sibling package. Swift tools6.0 and the Notebook macOS/iOS27 floor remain unchanged.
 
 Recovery b1f04d9 restored the following historical Package.resolved. It was subsequently superseded by generated lock 8946369 after the original resolver reconciled b849 with current NotebookKit. The current seven pins, exact command and preserved resolve attempts are in [the native gate report](NativeGate-20261209.md).
 

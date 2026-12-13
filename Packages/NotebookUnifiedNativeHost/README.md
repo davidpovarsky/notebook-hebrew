@@ -1,80 +1,138 @@
 # Original native workspace composition for Notebook
 
-This optional iOS consumer turns the existing composition in
-`NotebookUnifiedDocuments/SCOPED-OPERATIONS.md` into source that can be built
-against the original native workspace. The headless adapter remains unchanged.
-The original producer is anytype-swift
-`b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599`, contract 0.1.6.
+This optional iOS consumer attaches the original Notebook editor to an existing
+`AnyNativeManagedWorkspace`. It keeps the original service, protected journal,
+document identity, SDK and native runtime. The headless adapter remains a
+separate package.
 
-## Host boundary
+The recovered API baseline is anytype-swift
+`b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599`, Unified Documents contract 0.1.6.
+The current candidate source graph is
+`e16c4ddffa7b6e594e50a2296b36556398c902c3`; exact joins and differences are in
+[SOURCE-COHORT-20261213.md](SOURCE-COHORT-20261213.md). Inspection of that
+candidate is not Apple compilation or native acceptance.
 
-The caller already owns an authenticated `AnyNativeManagedWorkspace`, selected
-account/Space, logical workspace mapping and reference registry. Call
+## Original owner and presentation
+
+The caller already owns an authenticated native workspace, selected account and
+Space, logical workspace mapping and reference registry. Call
 `NotebookNativeManagedEditor.attach` with that owner and the existing registry.
-The binding derives its actual scope inside the original cooperative operation;
-it does not accept an unverified replacement scope. It returns only after
-registering synchronous owner revocation. Mount its original `session` using
-the existing Notebook editor view.
+The binding derives its actual scope inside the original cooperative operation
+and registers synchronous revocation before it returns. Mount its original
+`session` using the existing Notebook editor view.
 
-The supplied presentation callback must synchronously revoke or unmount the
-host's actual editor presentation. All three fences run together: operation
-admission, original storage publication and original editor editing authority.
-Registration uses weak child references so retained sessions/storage still get
-the fence without introducing a native-owner retention cycle.
+The supplied presentation callback synchronously revokes or unmounts the host's
+actual editor presentation. Operation admission, original storage publication
+and original editor editing authority are fenced together. Registration retains
+weak child references, so a session or storage kept for recovery still receives
+the fence without a native-owner retention cycle.
 
-Every document, queue and reference-registry await stays inside the original
-workspace's `performEditorOperation`. The adapter and queue are constructed
-over the same borrowed service and protected journal and do not escape.
-The default original `hostManaged` queue policy is fixed here. No additional
-scheduler, storage copy, journal or native binary is created.
+Every document, queue and reference-registry await remains inside the original
+workspace's `performEditorOperation`. Adapter and queue values are constructed
+over the same borrowed service and journal, remain inside the awaited callback
+and do not escape. The original `hostManaged` queue policy remains selected.
 
-For an ordinary navigation change, resolve the host's existing unsaved/uncertain
-state decision, revoke the binding, then cancel and join the real caller tasks
-outside any original operation or registered drain. Only then call
-`unregisterAfterCallerDrain`. This refuses observable active operations or a
-busy session, leaves a failed retirement fenced, and permits an exact retry
-after the caller join. It preserves pending input and receipts; it does not
-claim an uncertain mutation rolled back. Keep the binding/storage/session as
-needed for the existing recovery/handoff workflow. A transient `onDisappear`
-is not a completed child teardown.
+For ordinary navigation, resolve the existing dirty or uncertain state decision,
+revoke the binding, then cancel and join actual caller tasks outside any original
+operation or registered drain. Call `unregisterAfterCallerDrain` afterward.
+It refuses observable active calls or a busy session and permits an exact retry
+after the join. Pending input, draft and receipts remain available to the
+existing recovery or handoff workflow. A transient `onDisappear` is not a
+completed child teardown.
 
-The original native owner already cancels and joins its operations. The
-registered consumer drain intentionally does not wait on those same operations
-or request owner close; doing so would deadlock its own drain.
+The native owner cancels and joins its own operations. The registered consumer
+drain does not wait on those same operations or request owner close: either
+would create a dependency on its own completion.
 
-## Source and validation boundary
+## Existing caller journal and source-v1 import
 
-This package is separate from `NotebookUnifiedDocuments` because
-`PinkhaAnyNative` brings the original iOS27/Cxx/full-runtime graph. It uses the
-same `NOTEBOOK_UNIFIED_DOCUMENTS_ROOT` (or pinned `Vendor/UnifiedDocuments`)
-as the existing adapter. No producer manifest, pin, native artifact, enrollment
-setting or shared-write flag is changed by this addition.
+`prepareSourceImport` prepares the original immutable operation with the real
+provider/workspace/source namespace/source ID, caller operation ID, payload
+hashes and actual native binding. The caller must retain the supplied exact
+serialized bytes in its existing durable importer journal before its callback
+returns.
 
-The two Swift files passed Swift 6.3.3 syntax parsing on Linux; the exact
-commands, input hashes and limitations are retained in
-`Verification/SourceSyntax-20261213.json`. This is not module/type/native
-acceptance. The existing compiler was reused read-only.
+`commitSourceImport` first reads those retained bytes back through the caller's
+journal callback and compares them with the original operation. The callback
+must read durable storage, not merely re-serialize the argument. After that
+await, the consumer re-enters original admission before dispatch. Retiring the
+child during readback therefore prevents a later dispatch even if the native
+parent remains alive. It forwards the original `retainOutcome` hook, which must
+durably record the verified outcome before the producer's final lifetime check.
 
-New native-host compilation and mounted acceptance are **NOT_RUN** until an
-actual Apple receipt records this package with the coherent original producer
-closure. The unchanged adapter's historical native21 result is evidence for
-its original tested source only; it does not qualify this binding.
+`recoverSourceImport` restores the exact journal bytes and uses the original
+read-only recovery endpoint. An absent operation remains unresolved; recovery
+does not refresh its original engine/CAS or allocate another ID.
+`resolveSourceImport` resolves the original identity without creating an
+item, asset or batch acknowledgement.
 
-Required affected acceptance is: compile the native host on that actual graph;
-attach to the existing authenticated owner; mount the original Notebook session;
-keep a real registry await and dispatched operation active while parent
-revocation fences both storage and UI; verify original cancellation/drain and
-receipt recovery; unmount only the child after its caller join. No substitute
-workspace, second journal or fake native authority qualifies these checks.
+Source-v1 supports the producer's bounded title and one plain paragraph. These
+methods do not provide atomic rich-document import. The original importer
+ledger, durable callbacks, all-item/all-asset completion and PRO-02 batch ACK
+composition still require integration and acceptance. A signed local outcome is
+not a remote/global acknowledgement. Notebook schema2 and sharedWrites=false
+remain unchanged.
 
-Rich native fields/assets stay in the original object. The existing selected
-text-block capability is preserved; this binding does not enable whole-document
-Markdown replacement, binary asset ingestion or schema3/shared writes.
+## Rich snapshot, images and attachments
+
+`readExportSnapshot` returns the original native snapshot to the host's existing
+exporter: object, rich/opaque blocks, Markdown projection and typed native
+response bytes. The native object remains authoritative.
+
+`readExportAssetPage` preserves the original bounded cursor protocol.
+`readExportAsset` uses original signed document identity, scope and downloaded
+content/digest checks. The same path can feed an image/PDF/file preview or the
+existing exporter. A page or independently read snapshot is not a complete,
+atomic whole-document export. The host stages its existing export and publishes
+it only after all required original data has been read successfully.
+
+`withOriginalStructuralAssets` enters the original structural store over the
+same borrowed service and journal. Its original mode, capability, activation,
+authorization, retained-input and prepare/status/commit checks remain in force.
+No store, facade or detached task may escape the awaited callback. Append and
+reference operations retain separate outcomes; they are not a new cross-dataset
+transaction. This helper does not issue selected-writer authority.
+
+## Installation and source boundaries
+
+Use the same verified `NOTEBOOK_UNIFIED_DOCUMENTS_ROOT` as the headless adapter,
+or its original `Vendor/UnifiedDocuments` fallback. `PinkhaAnyNative` brings the
+original iOS27/Cxx/full-runtime graph. Its physical `Dependencies/Hanlin` and the
+Notebook Hanlin SDK root must refer to the same qualified original SDK closure.
+Current producer manifests support the original
+`TORAH_INSPECTOR_KIT_ROOT` override, consistently with their fc4 fallback pin.
+
+No producer source, native artifact, enrollment flag, synchronization library,
+importer ledger or product pin is changed by this package. The current graph
+still requires actual dependency resolution, qualified native artifact,
+original resources and hosted entitlements before execution.
 
 ## Authored native acceptance
 
-`NotebookNativeManagedEditorHostedTests.testOriginalWorkspaceRevokesMountedEditorAndRetainsCommittedCreationAcrossReopen` uses the original `AnyNativeApplication`, an isolated disposable account/Space, `AnyNativeLibraryRecovery`, protected journals and the verified unified native artifact. It mounts the actual `NotebookEditorView`, retires only its first child, then pauses the original host registration after a real native creation ACK. Parent revocation must remove the mounted UI synchronously; unregister must refuse the still-admitted caller; original drain must await it. The exact pending request and ACK are retained, and reopening the same account reconciles that original creation without another create/edit. Failure preserves the disposable native fixture.
+The original hosted method is:
 
-This authored method is **NOT_RUN**. It has no fallback workspace, fixture transport, or compile-time exclusion that can silently report a passing native gate. It is intended for a separately coordinated Apple hosted test phase with the exact original native/source/resource closure.
+`NotebookUnifiedNativeHostTests/NotebookNativeManagedEditorHostedTests/testOriginalWorkspaceRevokesMountedEditorAndRetainsCommittedCreationAcrossReopen`
 
-The updated manifest, host and authored fixture passed Swift 6 language syntax parsing on Linux. `Verification/HostedFixtureSyntax-20261213.json` records the exact current hashes and commands; native compilation/execution remain NOT_RUN.
+It uses `AnyNativeApplication`, an isolated disposable account/Space,
+`AnyNativeLibraryRecovery`, protected journals and the original unified native
+artifact. It mounts the actual `NotebookEditorView`, reads the full snapshot and
+attaches then exports valid PNG/PDF bytes through the original SDK. It retires
+only the first child and verifies that a retired child cannot export through its
+still-live native parent.
+
+A second mounted editor pauses the real host registry after native creation
+ACK. Parent revocation must remove its UI synchronously; unregister must refuse
+the admitted caller; original drain must await it. Exact pending request and
+ACK remain retained. Reopening the same account reconciles that original
+creation without another mutation. A failure preserves the disposable fixture
+and private recovery descriptor.
+
+The hosted method and source-v1 execution are **NOT_RUN**. No fallback transport,
+fake workspace, silent skip or compile-time exclusion can qualify this gate.
+Apple compilation and actual mounted execution require the coordinated native
+phase. Historical native21/native31/serialized UIKit3 results retain their
+original sources and scopes; they do not qualify this new binding.
+
+Linux Swift 6.3.3 syntax receipts are retained under `Verification/` with exact
+input hashes and commands. Syntax parsing does not resolve imports, type-check
+modules, link native artifacts or establish a passing XCTest method.

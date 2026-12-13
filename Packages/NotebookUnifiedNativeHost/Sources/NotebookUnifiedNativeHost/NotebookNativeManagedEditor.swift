@@ -2,6 +2,7 @@ import Foundation
 import NotebookKit
 import NotebookUnifiedDocuments
 import PinkhaAnyNative
+import PinkhaAnyHost
 import UnifiedDocumentsSDK
 
 /// One original Notebook editor attached to an already authenticated native workspace.
@@ -19,7 +20,7 @@ public final class NotebookNativeManagedEditor {
     public var isRegistered: Bool { registration != nil }
 
     private let workspace: AnyNativeManagedWorkspace
-    private let operations: NotebookNativeWorkspaceOperations
+    let operations: NotebookNativeWorkspaceOperations
     private let revokeOriginalPresentation: @MainActor () -> Void
     private var registration: UUID?
 
@@ -160,17 +161,27 @@ final class NotebookNativeWorkspaceOperations: NotebookUnifiedOperationProvider 
             ManagedDocumentsAdapter, ManagedDocumentsOfflineQueue
         ) async throws -> Value
     ) async throws -> Value {
-        try requireCurrent()
-        activeOperationCount += 1
-        defer { activeOperationCount -= 1 }
         let workspaceID = self.workspaceID
-        let value = try await workspace.performEditorOperation { service, journal in
+        return try await withNativeOperation { service, journal in
             let adapter = try ManagedDocumentsAdapter(
                 service: service, workspaceID: workspaceID)
             let queue = try ManagedDocumentsOfflineQueue(
                 scope: adapter.scope, journal: journal)
             return try await operation(adapter, queue)
         }
+    }
+
+    /// The same operation slot also hosts the original source-v1 and structural
+    /// APIs. Borrowed service/journal values remain inside this awaited callback.
+    func withNativeOperation<Value: Sendable>(
+        _ operation: @escaping @Sendable (
+            AnyManagedWorkspaceService, AnyStructuralIntentJournal
+        ) async throws -> Value
+    ) async throws -> Value {
+        try requireCurrent()
+        activeOperationCount += 1
+        defer { activeOperationCount -= 1 }
+        let value = try await workspace.performEditorOperation(operation)
         try requireCurrent()
         return value
     }

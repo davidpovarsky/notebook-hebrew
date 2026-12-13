@@ -35,6 +35,8 @@ let package = Package(
             .product(name: "NotebookUnifiedDocuments", package: "NotebookUnifiedDocuments"),
             .product(name: "UnifiedDocumentsSDK", package: "UnifiedDocumentsSDK"),
             .product(name: "PinkhaAnyNative", package: "PinkhaAnyNative"),
+            .product(name: "PinkhaAnyHost", package: "PinkhaAnyHost"),
+            .product(name: "PinkhaAnyEngine", package: "PinkhaAnyEngine"),
         ], swiftSettings: [.interoperabilityMode(.Cxx)]),
         .testTarget(name: "NotebookUnifiedNativeHostTests", dependencies: [
             "NotebookUnifiedNativeHost",
