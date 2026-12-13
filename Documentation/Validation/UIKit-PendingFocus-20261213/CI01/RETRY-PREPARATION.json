@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-13T23:05:05.116682+00:00",
+  "status": "PREPARED_NOT_EXECUTED",
+  "runID": 49174499917,
+  "failedAttempt": 1,
+  "controlSHA": "b0f13a93897e760cf229f9be8e5102da2d9ef6ae",
+  "sourceSHA": "8bbb4dc8abe1e84e81bd221f2ebfb1ab0bbe8ddb",
+  "futureRoute": "original same-head rerun-failed-jobs; one attempt only after actual hosted capacity change",
+  "requires": [
+    "completed prior run and metadata preserved",
+    "same head SHA and unchanged original controls/selectors",
+    "new evidence namespace for next run_attempt",
+    "one bounded metadata watcher after old workers physically returned",
+    "no simultaneous Mac execution"
+  ],
+  "capacityChangeObserved": false,
+  "dispatchPerformed": false
+}
