@@ -1,0 +1,55 @@
+--- a/CONTROL.py
++++ b/CONTROL.py
+@@ -3,12 +3,12 @@
+ import os, json, time, datetime, hashlib, stat, resource, socket, subprocess, select, signal, ctypes, re, shutil, traceback, errno, grp
+ from pathlib import Path
+ 
+-ROOT = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02')
++ROOT = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-01')
+ WORK = Path('/mnt/development/projects/notebook-rich-import-layout-fidelity-20261213-3ffe18bd')
+ OLD = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-compile43-3ffe18bd')
+ RUNTIME = Path('/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02')
+ BIN = RUNTIME / 'expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin'
+-UNIT = 'notebook-richimport-tests43-3ffe18bd-02.service'
++UNIT = 'notebook-richimport-tests43-3ffe18bd-01.service'
+ SOURCE = '43d15a35ad0ccd773c73b8f75cd3dba18da3c852'
+ PIN = '8397a860c6955924b584c50c5265c6aac0970015'
+ CAP = 1073741824
+@@ -21,7 +21,7 @@
+ ACTIVE = AD['activeEpoch']
+ PLAN = json.loads((ROOT / 'PLAN.json').read_bytes())
+ ROLE = sys.argv[1]
+-assert AD['sourceCommit'] == SOURCE and AD['authority'] == 'ROOT-GCP-NOTESRICHIMPORT-TESTS43-02'
++assert AD['sourceCommit'] == SOURCE and AD['authority'] == 'ROOT-GCP-NOTESRICHIMPORT-TESTS43-01'
+ assert isinstance(AD['rootBroadcastReceipt'],str) and AD['rootBroadcastReceipt']
+ assert abs(END-AD['admittedEpoch']-600)<0.001 and abs(ACTIVE-AD['admittedEpoch']-540)<0.001
+ assert AD['ownRAMBytes']==2415919104 and AD['newBytesCap']==CAP
+@@ -357,10 +357,6 @@
+     for name, expected in [('swift-driver','4cf63a7ca8a5ea0ffe881db4735f517eb1e11de6d420bb2e17d50a48318e2bea'),('swift-package','1383375aab25d305f0a0f4caba4a1d9437fa4afe7b9d8c55ac5b0d5c6ceeeabc')]:
+         out[name] = leaf(BIN / name, expected, 536870912)
+     assert os.readlink(BIN / 'swift') == 'swift-driver' and os.readlink(BIN / 'swift-test') == 'swift-package'
+-    p = BIN / 'swiftc'; s = os.lstat(p)
+-    assert stat.S_ISLNK(s.st_mode) and os.readlink(p) == 'swift-driver' and os.path.realpath(p) == str(BIN / 'swift-driver')
+-    out['swiftc'] = {'path':str(p),'link':{'device':s.st_dev,'inode':s.st_ino,'mode':s.st_mode,'uid':s.st_uid,'gid':s.st_gid,'nlink':s.st_nlink,'bytes':s.st_size,'mtimeNS':str(s.st_mtime_ns),'ctimeNS':str(s.st_ctime_ns)},'linkTarget':'swift-driver','resolvedPath':str(BIN / 'swift-driver'),'target':out['swift-driver']}
+-    assert ident(os.lstat(p)) == ident(s) and out['swiftc'] == PLAN['runtime']['swiftExecIdentity'], 'Configured Swift compiler identity changed'
+     return out
+ 
+ def copy_regular_tree(src, dst):
+@@ -419,8 +415,7 @@
+     result = {'schema':'NotebookRichImportSixOriginalTests.v1','outcome':'FAILED','tests':'NOT_RUN','testsDispatched':False,'sourceCommit':SOURCE,'testProduct':'NotesRichImportTests','sourceEdited':False,'MacCalls':0,'dependencyAcquisitionAllowed':False,'startedAt':NOW(),'cgroup':cg}
+     package = ROOT / 'source/NotesSyncKit'
+     env = os.environ.copy()
+-    env.update({'TMPDIR':str(ROOT/'tmp'),'XDG_CACHE_HOME':str(ROOT/'spm-cache'),'CLANG_MODULE_CACHE_PATH':str(ROOT/'module-cache'),'SWIFTPM_MODULECACHE_OVERRIDE':str(ROOT/'module-cache'),'GIT_OPTIONAL_LOCKS':'0','GIT_ALLOW_PROTOCOL':'file','PYTHONDONTWRITEBYTECODE':'1','SWIFT_EXEC':str(BIN/'swiftc')})
+-    result['swiftExecConfiguredPath'] = env['SWIFT_EXEC']
++    env.update({'TMPDIR':str(ROOT/'tmp'),'XDG_CACHE_HOME':str(ROOT/'spm-cache'),'CLANG_MODULE_CACHE_PATH':str(ROOT/'module-cache'),'SWIFTPM_MODULECACHE_OVERRIDE':str(ROOT/'module-cache'),'GIT_OPTIONAL_LOCKS':'0','GIT_ALLOW_PROTOCOL':'file','PYTHONDONTWRITEBYTECODE':'1'})
+     runtime_before = None
+     family = {}
+     monitor_at = 0.0
+@@ -443,7 +438,6 @@
+         record('WORKER-CAPACITY.json', assert_capacity(True))
+         runtime_before = runtime_check()
+         record('RUNTIME-BEFORE.json', runtime_before)
+-        result['swiftExecIdentity'] = runtime_before['swiftc']
+         a,_=run('worker-001-source-head',git_args(WORK)+['rev-parse','HEAD'],5,env,monitor=monitor)
+         assert a.decode().strip()==SOURCE
+         a,_=run('worker-002-source-clean',git_args(WORK)+['status','--porcelain=v1','--untracked-files=all'],5,env,monitor=monitor)

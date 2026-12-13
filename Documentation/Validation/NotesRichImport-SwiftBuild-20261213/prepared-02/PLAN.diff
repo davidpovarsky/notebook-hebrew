@@ -1,0 +1,82 @@
+--- a/PLAN.json
++++ b/PLAN.json
+@@ -333,7 +333,37 @@
+     "swiftPackageBytes": 261872752,
+     "serviceSymbol": "swiftbuildServiceEntryPoint",
+     "definedFunctionBytes": 435,
+-    "backendStarted": false
++    "backendStarted": false,
++    "swiftExec": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
++    "swiftExecIdentity": {
++      "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
++      "link": {
++        "bytes": 12,
++        "ctimeNS": "1797141358734383721",
++        "device": 2049,
++        "gid": 1003,
++        "inode": 4493771,
++        "mode": 41471,
++        "mtimeNS": "1797141358734383721",
++        "nlink": 1,
++        "uid": 999
++      },
++      "linkTarget": "swift-driver",
++      "resolvedPath": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
++      "target": {
++        "bytes": 36934880,
++        "ctimeNS": "1797141324264469302",
++        "device": 2049,
++        "gid": 1003,
++        "inode": 4477567,
++        "mode": 493,
++        "mtimeNS": "1782468278000000000",
++        "nlink": 1,
++        "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
++        "sha256": "4cf63a7ca8a5ea0ffe881db4735f517eb1e11de6d420bb2e17d50a48318e2bea",
++        "uid": 999
++      }
++    }
+   },
+   "inspection": {
+     "sourceSHA256": "21bbf443d8184bfbd165ce2ad46be33ee0e5429141bc1646087cea1c903d13ba",
+@@ -346,8 +376,8 @@
+     "childrenStarted": 0,
+     "filesWritten": 0
+   },
+-  "evidenceRoot": "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-01",
+-  "unit": "notebook-richimport-tests43-3ffe18bd-01.service",
++  "evidenceRoot": "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02",
++  "unit": "notebook-richimport-tests43-3ffe18bd-02.service",
+   "budgetProposal": {
+     "wholeSeconds": 600,
+     "workSeconds": 540,
+@@ -412,15 +442,15 @@
+     "--test-product",
+     "NotesRichImportTests",
+     "--package-path",
+-    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-01/source/NotesSyncKit",
++    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/source/NotesSyncKit",
+     "--scratch-path",
+-    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-01/build",
++    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/build",
+     "--cache-path",
+-    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-01/spm-cache",
++    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/spm-cache",
+     "--config-path",
+-    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-01/config",
++    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/config",
+     "--security-path",
+-    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-01/security",
++    "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/security",
+     "--manifest-cache",
+     "local",
+     "--force-resolved-versions",
+@@ -514,7 +544,7 @@
+       -1
+     ]
+   },
+-  "controllerSHA256": "a35e3da790d1a0e1af4b751f10d4b52c2a5d1c648ad67eda8fddc11d1243d65d",
++  "controllerSHA256": "42c3c1f7e3af69c0d559a0b5d4fc08e0625cfe94516c0a024dc166d00a3582c3",
+   "preflight": {
+     "rawSHA256": "e939b1012795d66dba6067642012f364b0d41345d3f32850f178888f23426179",
+     "endedAt": "2026-12-13T07:45:22.144237+00:00",

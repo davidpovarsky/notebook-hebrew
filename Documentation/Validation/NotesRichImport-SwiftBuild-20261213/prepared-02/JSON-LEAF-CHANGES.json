@@ -1,0 +1,189 @@
+{
+  "PLAN.json": [
+    {
+      "path": [
+        "runtime",
+        "swiftExec"
+      ],
+      "oldPresent": false,
+      "newPresent": true,
+      "newValue": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swiftc"
+    },
+    {
+      "path": [
+        "runtime",
+        "swiftExecIdentity"
+      ],
+      "oldPresent": false,
+      "newPresent": true,
+      "newValue": {
+        "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "link": {
+          "bytes": 12,
+          "ctimeNS": "1797141358734383721",
+          "device": 2049,
+          "gid": 1003,
+          "inode": 4493771,
+          "mode": 41471,
+          "mtimeNS": "1797141358734383721",
+          "nlink": 1,
+          "uid": 999
+        },
+        "linkTarget": "swift-driver",
+        "resolvedPath": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+        "target": {
+          "bytes": 36934880,
+          "ctimeNS": "1797141324264469302",
+          "device": 2049,
+          "gid": 1003,
+          "inode": 4477567,
+          "mode": 493,
+          "mtimeNS": "1782468278000000000",
+          "nlink": 1,
+          "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+          "sha256": "4cf63a7ca8a5ea0ffe881db4735f517eb1e11de6d420bb2e17d50a48318e2bea",
+          "uid": 999
+        }
+      }
+    },
+    {
+      "path": [
+        "evidenceRoot"
+      ],
+      "oldPresent": true,
+      "newPresent": true,
+      "oldValue": "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-01",
+      "newValue": "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02"
+    },
+    {
+      "path": [
+        "unit"
+      ],
+      "oldPresent": true,
+      "newPresent": true,
+      "oldValue": "notebook-richimport-tests43-3ffe18bd-01.service",
+      "newValue": "notebook-richimport-tests43-3ffe18bd-02.service"
+    },
+    {
+      "path": [
+        "command"
+      ],
+      "oldPresent": true,
+      "newPresent": true,
+      "oldValue": [
+        "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--build-system",
+        "swiftbuild",
+        "--test-product",
+        "NotesRichImportTests",
+        "--package-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-01/source/NotesSyncKit",
+        "--scratch-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-01/build",
+        "--cache-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-01/spm-cache",
+        "--config-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-01/config",
+        "--security-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-01/security",
+        "--manifest-cache",
+        "local",
+        "--force-resolved-versions",
+        "--skip-update",
+        "--jobs",
+        "2",
+        "--enable-xctest",
+        "--disable-swift-testing",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTests/testStyledEmptyParagraphRetainsOneMarkerWithoutPlaceholderText$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTests/testEachStyledEmptyParagraphSurvivesIncludingUnrepresentedMinimumHeight$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTests/testUnstyledEmptyParagraphsKeepTheirExistingBehavior$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTests/testLayoutLossReportUsesFixedCodesAndRetainsOriginalArchiveAndResource$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTableTests/testUnusedAndDefaultLayoutRulesDoNotProduceLimitations$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTableTests/testTableLayoutDiagnosticsUseMatchedLonghandsAndKeepEveryCell$"
+      ],
+      "newValue": [
+        "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--build-system",
+        "swiftbuild",
+        "--test-product",
+        "NotesRichImportTests",
+        "--package-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/source/NotesSyncKit",
+        "--scratch-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/build",
+        "--cache-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/spm-cache",
+        "--config-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/config",
+        "--security-path",
+        "/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-02/security",
+        "--manifest-cache",
+        "local",
+        "--force-resolved-versions",
+        "--skip-update",
+        "--jobs",
+        "2",
+        "--enable-xctest",
+        "--disable-swift-testing",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTests/testStyledEmptyParagraphRetainsOneMarkerWithoutPlaceholderText$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTests/testEachStyledEmptyParagraphSurvivesIncludingUnrepresentedMinimumHeight$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTests/testUnstyledEmptyParagraphsKeepTheirExistingBehavior$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTests/testLayoutLossReportUsesFixedCodesAndRetainsOriginalArchiveAndResource$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTableTests/testUnusedAndDefaultLayoutRulesDoNotProduceLimitations$",
+        "--filter",
+        "^NotesRichImportTests\\.NotesRichArchiveTableTests/testTableLayoutDiagnosticsUseMatchedLonghandsAndKeepEveryCell$"
+      ]
+    },
+    {
+      "path": [
+        "controllerSHA256"
+      ],
+      "oldPresent": true,
+      "newPresent": true,
+      "oldValue": "a35e3da790d1a0e1af4b751f10d4b52c2a5d1c648ad67eda8fddc11d1243d65d",
+      "newValue": "42c3c1f7e3af69c0d559a0b5d4fc08e0625cfe94516c0a024dc166d00a3582c3"
+    }
+  ],
+  "ADMISSION.example.json": [
+    {
+      "path": [
+        "authority"
+      ],
+      "oldPresent": true,
+      "newPresent": true,
+      "oldValue": "ROOT-GCP-NOTESRICHIMPORT-TESTS43-01",
+      "newValue": "ROOT-GCP-NOTESRICHIMPORT-TESTS43-02"
+    },
+    {
+      "path": [
+        "controllerSHA256"
+      ],
+      "oldPresent": true,
+      "newPresent": true,
+      "oldValue": "a35e3da790d1a0e1af4b751f10d4b52c2a5d1c648ad67eda8fddc11d1243d65d",
+      "newValue": "42c3c1f7e3af69c0d559a0b5d4fc08e0625cfe94516c0a024dc166d00a3582c3"
+    },
+    {
+      "path": [
+        "planSHA256"
+      ],
+      "oldPresent": true,
+      "newPresent": true,
+      "oldValue": "002118c76f008165ae5b695d3e5fe27a30aa6b06ed76040fac60bf2aaddec2d0",
+      "newValue": "8b3dd28ded0a7856234a0b01c435678e9ada91bb12cb535c92fccbd841bd30bd"
+    }
+  ]
+}
