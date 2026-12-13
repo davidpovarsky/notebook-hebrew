@@ -1,0 +1,7 @@
+{
+  "message": "fix(chat): keep original response consumer on MainActor\n\nThe original SDK621 device producer fails Swift 6 isolation checking inside the local async response consumer. Explicitly retain the enclosing ChatView and displayed-task actor for UI/model captures and stream-buffer finalization. Preserve the original task lifetime, cancellation, producer tail and diagnostics.\n\nEvidence: original run 49130204942 failed with 18 ChatView isolation diagnostics. Portable parse and independent source review passed; real Apple compilation remains pending.",
+  "tree": "627ed975c248c9512b020ec268bf20c813375859",
+  "parents": [
+    "621ab8ce82f122063c0c879219cfa1b1d93fd229"
+  ]
+}

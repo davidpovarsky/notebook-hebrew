@@ -1,0 +1,29 @@
+{
+  "run": 49130204942,
+  "job": 151131430490,
+  "status": "FAILED_APPLICATION_COMPILE",
+  "sourceSHA": "621ab8ce82f122063c0c879219cfa1b1d93fd229",
+  "nativeCatalogPublished": false,
+  "fileBlob": "5c3630a5dd6a78fda64f0aa07f78c59449bf3bc8",
+  "errors": [
+    "2026-12-13T16:30:21.4527580Z /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/ChatView.swift:3052:42: error: capture of 'originalSDKRequest' with non-Sendable type 'HanlinAppAgentSessionOwner.Request?' in an isolated local function",
+    "2026-12-13T16:30:21.4535930Z /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/ChatView.swift:3060:69: error: capture of 'groupBeginMessage' with non-Sendable type 'ChatMessages' in an isolated local function",
+    "2026-12-13T16:30:21.4543030Z /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/ChatView.swift:3034:65: error: main actor-isolated property 'ifSearch' can not be referenced from a nonisolated autoclosure",
+    "2026-12-13T16:30:21.4580610Z /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/ChatView.swift:3035:68: error: main actor-isolated property 'ifKnowledge' can not be referenced from a nonisolated autoclosure",
+    "2026-12-13T16:30:21.4588440Z /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/ChatView.swift:3036:66: error: main actor-isolated property 'ifToolUse' can not be referenced from a nonisolated autoclosure",
+    "2026-12-13T16:30:21.4598640Z /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/ChatView.swift:3038:67: error: main actor-isolated property 'ifThink' can not be referenced from a nonisolated autoclosure",
+    "2026-12-13T16:30:21.4606480Z /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/ChatView.swift:3039:63: error: main actor-isolated property 'ifAudio' can not be referenced from a nonisolated autoclosure",
+    "2026-12-13T16:30:21.4614610Z /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/ChatView.swift:3040:71: error: main actor-isolated property 'ifPlanning' can not be referenced from a nonisolated autoclosure",
+    "2026-12-13T16:30:23.5845940Z /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/ChatView.swift:3046:37: error: non-Sendable type 'ChatRecords' of property 'chatRecord' cannot exit main actor-isolated context [#NonSendableExitingActor]",
+    "2026-12-13T16:30:23.6825050Z /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/ChatView.swift:3048:76: error: non-Sendable type '[PromptRepo]' of property 'selectedPrompts' cannot exit main actor-isolated context [#NonSendableExitingActor]",
+    "2026-12-13T16:30:23.6832190Z /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/ChatView.swift:3076:48: error: call to main actor-isolated instance method 'flush()' in a synchronous caller isolation inheriting-isolated context [#ActorIsolatedCall]",
+    "2026-12-13T16:30:23.6842070Z /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/ChatView.swift:3076:76: error: call to main actor-isolated instance method 'cancel()' in a synchronous caller isolation inheriting-isolated context [#ActorIsolatedCall]",
+    "2026-12-13T16:30:23.6858160Z /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/ChatView.swift:3020:77: error: main actor-isolated static method 'scope(_:attachments:catalog:)' cannot be called from outside of the actor",
+    "2026-12-13T16:30:23.6863600Z /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/ChatView.swift:3022:27: error: main actor-isolated property 'activeAgentCoordinator' cannot be accessed from outside of the actor",
+    "2026-12-13T16:30:23.6868800Z /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/ChatView.swift:3024:44: error: expression is 'async' but is not marked with 'await'",
+    "2026-12-13T16:30:23.6873990Z /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/ChatView.swift:3056:46: error: main actor-isolated initializer 'init(interval:publish:)' cannot be called from outside of the actor",
+    "2026-12-13T16:30:23.6879360Z /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/ChatView.swift:3079:44: error: main actor-isolated instance method 'append' cannot be called from outside of the actor",
+    "2026-12-13T16:30:23.6883080Z /Users/runner/work/hanlin-ai/hanlin-ai/AI_HLY/ChatView.swift:3081:40: error: main actor-isolated instance method 'flush()' cannot be called from outside of the actor"
+  ],
+  "rawJobLogSHA256": "c7e9cf131af0c7720a8db8950595509c1a3259877e4c62779c9d57c16913e652"
+}

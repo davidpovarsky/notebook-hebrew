@@ -1,0 +1,239 @@
+{
+  "at": "2026-12-13T16:18:57.337975+00:00",
+  "status": "PREPARED_ALL16_INPUTS_AND_ALL20_ASSET_BYTES_VERIFIED",
+  "source": "621ab8ce82f122063c0c879219cfa1b1d93fd229",
+  "catalogState": "prepared",
+  "catalogSHA256": "5f9e16dc8cb087b3aa9dfb63f09930ed9a02f7520559aa544550dcf68e6c06cb",
+  "releaseTag": "sdk-native-v1-0d5dd8d205cebbe466ba1b7b6c664b391cc19062c512bef2f103dea24eb57703",
+  "scope": "full",
+  "inputCount": 16,
+  "artifactCount": 15,
+  "supportCount": 5,
+  "inputs": [
+    {
+      "path": "RuntimeDependencies.lock.json",
+      "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+      "matches": true
+    },
+    {
+      "path": "Scripts/Expo/babel.config.cjs",
+      "sha256": "62581fd5caf7b97cb36290093b7bbf7103e1c1b1300e0e11a1b3eaaf96c998ba",
+      "matches": true
+    },
+    {
+      "path": "Scripts/Expo/build-original-expo-source.mjs",
+      "sha256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+      "matches": true
+    },
+    {
+      "path": "Scripts/Expo/build-original-widget-runtime.mjs",
+      "sha256": "5928bb12ed2fd2f6b2ecfeb6d8fc309d46e5837c58dcc4272d73af13434eb549",
+      "matches": true
+    },
+    {
+      "path": "Scripts/Expo/dependency-lock.json",
+      "sha256": "ed852879bbb3b409a893afc2705b419c98b9dfc6d9f2d625850b8b35e05d139c",
+      "matches": true
+    },
+    {
+      "path": "Scripts/Expo/package-lock.json",
+      "sha256": "cc91f00b50138a262618dc8d2db39321f5ec34e3ff51146197d8a19aafcb802d",
+      "matches": true
+    },
+    {
+      "path": "Scripts/Expo/prepare-ios-dependencies.mjs",
+      "sha256": "97069b0e1ec619d906f4b6d196e38e6527790c3661f798abcca6258dacf18163",
+      "matches": true
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
+      "sha256": "2e9253def68c9d55b471a0ed4f57c03b97af5b114fb4dc5ee01b5174f84443e2",
+      "matches": true
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+      "sha256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+      "matches": true
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+      "sha256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
+      "matches": true
+    },
+    {
+      "path": "Scripts/NativeScript/build-metadata-tool.py",
+      "sha256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+      "matches": true
+    },
+    {
+      "path": "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+      "sha256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+      "matches": true
+    },
+    {
+      "path": "Scripts/NativeScript/dependency-lock.json",
+      "sha256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+      "matches": true
+    },
+    {
+      "path": "Scripts/NativeScript/package-lock.json",
+      "sha256": "c2069130fa605e5bc077ceae438c9f6700157cc043aad2b13defcbf5906b54c4",
+      "matches": true
+    },
+    {
+      "path": "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+      "sha256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+      "matches": true
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-core.sh",
+      "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+      "matches": true
+    }
+  ],
+  "assets": [
+    {
+      "target": "ReactNativeHeaders",
+      "archive": "ReactNativeHeaders.xcframework.zip",
+      "bytes": 2220179,
+      "sha256": "f292d3e635b1cdd53ac782957073489c51bd43fb347172a51bbbb9aac771360e",
+      "matches": true
+    },
+    {
+      "target": "React",
+      "archive": "React.xcframework.zip",
+      "bytes": 21791348,
+      "sha256": "bca3117f849539fe99ebea61353ed767c7175811778ae5613895161a7d1d5ccd",
+      "matches": true
+    },
+    {
+      "target": "ReactNativeDependencies",
+      "archive": "ReactNativeDependencies.xcframework.zip",
+      "bytes": 4839521,
+      "sha256": "c05b10a027bc64d3264e5bd914cb82b4b66d57321dbccaff775de86156372a63",
+      "matches": true
+    },
+    {
+      "target": "hermesvm",
+      "archive": "hermesvm.xcframework.zip",
+      "bytes": 5311162,
+      "sha256": "7b4fb91035fb09447522d81d9de22f26975933c6328dfadcce4edea34495f7de",
+      "matches": true
+    },
+    {
+      "target": "ExpoModulesJSI",
+      "archive": "ExpoModulesJSI.xcframework.zip",
+      "bytes": 7973795,
+      "sha256": "689f5b356e48e78c7a09911f518792a1e99256374b73c567af6d94b04f6f6a1f",
+      "matches": true
+    },
+    {
+      "target": "ExpoModulesCore",
+      "archive": "ExpoModulesCore.xcframework.zip",
+      "bytes": 14704803,
+      "sha256": "12045657f529908532a228738415c827c59e4204751b066fe0be14070ee6b5b8",
+      "matches": true
+    },
+    {
+      "target": "ExpoModulesWorklets",
+      "archive": "ExpoModulesWorklets.xcframework.zip",
+      "bytes": 1061342,
+      "sha256": "ca5a7dda2fa79e65e2d045c6e3d3de564bf7f1f427c53c3e6ad6aa3fc3961a60",
+      "matches": true
+    },
+    {
+      "target": "ExpoUI",
+      "archive": "ExpoUI.xcframework.zip",
+      "bytes": 20164125,
+      "sha256": "be679acc0360a5d76b242d4da08931e66a7c7f3431bde92d3c2dda84604d7b9e",
+      "matches": true
+    },
+    {
+      "target": "ExpoAsset",
+      "archive": "ExpoAsset.xcframework.zip",
+      "bytes": 236269,
+      "sha256": "5033336263236764b21b0aa8f44742428aee67ad6f49906fb982d5a81b8ef070",
+      "matches": true
+    },
+    {
+      "target": "ExpoBrownfield",
+      "archive": "ExpoBrownfield.xcframework.zip",
+      "bytes": 1177657,
+      "sha256": "ac1e2a6b58ca2077c7dd175ab9a6cd1f341fc7378b57883afa6c88ad5d2d42b4",
+      "matches": true
+    },
+    {
+      "target": "Libffi",
+      "archive": "Libffi.xcframework.zip",
+      "bytes": 52120,
+      "sha256": "6a50e1bc7fb52c15372278b54e721e4f22887a50ba7bdd9bf93bb6c3507795cf",
+      "matches": true
+    },
+    {
+      "target": "TNSWidgets",
+      "archive": "TNSWidgets.xcframework.zip",
+      "bytes": 5898178,
+      "sha256": "861178adca25cb37cbc9372566da3ab7bbb09ee81a552a667c78025b257f214e",
+      "matches": true
+    },
+    {
+      "target": "NSCWinterTC",
+      "archive": "NSCWinterTC.xcframework.zip",
+      "bytes": 2843711,
+      "sha256": "2399fcd150e44cf6fff99beb2d3ddc483c6c527830d176293852f44378e83190",
+      "matches": true
+    },
+    {
+      "target": "NodeMobile",
+      "archive": "NodeMobile.xcframework.zip",
+      "bytes": 62632862,
+      "sha256": "4961d30c9f061d04f6ba7ab02e16505b4e6100a4aedc43a3f27d57fb29ff5597",
+      "matches": true
+    },
+    {
+      "target": "Python",
+      "archive": "Python.xcframework.zip",
+      "bytes": 38395469,
+      "sha256": "cd0978e95d2b68ac234cf2bad7d8ac83e4ed3afd6266bee402141e3ed9eb2d13",
+      "matches": true
+    },
+    {
+      "target": "HanlinExpoHeaderSupport",
+      "archive": "HanlinExpoHeaderSupport.zip",
+      "bytes": 10675909,
+      "sha256": "285d6dbddb991793b50ef3b6af20bde86eb6533d558d5b3a57089ee5482f0286",
+      "matches": true
+    },
+    {
+      "target": "HanlinExpoWidgetRuntimeSupport",
+      "archive": "HanlinExpoWidgetRuntimeSupport.zip",
+      "bytes": 40427,
+      "sha256": "66cac4ec9da1f7b600bfdf0e2444964daf6fab96b83cce29c649430e69f481d0",
+      "matches": true
+    },
+    {
+      "target": "HanlinNativeScriptHostSupport",
+      "archive": "HanlinNativeScriptHostSupport.zip",
+      "bytes": 12838209,
+      "sha256": "2d9914f46f58016e2277dcf00621c188761e1978ec535b5563f39fe36ed5d2e9",
+      "matches": true
+    },
+    {
+      "target": "HanlinNodeHostSupport",
+      "archive": "HanlinNodeHostSupport.zip",
+      "bytes": 78636985,
+      "sha256": "660eacd1658cb9892ba3b1570bc192fd33151b313f1ffdaa61da40b73d3a93d1",
+      "matches": true
+    },
+    {
+      "target": "HanlinPythonHostSupport",
+      "archive": "HanlinPythonHostSupport.zip",
+      "bytes": 360,
+      "sha256": "9a69b3ab8a633dfa68df54bc94a780593372eec8305ca6df6962d4ff0aae89a8",
+      "matches": true
+    }
+  ],
+  "producerComplete": false,
+  "published": false,
+  "consumerInstalled": false
+}
