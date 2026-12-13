@@ -1,0 +1,86 @@
+{
+  "scope": "CURRENT_INLINE_ADAPTER_14_ONLY",
+  "sourceSHA": "60cb8f5f1a24920123fe1bc163593ad2caaf13db",
+  "sourceParentSHA": "529b92295617c40861db4378a152c7647a578f99",
+  "controlsTakenFrom": "746bdea6f6a6ffed0f92150ce1ede3b9d18aecce",
+  "manifestSHA256": "1c6f25bbee5f08312ac10d449b0b430914aac91abae8499edeab3a5b9f20b643",
+  "sourceInputs2122Unchanged": true,
+  "runtimeTestsUnchanged": true,
+  "exactTestNames": [
+    "NotebookInlineMiniAppsTests.NotebookInlineMiniAppsTests/testOriginalAuthoringAndIdentityProduceIndependentDocuments",
+    "NotebookInlineMiniAppsTests.NotebookInlineMiniAppsTests/testForeignNativeDocumentOrInstanceNeverRebindsOriginalPayload",
+    "NotebookInlineMiniAppsTests.NotebookInlineMiniAppsTests/testUnknownTopLevelAndNestedOriginalFieldsStayOpaque",
+    "NotebookInlineMiniAppsTests.NotebookInlineMiniAppsTests/testSetOrderIsSemanticButStateArrayOrderAndDuplicateSetMembersArePreserved",
+    "NotebookInlineMiniAppsTests.NotebookInlineMiniAppsTests/testImportedProfileCannotGrantItselfCapabilitiesOrCatalogs",
+    "NotebookInlineMiniAppsTests.NotebookInlineMiniAppsTests/testSummaryIsBoundedWhileOriginalPlainTextAndStateRemainComplete",
+    "NotebookInlineMiniAppsTests.NotebookInlineMiniAppsTests/testNativeStagingErrorRemainsUntilSuccessfulStageOrAuthoritativeReplacement",
+    "NotebookInlineMiniAppsTests.NotebookInlineMiniAppsTests/testSynchronousNativeReplacementCannotBeOverwrittenByRetiredEmission",
+    "NotebookInlineMiniAppsTests.NotebookInlineMiniAppsTests/testSynchronousNativeRevocationCannotPublishTheRetiredDocument",
+    "NotebookInlineMiniAppsTests.NotebookInlineMiniAppsTests/testDefaultActionsAreDeniedAndSuspendedExplicitActionIsFencedOnRevoke",
+    "NotebookInlineMiniAppsTests.NotebookInlineMiniAppsTests/testPublicFactoryCreatesOriginalPresentationsAndFencesOnlyTheRevokedInstance",
+    "NotebookInlineMiniAppsTests.NotebookInlineMiniAppsTests/testAuthoringBindingStagesOriginalContentAndRetiresAcrossUndoAndRedo",
+    "NotebookInlineMiniAppsTests.NotebookInlineMiniAppsTests/testAuthoringBindingRetiresDuringSynchronousSameValueReplacementOrClose",
+    "NotebookInlineMiniAppsTests.NotebookInlineMiniAppsTests/testAuthoringBindingKeepsNativeRejectionUntilTheExactRetryStages"
+  ],
+  "excludedAcceptedNative15": [
+    "NotebookInlineMiniAppsTests.NotebookTextStudioInstanceAccessTests/testReadPreservesTheFullNativeReferenceAndOpaqueOriginalState",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioInstanceAccessTests/testCurrentOperationReplayUsesTheOriginalOldReferenceWithoutAnotherEdit",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioInstanceAccessTests/testCompleteReferenceIdentityAndExpectedPayloadSubstitutionsDoNotWrite",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioInstanceAccessTests/testActualAppliedOutcomeSurvivesSynchronousRetirementAndCancellation",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioInstanceAccessTests/testOriginalOuterFlushStagesOnceAndHeldSaveRetainsItsUnconfirmedReceipt",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioInstanceAccessTests/testAuthoritativeNativeRestoreRevokesOldAccessAndIssuesANewGeneration",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioInstanceAccessTests/testOriginalDuplicateAndInstanceExportKeepOpaqueBytesAndActualNativeIdentity",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioInstanceAccessTests/testActualAppKitEditRefusalAllowsOnlyTheOriginalNativeRetry",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioMountedPresentationTests/testOriginalOuterSaveWaitsForAcquisitionAndDrainsSameNativeHandle",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioMountedPresentationTests/testRetirementReleasesLateHandleWithoutPublicationOrAnotherAcquisition",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioMountedPresentationTests/testCurrentNativeSnapshotIsAdoptedBeforeTheDelayedHandleIsPublished",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioMountedPresentationTests/testOriginalInputFailureDoesNotAcknowledgeCloseAndCanRetry",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioMountedPresentationTests/testMatchingEnvelopeIdentitiesInTwoNativeEditorsDoNotShareAHandleOrWriter",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioMountedPresentationTests/testFailedAcquisitionRetriesSameAccessOnlyAfterThePreviousAttemptFinished",
+    "NotebookInlineMiniAppsTests.NotebookTextStudioMountedPresentationTests/testRetiredFailedAcquisitionCannotRetryAgainstTheReplacementNativeOwner"
+  ],
+  "originalWholeAndStepTimeoutsUnchanged": true,
+  "originalFourPinsAndResolveRouteUnchanged": true,
+  "retentionPhasePrePopenFixIncludedFrom6ec": true,
+  "workflowSHA256": "8d4578f56b47c2cc57f046e59a9fa1a81de6364660af460f449614c338104061",
+  "controlDeltas": [
+    {
+      "name": "build_only.py",
+      "beforeSHA256": "b9bff74e2ae3ce08bd58f4764ddb2b78fdbae57f64ea1a27ac78ca979503a017",
+      "afterSHA256": "54e29b8cbd22161049ad9a84aee0f43b16b67e0dfa2f82b6c583c492e1b4135a",
+      "diff": "--- native15/build_only.py\n+++ inline-adapter14/build_only.py\n@@ -11 +11 @@\n-manifestPath=source/\"Tools/Validation/native15/manifest.json\"\n+manifestPath=source/\"Tools/Validation/inline-adapter14/manifest.json\"\n@@ -14 +14 @@\n-result={\"executedTests\":0,\"testOutcome\":\"NOT_RUN\",\"derivedPath\":plan[\"derived\"],\"schema\":1,\"sourceSHA\":manifest[\"sourceSHA\"],\"outcome\":\"BLOCKED\",\"phase\":\"preflight\",\"startedAt\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"sourceFileCount\":len(manifest[\"files\"]),\"expectedTests\":15}\n+result={\"executedTests\":0,\"testOutcome\":\"NOT_RUN\",\"derivedPath\":plan[\"derived\"],\"schema\":1,\"sourceSHA\":manifest[\"sourceSHA\"],\"outcome\":\"BLOCKED\",\"phase\":\"preflight\",\"startedAt\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"sourceFileCount\":len(manifest[\"files\"]),\"expectedTests\":14}\n@@ -27 +27 @@\n- assert digest(manifestPath)==\"1b878d89c407a1b2074462b47b26fca33ced84fb2fc37839559445b0d8137784\",\"Frozen input manifest changed\"\n+ assert digest(manifestPath)==\"1c6f25bbee5f08312ac10d449b0b430914aac91abae8499edeab3a5b9f20b643\",\"Frozen input manifest changed\"\n@@ -29 +29 @@\n- assert manifest[\"expectedTests\"]==15 and len(manifest[\"files\"])==2122\n+ assert manifest[\"expectedTests\"]==14 and len(manifest[\"files\"])==2122\n"
+    },
+    {
+      "name": "test_only.py",
+      "beforeSHA256": "54827f3d69db38285c84deb538644bdeaadacfba5cc4fa85f59dd548fbdf51a5",
+      "afterSHA256": "e36f2218fac832f8d7c37cccb63239238e416d9c82b67ff94178287dff4804de",
+      "diff": "--- native15/test_only.py\n+++ inline-adapter14/test_only.py\n@@ -11 +11 @@\n-manifestPath=source/\"Tools/Validation/native15/manifest.json\"\n+manifestPath=source/\"Tools/Validation/inline-adapter14/manifest.json\"\n@@ -14 +14 @@\n-result={\"schema\":1,\"sourceSHA\":manifest[\"sourceSHA\"],\"outcome\":\"BLOCKED\",\"phase\":\"preflight\",\"startedAt\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"sourceFileCount\":len(manifest[\"files\"]),\"expectedTests\":15}\n+result={\"schema\":1,\"sourceSHA\":manifest[\"sourceSHA\"],\"outcome\":\"BLOCKED\",\"phase\":\"preflight\",\"startedAt\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"sourceFileCount\":len(manifest[\"files\"]),\"expectedTests\":14}\n@@ -27 +27 @@\n- assert digest(manifestPath)==\"1b878d89c407a1b2074462b47b26fca33ced84fb2fc37839559445b0d8137784\",\"Frozen input manifest changed\"\n+ assert digest(manifestPath)==\"1c6f25bbee5f08312ac10d449b0b430914aac91abae8499edeab3a5b9f20b643\",\"Frozen input manifest changed\"\n@@ -29 +29 @@\n- assert manifest[\"expectedTests\"]==15 and len(manifest[\"files\"])==2122\n+ assert manifest[\"expectedTests\"]==14 and len(manifest[\"files\"])==2122\n@@ -80 +80 @@\n- assert len(selected)==15,(len(selected),selected)\n+ assert len(selected)==14,(len(selected),selected)\n"
+    },
+    {
+      "name": "ci_support.py",
+      "beforeSHA256": "cd8410cb430031e495241d347264232ae86b6684b396df0e611853e8fc043354",
+      "afterSHA256": "e949e00654dfbca42456f333315dc2374891dc99153f3d80377778953c3722a7",
+      "diff": "--- native15/ci_support.py\n+++ inline-adapter14/ci_support.py\n@@ -6,2 +6,2 @@\n-MANIFEST_SHA = \"1b878d89c407a1b2074462b47b26fca33ced84fb2fc37839559445b0d8137784\"\n-BRANCH = \"refs/heads/feat/notebook-miniapps-v3-yoav-20261213-3ebed39c\"\n+MANIFEST_SHA = \"1c6f25bbee5f08312ac10d449b0b430914aac91abae8499edeab3a5b9f20b643\"\n+BRANCH = \"refs/heads/feat/notebook-miniapps-adapter14-v3-yoav-20261213-3ebed39c\"\n@@ -70 +70 @@\n-    manifest_path = source / \"Tools/Validation/native15/manifest.json\"\n+    manifest_path = source / \"Tools/Validation/inline-adapter14/manifest.json\"\n@@ -75 +75 @@\n-    assert manifest[\"expectedTests\"] == len(set(manifest[\"testNames\"])) == 15\n+    assert manifest[\"expectedTests\"] == len(set(manifest[\"testNames\"])) == 14\n"
+    },
+    {
+      "name": "coordinator.py",
+      "beforeSHA256": "ccff2086185f968881477f3ab96fbc278393e7a4a90ae9b107ec898bc5756a3e",
+      "afterSHA256": "19d5dcaa56888a1d8337f6e7df9ffa154436bafef8d6a14b2110ad5aa92364d9",
+      "diff": "--- native15/coordinator.py\n+++ inline-adapter14/coordinator.py\n@@ -1 +1 @@\n-\"\"\"Run the original native15 phases once, then independently close their owned scope.\"\"\"\n+\"\"\"Run the original inline-adapter14 phases once, then independently close their owned scope.\"\"\"\n@@ -24 +24 @@\n-    return temp / (\"notebook-native15-\" + SOURCE_SHA[:12] + \"-\" + run_id + \"-\" + attempt)\n+    return temp / (\"notebook-inline-adapter14-\" + SOURCE_SHA[:12] + \"-\" + run_id + \"-\" + attempt)\n@@ -184 +184 @@\n-    assert HERE == source / \"Tools/Validation/native15\"\n+    assert HERE == source / \"Tools/Validation/inline-adapter14\"\n@@ -190,2 +190,2 @@\n-    assert changed and all(p == \".github/workflows/notebook-native15.yml\" or\n-                           p.startswith(\"Tools/Validation/native15/\") for p in changed)\n+    assert changed and all(p == \".github/workflows/notebook-inline-adapter14.yml\" or\n+                           p.startswith(\"Tools/Validation/inline-adapter14/\") for p in changed)\n@@ -209 +209 @@\n-         \"controlFiles\": {\"Tools/Validation/native15/\" + n: sha(HERE / n) for n in CONTROL_NAMES},\n+         \"controlFiles\": {\"Tools/Validation/inline-adapter14/\" + n: sha(HERE / n) for n in CONTROL_NAMES},\n@@ -211 +211 @@\n-    c[\"controlFiles\"][\".github/workflows/notebook-native15.yml\"] = sha(source / \".github/workflows/notebook-native15.yml\")\n+    c[\"controlFiles\"][\".github/workflows/notebook-inline-adapter14.yml\"] = sha(source / \".github/workflows/notebook-inline-adapter14.yml\")\n@@ -245 +245 @@\n-    item = {\"phase\": phase, \"label\": \"com.notebook.qa.native15.\" + c[\"runKey\"] + \"-\" + phase,\n+    item = {\"phase\": phase, \"label\": \"com.notebook.qa.inline-adapter14.\" + c[\"runKey\"] + \"-\" + phase,\n@@ -292 +292 @@\n-        assert native[\"testCountPassed\"] == 15 and not native[\"missingOrFailed\"] and not native[\"unexpectedCases\"]\n+        assert native[\"testCountPassed\"] == 14 and not native[\"missingOrFailed\"] and not native[\"unexpectedCases\"]\n@@ -331 +331 @@\n-            print(\"::group::native15/\" + p.name, flush=True)\n+            print(\"::group::inline-adapter14/\" + p.name, flush=True)\n@@ -338 +338 @@\n-                print(\"::group::native15/GUI/\" + p.name, flush=True)\n+                print(\"::group::inline-adapter14/GUI/\" + p.name, flush=True)\n"
+    },
+    {
+      "name": "product_retention.py",
+      "beforeSHA256": "60b8ca58f5a12e8d9c19cc4a89e529aef9031a1ffda228eec8cce3582df30235",
+      "afterSHA256": "7c262cc8a4c598b500721aeb63e5ad0120e4fa3631f6626cd96f2f805aaf2806",
+      "diff": "--- native15/product_retention.py\n+++ inline-adapter14/product_retention.py\n@@ -123 +123 @@\n-    shutil.copy2(Path(c[\"source\"]) / \"Tools/Validation/native15/manifest.json\", destination / \"SOURCE-MANIFEST.json\")\n+    shutil.copy2(Path(c[\"source\"]) / \"Tools/Validation/inline-adapter14/manifest.json\", destination / \"SOURCE-MANIFEST.json\")\n"
+    },
+    {
+      "name": "submit_gui_job.py",
+      "beforeSHA256": "fd93e57569715d3f556f92a0a181224ee90a97b78836684fe29d9462d118de9e",
+      "afterSHA256": "2a6cf0a39a514d6d8059f11cb7bd174ce20ecbaf039212bde06ab22322719d44",
+      "diff": "--- native15/submit_gui_job.py\n+++ inline-adapter14/submit_gui_job.py\n@@ -16,2 +16,2 @@\n-label = \"com.notebook.qa.native15.\" + name\n-program = [c[\"python\"], \"-B\", str(Path(c[\"source\"]) / \"Tools/Validation/native15\" /\n+label = \"com.notebook.qa.inline-adapter14.\" + name\n+program = [c[\"python\"], \"-B\", str(Path(c[\"source\"]) / \"Tools/Validation/inline-adapter14\" /\n"
+    }
+  ],
+  "sourceSparseWorktreeForecastBytes": 4194304,
+  "sourceOnly": true
+}
