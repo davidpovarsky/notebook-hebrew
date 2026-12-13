@@ -1,0 +1,72 @@
+{
+  "schema": "NotebookCopy03AD02ReadCustody.v1",
+  "noAdditionalInventory": true,
+  "GCPReaderSource": "import sys\nsys.dont_write_bytecode=True\nimport os,json,hashlib,stat,signal\nsignal.alarm(20)\nROOT=\"/mnt/development/projects/evidence/notebook-cache-copy03-c391b700-20261213-3ffe18bd/actual-02\"\nnames=['TRANSPORT-RESULT.json','PHYSICAL-CLOSURE.json','import-STDERR.log','import-STDOUT.log','import-SSH-ENTRY.json','import-PHYSICAL-STDOUT.log','import-PHYSICAL-STDERR.log','ADMISSION.actual.json','import-REMOTE.actual.py']\nrows={}\nfor name in names:\n fd=os.open(ROOT+'/'+name,os.O_RDONLY|os.O_NOFOLLOW)\n with os.fdopen(fd,'rb') as f:\n  s=os.fstat(f.fileno());assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_size<=131072\n  b=f.read(131073);assert len(b)==s.st_size\n rows[name]={'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'raw':b.decode()}\nprint(json.dumps({'readOnly':True,'children':0,'MacCalls':0,'files':rows}),flush=True)\n",
+  "GCPProviderReturncode": 0,
+  "GCPFiles": {
+    "TRANSPORT-RESULT.json": {
+      "bytes": 469,
+      "sha256": "990812b3e0eb9349ae84069db17a15039e118a597144d2821f593b03bb5d5ba1"
+    },
+    "PHYSICAL-CLOSURE.json": {
+      "bytes": 10215,
+      "sha256": "6e7df82861d80c6c4448764890908515f76c5db5634a2710205ffb23570333a5"
+    },
+    "import-STDERR.log": {
+      "bytes": 740,
+      "sha256": "c6e95a82208894932bd431810877ecb0319c2811a68a46c93763d7b0c4a3f5ca"
+    },
+    "import-STDOUT.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "import-SSH-ENTRY.json": {
+      "bytes": 108,
+      "sha256": "57733be67a6f7b22774d5e6d54a63c7d69b06e0faac26de9cd2c49e33927b11e"
+    },
+    "import-PHYSICAL-STDOUT.log": {
+      "bytes": 4099,
+      "sha256": "46983542767677d15e545f79ea4104a3712a16cb357e0f1f4a84304775950ee0"
+    },
+    "import-PHYSICAL-STDERR.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ADMISSION.actual.json": {
+      "bytes": 2941,
+      "sha256": "0f10e285c1ec98500f85f42ac4e2bf76e32cb01db8d2cf3d2e959dfb6c42ce98"
+    },
+    "import-REMOTE.actual.py": {
+      "bytes": 66844,
+      "sha256": "6c8adff957671f71d845bcf4a6a83982dd100d00de5f05e4cee17d0defe3a002"
+    }
+  },
+  "MacFiles": [
+    {
+      "name": "RESULT.json",
+      "ok": true,
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-source-stage-03/RESULT.json",
+      "encoding": "utf-8",
+      "total_lines": 40,
+      "total_lines_exact": true,
+      "lines_returned": 40,
+      "size_bytes": 1142,
+      "truncated": false,
+      "modified_at": "2026-12-13T00:58:43+0000",
+      "sha256": "b662b462e83deb00b7b11d4a1f3ea402007a1ad4e0b13b5e94ba84b2ac7ec82c"
+    },
+    {
+      "name": "PHYSICAL-CLOSURE.json",
+      "ok": true,
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-source-stage-03/PHYSICAL-CLOSURE.json",
+      "encoding": "utf-8",
+      "total_lines": 301,
+      "total_lines_exact": true,
+      "lines_returned": 301,
+      "size_bytes": 6772,
+      "truncated": false,
+      "modified_at": "2026-12-13T00:58:47+0000",
+      "sha256": "ee0306ce1d054aa7de8764ae683ec97cde77e4775cbaa7f78c631750b550438e"
+    }
+  ]
+}
