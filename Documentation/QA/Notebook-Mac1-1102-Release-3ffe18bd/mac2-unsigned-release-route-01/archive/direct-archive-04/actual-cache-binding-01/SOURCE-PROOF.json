@@ -1,0 +1,368 @@
+{
+  "PythonNativeExecution": false,
+  "actualQualification": {
+    "CACHE-FILES.mac-raw.json": {
+      "bytes": 895601,
+      "commit": "c363cb37ff68950305526a30322c7ef7fc78c29f",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-02/actual-01/CACHE-FILES.mac-raw.json",
+      "repository": "davidpovarsky/notebook-hebrew",
+      "sha256": "9b4588dff272dd16d53f0dd8a0d9c9683ae13af43944c14f5bedd05ad7a9baa5"
+    },
+    "PHYSICAL-CLOSURE.json": {
+      "bytes": 62645,
+      "commit": "c363cb37ff68950305526a30322c7ef7fc78c29f",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-02/actual-01/PHYSICAL-CLOSURE.json",
+      "repository": "davidpovarsky/notebook-hebrew",
+      "sha256": "7af7a94ff41179a59efc21a1a1a0dad63231c8298b04878a3f469ab4eb5d440d"
+    },
+    "PHYSICAL-CLOSURE.mac-raw.json": {
+      "bytes": 45199,
+      "commit": "c363cb37ff68950305526a30322c7ef7fc78c29f",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-02/actual-01/PHYSICAL-CLOSURE.mac-raw.json",
+      "repository": "davidpovarsky/notebook-hebrew",
+      "sha256": "e271ec1fc26063a4a6a06b73a759931fc473ff07216d7a6e7c223c25533c97d7"
+    },
+    "PROVIDER-TERMINAL.raw.json": {
+      "bytes": 1430,
+      "commit": "c363cb37ff68950305526a30322c7ef7fc78c29f",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-02/actual-01/PROVIDER-TERMINAL.raw.json",
+      "repository": "davidpovarsky/notebook-hebrew",
+      "sha256": "28ff7fbaf50e755d68cd824d88e0a6d8a4a143c7ae12d62e152f7a0e812ddb0f"
+    },
+    "RESULT.mac-raw.json": {
+      "bytes": 8746,
+      "commit": "c363cb37ff68950305526a30322c7ef7fc78c29f",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-02/actual-01/RESULT.mac-raw.json",
+      "repository": "davidpovarsky/notebook-hebrew",
+      "sha256": "0e7ac788a431174ff3b91b00b35e384c8e1c25dbb210920f57995c47fb9602c2"
+    }
+  },
+  "baseline": {
+    "approvedEntry": {
+      "bytes": 6540,
+      "commit": "7cc93e2926f2bb4ac30627662a9415ef30af3256",
+      "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-01/prospective-archive-consumer-01/ARCHIVE-ENTRY.prepared.py",
+      "repository": "davidpovarsky/notebook-hebrew",
+      "sha256": "563d6b512b34bf9f23531b0fa1f09d9daf9b22e70447d892d4ea14a286bb15ac"
+    },
+    "commit": "8a49911d2947af5cf0ea8fcd00dc8aec31e72f20",
+    "directory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/direct-archive-04"
+  },
+  "change": "Apply the already-reviewed 402-byte 7cc entry derivation and bind its three cache-plan fields to actual qualifier02 PASS. All other edits are dependent hashes/bytes and one preservation description.",
+  "checks": {
+    "approvedEntryExact": true,
+    "destinationExact": true,
+    "noWrites": true,
+    "oldFailedPreserved": true,
+    "opaqueQualified": true,
+    "outerUnchanged": true,
+    "packageQualified": true,
+    "packageRows": true,
+    "physicalUnchanged": true,
+    "requiredReceiptFields": true,
+    "resultPass": true,
+    "runtimeUnset": true,
+    "sourceRows": true,
+    "tableHash": true
+  },
+  "consumerSemantics": {
+    "additionalPredicate": false,
+    "comparison": "Full original tree_manifest(cache.sources) equality; no excluded metadata or reordered native consumer.",
+    "controllerBodyUnchanged": true,
+    "lines": "182-189 and 203-204/275-277",
+    "packageBehavior": "c263 snapshots the current qualified package repository rows and requires them unchanged after Archive; no old donor/count/schema assumption.",
+    "receiptRequired": {
+      "alternateTargetsOwned": true,
+      "destination": "/Users/m1/caches/managed/sources/b6d05440205f2e8c330f237e",
+      "independentFileInodes": true,
+      "manifestPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-qualify-02/CACHE-FILES.json",
+      "manifestSHA256": "9b4588dff272dd16d53f0dd8a0d9c9683ae13af43944c14f5bedd05ad7a9baa5",
+      "outcome": "PASS",
+      "sourceUnchanged": true
+    },
+    "tableField": "destinationAfter"
+  },
+  "hostCalls": 0,
+  "jsonLeaves": [
+    {
+      "after": "9b4588dff272dd16d53f0dd8a0d9c9683ae13af43944c14f5bedd05ad7a9baa5",
+      "before": "ebc5d5fcc23a9013f23ad83ca1cd210d3e2cd71fb1b84d9ba839be8abd9d86e3",
+      "path": "PLAN.archive.attempt-04.json/cacheFilesSHA256"
+    },
+    {
+      "after": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-qualify-02/RESULT.json",
+      "before": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-source-stage-02/RESULT.json",
+      "path": "PLAN.archive.attempt-04.json/cacheStageReceiptPath"
+    },
+    {
+      "after": "0e7ac788a431174ff3b91b00b35e384c8e1c25dbb210920f57995c47fb9602c2",
+      "before": "7825293b8223e52bf4d0d5ae7ad6d33dbf1586eff8447abdf7ec986a4bb98e1f",
+      "path": "PLAN.archive.attempt-04.json/cacheStageReceiptSHA256"
+    },
+    {
+      "after": "ef8de3151a1b4c04c7c239131bb0b7ead3889c2126f5ed6ac6e0309a5417060b",
+      "before": "f9f7b8888edd76548bec59ed309225dfe00723ea200008ed8de4548c1a25e7b9",
+      "path": "PLAN.archive.attempt-04.json/preparedRecipeSHA256"
+    },
+    {
+      "after": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/five-pins15.tar.gz",
+      "before": "/Users/m1/caches/managed/sources/1c27976098a9f84a2c9d9f4a",
+      "path": "UNSIGNED-ARCHIVE.attempt-04.json/cacheCopyContract/source"
+    },
+    {
+      "after": "NEW_VERIFIED_ARCHIVE_CACHE",
+      "path": "UNSIGNED-ARCHIVE.attempt-04.json/cacheCopyContract/artifactKind"
+    },
+    {
+      "after": "9b4588dff272dd16d53f0dd8a0d9c9683ae13af43944c14f5bedd05ad7a9baa5",
+      "before": "ebc5d5fcc23a9013f23ad83ca1cd210d3e2cd71fb1b84d9ba839be8abd9d86e3",
+      "path": "UNSIGNED-ARCHIVE.attempt-04.json/cacheFilesSHA256"
+    },
+    {
+      "after": "0e7ac788a431174ff3b91b00b35e384c8e1c25dbb210920f57995c47fb9602c2",
+      "before": "7825293b8223e52bf4d0d5ae7ad6d33dbf1586eff8447abdf7ec986a4bb98e1f",
+      "path": "UNSIGNED-ARCHIVE.attempt-04.json/cacheStageReceiptSHA256"
+    },
+    {
+      "after": "9b4588dff272dd16d53f0dd8a0d9c9683ae13af43944c14f5bedd05ad7a9baa5",
+      "before": "ebc5d5fcc23a9013f23ad83ca1cd210d3e2cd71fb1b84d9ba839be8abd9d86e3",
+      "path": "EXECUTION-BINDING.direct.json/archivePlan/cacheFilesSHA256"
+    },
+    {
+      "after": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-qualify-02/RESULT.json",
+      "before": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-source-stage-02/RESULT.json",
+      "path": "EXECUTION-BINDING.direct.json/archivePlan/cacheStageReceiptPath"
+    },
+    {
+      "after": "0e7ac788a431174ff3b91b00b35e384c8e1c25dbb210920f57995c47fb9602c2",
+      "before": "7825293b8223e52bf4d0d5ae7ad6d33dbf1586eff8447abdf7ec986a4bb98e1f",
+      "path": "EXECUTION-BINDING.direct.json/archivePlan/cacheStageReceiptSHA256"
+    },
+    {
+      "after": "ef8de3151a1b4c04c7c239131bb0b7ead3889c2126f5ed6ac6e0309a5417060b",
+      "before": "f9f7b8888edd76548bec59ed309225dfe00723ea200008ed8de4548c1a25e7b9",
+      "path": "EXECUTION-BINDING.direct.json/archivePlan/preparedRecipeSHA256"
+    },
+    {
+      "after": "2cde437acdef227c5516b0aa0a8691226cdd4b27eb20cfb8e44ea7cda025bea8",
+      "before": "105710832ab8c65d8dcc701bdb8fd21f90a05fb6ed5422c534a623a6cf9c9ed1",
+      "path": "EXECUTION-BINDING.direct.json/attempt04/archivePlanSHA256"
+    },
+    {
+      "after": "ef8de3151a1b4c04c7c239131bb0b7ead3889c2126f5ed6ac6e0309a5417060b",
+      "before": "f9f7b8888edd76548bec59ed309225dfe00723ea200008ed8de4548c1a25e7b9",
+      "path": "EXECUTION-BINDING.direct.json/attempt04/archiveRecipeSHA256"
+    },
+    {
+      "after": 10382,
+      "before": 10379,
+      "path": "EXECUTION-BINDING.direct.json/attempt04/files/PLAN.archive.actual.json/bytes"
+    },
+    {
+      "after": "2cde437acdef227c5516b0aa0a8691226cdd4b27eb20cfb8e44ea7cda025bea8",
+      "before": "105710832ab8c65d8dcc701bdb8fd21f90a05fb6ed5422c534a623a6cf9c9ed1",
+      "path": "EXECUTION-BINDING.direct.json/attempt04/files/PLAN.archive.actual.json/sha256"
+    },
+    {
+      "after": 8116,
+      "before": 8011,
+      "path": "EXECUTION-BINDING.direct.json/attempt04/files/UNSIGNED-ARCHIVE.actual.json/bytes"
+    },
+    {
+      "after": "ef8de3151a1b4c04c7c239131bb0b7ead3889c2126f5ed6ac6e0309a5417060b",
+      "before": "f9f7b8888edd76548bec59ed309225dfe00723ea200008ed8de4548c1a25e7b9",
+      "path": "EXECUTION-BINDING.direct.json/attempt04/files/UNSIGNED-ARCHIVE.actual.json/sha256"
+    },
+    {
+      "after": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-qualify-02/PHYSICAL-CLOSURE.json",
+      "before": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-source-stage-02/PHYSICAL-CLOSURE.json",
+      "path": "EXECUTION-BINDING.direct.json/copyPhysical/path"
+    },
+    {
+      "after": "e271ec1fc26063a4a6a06b73a759931fc473ff07216d7a6e7c223c25533c97d7",
+      "before": "1c862b14e48a4bef128cf2db5f27be6983207ab2dd39d7ca2dda82b060481392",
+      "path": "EXECUTION-BINDING.direct.json/copyPhysical/sha256"
+    },
+    {
+      "after": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-qualify-02/RESULT.json",
+      "before": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-source-stage-02/RESULT.json",
+      "path": "EXECUTION-BINDING.direct.json/copyResult/path"
+    },
+    {
+      "after": "0e7ac788a431174ff3b91b00b35e384c8e1c25dbb210920f57995c47fb9602c2",
+      "before": "7825293b8223e52bf4d0d5ae7ad6d33dbf1586eff8447abdf7ec986a4bb98e1f",
+      "path": "EXECUTION-BINDING.direct.json/copyResult/sha256"
+    },
+    {
+      "after": "563d6b512b34bf9f23531b0fa1f09d9daf9b22e70447d892d4ea14a286bb15ac",
+      "before": "0efa96d269da128f018705b4ee51f47337e3386cf8fd91b3bfd46fa578a171f8",
+      "path": "PLAN.direct.json/attempt04Chain/entry"
+    },
+    {
+      "after": "2cde437acdef227c5516b0aa0a8691226cdd4b27eb20cfb8e44ea7cda025bea8",
+      "before": "105710832ab8c65d8dcc701bdb8fd21f90a05fb6ed5422c534a623a6cf9c9ed1",
+      "path": "PLAN.direct.json/attemptArchivePlanSHA256"
+    },
+    {
+      "after": "ef8de3151a1b4c04c7c239131bb0b7ead3889c2126f5ed6ac6e0309a5417060b",
+      "before": "f9f7b8888edd76548bec59ed309225dfe00723ea200008ed8de4548c1a25e7b9",
+      "path": "PLAN.direct.json/attemptArchiveRecipeSHA256"
+    },
+    {
+      "after": "1d72ff2e5f49a533a894ce775c54bb61f42531987231a994d303ceb0542f52b3",
+      "before": "b9306ae9f199f1304f2cd8f0a4130e0c702490e106212ad8b0e942b9ccfe8c92",
+      "path": "PLAN.direct.json/executionBindingSHA256"
+    },
+    {
+      "after": "563d6b512b34bf9f23531b0fa1f09d9daf9b22e70447d892d4ea14a286bb15ac",
+      "before": "0efa96d269da128f018705b4ee51f47337e3386cf8fd91b3bfd46fa578a171f8",
+      "path": "PLAN.direct.json/executionControls/ARCHIVE-ENTRY.template.py"
+    },
+    {
+      "after": 51126,
+      "before": 51018,
+      "path": "PLAN.direct.json/localControlProvision/bytesBeforeAdmission"
+    },
+    {
+      "after": "Frozen57/source710/manifest731751, five pins, managed keys, Xcode27.0/27A266a/SDK27.0, locks and c263/6242/6b57/kernel91d9 unchanged. Qualified02 actual cache replaces the consumed old copy02 receipt/table binding; old baseline and failed01/02/03 history remain intact.",
+      "before": "Frozen57/source710/manifest731751, original five pins/private cache/managed keys and old copy02 ebc5 consumer, Xcode27.0/27A266a/SDK27.0, locks and c263/6242/6b57/kernel91d9 remain unchanged. Only04 namespaces and latest03 history linkage differ from e17b; all failed history remains protected.",
+      "path": "PLAN.direct.json/preservation"
+    },
+    {
+      "after": "1d72ff2e5f49a533a894ce775c54bb61f42531987231a994d303ceb0542f52b3",
+      "before": "b9306ae9f199f1304f2cd8f0a4130e0c702490e106212ad8b0e942b9ccfe8c92",
+      "path": "ADMISSION.direct.example.json/executionBindingSHA256"
+    },
+    {
+      "after": "2cde437acdef227c5516b0aa0a8691226cdd4b27eb20cfb8e44ea7cda025bea8",
+      "before": "105710832ab8c65d8dcc701bdb8fd21f90a05fb6ed5422c534a623a6cf9c9ed1",
+      "path": "ADMISSION.direct.example.json/planSHA256"
+    }
+  ],
+  "limits": {
+    "closureReserveSeconds": 180,
+    "commandLimitSeconds": 3000,
+    "newDiskForecastBytes": 5368709120,
+    "operatingDiskMarginBytes": 4294967296,
+    "operatingRAMMarginBytes": 2147483648,
+    "ownRAMForecastBytes": 3221225472,
+    "wholeSeconds": 3180
+  },
+  "noAdditionalPreparationOrCacheReconstruction": true,
+  "noAutomaticArchiveOrRetry": true,
+  "pairs": [
+    {
+      "afterSHA256": "563d6b512b34bf9f23531b0fa1f09d9daf9b22e70447d892d4ea14a286bb15ac",
+      "beforeSHA256": "0efa96d269da128f018705b4ee51f47337e3386cf8fd91b3bfd46fa578a171f8",
+      "exactBothWays": true,
+      "file": "ARCHIVE-ENTRY.template.py",
+      "forward": "ENTRY-CACHE.diff",
+      "forwardSHA256": "fdc7fe2f22b84f72a195d363f069ae0d56623ac97595adf29c8ef09cf80675fc",
+      "inverse": "ENTRY-CACHE.inverse.diff",
+      "inverseSHA256": "78374a9230214a2a2a2ceb75adc85c5cf79fb7b3628d96ec7a6a46f805e149e7"
+    },
+    {
+      "afterSHA256": "2cde437acdef227c5516b0aa0a8691226cdd4b27eb20cfb8e44ea7cda025bea8",
+      "beforeSHA256": "105710832ab8c65d8dcc701bdb8fd21f90a05fb6ed5422c534a623a6cf9c9ed1",
+      "exactBothWays": true,
+      "file": "PLAN.archive.attempt-04.json",
+      "forward": "ARCHIVE-PLAN-CACHE.diff",
+      "forwardSHA256": "78c2d9828f59dc4160481cc1e9717a23be5559961a6b4b9cd362dca4aab38240",
+      "inverse": "ARCHIVE-PLAN-CACHE.inverse.diff",
+      "inverseSHA256": "9cb912d488d41c426d1c2d70a7187f0e9612c8a4caf1e05f1cc8c43934e1ed6c"
+    },
+    {
+      "afterSHA256": "ef8de3151a1b4c04c7c239131bb0b7ead3889c2126f5ed6ac6e0309a5417060b",
+      "beforeSHA256": "f9f7b8888edd76548bec59ed309225dfe00723ea200008ed8de4548c1a25e7b9",
+      "exactBothWays": true,
+      "file": "UNSIGNED-ARCHIVE.attempt-04.json",
+      "forward": "RECIPE-CACHE.diff",
+      "forwardSHA256": "57709aaed75876695f24020c046c4a351fdd52ca2098f0594f1ee0306073f792",
+      "inverse": "RECIPE-CACHE.inverse.diff",
+      "inverseSHA256": "c1abdaa407b75531b01c1eaf65dca08a4c74d1cbc52c31e23103a0724ed5959c"
+    },
+    {
+      "afterSHA256": "1d72ff2e5f49a533a894ce775c54bb61f42531987231a994d303ceb0542f52b3",
+      "beforeSHA256": "b9306ae9f199f1304f2cd8f0a4130e0c702490e106212ad8b0e942b9ccfe8c92",
+      "exactBothWays": true,
+      "file": "EXECUTION-BINDING.direct.json",
+      "forward": "CFG-CACHE.diff",
+      "forwardSHA256": "f2727ad845f973439768138858c0d7e6064f678c8a250561b48fc5934ab76669",
+      "inverse": "CFG-CACHE.inverse.diff",
+      "inverseSHA256": "36e53161bc6e04f50b5b6aa2e75c883ea81657b03489e3787542f53bc62eb736"
+    },
+    {
+      "afterSHA256": "bc40a658f8d9852fadbcd04459f1d9dfc375b0b21a76cbf2e077b6cf213885a3",
+      "beforeSHA256": "eb991dc4c255dd3d893c5e0507823b5ff67a7a307de9b495c85156f43327bb19",
+      "exactBothWays": true,
+      "file": "PLAN.direct.json",
+      "forward": "DIRECT-PLAN-CACHE.diff",
+      "forwardSHA256": "45bb2d4ad685899a11ae02c9deea94731986bbe49e8ebd4b8575dd353f1c82f6",
+      "inverse": "DIRECT-PLAN-CACHE.inverse.diff",
+      "inverseSHA256": "11ee0d49bc4bf9fc05a014aef9ed9ad6c74b735edbbf04746cafcecd4535fc10"
+    },
+    {
+      "afterSHA256": "51e27a110a8a190cde883950a227d79b7aa8a60203175382d2f62b6ad746ad48",
+      "beforeSHA256": "bd2481365479d3b235e4afbea815324640ba9e8b90322cc178e8e7c5a5fa2b40",
+      "exactBothWays": true,
+      "file": "DIRECT-DISPATCH.js",
+      "forward": "DISPATCH-PINS.diff",
+      "forwardSHA256": "1d2018187f92bd71af93f90dac1875c4d61475ea979bd1a6127dc08586eaef7f",
+      "inverse": "DISPATCH-PINS.inverse.diff",
+      "inverseSHA256": "8ac61f2678e8369a249c3206edb1e6c07fdfa7ac37dea4f2da6e35953dd559c5"
+    },
+    {
+      "afterSHA256": "8f70ec3dc44b250a90c4e02438ae8ef974a2186f6156434f4b174f816879e711",
+      "beforeSHA256": "48d4fe04015c0b1101a778d49a5f36280dc0f5861ec127701da59b4b2e91e44c",
+      "exactBothWays": true,
+      "file": "ADMISSION.direct.example.json",
+      "forward": "ADMISSION-PINS.diff",
+      "forwardSHA256": "c2eaa4b387bf46f532f2719c4df356b80fcf78a28f701098be4e2e2d8e4b98f2",
+      "inverse": "ADMISSION-PINS.inverse.diff",
+      "inverseSHA256": "e91c1d393f4a97df448d454cdac856343a02b23def72644521f3165dbce25d18"
+    }
+  ],
+  "preserved": {
+    "commandAndEffectiveArgv": true,
+    "controller": "c2634d94",
+    "fivePinsToolchainManagedKeysLocks": true,
+    "frozen57And710": true,
+    "history01_02_03Exact": true,
+    "kernelPhysical": "91d9e198",
+    "launcher": "6242f374",
+    "originalControlsAndStagedFilesExact": true,
+    "outer": "ed983b55",
+    "utility": "6b57d12a"
+  },
+  "readyRun": {
+    "controlRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-attempt-04",
+    "evidencePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/unsigned-archive-04",
+    "identity": "unsigned-archive-direct-04",
+    "providerEvidencePath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/unsigned-archive-direct-04-provider",
+    "requiresSeparateRootRuntimeAdmission": true
+  },
+  "runtimeAuthorized": false,
+  "schema": "NotebookArchive04ActualCacheBindingSourceProof.v1",
+  "sourceOnly": true,
+  "staticExpiredBinding": {
+    "actualAdmissionStillMustPassUnchangedSizeGuard": true,
+    "bootstrapBytes": 130567,
+    "changedForStaticOnly": [
+      "expired 2020 UTC clock",
+      "04 phase",
+      "new CFG/PLAN pins",
+      "retained latest03 result pin"
+    ],
+    "commandBytes": 130637,
+    "executed": false,
+    "executionSHA256": "f6ddf23e4faad5343823f213e1a3e4db57bf8f440ae4febe95f196ab6ee2ab98",
+    "expiredOnly": true,
+    "falseRefusal": "Separate direct Archive admission required",
+    "individualArgLimit": 131072,
+    "inputCommit": "95929ef84ac8285197fff16f73b64067d9602cab",
+    "inputPath": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/direct-archive-03/actual-01/ADMISSION.client.json",
+    "inputSHA256": "2495824b6e58388961f0b79ee84d44b0a72a89b23cc53c80d9c80d980068758b",
+    "remainingShellBytes": 435,
+    "sourceBytes": 97724
+  }
+}

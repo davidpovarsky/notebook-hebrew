@@ -1,0 +1,15 @@
+--- a/DIRECT-DISPATCH.js
++++ b/DIRECT-DISPATCH.js
+@@ -21,9 +21,9 @@
+ function bindDirectUnsignedArchiveAttempt04(files,freshAdmission) {
+  const fixed={
+   "DIRECT-SUPERVISOR.template.py": "ed983b557b0baba4813b182213d8c30b5f4e4340da96a4f6c0fa14bb4feb6a38",
+-  "EXECUTION-BINDING.direct.json": "1d72ff2e5f49a533a894ce775c54bb61f42531987231a994d303ceb0542f52b3",
+-  "PLAN.direct.json": "bc40a658f8d9852fadbcd04459f1d9dfc375b0b21a76cbf2e077b6cf213885a3",
+-  "ARCHIVE-ENTRY.template.py": "563d6b512b34bf9f23531b0fa1f09d9daf9b22e70447d892d4ea14a286bb15ac",
++  "EXECUTION-BINDING.direct.json": "b9306ae9f199f1304f2cd8f0a4130e0c702490e106212ad8b0e942b9ccfe8c92",
++  "PLAN.direct.json": "eb991dc4c255dd3d893c5e0507823b5ff67a7a307de9b495c85156f43327bb19",
++  "ARCHIVE-ENTRY.template.py": "0efa96d269da128f018705b4ee51f47337e3386cf8fd91b3bfd46fa578a171f8",
+   "PHYSICAL-ARCHIVE.template.py": "91d9e1989a7d21939b423aa36d27de45edff885d2ad40a10be73523dff132672"
+ };
+  for(const [name,digest]of Object.entries(fixed))if(hash256(files[name])!==digest)throw Error("Reviewed source mismatch "+name);

@@ -1,0 +1,14 @@
+--- a/ARCHIVE-ENTRY.template.py
++++ b/ARCHIVE-ENTRY.template.py
+@@ -43,11 +43,6 @@
+   assert obj[key].count(spec["originalResultBundlePath"])==1
+   obj[key]=[spec["resultBundlePath"] if v==spec["originalResultBundlePath"] else v for v in obj[key]]
+ plan["evidencePath"]=spec["evidencePath"]
+-for key in ("cacheStageReceiptPath","cacheStageReceiptSHA256","cacheFilesSHA256"):plan[key]=CFG["archivePlan"][key]
+-recipe["cacheStageReceiptSHA256"]=plan["cacheStageReceiptSHA256"]
+-recipe["cacheFilesSHA256"]=plan["cacheFilesSHA256"]
+-recipe["cacheCopyContract"]["source"]=str(Path(plan["stageRoot"])/"inputs/five-pins15.tar.gz")
+-recipe["cacheCopyContract"]["artifactKind"]="NEW_VERIFIED_ARCHIVE_CACHE"
+ plan["preparedRecipePath"]=str(Path(spec["controlRoot"])/"UNSIGNED-ARCHIVE.actual.json")
+ plan["preparedRecipeSHA256"]=spec["archiveRecipeSHA256"]
+ assert plan==CFG["archivePlan"]
