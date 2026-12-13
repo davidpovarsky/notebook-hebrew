@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "sourceSHA": "c808f3c2dba04154dec260e1af30a3b966cc93f5",
+  "count": 5,
+  "target": "NotebookEditorSDKNativeTests",
+  "fixtures": [
+    {
+      "class": "RichTableLayoutTests",
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/RichTableLayoutTests.swift",
+      "sha256": "439fde94525346d8488c856c70b864b60f9881cc67244dabdf7b2f4d9ef701d1",
+      "selectedMethods": [
+        "testImportedAsymmetricPaddingUsesTheMeasuredNativeTextFrame",
+        "testVerticalAlignmentKeepsHebrewCaretsAndHitTestingInTheDrawnText",
+        "testLargeInsetsCannotShrinkTheTextContainerOutsideItsCell"
+      ],
+      "allDeclaredMethods": [
+        "testImportedAsymmetricPaddingUsesTheMeasuredNativeTextFrame",
+        "testVerticalAlignmentKeepsHebrewCaretsAndHitTestingInTheDrawnText",
+        "testLargeInsetsCannotShrinkTheTextContainerOutsideItsCell",
+        "testVerticalArrowUsesThePaddedTargetCell"
+      ]
+    },
+    {
+      "class": "FileOpenerTests",
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/FileOpenerTests.swift",
+      "sha256": "21d8bcf9848280037aad8f5ef6c8ac3b465ef44f45354c89e6a933da4cf5e6aa",
+      "selectedMethods": [
+        "testEachLivePickerKeepsItsOwnSelectionDelegate",
+        "testCancellationIsTerminalAndReleasesCompletionOwner"
+      ],
+      "allDeclaredMethods": [
+        "testEachLivePickerKeepsItsOwnSelectionDelegate",
+        "testCancellationIsTerminalAndReleasesCompletionOwner"
+      ]
+    }
+  ],
+  "caseIdentifiers": [
+    "RichTableLayoutTests/testImportedAsymmetricPaddingUsesTheMeasuredNativeTextFrame",
+    "RichTableLayoutTests/testVerticalAlignmentKeepsHebrewCaretsAndHitTestingInTheDrawnText",
+    "RichTableLayoutTests/testLargeInsetsCannotShrinkTheTextContainerOutsideItsCell",
+    "FileOpenerTests/testEachLivePickerKeepsItsOwnSelectionDelegate",
+    "FileOpenerTests/testCancellationIsTerminalAndReleasesCompletionOwner"
+  ],
+  "invocations": [
+    "NotebookEditorSDKNativeTests/RichTableLayoutTests/testImportedAsymmetricPaddingUsesTheMeasuredNativeTextFrame",
+    "NotebookEditorSDKNativeTests/RichTableLayoutTests/testVerticalAlignmentKeepsHebrewCaretsAndHitTestingInTheDrawnText",
+    "NotebookEditorSDKNativeTests/RichTableLayoutTests/testLargeInsetsCannotShrinkTheTextContainerOutsideItsCell",
+    "NotebookEditorSDKNativeTests/FileOpenerTests/testEachLivePickerKeepsItsOwnSelectionDelegate",
+    "NotebookEditorSDKNativeTests/FileOpenerTests/testCancellationIsTerminalAndReleasesCompletionOwner"
+  ],
+  "preservedFixtures": [
+    {
+      "path": "source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+      "sha256": "f92e943c98b0448b3333d5aea4d089ea056f7999d6812209ba1c265910594df1",
+      "selected": false
+    },
+    {
+      "path": "source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadUITests.swift",
+      "sha256": "2e95a8d8be17e440440c8d05bc0a97596d2ace05aaecf6a8375061a600130783",
+      "selected": false
+    }
+  ],
+  "excludedMacOSOnlyOriginal": "RichTableLayoutTests/testVerticalArrowUsesThePaddedTargetCell",
+  "nativeStatus": "NOT_RUN"
+}

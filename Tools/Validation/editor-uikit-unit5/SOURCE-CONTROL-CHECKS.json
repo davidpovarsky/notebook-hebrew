@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-13T15:06:04.637640+00:00",
+  "sourceSHA": "c808f3c2dba04154dec260e1af30a3b966cc93f5",
+  "scope": "GCP source and synthetic acceptance-control checks only; no Apple compilation/native acceptance",
+  "checks": [
+    {
+      "name": "exact5_two_original_classes_accepted",
+      "result": "PASS"
+    },
+    {
+      "name": "duplicate_tree_case",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "name": "missing_tree_case",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "name": "foreign_class",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "name": "duplicate_raw_start",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "name": "nonzero_skip",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "name": "nonzero_failure",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "name": "wrong_summary_total",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "name": "missing_raw_pass",
+      "result": "REJECTED_AS_REQUIRED"
+    },
+    {
+      "name": "original_snapshot_447_files_and_five_original_method_bodies",
+      "result": "PASS",
+      "files": 447
+    },
+    {
+      "name": "top_level_PBX_IDs_and_direct_original_test_product_references",
+      "result": "PASS",
+      "objectCount": 57
+    }
+  ],
+  "earlierPBXCheckCorrection": "An earlier broad regexp counted nested TargetAttributes references as object definitions and stopped before commit. This readback counts only actual top-level objects; source PBX was unchanged.",
+  "originalDriverSHA256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+  "controlSHA256": {
+    "ci_binding.py": "9feebe3664618a05e1c49e7554d3e2f8f8deb2d01bddf158f102e80986722639",
+    "test_only.py": "3332773d722a64f6e2bda6da430886eee6b7e2197031537a75da469fc01f7874",
+    "original_uikit.py": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "coordinator.py": "3f5242a268bc1bd05175dbfc57d1ce8bfaf09560a9b9c07e24c5a4500dc5d197",
+    "submit_gui_job.py": "e84f1a414b7cf99bd278006a75d3e8fe40d109be6f3d3721bc533a964581e2e2",
+    "build_only.py": "0807b89c81520a978c7d7a289a93c47bfb9aa89ba3ee843047735a68ef5c61ea",
+    "ci_support.py": "375318ae206337440f803d9bb6ce2bc5612f3a2807a5d2ed3f5c9c173b18681d",
+    "unit_acceptance.py": "9a90717bc1f13bc95e259271b287fd5d28a4a21699c6a44c767656c565bcff6e"
+  }
+}
