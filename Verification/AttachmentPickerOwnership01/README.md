@@ -9,7 +9,7 @@ FolderAccess, FileOpener, the editor APIs, asset store and renderer are unchange
 
 The original `AttachmentPicker.shared.present` assigns its `editor` and
 `note = editor.loadCount` on every presentation. All four system controllers
-retain a weak delegate pointing to that same singleton. If editor A opens picker A
+hold a weak delegate pointing to that same singleton. If editor A opens picker A
 and editor B opens picker B at equal load counts, A's callback reads B and B's
 count. The existing fence therefore admits A's selected bytes to B's original
 `insertFiles` / `insertPictures` path. An image callback also reads that mutable
@@ -19,6 +19,17 @@ does not help if another picker has overwritten the singleton destination.
 This is a source-proven failure path, **not an executed baseline Native failure**.
 The fixture is committed first and uses only original APIs available at the base.
 There is no fake picker, extracted delegate model, substitute editor or store.
+
+## Candidate behavior
+
+The shared entry point remains a presenter factory. Every original system picker
+now retains a separate AttachmentPicker delegate using the same Objective-C
+association pattern already used by the original FileOpener. That delegate keeps
+a weak reference to its exact editor and the original loadCount captured at
+presentation. The original post-await loadCount fence and asset-write path remain.
+Each delegate accepts only its first completion, cancellation or failure. This
+prevents callbacks retained during dismissal from importing the same selection twice.
+The presenting-window selection and every picker configuration are unchanged.
 
 ## Required Native cases
 

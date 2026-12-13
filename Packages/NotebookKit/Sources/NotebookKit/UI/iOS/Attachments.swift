@@ -1,5 +1,6 @@
 #if os(iOS)
 import PhotosUI
+import ObjectiveC
 import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
@@ -48,15 +49,20 @@ enum AttachmentSource: CaseIterable, Identifiable {
 final class AttachmentPicker: NSObject, PHPickerViewControllerDelegate, UIImagePickerControllerDelegate, UINavigationControllerDelegate,
     VNDocumentCameraViewControllerDelegate, UIDocumentPickerDelegate {
     static let shared = AttachmentPicker()
+    private static var delegateKey: UInt8 = 0
     private weak var editor: EditorController?
     /// The note the picker was opened for: what comes back goes into it only.
     private var note = 0
+    private var completed = false
 
     func present(_ source: AttachmentSource, for editor: EditorController) {
         guard let presenter = editor.textView.window?.rootViewController?.topmostPresented
             ?? UIApplication.shared.connectedScenes.compactMap({ ($0 as? UIWindowScene)?.keyWindow?.rootViewController }).first?.topmostPresented else { return }
-        self.editor = editor
-        note = editor.loadCount
+        // UIKit delegates are weak. Each controller retains its own callback owner,
+        // so another editor or picker cannot replace this destination during delivery.
+        let callback = AttachmentPicker()
+        callback.editor = editor
+        callback.note = editor.loadCount
         let controller: UIViewController
         switch source {
         case .photos:
@@ -64,24 +70,33 @@ final class AttachmentPicker: NSObject, PHPickerViewControllerDelegate, UIImageP
             configuration.filter = .images
             configuration.selectionLimit = 0
             let picker = PHPickerViewController(configuration: configuration)
-            picker.delegate = self
+            picker.delegate = callback
             controller = picker
         case .camera:
             let picker = UIImagePickerController()
             picker.sourceType = .camera
-            picker.delegate = self
+            picker.delegate = callback
             controller = picker
         case .scanner:
             let scanner = VNDocumentCameraViewController()
-            scanner.delegate = self
+            scanner.delegate = callback
             controller = scanner
         case .files:
             let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.item], asCopy: true)
             picker.allowsMultipleSelection = true
-            picker.delegate = self
+            picker.delegate = callback
             controller = picker
         }
+        objc_setAssociatedObject(controller, &Self.delegateKey, callback, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
         presenter.present(controller, animated: true)
+    }
+
+    /// Selection, cancellation and failure are terminal for this picker, including
+    /// callbacks delivered while UIKit still retains the controller during dismissal.
+    private func takeCompletion() -> Bool {
+        guard !completed else { return false }
+        completed = true
+        return true
     }
 
     private func insert(_ images: [UIImage]) {
@@ -96,6 +111,7 @@ final class AttachmentPicker: NSObject, PHPickerViewControllerDelegate, UIImageP
 
     nonisolated func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
         Task { @MainActor in
+            guard takeCompletion() else { return }
             picker.dismiss(animated: true)
             var images: [UIImage] = []
             for result in results where result.itemProvider.canLoadObject(ofClass: UIImage.self) {
@@ -118,19 +134,24 @@ final class AttachmentPicker: NSObject, PHPickerViewControllerDelegate, UIImageP
     nonisolated func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
         let image = info[.originalImage] as? UIImage
         Task { @MainActor in
+            guard takeCompletion() else { return }
             picker.dismiss(animated: true)
             insert(image.map { [$0.upright] } ?? [])
         }
     }
 
     nonisolated func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
-        Task { @MainActor in picker.dismiss(animated: true) }
+        Task { @MainActor in
+            guard takeCompletion() else { return }
+            picker.dismiss(animated: true)
+        }
     }
 
     // MARK: - Scanner
 
     nonisolated func documentCameraViewController(_ controller: VNDocumentCameraViewController, didFinishWith scan: VNDocumentCameraScan) {
         Task { @MainActor in
+            guard takeCompletion() else { return }
             let pages = (0..<scan.pageCount).map { scan.imageOfPage(at: $0) }
             controller.dismiss(animated: true)
             insert(pages)
@@ -138,22 +159,32 @@ final class AttachmentPicker: NSObject, PHPickerViewControllerDelegate, UIImageP
     }
 
     nonisolated func documentCameraViewControllerDidCancel(_ controller: VNDocumentCameraViewController) {
-        Task { @MainActor in controller.dismiss(animated: true) }
+        Task { @MainActor in
+            guard takeCompletion() else { return }
+            controller.dismiss(animated: true)
+        }
     }
 
     nonisolated func documentCameraViewController(_ controller: VNDocumentCameraViewController, didFailWithError error: Error) {
-        Task { @MainActor in controller.dismiss(animated: true) }
+        Task { @MainActor in
+            guard takeCompletion() else { return }
+            controller.dismiss(animated: true)
+        }
     }
 
     // MARK: - Files
 
     nonisolated func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
         Task { @MainActor in
-            guard let editor, editor.loadCount == note else { return }
+            guard takeCompletion(), let editor, editor.loadCount == note else { return }
             editor.placeCaretForToolbar()
             editor.makeTextFirstResponder()
             editor.insertFiles(urls)
         }
+    }
+
+    nonisolated func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+        Task { @MainActor in _ = takeCompletion() }
     }
 }
 
