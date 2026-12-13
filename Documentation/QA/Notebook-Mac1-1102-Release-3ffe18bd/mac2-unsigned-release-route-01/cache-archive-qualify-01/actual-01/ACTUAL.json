@@ -1,0 +1,123 @@
+{
+  "schema": "NotebookPreservedCacheQualifierActual.v1",
+  "authority": "ROOT-MAC2-PRESERVED-CACHE-QUALIFY01-26E7-3FFE18BD",
+  "sourceCommit": "26e7cb82bc749d926f59469fcaf50c1383906ba1",
+  "sourceDirectory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-01",
+  "stageCommit": "1c8fbe9ccff9ff20baaa4eb25804b4223120d420",
+  "jobID": "job_2dccbce3fce0",
+  "outcome": "FAILED",
+  "workerError": "AssertionError: ('Fresh combined disk/RAM fit guard', {'fresh': {'memory': 'The system has 17179869184 (1048576 pages with a page size of 16384).\\nSystem-wide memory free percentage: 59%\\n', 'sysctl': 'vm.swapusage: total = 3072.00M  used = 1429.19M  free = 1642.81M  (encrypted)\\nkern.memorystatus_vm_pressure_level: 1\\n', 'at': '2026-12-13T04:22:13.071185+00:00', 'available': True, 'freePercent': 59, 'pressure': 1, 'swapUsedMiB': 1429.19, 'memoryCapacityIsRoundedEstimate': True}, 'physicalRAMBytes': 17179869184, 'freeDiskBytes': 52228378624, 'requiredRAMBytes': 10468982784, 'requiredDiskBytes': 20040384512})",
+  "readOnlyQualification": true,
+  "currentCacheQualification": false,
+  "retainedArtifactCurrentQualification": false,
+  "oldRestore05OutcomeUnchanged": "FAILED",
+  "operationWindow": {
+    "rootAuthority": "ROOT-MAC2-PRESERVED-CACHE-QUALIFY01-26E7-3FFE18BD",
+    "issuedAtUTC": "2026-12-13T04:18:00+00:00",
+    "actualReceiptUTC": "2026-12-13T04:19:14.366Z",
+    "actualReceiptMS": 1797135554366,
+    "earliestMS": 1797135674366,
+    "latestStartMS": 1797136200000,
+    "wholeOpportunityEndMS": 1797136320000,
+    "referenceType": "Root-issued coordinated read-only opportunity; not Main ACK or allocation release",
+    "admissionMinted": true,
+    "dispatchAttempted": true,
+    "earliestUTC": "2026-12-13T04:21:14.366Z",
+    "latestStartUTC": "2026-12-13T04:30:00.000Z",
+    "wholeOpportunityEndUTC": "2026-12-13T04:32:00.000Z",
+    "actualAdmissionCreatedUTC": "2026-12-13T04:22:08.300+00:00"
+  },
+  "actualAdmissionSHA256": "c0bd214f3f3c8be566090e7f93609db0d2f548cfce9e6b81c5087ba436f2aba0",
+  "provider": {
+    "status": "failed",
+    "exitCode": 1,
+    "startedAtUTC": "2026-12-13T04:22:11.061703+00:00",
+    "finishedAtUTC": "2026-12-13T04:22:17.134776+00:00",
+    "error": null,
+    "outputTruncated": false,
+    "sha256": "3b5be7a0b55932a9b8b214f03d1e6faeec58585d2758ec2c88800f8213e4f64a"
+  },
+  "paths": {
+    "gcpEvidence": "/mnt/development/projects/evidence/notebook-cache-archive-qualify01-26e7cb82-20261213-3ffe18bd/actual-01",
+    "gcpAdmission": "/mnt/development/projects/evidence/notebook-cache-archive-qualify01-26e7cb82-20261213-3ffe18bd/ADMISSION.preserved-cache-qualify01.actual01.json",
+    "macEvidence": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-qualify-01"
+  },
+  "physical": {
+    "outcome": "FULL_PHYSICAL_RETURN",
+    "pids": [
+      37634,
+      37635,
+      37636,
+      37637,
+      37640
+    ],
+    "groups": [
+      37627,
+      37635,
+      37637,
+      37640
+    ],
+    "twoCompleteAbsentSamples": true,
+    "sampleTimes": [
+      "2026-12-13T04:22:14.505083+00:00",
+      "2026-12-13T04:22:16.515843+00:00"
+    ],
+    "acquiredLocks": [],
+    "externalObserverNaturalExit": 0,
+    "twoGCPAbsentSamples": true,
+    "aggregateOutcome": "FULL_RECORDED_CHILD_RETURN"
+  },
+  "resource": {
+    "physicalRAMBytes": 17179869184,
+    "freePercent": 59,
+    "memoryCapacityIsRoundedEstimate": true,
+    "roundedAvailableRAMBytes": 10136122818.56,
+    "requiredRAMBytes": 10468982784,
+    "roundedEstimateDeficitBytes": 332859965.44000053,
+    "freeDiskBytes": 52228378624,
+    "requiredDiskBytes": 20040384512,
+    "pressure": 1,
+    "atUTC": "2026-12-13T04:22:13.071185+00:00"
+  },
+  "mutation": {
+    "cacheWrites": 0,
+    "packageWrites": 0,
+    "sourceWrites": 0,
+    "cacheCopyStarted": false,
+    "packageRestoreStarted": false,
+    "sourceArtifactMoveAttempted": false,
+    "priorPartialStateUnmodifiedByThisWorker": true,
+    "archiveDispatched": false
+  },
+  "prospectiveAllocationReleaseIsSeparateRootDecision": true,
+  "globalClosureClaim": false,
+  "old902AndForeignUnknownsRemain": true,
+  "retainedBytesFreed": false,
+  "automaticRetry": false,
+  "automaticSuccessor": false,
+  "checks": {
+    "rawMacResultHash": true,
+    "rawMacPhysicalHash": true,
+    "embeddedPhysicalJSON": true,
+    "providerNaturalFailure": true,
+    "providerJob": true,
+    "physicalFull": true,
+    "aggregateFull": true,
+    "twoMacObservations": true,
+    "gap2Seconds": true,
+    "externalNaturalZero": true,
+    "twoGCPAbsent": true,
+    "noTargetWrites": true,
+    "noArchive": true,
+    "actualADExact": true,
+    "providerUntruncated": true,
+    "providerBeforeDeadline": true,
+    "historicalStartBound": true,
+    "actualReceiptLead": true,
+    "originalOpportunity": true,
+    "noLockAcquisition": true,
+    "everyGCPRawHash": true,
+    "providerTransportBinding": true,
+    "providerAggregateBinding": true
+  }
+}

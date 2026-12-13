@@ -1,0 +1,122 @@
+{
+  "schema": "NotebookImmutableActualCustody.v1",
+  "files": {
+    "RESULT.mac-raw.json": {
+      "bytes": 2571,
+      "sha256": "0be1beb1090d6540a239c1af12c219cf3fe08ffff1cd38bbafcf96d070a2cf38"
+    },
+    "PHYSICAL-CLOSURE.mac-raw.json": {
+      "bytes": 5818,
+      "sha256": "b8b08c662e2decac733a6c20cda34cc965ceda2864482f5289b4226ea72a6eab"
+    },
+    "PROVIDER-TERMINAL.raw.json": {
+      "bytes": 1402,
+      "sha256": "3b5be7a0b55932a9b8b214f03d1e6faeec58585d2758ec2c88800f8213e4f64a"
+    },
+    "DISPATCH.raw.json": {
+      "bytes": 751,
+      "sha256": "0ed02f856422ecae64653b11b00a0c5f9b9e603ffe89fed9728e9873182bf6fb"
+    },
+    "EXECUTED-GCP-ENTRY.py": {
+      "bytes": 6600,
+      "sha256": "e678640adfaa76a30650d11e723ab072b26085251f0dde318e315583d38dcec2"
+    },
+    "SOURCE-PINS.json": {
+      "bytes": 5807,
+      "sha256": "0e7d34166dfbd71f66f2bedaea6e57af23cd8ff18c944272e19951149434e0e4"
+    },
+    "EXECUTED-GCP-CUSTODY-READ.py": {
+      "bytes": 1470,
+      "sha256": "9b2f64ff9e71cddd7de77299264f69988f8d9f5ffe25ccab84b2403debcc590e"
+    },
+    "GCP-CUSTODY-PROVIDER.raw.json": {
+      "bytes": 25110,
+      "sha256": "d20024523d325dd324d121047085c6e8d4a2c88db17aab28a8a5c28c0d5d02d5"
+    },
+    "MAC-PRINCIPAL-READS.raw.json": {
+      "bytes": 21538,
+      "sha256": "6f1a1002b38da00ed4256bb8ed1ffbbbf3443f96af43085223915160f77a7bb1"
+    },
+    "WINDOW.actual.json": {
+      "bytes": 687,
+      "sha256": "661d06e400b355f5b847a3de7fc6650cb166e2bb9682d68859d9ed42b8750084"
+    },
+    "TRANSPORT-RESULT.json": {
+      "bytes": 469,
+      "sha256": "8eb84ea247ca2a0d1ac201f1232a503430d1d56c02bc2ae2669f866f3cbaaaa8"
+    },
+    "PHYSICAL-CLOSURE.json": {
+      "bytes": 8912,
+      "sha256": "47e681527ef7395319c698734ad4fd1aba13cb86c935d58bfd3316a9ac8702eb"
+    },
+    "import-STDERR.log": {
+      "bytes": 743,
+      "sha256": "c342607031f956b82282167d3e5ea8b3bbd4a75516f7bc7769b54b4818d93df7"
+    },
+    "import-STDOUT.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "import-SSH-ENTRY.json": {
+      "bytes": 108,
+      "sha256": "8221d485d337bfe9a7542d2766c1ee18570dc0c73b4f169725f542ac14c90a2d"
+    },
+    "import-PHYSICAL-STDOUT.log": {
+      "bytes": 3620,
+      "sha256": "bd3884a0024b207bc79a04f3fa035ee068194af7f1b9a5e064de2289b69b3978"
+    },
+    "import-PHYSICAL-STDERR.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ADMISSION.actual.json": {
+      "bytes": 4848,
+      "sha256": "c0bd214f3f3c8be566090e7f93609db0d2f548cfce9e6b81c5087ba436f2aba0"
+    },
+    "RESOURCE-REFUSAL-BOUNDARY.json": {
+      "bytes": 3597,
+      "sha256": "7e317aee678d505f34c3a91ca494ae70bb913a94c043f32b2778fa039716a148"
+    },
+    "RUNTIME-SOURCE-PROVENANCE.json": {
+      "bytes": 2895,
+      "sha256": "c0907d6700fd0aaa5828444ad9e864fa213dfb0c588ccd3a64b051bc9b96eae3"
+    },
+    "ACTUAL.json": {
+      "bytes": 4986,
+      "sha256": "3506a6fd05999065e0724527b369bd0b0422470c63df3887290f32a76ede373d"
+    },
+    "README.md": {
+      "bytes": 1534,
+      "sha256": "ec6829fe72adb4bed77fa16f8f667051322449bf287f5a8be8fdb784f8c0a00b"
+    }
+  },
+  "checks": {
+    "rawMacResultHash": true,
+    "rawMacPhysicalHash": true,
+    "embeddedPhysicalJSON": true,
+    "providerNaturalFailure": true,
+    "providerJob": true,
+    "physicalFull": true,
+    "aggregateFull": true,
+    "twoMacObservations": true,
+    "gap2Seconds": true,
+    "externalNaturalZero": true,
+    "twoGCPAbsent": true,
+    "noTargetWrites": true,
+    "noArchive": true,
+    "actualADExact": true,
+    "providerUntruncated": true,
+    "providerBeforeDeadline": true,
+    "historicalStartBound": true,
+    "actualReceiptLead": true,
+    "originalOpportunity": true,
+    "noLockAcquisition": true,
+    "everyGCPRawHash": true,
+    "providerTransportBinding": true,
+    "providerAggregateBinding": true
+  },
+  "rawProviderIsOriginalCompleteJSONText": true,
+  "generatedSummariesAreNotRawReceipts": true,
+  "opaquePayloadPublished": false,
+  "sourceCommit": "26e7cb82bc749d926f59469fcaf50c1383906ba1"
+}

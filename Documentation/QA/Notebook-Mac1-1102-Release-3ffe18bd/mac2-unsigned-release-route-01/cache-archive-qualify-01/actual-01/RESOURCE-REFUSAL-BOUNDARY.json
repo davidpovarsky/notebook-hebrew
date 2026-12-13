@@ -1,0 +1,72 @@
+{
+  "schema": "NotebookPreservedCacheQualifierResourceRefusal.v1",
+  "sourceCommit": "26e7cb82bc749d926f59469fcaf50c1383906ba1",
+  "workerSHA256": "7c199657e7534b9510eef9b797406aada528488e46012479b87c40e84b230fe4",
+  "resultSHA256": "0be1beb1090d6540a239c1af12c219cf3fe08ffff1cd38bbafcf96d070a2cf38",
+  "error": "AssertionError: ('Fresh combined disk/RAM fit guard', {'fresh': {'memory': 'The system has 17179869184 (1048576 pages with a page size of 16384).\\nSystem-wide memory free percentage: 59%\\n', 'sysctl': 'vm.swapusage: total = 3072.00M  used = 1429.19M  free = 1642.81M  (encrypted)\\nkern.memorystatus_vm_pressure_level: 1\\n', 'at': '2026-12-13T04:22:13.071185+00:00', 'available': True, 'freePercent': 59, 'pressure': 1, 'swapUsedMiB': 1429.19, 'memoryCapacityIsRoundedEstimate': True}, 'physicalRAMBytes': 17179869184, 'freeDiskBytes': 52228378624, 'requiredRAMBytes': 10468982784, 'requiredDiskBytes': 20040384512})",
+  "failureTraceback": [
+    {
+      "file": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-archive-cache-qualify-01/archive_cache_copy.py",
+      "function": "<module>",
+      "line": 242
+    }
+  ],
+  "failureTracebackTruncated": false,
+  "resource": {
+    "physicalRAMBytes": 17179869184,
+    "freePercent": 59,
+    "memoryCapacityIsRoundedEstimate": true,
+    "roundedAvailableRAMBytes": 10136122818.56,
+    "requiredRAMBytes": 10468982784,
+    "roundedEstimateDeficitBytes": 332859965.44000053,
+    "freeDiskBytes": 52228378624,
+    "requiredDiskBytes": 20040384512,
+    "pressure": 1,
+    "atUTC": "2026-12-13T04:22:13.071185+00:00"
+  },
+  "originalStatement": {
+    "line": 242,
+    "text": "    assert free_disk>needdisk and hw*fresh[\"freePercent\"]/100>=needram,(\"Fresh combined disk/RAM fit guard\",resource_observation)"
+  },
+  "nextStatementsNotReachedBySourceFlow": [
+    {
+      "line": 243,
+      "text": "    census=probe(\"producer-census\",[\"/bin/ps\",\"-axo\",\"pid=,comm=\"],3).decode().splitlines()"
+    },
+    {
+      "line": 247,
+      "text": "    write(ev/\"FRESH-ADMISSION.json\",{\"at\":now(),\"memory\":fresh,\"freeBytes\":shutil.disk_usage(src).free,\"requiredDiskBytes\":needdisk,\"requiredRAMBytes\":needram,\"producers\":producers,\"peerReference\":ad[\"currentPeerEvidenceReference\"]})"
+    },
+    {
+      "line": 281,
+      "text": "        f=p.open(\"rb\");fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);locks.append(f);result[\"lockPaths\"].append(name)"
+    },
+    {
+      "line": 327,
+      "text": "    source_before=source_identity(\"source-before\")"
+    },
+    {
+      "line": 416,
+      "text": "            expected_hash=write(ev/\"EXPECTED-CACHE-FILES.json\",{\"sourceRows\":expected,\"packageRows\":package_expected,\"ordering\":\"original POSIX Path component order\",\"archiveManifestSHA256\":plan[\"packet\"][\"manifestSHA256\"]})"
+    },
+    {
+      "line": 495,
+      "text": "    mp=ev/\"CACHE-FILES.json\";mh=write(mp,manifest)"
+    }
+  ],
+  "cacheWrites": 0,
+  "packageWrites": 0,
+  "sourceWrites": 0,
+  "cacheCopyStarted": false,
+  "packageRestoreStarted": false,
+  "sourceArtifactMoveAttempted": false,
+  "priorPartialStateUnmodifiedByThisWorker": true,
+  "actualCacheContentEquality": null,
+  "cacheAndPackageQualified": false,
+  "sourceUnchangedFieldMeaning": "False is unqualified because this early resource refusal precedes the source verification; it is not evidence of a source mutation.",
+  "originalUnreturnedMain55ReservationRetained": true,
+  "unquantifiedDBCNotZero": true,
+  "noNewSurvey": true,
+  "noRetry": true,
+  "noAutomaticArchive": true
+}

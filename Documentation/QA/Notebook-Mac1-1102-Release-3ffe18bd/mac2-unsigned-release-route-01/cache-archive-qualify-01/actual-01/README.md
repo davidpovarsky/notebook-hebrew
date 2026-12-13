@@ -1,0 +1,7 @@
+# Preserved cache qualifier01: resource refusal
+
+The one authorized read-only qualifier returned FAILED before producer census, lock acquisition, source710 verification or cache/artifact qualification. The existing fresh resource observation reported 59% of 16 GiB as a rounded available-memory estimate (9.44 GiB), below the unchanged 9.75 GiB combined requirement. That requirement retained Main55's full unreturned6 GiB allocation together with ordinary, historical unknown, own and OS allowances. Disk and pressure predicates passed. No cache, package, source or opaque-artifact mutation occurred.
+
+The independent physical receipt records two complete absent samples for the five recorded PIDs/four groups. No lock had been acquired. The original external observer exited0, two GCP samples were empty, and the genuine provider naturally exited1 before the original deadline. This establishes recorded-scope return separately from the failed qualifier; Root owns prospective allocation release. It does not establish global closure, current cache equality or available memory after the phase.
+
+All principal raw bytes, the actual admission/window, executed GCP entry, original bounded custody read, tool responses and source provenance are preserved here. No new observation, retry, source change, repeated copy or Archive was performed for publication. Prior05 cache materialization remains preserved and unqualified, and the protected opaque artifact remains in place. Historical failures and unknown peer scopes are unchanged.
