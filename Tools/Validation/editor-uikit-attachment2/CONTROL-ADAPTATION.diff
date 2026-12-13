@@ -1,0 +1,313 @@
+--- b048276d5139c55c25d377d537e0b43c4a4a16be/Tools/Validation/editor-uikit-arrow-affinity1/ci_binding.py
++++ Tools/Validation/editor-uikit-attachment2/ci_binding.py
+@@ -5,14 +5,14 @@
+ 
+ HERE = Path(__file__).resolve().parent
+ ORIGINAL_RUNNER_SHA = "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4"
+-ORIGINAL_MANIFEST_SHA = "5f1d25a9f16b09da2cfe54ecc5e884c92bbed071bee9bf17ac4ed42a539d870d"
+-EXPECTED_SHA = "0b23fa565b24c37b77ac909424ea1bf7188dec262b81cddf0f0d429da2ba3eb8"
++ORIGINAL_MANIFEST_SHA = "ffc13965fe9b7bb082232419bd6252513cdeadddb2b062e12c476448354c6814"
++EXPECTED_SHA = "4d1902daa3d2cda85a9b222916497643ab11fa83c809d2e9ac3854b5949c4ad2"
+ 
+ def stage_source(root, source):
+     manifest_path = HERE / "original-source-manifest.json"
+     assert sha(manifest_path) == ORIGINAL_MANIFEST_SHA
+     manifest = json.loads(manifest_path.read_text())
+-    assert manifest["notebookSHA"] == SOURCE_SHA and len(manifest["files"]) == 449
++    assert manifest["notebookSHA"] == SOURCE_SHA and len(manifest["files"]) == 450
+     for row in manifest["files"]:
+         rel = Path(row["path"])
+         assert rel.parts[0] == "source" and ".." not in rel.parts
+@@ -24,9 +24,9 @@
+             stream.write(original.read_bytes())
+         target.chmod(int(row["gitMode"][-3:], 8))
+         assert sha(target) == row["sha256"]
+-    shutil.copyfile(manifest_path, root / "SOURCE-MANIFEST-ARROW-AFFINITY1.json")
+-    shutil.copyfile(HERE / "EXPECTED-UIKIT-ARROW-AFFINITY1.json",
+-                    root / "native-uikit-arrow-affinity1/EXPECTED-UIKIT-ARROW-AFFINITY1.json")
++    shutil.copyfile(manifest_path, root / "SOURCE-MANIFEST-ATTACHMENT2.json")
++    shutil.copyfile(HERE / "EXPECTED-UIKIT-ATTACHMENT2.json",
++                    root / "native-uikit-attachment2/EXPECTED-UIKIT-ATTACHMENT2.json")
+ 
+ def bind(root, phase, validate_toolchain=True):
+     c = context(root)
+@@ -38,15 +38,15 @@
+     spec.loader.exec_module(m)
+     m.ROOT = root
+     m.SOURCE_SHA = SOURCE_SHA
+-    m.ROOT_AGENT = "agent-db3356d141b44b78906bb6faac263da6"
+-    m.PROFILE = "ios27-Debug-NotebookUIKitArrowAffinity1-3ebed39c"
+-    m.CONTROL = root / "native-uikit-arrow-affinity1"
++    m.ROOT_AGENT = "agent-c46aa53883d943cba57c7588e09e625b"
++    m.PROFILE = "ios27-Debug-NotebookUIKitAttachment2-3ebed39c"
++    m.CONTROL = root / "native-uikit-attachment2"
+     m.BASELINE = root / "source/Packages/NotebookKit/Package.resolved"
+     m.PROJECT = root / "source/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj"
+     m.PROJECT_LOCK = m.PROJECT / "project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+     m.PHASE = phase
+     m.EV = root / ("uikit-" + phase)
+-    m.MANIFEST = json.loads((root / "SOURCE-MANIFEST-ARROW-AFFINITY1.json").read_text())
++    m.MANIFEST = json.loads((root / "SOURCE-MANIFEST-ATTACHMENT2.json").read_text())
+     from unit_acceptance import verify_source, expected_ledger, execute_test
+     m.verify_source = lambda: verify_source(m, ORIGINAL_MANIFEST_SHA)
+     m.expected_ledger = lambda: expected_ledger(m, EXPECTED_SHA)
+@@ -107,5 +107,5 @@
+     m.save("SIMULATOR-OWNERSHIP.json", owner)
+     m.save("CI-RUNTIME-CAPABILITY.json", {"runtimes": runtimes, "selected": selected,
+             "permissionMutations": [], "noTCCPatch": True, "noNewSimulator": True,
+-            "authorizationClaim": "Only actual original unit XCTest execution qualifies this one original arrow method; this is not UI automation acceptance"})
++            "authorizationClaim": "Only actual original unit XCTest execution qualifies this two original attachment picker methods; this is not UI automation acceptance"})
+     return owner
+--- b048276d5139c55c25d377d537e0b43c4a4a16be/Tools/Validation/editor-uikit-arrow-affinity1/ci_support.py
++++ Tools/Validation/editor-uikit-attachment2/ci_support.py
+@@ -2,12 +2,12 @@
+ from pathlib import Path
+ import datetime, hashlib, json, os, re, signal, subprocess, time
+ 
+-SOURCE_SHA = "14050a391cea4867a7d4b98644ee671a7238fdb7"
+-MANIFEST_SHA = "fb7ddec2ff083eeef17c35fb86d7b34307f87b02c54cafc78893b8af6188db7e"
+-BRANCH = "refs/heads/test/notebook-uikit-arrow-affinity1-label-ci-20261213-ilan"
++SOURCE_SHA = "41c47fdaecb66a513794702750836f3eda049fc3"
++MANIFEST_SHA = "c313ff6814269599036a9ed6ac5e174fcb9b78afd779d6460ce78e7f9af1fd4e"
++BRANCH = "refs/heads/test/notebook-uikit-attachment2-ci-20261213-daniel"
+ DEVELOPER = "/Applications/Xcode_27.0.app/Contents/Developer"
+ GIB = 1024 ** 3
+-SOURCE_PARENT_SHA = "df604230ac3c15e2ffcc1f65206211b4702bd241"
++SOURCE_PARENT_SHA = "a89e8de50b897b8d058d87317d9889412979907f"
+ CI_RAM_PROFILE = "isolated-github-vm-2gib-plus128mib-test-diagnostic-512mib-reserve"
+ 
+ def now():
+@@ -86,12 +86,12 @@
+ def verify_ci(root):
+     c = context(root)
+     source = Path(c["source"])
+-    manifest_path = source / "Tools/Validation/editor-uikit-arrow-affinity1/manifest.json"
++    manifest_path = source / "Tools/Validation/editor-uikit-attachment2/manifest.json"
+     assert sha(manifest_path) == MANIFEST_SHA
+     manifest = json.loads(manifest_path.read_text())
+     assert manifest["sourceSHA"] == SOURCE_SHA
+-    assert manifest["sourceFileCount"] == len(manifest["files"]) == 449
+-    assert manifest["expectedTests"] == len(set(manifest["testNames"])) == 1
++    assert manifest["sourceFileCount"] == len(manifest["files"]) == 450
++    assert manifest["expectedTests"] == len(set(manifest["testNames"])) == 2
+     assert checked_output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD"]).strip() == c["ciCommit"]
+     for name, expected in c["controlFiles"].items():
+         assert sha(source / name) == expected, ("CI control changed", name)
+--- b048276d5139c55c25d377d537e0b43c4a4a16be/Tools/Validation/editor-uikit-arrow-affinity1/test_only.py
++++ Tools/Validation/editor-uikit-attachment2/test_only.py
+@@ -1,4 +1,4 @@
+-"""Execute only the original UIKit arrow method with read-only affinity diagnostics."""
++"""Execute only the two frozen original attachment picker ownership cases."""
+ from pathlib import Path
+ import fcntl, json, os, sys, traceback
+ from ci_support import SOURCE_SHA, worker_entry, capacity, save, sha, now
+@@ -35,9 +35,9 @@
+                 result.update(m.execute_test(plan, bft, root / "uikit-build", expected, env))
+             finally:
+                 stop_diagnostic(diagnostic)
+-            assert result["status"] == "NATIVE1_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE"
+-            assert result["qualification"]["exactCaseCount"] == 1 and result["executedCases"] == 1
+-            result["testCountPassed"] = 1
++            assert result["status"] == "NATIVE2_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE"
++            assert result["qualification"]["exactCaseCount"] == 2 and result["executedCases"] == 2
++            result["testCountPassed"] = 2
+             result["outcome"] = "PASSED"
+     except BaseException as error:
+         result["error"] = repr(error)
+--- b048276d5139c55c25d377d537e0b43c4a4a16be/Tools/Validation/editor-uikit-arrow-affinity1/coordinator.py
++++ Tools/Validation/editor-uikit-attachment2/coordinator.py
+@@ -1,4 +1,4 @@
+-"""Run the original editor-uikit-arrow-affinity1 phases once, then independently close their owned scope."""
++"""Run the original editor-uikit-attachment2 phases once, then independently close their owned scope."""
+ from pathlib import Path
+ import datetime, fcntl, json, os, platform, re, signal, subprocess, sys, time, traceback, shutil, zipfile, stat
+ from ci_binding import stage_source, bind, graph
+@@ -10,7 +10,7 @@
+ HERE = Path(__file__).resolve().parent
+ CONTROL_NAMES = ("manifest.json", "ci_support.py", "submit_gui_job.py",
+                  "build_only.py", "test_only.py", "coordinator.py", "ci_binding.py",
+-                 "original_uikit.py", "original-source-manifest.json", "EXPECTED-UIKIT-ARROW-AFFINITY1.json",
++                 "original_uikit.py", "original-source-manifest.json", "EXPECTED-UIKIT-ATTACHMENT2.json",
+                  "unit_acceptance.py", "startup_diagnostic.py")
+ 
+ def output(command, timeout=20):
+@@ -24,7 +24,7 @@
+     run_id, attempt = os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"]
+     assert re.fullmatch(r"[0-9]+", run_id) and re.fullmatch(r"[0-9]+", attempt)
+     temp = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+-    return temp / ("notebook-editor-uikit-arrow-affinity1-" + SOURCE_SHA[:12] + "-" + run_id + "-" + attempt)
++    return temp / ("notebook-editor-uikit-attachment2-" + SOURCE_SHA[:12] + "-" + run_id + "-" + attempt)
+ 
+ def ps_rows():
+     return process_rows()
+@@ -214,17 +214,17 @@
+     assert platform.system() == "Darwin" and platform.machine() == "arm64"
+     assert root.parent == Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+     root.mkdir(mode=0o700)  # Exclusive admission; never reuse another run or attempt.
+-    for name in ("derived", "sources", "packages", "tmp", "GUI", "source", "native-uikit-arrow-affinity1", "uikit-build", "uikit-test", "delivery"):
++    for name in ("derived", "sources", "packages", "tmp", "GUI", "source", "native-uikit-attachment2", "uikit-build", "uikit-test", "delivery"):
+         (root / name).mkdir(mode=0o700)
+     source = Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True)
+-    assert HERE == source / "Tools/Validation/editor-uikit-arrow-affinity1"
++    assert HERE == source / "Tools/Validation/editor-uikit-attachment2"
+     head = output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD"]).strip()
+     assert head == os.environ["GITHUB_SHA"]
+     assert output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD^"]).strip() == SOURCE_SHA
+     assert output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD^^"]).strip() == SOURCE_PARENT_SHA
+     changed = output(["/usr/bin/git", "-C", str(source), "diff", "--name-only", SOURCE_SHA, "HEAD"]).splitlines()
+-    assert changed and all(p == ".github/workflows/notebook-editor-uikit-arrow-affinity1.yml" or
+-                           p.startswith("Tools/Validation/editor-uikit-arrow-affinity1/") for p in changed)
++    assert changed and all(p == ".github/workflows/notebook-editor-uikit-attachment2.yml" or
++                           p.startswith("Tools/Validation/editor-uikit-attachment2/") for p in changed)
+     c = {"schema": 1, "sourceSHA": SOURCE_SHA, "ciCommit": head,
+          "ciParentSHA": SOURCE_SHA, "sourceParentSHA": SOURCE_PARENT_SHA, "resourceProfile": CI_RAM_PROFILE,
+          "source": str(source), "runnerTemp": str(root.parent), "evidenceDirectory": str(root),
+@@ -236,9 +236,9 @@
+          "githubRef": os.environ["GITHUB_REF"], "githubRepository": os.environ["GITHUB_REPOSITORY"],
+          "runnerName": os.environ.get("RUNNER_NAME"), "runnerEnvironment": os.environ["RUNNER_ENVIRONMENT"],
+          "developerDir": DEVELOPER, "python": str(Path(sys.executable).resolve(strict=True)),
+-         "controlFiles": {"Tools/Validation/editor-uikit-arrow-affinity1/" + n: sha(HERE / n) for n in CONTROL_NAMES},
++         "controlFiles": {"Tools/Validation/editor-uikit-attachment2/" + n: sha(HERE / n) for n in CONTROL_NAMES},
+          "createdAt": now(), "canonicalMacCacheOrLeaseUsed": False}
+-    c["controlFiles"][".github/workflows/notebook-editor-uikit-arrow-affinity1.yml"] = sha(source / ".github/workflows/notebook-editor-uikit-arrow-affinity1.yml")
++    c["controlFiles"][".github/workflows/notebook-editor-uikit-attachment2.yml"] = sha(source / ".github/workflows/notebook-editor-uikit-attachment2.yml")
+     save(root, "CI-CONTEXT.json", c)
+     verify_ci(root)
+     stage_source(root, source)
+@@ -282,7 +282,7 @@
+     allocation(root, phase)
+     path = root / "GUI-JOBS.json"
+     items = json.loads(path.read_text()) if path.exists() else []
+-    item = {"phase": phase, "label": "com.notebook.qa.editor-uikit-arrow-affinity1." + c["runKey"] + "-" + phase,
++    item = {"phase": phase, "label": "com.notebook.qa.editor-uikit-attachment2." + c["runKey"] + "-" + phase,
+             "absenceVerified": False, "submitted": False}
+     items.append(item); save(root, "GUI-JOBS.json", items)
+     assert not gui_state(root, item)["present"], "Owned GUI label already exists"
+@@ -427,7 +427,7 @@
+         prepare(root); entered = True
+         launch_phase(root, "build", 1440, result)
+         native = launch_phase(root, "test", 1020, result)
+-        assert native["testCountPassed"] == 1 and not native["missingOrFailed"] and not native["unexpectedCases"]
++        assert native["testCountPassed"] == 2 and not native["missingOrFailed"] and not native["unexpectedCases"]
+         result["nativeStatus"] = "PASSED"
+         result["status"] = "TESTS_PASSED_PHYSICAL_HANDOFF_PENDING"
+     except BaseException as error:
+@@ -473,7 +473,7 @@
+                 assert sha(target) == sha(path)
+                 rows.append({"path": str(relative), "bytes": path.stat().st_size, "sha256": sha(path)})
+                 if path.suffix != ".plist":
+-                    print("::group::editor-uikit-arrow-affinity1/" + str(relative), flush=True)
++                    print("::group::editor-uikit-attachment2/" + str(relative), flush=True)
+                     print(path.read_text(errors="replace"), flush=True)
+                     print("::endgroup::", flush=True)
+             elif path.is_dir() and path.name.endswith(".xcresult"):
+--- b048276d5139c55c25d377d537e0b43c4a4a16be/Tools/Validation/editor-uikit-arrow-affinity1/unit_acceptance.py
++++ Tools/Validation/editor-uikit-attachment2/unit_acceptance.py
+@@ -1,7 +1,7 @@
+ """Current unit cohort binding around the unchanged original UIKit host driver.
+ 
+-The frozen original Swift fixture contains additive read-only diagnostics; its
+-assertions remain unchanged. This binding selects only the existing arrow method.
++The frozen Swift fixture invokes original UIKit pickers and editor file writes.
++This binding selects exactly its two attachment ownership methods.
+ """
+ from pathlib import Path
+ from collections import Counter
+@@ -10,17 +10,17 @@
+ import re
+ 
+ def verify_source(m, manifest_sha):
+-    assert m.sha(m.ROOT / "SOURCE-MANIFEST-ARROW-AFFINITY1.json") == manifest_sha
++    assert m.sha(m.ROOT / "SOURCE-MANIFEST-ATTACHMENT2.json") == manifest_sha
+     value = m.source_snapshot(m.ROOT, m.MANIFEST)
+-    assert value["entryCount"] == 449 and not value["mismatches"], value["mismatches"]
++    assert value["entryCount"] == 450 and not value["mismatches"], value["mismatches"]
+     assert m.sha(m.BASELINE) == m.sha(m.PROJECT_LOCK) == m.LOCK_SHA
+     return value
+ 
+ def expected_ledger(m, expected_sha):
+-    path = m.CONTROL / "EXPECTED-UIKIT-ARROW-AFFINITY1.json"
++    path = m.CONTROL / "EXPECTED-UIKIT-ATTACHMENT2.json"
+     assert m.sha(path) == expected_sha
+     expected = json.loads(path.read_text())
+-    assert expected["sourceSHA"] == m.SOURCE_SHA and expected["count"] == 1
++    assert expected["sourceSHA"] == m.SOURCE_SHA and expected["count"] == 2
+     assert expected["target"] == m.TEST_TARGET == "NotebookEditorSDKNativeTests"
+     case_ids = []
+     for fixture in expected["fixtures"]:
+@@ -42,7 +42,7 @@
+     original = (body[:start] + body[end:]).replace(preserved["addedImport"], "", 1)
+     assert hashlib.sha256(original.encode()).hexdigest() == preserved["originalSHA256"]
+     assert re.findall(r"^\s*func (test\w+)\(\)", original, re.MULTILINE) == preserved["originalDeclaredMethods"]
+-    assert len(case_ids) == len(set(case_ids)) == 1
++    assert len(case_ids) == len(set(case_ids)) == 2
+     assert case_ids == expected["caseIdentifiers"]
+     assert expected["invocations"] == [m.TEST_TARGET + "/" + name for name in case_ids]
+     return expected
+@@ -50,7 +50,7 @@
+ def case_identity(identifier):
+     assert isinstance(identifier, str)
+     value = identifier.removesuffix("()")
+-    match = re.fullmatch(r"(?:(?:NotebookEditorSDKNativeTests[./])?)(EditorSDKUIKitHostIdentityTests)/(test\w+)", value)
++    match = re.fullmatch(r"(?:(?:NotebookEditorSDKNativeTests[./])?)(AttachmentPickerTests)/(test\w+)", value)
+     if not match:
+         raise ValueError("Unknown or foreign XCTest identity: " + value)
+     return match.group(1) + "/" + match.group(2)
+@@ -58,10 +58,10 @@
+ def qualify_xcresult(summary, tree, log_text, case_ids):
+     """Original strict tree/raw-log agreement, bound to the one original UIKit host class."""
+     expected = Counter(case_ids)
+-    assert len(expected) == len(case_ids) == 1 and all(count == 1 for count in expected.values())
+-    assert summary["passedTests"] == 1 and summary["failedTests"] == summary["skippedTests"] == 0
++    assert len(expected) == len(case_ids) == 2 and all(count == 1 for count in expected.values())
++    assert summary["passedTests"] == 2 and summary["failedTests"] == summary["skippedTests"] == 0
+     if "totalTestCount" in summary:
+-        assert summary["totalTestCount"] == 1
++        assert summary["totalTestCount"] == 2
+     cases = []
+     def walk(node):
+         if isinstance(node, dict):
+@@ -97,7 +97,7 @@
+         else:
+             rejected.append({"case": identity, "outcome": outcome})
+     assert not rejected and Counter(started) == expected and Counter(passed) == expected
+-    return {"exactCaseCount": 1, "cases": cases, "startedExactlyOnce": True,
++    return {"exactCaseCount": 2, "cases": cases, "startedExactlyOnce": True,
+             "passedExactlyOnce": True, "skipped": 0, "unexpectedCases": [],
+             "testCaseLines": observed_lines}
+ 
+@@ -123,8 +123,8 @@
+                    "-resultBundlePath", str(m.EV / "Tests.xcresult")]
+         command += ["-only-testing:" + name for name in expected["invocations"]]
+         m.save("TEST-COMMAND.json", {"sourceSHA": m.SOURCE_SHA, "command": command,
+-               "exactInvocations": expected["invocations"], "expectedTests": 1,
+-               "actualSceneGate": "Original foreground UIKit arrow method with additive read-only native affinity diagnostics; every original assertion and 0.5 tolerance is unchanged"})
++               "exactInvocations": expected["invocations"], "expectedTests": 2,
++               "actualSceneGate": "Two original foreground editor windows and native document pickers with explicit callback delivery; original file-copy bytes, loadCount and terminal completion are checked"})
+         code, closure = m.run_owned(command, m.ROOT / "source", env, 360, phase="test")
+         result.update(exitCode=code, ownTestPhaseClosure=closure)
+         for kind in ["summary", "tests"]:
+@@ -144,8 +144,8 @@
+             summary = json.loads((m.EV / "XCRESULT-summary.json").read_text())
+             tree = json.loads((m.EV / "XCRESULT-tests.json").read_text())
+             qualification = qualify_xcresult(summary, tree, text, expected["caseIdentifiers"])
+-            m.save("EXACT1-QUALIFICATION.json", qualification)
+-            result.update(status="NATIVE1_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE", qualification=qualification)
++            m.save("EXACT2-QUALIFICATION.json", qualification)
++            result.update(status="NATIVE2_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE", qualification=qualification)
+         elif result["executedCases"] > 0:
+             result["status"] = "FAIL"
+     finally:
+--- b048276d5139c55c25d377d537e0b43c4a4a16be/Tools/Validation/editor-uikit-arrow-affinity1/submit_gui_job.py
++++ Tools/Validation/editor-uikit-attachment2/submit_gui_job.py
+@@ -13,8 +13,8 @@
+ assert re.fullmatch(r"[a-z0-9-]+", name)
+ q = d / (name + ".plist")
+ assert not q.exists()
+-label = "com.notebook.qa.editor-uikit-arrow-affinity1." + name
+-program = [c["python"], "-B", str(Path(c["source"]) / "Tools/Validation/editor-uikit-arrow-affinity1" /
++label = "com.notebook.qa.editor-uikit-attachment2." + name
++program = [c["python"], "-B", str(Path(c["source"]) / "Tools/Validation/editor-uikit-attachment2" /
+                                     (phase + "_only.py")), str(root)]
+ q.write_bytes(plistlib.dumps({
+     "Label": label, "ProgramArguments": program, "RunAtLoad": True,

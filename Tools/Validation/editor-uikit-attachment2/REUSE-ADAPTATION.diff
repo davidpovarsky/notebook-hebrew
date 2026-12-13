@@ -1,0 +1,173 @@
+--- original-a1d/build_only.py
++++ reuse01/build_only.py
+@@ -1,8 +1,9 @@
+-"""Build the unchanged original iOS target; no XCTest case is executed here."""
++"""Resolve the original graph and admit immutable prior Products; no compilation or XCTest."""
+ from pathlib import Path
+ import fcntl, json, os, sys, traceback
+ from ci_support import SOURCE_SHA, context, verify_ci, worker_entry, capacity, save, sha, now
+ from ci_binding import bind, xcode_command, graph
++from reuse_products import admit_retained_products
+ 
+ def main(root):
+     result = {"schema": 1, "sourceSHA": SOURCE_SHA, "outcome": "FAILED",
+@@ -32,16 +33,9 @@
+             m.save("RESOLVED-GRAPH.json", graph(m, plan, env, True))
+             m.save("SOURCE-AFTER-RESOLVE.json", m.verify_source())
+             capacity(root, allocation)
+-            command = xcode_command(m, plan, "build")
+-            m.save("BUILD-COMMAND.json", {"command": command, "timeoutSeconds": 900, "jobs": 1,
+-                    "resourceProfile": c["resourceProfile"], "originalSharedMacJobs": 2})
+-            code, closure = m.run_owned(command, root / "source", env, 900, phase="build")
+-            result["exitCode"] = code
+-            result["ownedPhaseClosure"] = closure
+-            assert code == 0
+-            result.update(m.verify_built_host(plan, env))
+-            result["status"] = "PASS_BFT_SIGNATURES_RESOURCES"
+-            result["outcome"] = "BUILD_PASSED_TESTS_NOT_RUN"
++            result.update(admit_retained_products(root, m, env, plan))
++            result["status"] = "PASS_RETAINED_BFT_SIGNATURES_RESOURCES"
++            result["outcome"] = "RETAINED_BUILD_QUALIFIED_TESTS_NOT_RUN"
+     except BaseException as error:
+         result["error"] = repr(error)
+         result["traceback"] = traceback.format_exc()
+@@ -56,7 +50,7 @@
+         result["endedAt"] = now()
+         save(root, "BUILD-RESULT.json", result)
+         print(json.dumps(result), flush=True)
+-    return 0 if result["outcome"] == "BUILD_PASSED_TESTS_NOT_RUN" else 1
++    return 0 if result["outcome"] == "RETAINED_BUILD_QUALIFIED_TESTS_NOT_RUN" else 1
+ 
+ if __name__ == "__main__":
+     raise SystemExit(main(Path(sys.argv[1]).resolve(strict=True)))
+--- original-a1d/ci_support.py
++++ reuse01/ci_support.py
+@@ -4,7 +4,7 @@
+ 
+ SOURCE_SHA = "41c47fdaecb66a513794702750836f3eda049fc3"
+ MANIFEST_SHA = "c313ff6814269599036a9ed6ac5e174fcb9b78afd779d6460ce78e7f9af1fd4e"
+-BRANCH = "refs/heads/test/notebook-uikit-attachment2-ci-20261213-daniel"
++BRANCH = "refs/heads/test/notebook-uikit-attachment2-reuse01-ci-20261213-daniel"
+ DEVELOPER = "/Applications/Xcode_27.0.app/Contents/Developer"
+ GIB = 1024 ** 3
+ SOURCE_PARENT_SHA = "a89e8de50b897b8d058d87317d9889412979907f"
+--- original-a1d/coordinator.py
++++ reuse01/coordinator.py
+@@ -11,7 +11,7 @@
+ CONTROL_NAMES = ("manifest.json", "ci_support.py", "submit_gui_job.py",
+                  "build_only.py", "test_only.py", "coordinator.py", "ci_binding.py",
+                  "original_uikit.py", "original-source-manifest.json", "EXPECTED-UIKIT-ATTACHMENT2.json",
+-                 "unit_acceptance.py", "startup_diagnostic.py")
++                 "unit_acceptance.py", "startup_diagnostic.py", "reuse_products.py", "REUSED-BUILD-INPUT.json")
+ 
+ def output(command, timeout=20):
+     return subprocess.check_output(command, text=True, timeout=timeout)
+@@ -321,7 +321,7 @@
+     assert state["present"], "Owned GUI job disappeared before terminal readback"
+     assert receipt.is_file(), ("No original phase result", state)
+     actual = json.loads(receipt.read_text())
+-    expected = "BUILD_PASSED_TESTS_NOT_RUN" if phase == "build" else "PASSED"
++    expected = "RETAINED_BUILD_QUALIFIED_TESTS_NOT_RUN" if phase == "build" else "PASSED"
+     result[phase] = {"receipt": receipt.name, "sha256": sha(receipt),
+                      "outcome": actual["outcome"], "guiTerminal": state,
+                      "originalWorkerIdentity": worker_identity, "originalWorkerAbsent": True}
+--- original-309/reuse_products.py
++++ reuse01/reuse_products.py
+@@ -4,21 +4,21 @@
+ from ci_support import SOURCE_SHA, context, save, sha, now
+ 
+ HERE = Path(__file__).resolve().parent
+-INPUT_SHA = "0e13213682f673e21372780af56a2ec6ff2da8dc76b022ff481bb77eef8ad92d"
++INPUT_SHA = "140467f9e451a96b02cea74f74666b5ef5154d89686f70f7b0a72bf523d281c8"
+ 
+ def admit_retained_products(root, m, env, plan):
+     pin_path = HERE / "REUSED-BUILD-INPUT.json"
+     assert sha(pin_path) == INPUT_SHA
+     pin = json.loads(pin_path.read_text())
+     c = context(root)
+-    incoming = root.parent / ("notebook-uikit-arrow-affinity1-prior-" + c["githubRunID"] + "-" + c["githubRunAttempt"])
++    incoming = root.parent / ("notebook-uikit-attachment2-prior-" + c["githubRunID"] + "-" + c["githubRunAttempt"])
+     assert incoming.is_dir() and not incoming.is_symlink()
+     proof = incoming / "evidence"
+     index_path = incoming / "EVIDENCE-INDEX.json"
+     assert sha(index_path) == pin["evidenceIndexSHA256"]
+     index = json.loads(index_path.read_text())
+     assert index["sourceSHA"] == pin["sourceSHA"] == SOURCE_SHA
+-    assert len(index["files"]) == pin["evidenceFileCount"] == 94
++    assert len(index["files"]) == pin["evidenceFileCount"] == 70
+     for row in index["files"]:
+         relative = Path(row["path"])
+         assert not relative.is_absolute() and ".." not in relative.parts
+@@ -42,12 +42,26 @@
+     assert closure["status"] == "OWNED_SCOPE_PHYSICALLY_CLOSED" and closure["nativeStatus"] == "NOT_RUN"
+     assert closure["processesAndGUIPhysicallyClosed"] and closure["sourceUnchanged"]
+     assert closure["nextPhaseAllocation"] == 0 and all(not row["matched"] for row in closure["samples"])
+-    assert closure["nativeStateClosure"]["ownedSimulatorReturn"]["state"] == "Shutdown"
++    assert closure["nativeStateClosure"]["ownedSimulatorReturn"] is None
++    # This donor stopped at the original GUI worker's RAM admission, before
++    # simulator creation or XCTest. Preserve that outcome; do not invent return.
++    assert prior_test["outcome"] == prior_test["status"] == "FAILED"
++    admission_pin = pin["priorNativeAdmission"]
++    admission = json.loads((proof / admission_pin["receipt"]).read_text())
++    assert admission["measurementComplete"] and admission["observation"] == "admission"
++    assert admission["pressure"] == 1 and admission["freeBytes"] > admission["diskRequiredBytes"]
++    for key in ("availableRAMBytes", "RAMRequiredBytes"):
++        assert admission[key] == admission_pin[key]
++    assert admission["availableRAMBytes"] < admission["RAMRequiredBytes"]
++    assert admission_pin["ownedSimulatorCreated"] is False
++    for relative in ("uikit-test/PROCESS-test.json", "uikit-test/OWNED-PHASE-EXIT-test.json",
++                     "uikit-test/bootstatus.log", "uikit-test/TEST-COMMAND.json"):
++        assert not (proof / relative).exists(), relative
+     assert closure["originalLocalLockAvailable"] and closure["coordinatorAndPrivateGroupsAbsent"]
+     assert all(row["absent"] for row in closure["guiClosure"])
+     assert len(closure["samples"]) == len(closure["nativeReturnAbsenceSamples"]) == 2
+     assert all(not row["matched"] for row in closure["nativeReturnAbsenceSamples"])
+-    assert closure["nativeStateClosure"]["sourceFiles"] == 449 and not closure["nativeStateClosure"]["sourceMismatches"]
++    assert closure["nativeStateClosure"]["sourceFiles"] == 450 and not closure["nativeStateClosure"]["sourceMismatches"]
+     prior_graph = json.loads((proof / "uikit-build/RESOLVED-GRAPH.json").read_text())
+     assert prior_graph["pins"] == json.loads(m.BASELINE.read_text())["pins"]
+     assert m.metadata(["/usr/bin/xcodebuild", "-version"], env) == pin["xcode"]
+@@ -75,6 +89,12 @@
+             assert not path.is_absolute() and ".." not in path.parts
+             assert path.parts[0] in ("Products", "__MACOSX")
+             assert ((z.getinfo(name).external_attr >> 16) & 0o170000) in (0, stat.S_IFREG, stat.S_IFDIR)
++        expected_files = {"Products/" + row["path"] for row in manifest["files"]}
++        metadata_files = set(pin["appleDoubleEntries"])
++        assert {n for n in names if not z.getinfo(n).is_dir()} == expected_files | metadata_files
++        for name, expected in pin["appleDoubleEntries"].items():
++            data = z.read(name)
++            assert len(data) == expected["bytes"] and hashlib.sha256(data).hexdigest() == expected["sha256"]
+         for row in manifest["files"]:
+             assert "symlink" not in row  # The actual immutable 319-member archive has none.
+             entry = z.getinfo("Products/" + row["path"])
+@@ -102,10 +122,10 @@
+     receipt = {"sourceSHA": SOURCE_SHA, "priorRunID": pin["runID"], "priorArtifactID": pin["artifactID"],
+                "inputSHA256": INPUT_SHA, "priorBuildReceiptSHA256": sha(proof / "BUILD-RESULT.json"),
+                "priorPhysicalReceiptSHA256": sha(proof / "PHYSICAL-CLOSURE.json"),
+-               "evidenceFilesVerified": 94, "productFilesVerified": 319,
++               "evidenceFilesVerified": 70, "productFilesVerified": 319,
+                "productsSHA256": pin["productsSHA256"], "generatedDescriptorUnchanged": True,
+                "sameXcodeSDKRuntime": True, "runtime": pin["runtime"],
+-               "currentSignatureCount": 4, "sourceFilesVerified": 449, "currentGraphRequalified": True,
++               "currentSignatureCount": 4, "sourceFilesVerified": 450, "currentGraphRequalified": True,
+                "compileInvoked": False, "nativeTestsInvoked": False, "archiveChanged": False,
+                "old301CustodyRestored": False, "extraction": extraction, "at": now()}
+     save(root, "REUSED-BUILD-ADMISSION.json", receipt)
+--- original-a1d/test_only.py
++++ reuse01/test_only.py
+@@ -21,10 +21,12 @@
+             result["plan"] = plan
+             bft_path = root / "BUILD-RESULT.json"
+             bft = json.loads(bft_path.read_text())
+-            assert bft["sourceSHA"] == SOURCE_SHA and bft["outcome"] == "BUILD_PASSED_TESTS_NOT_RUN"
+-            assert bft["status"] == "PASS_BFT_SIGNATURES_RESOURCES" and bft["plan"] == plan
++            assert bft["sourceSHA"] == SOURCE_SHA and bft["outcome"] == "RETAINED_BUILD_QUALIFIED_TESTS_NOT_RUN"
++            assert bft["status"] == "PASS_RETAINED_BFT_SIGNATURES_RESOURCES" and bft["plan"] == plan
++            assert bft["compileInvoked"] is False and bft["retainedBuildRunID"] == 49160379464
++            assert sha(root / "REUSED-BUILD-ADMISSION.json") == bft["reusedBuildAdmissionSHA256"]
+             m.save("BFT-ADMISSION.json", {"path": str(bft_path), "sha256": sha(bft_path),
+-                    "scope": "This same isolated Actions run; original BUILD worker has exited and its groups/GUI are independently closed"})
++                    "scope": "Immutable BFT from run49160379464 revalidated in this run; no recompilation. Current admission worker physically closed"})
+             m.save("SOURCE-BEFORE.json", source)
+             m.save("DEPENDENCIES-BEFORE.json", graph(m, plan, env, True))
+             m.save("EXPECTED-TESTS.json", expected)
