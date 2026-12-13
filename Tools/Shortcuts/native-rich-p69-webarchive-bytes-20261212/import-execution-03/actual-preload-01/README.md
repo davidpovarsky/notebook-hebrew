@@ -1,0 +1,9 @@
+# Import03 inert preload custody
+
+Exactly one original upload_file call placed the pinned122,905-byte expired source under the exact hash-qualified relative filename with overwrite:false. The actual returned path and original complete response were then bound into the unchanged original no-follow reader. The genuine reader job succeeded naturally with exit0 and no truncation. It authenticated the exact payload, unique expired AD line, stable descriptor/path identity and actual126,976-byte allocation. UID501:GID20 and all large stat values are retained losslessly.
+
+The reader launched no children and made no filesystem writes, UI calls or Notes calls. It did not execute the payload or mint an import admission. It uses the unchanged60-second provider limit and original source/read/argument caps. Upload-tool timeout, generic return schema and parent exclusivity are not inferred. The actual response shape and exact returned path are preserved without claiming more.
+
+READBACK-PROVIDER.raw.json is the genuine complete provider text block, checked against structuredContent; READBACK-RESULT.raw.json is its original output string. UPLOAD-RESPONSE.raw.json excludes only the unrelated continuity reminder. Executed reader source/command and immutable input locators allow exact reconstruction. The payload's full original bytes remain at the source commit; no second upload or read was performed for publication.
+
+This qualifies inert staging only. The earlier e022 exact6084 absence and old uncertain close remain separate. The prepared import admission stays unset, no new Open/Add is authorized here, and the existing01/02 namespaces were untouched. AUTHORITY.json preserves the conservative peer envelope as a declaration, not a claim that the returned SDK source job was still active. Natural childless return does not establish global process closure or free retained file bytes.
