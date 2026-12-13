@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "phase": "retention",
+  "status": "EXACT_PRODUCTS_ARCHIVED",
+  "sourceSHA": "60cb8f5f1a24920123fe1bc163593ad2caaf13db",
+  "startedAt": "2026-12-13T17:26:51.142503+00:00",
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/ditto",
+        "-c",
+        "-k",
+        "--sequesterRsrc",
+        "--keepParent",
+        "/Users/runner/work/_temp/notebook-inline-adapter14-60cb8f5f1a24-49138799658-1/derived/out/Products",
+        "/Users/runner/work/_temp/notebook-inline-adapter14-60cb8f5f1a24-49138799658-1/delivery/Products.zip"
+      ],
+      "log": "retain-products.log",
+      "exitCode": 0,
+      "seconds": 14.339643249999995,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pid": 25335,
+      "processGroup": 25335,
+      "error": null
+    }
+  ],
+  "sourceProductsPath": "/Users/runner/work/_temp/notebook-inline-adapter14-60cb8f5f1a24-49138799658-1/derived/out/Products",
+  "members": 817,
+  "archive": "/Users/runner/work/_temp/notebook-inline-adapter14-60cb8f5f1a24-49138799658-1/delivery/Products.zip",
+  "archiveBytes": 108184739,
+  "archiveSHA256": "4fa2c64dd0ca52feba4641b32de05f9956e330ef824c9401c6740c35644de6b0",
+  "manifestSHA256": "99cecb52b673c5abd1e966e8f1faac5d8667d9795f2d914ffd62c31d52686d66",
+  "buildReceiptSHA256": "c27a955c389247778e08109c7121f8cedc3a8a0232966a726cfe4472f2125bcf",
+  "originalProductsUnchanged": true,
+  "readbackOfEveryManifestMember": true,
+  "buildOutcome": "BUILD_PASSED_TESTS_NOT_RUN",
+  "limits": "Preservation only. Native result and independent closure are separate. Future reuse must verify source, platform, resources, dependencies and runner routing. This is not a native59 or mounted14 build.",
+  "endedAt": "2026-12-13T17:27:07.276312+00:00"
+}
