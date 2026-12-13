@@ -1,0 +1,34 @@
+{
+  "/Users/m1/builds/notebook-managed-complete-rich-v1-1c6acffd-20261203-r1/source/any/internal/server/handlers_unified_managed_sources.go": {
+    "hits": [
+      {
+        "line": 16,
+        "context": "// document IDs, content store or journal. Source-v1 is distinct from creation-v2.\nimport (\n\t\"errors\"\n\t\"net/http\"\n\t\"time\"\n\n\t\"github.com/anyproto/any-sync-sdk/space\"\n\t\"github.com/labstack/echo/v4\"\n)\n\nconst managedSourceBoundBase = \"/v1/pinkha/bound/spaces/:spaceId/managed-sources\"\n\nfunc managedSourceBindingRoute(path string) bool {\n\tswitch path {\n\tcase managedSourceBoundBase + \"/commit\", managedSourceBoundBase + \"/recover\",\n\t\tmanagedSourceBoundBase + \"/resolve\", managedSourceBoundBase + \"/:objectId/identity\":\n\t\treturn true\n\tdefault:\n\t\treturn false\n\t}\n}\n\nfunc registerUnifiedManagedSourceRoutes(v1 *echo.Group, d *deps) {\n\tconst base = \"/pinkha/bound/spaces/:spaceId/managed-sources\"\n\tv1.POST(base+\"/commit\", d.boundManagedSourceCommit)\n\tv1.POST(base+\"/recover\", func(c echo.Context) error {\n\t\treturn d.managedBoundRead(c, false, d.boundManagedSourceRecover)\n\t})\n\tv1.POST(base+\"/resolve\", func(c echo.Context) error {\n\t\treturn d.managedBoundRead(c, false, d.boundManagedSourceResolve)"
+      }
+    ]
+  },
+  "/Users/m1/builds/notebook-managed-complete-rich-v1-1c6acffd-20261203-r1/source/any/internal/server/handlers_managed_document_bound.go": {
+    "hits": [
+      {
+        "line": 18,
+        "context": "\t\"errors\"\n\t\"io\"\n\t\"net/http\"\n\n\t\"github.com/anyproto/any-sync-sdk/space\"\n\t\"github.com/anyproto/any/internal/api\"\n\t\"github.com/labstack/echo/v4\"\n)\n\nconst managedBoundBase = \"/v1/pinkha/bound/spaces/:spaceId/managed-documents\"\n\nfunc managedDocumentBindingRoute(path string) bool {\n\tif managedSourceBindingRoute(path) {\n\t\treturn true\n\t}\n\tswitch path {\n\tcase managedBoundBase, managedBoundBase + \"/query\", managedBoundBase + \"/:objectId\",\n\t\tmanagedBoundBase + \"/capabilities\", managedBoundBase + \"/:objectId/mutations\",\n\t\tmanagedBoundBase + \"/:objectId/history/query\", managedBoundBase + \"/:objectId/history/view\",\n\t\tmanagedBoundBase + \"/creations\", managedBoundBase + \"/creations/:logicalId\", managedBoundBase + \"/:objectId/identity\",\n\t\tmanagedBoundBase + \"/creations/:logicalId/resume\", managedBoundBase + \"/:objectId/editor-mode\",\n\t\tmanagedBoundBase + managedAssetsSuffix, managedBoundBase + managedAssetContentSuffix,\n\t\tmanagedBoundBase + \"/:objectId/object\", managedBoundBase + \"/:objectId/query\",\n\t\tmanagedBoundBase + \"/:objectId/editor/:collection/markdown\",\n\t\tmanagedBoundBase + \"/:objectId/editor/:collection/blocks\",\n\t\tmanagedBoundBase + \"/:objectId/editor/:collection/blocks/:blockId\":\n\t\treturn true\n\t}\n\treturn false\n}"
+      }
+    ]
+  },
+  "/Users/m1/builds/notebook-managed-complete-rich-v1-1c6acffd-20261203-r1/source/any/internal/server/handlers_unified_documents.go": {
+    "hits": [
+      {
+        "line": 159,
+        "context": "\tdigest := sha256.Sum256(raw)\n\treturn hex.EncodeToString(digest[:]), nil\n}\n\nfunc (d *deps) unifiedManagedCapabilities(c echo.Context) error {\n\treturn d.managedBoundRead(c, false, func(c echo.Context) error {\n\t\treturn c.JSON(http.StatusOK, map[string]any{\n\t\t\t\"contract\": \"unified-documents-native-v1\", \"mutations\": 1,\n\t\t\t\"signedHistory\": 1, \"recoverableDeletion\": 1, \"workspaceQuery\": 1,\n\t\t\t\"mutationStatus\": \"native-signed-history\", \"mutationScope\": \"account-space-object\",\n\t\t\t\"acknowledgement\": \"historical-native-commit\", \"remoteAcknowledgement\": false,\n\t\t\t\"searchScope\": \"title-description\", \"maximumAssetBytes\": space.ManagedAssetMaximumBytes,\n\t\t\t\"managedSourceBinding\": 1, \"managedSourceIdentityAdmission\": 1,\n\t\t\t\"managedSourceAssets\": 1, \"managedSourceOverflowReads\": 1,\n\t\t\t\"managedDocumentEditorMode\": 1,\n\t\t})\n\t})\n}\n\nfunc (d *deps) unifiedManagedMutate(c echo.Context) error {\n\tif response, done := d.prepareManagedDocument(c, true); done {\n\t\treturn response\n\t}\n\treq, ok := bindUnifiedBody[unifiedManagedMutation](c)\n\tif !ok {\n\t\treturn nil\n\t}\n\tif !validateUnifiedMutation(req) {\n\t\treturn writeError(c, 400, \"unified_document.invalid_intent\", \"a bounded typed mutation and its original CAS are required\", nil)\n\t}"
+      }
+    ]
+  },
+  "/Users/m1/builds/notebook-managed-complete-rich-v1-1c6acffd-20261203-r1/source/any/internal/server/handlers_pinkha.go": {
+    "hits": [
+      {
+        "line": 73,
+        "context": "\t\t\"nativeClaimsMaxBytes\":               claims.MaxSnapshotBytes,\n\t\t\"conditionalBlockPatch\":              1,\n\t\t\"conditionalBlockCurrentWriterFence\": 1,\n\t\t\"currentWriterObjectCreate\":          1,\n\t\t\"managedPlaintextDocuments\":          1,\n\t\t\"managedDocumentBoundHTTP\":           1,\n\t\t\"managedDocumentWorkspace\":           1,\n\t\t\"managedDocumentCreation\":            2,\n\t\t\"managedDocumentCreationResume\":      1,\n\t\t\"managedDocumentLogicalIdentity\":     1,\n\t\t\"unifiedDocuments\":                   1, \"unifiedManagedMutations\": 1, \"unifiedManagedHistory\": 1,\n\t\t\"managedDocumentAssets\": 1, \"managedDocumentAssetMaximumBytes\": 4194304,\n\t\t\"managedSourceBinding\": 1, \"managedSourceIdentityAdmission\": 1,\n\t\t\"managedSourceAssets\": 1, \"managedSourceOverflowReads\": 1,\n\t\t\"managedDocumentEditorMode\":          1,\n\t\t\"nativeBookmarkObjectCreate\":         1,\n\t\t\"currentWriterBlockCreate\":           1,\n\t\t\"mobileManagedTokenGateway\":          d.pinkhaMobileManagedGatewayVersion(),\n\t\t\"conditionalPropertiesSet\":           1,\n\t\t\"conditionalPropertiesNoop\":          1,\n\t\t\"conditionalPropertiesApplySeq\":      1,\n\t\t\"conditionalMembershipSet\":           1,\n\t\t\"nativeDocumentTypePolicy\":           1,\n\t\t\"nativeDocumentMembership\":           1,\n\t\t\"documentTypePolicy\":                 claims.DocumentPolicy,\n\t\t\"nativePropertyPresentation\":         1,\n\t\t\"propertyPresentationCollection\":     claims.PropertyPresentationCollection,\n\t\t\"propertyPresentationHiddenProperty\": claims.PropertyPresentationHiddenProperty,\n\t\t\"propertyPresentationMaxKeys\":        claims.PropertyPresentationMaxKeys,\n\t\t\"propertyPresentationMaxKeyBytes\":    claims.PropertyPresentationMaxKeyBytes,"
+      }
+    ]
+  }
+}

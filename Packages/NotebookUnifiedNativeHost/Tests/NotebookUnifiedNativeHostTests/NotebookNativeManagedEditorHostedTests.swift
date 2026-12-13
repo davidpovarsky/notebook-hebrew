@@ -14,7 +14,8 @@ import UIKit
 import XCTest
 
 /// Uses the original application, native binary, selected Space and protected
-/// journals. The only suspended fixture boundary is the host's reference registry.
+/// journals. Suspended fixture callbacks cover reference registration and exact
+/// source-operation readback; neither callback substitutes native storage.
 @MainActor
 final class NotebookNativeManagedEditorHostedTests: XCTestCase {
     func testOriginalWorkspaceRevokesMountedEditorAndRetainsCommittedCreationAcrossReopen() async throws {
@@ -31,6 +32,10 @@ final class NotebookNativeManagedEditorHostedTests: XCTestCase {
         var diagnosticAccountID: String?
         var diagnosticSpaceID: String?
         let registry = RegistryGate()
+        let sourceReadGate = RegistryGate()
+        let sourceJournal = SourceOperationFixtureJournal(
+            url: directory.appendingPathComponent("original-source-operation.json"))
+        var sourceImportTask: Task<AnyManagedSourceOutcome, Error>?
         var creationTask: Task<Void, Error>?
         var drainTask: Task<Void, Never>?
         let firstPresentation = MountedPresentation()
@@ -118,6 +123,74 @@ final class NotebookNativeManagedEditorHostedTests: XCTestCase {
                 return try await adapter.read(reference)
             }
             XCTAssertEqual(stillThere.reference, reference)
+
+            // The importer journal is a disposable file-backed TEST fixture.
+            // It exercises this consumer's retained-byte/lifetime boundary without
+            // claiming acceptance of PRO-02's production batch journal or dispatch.
+            let sourceInput = try AnyManagedSourceInput(
+                source: AnyManagedSourceKey(providerID: "notebook-native-host-acceptance",
+                    workspaceID: spaceID, sourceNamespace: "disposable-original-input",
+                    sourceID: "retired-child-import"),
+                operationID: UUID().uuidString,
+                payloadHash: AnyContentDigest.sha256(Data("original whole fixture manifest".utf8)),
+                sourceHash: AnyContentDigest.sha256(Data("מקור עברי — e\u{301} / é".utf8)),
+                title: "מקור שמור לפני מסירה", paragraph: "מקור עברי — e\u{301} / é")
+            let importer = try await NotebookNativeManagedEditor.attach(
+                workspace: workspace, workspaceID: spaceID,
+                resolveReference: { _ in throw FixtureFailure.unexpectedRead },
+                registerReference: { _ in throw FixtureFailure.unexpectedRegistration },
+                revokeOriginalPresentation: {})
+            let sourceOperation = try await importer.prepareSourceImport(
+                sourceInput, serverReadableConsent: true,
+                retainOperation: { operation, bytes in
+                    try await sourceJournal.retain(operation, bytes: bytes)
+                })
+            let originalSourceBytes = try sourceOperation.serialized()
+            let retainedSourceBytes = try await sourceJournal.read()
+            XCTAssertEqual(retainedSourceBytes, originalSourceBytes)
+            let restoredSource = try AnyManagedSourceOperation(restoring: retainedSourceBytes)
+            XCTAssertEqual(restoredSource.fingerprint, sourceOperation.fingerprint)
+            XCTAssertEqual(restoredSource.input.operationID, sourceInput.operationID)
+            sourceImportTask = Task {
+                do {
+                    return try await importer.commitSourceImport(
+                        sourceOperation, serverReadableConsent: true,
+                        loadRetainedOperation: { _ in
+                            let bytes = try await sourceJournal.read()
+                            await sourceReadGate.waitUntilReleased()
+                            return bytes
+                        },
+                        retainOutcome: { _ in
+                            throw FixtureFailure.unexpectedSourceDispatch
+                        })
+                } catch {
+                    sourceReadGate.operationFailed(error)
+                    throw error
+                }
+            }
+            let sourceReadEntered = await XCTWaiter.fulfillment(
+                of: [sourceReadGate.entered], timeout: 10)
+            guard sourceReadEntered == .completed else { throw FixtureFailure.registryNotEntered }
+            if let failure = sourceReadGate.failure { throw failure }
+            importer.revoke()
+            XCTAssertTrue(workspace.isCurrent,
+                "Retiring the child cannot borrow continuing authority from its live parent.")
+            XCTAssertThrowsError(try importer.unregisterAfterCallerDrain()) { error in
+                XCTAssertEqual(error as? NotebookUnifiedEditorError, .busy)
+            }
+            sourceReadGate.release()
+            do {
+                _ = try await sourceImportTask?.value
+                XCTFail("A retired importer admitted dispatch after the original journal await.")
+            } catch let error as NotebookUnifiedEditorError {
+                XCTAssertEqual(error, .ownerRevoked)
+            }
+            sourceImportTask = nil
+            let sourceBytesAfterRetirement = try await sourceJournal.read()
+            XCTAssertEqual(sourceBytesAfterRetirement, originalSourceBytes)
+            try importer.unregisterAfterCallerDrain()
+            XCTAssertFalse(importer.isRegistered)
+            XCTAssertTrue(workspace.isCurrent)
 
             let operationID = UUID()
             let request = NotebookEditorCreateRequest(
@@ -226,6 +299,9 @@ final class NotebookNativeManagedEditorHostedTests: XCTestCase {
             try await AnyProtectedCreationJournal.removeAccountData(accountID: account.id)
             try FileManager.default.removeItem(at: directory)
         } catch {
+            sourceReadGate.release()
+            sourceImportTask?.cancel()
+            _ = try? await sourceImportTask?.value
             registry.release()
             creationTask?.cancel()
             _ = try? await creationTask?.value
@@ -275,6 +351,26 @@ final class NotebookNativeManagedEditorHostedTests: XCTestCase {
 
     private enum FixtureFailure: Error {
         case wrongNativeArtifact, wrongReference, unexpectedRegistration, unexpectedRead, registryNotEntered
+        case unexpectedSourceDispatch, sourceBytesChanged
+    }
+
+    /// Only an acceptance callback boundary: production uses the caller's
+    /// original durable journal. No replacement document store or ACK is created.
+    private actor SourceOperationFixtureJournal {
+        private let url: URL
+
+        init(url: URL) { self.url = url }
+
+        func retain(_ operation: AnyManagedSourceOperation, bytes: Data) throws {
+            guard try operation.serialized() == bytes else {
+                throw FixtureFailure.sourceBytesChanged
+            }
+            try bytes.write(to: url, options: .atomic)
+            try FileManager.default.setAttributes([.posixPermissions: 0o600],
+                                                  ofItemAtPath: url.path)
+        }
+
+        func read() throws -> Data { try Data(contentsOf: url) }
     }
 
     @MainActor
