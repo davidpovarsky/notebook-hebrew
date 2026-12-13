@@ -54,3 +54,14 @@ reviewed original native-host controller executes this source.
 This candidate covers the deferred UIKit Workspace ownership boundary. It does
 not claim full Sidebar navigation, multi-scene behavior, physical-device
 acceptance or AppKit execution. No shared Mac allocation has been requested.
+
+## Source-review fixture correction
+
+Before any Workspace Native run, review of b922 identified the required meta
+argument on the original public load API and the distinction between scrollTop
+and Place.top. The added fixture now passes meta explicitly and measures
+visibleTop, the original scrollTop + topInset used by Place. No zero-inset
+assumption or geometry-tolerance change is introduced. The eleven product lines,
+all four scenarios, the real queue barrier and all seventeen previous methods
+remain unchanged. The earlier source and parse receipt are retained in Git;
+no Apple compilation or Native result was attributed to that earlier fixture.

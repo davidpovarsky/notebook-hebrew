@@ -490,7 +490,7 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
                 selection: NSRange(location: 64, length: 0), caretWasPlaced: true)
             editor.restore(requested)
             try await until("The remembered original note must have its actual selection and viewport") {
-                editor.selection == requested.selection && abs(editor.scrollTop - requested.top) <= 0.5
+                editor.selection == requested.selection && abs(editor.visibleTop - requested.top) <= 0.5
             }
             let remembered = editor.place
             XCTAssertEqual(remembered.selection, requested.selection)
@@ -533,7 +533,7 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
                 XCTAssertEqual(editor.loadCount, queuedLoad + 1)
             case .reload:
                 editor.load(text: texts[0], folder: urls[0].deletingLastPathComponent(),
-                            title: "Reloaded original")
+                            title: "Reloaded original", meta: "")
                 XCTAssertTrue(workspace.note === queuedDocument)
                 XCTAssertFalse(queuedDocument.isClosed)
                 XCTAssertEqual(editor.loadCount, queuedLoad + 1)
@@ -548,7 +548,7 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
             XCTAssertEqual(editor.selection, NSRange(location: 0, length: 0))
             XCTAssertNil(editor.pendingPlace)
             XCTAssertFalse(editor.caretWasPlaced)
-            XCTAssertEqual(editor.scrollTop, 0, accuracy: 0.5,
+            XCTAssertEqual(editor.visibleTop, 0, accuracy: 0.5,
                            "The public transition reset the viewport before the queued block")
 
             if change != .close {
@@ -566,7 +566,7 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
                 XCTAssertTrue(workspace.note === queuedDocument)
                 XCTAssertEqual(editor.loadCount, queuedLoad)
                 XCTAssertEqual(editor.selection, remembered.selection)
-                XCTAssertEqual(editor.scrollTop, remembered.top, accuracy: 0.5)
+                XCTAssertEqual(editor.visibleTop, remembered.top, accuracy: 0.5)
                 XCTAssertEqual(editor.caretWasPlaced, remembered.caretWasPlaced)
             } else {
                 XCTAssertEqual(editor.selection, NSRange(location: 0, length: 0),
@@ -574,7 +574,7 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
                 XCTAssertNil(editor.pendingPlace,
                              "A retired Workspace block must not create a new inset restoration")
                 XCTAssertFalse(editor.caretWasPlaced)
-                XCTAssertEqual(editor.scrollTop, 0, accuracy: 0.5)
+                XCTAssertEqual(editor.visibleTop, 0, accuracy: 0.5)
                 if change == .close {
                     XCTAssertNil(workspace.note)
                     XCTAssertNil(workspace.currentURL)
@@ -587,7 +587,7 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
                 }
             }
             XCTAssertEqual(editor.text, change == .navigate ? texts[2] : texts[0])
-            print("[workspace-restoration] change=\(change.rawValue) queuedLoad=\(queuedLoad) currentLoad=\(editor.loadCount) originalClosed=\(queuedDocument.isClosed) originalIsCurrent=\(workspace.note === queuedDocument) selection=\(editor.selection) top=\(editor.scrollTop) inWindow=\(editor.isInWindow)")
+            print("[workspace-restoration] change=\(change.rawValue) queuedLoad=\(queuedLoad) currentLoad=\(editor.loadCount) originalClosed=\(queuedDocument.isClosed) originalIsCurrent=\(workspace.note === queuedDocument) selection=\(editor.selection) visibleTop=\(editor.visibleTop) inWindow=\(editor.isInWindow)")
             for (url, text) in zip(urls, texts) {
                 XCTAssertEqual(try Data(contentsOf: url), Data(text.utf8),
                                "Navigation and restoration must not rewrite any source document")
