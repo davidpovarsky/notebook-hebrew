@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-13T22:19:59.291867+00:00",
+  "status": "SOURCE_CONTROL_REVIEW_PASS_NOT_NATIVE",
+  "control": "8f14cb43fa32be30a8ff8db5f88c3b431d7bd356",
+  "source": "bd550698e0cb80ffe3c5aeb39471cce46cb95c3d",
+  "previousControl": "8ba8ac40a50c58b8c0f721bc2814c1733eb5fa69",
+  "xcodeSupportSHA256": "1fe334b439c6d2881ab665002aa20d8a8a2bf7a29824f4025121915cb552618c",
+  "unchangedFiles": [
+    "app_process.py",
+    "build_only.py",
+    "coordinator.py",
+    "product_retention.py",
+    "submit_gui_job.py",
+    "test_only.py",
+    "manifest.json",
+    "original-Package.resolved"
+  ],
+  "unchangedFunctions": [
+    "seed_metadata",
+    "location_key",
+    "verify_dependencies",
+    "decode_build_settings",
+    "validate_build_settings",
+    "descriptor_layout",
+    "verify_built_host",
+    "case_method",
+    "qualify_xcresult",
+    "observed_cases"
+  ],
+  "settingsDelta": "Only append test action to original -showBuildSettings -json metadata command; original manual confirms no build",
+  "manualSHA256": "0c3bbc6c997ffd6130ebeb4278e90eeae8987bc6811a3295aa3229693db0bd2d",
+  "originalSources": 2151,
+  "originalPins": 23,
+  "originalTests": 5,
+  "deadlinesUnchanged": [
+    60,
+    240,
+    900,
+    300
+  ],
+  "priorActualFailure": "AppHost03 valid metadata selected only Host/action build; BFT and Native never entered. Raw preserved by Yoav.",
+  "nextAction": "One guarded exact8f14 push to frozen apphost04 branch after previous run physical closure is qualified; no duplicate; original runtime gates remain",
+  "actualAppleNative": "NOT_RUN"
+}

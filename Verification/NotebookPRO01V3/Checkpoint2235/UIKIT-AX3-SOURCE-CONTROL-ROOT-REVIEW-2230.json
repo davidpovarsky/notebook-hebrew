@@ -1,0 +1,92 @@
+{
+  "at": "2026-12-13T22:28:24.971068+00:00",
+  "status": "SOURCE_AND_ORIGINAL_CONTROL_REVIEW_PASS_NATIVE_NOT_RUN",
+  "source": "99ae2757d777b71937f7ea809a1038ab03c9448f",
+  "sourceParent": "24c011fd9f495fba5f60da7911351469b16dfce0",
+  "control": "2bf5b58fa6f597524b55597cc2d6d0c32450247f",
+  "sourceFiles": 450,
+  "sourceBytes": 9087081,
+  "sourceQualification": "All source/control immutable Git modes/blobs/bytes/hashes; physical16 control files identical",
+  "previousHostMethodsBytePreserved": 21,
+  "allHostMethods": 24,
+  "selectedMethods": [
+    "EditorSDKUIKitHostIdentityTests/testUIKitCurrentWritingAccessibilityActionUsesOriginalToggleAndUndo",
+    "EditorSDKUIKitHostIdentityTests/testUIKitRetainedWritingAccessibilityActionRejectsAnotherSelection",
+    "EditorSDKUIKitHostIdentityTests/testUIKitRetainedWritingAccessibilityActionRejectsLaterLoads"
+  ],
+  "originalByteExactRuntime": {
+    "build_only.py": "0807b89c81520a978c7d7a289a93c47bfb9aa89ba3ee843047735a68ef5c61ea",
+    "original_uikit.py": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "startup_diagnostic.py": "d69412c0b8cd723bc5aaad95e92721cad90330b4d07c218b389d01343be34c4e"
+  },
+  "controlFiles": {
+    ".github/workflows/notebook-editor-uikit-writing-accessibility3.yml": {
+      "bytes": 2202,
+      "sha256": "ab40a500d23070c0126c59c6b47615bb08fb3382fdd09f701b7e8dba165864fc"
+    },
+    "Tools/Validation/editor-uikit-writing-accessibility3/ADAPTATION.json": {
+      "bytes": 5083,
+      "sha256": "09e439f8665b9aa609a128b42ae5df7ec3901806a9d276538d743216733e950a"
+    },
+    "Tools/Validation/editor-uikit-writing-accessibility3/EXPECTED-UIKIT-WRITING-ACCESSIBILITY3.json": {
+      "bytes": 14438,
+      "sha256": "d16b75f663c6e4029e9912add1d41d5e1fa9594896f8f392104a86ecfc11d0af"
+    },
+    "Tools/Validation/editor-uikit-writing-accessibility3/README.md": {
+      "bytes": 1464,
+      "sha256": "1a99a846bf7f2e7fb135830088eee7ab6de429ba63e030f0dea688427e6a6b9c"
+    },
+    "Tools/Validation/editor-uikit-writing-accessibility3/SOURCE-CONTROL-CHECKS.json": {
+      "bytes": 68155,
+      "sha256": "56ded1811312becaf14f56fd53fac0e15207031fbd6fe09f047f65cdab2885da"
+    },
+    "Tools/Validation/editor-uikit-writing-accessibility3/build_only.py": {
+      "bytes": 3213,
+      "sha256": "0807b89c81520a978c7d7a289a93c47bfb9aa89ba3ee843047735a68ef5c61ea"
+    },
+    "Tools/Validation/editor-uikit-writing-accessibility3/ci_binding.py": {
+      "bytes": 6812,
+      "sha256": "8a5360d51a9c84e2a91fc2974778ec522c1f345ad1c4d4ce77ea243048135357"
+    },
+    "Tools/Validation/editor-uikit-writing-accessibility3/ci_support.py": {
+      "bytes": 14988,
+      "sha256": "6959130eb5dbcdcbd5937ef3ed8d0e8209cf2b5085310389ac4ff2422d3904db"
+    },
+    "Tools/Validation/editor-uikit-writing-accessibility3/coordinator.py": {
+      "bytes": 32147,
+      "sha256": "4c13a7b7f6e3e51e5fe4fc974ec5df5e141122334a93eb3aa5b5fd6e073fa7ca"
+    },
+    "Tools/Validation/editor-uikit-writing-accessibility3/manifest.json": {
+      "bytes": 142407,
+      "sha256": "acde68eca61116c4f76b226c9cf52ac03df5456b6f7e6cf9a2aeda3b66e41840"
+    },
+    "Tools/Validation/editor-uikit-writing-accessibility3/original-source-manifest.json": {
+      "bytes": 144749,
+      "sha256": "02a995ad75a00ed7d87886c58c334d77ff45602151aabac941a74fce9038172a"
+    },
+    "Tools/Validation/editor-uikit-writing-accessibility3/original_uikit.py": {
+      "bytes": 41724,
+      "sha256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4"
+    },
+    "Tools/Validation/editor-uikit-writing-accessibility3/startup_diagnostic.py": {
+      "bytes": 6784,
+      "sha256": "d69412c0b8cd723bc5aaad95e92721cad90330b4d07c218b389d01343be34c4e"
+    },
+    "Tools/Validation/editor-uikit-writing-accessibility3/submit_gui_job.py": {
+      "bytes": 1305,
+      "sha256": "47e8c79f8f6bab74ee7b69504c5f50dfd1708c6a77e0ca8ad02af168cc1adf89"
+    },
+    "Tools/Validation/editor-uikit-writing-accessibility3/test_only.py": {
+      "bytes": 3541,
+      "sha256": "4f8d2b6116f0ec8c7c668cf3c77aedc6876f3e259df4edbc1d0c2e45f6e367a6"
+    },
+    "Tools/Validation/editor-uikit-writing-accessibility3/unit_acceptance.py": {
+      "bytes": 12327,
+      "sha256": "176dc865c25127efbc70dbc6f31d7765bcbc524f4bdb4fa047ed629a9b5a345e"
+    }
+  },
+  "reviewedDelta": "Existing UIKit writing accessibility action captures original loadCount/inspectionGeneration/selection; same focused/editable context required before original toggle+announcement. Original labels, editing/undo implementation and reading-mode actions unchanged. Current action/undo/redo plus stale selection and later same/different-byte load regressions use original foreground host/textView handler.",
+  "controllerReview": "All runtime diffs vs accepted b08 read: namespaces/source/strict3 and24-to21 preservation only; original900 build/360 test, parser/xcresult exact-once/zero-skip, source/pins, per-birth process/GUI/simulator/lock/two-sample closure unchanged",
+  "limits": "No system VoiceOver, manual device, full Notebook app or release acceptance",
+  "next": "One exact new trigger push; preserve raw failures; no accepted cohort rerun"
+}
