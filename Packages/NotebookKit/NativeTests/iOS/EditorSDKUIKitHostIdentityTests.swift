@@ -874,7 +874,19 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
                 guard map.indices.contains(sourceOffset) else { continue }
                 let expected = right == hebrew ? word.utf16.count : 0
                 XCTAssertEqual(map[sourceOffset], expected,
-                               "The native arrow must enter the physical edge, not the metadata's direction")
+                               "The native arrow must enter the physical edge, not the metadata's direction: \(word), dir=\(direction), right=\(right)")
+                // A separate native UITextView supplies the visible run edge;
+                // the original assertions above still require the same source offset.
+                let frame = try XCTUnwrap(current.model.textFrame(row: 0, column: 1, in: current.rect))
+                let native = try nativeCellSelection(current.model.rows[0][1], width: frame.width,
+                    range: NSRange(location: 0, length: word.utf16.count))
+                let start = expected == 0
+                let endpoint = try XCTUnwrap(native.first { start ? $0.containsStart : $0.containsEnd })
+                let physicalRight = start == (endpoint.writingDirection == .rightToLeft)
+                let nativeX = physicalRight ? endpoint.rect.maxX : endpoint.rect.minX
+                let caret = try XCTUnwrap(editor.tableCaretRect(at: selection.location))
+                XCTAssertEqual(caret.minX, frame.minX + nativeX, accuracy: 0.5,
+                               "The cell caret must sit at the actual native run edge: \(word), dir=\(direction), right=\(right)")
                 try assertNativeTableCaret(view, editor: editor, at: selection.location)
                 XCTAssertEqual(value.source, converted.markdown)
                 XCTAssertEqual(store.writes, 0)
