@@ -1,0 +1,15 @@
+--- b/archive_cache_copy.py
++++ a/archive_cache_copy.py
+@@ -225,10 +225,8 @@
+     hw=int(probe("physical-memory",["/usr/sbin/sysctl","-n","hw.memsize"],3))
+     needdisk=plan["newDiskForecastBytes"]+ad["operatingDiskMarginBytes"]+ad["peerAdditionalBudgetBytes"]
+     needram=plan["ownRAMForecastBytes"]+ad["operatingRAMMarginBytes"]+ad["peerAdditionalRAMBytes"]
+-    free_disk=shutil.disk_usage(src).free
+-    resource_observation={"fresh":fresh,"physicalRAMBytes":hw,"freeDiskBytes":free_disk,"requiredRAMBytes":needram,"requiredDiskBytes":needdisk}
+-    assert fresh["available"] and fresh["pressure"]<4,("Fresh resource availability/pressure guard",resource_observation)
+-    assert free_disk>needdisk and hw*fresh["freePercent"]/100>=needram,("Fresh combined disk/RAM fit guard",resource_observation)
++    assert fresh["available"] and fresh["pressure"]<4
++    assert shutil.disk_usage(src).free>needdisk and hw*fresh["freePercent"]/100>=needram
+     census=probe("producer-census",["/bin/ps","-axo","pid=,comm="],3).decode().splitlines()
+     producer_names={"xcodebuild","swift-frontend","swiftc","clang","xctest"}
+     producers=[{"pid":int(x.split(None,1)[0]),"executable":x.split(None,1)[1]} for x in census if len(x.split(None,1))==2 and Path(x.split(None,1)[1]).name in producer_names]

@@ -1,0 +1,31 @@
+--- a/REMOTE-ENVELOPE.prepared.py
++++ b/REMOTE-ENVELOPE.prepared.py
+@@ -31,17 +31,17 @@
+ assert prior["outcome"]=="FAILED" and prior["sourceSHA"]==plan["sourceSHA"] and prior["source"]==plan["source"] and prior["destination"]==plan["destination"]
+ assert prior["cacheCopyStarted"] is False and prior["partialDestinationPreserved"] is False and prior["resolverInvoked"] is False and prior["archiveDispatched"] is False
+ assert prior_full["outcome"]=="FULL_PHYSICAL_RETURN" and prior_full["resultSHA256"]==plan["priorCopyResult"]["sha256"]
+-assert not os.path.lexists(base/"control-archive-cache-restore-03") and not os.path.lexists(plan["evidenceRoot"])
+-assert not os.path.lexists(plan["destination"])
+-expected={plan["controllerFile"]:plan["controllerSHA256"],"finite_observer.py":plan["observerSHA256"],"transit_launcher.py":plan["launcherSHA256"],PLAN_NAME:AD["planSHA256"]}
+-assert set(FILES)==set(expected)
+-data={}
+-for n,row in FILES.items():
+- b=base64.b64decode(row["base64"],validate=True)
+- assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==expected[n]
+- data[n]=b
+-assert sum(map(len,data.values()))<131072
+-ctrl=base/"control-archive-cache-restore-03";ctrl.mkdir(mode=0o755);os.chown(ctrl,501,20)
++assert not os.path.lexists(base/"control-archive-cache-restore-04") and not os.path.lexists(plan["evidenceRoot"])
++assert not os.path.lexists(plan["destination"])
++expected={plan["controllerFile"]:plan["controllerSHA256"],"finite_observer.py":plan["observerSHA256"],"transit_launcher.py":plan["launcherSHA256"],PLAN_NAME:AD["planSHA256"]}
++assert set(FILES)==set(expected)
++data={}
++for n,row in FILES.items():
++ b=base64.b64decode(row["base64"],validate=True)
++ assert len(b)==row["bytes"] and hashlib.sha256(b).hexdigest()==expected[n]
++ data[n]=b
++assert sum(map(len,data.values()))<131072
++ctrl=base/"control-archive-cache-restore-04";ctrl.mkdir(mode=0o755);os.chown(ctrl,501,20)
+ for name,b in data.items():
+  f=ctrl/name
+  with f.open("xb") as out:out.write(b);out.flush();os.fsync(out.fileno())
