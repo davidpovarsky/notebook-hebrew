@@ -200,10 +200,14 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
     }
 
     func focusWhenShown() {
-        guard let focus = pendingFocus, textView.window != nil else { return }
+        guard let focus = pendingFocus, let window = textView.window else { return }
+        let load = loadCount
+        let request = requestedFocus
         pendingFocus = nil
-        DispatchQueue.main.async { [weak self] in
-            guard let self else { return }
+        DispatchQueue.main.async { [weak self, weak window] in
+            guard let self, let window, self.textView.window === window,
+                  self.loadCount == load, self.requestedFocus?.0 == request?.0,
+                  self.requestedFocus?.1 == request?.1 else { return }
             _ = focus == .title ? self.textView.titleField.becomeFirstResponder() : self.textView.becomeFirstResponder()
         }
     }

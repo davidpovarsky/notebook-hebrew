@@ -419,6 +419,151 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
 
     // MARK: - Original Workspace navigation and deferred restoration
 
+    // MARK: - Pending UIKit focus ownership
+
+    /// Reclaim the original editor through the same EditorContainer move callbacks
+    /// used by NoteEditorHost. No await occurs between queuing focus and the caller's
+    /// competing load/request, so the main-queue barrier below has a real predecessor.
+    private func queueOriginalContainerFocus(_ value: NotebookEditorSession,
+                                             _ focus: EditorController.Focus,
+                                             explicitRequest: Bool = true,
+                                             in window: UIWindow) throws {
+        assertForeground(window, session: value)
+        let editor = value.controller
+        let view = editor.textView
+        if explicitRequest {
+            if focus == .title { editor.focusTitle() } else { editor.focusText() }
+            XCTAssertTrue(editor.requestedFocus?.0 == focus)
+        } else {
+            XCTAssertNil(editor.requestedFocus, "This branch covers the existing responder fallback")
+            let accepted = focus == .title ? view.titleField.becomeFirstResponder() : view.becomeFirstResponder()
+            XCTAssertTrue(accepted)
+            XCTAssertNil(editor.requestedFocus)
+        }
+        XCTAssertTrue(focus == .title ? view.titleField.isFirstResponder : view.isFirstResponder)
+        let previous = try XCTUnwrap(window.rootViewController)
+        let replacement = UIViewController()
+        replacement.loadViewIfNeeded()
+        window.rootViewController = replacement
+        XCTAssertNil(view.window)
+        XCTAssertFalse(view.isFirstResponder || view.titleField.isFirstResponder)
+        XCTAssertTrue(editor.isMoving)
+        XCTAssertTrue(editor.pendingFocus == focus,
+                      "The original departing EditorContainer must retain the actual focus")
+
+        let container = EditorContainer(editor: editor)
+        container.frame = replacement.view.bounds
+        container.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        replacement.view.addSubview(container)
+        window.layoutIfNeeded()
+        XCTAssertTrue(view.superview === container)
+        assertForeground(window, session: value)
+        XCTAssertFalse(editor.isMoving)
+        XCTAssertNil(editor.pendingFocus, "The original destination consumed and queued its focus")
+        XCTAssertFalse(view.isFirstResponder || view.titleField.isFirstResponder,
+                       "The queued main-queue focus has not run before the competing operation")
+        withExtendedLifetime(previous) {}
+    }
+
+    private func pendingFocusQueueBarrier() async {
+        await withCheckedContinuation { continuation in
+            DispatchQueue.main.async { continuation.resume() }
+        }
+    }
+
+    func testUIKitPendingFocusRestoresTitleAndTextInItsWindow() async throws {
+        let source = "טקסט מקורי\nOriginal note"
+        let store = SDKUIKitStore(source: source)
+        let value = try await session(store)
+        let window = try await mount(SDKUIKitHolder(value))
+        let editor = value.controller
+        for explicit in [true, false] {
+            for focus: EditorController.Focus in [.title, .text] {
+                editor.load(text: source, folder: nil, title: "Original focus", meta: "")
+                let load = editor.loadCount
+                try queueOriginalContainerFocus(value, focus, explicitRequest: explicit, in: window)
+                let requestDate = editor.requestedFocus?.1
+                await pendingFocusQueueBarrier()
+                XCTAssertEqual(editor.loadCount, load)
+                XCTAssertEqual(editor.requestedFocus?.1, requestDate)
+                XCTAssertTrue(focus == .title ? editor.textView.titleField.isFirstResponder : editor.textView.isFirstResponder)
+                XCTAssertFalse(focus == .title ? editor.textView.isFirstResponder : editor.textView.titleField.isFirstResponder)
+                XCTAssertNil(editor.pendingFocus)
+                XCTAssertEqual(Data(value.source.utf8), Data(source.utf8))
+                assertForeground(window, session: value)
+                print("[pending-focus-current] focus=\(focus) explicit=\(explicit) load=\(load) restored=true sameWindow=true")
+            }
+        }
+        XCTAssertEqual(store.writes, 0)
+    }
+
+    func testUIKitPendingFocusCannotRefocusALaterLoad() async throws {
+        let original = "טקסט מקורי\nOriginal note"
+        let store = SDKUIKitStore(source: original)
+        let value = try await session(store)
+        let window = try await mount(SDKUIKitHolder(value))
+        let editor = value.controller
+        let replacements = [(original, false), ("מסמך אחר\nDifferent note", false),
+                            ("כותרת חדשה\nExplicit title focus", true)]
+        for (number, replacement) in replacements.enumerated() {
+            try queueOriginalContainerFocus(value, .text, in: window)
+            let queuedLoad = editor.loadCount
+            let queuedBytes = Data(value.source.utf8)
+            editor.load(text: replacement.0, folder: nil, title: "Replacement \(number)",
+                        meta: "", focusTitle: replacement.1)
+            XCTAssertEqual(editor.loadCount, queuedLoad + 1,
+                           "The public load retired the queued request before the barrier")
+            XCTAssertNil(editor.pendingFocus)
+            XCTAssertFalse(editor.textView.isFirstResponder)
+            XCTAssertEqual(editor.textView.titleField.isFirstResponder, replacement.1)
+            if number == 0 { XCTAssertEqual(Data(value.source.utf8), queuedBytes) }
+            await pendingFocusQueueBarrier()
+            XCTAssertEqual(editor.loadCount, queuedLoad + 1)
+            XCTAssertFalse(editor.textView.isFirstResponder,
+                           "The earlier text callback cannot reopen the keyboard in the replacement note")
+            XCTAssertEqual(editor.textView.titleField.isFirstResponder, replacement.1,
+                           "A new load's explicit original title focus remains intact")
+            if !replacement.1 { XCTAssertNil(editor.requestedFocus) }
+            XCTAssertEqual(Data(value.source.utf8), Data(replacement.0.utf8))
+            XCTAssertNil(editor.pendingFocus)
+            assertForeground(window, session: value)
+            print("[pending-focus-load] case=\(number) queued=\(queuedLoad) current=\(editor.loadCount) oldTextFocus=false requestedTitle=\(replacement.1)")
+        }
+        XCTAssertEqual(store.writes, 0)
+    }
+
+    func testUIKitPendingFocusCannotOverrideANewerFocusRequest() async throws {
+        let source = "טקסט מקורי\nOriginal note"
+        let store = SDKUIKitStore(source: source)
+        let value = try await session(store)
+        let window = try await mount(SDKUIKitHolder(value))
+        let editor = value.controller
+        for queued: EditorController.Focus in [.text, .title] {
+            try queueOriginalContainerFocus(value, queued, in: window)
+            let load = editor.loadCount
+            let prior = try XCTUnwrap(editor.requestedFocus)
+            let newer: EditorController.Focus = queued == .text ? .title : .text
+            if newer == .title { editor.focusTitle() } else { editor.focusText() }
+            let request = try XCTUnwrap(editor.requestedFocus)
+            XCTAssertTrue(prior.0 == queued && request.0 == newer && prior.0 != request.0)
+            XCTAssertEqual(editor.loadCount, load,
+                           "This is another real request in the same load and window")
+            XCTAssertTrue(newer == .title ? editor.textView.titleField.isFirstResponder : editor.textView.isFirstResponder)
+            await pendingFocusQueueBarrier()
+            XCTAssertEqual(editor.loadCount, load)
+            XCTAssertTrue(editor.requestedFocus?.0 == newer)
+            XCTAssertEqual(editor.requestedFocus?.1, request.1)
+            XCTAssertTrue(newer == .title ? editor.textView.titleField.isFirstResponder : editor.textView.isFirstResponder,
+                          "An older queued callback must not steal the newer original focus")
+            XCTAssertFalse(queued == .title ? editor.textView.titleField.isFirstResponder : editor.textView.isFirstResponder)
+            XCTAssertNil(editor.pendingFocus)
+            XCTAssertEqual(Data(value.source.utf8), Data(source.utf8))
+            assertForeground(window, session: value)
+            print("[pending-focus-request] queued=\(queued) newer=\(newer) load=\(load) newerPreserved=true sameWindow=true")
+        }
+        XCTAssertEqual(store.writes, 0)
+    }
+
     // MARK: - Retained UIKit writing accessibility actions
 
     private func writingAction(_ value: NotebookEditorSession, at label: String,
