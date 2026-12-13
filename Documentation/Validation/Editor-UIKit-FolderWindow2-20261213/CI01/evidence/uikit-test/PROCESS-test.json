@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-13T19:01:17.527541+00:00",
+  "phase": "test",
+  "identity": {
+    "pid": 16968,
+    "ppid": 16166,
+    "pgid": 16968,
+    "birth": [
+      1797188477,
+      444630
+    ]
+  },
+  "runnerPID": 16166,
+  "command": [
+    "/usr/bin/xcodebuild",
+    "test-without-building",
+    "-xctestrun",
+    "/Users/runner/work/_temp/notebook-editor-uikit-folder-window2-049abbceec00-49149276702-1/derived/Build/Products/NotebookEditorSDKNativeHost_iphonesimulator27.0-arm64.xctestrun",
+    "-destination",
+    "platform=iOS Simulator,id=DDCC9A4E-C26A-4F2A-8A0C-407FA9498F84",
+    "-destination-timeout",
+    "60",
+    "-parallel-testing-enabled",
+    "NO",
+    "-maximum-concurrent-test-simulator-destinations",
+    "1",
+    "-resultBundlePath",
+    "/Users/runner/work/_temp/notebook-editor-uikit-folder-window2-049abbceec00-49149276702-1/uikit-test/Tests.xcresult",
+    "-only-testing:NotebookEditorSDKNativeTests/FolderAccessTests/testPresentationUsesItsOriginalWindowWhenAnotherWindowIsKey",
+    "-only-testing:NotebookEditorSDKNativeTests/FolderAccessTests/testPresentationRefusesHiddenOriginWithoutSwitchingWindows"
+  ],
+  "timeoutSeconds": 360
+}
