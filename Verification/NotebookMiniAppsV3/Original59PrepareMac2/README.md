@@ -1,0 +1,7 @@
+# Original Native59 host preparation — actual Mac2
+This is the original 17-file host recipe 4ace59ad94b5a31a29b396b3a99d4abbfa1a0f8b with the original installed SDK 13dcbbf42c4d30126716c17632b8866a6dc2ccee. All 736 selected SDK inputs matched. The original prepare command ran once in Aqua UID501 on Mac2 and generated the original project, scheme, and APP20 lock.
+Actual provider job_19312e03245f returned 0 in 4.46 seconds. Original worker56115, submit helper56113, independent closer56136, and launcher56108 are physically closed; two outer PID/PG observations are preserved. No simulator operation occurred.
+Original RESULT2328f5fe is PREPARED_ORIGINAL_HOST. Original PHYSICAL-CLOSURE446f556b is PHYSICALLY_CLOSED and nextPhaseEligible=true. This is not resolve, build, Native59, or mounted14 acceptance.
+The first preflight job_a4846daad167 refused an unjoined newly observed peer before creating the attempt directory or invoking prepare. It consumed no preparation/native attempt.
+All84 archived files were reopened and checked for exact SHA256, bytes, and modes on Mac2 and GCP; no original receipt was rewritten. Archive36ad853b and manifest443c263f are retained alongside all expanded originals. GCP-READBACK0c6b0d7d records the independent transport verification.
+All earlier Native15 acceptance and its separate retention failure remain unchanged. No test rerun or CI dispatch accompanies this proof commit.

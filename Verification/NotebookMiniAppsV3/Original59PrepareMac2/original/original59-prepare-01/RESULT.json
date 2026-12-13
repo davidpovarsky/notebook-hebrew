@@ -1,0 +1,346 @@
+{
+  "startedAt": "2026-12-13T16:06:54.255565+00:00",
+  "phase": "prepare",
+  "sourceSHA": "13dcbbf42c4d30126716c17632b8866a6dc2ccee",
+  "hostSourceCommit": "4ace59ad94b5a31a29b396b3a99d4abbfa1a0f8b",
+  "state": "PREPARED_ORIGINAL_HOST",
+  "controllerPID": 56115,
+  "controllerSHA256": "7337fc607b1d34851d8bb2a9102066dc14d5a680760e95c3a4f71cdac7a058bc",
+  "maintainedOriginalControllerSHA256": "9370af21f7bbac148251b9bc305e36c9846ea3e0ba1a201e56e4f061cf6167fa",
+  "actualClosureProtocolSHA256": "91368bebd071548b9378e1d41d09f9e8222146b9af79e42c51005da37f33c8b8",
+  "exact65728ExecutedControllerIdentity": "NOT_RECOVERED; explicitly nonidentical continuation",
+  "nativeTests": "NOT_RUN",
+  "expectedNativeInvocations": 59,
+  "declaredMethods": 36,
+  "wholeDeadlineSeconds": 60,
+  "wholeDeadlineUnix": 1797178074.25556,
+  "physicalClosureReserveSeconds": 30,
+  "installationBindingSHA256": "944f34ead86869176305caf20ff324b4b1f1531876c0fef78a752cc8715c36a1",
+  "generatedInputSHA256": "077601651ade163a8979f1112771d42bff0bbd24daab73127665a1cca5d7add4",
+  "generatedProjectSHA256": "f768cb4e70f0da8a7fe27012d8bfd58c4ae7138f496764f2d25796c2d5f0d5ba",
+  "generatedSchemeSHA256": "8f4d413fe96f176d6f6ba6f320a4e2d246fff2cebcfe43948ca3bfd85a76ddcc",
+  "originalLockInputSHA256": "1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108",
+  "finishedAt": "2026-12-13T16:06:55.361791+00:00",
+  "elapsedSeconds": 1.1062369580031373,
+  "phases": [
+    {
+      "name": "launch-manager",
+      "command": [
+        "/bin/launchctl",
+        "managername"
+      ],
+      "startedAt": "2026-12-13T16:06:54.257987+00:00",
+      "timeoutSeconds": 9.997575624991441,
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-13T16:06:54.269187+00:00",
+        "phase": "launch-manager",
+        "identity": {
+          "pid": 56116,
+          "ppid": 56115,
+          "pgid": 56116,
+          "birth": [
+            1797178014,
+            258292
+          ]
+        },
+        "pid": 56116,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.011066083010518923,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "f331546b2cd54016f45e418995000ecd8a6dbece30b5085337f3cfc897124768"
+      },
+      "finishedAt": "2026-12-13T16:06:54.269533+00:00",
+      "elapsedSeconds": 0.011553165997611359,
+      "logSHA256": "f331546b2cd54016f45e418995000ecd8a6dbece30b5085337f3cfc897124768"
+    },
+    {
+      "name": "launch-manager-uid",
+      "command": [
+        "/bin/launchctl",
+        "manageruid"
+      ],
+      "startedAt": "2026-12-13T16:06:54.270186+00:00",
+      "timeoutSeconds": 9.985375334013952,
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-13T16:06:54.281908+00:00",
+        "phase": "launch-manager-uid",
+        "identity": {
+          "pid": 56118,
+          "ppid": 56115,
+          "pgid": 56118,
+          "birth": [
+            1797178014,
+            270466
+          ]
+        },
+        "pid": 56118,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.011633791989879683,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "8f7780eb97bf581bd67489c46eba7b1ff7c933ecf26c7c609705841d48cbfca2"
+      },
+      "finishedAt": "2026-12-13T16:06:54.282187+00:00",
+      "elapsedSeconds": 0.012006834003841504,
+      "logSHA256": "8f7780eb97bf581bd67489c46eba7b1ff7c933ecf26c7c609705841d48cbfca2"
+    },
+    {
+      "name": "admission-process-census",
+      "command": [
+        "/bin/ps",
+        "-axo",
+        "pid=,ppid=,pgid=,comm="
+      ],
+      "startedAt": "2026-12-13T16:06:54.282503+00:00",
+      "timeoutSeconds": 9.973057166993385,
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-13T16:06:54.346663+00:00",
+        "phase": "admission-process-census",
+        "identity": {
+          "pid": 56119,
+          "ppid": 56115,
+          "pgid": 56119,
+          "birth": [
+            1797178014,
+            283011
+          ]
+        },
+        "pid": 56119,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.06381408299785107,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "3db9cf39904487b96dd45ab24fcca54def51a5fe678fe3a04fb6b9125a63db99"
+      },
+      "finishedAt": "2026-12-13T16:06:54.347378+00:00",
+      "elapsedSeconds": 0.06488129199715331,
+      "logSHA256": "3db9cf39904487b96dd45ab24fcca54def51a5fe678fe3a04fb6b9125a63db99"
+    },
+    {
+      "name": "sdk-head-before",
+      "command": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK",
+        "rev-parse",
+        "HEAD"
+      ],
+      "startedAt": "2026-12-13T16:06:54.552163+00:00",
+      "timeoutSeconds": 9.703401584003586,
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-13T16:06:54.581856+00:00",
+        "phase": "sdk-head-before",
+        "identity": {
+          "pid": 56127,
+          "ppid": 56115,
+          "pgid": 56127,
+          "birth": [
+            1797178014,
+            552582
+          ]
+        },
+        "pid": 56127,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.029453790979459882,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "9876912f5d3c51bcd91947e60e394bcfd9d2b5d696b0ea066a32e9a367a68d8f"
+      },
+      "finishedAt": "2026-12-13T16:06:54.582444+00:00",
+      "elapsedSeconds": 0.03029462500126101,
+      "logSHA256": "9876912f5d3c51bcd91947e60e394bcfd9d2b5d696b0ea066a32e9a367a68d8f"
+    },
+    {
+      "name": "sdk-status-before",
+      "command": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "startedAt": "2026-12-13T16:06:54.582673+00:00",
+      "timeoutSeconds": 9.67288825000287,
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-13T16:06:54.710649+00:00",
+        "phase": "sdk-status-before",
+        "identity": {
+          "pid": 56128,
+          "ppid": 56115,
+          "pgid": 56128,
+          "birth": [
+            1797178014,
+            582974
+          ]
+        },
+        "pid": 56128,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.1278933749999851,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "03bf88c10fe6931d238680d7fdb75f3a0b6263f26f5b56f95869d1cf58c508fb"
+      },
+      "finishedAt": "2026-12-13T16:06:54.711146+00:00",
+      "elapsedSeconds": 0.12848245800705627,
+      "logSHA256": "03bf88c10fe6931d238680d7fdb75f3a0b6263f26f5b56f95869d1cf58c508fb"
+    },
+    {
+      "name": "original-prepare",
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "-B",
+        "/Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6/source/Packages/HanlinPresentationSDK/Verification/ReviewedMediaPolicyNativeHost/prepare.py",
+        "--sdk-root",
+        "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK",
+        "--sdk-lock",
+        "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/union-profile-13dc-v3-01/source-inputs/HanlinSDK13DC.lock.json",
+        "--output-dir",
+        "/Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6/native-original59"
+      ],
+      "startedAt": "2026-12-13T16:06:54.711774+00:00",
+      "timeoutSeconds": 9.543791333999252,
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-13T16:06:55.100107+00:00",
+        "phase": "original-prepare",
+        "identity": {
+          "pid": 56130,
+          "ppid": 56115,
+          "pgid": 56130,
+          "birth": [
+            1797178014,
+            712023
+          ]
+        },
+        "pid": 56130,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.3882767919858452,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "077601651ade163a8979f1112771d42bff0bbd24daab73127665a1cca5d7add4"
+      },
+      "finishedAt": "2026-12-13T16:06:55.101527+00:00",
+      "elapsedSeconds": 0.3897738750092685,
+      "logSHA256": "077601651ade163a8979f1112771d42bff0bbd24daab73127665a1cca5d7add4"
+    },
+    {
+      "name": "sdk-head-after",
+      "command": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK",
+        "rev-parse",
+        "HEAD"
+      ],
+      "startedAt": "2026-12-13T16:06:55.192440+00:00",
+      "timeoutSeconds": 9.063123166997684,
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-13T16:06:55.222329+00:00",
+        "phase": "sdk-head-after",
+        "identity": {
+          "pid": 56134,
+          "ppid": 56115,
+          "pgid": 56134,
+          "birth": [
+            1797178015,
+            192852
+          ]
+        },
+        "pid": 56134,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.02966683401609771,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "9876912f5d3c51bcd91947e60e394bcfd9d2b5d696b0ea066a32e9a367a68d8f"
+      },
+      "finishedAt": "2026-12-13T16:06:55.222802+00:00",
+      "elapsedSeconds": 0.030372542008990422,
+      "logSHA256": "9876912f5d3c51bcd91947e60e394bcfd9d2b5d696b0ea066a32e9a367a68d8f"
+    },
+    {
+      "name": "sdk-status-after",
+      "command": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/notebook-hanlin-app9ab-5d1c1ec6/Vendor/HanlinSDK",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "startedAt": "2026-12-13T16:06:55.223016+00:00",
+      "timeoutSeconds": 9.032542333996389,
+      "exitCode": 0,
+      "closure": {
+        "at": "2026-12-13T16:06:55.360517+00:00",
+        "phase": "sdk-status-after",
+        "identity": {
+          "pid": 56135,
+          "ppid": 56115,
+          "pgid": 56135,
+          "birth": [
+            1797178015,
+            223325
+          ]
+        },
+        "pid": 56135,
+        "returncode": 0,
+        "timedOut": false,
+        "childReaped": true,
+        "cleanupActions": [],
+        "seconds": 0.13742216597893275,
+        "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+        "ownedGroupStillExists": false,
+        "leaderIdentityAfter": null,
+        "ownedGroupClosed": true,
+        "logSHA256": "03bf88c10fe6931d238680d7fdb75f3a0b6263f26f5b56f95869d1cf58c508fb"
+      },
+      "finishedAt": "2026-12-13T16:06:55.361030+00:00",
+      "elapsedSeconds": 0.13802137499442324,
+      "logSHA256": "03bf88c10fe6931d238680d7fdb75f3a0b6263f26f5b56f95869d1cf58c508fb"
+    }
+  ],
+  "physicalClosure": "Independent physical closer and its provider terminal still required."
+}
