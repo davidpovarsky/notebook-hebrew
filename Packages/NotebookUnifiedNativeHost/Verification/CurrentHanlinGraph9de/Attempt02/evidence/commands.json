@@ -1,0 +1,59 @@
+[
+  {
+    "label": "materialize-original-module",
+    "command": [
+      "git",
+      "-C",
+      "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/source",
+      "sparse-checkout",
+      "add",
+      "--no-cone",
+      "/Scripts/ProductSplit/extension_inventory.py"
+    ],
+    "startedAt": "2026-12-13T18:06:43.420016+00:00",
+    "endedAt": "2026-12-13T18:06:44.538672+00:00",
+    "exitCode": 0
+  },
+  {
+    "label": "swift-version",
+    "command": [
+      "swift",
+      "--version"
+    ],
+    "startedAt": "2026-12-13T18:06:44.890058+00:00",
+    "endedAt": "2026-12-13T18:06:45.959520+00:00",
+    "exitCode": 0
+  },
+  {
+    "label": "original-check-before",
+    "command": [
+      "/usr/bin/python3",
+      "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/source/Scripts/SDK/generate_manifest.py",
+      "--check"
+    ],
+    "startedAt": "2026-12-13T18:06:45.960056+00:00",
+    "endedAt": "2026-12-13T18:07:03.113079+00:00",
+    "exitCode": 1
+  },
+  {
+    "label": "original-generate",
+    "command": [
+      "/usr/bin/python3",
+      "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/source/Scripts/SDK/generate_manifest.py"
+    ],
+    "startedAt": "2026-12-13T18:07:03.113642+00:00",
+    "endedAt": "2026-12-13T18:07:07.895002+00:00",
+    "exitCode": 0
+  },
+  {
+    "label": "original-check-after",
+    "command": [
+      "/usr/bin/python3",
+      "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/source/Scripts/SDK/generate_manifest.py",
+      "--check"
+    ],
+    "startedAt": "2026-12-13T18:07:07.895433+00:00",
+    "endedAt": "2026-12-13T18:07:12.628484+00:00",
+    "exitCode": 0
+  }
+]

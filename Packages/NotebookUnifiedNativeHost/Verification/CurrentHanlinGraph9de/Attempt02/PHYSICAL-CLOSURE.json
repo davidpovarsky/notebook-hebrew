@@ -1,0 +1,657 @@
+{
+  "endedAt": "2026-12-13T18:07:13.763604+00:00",
+  "command": [
+    "systemd-run",
+    "--quiet",
+    "--wait",
+    "--collect",
+    "--unit=notebook-sdk8b-graph-daniel-3ebed39c-02.service",
+    "--property=User=999",
+    "--property=Group=999",
+    "--property=MemoryMax=1342177280",
+    "--property=MemorySwapMax=0",
+    "--property=TasksMax=96",
+    "--property=RuntimeMaxSec=300",
+    "--property=KillMode=control-group",
+    "--property=TimeoutStopSec=10",
+    "--property=WorkingDirectory=/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/regenerate02",
+    "--property=StandardOutput=append:/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/regenerate02/unit-console.log",
+    "--property=StandardError=append:/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/regenerate02/unit-console.log",
+    "/usr/bin/python3",
+    "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/regenerate02/worker.py"
+  ],
+  "systemdClientExit": 1,
+  "stopReason": null,
+  "durationSeconds": 30.62096525900415,
+  "maxOwnedAllocatedGrowth": 18493440,
+  "maxUnitMemoryCurrent": 404045824,
+  "knownIdentities": [
+    {
+      "pid": 1108572,
+      "birth": "7454876",
+      "pgrp": 1108569,
+      "session": 1108569,
+      "state": "R"
+    },
+    {
+      "pid": 1108574,
+      "birth": "7454878",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1108605,
+      "birth": "7454904",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1108606,
+      "birth": "7454971",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1108607,
+      "birth": "7454972",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1108608,
+      "birth": "7454972",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1108641,
+      "birth": "7455051",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1108645,
+      "birth": "7455158",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1108648,
+      "birth": "7455169",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1108649,
+      "birth": "7455169",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1108705,
+      "birth": "7455241",
+      "pgrp": 1108705,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1108706,
+      "birth": "7455241",
+      "pgrp": 1108706,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1108717,
+      "birth": "7455250",
+      "pgrp": 1108717,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1108718,
+      "birth": "7455250",
+      "pgrp": 1108718,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1108734,
+      "birth": "7455392",
+      "pgrp": 1108734,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1108737,
+      "birth": "7455396",
+      "pgrp": 1108737,
+      "session": 1108574,
+      "state": "D"
+    },
+    {
+      "pid": 1108810,
+      "birth": "7455488",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1108811,
+      "birth": "7455488",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1108945,
+      "birth": "7455568",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1108977,
+      "birth": "7455581",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1108996,
+      "birth": "7455595",
+      "pgrp": 1108996,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1109000,
+      "birth": "7455598",
+      "pgrp": 1109000,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1109083,
+      "birth": "7455650",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109128,
+      "birth": "7455673",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109140,
+      "birth": "7455680",
+      "pgrp": 1109140,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109165,
+      "birth": "7455703",
+      "pgrp": 1109165,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109169,
+      "birth": "7455705",
+      "pgrp": 1109169,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109172,
+      "birth": "7455707",
+      "pgrp": 1109169,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1109175,
+      "birth": "7455710",
+      "pgrp": 1109175,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1109261,
+      "birth": "7455750",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109281,
+      "birth": "7455773",
+      "pgrp": 1109281,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109330,
+      "birth": "7455801",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109340,
+      "birth": "7455811",
+      "pgrp": 1109340,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109343,
+      "birth": "7455812",
+      "pgrp": 1109340,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1109345,
+      "birth": "7455813",
+      "pgrp": 1109345,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1109469,
+      "birth": "7455893",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109511,
+      "birth": "7455912",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109518,
+      "birth": "7455921",
+      "pgrp": 1109518,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1109611,
+      "birth": "7455986",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109662,
+      "birth": "7456009",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109668,
+      "birth": "7456016",
+      "pgrp": 1109668,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109673,
+      "birth": "7456021",
+      "pgrp": 1109673,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1109679,
+      "birth": "7456023",
+      "pgrp": 1109679,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1109756,
+      "birth": "7456071",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109792,
+      "birth": "7456085",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109801,
+      "birth": "7456098",
+      "pgrp": 1109801,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109815,
+      "birth": "7456105",
+      "pgrp": 1109815,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109818,
+      "birth": "7456113",
+      "pgrp": 1109818,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109825,
+      "birth": "7456120",
+      "pgrp": 1109825,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1109874,
+      "birth": "7456168",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109930,
+      "birth": "7456198",
+      "pgrp": 1109930,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109954,
+      "birth": "7456234",
+      "pgrp": 1109954,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1109958,
+      "birth": "7456235",
+      "pgrp": 1109954,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1110062,
+      "birth": "7456341",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1110186,
+      "birth": "7456525",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1110196,
+      "birth": "7456548",
+      "pgrp": 1110196,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1110246,
+      "birth": "7456601",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1110367,
+      "birth": "7456736",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1110431,
+      "birth": "7456803",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1110465,
+      "birth": "7456857",
+      "pgrp": 1110465,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1110491,
+      "birth": "7456873",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1110569,
+      "birth": "7456942",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1110571,
+      "birth": "7456944",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1110650,
+      "birth": "7457051",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1110652,
+      "birth": "7457056",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1110661,
+      "birth": "7457063",
+      "pgrp": 1110661,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1110666,
+      "birth": "7457067",
+      "pgrp": 1110666,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1110730,
+      "birth": "7457162",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1110736,
+      "birth": "7457174",
+      "pgrp": 1110736,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1110760,
+      "birth": "7457263",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1110766,
+      "birth": "7457275",
+      "pgrp": 1110766,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1110792,
+      "birth": "7457351",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1110795,
+      "birth": "7457363",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1110796,
+      "birth": "7457363",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1110806,
+      "birth": "7457374",
+      "pgrp": 1110806,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1110810,
+      "birth": "7457375",
+      "pgrp": 1110810,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1110875,
+      "birth": "7457474",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1110876,
+      "birth": "7457475",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1110886,
+      "birth": "7457485",
+      "pgrp": 1110886,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1110891,
+      "birth": "7457487",
+      "pgrp": 1110891,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1110959,
+      "birth": "7457586",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1110961,
+      "birth": "7457588",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1111009,
+      "birth": "7457686",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    },
+    {
+      "pid": 1111015,
+      "birth": "7457697",
+      "pgrp": 1111015,
+      "session": 1108574,
+      "state": "R"
+    },
+    {
+      "pid": 1111049,
+      "birth": "7457792",
+      "pgrp": 1108574,
+      "session": 1108574,
+      "state": "S"
+    }
+  ],
+  "snapshots": [
+    {
+      "utc": "2026-12-13T18:07:13.445970+00:00",
+      "knownIdentitiesRemaining": [],
+      "cgroupExists": false,
+      "cgroupPIDs": []
+    },
+    {
+      "utc": "2026-12-13T18:07:13.748494+00:00",
+      "knownIdentitiesRemaining": [],
+      "cgroupExists": false,
+      "cgroupPIDs": []
+    }
+  ],
+  "unitShow": {
+    "code": 0,
+    "stdout": "Result=success\nExecMainCode=0\nExecMainStatus=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+    "stderr": ""
+  },
+  "physicallyClosed": true,
+  "futureOwnRAM": 0,
+  "futureOwnNEW": 0,
+  "originalResult": {
+    "status": "FAILED",
+    "endedAt": "2026-12-13T18:07:12.632015+00:00",
+    "error": "",
+    "traceback": "Traceback (most recent call last):\n  File \"/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/regenerate02/worker.py\", line 67, in <module>\n    assert after[\"applicationSourceCount\"]==759 and before[\"products\"]==after[\"products\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "native": "NOT_RUN",
+    "SDKInstall": "NOT_RUN",
+    "assetPublication": "NOT_RUN"
+  },
+  "retainedDataNotFreed": true
+}

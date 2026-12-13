@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/worker.py", line 72, in <module>
+    run("original-generate",[sys.executable,generator],timeout=100)
+  File "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/worker.py", line 21, in run
+    if p.returncode not in ok: raise RuntimeError(label+" exited "+str(p.returncode))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: original-generate exited 1
+
+Traceback (most recent call last):
+  File "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/worker.py", line 72, in <module>
+    run("original-generate",[sys.executable,generator],timeout=100)
+  File "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/worker.py", line 21, in run
+    if p.returncode not in ok: raise RuntimeError(label+" exited "+str(p.returncode))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: original-generate exited 1

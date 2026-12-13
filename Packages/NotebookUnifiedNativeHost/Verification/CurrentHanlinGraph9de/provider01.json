@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_1861eaa5fa14\",\"type\":\"job_result\",\"source\":\"script_run@host_d9371d7904a92eba\",\"severity\":\"warning\",\"tool\":\"script_run\",\"host\":\"host_d9371d7904a92eba\",\"status\":\"failed\",\"exit_code\":1,\"created_at\":1797185037.7924266,\"started_at\":\"2026-12-13T18:03:57.813033+00:00\",\"finished_at\":\"2026-12-13T18:04:06.546010+00:00\",\"duration_s\":8.73,\"error\":null,\"output_truncated\":false,\"timeout_s\":420,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"endedAt\\\": \\\"2026-12-13T18:04:06.526722+00:00\\\", \\\"systemdClientExit\\\": 1, \\\"stopReason\\\": null, \\\"durationSeconds\\\": 8.50690137699712, \\\"maxOwnedAllocatedGrowth\\\": 23511040, \\\"maxUnitMemoryCurrent\\\": 142061568, \\\"snapshots\\\": [{\\\"utc\\\": \\\"2026-12-13T18:04:06.175195+00:00\\\", \\\"knownIdentitiesRemaining\\\": [], \\\"cgroupExists\\\": false, \\\"cgroupPIDs\\\": []}, {\\\"utc\\\": \\\"2026-12-13T18:04:06.476016+00:00\\\", \\\"knownIdentitiesRemaining\\\": [], \\\"cgroupExists\\\": false, \\\"cgroupPIDs\\\": []}], \\\"unitShow\\\": {\\\"code\\\": 0, \\\"stdout\\\": \\\"Result=success\\\\nExecMainCode=0\\\\nExecMainStatus=0\\\\nLoadState=not-found\\\\nActiveState=inactive\\\\nSubState=dead\\\\n\\\", \\\"stderr\\\": \\\"\\\"}, \\\"physicallyClosed\\\": true, \\\"futureOwnRAM\\\": 0, \\\"futureOwnNEW\\\": 0, \\\"originalResult\\\": {\\\"status\\\": \\\"FAILED\\\", \\\"endedAt\\\": \\\"2026-12-13T18:04:05.623697+00:00\\\", \\\"error\\\": \\\"original-generate exited 1\\\", \\\"traceback\\\": \\\"Traceback (most recent call last):\\\\n  File \\\\\\\"/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/worker.py\\\\\\\", line 72, in <module>\\\\n    run(\\\\\\\"original-generate\\\\\\\",[sys.executable,generator],timeout=100)\\\\n  File \\\\\\\"/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/worker.py\\\\\\\", line 21, in run\\\\n    if p.returncode not in ok: raise RuntimeError(label+\\\\\\\" exited \\\\\\\"+str(p.returncode))\\\\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\\\nRuntimeError: original-generate exited 1\\\\n\\\", \\\"native\\\": \\\"NOT_RUN\\\", \\\"SDKInstall\\\": \\\"NOT_RUN\\\", \\\"assetPublication\\\": \\\"NOT_RUN\\\"}, \\\"retainedDataNotFreed\\\": true}\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_1861eaa5fa14",
+      "type": "job_result",
+      "source": "script_run@host_d9371d7904a92eba",
+      "severity": "warning",
+      "tool": "script_run",
+      "host": "host_d9371d7904a92eba",
+      "status": "failed",
+      "exit_code": 1,
+      "created_at": 1797185037.7924266,
+      "started_at": "2026-12-13T18:03:57.813033+00:00",
+      "finished_at": "2026-12-13T18:04:06.546010+00:00",
+      "duration_s": 8.73,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 420,
+      "read": false,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"endedAt\": \"2026-12-13T18:04:06.526722+00:00\", \"systemdClientExit\": 1, \"stopReason\": null, \"durationSeconds\": 8.50690137699712, \"maxOwnedAllocatedGrowth\": 23511040, \"maxUnitMemoryCurrent\": 142061568, \"snapshots\": [{\"utc\": \"2026-12-13T18:04:06.175195+00:00\", \"knownIdentitiesRemaining\": [], \"cgroupExists\": false, \"cgroupPIDs\": []}, {\"utc\": \"2026-12-13T18:04:06.476016+00:00\", \"knownIdentitiesRemaining\": [], \"cgroupExists\": false, \"cgroupPIDs\": []}], \"unitShow\": {\"code\": 0, \"stdout\": \"Result=success\\nExecMainCode=0\\nExecMainStatus=0\\nLoadState=not-found\\nActiveState=inactive\\nSubState=dead\\n\", \"stderr\": \"\"}, \"physicallyClosed\": true, \"futureOwnRAM\": 0, \"futureOwnNEW\": 0, \"originalResult\": {\"status\": \"FAILED\", \"endedAt\": \"2026-12-13T18:04:05.623697+00:00\", \"error\": \"original-generate exited 1\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/worker.py\\\", line 72, in <module>\\n    run(\\\"original-generate\\\",[sys.executable,generator],timeout=100)\\n  File \\\"/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/worker.py\\\", line 21, in run\\n    if p.returncode not in ok: raise RuntimeError(label+\\\" exited \\\"+str(p.returncode))\\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nRuntimeError: original-generate exited 1\\n\", \"native\": \"NOT_RUN\", \"SDKInstall\": \"NOT_RUN\", \"assetPublication\": \"NOT_RUN\"}, \"retainedDataNotFreed\": true}"
+    }
+  },
+  "isError": false
+}
