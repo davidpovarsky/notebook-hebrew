@@ -1,0 +1,107 @@
+{
+  "schema": "NotebookExactUntrackedArtifactPreservation.v1",
+  "sourceOnly": true,
+  "runtimeAuthority": null,
+  "baseline": {
+    "commit": "ecfe7ed1d1bb4ada9e310bae6897dce4f9861539",
+    "directory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-01",
+    "workerSHA256": "7faad245feba5e4a1811c8fae829b5ee252861a49f9e4b3571e8b69c08c1fcb2"
+  },
+  "actualFailure": {
+    "commit": "c32581e93576bb0ff7e0ed61aa06ee21710b5992",
+    "result": {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-restore-01/RESULT.json",
+      "sha256": "3e6d6b8c021322fb3024ec249ae0da0486ff6fab181996737bb3abbe819fddb3",
+      "bytes": 2105
+    },
+    "physical": {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-restore-01/PHYSICAL-CLOSURE.json",
+      "sha256": "101d097dd424a61118d69b4e36d26b88713d964333bb3287127f2e370cd53ba0",
+      "bytes": 9976
+    },
+    "soleUntrackedStatus": {
+      "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/ios-cache-archive-restore-01/005-source-before-clean.stdout",
+      "sha256": "c6e49f2dbf4821fcbc5fabf715e88db95a2c78e6bb61e00a9619a9bf824b54a8",
+      "bytes": 37
+    },
+    "aggregateSHA256": "95e42dc13d6571d13802615b9d2d3015b7a7dcff98c88df68ec910885b0d577e",
+    "providerSHA256": "e5cf026b9a1a1f7c3892d5b4651e8973d98033d421cc658428f6c833ea6100ce",
+    "jobID": "job_0bee69364932",
+    "providerExitCode": 1,
+    "originalFailureUnchanged": true
+  },
+  "origin": "UNKNOWN",
+  "boundedOriginRecovery": {
+    "exactGitSearchResults": 0,
+    "completeFaeTreeExactArtifactEntry": false,
+    "trackedUiHePresent": true,
+    "originalSourceCompletionContainsArtifactOrZstd": false,
+    "originalTransitManifestContainsArtifact": false,
+    "localizationGeneratorContainsCompression": false,
+    "noMacOrGCPQuery": true,
+    "noCreatorOrTrashInference": true
+  },
+  "renameAPI": {
+    "url": "https://api.github.com/repos/apple-oss-distributions/xnu/git/blobs/bf60d7784c1ffb984602717303e26068029b9a93",
+    "gitBlob": "bf60d7784c1ffb984602717303e26068029b9a93",
+    "rawHeaderSHA256": "13734663bc1c750884a7a71efa131b105e1332385fdf3dfe5649a07df062725f",
+    "prototype": "int renameatx_np(int, const char *, int, const char *, unsigned int)",
+    "RENAME_EXCL": 4,
+    "primaryRawURL": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/main/bsd/sys/stdio.h"
+  },
+  "preservation": {
+    "relativePath": "Tools/Localization/ui-he.json.zst",
+    "preservedName": "preserved-ui-he.json.zst",
+    "maximumBytes": 4194304,
+    "maximumAllocatedBytes": 4194304,
+    "origin": "UNKNOWN",
+    "sameFilesystem": true,
+    "exclusiveRename": true,
+    "renameAPI": "renameatx_np",
+    "flags": 4,
+    "noOverwrite": true,
+    "ctimeAndParentMetadataRecorded": true,
+    "noKernelTimestampManipulation": true,
+    "full710AndFiveResolvedPinsRequiredBeforeMove": true,
+    "originalCleanAssertionAfterMoveUnchanged": true,
+    "noAutomaticReverseOrRetry": true,
+    "actualIdentity": null,
+    "actualSHA256": null
+  },
+  "sourceArtifactOnlyMove": true,
+  "noDecodeOrDelete": true,
+  "noCopyOfArtifact": true,
+  "noGitignoreOrSourceGuardChange": true,
+  "metadata": "Same device/inode, bytes, mode, owner, link count, mtime and birth time are compared. Atime/ctime and both parent metadata are recorded before/after; no kernel timestamp is set.",
+  "sequence": [
+    "Retain exact c325 result/FULL/sole-status bytes",
+    "Existing fresh host/peer/resources and four locks",
+    "Fresh frozen HEAD and exactly sole untracked path",
+    "Original full710 and exact five resolved pins",
+    "Ordinary owned stable no-follow file,<=4MiB logical and allocated, same filesystem,128MiB forecast fits",
+    "Exclusive fsynced intent; same-inode renameatx_np with RENAME_EXCL; full byte/identity check and directory fsync",
+    "Original unchanged clean/source identity function",
+    "Original archive restore and54s cap",
+    "Final preserved-artifact check before payload PASS",
+    "Original independent recorded scope/lock return and genuine provider"
+  ],
+  "failureSemantics": "Any attempted move is retained as progress; no automatic reversal/retry. Later cache failure does not erase relocation. Final artifact qualification remains false until its final check.",
+  "limits": {
+    "whole": 120,
+    "active": 100,
+    "closure": 20,
+    "cacheWork": 54,
+    "ownRAMBytes": 268435456,
+    "totalNEWBytes": 134217728,
+    "maximumArtifactBytes": 4194304,
+    "maximumForecastIncludingArtifact": 121456803
+  },
+  "changedNewNamespace": {
+    "control": "control-archive-cache-restore-02",
+    "evidence": "ios-cache-archive-restore-02"
+  },
+  "actualArtifactIdentity": null,
+  "actualArtifactSHA256": null,
+  "actualCacheResult": null,
+  "noHostPythonOrRuntime": true
+}
