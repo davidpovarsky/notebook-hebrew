@@ -15,6 +15,7 @@ guard sourceRoot.hasPrefix("/"),
 
 let package = Package(
     name: "NotebookUnifiedNativeHost",
+    defaultLocalization: "en",
     platforms: [.iOS("27.0")],
     products: [.library(name: "NotebookUnifiedNativeHost", targets: ["NotebookUnifiedNativeHost"])],
     dependencies: [
@@ -37,7 +38,8 @@ let package = Package(
             .product(name: "PinkhaAnyNative", package: "PinkhaAnyNative"),
             .product(name: "PinkhaAnyHost", package: "PinkhaAnyHost"),
             .product(name: "PinkhaAnyEngine", package: "PinkhaAnyEngine"),
-        ], swiftSettings: [.interoperabilityMode(.Cxx)]),
+        ], resources: [.process("Resources")],
+           swiftSettings: [.interoperabilityMode(.Cxx)]),
         .testTarget(name: "NotebookUnifiedNativeHostTests", dependencies: [
             "NotebookUnifiedNativeHost",
             .product(name: "NotebookKit", package: "NotebookKit"),

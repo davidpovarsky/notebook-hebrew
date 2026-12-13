@@ -242,3 +242,71 @@ is byte-for-byte unchanged. The new inspection candidate currently has Swift
 syntax validation only; Apple typecheck and XCTest are **NOT_RUN**.
 The distinct structural-export native gate and exact missing original fixture
 conditions are recorded in `Validation/StructuralExport/ACCEPTANCE.md`.
+
+## Live authenticated document surface
+
+`NotebookNativeDocumentsView` composes the original
+`AnyNativeRootView(session:isActive:workspaceContent:)` with Notebook's existing
+editor. It receives an existing scene-owned `AnyNativePresentationSession`,
+created with `managedWorkspace: true`, and a
+`NotebookNativeWorkspaceIDResolver`. The callback must return that host's
+existing stable importer/workspace identifier for the supplied authenticated
+owner. It runs inside `performEditorOperation`; the service, structural journal
+and SDK adapter remain inside their fully awaited original operation.
+
+This entry does not create an account, native runtime, document store, identity
+provider or durable reference registry. The original root owns account opening,
+backup acknowledgement, Space selection, authorization and background shutdown.
+The production Notebook account/provider configuration and existing importer
+mapping still require their actual owner handoff. The App does not yet call this
+view, and no default mapping is supplied. Native Space IDs and the separate
+Hanlin local account/workspace labels must not be substituted for that mapping.
+
+The view lists one original SDK page at a time. A continuation on an empty page
+remains actionable; it is not treated as the end of the listing. Opening uses
+the row's complete signed `UnifiedDocumentReference`, the original canonical
+UUID-to-editor string conversion, and a fresh original storage load. A legacy
+row without a signed logical identity remains unavailable for opening. Page
+offsets are SwiftUI presentation identity only and never document identity.
+A failed refresh clears the previous page before it can be acted on.
+
+The mounted editor uses `.readOnlyDocument` with `isReadOnly: true`, no writing
+bar and no formatting commands. Its complete native observation remains in the
+existing storage; the displayed Markdown is never written back. The read-only
+selection resolver accepts only the selected original logical UUID.
+Registration explicitly refuses creation instead of pretending to persist a
+reference. This surface does not activate shared writes or perform a batch ACK.
+An optional `assetBaseURL` callback can supply the host's existing scoped derived
+asset cache. The default is nil; no public native asset URL or replacement cache
+is manufactured. Mounted rich content and asset rendering still need actual
+acceptance with the selected original producer and cache provider.
+
+### Lifetime and replacement
+
+The host retains one original presentation per scene and supplies its real
+`isActive` state. Before dismissing the complete surface or replacing the
+presentation, the host must deactivate it and await its original
+`suspendAndWait()`. The wrapper uses `ObjectIdentifier(presentation)` as the
+SwiftUI identity because the original root stores its model in `@State`.
+Changing a session at the same view position must not preserve the old model.
+
+The consumer registers synchronous revocation before starting its first load.
+Revocation fences the child and removes displayed rows/editor immediately.
+Original native operations remain cancelled and drained by the parent; the
+consumer's registered drain does not wait for those same operations. There is
+one retained caller task at a time. An ordinary editor unmount occurs only after
+the previous caller returned, and uses
+`unregisterAfterCallerDrain()`. Choosing another Space invokes the original
+`requestClose()` outside a borrowed operation. No `onDisappear` is used as a
+claim that teardown completed.
+
+### Current qualification
+
+This additive source was reviewed against the original e16 public APIs and the
+exact Notebook base `36359603a37e8ef7c2a998e7c2d17cf246dbb6a7`.
+See [LiveNativeDocuments01](Verification/LiveNativeDocuments01/ACCEPTANCE.md)
+for exact source joins, parsing receipts and outstanding acceptance. Swift
+syntax parsing passed; Apple typechecking, hosted execution, production mapping,
+authenticated App composition and presentation replacement are **NOT_RUN**.
+The frozen managed-editor fixture at 98d52 and earlier asset/inspection receipts
+keep their original scope and bytes.
