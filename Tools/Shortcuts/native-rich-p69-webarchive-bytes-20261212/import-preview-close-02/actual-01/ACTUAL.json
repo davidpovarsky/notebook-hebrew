@@ -1,0 +1,90 @@
+{
+  "schema": "NotebookP69Owned6084CloseActual.v1",
+  "sourceCommit": "53b7b9fce2e838db981c46f4fbdc6e57c6fb7b80",
+  "authority": "ROOT-MAC1-53B7-PREVIEW6084-CLOSE-02-3ffe18bd",
+  "jobID": "job_e306b8fc16e3",
+  "status": "UNCERTAIN_DO_NOT_RETRY_CLOSE",
+  "oneUseConsumed": true,
+  "providerStatus": "failed",
+  "providerExitCode": 1,
+  "providerError": null,
+  "providerOutputTruncated": false,
+  "providerStartedAtUTC": "2026-12-13T03:16:48.523021+00:00",
+  "providerFinishedAtUTC": "2026-12-13T03:16:48.998345+00:00",
+  "dispatchRequestUTC": "2026-12-13T03:16:46.329Z",
+  "dispatchResponseUTC": "2026-12-13T03:16:48.695Z",
+  "admissionSHA256": "35218ec4961ce9d20c7ce34798634dcfa55dfbf644d1a4125e060e408701acb3",
+  "sourceSHA256": "e75732b9377bb453d008e9c99cfb9a28cfa89ab10eab864f18ead843164f59c8",
+  "bootstrapSHA256": "c5c6b81b484dcefd2c9904ba46dd2173f56ae67a81a4106d9ec8951237b566af",
+  "commandSHA256": "c9c272a8bc99f187c673bf61ada5f1feb6676cb43e6e57749bb23bc81c7df08a",
+  "argumentBytes": {
+    "source": 29340,
+    "python": 31657,
+    "shell": 32454
+  },
+  "intentAtUTC": "2026-12-13T03:16:48.802120+00:00",
+  "closeReturnedAtUTC": "2026-12-13T03:16:48.971596+00:00",
+  "AXPressReturn": 0,
+  "closeDispatchAttempts": 1,
+  "targetBirth": [
+    1796928405,
+    190489
+  ],
+  "postWindowSamples": [
+    {
+      "atUTC": "2026-12-13T03:16:48.972631+00:00",
+      "count": 1,
+      "monotonic": 0.337457791,
+      "querySeconds": 0.0008729169999999731,
+      "window": {
+        "bounds": {
+          "Height": 652,
+          "Width": 420,
+          "X": 750,
+          "Y": 113
+        },
+        "layer": 0,
+        "number": 6084,
+        "onScreen": true,
+        "owner": "Shortcuts",
+        "pid": 79088
+      },
+      "windowNumber": 6084,
+      "windowServerAvailable": true
+    }
+  ],
+  "qualifiedClose": false,
+  "currentWindowAbsenceUnknown": true,
+  "observationAfterUnavailable": true,
+  "noPostflightUpgrade": true,
+  "noRetryOrAutomaticReadback": true,
+  "noMac2Phase": true,
+  "checks": {
+    "providerNaturalFailed1": true,
+    "oneIntent": true,
+    "oneClose": true,
+    "AXPressReturned0": true,
+    "uncertainPreserved": true,
+    "exactRecordedTarget": true,
+    "exactFreshBirth": true,
+    "exactWindow": true,
+    "exactHeading": true,
+    "originalAXQualification": true,
+    "onePresentPostSample": true,
+    "sourceHash": true,
+    "bootstrapHash": true,
+    "commandHash": true,
+    "admissionExact": true,
+    "insideOwnerWindow": true,
+    "entryBeforeStartBy": true,
+    "providerWithinWhole": true,
+    "noChildren": true,
+    "noFilesSignals": true,
+    "noOtherActions": true,
+    "noUUID": true,
+    "noAutomaticSuccessor": true,
+    "observationBeforePinned": true
+  },
+  "prospectiveReturnDecision": "Root only; childless natural provider terminal is not global physical FULL",
+  "resultRepresentation": "RESULT.extracted.json is derived from the exact terminal event; original stdout/event/provider bytes are retained."
+}
