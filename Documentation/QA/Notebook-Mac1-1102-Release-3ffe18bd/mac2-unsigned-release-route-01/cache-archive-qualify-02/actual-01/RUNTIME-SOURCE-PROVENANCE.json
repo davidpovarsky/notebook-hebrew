@@ -1,0 +1,76 @@
+{
+  "schema": "NotebookExactRuntimeInputProvenance.v1",
+  "sourceCommit": "c848230de80787bd4688bedd19aa1ec61fd52b3a",
+  "sourceDirectory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-qualify-02",
+  "stageCommit": "4d6f8a979846caf3cb40392c526061b963972dca",
+  "inputs": [
+    {
+      "name": "archive_cache_copy.py",
+      "bytes": 45029,
+      "sha256": "7c199657e7534b9510eef9b797406aada528488e46012479b87c40e84b230fe4",
+      "exact": true
+    },
+    {
+      "name": "REMOTE-ENVELOPE.prepared.py",
+      "bytes": 4214,
+      "sha256": "0201565e5d8c5c5ad7195424c27e664cdc20e06dbb45584d2173a589a8e6bf4d",
+      "exact": true
+    },
+    {
+      "name": "PHYSICAL.prepared.py",
+      "bytes": 7112,
+      "sha256": "5327a3778a30835f6c9b62e38a045170f5251882a290c9bf936a11dc531ef5a7",
+      "exact": true
+    },
+    {
+      "name": "RUN-CACHE-COPY.prepared.py",
+      "bytes": 8902,
+      "sha256": "42c6edf7659084207bb24866be3b9dc03239429b1f397c4fbf2b999109b4664a",
+      "exact": true
+    },
+    {
+      "name": "finite_observer.py",
+      "bytes": 8311,
+      "sha256": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+      "exact": true
+    },
+    {
+      "name": "transit_launcher.py",
+      "bytes": 1960,
+      "sha256": "4efca41aaa816c70d10af5202feaea56f22382e46f762ec51dccdc6bd9dfcd2a",
+      "exact": true
+    },
+    {
+      "name": "PLAN.archive-cache-copy.prepared.json",
+      "bytes": 25881,
+      "sha256": "68831ddf6ad503c61822f0ec71bc8ade420e8d2be83e746aa647c2cca0492742",
+      "exact": true
+    },
+    {
+      "name": "ADMISSION.example.json",
+      "bytes": 1072,
+      "sha256": "1d44fd9e45281ca3c0c61a5db8046d8dcabfafbed4065ac097cc6b08d8799d6e",
+      "exact": true
+    }
+  ],
+  "actualAdmissionSHA256": "567e53ed62169d5b1e6a55b5073839f8b681c5ce0516839de2a3c2262a11ede6",
+  "actualEntrySHA256": "46d2653449fed2914a6736b65e65700f8bec750a252812c085e6d91d13370c1d",
+  "entryDerivation": {
+    "baselineSourceSHA256": "e678640adfaa76a30650d11e723ab072b26085251f0dde318e315583d38dcec2",
+    "changedLines": [
+      5,
+      6,
+      7,
+      8,
+      18
+    ],
+    "allOtherLinesExact": true,
+    "sourceSHA256": "46d2653449fed2914a6736b65e65700f8bec750a252812c085e6d91d13370c1d",
+    "originalRunnerSHA256": "42c6edf7659084207bb24866be3b9dc03239429b1f397c4fbf2b999109b4664a",
+    "onlyRuntimeValuesChanged": true
+  },
+  "generatedRemoteSourceRawSeparatelyCaptured": false,
+  "provenanceScope": "Exact eight staged/read-back inputs, original runner and exact persisted admission; no independent generated remote-source reread claimed.",
+  "existingRecordsOnly": true,
+  "noOpaquePayloadPublication": true
+}

@@ -1,5 +1,6 @@
 {
-  "schema": "NotebookImmutablePrincipalCustody.v1",
+  "schema": "NotebookImmutableActualCustody.v1",
+  "principalPublication": "5801c8f7306a757854e6df713217db22019ff5f5",
   "files": {
     "RESULT.mac-raw.json": {
       "bytes": 8746,
@@ -42,12 +43,56 @@
       "sha256": "0f87baf4482c91141334e9efab03f1577a9e65fb5f1ee4e11e93cb539b12f5ab"
     },
     "ACTUAL.json": {
-      "bytes": 2342,
-      "sha256": "9b56a7358fd035d9aa5cf13ffc7f72a759816adb35df35de407fdbc81111a53c"
+      "bytes": 3196,
+      "sha256": "31f4c854c5b95de0ea52900c73900bc6402b23741128602696f79406779da4c6"
     },
     "README.md": {
-      "bytes": 1490,
-      "sha256": "bf0c2ad62ca61691fbb5ab61872f5d53c8282a8fea69510198e83fe848b84d52"
+      "bytes": 1844,
+      "sha256": "bbb16b1dbe294b9d53bb4767836a0e4de781c1c389090c0a9d7b50c1020b5a39"
+    },
+    "CACHE-FILES.mac-raw.json": {
+      "bytes": 895601,
+      "sha256": "9b4588dff272dd16d53f0dd8a0d9c9683ae13af43944c14f5bedd05ad7a9baa5"
+    },
+    "import-STDERR.log": {
+      "bytes": 741,
+      "sha256": "0f805a03f20d540f76f401606dc35a36670c754ef64e9a7aedb43afbdd4e316e"
+    },
+    "import-STDOUT.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "import-SSH-ENTRY.json": {
+      "bytes": 108,
+      "sha256": "ecd053c2ff5b6139630db201a264e3c42f02b278224abef33f6e2a36c54f9874"
+    },
+    "import-PHYSICAL-STDOUT.log": {
+      "bytes": 23801,
+      "sha256": "50f6d92464be6f4b38e298d5b3df3e1b9013b4ecaf4170a6e54f02a2767b94d0"
+    },
+    "import-PHYSICAL-STDERR.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "EXECUTED-GCP-CUSTODY-READ.py": {
+      "bytes": 1470,
+      "sha256": "326f5f0cd8f7a71f82217a9397c4be517aad5c895983a3218ae0fc486c63917b"
+    },
+    "GCP-CUSTODY-PROVIDER.raw.json": {
+      "bytes": 117527,
+      "sha256": "5e6bd46e79cc5f35d19a3c3be36464c7c4c3a366fbf8bb6edca279616b41e868"
+    },
+    "DISPATCH.raw.json": {
+      "bytes": 751,
+      "sha256": "514fe78757a15439e1095e4603395d29c5f088cf4680bc8df3059e44df33baa7"
+    },
+    "TABLE-TRANSPORT.json": {
+      "bytes": 6175,
+      "sha256": "0b5865807dbb9701133c5eee282e4496fdd5fd627b2126f13e4994e94606a72b"
+    },
+    "RUNTIME-SOURCE-PROVENANCE.json": {
+      "bytes": 2695,
+      "sha256": "e9ff69c1f474c765f3a761a223a0e1623e160e8a0d4cfea29427fee398452846"
     }
   },
   "checks": {
@@ -66,8 +111,21 @@
     "recordedGCPReturn": true,
     "naturalProvider0": true,
     "providerBeforeDeadline": true,
-    "actualADExact": true
+    "actualADExact": true,
+    "completeTableHash": true,
+    "sourceRowsMatchArchiveWithFiveDeclaredRebindings": true,
+    "fiveDeclaredRebindingsValid": true,
+    "packageBeforeAfterEqual": true,
+    "completeTableCounts": true,
+    "tableNoWrites": true,
+    "liveIdentitiesStable": true,
+    "priorFailurePreserved": true,
+    "oldByteBaselineNotClaimed": true,
+    "withinReceiptLead": true,
+    "physicalGapAtLeast2s": true
   },
-  "tableRawPending": true,
-  "noOpaquePayloadPublication": true
+  "tableRawCompleteAndResultBound": true,
+  "rawProviderIsOriginalCompleteJSONText": true,
+  "generatedSummariesAreNotRawReceipts": true,
+  "opaquePayloadPublished": false
 }
