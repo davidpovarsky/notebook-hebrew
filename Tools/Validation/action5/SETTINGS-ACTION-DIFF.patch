@@ -1,0 +1,7 @@
+--- 8ba8ac40a50c58b8c0f721bc2814c1733eb5fa69/xcode_support.py
++++ apphost04/xcode_support.py
+@@ -64 +64,3 @@
+-        return common + ["-showBuildSettings", "-json"]
++        # Xcode man: showBuildSettings does not execute an action; test selects
++        # the unchanged scheme TestAction so host and test settings are present.
++        return common + ["-showBuildSettings", "-json", "test"]

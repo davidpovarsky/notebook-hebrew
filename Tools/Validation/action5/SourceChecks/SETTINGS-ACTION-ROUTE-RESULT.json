@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "at": "2026-12-13T22:17:45.993126+00:00",
+  "status": "SOURCE_COMMAND_ROUTE_CHECK_PASS",
+  "scope": "No Apple execution; inspect original scheme and exact command construction only",
+  "checks": [
+    {
+      "action": "resolve",
+      "commandUnchanged": true
+    },
+    {
+      "action": "build",
+      "commandUnchanged": true
+    },
+    {
+      "action": "settings",
+      "onlyAddedArgument": "test",
+      "showBuildSettingsPresent": true,
+      "AppleCommandExecuted": false
+    }
+  ],
+  "originalSchemeBothBuildForTestingTargets": [
+    "NotebookMiniAppsActionNativeHost",
+    "NotebookMiniAppsActionNativeTests"
+  ],
+  "actualPriorHostOnlySettingsPreserved": {
+    "bytes": 42259,
+    "sha256": "eaf8167a606dede0f3f5e36267e85b05e4360b2603017112aacb0084f290022b",
+    "targetCount": 1,
+    "action": "build"
+  },
+  "productSourceDiffEmpty": true,
+  "currentXcodeSupportSHA256": "1fe334b439c6d2881ab665002aa20d8a8a2bf7a29824f4025121915cb552618c",
+  "AppleNative": "NOT_RUN"
+}
