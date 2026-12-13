@@ -1,0 +1,18 @@
+{
+  "reviewedAt": "2026-12-13T23:25:08.442533+00:00",
+  "sources": [
+    {
+      "url": "https://developer.apple.com/documentation/appkit/nssavepanel/ok(_:).md",
+      "relevance": "Apple disallows programmatic triggering of this OK action in macOS10.15 and later. Tests never invoke it."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/appkit/nssavepanel/beginsheetmodal(for:completionhandler:).md",
+      "relevance": "The original completion is asynchronous and runs after panel dismissal; the request must be captured before presentation."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/appkit/nswindow/endsheet(_:returncode:).md",
+      "relevance": "A sheet may be ended with a return code, but that alone is not native save-panel validation or user acceptance. Not used by this focused transaction fixture."
+    }
+  ],
+  "interpretation": "The focused Native candidate awaits the same real AppKit render/write transaction that the unchanged panel completion calls; it does not simulate panel UI."
+}
