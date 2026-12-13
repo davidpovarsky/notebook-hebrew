@@ -1,0 +1,117 @@
+{
+  "schema": "NotebookManifestRestoreExactCustody.v1",
+  "sourceCommit": "0724ea11505f62c2867db5ef60b5672a43e69cc3",
+  "publicationDirectory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/archive/manifest-recovery-01/actual-01",
+  "jobID": "job_dca70d7efd60",
+  "files": {
+    "RESULT.mac-raw.json": {
+      "bytes": 13501,
+      "sha256": "3b0b0c6ea24872d1668665b7b840088c1b6e8d023e7f70a098a0a4a956bbc225"
+    },
+    "PHYSICAL-CLOSURE.mac-raw.json": {
+      "bytes": 8135,
+      "sha256": "19beb01a6b1833f9be9d7d94ed986406b609405b170770b939f9fdb335c324a1"
+    },
+    "DIRECT-CLOSURE.mac-raw.json": {
+      "bytes": 3687,
+      "sha256": "3c313b0045110b0e36f4056e3eac14d3255c354723b97ff32146fbf5b2bc21e2"
+    },
+    "PROVIDER-TERMINAL.raw.json": {
+      "bytes": 11169,
+      "sha256": "388c00f8c0482d8eb042c669d4bfb4b1fb03c738515cfaa53949f906778f1c1e"
+    },
+    "UPLOAD.raw.json": {
+      "bytes": 283,
+      "sha256": "af838116b3ab6ad5e1c8ecaf1e4bd69ae62663ea50f4cb2bd757771460eb73d2"
+    },
+    "PROVIDER-DISPATCH.raw.json": {
+      "bytes": 745,
+      "sha256": "3de3f89f054630ea718d2b7d6818ee052dd117dd0e390a0491781f331f7c1a90"
+    },
+    "DIRECT-SUPERVISOR.dispatched.py": {
+      "bytes": 67337,
+      "sha256": "bfdfe5d160c24f3bfa534efed2c254011e151e21a18a4b5507e9352a86321889"
+    },
+    "DISPATCH.command.txt": {
+      "bytes": 90177,
+      "sha256": "562c529b283057e33ef3212534ba0a8d82fb25a6693d9b8bc4415117e5b51928"
+    },
+    "ADMISSION.client.json": {
+      "bytes": 4362,
+      "sha256": "6bc10e0985c66c9ae75d6f640a60fa1daa046162f6bdd5c0903635b7d8c10c61"
+    },
+    "ADMISSION.json": {
+      "bytes": 4362,
+      "sha256": "edb9eb7248ad51bb7b238a2f0f06e6bd2989cd296f66e6cdca04495e85c6caed"
+    },
+    "PLAN.json": {
+      "bytes": 5800,
+      "sha256": "a8cb12d6dc0b22c28e01d15ed437222fc54cc775d4c1cd3dbec894e8976c2d3e"
+    },
+    "RESTORE-MANIFEST-INTENT.json": {
+      "bytes": 1171,
+      "sha256": "eddc0ddc83e3aa3ddab36cc7f97e28b8097ec85913edb584890d9b9aa57c4851"
+    },
+    "WORKER-STDOUT.log": {
+      "bytes": 3617,
+      "sha256": "8314ca5d4db6d2428829b9858b46007c7888e75022e5e71a54b5d1bbecdf6eb4"
+    },
+    "WORKER-STDERR.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "PHYSICAL-STDOUT.log": {
+      "bytes": 11268,
+      "sha256": "c9c655c5d263c039130211720f6ae1a7146a0acc6b1b88ae904b770657bfbad3"
+    },
+    "PHYSICAL-STDERR.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "EXECUTED-WORKER.py": {
+      "bytes": 31100,
+      "sha256": "f38fa1b4ade2817e84ffdcd1472bdd6a396b57c7dc81e665fad44c4549f03690"
+    },
+    "READ-CUSTODY.json": {
+      "bytes": 5657,
+      "sha256": "20205b83b53addee6fb2dbfde12af84611f3585307735d064e7eab8d11f0a1be"
+    },
+    "UPLOAD-INPUT-REFERENCE.json": {
+      "bytes": 825,
+      "sha256": "a7e9361f08fb292b0b09ca5b29cf99091e78cae6fd40adfcae2dcd7e2f9c3b7d"
+    },
+    "ACTUAL.json": {
+      "bytes": 3813,
+      "sha256": "29c7c1c546199325f99bbc67ee07b3aaad6d577aec0f1cc49271f0041774666e"
+    },
+    "README.md": {
+      "bytes": 1684,
+      "sha256": "172852754d98f18319a99550c55e2176c7d6b5e1464a45be21ffda7ed900274d"
+    }
+  },
+  "checks": {
+    "uploadRawExact": true,
+    "targetExact": true,
+    "oneControlWrite": true,
+    "uploadPreserved": true,
+    "gitControlsPreserved": true,
+    "sourceRootAndFailurePreserved": true,
+    "leaseAbsent": true,
+    "fourLocksFree": true,
+    "independentComplete": true,
+    "independentSpacing": true,
+    "independentRawExact": true,
+    "resultPhysicalLink": true,
+    "physicalAggregateLink": true,
+    "aggregateRawLink": true,
+    "aggregateComplete": true,
+    "workerBytesExact": true,
+    "dispatchSourceExact": true,
+    "providerNatural0": true,
+    "deadline": true,
+    "noArchiveNoScan": true,
+    "sampledRSS": true
+  },
+  "allChecksPass": true,
+  "selfHashExcluded": true
+}
