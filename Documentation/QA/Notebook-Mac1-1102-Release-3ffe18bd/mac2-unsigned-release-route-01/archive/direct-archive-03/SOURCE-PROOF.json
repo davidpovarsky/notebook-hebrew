@@ -1,0 +1,138 @@
+{
+  "PythonNativeExecution": false,
+  "automaticRetry": false,
+  "automaticSuccessor": false,
+  "changes": {
+    "JSONForwardInverseExact": true,
+    "binderChanges": "03 phase/key/source pins, predecessor result locator, canonical ASCII CFG reconstruction only.",
+    "entryChanges": "03 phase/key and latest predecessor result locator; original copied code/plan derivation unchanged.",
+    "literalForwardInverseExact": true,
+    "outerChanges": "03 phase/key, prior02 result locator and one existing history membership predicate; original kernel and other helpers unchanged."
+  },
+  "derivation": {
+    "copiesOnlyOriginalStagedCodeFiles": true,
+    "derivesOnlyPlanAndRecipeNamespace": true,
+    "noRepairOrStage": true,
+    "originalAdmissionSHA256": "a222fc5e76f42f492ab3167ab69a2be81e877bfa093b8dbc2b750d0594d0b385",
+    "originalControlRoot": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-01"
+  },
+  "history": {
+    "new02CompleteMembershipPreviouslyObserved": false,
+    "new02MembershipRule": "Require every authenticated/derived known file, enumerate the complete existing flat roots under the unchanged16MiB/1000-file nofollow/identity bounds, and require exact full before==after. Other members are retained in the snapshot, not ignored or deleted.",
+    "new02RequiredFiles": 28,
+    "new02RequiredRoots": [
+      {
+        "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-attempt-02",
+        "requiredFiles": [
+          "ADMISSION.archive.actual.json",
+          "PLAN.archive.actual.json",
+          "UNSIGNED-ARCHIVE.actual.json",
+          "archive_execution.py",
+          "archive_launcher.py",
+          "finite_observer.py"
+        ]
+      },
+      {
+        "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/unsigned-archive-02",
+        "requiredFiles": [
+          "ADMISSION.json",
+          "PHYSICAL-CLOSURE.json",
+          "PLAN.json",
+          "RESULT.json"
+        ]
+      },
+      {
+        "path": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/unsigned-archive-direct-02-provider",
+        "requiredFiles": [
+          "ADMISSION.actual.json",
+          "ARCHIVE-LAUNCHER-PROCESS.json",
+          "DIRECT-SUPERVISOR.actual.py",
+          "EXECUTION-BINDING.direct.json",
+          "PHYSICAL-CLOSURE.json",
+          "PHYSICAL-CLOSURE.mac-raw.json",
+          "PHYSICAL-PROCESS.json",
+          "PHYSICAL-STDERR.log",
+          "PHYSICAL-STDOUT.log",
+          "PLAN.direct.json",
+          "PRIOR-HISTORY-AFTER.json",
+          "PRIOR-HISTORY-BEFORE.json",
+          "PROVIDER-ENTRY.json",
+          "REMOTE.actual.py",
+          "RESULT.mac-raw.json",
+          "STDERR.log",
+          "STDOUT.log",
+          "TRANSPORT-RESULT.json"
+        ]
+      }
+    ],
+    "original01ExactMembers": 24,
+    "original01PinnedHashes": 23,
+    "runtimeRequiredHashSources": "READ-RECEIPTS4fda exact native/provider reads; dispatched-source9ccc authenticated by its executing provider; original02 ENTRY/plan/recipe code hashes and deterministic PLAN/AD serialization, linked to physical c88e. No derived metadata is labeled a new native read."
+  },
+  "hostCalls": 0,
+  "namespaceBase": "2239f6a5b0120f7ea3e25e0d9de8974c959de4fd",
+  "newNamespaces": {
+    "control": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/control-ios-release-attempt-03",
+    "provider": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/evidence/unsigned-archive-direct-03-provider",
+    "resultBundle": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/unsigned-archive-03/result.xcresult",
+    "worker": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/unsigned-archive-03"
+  },
+  "predecessor": {
+    "aggregateSHA256": "e076c58d124bd412fdf2711f627cac4d697da9acb9981b0057db94dc03d40b9a",
+    "archiveDispatched": false,
+    "causeOfMissingManifestUnknown": true,
+    "commit": "7a4dbbcf047a0ad6fa6bda1ec1a320dc9f93685f",
+    "payloadAccepted": false,
+    "physicalSHA256": "c88ed4d659b109edfa69d32368c1c664031cf404a4617378eee8c2eae8c19308",
+    "providerSHA256": "58cee1c88d6f6c9461b82abefb1ea32ce0abef049b6870e0880a1bd43caafac5",
+    "recordedClosureAcceptedByRoot": true,
+    "resultSHA256": "c5414657b6a6dbc6b2328584010700fe27a4ccdb74904780e521d9dc70b405bb"
+  },
+  "representation": {
+    "actualFreshAdmissionNotYetBound": true,
+    "after": {
+      "bootstrapBytes": 126291,
+      "commandBytes": 126361,
+      "noHostExecution": true,
+      "oldGuardRefuses": true,
+      "pythonReconstructionPreservesExactCanonicalASCII": true,
+      "sha256": "fa4aa07b6fffa138881c88d82ca31eae7e3298ded44ebb4418d416225ce5bb78",
+      "sourceBytes": 94516,
+      "staticOnly": true,
+      "unsetRefuses": true
+    },
+    "before": {
+      "bootstrapBytes": 144583,
+      "commandBytes": 144653,
+      "originalGuardRefuses": true,
+      "sourceBytes": 108235,
+      "staticOnly": true
+    },
+    "description": "The binder authenticates the exact reviewed pretty CFG text, requires its canonical ASCII form, serializes its parsed object compactly, and Python json.dumps(indent=2,sort_keys=True)+LF reconstructs the same CFG_BYTES. Original SHA check executes before any namespace or child. No compression, upload, source omission, changed command route or cap increase.",
+    "runtimeArgumentCapStill131072": true
+  },
+  "runtimeAdmission": null,
+  "schema": "NotebookArchive03SourceOnlyProof.v1",
+  "scope": {
+    "NEWBytes": 5368709120,
+    "closureSeconds": 180,
+    "commandSeconds": 3000,
+    "controller": "c2634d942e8b3c6d5c1dd86f79215e5ba4f499da782a3227da1eacc91fffe002",
+    "kernelPhysical": "91d9e1989a7d21939b423aa36d27de45edff885d2ad40a10be73523dff132672",
+    "kernelPhysicalUnchanged": true,
+    "launcher": "6242f37497d4289b76433670c2260c7f7c399544b272e4606c6f17f24fc17e04",
+    "managedCacheChanges": false,
+    "metadataCapBytes": 16777216,
+    "observer": "6b57d12ac6923e4e1bf1c1edcc4766a0cf961b921393bd6b787b9c339cbf14d0",
+    "original710SourceGuardUnchanged": true,
+    "ownRAMBytes": 3221225472,
+    "sourceManifestPath": "/Users/m1/builds/notebook-stable-2026121102-57f8ff69-3ffe18bd-mac2/candidate-source-03/inputs/SOURCE-57f8ff69.json",
+    "sourceManifestSHA256": "731751dd3fadbc3e4ab129f932c213dec6fbd05f59b82f084b03385614361007",
+    "sourceRefChanges": false,
+    "toolchainAndPinsUnchanged": true,
+    "wholeSeconds": 3180
+  },
+  "sourceAuthority": "Root authorized one separate Archive03 namespace/control successor; no runtime authority.",
+  "sourceOnly": true,
+  "sourceParent": "1e993a58b9380a61e7747f0d373cdbb068ded164"
+}
