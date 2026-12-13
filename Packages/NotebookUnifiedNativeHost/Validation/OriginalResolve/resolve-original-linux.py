@@ -169,7 +169,9 @@ def main():
     save("OWNED-STOP.json", {"utc": utc(), "exit": stopped.returncode, "stdout": stopped.stdout,
         "stderr": stopped.stderr, "reason": reason or "Deactivate completed owned unit"})
     observations = []
-    for _ in range(2):
+    closure_deadline = time.monotonic() + 5
+    consecutive_absent = 0
+    while time.monotonic() < closure_deadline and consecutive_absent < 2:
         current = status()
         active = members(current)
         originals = []
@@ -179,19 +181,29 @@ def main():
                 originals.append(after)
         observations.append({"utc": utc(), "state": current, "cgroupMembers": active,
             "originalIdentitiesStillPresent": originals})
-        time.sleep(.3)
-    closed = all(not x["cgroupMembers"] and not x["originalIdentitiesStillPresent"] and
-        x["state"].get("ActiveState") in ("inactive", "failed") for x in observations)
+        absent = not active and not originals and current.get("ActiveState") in ("inactive", "failed")
+        consecutive_absent = consecutive_absent + 1 if absent else 0
+        if consecutive_absent < 2:
+            time.sleep(.3)
+    closed = consecutive_absent >= 2
+    # systemd reports status 0 while a process is still running. It is an exit
+    # result only after the original invocation actually exited (CLD_EXITED).
+    original_completed = terminal is not None and terminal.get("ExecMainCode") == "1" and \
+        terminal.get("InvocationID") == invocation
+    original_exit = terminal.get("ExecMainStatus") if original_completed else None
+    resolved_output = original_completed and original_exit == "0" and reason is None
     unchanged = {p: sha(p) == digest for p, digest in C["immutableInputs"].items()}
     resolved = json.loads(lock.read_text())
     pins = {p["identity"]: p for p in resolved.get("pins", [])}
     pin_guards = {k: pins.get(k, {}).get("state", {}).get("revision") == v for k, v in C["consumerPins"].items()}
-    result = {"utc": utc(), "status": "ORIGINAL_SWIFTPM_RESOLVE_RETURNED",
-        "terminalUnit": before_stop, "originalExitStatus": before_stop.get("ExecMainStatus"),
+    result = {"utc": utc(), "status": ("ORIGINAL_SWIFTPM_RESOLVE_RETURNED"
+        if original_completed else "ORIGINAL_SWIFTPM_RESOLVE_STOPPED"),
+        "terminalUnit": before_stop, "originalCommandCompleted": original_completed,
+        "originalExitStatus": original_exit,
         "controlStopReason": reason, "observerError": observer_error, "physicalClosure": closed,
         "knownOriginalIdentities": list(known.values()), "observations": observations,
         "immutableInputsUnchanged": unchanged, "inputSeedLockSHA256": sha(seed),
-        "actualLockSHA256": sha(lock), "lockPinsAfter": pins, "lockIsActualResolvedOutput": not reason and before_stop.get("ExecMainStatus") == "0", "consumerPinsPreserved": pin_guards,
+        "actualLockSHA256": sha(lock), "lockPinsAfter": pins, "lockIsActualResolvedOutput": resolved_output, "consumerPinsPreserved": pin_guards,
         "elapsedSeconds": time.monotonic() - started, "appleCompile": False, "nativeTests": False,
         "futureOwnRAMBytes": 0 if closed else C["ownRAMBytes"],
         "futureOwnNewBytes": 0 if closed else C["ownNewBytes"]}
@@ -200,7 +212,7 @@ def main():
     print(json.dumps({k: v for k, v in result.items() if k not in
         ("knownOriginalIdentities", "observations", "lockPinsAfter", "immutableInputsUnchanged")}))
     assert closed and all(unchanged.values())
-    return 0 if not reason and before_stop.get("ExecMainStatus") == "0" and all(pin_guards.values()) else 1
+    return 0 if resolved_output and all(pin_guards.values()) else 1
 
 if __name__ == "__main__":
     sys.exit(main())
