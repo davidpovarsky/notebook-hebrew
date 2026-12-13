@@ -1,0 +1,77 @@
+gui/501/com.notebook.qa.1e6.original13dc-resolve-v3-02 = {
+	active count = 0
+	path = /Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6/control/GUI/original13dc-resolve-v3-02.plist
+	type = LaunchAgent
+	state = not running
+
+	program = /opt/homebrew/bin/python3.12
+	arguments = {
+		/opt/homebrew/bin/python3.12
+		-B
+		/Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6/control/run_union10_native_host.py
+		resolve
+		--attempt
+		1
+		--preparation-attempt
+		1
+		--admission
+		/Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6/entry-resolve-v3-02/ADMISSION.json
+		--admission-sha256
+		7aaa5bc6c7f2fc2f612c0fb3e72354f549d3d8aee167b41bbb14b2b47b47d454
+		--installation-binding
+		/Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6/control/INSTALLATION13DC-ACTUAL-V3.json
+		--installation-binding-sha256
+		944f34ead86869176305caf20ff324b4b1f1531876c0fef78a752cc8715c36a1
+		--gui-label
+		com.notebook.qa.1e6.original13dc-resolve-v3-02
+	}
+
+	stdout path = /Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6/control/GUI/original13dc-resolve-v3-02.stdout
+	stderr path = /Users/m1/builds/hanlin-reviewed-media13dc-5d1c1ec6/control/GUI/original13dc-resolve-v3-02.stderr
+	inherited environment = {
+		SSH_AUTH_SOCK => /var/run/com.apple.launchd.3qXmiYSkOn/Listeners
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		OSLogRateLimit => 64
+		XPC_SERVICE_NAME => com.notebook.qa.1e6.original13dc-resolve-v3-02
+	}
+
+	domain = gui/501 [100002]
+	asid = 100002
+	minimum runtime = 10
+	exit timeout = 5
+	runs = 1
+	last exit code = 1
+
+	resource coalition = {
+		ID = 44787
+		type = resource
+		state = active
+		active count = 1
+		name = com.notebook.qa.1e6.original13dc-resolve-v3-02
+	}
+
+	jetsam coalition = {
+		ID = 44788
+		type = jetsam
+		state = active
+		active count = 1
+		name = com.notebook.qa.1e6.original13dc-resolve-v3-02
+	}
+
+	spawn type = daemon (3)
+	jetsam priority = 40
+	jetsam memory limit (active) = (unlimited)
+	jetsam memory limit (inactive) = (unlimited)
+	jetsamproperties category = daemon
+	jetsam thread limit = 32
+	cpumon = default
+	sanitizer flags = 0x0
+
+	properties = runatload | inferred program
+}

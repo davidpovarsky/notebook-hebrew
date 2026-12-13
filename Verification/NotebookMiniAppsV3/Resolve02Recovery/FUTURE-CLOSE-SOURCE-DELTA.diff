@@ -1,0 +1,20 @@
+--- physical_close.predecessor486.py
++++ physical_close.workspace-lock-v3.py
+@@ -10,2 +10,2 @@
+-CONTROL=ROOT/'control/run_union10_native_host.py'
+-CONTROLLER_SHA='7337fc607b1d34851d8bb2a9102066dc14d5a680760e95c3a4f71cdac7a058bc'
++CONTROL=ROOT/'control/run_union10_native_host.late-resolve-v3.py'
++CONTROLLER_SHA='79298355ab64f54bdfec8a30efa1b738e6e3ae64f7454912384f5b14516e3c3a'
+@@ -151 +151,3 @@
+-            paths += [storage/plan['workspace_lock_key'],storage/(plan['job_key']+'.lock'),
++            managed_helper = Path('/Users/m1/.local/share/mac-storage/mac_storage.py')
++            assert digest(managed_helper) == '612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9'
++            paths += [storage/plan['workspace_lock_key'],
+@@ -152,0 +155,7 @@
++            legacy_job_lock = storage/(plan['job_key']+'.lock')
++            if legacy_job_lock.exists():
++                paths.append(legacy_job_lock)
++            else:
++                lock_records.append(dict(path=str(legacy_job_lock), exists=False,
++                    absentUnderBoundInstalledHelper=True,
++                    helperSHA256=digest(managed_helper)))
