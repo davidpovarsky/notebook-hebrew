@@ -1,0 +1,47 @@
+{
+  "schema": "NotebookRetainedArchiveInertGCPStageActual.v1",
+  "sourceCommit": "ecfe7ed1d1bb4ada9e310bae6897dce4f9861539",
+  "sourceDirectory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-01",
+  "rootAuthority": "Root inert GCP staging authorization for ecfe7ed1; no Mac execution or restore admission",
+  "createdAtUTC": "2026-12-13T01:31:24.298232+00:00",
+  "stageRoot": "/mnt/development/projects/evidence/notebook-cache-archive-restore-ecfe7ed1-20261213-3ffe18bd",
+  "packet": "/mnt/development/projects/evidence/notebook-cache-archive-restore-ecfe7ed1-20261213-3ffe18bd/packet",
+  "checks": {
+    "source": true,
+    "files": true,
+    "namespace": true,
+    "noMac": true,
+    "noChildren": true,
+    "unadmitted": true,
+    "budget": true,
+    "unknownRetained": true
+  },
+  "providerNaturalReturnCode": 0,
+  "scriptChildrenLaunched": 0,
+  "MacCalls": 0,
+  "admissionMinted": false,
+  "resourceEnvelope": {
+    "ownRAMBytes": 268435456,
+    "ownNEWBytes": 16777216,
+    "retainedOtherGCP": {
+      "job": "job_902f01050941",
+      "RAMBytes": 268435456,
+      "NEWBytes": 16777216,
+      "closureKnown": false
+    }
+  },
+  "result": {
+    "logicalBytes": 77448,
+    "allocatedBytesBeforeReceipt": 106496,
+    "receiptBytes": 2925
+  },
+  "limitations": {
+    "inertSourceStageOnly": true,
+    "noMacSourceOrCacheQualification": true,
+    "noGlobalClosureClaim": true,
+    "retainedBytesNotFreed": true,
+    "notAnIndependentPGFullReceipt": true
+  },
+  "requestAtUTC": "2026-12-13T01:31:22.318Z",
+  "providerReceivedAtUTC": "2026-12-13T01:31:24.505Z"
+}
