@@ -86,3 +86,36 @@ XCTest/xcresult and physical closure. It does not reuse frozen98d or the earlier
 managed-assets Host02 acceptance identity. Producer Host12/SDK7 component results
 and public API compilation, when available, remain narrower than this Notebook
 native scenario.
+
+
+## Original host-generation binding
+
+The existing prepare-host.py now accepts the explicit asset-recovery fixture.
+That fixture alone selects the fixed original producer
+3f00685fb75d7b2bee07c2792637ac5c33a227ce and its one selector. The three earlier
+fixture bindings retain their original e16 revision and selectors; their prior
+generated hosts and frozen98d evidence are unchanged. This Notebook successor
+contains the 3f recovery API caller and must be used with its coherent 3f graph,
+not compiled against e16.
+
+Run the original generator with Python 3.11 or newer, an exact clean Notebook
+checkout, an exact original 3f checkout and TorahInspectorKit at
+fc4b0aca347e6ad9f9172231b3f06d0fba184fea:
+
+    python3 -B Packages/NotebookUnifiedNativeHost/Validation/prepare-host.py \
+      --notebook-root /absolute/Notebook \
+      --notebook-revision EXACT_NOTEBOOK_COMMIT \
+      --unified-root /absolute/OriginalUnified3f \
+      --torah-root /absolute/OriginalTorahInspectorKit \
+      --fixture asset-recovery \
+      --output /absolute/new-asset-recovery-host
+
+The output directory must not exist. This generates only the original host,
+original entitlements and Info.plist, the exact fixture, original Notebook
+resource-finalization support and PBX/scheme bindings. It writes SOURCE_ONLY_NOT_BUILT.
+Its paths are explicit; regenerate it on the Apple host using verified original
+source roots. Do not rewrite a generated descriptor or claim an e16/73ff installed
+marker qualifies 3f. Coherent producer/application/native-artifact checks,
+fresh resource admission, real typecheck/build, signatures/resources, native
+execution and physical closure remain required. Source preparation itself
+does not allocate a native runtime, authenticate an account or publish assets.

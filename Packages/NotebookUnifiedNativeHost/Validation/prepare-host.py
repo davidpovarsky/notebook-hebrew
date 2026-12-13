@@ -9,6 +9,7 @@ from pathlib import Path
 import argparse, hashlib, json, os, subprocess, xml.etree.ElementTree as ET
 
 UNIFIED_REVISION = "e16c4ddffa7b6e594e50a2296b36556398c902c3"
+ASSET_RECOVERY_UNIFIED_REVISION = "3f00685fb75d7b2bee07c2792637ac5c33a227ce"
 TORAH_REVISION = "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
 SELECTOR = ("NotebookUnifiedNativeHostTests/NotebookNativeManagedEditorHostedTests/"
             "testOriginalWorkspaceRevokesMountedEditorAndRetainsCommittedCreationAcrossReopen")
@@ -25,6 +26,10 @@ TEST_FIXTURES = {
         "NotebookNativeSourceInspectionHostedTests.swift",
         "NotebookUnifiedNativeHostTests/NotebookNativeSourceInspectionHostedTests/"
         "testOriginalSourceInspectionRetainsCommittedIdentityAfterChildRevocation"),
+    "asset-recovery": (
+        "NotebookNativeAssetRecoveryHostedTests.swift",
+        "NotebookUnifiedNativeHostTests/NotebookNativeAssetRecoveryHostedTests/"
+        "testAbsentStatusAndFailedRetentionRecoverWithoutFreshAttachment"),
 }
 
 def git(root, *args):
@@ -62,10 +67,13 @@ def plist(value, level=0):
     return json.dumps(value)
 
 def prepare(args):
+    fixture = getattr(args, "fixture", "managed-editor")
+    unified_revision = (ASSET_RECOVERY_UNIFIED_REVISION
+        if fixture == "asset-recovery" else UNIFIED_REVISION)
     notebook, unified, torah = [Path(p).resolve(strict=True)
         for p in (args.notebook_root, args.unified_root, args.torah_root)]
     identity(notebook, args.notebook_revision)
-    identity(unified, UNIFIED_REVISION)
+    identity(unified, unified_revision)
     identity(torah, TORAH_REVISION)
     output = Path(args.output).absolute()
     if output.exists():
@@ -81,11 +89,10 @@ def prepare(args):
     inputs = {}
     for name, root in roots.items():
         repository = notebook if root.is_relative_to(notebook) else unified
-        revision = args.notebook_revision if repository == notebook else UNIFIED_REVISION
+        revision = args.notebook_revision if repository == notebook else unified_revision
         relative = (root / "Package.swift").relative_to(repository).as_posix()
         body = checked_source(repository, revision, relative)
         inputs[str(root / "Package.swift")] = {"bytes": len(body), "sha256": digest(body)}
-    fixture = getattr(args, "fixture", "managed-editor")
     test_filename, selector = TEST_FIXTURES[fixture]
     test_relative = ("Packages/NotebookUnifiedNativeHost/Tests/"
         "NotebookUnifiedNativeHostTests/" + test_filename)
@@ -96,7 +103,7 @@ def prepare(args):
         "NativeTestHost.entitlements": "NativeApp/TestHost/NativeTestHost.entitlements",
         "Info.plist": "NativeApp/Info.plist",
     }
-    original = {name: checked_source(unified, UNIFIED_REVISION, path)
+    original = {name: checked_source(unified, unified_revision, path)
         for name, path in original_names.items()}
     for name, body in original.items():
         inputs[str(unified / original_names[name])] = {
@@ -294,7 +301,7 @@ def prepare(args):
     ET.ElementTree(scheme).write(schemes / "NotebookUnifiedNativeHost.xcscheme",
         encoding="utf-8", xml_declaration=True)
     receipt = dict(status="SOURCE_ONLY_NOT_BUILT", notebookRevision=args.notebook_revision,
-        unifiedRevision=UNIFIED_REVISION, torahRevision=TORAH_REVISION, selector=selector, fixture=fixture,
+        unifiedRevision=unified_revision, torahRevision=TORAH_REVISION, selector=selector, fixture=fixture,
         originalHostFiles=original_names, originalNotebookSupportFiles=support_paths,
         originalNotebookResourceScriptSHA256=digest(support["notebookkit-resources.sh"]),
         notebookResourcesFinalizedBeforeSignedEmbed=True, inputs=inputs,

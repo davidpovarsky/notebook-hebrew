@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "status": "OWN_METADATA_PATH_FAILURES_BEFORE_COMMIT",
+  "attempts": [
+    {
+      "status": "FileNotFoundError",
+      "path": "Verification/AssetRecovery3f/HOST-BINDING-SOURCE.json"
+    },
+    {
+      "status": "AssertionError",
+      "condition": "Repository-root Verification/AssetRecovery3f exists after sparse materialization"
+    }
+  ],
+  "actualCause": "Relative Verification path belongs below Packages/NotebookUnifiedNativeHost, not repository root. The initial sparse-missing hypothesis was incorrect.",
+  "verifiedBy": "git show --name-only 9216edfec16d85635dfa9488f6657eb19c3ea98f",
+  "recovery": "Used the existing package Verification/AssetRecovery3f directory and restored precise own sparse paths plus required NotebookKit source. No original source/proof overwritten.",
+  "sourceHead": "9216edfec16d85635dfa9488f6657eb19c3ea98f",
+  "appleBuildInvoked": false,
+  "nativeInvoked": false
+}
