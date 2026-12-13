@@ -1,0 +1,34 @@
+Command line invocation:
+    /Applications/Xcode_27.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/_temp/notebook-editor-uikit-rich-direction3-607492c48cb6-49133227336-1/derived/Build/Products/NotebookEditorSDKNativeHost_iphonesimulator27.0-arm64.xctestrun -destination "platform=iOS Simulator,id=DDCC9A4E-C26A-4F2A-8A0C-407FA9498F84" -destination-timeout 60 -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 -resultBundlePath /Users/runner/work/_temp/notebook-editor-uikit-rich-direction3-607492c48cb6-49133227336-1/uikit-test/Tests.xcresult "-only-testing:NotebookEditorSDKNativeTests/RichTextDirectionTests/testAutomaticCellAlignmentUsesVisibleTextInsteadOfRichMetadata" "-only-testing:NotebookEditorSDKNativeTests/RichTextDirectionTests/testExplicitCellDirectionOverridesTheFirstVisibleCharacter" "-only-testing:NotebookEditorSDKNativeTests/RichTextDirectionTests/testImportedAutomaticParagraphKeepsNativeWritingDirection"
+
+Writing result bundle at path:
+	/Users/runner/work/_temp/notebook-editor-uikit-rich-direction3-607492c48cb6-49133227336-1/uikit-test/Tests.xcresult
+
+Test Suite 'Selected tests' started at 2026-12-13 16:33:23.898.
+Test Suite 'NotebookEditorSDKNativeTests.xctest' started at 2026-12-13 16:33:23.906.
+Test Suite 'RichTextDirectionTests' started at 2026-12-13 16:33:23.907.
+Test Case '-[NotebookEditorSDKNativeTests.RichTextDirectionTests testAutomaticCellAlignmentUsesVisibleTextInsteadOfRichMetadata]' started.
+Test Case '-[NotebookEditorSDKNativeTests.RichTextDirectionTests testAutomaticCellAlignmentUsesVisibleTextInsteadOfRichMetadata]' passed (0.388 seconds).
+Test Case '-[NotebookEditorSDKNativeTests.RichTextDirectionTests testExplicitCellDirectionOverridesTheFirstVisibleCharacter]' started.
+Test Case '-[NotebookEditorSDKNativeTests.RichTextDirectionTests testExplicitCellDirectionOverridesTheFirstVisibleCharacter]' passed (0.024 seconds).
+Test Case '-[NotebookEditorSDKNativeTests.RichTextDirectionTests testImportedAutomaticParagraphKeepsNativeWritingDirection]' started.
+2026-12-13 16:33:24.671280+0000 NotebookEditorSDKNativeHost[3778:18090] [framework] CoreUI: -[CUICatalog initWithName:fromBundle:error:] unable to find a bundle 'NSBundle </Users/runner/Library/Developer/CoreSimulator/Devices/DDCC9A4E-C26A-4F2A-8A0C-407FA9498F84/data/Containers/Bundle/Application/7054D485-69F0-4D7C-A0E3-757F6AD156B1/NotebookEditorSDKNativeHost.app> (loaded)' with identifier 'com.itorah.notebook.editor-sdk-native-host-ios.5d1c1ec6'
+2026-12-13 16:33:24.671697+0000 NotebookEditorSDKNativeHost[3778:18090] [framework] CoreUI: -[CUICatalog initWithName:fromBundle:error:] unable to find a bundle 'NSBundle </Users/runner/Library/Developer/CoreSimulator/Devices/DDCC9A4E-C26A-4F2A-8A0C-407FA9498F84/data/Containers/Bundle/Application/7054D485-69F0-4D7C-A0E3-757F6AD156B1/NotebookEditorSDKNativeHost.app> (loaded)' with identifier 'com.itorah.notebook.editor-sdk-native-host-ios.5d1c1ec6'
+Test Case '-[NotebookEditorSDKNativeTests.RichTextDirectionTests testImportedAutomaticParagraphKeepsNativeWritingDirection]' passed (0.469 seconds).
+Test Suite 'RichTextDirectionTests' passed at 2026-12-13 16:33:24.985.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.881 (1.079) seconds
+Test Suite 'NotebookEditorSDKNativeTests.xctest' passed at 2026-12-13 16:33:24.987.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.881 (1.081) seconds
+Test Suite 'Selected tests' passed at 2026-12-13 16:33:24.989.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.881 (1.090) seconds
+2026-12-13 16:33:24.993716+0000 NotebookEditorSDKNativeHost[3778:18090] [XPCErrors] non-launching port is incompatible with service identifier "com.apple.PointerUI.pointeruid.default-service"
+2026-12-13 16:33:26.080 xcodebuild[2989:14061] [MT] IDETestOperationsObserverDebug: 64.068 elapsed -- Testing started completed.
+2026-12-13 16:33:26.081 xcodebuild[2989:14061] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-13 16:33:26.081 xcodebuild[2989:14061] [MT] IDETestOperationsObserverDebug: 64.068 sec, +64.068 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/notebook-editor-uikit-rich-direction3-607492c48cb6-49133227336-1/uikit-test/Tests.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

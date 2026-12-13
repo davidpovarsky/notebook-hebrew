@@ -1,0 +1,104 @@
+{
+  "status": "NATIVE3_PASS_AND_OWNED_SCOPE_PHYSICALLY_CLOSED",
+  "sourceSHA": "607492c48cb67b83d7ae26d49236a08130a6f433",
+  "controlSHA": "b4b192134d1efbe21755534ad6e06a98fe8a26ca",
+  "runID": 49133227336,
+  "jobID": 151140985005,
+  "runner": "GitHub Actions 1000033695",
+  "originalDriverSHA256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+  "newBuildInvoked": false,
+  "retainedBuild": {
+    "runID": 49128325480,
+    "artifactID": 16683595553,
+    "sourceSHA": "607492c48cb67b83d7ae26d49236a08130a6f433",
+    "inputProductsSHA256": "db4224eb97e55c14a52028fd12695eb5530416b4050dead8371b8cd135df3c1b",
+    "signatureCount": 4,
+    "unmodifiedDescriptor": true
+  },
+  "toolchain": {
+    "xcode": "27.0",
+    "xcodeBuild": "27A266a",
+    "sdk": "27.0",
+    "runtimeBuild": "24A434",
+    "device": "iPad (A16)"
+  },
+  "native": {
+    "rawStarts": [
+      "testAutomaticCellAlignmentUsesVisibleTextInsteadOfRichMetadata",
+      "testExplicitCellDirectionOverridesTheFirstVisibleCharacter",
+      "testImportedAutomaticParagraphKeepsNativeWritingDirection"
+    ],
+    "rawPasses": [
+      "testAutomaticCellAlignmentUsesVisibleTextInsteadOfRichMetadata",
+      "testExplicitCellDirectionOverridesTheFirstVisibleCharacter",
+      "testImportedAutomaticParagraphKeepsNativeWritingDirection"
+    ],
+    "xcresultCases": [
+      {
+        "duration": "0.39s",
+        "durationInSeconds": 0.3880000114440918,
+        "name": "testAutomaticCellAlignmentUsesVisibleTextInsteadOfRichMetadata()",
+        "nodeIdentifier": "RichTextDirectionTests/testAutomaticCellAlignmentUsesVisibleTextInsteadOfRichMetadata()",
+        "nodeIdentifierURL": "test://com.apple.xcode/NotebookEditorSDKNativeHost/NotebookEditorSDKNativeTests/RichTextDirectionTests/testAutomaticCellAlignmentUsesVisibleTextInsteadOfRichMetadata",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      {
+        "duration": "0.024s",
+        "durationInSeconds": 0.023617029190063477,
+        "name": "testExplicitCellDirectionOverridesTheFirstVisibleCharacter()",
+        "nodeIdentifier": "RichTextDirectionTests/testExplicitCellDirectionOverridesTheFirstVisibleCharacter()",
+        "nodeIdentifierURL": "test://com.apple.xcode/NotebookEditorSDKNativeHost/NotebookEditorSDKNativeTests/RichTextDirectionTests/testExplicitCellDirectionOverridesTheFirstVisibleCharacter",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      {
+        "duration": "0.47s",
+        "durationInSeconds": 0.4694300889968872,
+        "name": "testImportedAutomaticParagraphKeepsNativeWritingDirection()",
+        "nodeIdentifier": "RichTextDirectionTests/testImportedAutomaticParagraphKeepsNativeWritingDirection()",
+        "nodeIdentifierURL": "test://com.apple.xcode/NotebookEditorSDKNativeHost/NotebookEditorSDKNativeTests/RichTextDirectionTests/testImportedAutomaticParagraphKeepsNativeWritingDirection",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      }
+    ],
+    "testSeconds": 259.50832625000004,
+    "exitCode": 0,
+    "testsPassed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  "physicalClosure": {
+    "status": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+    "endedAt": "2026-12-13T16:35:00.026156+00:00",
+    "sha256": "2e72af81cdc15603d888adf5f4e33db5c5c7a4eed68b5b538b3e6ad218da660e"
+  },
+  "evidence": {
+    "files": 127,
+    "allSizeAndHashesVerified": true,
+    "indexSHA256": "22fbb0dd52ae74ec7bf5bf68b7b8c1046c95afd8e8dee093459da6c8d3611e7b"
+  },
+  "products": {
+    "path": "/mnt/development/projects/evidence/notebook-rich-direction-uikit3-ci-ilan-3ebed39c/artifact-16685350095/Products.zip",
+    "bytes": 81168138,
+    "sha256": "aad132d645f3ae71d4e5f9d45802923077ded452b65b792a51f5a57c63c2fd03",
+    "files": 319,
+    "logicalBytes": 252958885,
+    "allModeSizeAndHashesVerified": true,
+    "crc": "PASS",
+    "manifestSHA256": "8323a49f64b138be1d670a047f8cbc0d2abe973bd8bf2811b68ffb81998c0b85"
+  },
+  "diagnostic": {
+    "status": "NOT_SAMPLED",
+    "reason": "Native command already produced output",
+    "nativeDeadlineSeconds": 360,
+    "threadJoined": true,
+    "signalsToNativeTarget": []
+  },
+  "notClaimed": [
+    "No new BFT in CI02; the retained original BFT is separately qualified",
+    "No rerun of accepted reload3, unit5, serialized3 or Kit141",
+    "No physical iPad, release, TCC or old missing301 restoration claim",
+    "CI01 timeout with 0 starts remains a failed attempt; its root cause is not inferred from CI02 success"
+  ]
+}
