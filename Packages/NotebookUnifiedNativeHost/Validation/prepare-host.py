@@ -92,6 +92,26 @@ def prepare(args):
     expected = "$(AppIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER)"
     if entitlements != {"application-identifier": expected, "keychain-access-groups": [expected]}:
         raise ValueError("Original native host entitlements changed")
+    # The original dynamic NotebookKit product needs its original resource
+    # finalization before CodeSignOnCopy embeds it in this empty native host.
+    # Read the exact selected Git blobs; a sparse consumer checkout need not
+    # materialize the product app's Config directory to reuse this script.
+    support_paths = {
+        "notebookkit-resources.sh": "Config/notebookkit-resources.sh",
+        "PrivacyInfo.xcprivacy": "Packages/NotebookKit/PrivacyInfo.xcprivacy",
+    }
+    support = {}
+    for name, relative in support_paths.items():
+        body = git(notebook, "show", args.notebook_revision + ":" + relative)
+        physical = notebook / relative
+        if physical.exists() and physical.read_bytes() != body:
+            raise ValueError("Original Notebook resource input changed: " + str(physical))
+        support[name] = body
+        inputs[str(physical)] = {"bytes": len(body), "sha256": digest(body),
+            "originalPath": relative, "gitRevision": args.notebook_revision}
+    if digest(support["notebookkit-resources.sh"]) !=             "fa8b698d3df63e2a63b871c5634fcc79e74e87730d6f2ff70e736ff6a7042971":
+        raise ValueError("Unexpected original NotebookKit resource script")
+    plistlib.loads(support["PrivacyInfo.xcprivacy"])
     objects = {}
     def object_id(label):
         return hashlib.sha1(("NotebookNativeValidation:" + label).encode()).hexdigest()[:24].upper()
@@ -125,9 +145,29 @@ def prepare(args):
     def phase(label, kind, files):
         return add(label, kind, buildActionMask=2147483647, files=files,
             runOnlyForDeploymentPostprocessing=0)
+    notebook_product = object_id("product-NotebookKit")
+    host_notebook = add("host-notebook-framework", "PBXBuildFile", productRef=notebook_product)
+    embed_notebook = add("embed-notebook-framework", "PBXBuildFile",
+        productRef=notebook_product, settings={"ATTRIBUTES": ["CodeSignOnCopy"]})
+    original_resources = add("original-notebook-resources", "PBXShellScriptBuildPhase",
+        buildActionMask=2147483647, files=[], inputFileListPaths=[],
+        inputPaths=[
+            "$(SRCROOT)/OriginalNotebookSupport/notebookkit-resources.sh",
+            "$(SRCROOT)/OriginalNotebookSupport/PrivacyInfo.xcprivacy",
+            "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/NotebookKit_NotebookKit.bundle",
+            "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/SwiftMath_SwiftMath.bundle",
+        ], name="NotebookKit's resources", outputFileListPaths=[],
+        outputPaths=["$(DERIVED_FILE_DIR)/notebookkit-resources.stamp"],
+        runOnlyForDeploymentPostprocessing=0, shellPath="/bin/sh",
+        shellScript='/bin/sh "$SRCROOT/OriginalNotebookSupport/notebookkit-resources.sh"\n')
+    embed = add("host-embed-frameworks", "PBXCopyFilesBuildPhase",
+        buildActionMask=2147483647, dstPath="", dstSubfolderSpec=10,
+        files=[embed_notebook], name="Embed Frameworks",
+        runOnlyForDeploymentPostprocessing=0)
     host_phases = [phase("host-sources", "PBXSourcesBuildPhase", [host_build]),
-        phase("host-frameworks", "PBXFrameworksBuildPhase", []),
-        phase("host-resources", "PBXResourcesBuildPhase", [])]
+        phase("host-frameworks", "PBXFrameworksBuildPhase", [host_notebook]),
+        phase("host-resources", "PBXResourcesBuildPhase", []),
+        original_resources, embed]
     unit_phases = [phase("unit-sources", "PBXSourcesBuildPhase", [test_build]),
         phase("unit-frameworks", "PBXFrameworksBuildPhase", frameworks),
         phase("unit-resources", "PBXResourcesBuildPhase", [])]
@@ -139,7 +179,8 @@ def prepare(args):
     platform = dict(TARGETED_DEVICE_FAMILY="1,2",
         SUPPORTED_PLATFORMS="iphoneos iphonesimulator", SUPPORTS_MACCATALYST="NO",
         CODE_SIGN_STYLE="Automatic", GENERATE_INFOPLIST_FILE="YES")
-    host_settings = dict(platform, PRODUCT_BUNDLE_IDENTIFIER="io.notebook.native.testhost",
+    host_settings = dict(platform, ENABLE_USER_SCRIPT_SANDBOXING="NO",
+        PRODUCT_BUNDLE_IDENTIFIER="io.notebook.native.testhost",
         PRODUCT_NAME="$(TARGET_NAME)", PRODUCT_MODULE_NAME="NotebookNativeTestHost",
         INFOPLIST_FILE="OriginalHost/Info.plist",
         INFOPLIST_KEY_CFBundleDisplayName="Notebook Native Test Host",
@@ -178,7 +219,8 @@ def prepare(args):
     dependency = add("host-dependency", "PBXTargetDependency", target=host, targetProxy=proxy)
     add("host", "PBXNativeTarget", name="NotebookNativeTestHost",
         buildConfigurationList=configurations("host", host_settings),
-        buildPhases=host_phases, buildRules=[], dependencies=[], packageProductDependencies=[],
+        buildPhases=host_phases, buildRules=[], dependencies=[],
+        packageProductDependencies=[notebook_product],
         productName="NotebookNativeTestHost", productReference=host_ref,
         productType="com.apple.product-type.application")
     add("unit", "PBXNativeTarget", name="NotebookUnifiedNativeHostTests",
@@ -206,6 +248,9 @@ def prepare(args):
     original_dir = output / "OriginalHost"; original_dir.mkdir()
     for name, body in original.items():
         (original_dir / name).write_bytes(body)
+    support_dir = output / "OriginalNotebookSupport"; support_dir.mkdir()
+    for name, body in support.items():
+        (support_dir / name).write_bytes(body)
     project_dir = output / "NotebookUnifiedNativeHost.xcodeproj"; project_dir.mkdir()
     (project_dir / "project.pbxproj").write_text("// !$*UTF8*$!\n" + plist(document) + "\n")
     scheme = ET.Element("Scheme", LastUpgradeVersion="2700", version="1.7")
@@ -234,7 +279,9 @@ def prepare(args):
         encoding="utf-8", xml_declaration=True)
     receipt = dict(status="SOURCE_ONLY_NOT_BUILT", notebookRevision=args.notebook_revision,
         unifiedRevision=UNIFIED_REVISION, torahRevision=TORAH_REVISION, selector=SELECTOR,
-        originalHostFiles=original_names, inputs=inputs,
+        originalHostFiles=original_names, originalNotebookSupportFiles=support_paths,
+        originalNotebookResourceScriptSHA256=digest(support["notebookkit-resources.sh"]),
+        notebookResourcesFinalizedBeforeSignedEmbed=True, inputs=inputs,
         originalArtifactProfile="verified-unified-managed-complete-rich-v1",
         environment={"NOTEBOOK_UNIFIED_DOCUMENTS_ROOT": str(unified),
             "TORAH_INSPECTOR_KIT_ROOT": str(torah),

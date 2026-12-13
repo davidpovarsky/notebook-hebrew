@@ -74,3 +74,12 @@ Its next original install/check remains NOT_SENT at this evidence snapshot.
 All ten artifact members match, but Apple compilation/link/XCTest remains
 NOT_RUN. Exact controls, attempts and independent returns are preserved in
 Verification/SDK73ff/Mac02; the README states the original runtime requirement.
+
+The host preparer now restores the existing native-project resource sequence:
+link original dynamic NotebookKit, finalize its generated App Intents metadata,
+original privacy manifest and NotebookKit/SwiftMath bundles with the unchanged
+fa8b698d script, then embed with CodeSignOnCopy. The empty original e16 host and
+Keychain entitlements remain unchanged. New GCP source02 preparation exited0;
+all three original host files and both resource support inputs are byte exact.
+This corrects the generated validation project before its first Apple build;
+it does not qualify an existing binary or rerun an accepted test.
