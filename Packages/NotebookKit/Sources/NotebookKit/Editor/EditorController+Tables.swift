@@ -295,8 +295,9 @@ extension EditorController {
                 } else if extending {
                     target = direction < 0 ? content.location : content.upperBound
                 } else if grid.rows.indices.contains(row + direction) {
-                    let point = NSPoint(x: x, y: direction < 0 ? (drawn.model.cellFrame(row: row + direction, column: column, in: drawn.rect)?.maxY ?? 0) - TableModel.padding.height - 2
-                                                         : (drawn.model.cellFrame(row: row + direction, column: column, in: drawn.rect)?.minY ?? 0) + TableModel.padding.height + 2)
+                    let targetFrame = drawn.model.textFrame(row: row + direction, column: column, in: drawn.rect)
+                    let point = NSPoint(x: x, y: direction < 0 ? (targetFrame?.maxY ?? 0) - 2
+                                                              : (targetFrame?.minY ?? 0) + 2)
                     target = gridIndex(at: point, in: grid, cell: (row + direction, column))
                 } else {
                     target = leaveTable(grid, down: direction > 0)
