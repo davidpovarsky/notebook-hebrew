@@ -1,0 +1,42 @@
+{
+  "native9TransportFailure": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_script_run`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+      }
+    ],
+    "isError": true
+  },
+  "native9AbsentReadbacks": [
+    {
+      "ok": true,
+      "interpreter": "python3",
+      "sudo": false,
+      "cwd": null,
+      "cleanup": true,
+      "command": [
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_bd4218da6978477485de08707ac47612/script.py"
+      ],
+      "output": "{\"at\": \"2026-12-13T21:19:58.756451+00:00\", \"path\": \"/mnt/development/projects/notebook-sdk621-producer-gilad-3ebed39c/NATIVECARET9-NATIVE-PASS-ROOT-QUALIFICATION-2121.json\", \"exists\": false}",
+      "duration": 0.06,
+      "returncode": 0
+    }
+  ],
+  "attachmentInitialReaderFailure": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_25835ed265074b7d828134334acaec36/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_25835ed265074b7d828134334acaec36/script.py\", line 7, in <module>\n    with zipfile.ZipFile(p/\"Products.zip\") as z:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/zipfile/__init__.py\", line 1347, in __init__\n    self.fp = io.open(file, filemode)\n              ^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/notebook-attachment-picker-daniel-3ebed39c/reuse01/results01/artifact16697201130/Products.zip'",
+    "duration": 0.22,
+    "returncode": 1,
+    "hub_request_id": "hreq_df733b0f910d48a4"
+  }
+}

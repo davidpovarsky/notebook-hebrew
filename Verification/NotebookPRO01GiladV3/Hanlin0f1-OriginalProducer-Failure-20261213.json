@@ -1,0 +1,140 @@
+{
+  "at": "2026-12-13T21:06:44.965412+00:00",
+  "run": {
+    "id": 49160294470,
+    "head_sha": "0f1a3dac9211c4998437d4000e29098c4690aac7",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_attempt": 1,
+    "created_at": "2026-12-13T20:32:58Z",
+    "updated_at": "2026-12-13T20:57:31Z"
+  },
+  "job": {
+    "id": 151227529794,
+    "name": "Build unsigned IPA with Xcode 26",
+    "conclusion": "failure",
+    "started_at": "2026-12-13T20:33:33Z",
+    "completed_at": "2026-12-13T20:57:31Z",
+    "runner_id": 1000033860,
+    "runner_name": "GitHub Actions 1000033860"
+  },
+  "failedSteps": [
+    {
+      "name": "Verify MCP host on pinned Node 24.5.0",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 19,
+      "started_at": "2026-12-13T20:55:09Z",
+      "completed_at": "2026-12-13T20:57:09Z"
+    }
+  ],
+  "lastActualSteps": [
+    {
+      "name": "Report application build cache mode",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 15,
+      "started_at": "2026-12-13T20:47:45Z",
+      "completed_at": "2026-12-13T20:47:45Z"
+    },
+    {
+      "name": "Create CI Config.xcconfig",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 17,
+      "started_at": "2026-12-13T20:47:45Z",
+      "completed_at": "2026-12-13T20:47:45Z"
+    },
+    {
+      "name": "Prepare verified embedded RuntimeCore",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 18,
+      "started_at": "2026-12-13T20:47:45Z",
+      "completed_at": "2026-12-13T20:55:09Z"
+    },
+    {
+      "name": "Verify MCP host on pinned Node 24.5.0",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 19,
+      "started_at": "2026-12-13T20:55:09Z",
+      "completed_at": "2026-12-13T20:57:09Z"
+    },
+    {
+      "name": "Create diagnostic summary",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 45,
+      "started_at": "2026-12-13T20:57:09Z",
+      "completed_at": "2026-12-13T20:57:14Z"
+    },
+    {
+      "name": "Upload build logs artifact",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 47,
+      "started_at": "2026-12-13T20:57:14Z",
+      "completed_at": "2026-12-13T20:57:16Z"
+    },
+    {
+      "name": "Post Checkout repository",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 94,
+      "started_at": "2026-12-13T20:57:16Z",
+      "completed_at": "2026-12-13T20:57:17Z"
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 95,
+      "started_at": "2026-12-13T20:57:17Z",
+      "completed_at": "2026-12-13T20:57:28Z"
+    }
+  ],
+  "log": {
+    "path": "/mnt/development/projects/notebook-sdk621-producer-gilad-3ebed39c/graph-successor9de01/APP-MEMBERSHIP-FIX/FINAL-RUN-49160294470/job-151227529794.log",
+    "bytes": 5049097,
+    "sha256": "ee52fc4d3f0850e1f5400af48d45e44e2919ea71d02dd38feac2b0d6bae4d070",
+    "lines": 31862
+  },
+  "errorLines": [
+    {
+      "line": 31636,
+      "text": "2026-12-13T20:57:04.2162220Z   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+    },
+    {
+      "line": 31650,
+      "text": "2026-12-13T20:57:09.2388270Z ##[error]Process completed with exit code 1."
+    }
+  ],
+  "tail": [
+    "2026-12-13T20:57:16.7155230Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\"",
+    "2026-12-13T20:57:17.0950210Z Removing HTTP extra header",
+    "2026-12-13T20:57:17.0951970Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader",
+    "2026-12-13T20:57:17.1064140Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'http\\.https\\:\\/\\/github\\.com\\/\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\"",
+    "2026-12-13T20:57:17.3659130Z Removing includeIf entries pointing to credentials config files",
+    "2026-12-13T20:57:17.3759560Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir:",
+    "2026-12-13T20:57:17.3863160Z includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path",
+    "2026-12-13T20:57:17.3967900Z includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path",
+    "2026-12-13T20:57:17.4068190Z includeif.gitdir:/github/workspace/.git.path",
+    "2026-12-13T20:57:17.4110080Z includeif.gitdir:/github/workspace/.git/worktrees/*.path",
+    "2026-12-13T20:57:17.4153760Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path",
+    "2026-12-13T20:57:17.4154770Z /Users/runner/work/_temp/git-credentials-667c321a-6863-4160-9502-41c4223d88c7.config",
+    "2026-12-13T20:57:17.4156600Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path \\/Users\\/runner\\/work\\/_temp\\/git\\-credentials\\-667c321a\\-6863\\-4160\\-9502\\-41c4223d88c7\\.config",
+    "2026-12-13T20:57:17.4160980Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path",
+    "2026-12-13T20:57:17.4278080Z /Users/runner/work/_temp/git-credentials-667c321a-6863-4160-9502-41c4223d88c7.config",
+    "2026-12-13T20:57:17.4288310Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path \\/Users\\/runner\\/work\\/_temp\\/git\\-credentials\\-667c321a\\-6863\\-4160\\-9502\\-41c4223d88c7\\.config",
+    "2026-12-13T20:57:17.4649420Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path",
+    "2026-12-13T20:57:17.4731900Z /github/runner_temp/git-credentials-667c321a-6863-4160-9502-41c4223d88c7.config",
+    "2026-12-13T20:57:17.4738410Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \\/github\\/runner_temp\\/git\\-credentials\\-667c321a\\-6863\\-4160\\-9502\\-41c4223d88c7\\.config",
+    "2026-12-13T20:57:17.4839490Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path",
+    "2026-12-13T20:57:17.4955450Z /github/runner_temp/git-credentials-667c321a-6863-4160-9502-41c4223d88c7.config",
+    "2026-12-13T20:57:17.4960930Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \\/github\\/runner_temp\\/git\\-credentials\\-667c321a\\-6863\\-4160\\-9502\\-41c4223d88c7\\.config",
+    "2026-12-13T20:57:17.5185670Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url",
+    "2026-12-13T20:57:17.9010910Z Removing credentials config '/Users/runner/work/_temp/git-credentials-667c321a-6863-4160-9502-41c4223d88c7.config'",
+    "2026-12-13T20:57:17.9586840Z Cleaning up orphan processes"
+  ]
+}
