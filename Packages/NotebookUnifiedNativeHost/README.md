@@ -93,6 +93,33 @@ No store, facade or detached task may escape the awaited callback. Append and
 reference operations retain separate outcomes; they are not a new cross-dataset
 transaction. This helper does not issue selected-writer authority.
 
+## Read-only structural export
+
+`readExportStructuralAssetCapabilities` and
+`readExportStructuralAssetReferences` use the original read-only structural
+service. They do not open a writer Store or require append/reference mutation
+activation. The host supplies the selected original epoch. The returned original
+window retains rich blocks, unsupported rows and their opaque values.
+
+`readExportStructuralAssetContent` verifies a retained witness against the
+binding's exact account, Space and object before using the original bounded
+content reader. A witness from another scope grants no content access.
+
+`stageStructuralExport` stages that window and each referenced image/PDF/file
+through the host's existing exporter callbacks. Reads and writes are sequential;
+each callback belongs to an original owner operation and re-enters the child's
+admission. The final original reference read must satisfy the producer's
+`requireSameWindow` comparison. A changed document, failed write, cancellation
+or revocation prevents a successful return. Partial output remains in the
+caller's staging destination; publication belongs to its existing export flow
+after success. The callbacks must preserve opaque rows and report write errors.
+No new transfer representation, writer permission or atomic transaction is
+introduced. Callback return alone is not proof of durable storage or a sync ACK.
+
+This addition has source/API inspection and syntax validation only. Apple type
+checking and actual structural export acceptance remain open. It does not change
+the frozen 98d52e3c hosted candidate or relabel its pending Native result.
+
 ## Installation and source boundaries
 
 Use the same verified `NOTEBOOK_UNIFIED_DOCUMENTS_ROOT` as the headless adapter,
