@@ -1,0 +1,41 @@
+{
+  "baseSHA": "24c011fd9f495fba5f60da7911351469b16dfce0",
+  "productPath": "Packages/NotebookKit/Sources/NotebookKit/Editor/NoteAccessibility+UIKit.swift",
+  "productBeforeSHA256": "8fae6994c992efe6810af60c918df9299b1105f8515c07512ac4813be82e655d",
+  "productAfterSHA256": "e505027bde046d76ddd9c29cbd959405db29da191d3ca7c75f40fc2314404a7c",
+  "fixturePath": "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+  "fixtureBeforeSHA256": "4eacbde538beb099556b97819cab65a3573374f420ab5700389897f2bde0b4e9",
+  "fixtureAfterSHA256": "813ab1f4f1aa47c51b1a23b7b698a21e6d3d3e71ceae1c9aef8191e7855460f4",
+  "additiveSectionSHA256": "916bb7bc5a50864f929d172a001b30d9dfe31123a6eb5e5a7b342eb8968d3c54",
+  "priorMethods": [
+    "testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+    "testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+    "testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+    "testUIKitWorkspaceBackRestoresOnlyItsCurrentDocument",
+    "testUIKitWorkspaceDeferredBackCannotRestoreAnotherDocument",
+    "testUIKitWorkspaceDeferredBackCannotRestoreAnotherLoadOfTheSameDocument",
+    "testUIKitWorkspaceClosingBeforeDeferredBackRetiresRestorationWithoutAnotherLoad",
+    "testUIKitNewLoadRetiresPendingScrollRestoration",
+    "testUIKitNewerScrollRestorationSurvivesEarlierTimeout",
+    "testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping",
+    "testSamePositionReplacementMountsNewOriginalUIKitEditor",
+    "testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo",
+    "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+    "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+    "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft",
+    "testUIKitTableCaretUsesRequestedPositionWithoutChangingSelection",
+    "testUIKitTableCaretKeepsGridGeometryWhileTextIsSelected",
+    "testUIKitTableArrowsEnterTheVisibleRichCellEdge",
+    "testUIKitTableSelectionPreservesNativeWritingDirection",
+    "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+    "testUIKitTableSelectionTracksWrappedNativeLines"
+  ],
+  "newMethods": [
+    "testUIKitCurrentWritingAccessibilityActionUsesOriginalToggleAndUndo",
+    "testUIKitRetainedWritingAccessibilityActionRejectsAnotherSelection",
+    "testUIKitRetainedWritingAccessibilityActionRejectsLaterLoads"
+  ],
+  "exactPriorFixtureRestoredByRemovingAdditiveSection": true,
+  "original21MethodsAndAllPriorHelpersBytePreserved": true,
+  "AppleNativeStatus": "NOT_RUN"
+}

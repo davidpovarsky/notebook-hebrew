@@ -419,6 +419,150 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
 
     // MARK: - Original Workspace navigation and deferred restoration
 
+    // MARK: - Retained UIKit writing accessibility actions
+
+    private func writingAction(_ value: NotebookEditorSession, at label: String,
+                               in window: UIWindow) throws -> UIAccessibilityCustomAction {
+        assertForeground(window, session: value)
+        let editor = value.controller
+        let view = editor.textView
+        let range = (value.source as NSString).range(of: label)
+        XCTAssertNotEqual(range.location, NSNotFound)
+        XCTAssertTrue(view.becomeFirstResponder())
+        XCTAssertTrue(view.isFirstResponder && view.isEditable)
+        try value.select(NSRange(location: range.location, length: 0))
+        XCTAssertEqual(editor.sourceSelection, NSRange(location: range.location, length: 0))
+        let own = try XCTUnwrap(editor.writingAccessibilityActions)
+        XCTAssertEqual(own.count, 1)
+        let action = try XCTUnwrap(view.accessibilityCustomActions?.first)
+        XCTAssertEqual(action.name, own[0].name,
+                       "The actual text view exposes the original localized writing action")
+        XCTAssertFalse(action.name.isEmpty)
+        XCTAssertNotNil(action.actionHandler)
+        return action
+    }
+
+    func testUIKitCurrentWritingAccessibilityActionUsesOriginalToggleAndUndo() async throws {
+        let source = "- [ ] משימה ראשונה\n- [ ] Second task"
+        let expected = "- [x] משימה ראשונה\n- [ ] Second task"
+        let store = SDKUIKitStore(source: source)
+        let value = try await session(store)
+        let window = try await mount(SDKUIKitHolder(value))
+        let editor = value.controller
+        let action = try writingAction(value, at: "משימה ראשונה", in: window)
+        let handler = try XCTUnwrap(action.actionHandler)
+        let load = editor.loadCount
+        let generation = editor.inspectionGeneration
+        let undo = try XCTUnwrap(editor.textView.undoManager)
+        undo.groupsByEvent = false
+        undo.beginUndoGrouping()
+        let handled = handler(action)
+        undo.endUndoGrouping()
+        XCTAssertTrue(handled)
+        XCTAssertEqual(Data(value.source.utf8), Data(expected.utf8))
+        XCTAssertEqual(editor.loadCount, load)
+        XCTAssertGreaterThan(editor.inspectionGeneration, generation)
+        XCTAssertTrue(undo.canUndo)
+        XCTAssertFalse(handler(action), "A completed action does not regain the earlier editing context")
+        XCTAssertEqual(Data(value.source.utf8), Data(expected.utf8))
+
+        undo.undo()
+        XCTAssertEqual(Data(value.source.utf8), Data(source.utf8))
+        XCTAssertTrue(undo.canRedo)
+        undo.redo()
+        XCTAssertEqual(Data(value.source.utf8), Data(expected.utf8))
+        let reverse = try writingAction(value, at: "משימה ראשונה", in: window)
+        XCTAssertTrue(try XCTUnwrap(reverse.actionHandler)(reverse))
+        XCTAssertEqual(Data(value.source.utf8), Data(source.utf8),
+                       "A newly exposed original action can uncheck the same task")
+        XCTAssertEqual(store.writes, 0)
+        assertForeground(window, session: value)
+        print("[writing-accessibility-current] load=\(load) generationBefore=\(generation) generationAfter=\(editor.inspectionGeneration) originalUndoRedo=true writes=\(store.writes)")
+    }
+
+    func testUIKitRetainedWritingAccessibilityActionRejectsAnotherSelection() async throws {
+        let source = "- [ ] משימה ראשונה\n- [ ] Second task"
+        let store = SDKUIKitStore(source: source)
+        let value = try await session(store)
+        let window = try await mount(SDKUIKitHolder(value))
+        let editor = value.controller
+        let action = try writingAction(value, at: "משימה ראשונה", in: window)
+        let handler = try XCTUnwrap(action.actionHandler)
+        let originalSelection = editor.sourceSelection
+        let generation = editor.inspectionGeneration
+        let load = editor.loadCount
+        let second = (source as NSString).range(of: "Second task")
+        XCTAssertNotEqual(second.location, NSNotFound)
+        try value.select(NSRange(location: second.location, length: 0))
+        XCTAssertNotEqual(editor.sourceSelection, originalSelection)
+        XCTAssertGreaterThan(editor.inspectionGeneration, generation)
+        XCTAssertTrue(editor.textView.isFirstResponder && editor.textView.isEditable)
+        XCTAssertFalse(handler(action), "A retained action must not toggle the newly selected task")
+        XCTAssertEqual(Data(value.source.utf8), Data(source.utf8))
+        XCTAssertEqual(editor.sourceSelection, NSRange(location: second.location, length: 0))
+        XCTAssertEqual(editor.loadCount, load)
+
+        // Returning to the same range cannot resurrect a retired inspection generation.
+        try value.select(originalSelection)
+        XCTAssertEqual(editor.sourceSelection, originalSelection)
+        XCTAssertFalse(handler(action))
+        XCTAssertEqual(Data(value.source.utf8), Data(source.utf8))
+        let current = try writingAction(value, at: "Second task", in: window)
+        XCTAssertTrue(try XCTUnwrap(current.actionHandler)(current))
+        XCTAssertEqual(Data(value.source.utf8),
+                       Data("- [ ] משימה ראשונה\n- [x] Second task".utf8))
+        XCTAssertEqual(store.writes, 0)
+        assertForeground(window, session: value)
+        print("[writing-accessibility-selection] load=\(load) generationBefore=\(generation) generationAfter=\(editor.inspectionGeneration) staleRejected=true returnToRangeRejected=true writes=\(store.writes)")
+    }
+
+    func testUIKitRetainedWritingAccessibilityActionRejectsLaterLoads() async throws {
+        let original = "- [ ] משימה ראשונה\n- [ ] Second task"
+        let store = SDKUIKitStore(source: original)
+        let value = try await session(store)
+        let window = try await mount(SDKUIKitHolder(value))
+        let editor = value.controller
+        var currentLabel = "משימה ראשונה"
+        let replacements = [(original, "משימה ראשונה"),
+                            ("- [ ] חלופה חדשה\n- [ ] Different task", "חלופה חדשה")]
+        for (number, replacement) in replacements.enumerated() {
+            let action = try writingAction(value, at: currentLabel, in: window)
+            let handler = try XCTUnwrap(action.actionHandler)
+            let oldSelection = editor.sourceSelection
+            let oldLoad = editor.loadCount
+            let oldGeneration = editor.inspectionGeneration
+            let oldBytes = Data(value.source.utf8)
+            editor.load(text: replacement.0, folder: nil, title: "Original load \(number)", meta: "")
+            XCTAssertEqual(editor.loadCount, oldLoad + 1)
+            XCTAssertGreaterThan(editor.inspectionGeneration, oldGeneration)
+            if number == 0 { XCTAssertEqual(Data(value.source.utf8), oldBytes, "Even the same-byte load is a new lifetime") }
+
+            // Restore focus and the identical UTF-16 caret through the original public SDK.
+            // Refusal therefore cannot be explained solely by loss of focus or another range.
+            let current = try writingAction(value, at: replacement.1, in: window)
+            XCTAssertEqual(editor.sourceSelection, oldSelection)
+            XCTAssertTrue(editor.textView.isFirstResponder && editor.textView.isEditable)
+            let undo = try XCTUnwrap(editor.textView.undoManager)
+            XCTAssertFalse(undo.canUndo)
+            XCTAssertFalse(handler(action), "The old action cannot edit an independently reloaded note")
+            XCTAssertEqual(Data(value.source.utf8), Data(replacement.0.utf8))
+            XCTAssertEqual(editor.sourceSelection, oldSelection)
+            XCTAssertEqual(editor.loadCount, oldLoad + 1)
+            XCTAssertFalse(undo.canUndo)
+
+            XCTAssertTrue(try XCTUnwrap(current.actionHandler)(current))
+            let marker = try XCTUnwrap(replacement.0.range(of: "[ ]"))
+            let expected = replacement.0.replacingCharacters(in: marker, with: "[x]")
+            XCTAssertEqual(Data(value.source.utf8), Data(expected.utf8))
+            XCTAssertEqual(store.writes, 0)
+            assertForeground(window, session: value)
+            print("[writing-accessibility-load] case=\(number) oldLoad=\(oldLoad) currentLoad=\(editor.loadCount) sameRange=true staleRejected=true currentAccepted=true writes=\(store.writes)")
+            currentLabel = replacement.1
+        }
+    }
+
+    // MARK: - End retained UIKit writing accessibility actions
+
     private enum WorkspaceRestorationChange: String {
         case current, navigate, reload, close
     }
