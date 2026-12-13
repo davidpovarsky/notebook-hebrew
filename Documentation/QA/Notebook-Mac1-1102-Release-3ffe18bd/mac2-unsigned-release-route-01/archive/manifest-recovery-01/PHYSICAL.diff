@@ -1,0 +1,85 @@
+--- a/PHYSICAL.py
++++ b/PHYSICAL.py
+@@ -1,4 +1,4 @@
+-"""NEW independent scoped return for the frozen57 diagnostic/repair; no source mutation."""
++"""Existing materialization closure, bound to one manifest restoration; no product-source acceptance."""
+ import sys
+ sys.dont_write_bytecode=True
+ from pathlib import Path
+@@ -86,14 +86,30 @@
+  q["lease"]=lease();q["complete"]=True;q["finishedAtUTC"]=now()
+  q["emptyAndFree"]=all(x["absent"] for x in q["pids"]) and all(x["empty"] for x in q["groups"]) and all(x["free"] for x in q["locks"])
+  return q
+-record={"schema":"NotebookFrozen57MaterializationIndependentReturn.v1","outcome":"HANDOFF_REQUIRED","sourceSHA":PLAN["sourceSHA"],"observations":[],"sourceQualified":False,"diagnosticComplete":False,"sourceWritesByObserver":0,"originalArchiveFullQualified":False,"globalClosureClaim":False,"budgetsReleased":False,"providerNaturalTerminalRequired":True,"newChildren":0}
++def combined_allocation(ev,upload_path):
++ total=0;count=0;todo=[ev]
++ while todo:
++  p=todo.pop();s=p.lstat();count+=1
++  assert count<=4096 and not stat.S_ISLNK(s.st_mode)
++  assert s.st_uid==501 and s.st_gid==20 and (stat.S_ISREG(s.st_mode) or stat.S_ISDIR(s.st_mode))
++  if stat.S_ISREG(s.st_mode):assert s.st_nlink==1
++  total+=s.st_blocks*512
++  if stat.S_ISDIR(s.st_mode):todo.extend(p.iterdir())
++ for path in (upload_path,PLAN["manifest"]["path"]):
++  try:s=Path(path).lstat()
++  except FileNotFoundError:
++   assert path==PLAN["manifest"]["path"];continue
++  assert stat.S_ISREG(s.st_mode) and not stat.S_ISLNK(s.st_mode) and s.st_nlink==1
++  total+=s.st_blocks*512
++ return total
++record={"schema":"NotebookFrozen57ManifestRestoreIndependentReturn.v1","outcome":"HANDOFF_REQUIRED","sourceSHA":PLAN["sourceSHA"],"observations":[],"sourceQualified":False,"manifestRestored":False,"sourceWritesByObserver":0,"originalArchiveFullQualified":False,"globalClosureClaim":False,"budgetsReleased":False,"providerNaturalTerminalRequired":True,"newChildren":0}
+ try:
+  assert os.getuid()==0 and sys.platform=="darwin" and socket.gethostname()==PLAN["hostname"]
+  assert REQUEST["workerTerminalObserved"] is True and type(REQUEST["workerReturncode"]) is int
+- assert REQUEST["mode"] in ("diagnose","repair")
++ assert REQUEST["mode"]=="restore-manifest"
+  ev=Path(PLAN["evidencePaths"][REQUEST["mode"]]);raw=read(ev/"RESULT.json",PLAN["bounds"]["reportBytes"])
+  assert hashlib.sha256(raw).hexdigest()==REQUEST["resultSHA256"];r=json.loads(raw)
+- assert r["schema"]=="NotebookFrozen57MaterializationResult.v1" and r["sourceSHA"]==PLAN["sourceSHA"] and r["sourceManifestSHA256"]==PLAN["manifest"]["sha256"] and r["mode"]==REQUEST["mode"]
++ assert r["schema"]=="NotebookFrozen57ManifestRestoreResult.v1" and r["sourceSHA"]==PLAN["sourceSHA"] and r["sourceManifestSHA256"]==PLAN["manifest"]["sha256"] and r["mode"]==REQUEST["mode"]
+  assert r["controllerPID"]==REQUEST["controllerPID"] and r["controllerPGID"]==REQUEST["controllerPGID"]
+  pids={r["controllerPID"],REQUEST["launcherPID"]};groups={r["controllerPGID"],REQUEST["launcherPGID"]}
+  for child in r["children"]:
+@@ -101,7 +117,16 @@
+   pids.add(child["pid"]);groups.add(child["pgid"])
+  assert all(type(x) is int and x>1 for x in pids|groups)
+  assert r["buildInvoked"] is False and r["ArchiveInvoked"] is False and r["GitIndexConfigSparseRefWrites"] is False and r["sourceDeletion"] is False
+- assert REQUEST["mode"]!="diagnose" or r["sourceWrites"]==0
++ assert r["sourceWrites"]==0 and r["controlManifestWrites"] in (0,1) and r["all710VerifiedAfterRepair"] is False
++ payload_qualified=False
++ if r["manifestRestored"]:
++  assert r["outcome"]=="EXACT_CONTROL_MANIFEST_RESTORED" and r["controlManifestWrites"]==1 and r["createdPaths"]==[PLAN["manifest"]["path"]]
++  assert r["existingGitControlsUnchanged"] and r["sourceRootUnchanged"] and r["originalFailureUnchanged"] and r["uploadUnchanged"] and r["parentFsyncCompleted"]
++  target=Path(PLAN["manifest"]["path"]);b=read(target,235475);s=target.lstat()
++  assert len(b)==235475 and hashlib.sha256(b).hexdigest()==PLAN["manifest"]["sha256"] and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o644
++  observed={"device":s.st_dev,"inode":s.st_ino,"bytes":s.st_size,"mode":stat.S_IMODE(s.st_mode),"uid":s.st_uid,"gid":s.st_gid,"nlink":s.st_nlink,"mtimeNS":str(s.st_mtime_ns),"ctimeNS":str(s.st_ctime_ns)}
++  assert observed==r["restored"]["identity"] and r["restored"]["path"]==str(target) and r["restored"]["sha256"]==PLAN["manifest"]["sha256"]
++  payload_qualified=True
+  assert ctypes.sizeof(ProcBSDInfo)==136
+  lib=ctypes.CDLL("/usr/lib/libproc.dylib",use_errno=True)
+  lib.proc_pidinfo.argtypes=[ctypes.c_int,ctypes.c_int,ctypes.c_uint64,ctypes.c_void_p,ctypes.c_int];lib.proc_pidinfo.restype=ctypes.c_int
+@@ -114,7 +139,7 @@
+  left()
+  complete=all(x["complete"] and x["emptyAndFree"] for x in record["observations"])
+  assert record["observations"][0]["lease"]==record["observations"][1]["lease"],"Lease changed during independent observations"
+- record.update(outcome="FULL_KNOWN_OPERATION_RETURN" if complete else "HANDOFF_REQUIRED",resultSHA256=REQUEST["resultSHA256"],workerReturncode=REQUEST["workerReturncode"],completeRecordedInventory=True,recordedPIDs=sorted(pids),recordedPGIDs=sorted(groups),workerOutcome=r["outcome"],diagnosticComplete=r["diagnosticComplete"],sourceQualified=bool(complete and REQUEST["workerReturncode"]==0 and r["materializationPass"]),sourceWrites=r["sourceWrites"],observerIdentity=me)
++ record.update(outcome="FULL_KNOWN_OPERATION_RETURN" if complete else "HANDOFF_REQUIRED",resultSHA256=REQUEST["resultSHA256"],workerReturncode=REQUEST["workerReturncode"],completeRecordedInventory=True,recordedPIDs=sorted(pids),recordedPGIDs=sorted(groups),workerOutcome=r["outcome"],manifestRestored=bool(complete and REQUEST["workerReturncode"]==0 and payload_qualified),sourceQualified=False,sourceWrites=0,controlManifestWrites=r["controlManifestWrites"],observerIdentity=me)
+ except BaseException as exc:record["error"]={"type":type(exc).__name__,"detail":str(exc)[:1000]}
+ record["atUTC"]=now()
+ raw=(json.dumps(record,indent=2,sort_keys=True)+"\n").encode();assert len(raw)<=131072
+@@ -123,11 +148,14 @@
+  left();ev=Path(PLAN["evidencePaths"][REQUEST["mode"]]);p=ev/"PHYSICAL-CLOSURE.json"
+  assert ev.is_dir() and not ev.is_symlink() and ev.stat().st_uid==501 and ev.stat().st_gid==20
+  current=sum(x.stat().st_size for x in ev.iterdir() if x.is_file());assert current+len(raw)<=PLAN["bounds"]["metadataBytes"]
++ used=combined_allocation(ev,REQUEST["uploadPath"]);units=os.statvfs(ev).f_frsize;assert 0<units<=65536
++ assert used+((len(raw)+units-1)//units+1)*units<=PLAN["bounds"]["restoreNEWBytes"]
+  fd=os.open(str(p),os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+  with os.fdopen(fd,"wb") as f:os.fchown(f.fileno(),501,20);f.write(raw);f.flush();os.fsync(f.fileno())
++ assert combined_allocation(ev,REQUEST["uploadPath"])<=PLAN["bounds"]["restoreNEWBytes"]
+  path=str(p)
+ except BaseException as exc:
+- record.update(outcome="HANDOFF_REQUIRED",persistenceError=type(exc).__name__+": "+str(exc)[:500],sourceQualified=False)
++ record.update(outcome="HANDOFF_REQUIRED",persistenceError=type(exc).__name__+": "+str(exc)[:500],sourceQualified=False,manifestRestored=False)
+  raw=(json.dumps(record,indent=2,sort_keys=True)+"\n").encode()
+ print(json.dumps({"phase":"MATERIALIZATION_PHYSICAL_TERMINAL","outcome":record["outcome"],"path":path,"sha256":hashlib.sha256(raw).hexdigest() if path else None,"rawPhysicalBase64":base64.b64encode(raw).decode(),"budgetsReleased":False,"providerNaturalTerminalRequired":True}),flush=True)
+ sys.exit(0 if record["outcome"]=="FULL_KNOWN_OPERATION_RETURN" and path else 1)
