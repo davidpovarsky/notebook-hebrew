@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "at": "2026-12-13T22:29:16.111371+00:00",
+  "status": "OWN_WORKER_AND_KNOWN_GROUPS_ABSENT_TWICE",
+  "originalStatus": "EXACT_OUTER_ZIP_AND_INDEXED_RAW_RETAINED",
+  "receipt": "SMALL-CUSTODY-EXIT-01.json",
+  "receiptSHA256": "ce6eebad3bf4e40cb3d96aeed22165e068deb0dde2a787c272e07fad73509b52",
+  "identities": [
+    {
+      "at": "2026-12-13T22:28:18.998170+00:00",
+      "pid": 1364382,
+      "pgid": 1364382,
+      "birthTicks": 9024452,
+      "base": "/mnt/development/projects/evidence/notebook-uikit-scroll-restoration3-ci-ilan-3ebed39c/reuse01",
+      "run": 49170815895,
+      "job": 151260949094,
+      "control": "6f9458b201fa4d3fe1bd1ec7bd381ad7781e1969",
+      "attempt": 1,
+      "artifact": 16700572452,
+      "artifactBytes": 83400225,
+      "artifactSHA256": "04184d1042a883ac7fdf9e3677c752c0c094eab9f54bd3607f6ddcb87820d728",
+      "profile": "EXACT_OUTER_ZIP_PLUS_BOUNDED_INDEXED_RAW_ONLY",
+      "forecastRAMBytes": 536870912,
+      "forecastNewDiskBytes": 268435456,
+      "separateDiskReserveBytes": 2147483648,
+      "deadlineSeconds": 300,
+      "outerZIPBytes": 83400225,
+      "rawMetadataCapBytes": 16777216,
+      "rawPerEntryCapBytes": 8388608,
+      "jobLogCapBytes": 67108864,
+      "APIAndReceiptReserveBytes": 4194304,
+      "nestedProductsArchiveRetainedInsideOuterZIP": true,
+      "nestedProductsArchiveExpandedToDisk": false,
+      "freeBytes": 3117387776,
+      "memAvailableBytes": 9001332736,
+      "original1GiBCustodyRefusalPreserved": true,
+      "originalGuardUnchanged": true
+    },
+    {
+      "args": [
+        "/usr/bin/gh",
+        "api",
+        "repos/davidpovarsky/notebook-hebrew/actions/runs/49170815895"
+      ],
+      "pid": 1364399,
+      "pgid": 1364399,
+      "birthTicks": 9024462,
+      "startedAt": "2026-12-13T22:28:18.999708+00:00",
+      "endedAt": "2026-12-13T22:28:19.421491+00:00",
+      "exit": 0,
+      "timedOut": false,
+      "groupPresentAfterReap": false,
+      "outputLimitBytes": null,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/gh",
+        "api",
+        "repos/davidpovarsky/notebook-hebrew/actions/runs/49170815895/jobs?per_page=100"
+      ],
+      "pid": 1364474,
+      "pgid": 1364474,
+      "birthTicks": 9024504,
+      "startedAt": "2026-12-13T22:28:19.426262+00:00",
+      "endedAt": "2026-12-13T22:28:19.886563+00:00",
+      "exit": 0,
+      "timedOut": false,
+      "groupPresentAfterReap": false,
+      "outputLimitBytes": null,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/gh",
+        "api",
+        "repos/davidpovarsky/notebook-hebrew/actions/runs/49170815895/artifacts?per_page=100"
+      ],
+      "pid": 1364555,
+      "pgid": 1364555,
+      "birthTicks": 9024551,
+      "startedAt": "2026-12-13T22:28:19.890572+00:00",
+      "endedAt": "2026-12-13T22:28:20.318196+00:00",
+      "exit": 0,
+      "timedOut": false,
+      "groupPresentAfterReap": false,
+      "outputLimitBytes": null,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/gh",
+        "api",
+        "repos/davidpovarsky/notebook-hebrew/actions/artifacts/16700572452/zip"
+      ],
+      "pid": 1364620,
+      "pgid": 1364620,
+      "birthTicks": 9024594,
+      "startedAt": "2026-12-13T22:28:20.322734+00:00",
+      "endedAt": "2026-12-13T22:28:25.884456+00:00",
+      "exit": 0,
+      "timedOut": false,
+      "groupPresentAfterReap": false,
+      "outputLimitBytes": 83404321,
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/gh",
+        "api",
+        "--allow-escape-sequences",
+        "repos/davidpovarsky/notebook-hebrew/actions/jobs/151260949094/logs"
+      ],
+      "pid": 1365388,
+      "pgid": 1365388,
+      "birthTicks": 9025186,
+      "startedAt": "2026-12-13T22:28:26.247380+00:00",
+      "endedAt": "2026-12-13T22:28:27.235612+00:00",
+      "exit": 0,
+      "timedOut": false,
+      "groupPresentAfterReap": false,
+      "outputLimitBytes": 67108864,
+      "stderr": ""
+    }
+  ],
+  "samples": [
+    {
+      "sample": 1,
+      "at": "2026-12-13T22:29:15.802510+00:00",
+      "matched": []
+    },
+    {
+      "sample": 2,
+      "at": "2026-12-13T22:29:16.111352+00:00",
+      "matched": []
+    }
+  ],
+  "noSignalsSent": true,
+  "futureRAMBytes": 0,
+  "futureNewDiskBytes": 0,
+  "retainedDataDeleted": false
+}
