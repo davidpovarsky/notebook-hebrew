@@ -469,5 +469,5 @@ finally:
   terminal={"phase":"EXISTING_PREVIEW_DIAGNOSTIC_TERMINAL","result":{"schema":result["schema"],"status":"HANDOFF_REQUIRED","error":{"type":"ReturnedMetadataCap","bytes":len(compact(terminal)),"sha256":digest},"recordedProbePIDs":[p.pid for p in probes],"outputComplete":False,"originalImportUnchanged":True,"payloadAcceptance":False,"naturalProviderTerminalStillRequired":True}}
   result["status"]="HANDOFF_REQUIRED"
  emit(terminal)
-ok=result["status"]=="CURRENT_PREVIEW_OBSERVED" and result.get("metadataChildReturn",{}).get("status")=="RECORDED_METADATA_CHILDREN_RETURNED" and "closureError" not in result
+ok=result["status"]=="CURRENT_PREVIEW_OBSERVED" and (result.get("metadataChildReturn") or {}).get("status")=="RECORDED_METADATA_CHILDREN_RETURNED" and "closureError" not in result
 sys.exit(0 if ok else 1)

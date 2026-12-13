@@ -1,0 +1,5 @@
+--- a/READ.template.py
++++ b/READ.template.py
+@@ -472 +472 @@
+-ok=result["status"]=="CURRENT_PREVIEW_OBSERVED" and (result.get("metadataChildReturn") or {}).get("status")=="RECORDED_METADATA_CHILDREN_RETURNED" and "closureError" not in result
++ok=result["status"]=="CURRENT_PREVIEW_OBSERVED" and result.get("metadataChildReturn",{}).get("status")=="RECORDED_METADATA_CHILDREN_RETURNED" and "closureError" not in result

@@ -9,7 +9,7 @@ function hash256(str) {
  return H.map(x=>x.toString(16).padStart(8,"0")).join("");
 }
 const fixed={
-  "READ.template.py": "529c8e143413116b4ca0cb5db8f05d7b70c3069c7735ff20113c7d39662a904d",
+  "READ.template.py": "1a80eb15983f5df0ea7da457ea898b2c3ba233daa049a9592ac0900f43260502",
   "READONLY-AX.py": "6577d1109164052d1406f3eb7205361a1c129d4e3718a3e71dc134e0a35d2b5d",
   "PLAN.read.json": "21dc18f04358d8e7d8dde40577fca39b4d667f9254d93e19e0f39197373ced24"
 };
