@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-13T18:49:14.610452+00:00",
+  "rootAgent": "agent-84692119a8ba45c7bc5b4f066c54a93d",
+  "scope": "Independent immutable source, receipt and Products review; no new Apple execution",
+  "caret": {
+    "source": "df604230ac3c15e2ffcc1f65206211b4702bd241",
+    "files": 449,
+    "bytes": 9031520,
+    "originalPathSetUnchanged": true,
+    "sourceAndOriginalManifestJoined": true,
+    "testNames": [
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitTableCaretUsesRequestedPositionWithoutChangingSelection",
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitTableCaretKeepsGridGeometryWhileTextIsSelected",
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitTableArrowsEnterTheVisibleRichCellEdge"
+    ]
+  },
+  "window": {
+    "source": "049abbceec00b53026e6985d71d741616ed495a7",
+    "files": 449,
+    "bytes": 9039150,
+    "originalPathSetUnchanged": true,
+    "sourceAndOriginalManifestJoined": true,
+    "testNames": [
+      "NotebookEditorSDKNativeTests/FolderAccessTests/testPresentationUsesItsOriginalWindowWhenAnotherWindowIsKey",
+      "NotebookEditorSDKNativeTests/FolderAccessTests/testPresentationRefusesHiddenOriginWithoutSwitchingWindows"
+    ]
+  },
+  "products": {
+    "archive": "/mnt/development/projects/evidence/notebook-uikit-caret3-ci-ilan-3ebed39c/bidi-attempt01/artifact-16690143331/Products.zip",
+    "sha256": "87cbf82d9c20ac07ff1a177435695c56523f9a27443f49a30b5d88397dd839c8",
+    "files": 319,
+    "logicalBytes": 253597034,
+    "bytesHashesModesCRCVerified": true,
+    "unchangedAppleDouble": [
+      {
+        "path": "__MACOSX/Products/Debug-iphonesimulator/._PackageFrameworks",
+        "bytes": 172,
+        "sha256": "4798dcd53450d1b8bd450cf6e57b913e12a90a3baf6a63c051c5153c68cc3c1e",
+        "format": "original ditto AppleDouble metadata"
+      },
+      {
+        "path": "__MACOSX/Products/._Debug-iphonesimulator",
+        "bytes": 172,
+        "sha256": "4798dcd53450d1b8bd450cf6e57b913e12a90a3baf6a63c051c5153c68cc3c1e",
+        "format": "original ditto AppleDouble metadata"
+      }
+    ]
+  },
+  "receiptVerification": {
+    "evidenceFiles": 98,
+    "deliveryFiles": 122,
+    "donorPins": 15,
+    "physicalClosure": "eb974c6a676c45f3790082cf52229ef94d466c04e80c69900409d4b29d97e2ab",
+    "native": "NOT_RUN",
+    "build": "PASS_BFT_SIGNATURES_RESOURCES"
+  },
+  "previousRootInspectionFailure": {
+    "scriptJob": "script_job_4db47aa8402044cabbddccf37b816265",
+    "line": 37,
+    "reason": "Root inspection counted two original ditto AppleDouble metadata sidecars as Products. All source assertions completed before this count failed.",
+    "resolution": "Read both original metadata records and verify all319 Products separately, matching unchanged original reuse controller. No source, artifact or test gate changed."
+  }
+}
