@@ -1,0 +1,117 @@
+{
+  "at": "2026-12-13T21:52:36.155602+00:00",
+  "sourcePR": 15,
+  "sourceCommit": "abddfe0dd2c734a9b769dda48efe0137ec776f78",
+  "steps": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "47579282c6ce721beec0fd6fd6a62b7c119dd441\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "47579282c6ce721beec0fd6fd6a62b7c119dd441:Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift"
+      ],
+      "exit": 0,
+      "stdout": "viousRunEnded: true)\n            if control.destination == service.destinationIdentifier {\n                await presentation.update(recovered)\n                if let progress = presentation.progress { try await resumeUsingAvailableRoute(progress) }\n            }\n        }\n    }\n    private func cancelBatch(_ control: BatchControl, confirmedEnded: Bool = false) {\n        perform {\n            guard control.destination == service.destinationIdentifier else { throw NotesSyncBatchError.unknownSession }\n            if confirmedEnded {\n                _ = try await service.confirmBatchCancellation(sessionID: control.progress.sessionID,\n                    leaseEpoch: control.progress.leaseEpoch, confirmedPreviousRunEnded: true)\n            } else {\n                _ = try await service.requestBatchCancellation(sessionID: control.progress.sessionID,\n                    leaseEpoch: control.progress.leaseEpoch)\n            }\n        }\n    }\n    private func restartCancelledBatch(_ control: BatchControl) {\n        perform {\n            guard control.destination == service.destinationIdentifier else { throw NotesSyncBatchError.unknownSession }\n            let progress = try await service.restartCancelledBatch(sessionID: control.progress.sessionID,\n                leaseEpoch: control.progress.leaseEpoch, confirmedRestart: true)\n            if progress.canResume, control.destination == service.destinationIdentifier {\n                await presentation.update(progress)\n                if let snapshot = presentation.progress { try await resumeUsingAvailableRoute(snapshot) }\n            }\n        }\n    }\n    private func refreshPending() async throws {\n        let captured = selection\n        let revision = service.outboxRevision\n        pending = []\n        undoableIDs = []; outgoingClaim = nil; outboxDestination = nil\n        guard service.hasDestination else { return }\n        let snapshot = try await service.pendingChangeSnapshot()\n        guard !Task.isCancelled, captured == selection, revision == service.outboxRevision else { return }\n        pending = snapshot.changes\n        undoableIDs = snapshot.undoableIDs\n        outgoingClaim = snapshot.claim\n        outboxDestination = captured.destination\n    }\n    private func perform(_ action: @escaping @MainActor () async throws -> Void) {\n        queues = true\n        Task {\n            defer { queues = false }\n            do { try await action() } catch { message = text(error.localizedDescription) }\n        }\n    }\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "abddfe0dd2c734a9b769dda48efe0137ec776f78^:Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift"
+      ],
+      "exit": 0,
+      "stdout": "viousRunEnded: true)\n            if control.destination == service.destinationIdentifier {\n                await presentation.update(recovered)\n                if let progress = presentation.progress { try await resumeUsingAvailableRoute(progress) }\n            }\n        }\n    }\n    private func cancelBatch(_ control: BatchControl, confirmedEnded: Bool = false) {\n        perform {\n            guard control.destination == service.destinationIdentifier else { throw NotesSyncBatchError.unknownSession }\n            if confirmedEnded {\n                _ = try await service.confirmBatchCancellation(sessionID: control.progress.sessionID,\n                    leaseEpoch: control.progress.leaseEpoch, confirmedPreviousRunEnded: true)\n            } else {\n                _ = try await service.requestBatchCancellation(sessionID: control.progress.sessionID,\n                    leaseEpoch: control.progress.leaseEpoch)\n            }\n        }\n    }\n    private func restartCancelledBatch(_ control: BatchControl) {\n        perform {\n            guard control.destination == service.destinationIdentifier else { throw NotesSyncBatchError.unknownSession }\n            let progress = try await service.restartCancelledBatch(sessionID: control.progress.sessionID,\n                leaseEpoch: control.progress.leaseEpoch, confirmedRestart: true)\n            if progress.canResume, control.destination == service.destinationIdentifier {\n                await presentation.update(progress)\n                if let snapshot = presentation.progress { try await resumeUsingAvailableRoute(snapshot) }\n            }\n        }\n    }\n    private func refreshPending() async throws {\n        let captured = selection\n        let revision = service.outboxRevision\n        pending = []\n        undoableIDs = []; outgoingClaim = nil; outboxDestination = nil\n        guard service.hasDestination else { return }\n        let snapshot = try await service.pendingChangeSnapshot()\n        guard !Task.isCancelled, captured == selection, revision == service.outboxRevision else { return }\n        pending = snapshot.changes\n        undoableIDs = snapshot.undoableIDs\n        outgoingClaim = snapshot.claim\n        outboxDestination = captured.destination\n    }\n    private func perform(_ action: @escaping @MainActor () async throws -> Void) {\n        queues = true\n        Task {\n            defer { queues = false }\n            do { try await action() } catch { message = text(error.localizedDescription) }\n        }\n    }\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff-tree",
+        "--no-commit-id",
+        "--name-only",
+        "-r",
+        "abddfe0dd2c734a9b769dda48efe0137ec776f78"
+      ],
+      "exit": 0,
+      "stdout": "Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "abddfe0dd2c734a9b769dda48efe0137ec776f78:Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift"
+      ],
+      "exit": 0,
+      "stdout": "viousRunEnded: true)\n            if control.destination == service.destinationIdentifier {\n                await presentation.update(recovered)\n                if let progress = presentation.progress { try await resumeUsingAvailableRoute(progress) }\n            }\n        }\n    }\n    private func cancelBatch(_ control: BatchControl, confirmedEnded: Bool = false) {\n        perform {\n            guard control.destination == service.destinationIdentifier else { throw NotesSyncBatchError.unknownSession }\n            if confirmedEnded {\n                _ = try await service.confirmBatchCancellation(sessionID: control.progress.sessionID,\n                    leaseEpoch: control.progress.leaseEpoch, confirmedPreviousRunEnded: true)\n            } else {\n                _ = try await service.requestBatchCancellation(sessionID: control.progress.sessionID,\n                    leaseEpoch: control.progress.leaseEpoch)\n            }\n        }\n    }\n    private func restartCancelledBatch(_ control: BatchControl) {\n        perform {\n            guard control.destination == service.destinationIdentifier else { throw NotesSyncBatchError.unknownSession }\n            let progress = try await service.restartCancelledBatch(sessionID: control.progress.sessionID,\n                leaseEpoch: control.progress.leaseEpoch, confirmedRestart: true)\n            if progress.canResume, control.destination == service.destinationIdentifier {\n                await presentation.update(progress)\n                if let snapshot = presentation.progress { try await resumeUsingAvailableRoute(snapshot) }\n            }\n        }\n    }\n    private func refreshPending() async throws {\n        let captured = selection\n        let revision = service.outboxRevision\n        pending = []\n        undoableIDs = []; outgoingClaim = nil; outboxDestination = nil\n        guard service.hasDestination else { return }\n        let snapshot = try await service.pendingChangeSnapshot()\n        guard !Task.isCancelled, captured == selection, revision == service.outboxRevision else { return }\n        pending = snapshot.changes\n        undoableIDs = snapshot.undoableIDs\n        outgoingClaim = snapshot.claim\n        outboxDestination = captured.destination\n    }\n    private func perform(_ action: @escaping @MainActor () async throws -> Void) {\n        queues = true\n        Task {\n            defer { queues = false }\n            do { try await action() } catch { message = text(error.localizedDescription) }\n        }\n    }\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "cherry-pick",
+        "-x",
+        "abddfe0dd2c734a9b769dda48efe0137ec776f78"
+      ],
+      "exit": 0,
+      "stdout": "[feat/notebook-pro01-gilad-v3-20261213 e8a53304] Add a Debug-only Mac QA import destination picker\n Date: Sat Dec 12 19:23:55 2026 +0200\n 1 file changed, 20 insertions(+)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "e8a53304da67861be29a3f6da6aedf240bd10517\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "show",
+        "HEAD:Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift"
+      ],
+      "exit": 0,
+      "stdout": "viousRunEnded: true)\n            if control.destination == service.destinationIdentifier {\n                await presentation.update(recovered)\n                if let progress = presentation.progress { try await resumeUsingAvailableRoute(progress) }\n            }\n        }\n    }\n    private func cancelBatch(_ control: BatchControl, confirmedEnded: Bool = false) {\n        perform {\n            guard control.destination == service.destinationIdentifier else { throw NotesSyncBatchError.unknownSession }\n            if confirmedEnded {\n                _ = try await service.confirmBatchCancellation(sessionID: control.progress.sessionID,\n                    leaseEpoch: control.progress.leaseEpoch, confirmedPreviousRunEnded: true)\n            } else {\n                _ = try await service.requestBatchCancellation(sessionID: control.progress.sessionID,\n                    leaseEpoch: control.progress.leaseEpoch)\n            }\n        }\n    }\n    private func restartCancelledBatch(_ control: BatchControl) {\n        perform {\n            guard control.destination == service.destinationIdentifier else { throw NotesSyncBatchError.unknownSession }\n            let progress = try await service.restartCancelledBatch(sessionID: control.progress.sessionID,\n                leaseEpoch: control.progress.leaseEpoch, confirmedRestart: true)\n            if progress.canResume, control.destination == service.destinationIdentifier {\n                await presentation.update(progress)\n                if let snapshot = presentation.progress { try await resumeUsingAvailableRoute(snapshot) }\n            }\n        }\n    }\n    private func refreshPending() async throws {\n        let captured = selection\n        let revision = service.outboxRevision\n        pending = []\n        undoableIDs = []; outgoingClaim = nil; outboxDestination = nil\n        guard service.hasDestination else { return }\n        let snapshot = try await service.pendingChangeSnapshot()\n        guard !Task.isCancelled, captured == selection, revision == service.outboxRevision else { return }\n        pending = snapshot.changes\n        undoableIDs = snapshot.undoableIDs\n        outgoingClaim = snapshot.claim\n        outboxDestination = captured.destination\n    }\n    private func perform(_ action: @escaping @MainActor () async throws -> Void) {\n        queues = true\n        Task {\n            defer { queues = false }\n            do { try await action() } catch { message = text(error.localizedDescription) }\n        }\n    }\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "currentEqualsOriginalParent": true,
+  "sourceBeforeSHA256": "3724e1d0897062713f21e7bde42af53e630bb2cda169d59e1b7e694e3f31c10c",
+  "sourceAfterSHA256": "87220b395c9f275b824f4760052fc96a0b755be2c81a96a0d15e410d5bed630a",
+  "integrationCommit": "e8a53304da67861be29a3f6da6aedf240bd10517",
+  "status": "ORIGINAL_PR15_INTEGRATED_SOURCE_ONLY",
+  "scope": "Exactly original20lines; DEBUG&&macOS only; original service/busy checks unchanged. Apple/runtime acceptance pending; no product merge/release."
+}

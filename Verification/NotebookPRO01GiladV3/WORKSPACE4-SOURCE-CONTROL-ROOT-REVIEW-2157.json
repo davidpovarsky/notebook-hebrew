@@ -1,0 +1,39 @@
+{
+  "at": "2026-12-13T21:54:57.388339+00:00",
+  "status": "SOURCE_AND_CONTROL_REVIEWED_NATIVE_NOT_RUN",
+  "reviewer": "Gilad",
+  "sourceSHA": "da7e7ef2c1d76240a8fb0082cead699d3595707b",
+  "controlSHA": "b08cc8eb010634802a7b03f4bd07540e028ca83f",
+  "sourceFiles": 450,
+  "sourceBytes": 9077172,
+  "manifestSHA256": "b20039c140ee4ae943e011e63d04d54935ae4ee1d9d324c3e26cbe3087a73084",
+  "expectedSHA256": "547b74e4bf68f6b087073adc199b2171715b00f66423d09374f2e0879f41f4d6",
+  "fixtureSHA256": "4eacbde538beb099556b97819cab65a3573374f420ab5700389897f2bde0b4e9",
+  "allGitBytesModesAndPhysicalWorktreeMatched": true,
+  "originalHostMethodsReconstructed": [
+    17,
+    15
+  ],
+  "currentHostMethodsFrozen": 21,
+  "exactSelected": [
+    "EditorSDKUIKitHostIdentityTests/testUIKitWorkspaceBackRestoresOnlyItsCurrentDocument",
+    "EditorSDKUIKitHostIdentityTests/testUIKitWorkspaceDeferredBackCannotRestoreAnotherDocument",
+    "EditorSDKUIKitHostIdentityTests/testUIKitWorkspaceDeferredBackCannotRestoreAnotherLoadOfTheSameDocument",
+    "EditorSDKUIKitHostIdentityTests/testUIKitWorkspaceClosingBeforeDeferredBackRetiresRestorationWithoutAnotherLoad"
+  ],
+  "unchangedDrivers": {
+    "build_only.py": "0807b89c81520a978c7d7a289a93c47bfb9aa89ba3ee843047735a68ef5c61ea",
+    "original_uikit.py": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "startup_diagnostic.py": "d69412c0b8cd723bc5aaad95e92721cad90330b4d07c218b389d01343be34c4e"
+  },
+  "originalFourPinsUnchanged": true,
+  "productSHA256": "e96874ea731ded24b4595b6ccc938a4a3553ebd3563cbbf7c9a2ddfa846d0c4f",
+  "productReview": "Only original UIKit delayed Workspace branch adds weak document identity, original closed state and loadCount guard. Original NoteDocument/open/close/back source read. AppKit/in-window unchanged.",
+  "fixtureReview": "Original real Workspace.open/back/load/close and actual UIKit host/window; explicit pre-barrier state; real main queue. Missing meta and Place/scrollTop oracle fixed in da7e before controller/trigger; original 0.5 tolerance unchanged.",
+  "controlReview": "Full diff versus1938 reviewed; source/namespace/count plus21-to17 preservation only. Resource/custody/GUI/deadline/runtime checks remain original.",
+  "allowedNext": "One exact trigger after no prior ref/run; native acceptance remains pending.",
+  "limitations": [
+    "No shared Mac entry",
+    "No full app/Sidebar/physical device acceptance"
+  ]
+}
