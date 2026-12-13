@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "sourceSHA": "b533771df231b81d624708a005833854b558101c",
+  "outcome": "FAILED",
+  "status": "FAILED",
+  "testCountPassed": 0,
+  "missingOrFailed": [],
+  "unexpectedCases": [],
+  "executedCases": 0,
+  "startedAt": "2026-12-13T21:49:53.278034+00:00",
+  "plan": {
+    "workspace": "/Users/runner/work/_temp/notebook-editor-uikit-scroll-restoration3-b533771df231-49167631516-1/source",
+    "derived": "/Users/runner/work/_temp/notebook-editor-uikit-scroll-restoration3-b533771df231-49167631516-1/derived",
+    "sources": "/Users/runner/work/_temp/notebook-editor-uikit-scroll-restoration3-b533771df231-49167631516-1/sources",
+    "packages": "/Users/runner/work/_temp/notebook-editor-uikit-scroll-restoration3-b533771df231-49167631516-1/packages",
+    "owner": "sb533771df231-49167631516-1",
+    "identity": "isolated GitHub run paths; not an original managed Mac lease"
+  },
+  "error": "TimeoutExpired(['/usr/bin/xcodebuild', 'test-without-building', '-xctestrun', '/Users/runner/work/_temp/notebook-editor-uikit-scroll-restoration3-b533771df231-49167631516-1/derived/Build/Products/NotebookEditorSDKNativeHost_iphonesimulator27.0-arm64.xctestrun', '-destination', 'platform=iOS Simulator,id=DDCC9A4E-C26A-4F2A-8A0C-407FA9498F84', '-destination-timeout', '60', '-parallel-testing-enabled', 'NO', '-maximum-concurrent-test-simulator-destinations', '1', '-resultBundlePath', '/Users/runner/work/_temp/notebook-editor-uikit-scroll-restoration3-b533771df231-49167631516-1/uikit-test/Tests.xcresult', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitNewLoadRetiresPendingScrollRestoration', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitNewerScrollRestorationSurvivesEarlierTimeout', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping'], 359.48567954200007)",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-scroll-restoration3/test_only.py\", line 35, in main\n    result.update(m.execute_test(plan, bft, root / \"uikit-build\", expected, env))\n                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-scroll-restoration3/ci_binding.py\", line 53, in <lambda>\n    m.execute_test = lambda plan, bft, folder, expected, env: execute_test(m, plan, bft, folder, expected, env)\n                                                              ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-scroll-restoration3/unit_acceptance.py\", line 145, in execute_test\n    code, closure = m.run_owned(command, m.ROOT / \"source\", env, 360, phase=\"test\")\n                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-scroll-restoration3/original_uikit.py\", line 253, in run_owned\n    raise failure\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-scroll-restoration3/original_uikit.py\", line 201, in run_owned\n    child.wait(timeout=max(0.001, timeout - (time.monotonic() - started)))\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py\", line 1445, in wait\n    return self._wait(timeout=timeout)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py\", line 2310, in _wait\n    if self._wait_pidfd(timeout) or self._wait_kqueue(timeout):\n                                    ~~~~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py\", line 2286, in _wait_kqueue\n    raise TimeoutExpired(self.args, timeout)\nsubprocess.TimeoutExpired: Command '['/usr/bin/xcodebuild', 'test-without-building', '-xctestrun', '/Users/runner/work/_temp/notebook-editor-uikit-scroll-restoration3-b533771df231-49167631516-1/derived/Build/Products/NotebookEditorSDKNativeHost_iphonesimulator27.0-arm64.xctestrun', '-destination', 'platform=iOS Simulator,id=DDCC9A4E-C26A-4F2A-8A0C-407FA9498F84', '-destination-timeout', '60', '-parallel-testing-enabled', 'NO', '-maximum-concurrent-test-simulator-destinations', '1', '-resultBundlePath', '/Users/runner/work/_temp/notebook-editor-uikit-scroll-restoration3-b533771df231-49167631516-1/uikit-test/Tests.xcresult', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitNewLoadRetiresPendingScrollRestoration', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitNewerScrollRestorationSurvivesEarlierTimeout', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping']' timed out after 359.48567954200007 seconds\n",
+  "nativeObservation": {
+    "status": "NOT_RUN",
+    "executedCases": 0,
+    "simulator": "DDCC9A4E-C26A-4F2A-8A0C-407FA9498F84",
+    "testLogSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shutdownExitCode": 0,
+    "shutdownPhaseClosure": {
+      "at": "2026-12-13T21:57:36.058863+00:00",
+      "phase": "shutdown",
+      "identity": {
+        "pid": 16693,
+        "ppid": 15509,
+        "pgid": 16693,
+        "birth": [
+          1797199043,
+          639821
+        ]
+      },
+      "pid": 16693,
+      "returncode": 0,
+      "timedOut": false,
+      "childReaped": true,
+      "cleanupActions": [],
+      "seconds": 12.430966125000054,
+      "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+      "ownedGroupStillExists": false,
+      "leaderIdentityAfter": null,
+      "ownedGroupClosed": true,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "endedAt": "2026-12-13T21:58:09.137912+00:00"
+}
