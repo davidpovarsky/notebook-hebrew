@@ -1,0 +1,20 @@
+--- a/DISPATCH.template.py
++++ b/DISPATCH.template.py
+@@ -2,12 +2,12 @@
+ sys.dont_write_bytecode=True
+ import os,json,time,hashlib,stat
+ from pathlib import Path
+-ROOT=Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-05')
++ROOT=Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-04')
+ AD=json.loads(__RUNTIME_ADMISSION_JSON__)
+-assert AD['admitted'] is True and AD['authority']=='ROOT-GCP-NOTESRICHIMPORT-INTEGRATED11-05'
+-assert AD['sourceCommit']=='e289b8a83c7f02bd208ae63bbf2ab3eab20eb883'
+-assert AD['controllerSHA256']=='2194ef41664d06bde1d05473d2a43a6b31a42cf5a8f2f525d56806385dccc8ff'
+-assert AD['planSHA256']=='d66fd1d9c482a909b818046e74149e310a1cd151226d373f89f629d0332c0183' and AD['preflightSHA256']=='e939b1012795d66dba6067642012f364b0d41345d3f32850f178888f23426179'
++assert AD['admitted'] is True and AD['authority']=='ROOT-GCP-NOTESRICHIMPORT-TESTS43-04'
++assert AD['sourceCommit']=='43d15a35ad0ccd773c73b8f75cd3dba18da3c852'
++assert AD['controllerSHA256']=='dc4e6ac2d9659b352ef416603aba84883fa324fde7eaff16c8d9a494b39769ae'
++assert AD['planSHA256']=='8e198feb114c27cc9713b0ac3380a5e9cac29f66a78dd1416088af8ca687f189' and AD['preflightSHA256']=='e939b1012795d66dba6067642012f364b0d41345d3f32850f178888f23426179'
+ assert isinstance(AD['rootBroadcastReceipt'],str) and AD['rootBroadcastReceipt']
+ assert time.time()>=AD['admittedEpoch'] and time.time()<AD['activeEpoch']
+ assert abs(AD['deadlineEpoch']-AD['admittedEpoch']-600)<0.001 and abs(AD['activeEpoch']-AD['admittedEpoch']-540)<0.001

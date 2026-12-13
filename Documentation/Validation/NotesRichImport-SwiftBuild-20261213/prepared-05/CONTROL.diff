@@ -1,0 +1,251 @@
+--- a/CONTROL.py
++++ b/CONTROL.py
+@@ -3,14 +3,15 @@
+ import os, json, time, datetime, hashlib, stat, resource, socket, subprocess, select, signal, ctypes, re, shutil, traceback, errno, grp
+ from pathlib import Path
+ 
+-ROOT = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-04')
++ROOT = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-05')
++PRIOR_ROOT = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-04')
+ WORK_ROOT = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-03')
+ WORK = Path('/mnt/development/projects/notebook-rich-import-layout-fidelity-20261213-3ffe18bd')
+ OLD = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-compile43-3ffe18bd')
+ RUNTIME = Path('/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02')
+ BIN = RUNTIME / 'expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin'
+-UNIT = 'notebook-richimport-tests43-3ffe18bd-04.service'
+-SOURCE = '43d15a35ad0ccd773c73b8f75cd3dba18da3c852'
++UNIT = 'notebook-richimport-tests43-3ffe18bd-05.service'
++SOURCE = 'e289b8a83c7f02bd208ae63bbf2ab3eab20eb883'
+ PIN = '8397a860c6955924b584c50c5265c6aac0970015'
+ CAP = 1073741824
+ LOG_CAP = 16 * 1024 * 1024
+@@ -22,7 +23,7 @@
+ ACTIVE = AD['activeEpoch']
+ PLAN = json.loads((ROOT / 'PLAN.json').read_bytes())
+ ROLE = sys.argv[1]
+-assert AD['sourceCommit'] == SOURCE and AD['authority'] == 'ROOT-GCP-NOTESRICHIMPORT-TESTS43-04'
++assert AD['sourceCommit'] == SOURCE and AD['authority'] == 'ROOT-GCP-NOTESRICHIMPORT-INTEGRATED11-05'
+ assert isinstance(AD['rootBroadcastReceipt'],str) and AD['rootBroadcastReceipt']
+ assert abs(END-AD['admittedEpoch']-600)<0.001 and abs(ACTIVE-AD['admittedEpoch']-540)<0.001
+ assert AD['ownRAMBytes']==2415919104 and AD['newBytesCap']==CAP
+@@ -82,7 +83,7 @@
+         total = 0
+         try:
+             check_time()
+-            for owned_root in (ROOT, WORK_ROOT):
++            for owned_root in (ROOT, WORK_ROOT, PRIOR_ROOT):
+                 for path, dirs, names in os.walk(owned_root, followlinks=False, onerror=walk_error):
+                     check_time()
+                     total += os.lstat(path).st_blocks * 512
+@@ -434,17 +435,80 @@
+     return rows
+ 
+ def prior_evidence_check():
+-    rows = PLAN['continuation']['priorEvidenceFiles']
+-    names = {row['path'] for row in rows}
+-    assert len(names) == len(rows) and all('/' not in name and name not in ('.','..') for name in names)
+-    actual = set()
+-    for entry in os.scandir(WORK_ROOT):
+-        s = os.lstat(entry.path)
+-        if not stat.S_ISDIR(s.st_mode):
+-            assert stat.S_ISREG(s.st_mode) and not stat.S_ISLNK(s.st_mode), 'Prior evidence contains an unexpected leaf type'
+-            actual.add(entry.name)
+-    assert actual == names, 'Prior03 evidence membership changed'
+-    return [leaf(WORK_ROOT / row['path'], row['sha256'], row['bytes']) for row in rows]
++    groups = [('03', WORK_ROOT, PLAN['continuation']['priorEvidenceFiles']), ('04', PRIOR_ROOT, PLAN['continuation']['prior04EvidenceFiles'])]
++    result = {}
++    for label, root, rows in groups:
++        names = {row['path'] for row in rows}
++        assert len(names) == len(rows) and all('/' not in name and name not in ('.','..') for name in names)
++        actual = set()
++        for entry in os.scandir(root):
++            s = os.lstat(entry.path)
++            if not stat.S_ISDIR(s.st_mode):
++                assert stat.S_ISREG(s.st_mode) and not stat.S_ISLNK(s.st_mode), 'Prior evidence contains an unexpected leaf type'
++                actual.add(entry.name)
++        assert actual == names, 'Prior' + label + ' evidence membership changed'
++        result[label] = [leaf(root / row['path'], row['sha256'], row['bytes']) for row in rows]
++    return result
++
++def stage_integrated_sources(package, result):
++    transition = PLAN['sourceTransition']
++    old_rows = {row['relative']:row for row in transition['oldSourceFiles']}
++    new_rows = {row['relative']:row for row in PLAN['sourceFiles']}
++    changed = transition['changedRelativePaths']
++    assert len(old_rows) == len(new_rows) == 35 and set(old_rows) == set(new_rows)
++    assert len(changed) == 3 and set(changed) == {name for name in old_rows if old_rows[name]['sha256'] != new_rows[name]['sha256']}
++    before = {}
++    for name, row in old_rows.items():
++        meta = leaf(package/name, row['sha256'], row['bytes'])
++        assert meta['bytes'] == row['bytes'] and meta['mode'] == (0o755 if row['mode'] == '100755' else 0o644)
++        before[name] = meta
++    pending = []
++    for index, name in enumerate(changed):
++        old_meta, old_raw = leaf(package/name, old_rows[name]['sha256'], old_rows[name]['bytes'], True)
++        assert old_meta == before[name] and old_meta['uid'] == 999 and old_meta['gid'] == 1003 and old_meta['nlink'] == 1
++        new_meta, new_raw = leaf(WORK/new_rows[name]['path'], new_rows[name]['sha256'], new_rows[name]['bytes'], True)
++        assert new_meta['bytes'] == new_rows[name]['bytes'] and new_meta['mode'] == new_rows[name]['canonicalMode']
++        backup_name = 'SOURCE43-BACKUP-' + str(index) + '.swift'
++        backup_sha = save(backup_name, old_raw)
++        assert backup_sha == old_meta['sha256']
++        temporary = 'INTEGRATED-SOURCE-' + str(index) + '.new'
++        save(temporary, new_raw)
++        fd = os.open(ROOT/temporary, os.O_RDONLY | os.O_NOFOLLOW)
++        try:
++            os.fchmod(fd, 0o644)
++            os.fsync(fd)
++        finally:
++            os.close(fd)
++        pending.append({'relative':name, 'before':old_meta, 'expectedSHA256':new_meta['sha256'], 'expectedBytes':new_meta['bytes'], 'backup':backup_name, 'backupSHA256':backup_sha, 'temporary':temporary})
++    result['sourceTransitionBackups'] = [{'path':row['backup'], 'sha256':row['backupSHA256'], 'bytes':row['before']['bytes']} for row in pending]
++    record('SOURCE-UPDATE-INTENT.json', {'fromCommit':transition['oldSourceCommit'], 'toCommit':SOURCE, 'files':pending, 'other32InputsUnchanged':True, 'automaticRetryOrRollback':False})
++    root_fd = os.open(ROOT, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++    try:
++        for index, row in enumerate(pending):
++            parts = Path(row['relative']).parts
++            assert parts and all(p not in ('..','.') for p in parts) and not Path(row['relative']).is_absolute()
++            parent_fd = os.open(package, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
++            try:
++                for part in parts[:-1]:
++                    fd = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent_fd)
++                    os.close(parent_fd); parent_fd = fd
++                    assert os.fstat(parent_fd).st_uid == 999
++                assert os.fstat(parent_fd).st_dev == os.fstat(root_fd).st_dev
++                assert leaf(package/row['relative']) == row['before'], 'Staged source changed before exact replacement'
++                result['stagedSourceUpdateStarted'] = True
++                os.replace(row['temporary'], parts[-1], src_dir_fd=root_fd, dst_dir_fd=parent_fd)
++                result['stagedSourceFilesUpdated'] += 1
++                os.fsync(parent_fd); os.fsync(root_fd)
++                after = leaf(package/row['relative'], row['expectedSHA256'], row['expectedBytes'])
++                assert after['bytes'] == row['expectedBytes'] and after['mode'] == 0o644 and after['uid'] == 999 and after['gid'] == 1003 and after['nlink'] == 1
++                record('SOURCE-UPDATE-' + str(index) + '.json', {'relative':row['relative'], 'before':row['before'], 'after':after, 'backup':row['backup'], 'at':NOW()})
++            finally:
++                os.close(parent_fd)
++    finally:
++        os.close(root_fd)
++    source_check(package, True); source_check(package)
++    result['stagedSourceTransitionComplete'] = True
++    record('SOURCE-UPDATE-COMPLETE.json', {'sourceCommit':SOURCE, 'filesUpdated':3, 'other32InputsUnchanged':True, 'oldInputsRetained':result['sourceTransitionBackups']})
+ 
+ def worker():
+     subreaper()
+@@ -462,7 +526,7 @@
+         time.sleep(.05)
+     admitted = json.loads((ROOT / 'UNIT-ADMITTED.json').read_bytes())
+     assert admitted['cgroup'] == cg and admitted['workerPID'] == os.getpid() and admitted['controllerSHA256'] == AD['controllerSHA256']
+-    result = {'schema':'NotebookRichImportSixOriginalTests.v1','outcome':'FAILED','tests':'NOT_RUN','testsDispatched':False,'sourceCommit':SOURCE,'testProduct':'NotesRichImportTests','sourceEdited':False,'MacCalls':0,'dependencyAcquisitionAllowed':False,'startedAt':NOW(),'cgroup':cg}
++    result = {'schema':'NotebookRichImportIntegratedElevenTests.v1','outcome':'FAILED','tests':'NOT_RUN','testsDispatched':False,'sourceCommit':SOURCE,'testProduct':'NotesRichImportTests','canonicalSourceEdited':False,'stagedSourceFilesUpdated':0,'stagedSourceUpdateStarted':False,'MacCalls':0,'dependencyAcquisitionAllowed':False,'startedAt':NOW(),'cgroup':cg}
+     package = WORK_ROOT / 'source/NotesSyncKit'
+     env = os.environ.copy()
+     env.update({'TMPDIR':str(ROOT/'tmp'),'XDG_CACHE_HOME':str(WORK_ROOT/'spm-cache'),'CLANG_MODULE_CACHE_PATH':str(WORK_ROOT/'module-cache'),'SWIFTPM_MODULECACHE_OVERRIDE':str(WORK_ROOT/'module-cache'),'GIT_OPTIONAL_LOCKS':'0','GIT_ALLOW_PROTOCOL':'file','PYTHONDONTWRITEBYTECODE':'1','SWIFT_EXEC':str(BIN/'swiftc')})
+@@ -491,13 +555,13 @@
+         runtime_before = runtime_check()
+         record('RUNTIME-BEFORE.json', runtime_before)
+         result['swiftExecIdentity'] = runtime_before['swiftc']
+-        for path in [WORK_ROOT, WORK_ROOT/'source', package, WORK_ROOT/'build', WORK_ROOT/'spm-cache', WORK_ROOT/'config', WORK_ROOT/'security', WORK_ROOT/'module-cache']:
++        for path in [WORK_ROOT, PRIOR_ROOT, WORK_ROOT/'source', package, WORK_ROOT/'build', WORK_ROOT/'spm-cache', WORK_ROOT/'config', WORK_ROOT/'security', WORK_ROOT/'module-cache']:
+             st = os.lstat(path)
+             assert stat.S_ISDIR(st.st_mode) and st.st_uid == 999 and not stat.S_ISLNK(st.st_mode), 'Unsafe retained work directory'
+         prior_evidence = prior_evidence_check()
+-        record('PRIOR03-EVIDENCE-BEFORE.json', prior_evidence)
++        record('PRIOR-EVIDENCE-BEFORE.json', prior_evidence)
+         reuse = PLAN['continuation']
+-        build_before = {'pif':leaf(WORK_ROOT/reuse['pif']['relative'],reuse['pif']['sha256'],reuse['pif']['bytes']),'testLibrary':leaf(WORK_ROOT/reuse['testLibrary']['relative'],reuse['testLibrary']['sha256'],reuse['testLibrary']['bytes'])}
++        build_before = {'pif':leaf(WORK_ROOT/reuse['pif']['relative'],reuse['pif']['sha256'],reuse['pif']['bytes']),'testLibrary':leaf(WORK_ROOT/reuse['testLibrary']['relative'],reuse['testLibrary']['sha256'],reuse['testLibrary']['bytes']),'runner':leaf(WORK_ROOT/reuse['runner']['relative'],reuse['runner']['sha256'],reuse['runner']['bytes'])}
+         record('RETAINED-BUILD-BEFORE.json', build_before)
+         result['retainedWorkRoot'] = str(WORK_ROOT)
+         result['combinedAllocationIncludesFullRetainedWork'] = True
+@@ -506,7 +570,7 @@
+         a,_=run('worker-002-source-clean',git_args(WORK)+['status','--porcelain=v1','--untracked-files=all'],5,env,monitor=monitor)
+         assert a==b''
+         source_check(package,True)
+-        source_check(package)
++        stage_integrated_sources(package, result)
+         olddep=OLD/'build/checkouts/SwiftSoup'
+         a,_=run('worker-003-retained-dependency-head',git_args(olddep)+['rev-parse','HEAD'],5,env,monitor=monitor)
+         assert a.decode().strip()==PIN
+@@ -538,7 +602,7 @@
+         for selector in PLAN['selectors']:
+             args+=['--filter','^'+re.escape(selector)+'$']
+         result['testsDispatched']=True
+-        out,err=run('worker-008-six-original-tests',args,max(1,left()-20),env,monitor=monitor)
++        out,err=run('worker-008-eleven-integrated-tests',args,max(1,left()-20),env,monitor=monitor)
+         text=out.decode('utf-8')+'\n'+err.decode('utf-8')
+         observed=[]
+         for label,event in re.findall(r"Test Case '([^']+)' (started|passed|failed|skipped)",text):
+@@ -550,27 +614,35 @@
+             events=[r['event']for r in observed if r['label']in labels]
+             assert events.count('started')==1 and events.count('passed')==1 and len(events)==2, 'Original method not exactly once PASS: '+selector+':'+str(events)
+             selected.append({'selector':selector,'started':1,'passed':1,'failed':0})
+-        assert len(observed)==12 and len(selected)==6 and re.search(r'Executed 6 tests?, with 0 failures',text), 'Exact six-test execution summary missing or extra tests'
+-        record('SIX-TEST-RESULTS.json',{'selectors':selected,'rawEvents':observed,'count':6,'failures':0})
++        assert len(observed)==22 and len(selected)==11 and re.search(r'Executed 11 tests?, with 0 failures',text), 'Exact eleven-test execution summary missing or extra tests'
++        record('ELEVEN-TEST-RESULTS.json',{'selectors':selected,'rawEvents':observed,'count':11,'failures':0})
+         source_check(package,True);source_check(package)
+         a,_=run('worker-009-dependency-head-after',git_args(dep)+['rev-parse','HEAD'],5,env,monitor=monitor);assert a.decode().strip()==PIN
+         a,_=run('worker-010-dependency-clean-after',git_args(dep)+['status','--porcelain=v1','--untracked-files=all'],5,env,monitor=monitor);assert a==b''
+         a,_=run('worker-011-source-clean-after',git_args(WORK)+['status','--porcelain=v1','--untracked-files=all'],5,env,monitor=monitor);assert a==b''
+         assert runtime_check()==runtime_before
+         for row in cache_rows:assert leaf(Path(row['original']['path']))==row['original']
+-        result.update(outcome='SIX_ORIGINAL_REGRESSIONS_PASS',tests='PASS',testsExecuted=6,testFailures=0,sourceUnchanged=True,dependencyRevision=PIN,dependencyClean=True,runtimeUnchanged=True,retainedCacheUnchanged=True)
++        result.update(outcome='ELEVEN_INTEGRATED_REGRESSIONS_PASS',tests='PASS',testsExecuted=11,testFailures=0,sourceUnchanged=True,dependencyRevision=PIN,dependencyClean=True,runtimeUnchanged=True,retainedCacheUnchanged=True)
+     except BaseException as e:
+         result.update(error=type(e).__name__+': '+str(e)[:6000],traceback=traceback.format_exc(limit=8)[-8000:])
+     finally:
+         if prior_evidence is not None:
+             try:
+                 prior_after=prior_evidence_check()
+-                record('PRIOR03-EVIDENCE-AFTER.json',prior_after)
+-                assert prior_after==prior_evidence, 'Prior03 evidence identity or bytes changed'
+-                result['prior03EvidenceUnchanged']=True
++                record('PRIOR-EVIDENCE-AFTER.json',prior_after)
++                assert prior_after==prior_evidence, 'Prior03/04 evidence identity or bytes changed'
++                result['priorEvidenceUnchanged']=True
+             except BaseException as preservation_error:
+-                result.update(outcome='FAILED',prior03EvidenceUnchanged=False,prior03EvidencePreservationError=type(preservation_error).__name__+': '+str(preservation_error)[:2000])
+-                if not result.get('error'):result['error']=result['prior03EvidencePreservationError']
++                result.update(outcome='FAILED',priorEvidenceUnchanged=False,priorEvidencePreservationError=type(preservation_error).__name__+': '+str(preservation_error)[:2000])
++                if not result.get('error'):result['error']=result['priorEvidencePreservationError']
++        if result.get('sourceTransitionBackups'):
++            try:
++                for backup in result['sourceTransitionBackups']:
++                    leaf(ROOT/backup['path'],backup['sha256'],backup['bytes'])
++                result['oldStagedSourceBackupsPreserved']=True
++            except BaseException as backup_error:
++                result.update(outcome='FAILED',oldStagedSourceBackupsPreserved=False,sourceBackupError=type(backup_error).__name__+': '+str(backup_error)[:2000])
++                if not result.get('error'):result['error']=result['sourceBackupError']
+         history.close()
+         reaping=reap_all(min(END-15,time.time()+8))
+         final_cgroup=cg_values(cg)
+@@ -581,7 +653,7 @@
+         result['workerClosureReady']=reaping['ECHILD']
+         record('RESULT.worker.json',result)
+         emit({'event':'WORKER_TERMINAL','outcome':result['outcome'],'error':result.get('error'),'at':NOW(),'reaping':reaping['ECHILD']})
+-    return 0 if result['outcome']=='SIX_ORIGINAL_REGRESSIONS_PASS' and result['workerClosureReady'] else 1
++    return 0 if result['outcome']=='ELEVEN_INTEGRATED_REGRESSIONS_PASS' and result['workerClosureReady'] else 1
+ 
+ def parse_show(data):
+     return dict(x.split('=',1) for x in data.decode().splitlines() if '=' in x)
+@@ -631,7 +703,7 @@
+     inherited={k:list(resource.getrlimit(getattr(resource,k)))for k in ['RLIMIT_NPROC','RLIMIT_NOFILE','RLIMIT_AS','RLIMIT_STACK']}
+     assert inherited==PLAN['parentLimits'], 'Parent administrative limits changed'
+     subreaper()
+-    result={'schema':'NotebookRichImportSixTestController.v1','outcome':'FAILED','tests':'NOT_RUN','sourceCommit':SOURCE,'unit':UNIT,'serviceDispatched':False,'startedAt':NOW(),'workerResult':None}
++    result={'schema':'NotebookRichImportIntegratedElevenTestController.v1','outcome':'FAILED','tests':'NOT_RUN','sourceCommit':SOURCE,'unit':UNIT,'serviceDispatched':False,'startedAt':NOW(),'workerResult':None}
+     cg=None;cg_inode=None;unit_id=None;created=False;worker_result=None;terminal=None;full=False;physical=None
+     emit({'event':'ENTRY','process':proc(os.getpid()),'at':NOW(),'deadline':END,'active':ACTIVE,'forecast':AD})
+     try:
+@@ -757,10 +829,10 @@
+     except BaseException as e:
+         result['physicalError']=type(e).__name__+': '+str(e)[:4000]
+     result.update(endedAt=NOW(),commands=COMMANDS,knownProcessIdentities=list(KNOWN.values()),physicalFull=full,allocatedBytes=footprint())
+-    passed=full and worker_result is not None and worker_result['outcome']=='SIX_ORIGINAL_REGRESSIONS_PASS' and result.get('serviceExitCode')==0
+-    if passed:result['outcome']='SIX_ORIGINAL_REGRESSIONS_PASS'
++    passed=full and worker_result is not None and worker_result['outcome']=='ELEVEN_INTEGRATED_REGRESSIONS_PASS' and result.get('serviceExitCode')==0
++    if passed:result['outcome']='ELEVEN_INTEGRATED_REGRESSIONS_PASS'
+     result_sha=record('RESULT.json',result)
+-    closure={'schema':'NotebookRichImportSixTestClosure.v1','outcome':'FULL_SERVICE_AND_CONTROLLER_CHILD_RETURN'if full else'HANDOFF_REQUIRED','physical':physical,'unit':UNIT,'resultSHA256':result_sha,'providerNaturalTerminalRequired':True,'controllerPID':os.getpid(),'retainedBytesNotFreed':True,'allocatedBytes':footprint(),'at':NOW()}
++    closure={'schema':'NotebookRichImportIntegratedElevenTestClosure.v1','outcome':'FULL_SERVICE_AND_CONTROLLER_CHILD_RETURN'if full else'HANDOFF_REQUIRED','physical':physical,'unit':UNIT,'resultSHA256':result_sha,'providerNaturalTerminalRequired':True,'controllerPID':os.getpid(),'retainedBytesNotFreed':True,'allocatedBytes':footprint(),'at':NOW()}
+     closure_sha=record('PHYSICAL-CLOSURE.json',closure)
+     emit({'event':'TERMINAL','outcome':result['outcome'],'tests':result['tests'],'resultSHA256':result_sha,'closureSHA256':closure_sha,'closure':closure['outcome'],'allocatedBytes':footprint(),'error':result.get('error') or (worker_result or {}).get('error'),'at':NOW()})
+     return 0 if passed else 1

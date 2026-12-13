@@ -1,0 +1,126 @@
+{
+  "baseline": "f9cd1a7704e8b92d7bb6f35baab0aed8b97ac7bc",
+  "changes": [
+    {
+      "old": "ROOT = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-04')",
+      "new": "ROOT = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-05')\nPRIOR_ROOT = Path('/mnt/development/projects/evidence/notebook-rich-import-linux-tests43-3ffe18bd-04')",
+      "count": 1
+    },
+    {
+      "old": "UNIT = 'notebook-richimport-tests43-3ffe18bd-04.service'",
+      "new": "UNIT = 'notebook-richimport-tests43-3ffe18bd-05.service'",
+      "count": 1
+    },
+    {
+      "old": "SOURCE = '43d15a35ad0ccd773c73b8f75cd3dba18da3c852'",
+      "new": "SOURCE = 'e289b8a83c7f02bd208ae63bbf2ab3eab20eb883'",
+      "count": 1
+    },
+    {
+      "old": "ROOT-GCP-NOTESRICHIMPORT-TESTS43-04",
+      "new": "ROOT-GCP-NOTESRICHIMPORT-INTEGRATED11-05",
+      "count": 1
+    },
+    {
+      "old": "for owned_root in (ROOT, WORK_ROOT):",
+      "new": "for owned_root in (ROOT, WORK_ROOT, PRIOR_ROOT):",
+      "count": 1
+    },
+    {
+      "old": "def prior_evidence_check():\n    rows = PLAN['continuation']['priorEvidenceFiles']\n    names = {row['path'] for row in rows}\n    assert len(names) == len(rows) and all('/' not in name and name not in ('.','..') for name in names)\n    actual = set()\n    for entry in os.scandir(WORK_ROOT):\n        s = os.lstat(entry.path)\n        if not stat.S_ISDIR(s.st_mode):\n            assert stat.S_ISREG(s.st_mode) and not stat.S_ISLNK(s.st_mode), 'Prior evidence contains an unexpected leaf type'\n            actual.add(entry.name)\n    assert actual == names, 'Prior03 evidence membership changed'\n    return [leaf(WORK_ROOT / row['path'], row['sha256'], row['bytes']) for row in rows]\n\n",
+      "new": "def prior_evidence_check():\n    groups = [('03', WORK_ROOT, PLAN['continuation']['priorEvidenceFiles']), ('04', PRIOR_ROOT, PLAN['continuation']['prior04EvidenceFiles'])]\n    result = {}\n    for label, root, rows in groups:\n        names = {row['path'] for row in rows}\n        assert len(names) == len(rows) and all('/' not in name and name not in ('.','..') for name in names)\n        actual = set()\n        for entry in os.scandir(root):\n            s = os.lstat(entry.path)\n            if not stat.S_ISDIR(s.st_mode):\n                assert stat.S_ISREG(s.st_mode) and not stat.S_ISLNK(s.st_mode), 'Prior evidence contains an unexpected leaf type'\n                actual.add(entry.name)\n        assert actual == names, 'Prior' + label + ' evidence membership changed'\n        result[label] = [leaf(root / row['path'], row['sha256'], row['bytes']) for row in rows]\n    return result\n\ndef stage_integrated_sources(package, result):\n    transition = PLAN['sourceTransition']\n    old_rows = {row['relative']:row for row in transition['oldSourceFiles']}\n    new_rows = {row['relative']:row for row in PLAN['sourceFiles']}\n    changed = transition['changedRelativePaths']\n    assert len(old_rows) == len(new_rows) == 35 and set(old_rows) == set(new_rows)\n    assert len(changed) == 3 and set(changed) == {name for name in old_rows if old_rows[name]['sha256'] != new_rows[name]['sha256']}\n    before = {}\n    for name, row in old_rows.items():\n        meta = leaf(package/name, row['sha256'], row['bytes'])\n        assert meta['bytes'] == row['bytes'] and meta['mode'] == (0o755 if row['mode'] == '100755' else 0o644)\n        before[name] = meta\n    pending = []\n    for index, name in enumerate(changed):\n        old_meta, old_raw = leaf(package/name, old_rows[name]['sha256'], old_rows[name]['bytes'], True)\n        assert old_meta == before[name] and old_meta['uid'] == 999 and old_meta['gid'] == 1003 and old_meta['nlink'] == 1\n        new_meta, new_raw = leaf(WORK/new_rows[name]['path'], new_rows[name]['sha256'], new_rows[name]['bytes'], True)\n        assert new_meta['bytes'] == new_rows[name]['bytes'] and new_meta['mode'] == new_rows[name]['canonicalMode']\n        backup_name = 'SOURCE43-BACKUP-' + str(index) + '.swift'\n        backup_sha = save(backup_name, old_raw)\n        assert backup_sha == old_meta['sha256']\n        temporary = 'INTEGRATED-SOURCE-' + str(index) + '.new'\n        save(temporary, new_raw)\n        fd = os.open(ROOT/temporary, os.O_RDONLY | os.O_NOFOLLOW)\n        try:\n            os.fchmod(fd, 0o644)\n            os.fsync(fd)\n        finally:\n            os.close(fd)\n        pending.append({'relative':name, 'before':old_meta, 'expectedSHA256':new_meta['sha256'], 'expectedBytes':new_meta['bytes'], 'backup':backup_name, 'backupSHA256':backup_sha, 'temporary':temporary})\n    result['sourceTransitionBackups'] = [{'path':row['backup'], 'sha256':row['backupSHA256'], 'bytes':row['before']['bytes']} for row in pending]\n    record('SOURCE-UPDATE-INTENT.json', {'fromCommit':transition['oldSourceCommit'], 'toCommit':SOURCE, 'files':pending, 'other32InputsUnchanged':True, 'automaticRetryOrRollback':False})\n    root_fd = os.open(ROOT, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)\n    try:\n        for index, row in enumerate(pending):\n            parts = Path(row['relative']).parts\n            assert parts and all(p not in ('..','.') for p in parts) and not Path(row['relative']).is_absolute()\n            parent_fd = os.open(package, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)\n            try:\n                for part in parts[:-1]:\n                    fd = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent_fd)\n                    os.close(parent_fd); parent_fd = fd\n                    assert os.fstat(parent_fd).st_uid == 999\n                assert os.fstat(parent_fd).st_dev == os.fstat(root_fd).st_dev\n                assert leaf(package/row['relative']) == row['before'], 'Staged source changed before exact replacement'\n                result['stagedSourceUpdateStarted'] = True\n                os.replace(row['temporary'], parts[-1], src_dir_fd=root_fd, dst_dir_fd=parent_fd)\n                result['stagedSourceFilesUpdated'] += 1\n                os.fsync(parent_fd); os.fsync(root_fd)\n                after = leaf(package/row['relative'], row['expectedSHA256'], row['expectedBytes'])\n                assert after['bytes'] == row['expectedBytes'] and after['mode'] == 0o644 and after['uid'] == 999 and after['gid'] == 1003 and after['nlink'] == 1\n                record('SOURCE-UPDATE-' + str(index) + '.json', {'relative':row['relative'], 'before':row['before'], 'after':after, 'backup':row['backup'], 'at':NOW()})\n            finally:\n                os.close(parent_fd)\n    finally:\n        os.close(root_fd)\n    source_check(package, True); source_check(package)\n    result['stagedSourceTransitionComplete'] = True\n    record('SOURCE-UPDATE-COMPLETE.json', {'sourceCommit':SOURCE, 'filesUpdated':3, 'other32InputsUnchanged':True, 'oldInputsRetained':result['sourceTransitionBackups']})\n\n",
+      "count": 1
+    },
+    {
+      "old": "NotebookRichImportSixOriginalTests.v1",
+      "new": "NotebookRichImportIntegratedElevenTests.v1",
+      "count": 1
+    },
+    {
+      "old": "'sourceEdited':False",
+      "new": "'canonicalSourceEdited':False,'stagedSourceFilesUpdated':0,'stagedSourceUpdateStarted':False",
+      "count": 1
+    },
+    {
+      "old": "for path in [WORK_ROOT, WORK_ROOT/'source', package",
+      "new": "for path in [WORK_ROOT, PRIOR_ROOT, WORK_ROOT/'source', package",
+      "count": 1
+    },
+    {
+      "old": "record('PRIOR03-EVIDENCE-BEFORE.json', prior_evidence)",
+      "new": "record('PRIOR-EVIDENCE-BEFORE.json', prior_evidence)",
+      "count": 1
+    },
+    {
+      "old": "'testLibrary':leaf(WORK_ROOT/reuse['testLibrary']['relative'],reuse['testLibrary']['sha256'],reuse['testLibrary']['bytes'])}",
+      "new": "'testLibrary':leaf(WORK_ROOT/reuse['testLibrary']['relative'],reuse['testLibrary']['sha256'],reuse['testLibrary']['bytes']),'runner':leaf(WORK_ROOT/reuse['runner']['relative'],reuse['runner']['sha256'],reuse['runner']['bytes'])}",
+      "count": 1
+    },
+    {
+      "old": "        source_check(package,True)\n        source_check(package)\n        olddep",
+      "new": "        source_check(package,True)\n        stage_integrated_sources(package, result)\n        olddep",
+      "count": 1
+    },
+    {
+      "old": "worker-008-six-original-tests",
+      "new": "worker-008-eleven-integrated-tests",
+      "count": 1
+    },
+    {
+      "old": "len(observed)==12 and len(selected)==6 and re.search(r'Executed 6 tests?, with 0 failures',text), 'Exact six-test execution summary missing or extra tests'",
+      "new": "len(observed)==22 and len(selected)==11 and re.search(r'Executed 11 tests?, with 0 failures',text), 'Exact eleven-test execution summary missing or extra tests'",
+      "count": 1
+    },
+    {
+      "old": "record('SIX-TEST-RESULTS.json',{'selectors':selected,'rawEvents':observed,'count':6,'failures':0})",
+      "new": "record('ELEVEN-TEST-RESULTS.json',{'selectors':selected,'rawEvents':observed,'count':11,'failures':0})",
+      "count": 1
+    },
+    {
+      "old": "SIX_ORIGINAL_REGRESSIONS_PASS",
+      "new": "ELEVEN_INTEGRATED_REGRESSIONS_PASS",
+      "count": 4
+    },
+    {
+      "old": "testsExecuted=6",
+      "new": "testsExecuted=11",
+      "count": 1
+    },
+    {
+      "old": "record('PRIOR03-EVIDENCE-AFTER.json',prior_after)",
+      "new": "record('PRIOR-EVIDENCE-AFTER.json',prior_after)",
+      "count": 1
+    },
+    {
+      "old": "'Prior03 evidence identity or bytes changed'",
+      "new": "'Prior03/04 evidence identity or bytes changed'",
+      "count": 1
+    },
+    {
+      "old": "prior03EvidenceUnchanged",
+      "new": "priorEvidenceUnchanged",
+      "count": 2
+    },
+    {
+      "old": "prior03EvidencePreservationError",
+      "new": "priorEvidencePreservationError",
+      "count": 2
+    },
+    {
+      "old": "        history.close()\n        reaping=reap_all",
+      "new": "        if result.get('sourceTransitionBackups'):\n            try:\n                for backup in result['sourceTransitionBackups']:\n                    leaf(ROOT/backup['path'],backup['sha256'],backup['bytes'])\n                result['oldStagedSourceBackupsPreserved']=True\n            except BaseException as backup_error:\n                result.update(outcome='FAILED',oldStagedSourceBackupsPreserved=False,sourceBackupError=type(backup_error).__name__+': '+str(backup_error)[:2000])\n                if not result.get('error'):result['error']=result['sourceBackupError']\n        history.close()\n        reaping=reap_all",
+      "count": 1
+    },
+    {
+      "old": "NotebookRichImportSixTestController.v1",
+      "new": "NotebookRichImportIntegratedElevenTestController.v1",
+      "count": 1
+    },
+    {
+      "old": "NotebookRichImportSixTestClosure.v1",
+      "new": "NotebookRichImportIntegratedElevenTestClosure.v1",
+      "count": 1
+    }
+  ],
+  "inverseExact": true
+}

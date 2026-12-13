@@ -1,0 +1,18 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": "/mnt/development/projects/notebook-rich-import-six-tests43-evidence-3ffe18bd",
+  "cleanup": true,
+  "command": [
+    "python3",
+    "-c",
+    "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_18a361be15f1440d8e55ab6c2d64008d/notebook-rich-import-integrated11-prepared05-publish.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<frozen runpy>\", line 285, in run_path\n  File \"<frozen runpy>\", line 259, in _get_code_from_file\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_18a361be15f1440d8e55ab6c2d64008d/notebook-rich-import-integrated11-prepared05-publish.py\", line 67\n    assert os.getuid()==999 and1003 in os.getgroups()\n                            ^^^^^^^\nSyntaxError: invalid syntax",
+  "duration": 0.2,
+  "returncode": 1,
+  "_notice": "You have 10 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.",
+  "hub_request_id": "hreq_e9267f28a13f4065"
+}
