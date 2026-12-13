@@ -3236,7 +3236,8 @@ extension Workspace: EditorControllerDelegate {
     }
 
     public func editor(_ editor: EditorController, askToWriteIn folder: URL) async -> Bool {
-        await FolderAccess.ask(for: folder, to: String(localized: "keep this note's pictures and drawings next to it", bundle: .module))
+        guard let window = editor.textView.window else { return false }
+        return await FolderAccess.ask(for: folder, to: String(localized: "keep this note's pictures and drawings next to it", bundle: .module), in: window)
     }
     #endif
 
@@ -3255,9 +3256,13 @@ extension Workspace: EditorControllerDelegate {
         // while Notebook asks for it.
         let folder = note.url.deletingLastPathComponent()
         if !FolderAccess.mayWrite(in: folder) {
+            guard let window = editor.textView.window else {
+                editor.setTitle(current)
+                return
+            }
             let url = note.url
             Task {
-                let given = await FolderAccess.ask(for: folder, to: String(localized: "rename this note", bundle: .module))
+                let given = await FolderAccess.ask(for: folder, to: String(localized: "rename this note", bundle: .module), in: window)
                 if self.note === note {
                     if given { self.editor(editor, commitTitle: title) } else { editor.setTitle(current) }
                 } else if given {

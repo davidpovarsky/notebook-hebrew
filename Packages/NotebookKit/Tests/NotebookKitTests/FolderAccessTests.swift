@@ -59,6 +59,70 @@ final class FolderAccessTests: XCTestCase {
         delegate.documentPicker?(picker, didPickDocumentsAt: [URL(fileURLWithPath: "/tmp/late-folder")])
         XCTAssertEqual(callbacks, 1)
     }
+    func testPresentationUsesItsOriginalWindowWhenAnotherWindowIsKey() async throws {
+        try await withPresentationWindows { origin, originalRoot, other, otherRoot in
+            XCTAssertTrue(other.isKeyWindow)
+            XCTAssertFalse(origin.isKeyWindow)
+            let alert = UIAlertController(title: "Folder permission", message: nil, preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+
+            let presented = await FolderAccess.present(alert, in: origin)
+
+            XCTAssertTrue(presented)
+            XCTAssertTrue(alert.presentingViewController === originalRoot)
+            XCTAssertTrue(originalRoot.presentedViewController === alert)
+            XCTAssertNil(otherRoot.presentedViewController)
+        }
+    }
+
+    func testPresentationRefusesHiddenOriginWithoutSwitchingWindows() async throws {
+        try await withPresentationWindows { origin, originalRoot, other, otherRoot in
+            origin.isHidden = true
+            XCTAssertTrue(other.isKeyWindow)
+            let alert = UIAlertController(title: "Folder permission", message: nil, preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+
+            let presented = await FolderAccess.present(alert, in: origin)
+
+            XCTAssertFalse(presented)
+            XCTAssertNil(alert.presentingViewController)
+            XCTAssertNil(originalRoot.presentedViewController)
+            XCTAssertNil(otherRoot.presentedViewController)
+        }
+    }
+
+    /// Real windows in the running test host's foreground scene, with a different key window.
+    /// These checks qualify window ownership; they do not claim physical iPad multi-scene acceptance.
+    private func withPresentationWindows(
+        _ check: (UIWindow, UIViewController, UIWindow, UIViewController) async throws -> Void
+    ) async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive })
+        let previousKey = try XCTUnwrap(scene.keyWindow)
+        let origin = UIWindow(windowScene: scene)
+        let originalRoot = UIViewController()
+        origin.frame = scene.coordinateSpace.bounds
+        origin.rootViewController = originalRoot
+        let other = UIWindow(windowScene: scene)
+        let otherRoot = UIViewController()
+        other.frame = scene.coordinateSpace.bounds
+        other.rootViewController = otherRoot
+        defer {
+            originalRoot.dismiss(animated: false)
+            otherRoot.dismiss(animated: false)
+            origin.isHidden = true
+            other.isHidden = true
+            previousKey.makeKeyAndVisible()
+        }
+        origin.isHidden = false
+        other.makeKeyAndVisible()
+        originalRoot.view.layoutIfNeeded()
+        otherRoot.view.layoutIfNeeded()
+        XCTAssertTrue(originalRoot.view.window === origin)
+        XCTAssertTrue(otherRoot.view.window === other)
+        try await check(origin, originalRoot, other, otherRoot)
+    }
+
 }
 
 private final class FolderCompletionOwner {
