@@ -19,8 +19,8 @@
     },
     {
       "name": "ADMISSION.import.example.json",
-      "bytes": 1507,
-      "sha256": "6a7e0656dc3537a5a73d1ab5bb17df891c5fb58ba7e239d4555bdd5506b1c841"
+      "bytes": 1931,
+      "sha256": "f8688f52814e9304147f128c96681332f140b3a101583c39d5ed27d7d47f4e86"
     },
     {
       "name": "OBSERVE-PREPARED.expired.py",
@@ -55,8 +55,8 @@
       "file": "ADMISSION.import.example.json",
       "forward": true,
       "inverse": true,
-      "forwardBytes": 465,
-      "inverseBytes": 465
+      "forwardBytes": 895,
+      "inverseBytes": 895
     },
     {
       "file": "OBSERVE-PREPARED.expired.py",
@@ -147,7 +147,8 @@
     "requiredSamples": 2,
     "sampleGapSeconds": 0.25,
     "oldCloseOutcomeUnchanged": true,
-    "automaticAdd": false
+    "automaticAdd": false,
+    "actualAbsenceNowAccepted": true
   },
   "staticVerification": {
     "expiredActualShapeOnly": true,
@@ -179,10 +180,43 @@
     "maximumIndividualArgumentBytes": 131072
   },
   "limitations": [
-    "No actual e022 absence receipt, new03 stage receipt, GUI window or runtime authority is fabricated.",
+    "Actual e022 absence is bound to genuine89ea custody and Root acceptance. No new03 stage receipt, GUI window or runtime authority is fabricated.",
     "The old02 payload remains unchanged and cannot satisfy the new exact03 PLAN with AD-only replacement.",
     "Static expired F905 admission shape measures a representation only; future real accepted metadata must satisfy the unchanged actual argument limits.",
     "No claim that startup latency or the original10-second entry refusal is cured.",
     "No host, upload, UI, media, Python or native execution occurred."
-  ]
+  ],
+  "actualAbsenceBinding": {
+    "repository": "davidpovarsky/notebook-hebrew",
+    "commit": "89ea8de87b67eeb8369104deb3edb4dfd65f98ca",
+    "directory": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-preview-close-02/readback-01/actual-01",
+    "accepted": {
+      "sourceCommit": "e022d2f18217aa6b86bd7b44faac20dead186b7e",
+      "rootAcceptanceReference": "Root explicit acceptance of job_93f1f631811d exact6084 absence and limited return; 12 existing-byte checks",
+      "jobID": "job_93f1f631811d",
+      "providerSHA256": "b6f1bebd170b1c4c7533dffe11763dc272795f2c2ae4bd4dd3d0b8ecf994f1a6",
+      "executedSourceSHA256": "9522bfa3801b0899bca104301c39f63a7bced37379db54e2e614f68419c29c33"
+    },
+    "terminalSHA256": "3e5e612db3cd81ff5b66aa1aac7ce2948eb70f1cd25982a0f9e05ae658931220",
+    "actualAdmissionSHA256": "5a924c48cd4e46e28d2643cb93ce65426a281b33b8bda3eeaacc437a3ca2bd51",
+    "checks": {
+      "rawProviderSHA": true,
+      "terminalSHA": true,
+      "terminalExactProviderLine": true,
+      "actualSourceBinding": true,
+      "natural0": true,
+      "exact6084Absent": true,
+      "twoOriginalSamples": true,
+      "sameObservation": true,
+      "currentClientAdapterAcceptsGenuine": true,
+      "oldCloseNotUpgraded": true,
+      "latePeerNoticeSeparate": true,
+      "admissionSemanticEquality": true
+    },
+    "exactSourceReconstructed": true,
+    "sampleGapSeconds": 0.29233462499999996,
+    "historicalOutcomeUnchanged": "UNCERTAIN_DO_NOT_RETRY_CLOSE",
+    "newRuntimeAuthority": false,
+    "freshPeerDeclarationRequired": true
+  }
 }

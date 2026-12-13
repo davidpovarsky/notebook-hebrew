@@ -64,8 +64,8 @@
       "repository": "davidpovarsky/notebook-hebrew",
       "commit": "THIS_IMMUTABLE_PUBLICATION",
       "path": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-execution-03/ADMISSION.import.example.json",
-      "bytes": 1507,
-      "sha256": "6a7e0656dc3537a5a73d1ab5bb17df891c5fb58ba7e239d4555bdd5506b1c841"
+      "bytes": 1931,
+      "sha256": "f8688f52814e9304147f128c96681332f140b3a101583c39d5ed27d7d47f4e86"
     },
     "OBSERVE-PREPARED.expired.py": {
       "repository": "davidpovarsky/notebook-hebrew",
@@ -97,8 +97,20 @@
     }
   },
   "actualStageProviderRaw": null,
-  "actualPreviousPreviewReadbackProviderRaw": null,
-  "actualPreviousPreviewAbsenceAcceptance": null,
+  "actualPreviousPreviewReadbackProviderRaw": {
+    "repository": "davidpovarsky/notebook-hebrew",
+    "commit": "89ea8de87b67eeb8369104deb3edb4dfd65f98ca",
+    "path": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-preview-close-02/readback-01/actual-01/PROVIDER-TERMINAL.raw.json",
+    "bytes": 9039,
+    "sha256": "b6f1bebd170b1c4c7533dffe11763dc272795f2c2ae4bd4dd3d0b8ecf994f1a6"
+  },
+  "actualPreviousPreviewAbsenceAcceptance": {
+    "sourceCommit": "e022d2f18217aa6b86bd7b44faac20dead186b7e",
+    "rootAcceptanceReference": "Root explicit acceptance of job_93f1f631811d exact6084 absence and limited return; 12 existing-byte checks",
+    "jobID": "job_93f1f631811d",
+    "providerSHA256": "b6f1bebd170b1c4c7533dffe11763dc272795f2c2ae4bd4dd3d0b8ecf994f1a6",
+    "executedSourceSHA256": "9522bfa3801b0899bca104301c39f63a7bced37379db54e2e614f68419c29c33"
+  },
   "actualVisualReview": null,
   "nativeSource": {
     "supervisorCommit": "54c01c45f6b91fdd0b5e212c866608239297444d",
@@ -128,10 +140,12 @@
       "directory": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-preview-close-02/readback-01",
       "planCanonicalSHA256": "aaaf1eff9ce52ac1ab52af217facdbb4e805cf048093d3a82e0891aadcd2b2d8",
       "requiredStatus": "EXACT_WINDOW_ABSENT_CONFIRMED",
-      "actualJobID": null,
-      "actualProviderSHA256": null,
-      "actualExecutedSourceSHA256": null,
-      "RootAcceptanceReference": null
+      "actualJobID": "job_93f1f631811d",
+      "actualProviderSHA256": "b6f1bebd170b1c4c7533dffe11763dc272795f2c2ae4bd4dd3d0b8ecf994f1a6",
+      "actualExecutedSourceSHA256": "9522bfa3801b0899bca104301c39f63a7bced37379db54e2e614f68419c29c33",
+      "RootAcceptanceReference": "Root explicit acceptance of job_93f1f631811d exact6084 absence and limited return; 12 existing-byte checks",
+      "actualCommit": "89ea8de87b67eeb8369104deb3edb4dfd65f98ca",
+      "actualDirectory": "Tools/Shortcuts/native-rich-p69-webarchive-bytes-20261212/import-preview-close-02/readback-01/actual-01"
     }
   },
   "exclusiveNamespace": {
@@ -161,7 +175,13 @@
   "minimumRuntimeInterface": {
     "observe": "observeP69UntilImage(files, freshAdmissionFactsWithNullClocks, actualNew03StageProviderRaw, actualAcceptedE022ReadbackProviderRaw)",
     "priorAbsenceAdmissionField": {
-      "previousPreviewAbsence": null
+      "previousPreviewAbsence": {
+        "sourceCommit": "e022d2f18217aa6b86bd7b44faac20dead186b7e",
+        "rootAcceptanceReference": "Root explicit acceptance of job_93f1f631811d exact6084 absence and limited return; 12 existing-byte checks",
+        "jobID": "job_93f1f631811d",
+        "providerSHA256": "b6f1bebd170b1c4c7533dffe11763dc272795f2c2ae4bd4dd3d0b8ecf994f1a6",
+        "executedSourceSHA256": "9522bfa3801b0899bca104301c39f63a7bced37379db54e2e614f68419c29c33"
+      }
     },
     "requiredAbsenceObjectFields": [
       "sourceCommit",
@@ -171,5 +191,13 @@
       "executedSourceSHA256"
     ],
     "add": "Original bindP69Import(files, SAME admission, 'add', actual fresh visual-review record); all original18-second and current window/installed-name checks remain."
+  },
+  "historicalReadbackPeerChronology": {
+    "providerFinishedAtUTC": "2026-12-13T03:36:39.245033+00:00",
+    "operatorNoticeReceivedAtUTC": "2026-12-13T03:36:59.287Z",
+    "RootReportedAwarenessAtUTC": "2026-12-13T03:36:19+00:00",
+    "actualAdmissionUnchanged": true,
+    "actualAdmissionIsNotFreshImportPeerEvidence": true,
+    "futureImportRequiresFreshCurrentPeerDeclaration": true
   }
 }
