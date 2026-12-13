@@ -48,12 +48,12 @@ final class NotebookNativeManagedAssetsHostedTests: XCTestCase {
                     await lifetime.drain()
                     try? await application.closeSpace()
                 })
-            let reader = try await Self.attach(workspace: workspace, workspaceID: spaceID)
+            let writer = try await Self.attach(workspace: workspace, workspaceID: spaceID)
             let paragraph = "תמונה וקובץ מקוריים — e\u{301} / é — 📝"
-            let seed = try await Self.createDocument(workspace: workspace, editor: reader,
+            let seed = try await Self.createDocument(workspace: workspace, editor: writer,
                 workspaceID: spaceID, directory: directory.appendingPathComponent("source"),
                 title: "ייצוא בינארי מקורי", paragraph: paragraph)
-            let beforeUpload = try await reader.readExportSnapshot(seed.reference)
+            let beforeUpload = try await writer.readExportSnapshot(seed.reference)
             let paragraphID = try XCTUnwrap(beforeUpload.blocks.first {
                 $0.type == "paragraph" && $0.parentID.isEmpty
             }?.id)
@@ -78,32 +78,60 @@ final class NotebookNativeManagedAssetsHostedTests: XCTestCase {
                 AssetInput(name: "תמונה מקורית.png", mime: "image/png", bytes: pngBytes),
                 AssetInput(name: "מסמך מצורף.pdf", mime: "application/pdf", bytes: pdfBytes),
             ]
+            // A second real signed document in the same workspace distinguishes
+            // document identity from account/Space/owner admission.
+            let other = try await Self.createDocument(workspace: workspace, editor: writer,
+                workspaceID: spaceID, directory: directory.appendingPathComponent("other-source"),
+                title: "מסמך אחר", paragraph: "אין כאן קבצים")
+            let assetJournal = AssetOutcomeJournal(directory: directory)
             var uploaded: [AnyManagedAssetReference] = []
+            var assetOperationIDs: [UUID] = []
             for input in inputs {
                 let url = directory.appendingPathComponent(input.name)
                 try Self.writePrivate(input.bytes, to: url)
                 // Each original upload reads the current snapshot and uses its
                 // native CAS; no version or asset reference is synthesized.
-                let asset = try await workspace.performEditorOperation { service, _ in
-                    let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: spaceID)
-                    let snapshot = try await adapter.read(seed.reference)
-                    return try await adapter.attachAsset(to: snapshot, operationID: UUID(),
-                        fileURL: url, name: input.name, mime: input.mime,
-                        serverReadableConsent: true)
+                let selectedSnapshot = try await writer.readExportSnapshot(seed.reference)
+                let operationID = UUID()
+                let retireAfterVerifiedUpload = input.mime == "application/pdf"
+                do {
+                    let accepted = try await writer.attachImportedAsset(to: selectedSnapshot,
+                        operationID: operationID, fileURL: url, name: input.name, mime: input.mime,
+                        serverReadableConsent: true, retainOutcome: { original in
+                            try await assetJournal.retain(original, operationID: operationID)
+                            if retireAfterVerifiedUpload {
+                                await MainActor.run { writer.revoke() }
+                            }
+                        })
+                    if retireAfterVerifiedUpload {
+                        XCTFail("A retired child delivered the completed PDF upload.")
+                    }
+                    let retained = try await assetJournal.read(operationID)
+                    XCTAssertEqual(accepted, retained)
+                } catch NotebookUnifiedEditorError.ownerRevoked {
+                    guard retireAfterVerifiedUpload else { throw FixtureFailure.unexpectedRetirement }
                 }
+                // In the PDF case the method was refused AFTER original upload
+                // and receipt retention. Read that actual receipt; never re-upload
+                // or create a replacement operation to turn refusal into success.
+                let asset = try await assetJournal.read(operationID)
                 XCTAssertEqual(asset.objectID, seed.reference.nativeObjectID)
                 XCTAssertEqual(asset.name, input.name)
                 XCTAssertEqual(asset.mime, input.mime)
                 XCTAssertEqual(asset.size, Int64(input.bytes.count))
                 XCTAssertEqual(asset.sha256, AnyContentDigest.sha256(input.bytes))
                 uploaded.append(asset)
+                assetOperationIDs.append(operationID)
             }
-
-            // A second real signed document in the same workspace distinguishes
-            // document identity from account/Space/owner admission.
-            let other = try await Self.createDocument(workspace: workspace, editor: reader,
-                workspaceID: spaceID, directory: directory.appendingPathComponent("other-source"),
-                title: "מסמך אחר", paragraph: "אין כאן קבצים")
+            XCTAssertFalse(writer.isCurrent)
+            XCTAssertTrue(workspace.isCurrent)
+            try writer.unregisterAfterCallerDrain()
+            XCTAssertFalse(writer.isRegistered)
+            let reader = try await Self.attach(workspace: workspace, workspaceID: spaceID)
+            var assetEvidence: [Data] = []
+            for operationID in assetOperationIDs {
+                assetEvidence.append(try await assetJournal.readBytes(operationID))
+            }
             let sourceEvidence = try await seed.journal.retainedBytes()
             let otherEvidence = try await other.journal.retainedBytes()
             let snapshot = try await reader.readExportSnapshot(seed.reference)
@@ -168,6 +196,10 @@ final class NotebookNativeManagedAssetsHostedTests: XCTestCase {
             let otherEvidenceAfter = try await other.journal.retainedBytes()
             XCTAssertEqual(sourceEvidenceAfter, sourceEvidence)
             XCTAssertEqual(otherEvidenceAfter, otherEvidence)
+            for (operationID, retainedBytes) in zip(assetOperationIDs, assetEvidence) {
+                let after = try await assetJournal.readBytes(operationID)
+                XCTAssertEqual(after, retainedBytes)
+            }
             successor.revoke()
             try successor.unregisterAfterCallerDrain()
             XCTAssertFalse(successor.isRegistered)
@@ -242,7 +274,7 @@ final class NotebookNativeManagedAssetsHostedTests: XCTestCase {
 
     private enum FixtureFailure: Error {
         case wrongNativeArtifact, occupiedRuntime, unexpectedReferenceRead
-        case unexpectedRegistration, changedSourceBytes
+        case unexpectedRegistration, changedSourceBytes, unexpectedRetirement
     }
 
     /// Selected verified callback fields for this test only; this is neither
@@ -296,6 +328,39 @@ final class NotebookNativeManagedAssetsHostedTests: XCTestCase {
             let handle = try FileHandle(forWritingTo: url)
             defer { try? handle.close() }
             try handle.synchronize()
+        }
+    }
+
+    /// The original Codable asset reference is retained without a replacement
+    /// schema. This test journal is not PRO-02's durable item/batch ledger.
+    private actor AssetOutcomeJournal {
+        private let directory: URL
+
+        init(directory: URL) { self.directory = directory }
+
+        func retain(_ original: AnyManagedAssetReference, operationID: UUID) throws {
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.sortedKeys]
+            let url = outcomeURL(operationID)
+            try encoder.encode(original).write(to: url, options: .atomic)
+            try FileManager.default.setAttributes([.posixPermissions: 0o600,
+                .protectionKey: FileProtectionType.completeUntilFirstUserAuthentication],
+                ofItemAtPath: url.path)
+            let handle = try FileHandle(forWritingTo: url)
+            defer { try? handle.close() }
+            try handle.synchronize()
+        }
+
+        func readBytes(_ operationID: UUID) throws -> Data {
+            try Data(contentsOf: outcomeURL(operationID))
+        }
+
+        func read(_ operationID: UUID) throws -> AnyManagedAssetReference {
+            try JSONDecoder().decode(AnyManagedAssetReference.self, from: readBytes(operationID))
+        }
+
+        private func outcomeURL(_ operationID: UUID) -> URL {
+            directory.appendingPathComponent("original-asset-outcome-" + operationID.uuidString + ".json")
         }
     }
 
