@@ -1,0 +1,22 @@
+--- BFT_CONTROLLER.original.py
++++ BFT_CONTROLLER.bound-resolver.py
+@@ -27,8 +27,8 @@
+ LOCK_SHA = '1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108'
+ RESOLVER_SHA = '01c021e238ff530190800dc29c0c8d5447e4badadcdb72f219b190acb8396397'
+ RESOLVER_CLOSURE_SHA = '13b585d3b5b291b56ad85eec5ddf59902d10c081ac91fc497e6c35b40a8a0580'
+-ROOT_AGENT = 'agent-0e80c0871bea4a80bdf397acc3a9c03c'
+-PHASES = {'build-settings', 'build-for-testing'}
++ROOT_AGENT = 'agent-84692119a8ba45c7bc5b4f066c54a93d'
++PHASES = {'resolve'}
+ WHOLE_BFT_SECONDS = 1800
+ INITIAL_METADATA_SECONDS = 180
+ IDENTITY_QUERY_SECONDS = 3
+@@ -82,7 +82,7 @@
+ 
+ def capacity(forecast, env):
+     assert forecast['rootAgentID'] == ROOT_AGENT
+-    assert forecast['phase'] == 'mounted14-bft'
++    assert forecast['phase'] == 'mounted14-resolve'
+     assert forecast['workspaceOwnershipConfirmed'] is True and forecast['packageCacheLaneOwnershipConfirmed'] is True
+     assert isinstance(forecast['ownershipEvidence'], str) and forecast['ownershipEvidence'].strip()
+     assert 0 <= time.time() - forecast['observedAtEpoch'] < 180
