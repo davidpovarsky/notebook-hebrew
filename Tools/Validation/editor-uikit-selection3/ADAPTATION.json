@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "sourceSHA": "20df503b2fddeda67655e65321ea084c8ef31533",
+  "sourceParent": "eb9fd00f35a96b4775d5d25721c4a1aad9cee102",
+  "sourceFiles": 448,
+  "sourceBytes": 9023656,
+  "originalUnitDriver": {
+    "commit": "b8b10bafcfd68a5f8003a26c9d2c1fad9fd8cb96",
+    "path": "Documentation/Validation/UIKit-Rich3-20261211/run_uikit3.py",
+    "SHA256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "byteIdentical": true
+  },
+  "controllerBasis": {
+    "freshBFT": "6924125af348e151a8cc7a419f30c691feb06f7f",
+    "independentDiagnostic": "b4b192134d1efbe21755534ad6e06a98fe8a26ca",
+    "nativeWaitAndDeadlinesUnchanged": true
+  },
+  "cohort": [
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitTableSelectionPreservesNativeWritingDirection",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitTableSelectionTracksWrappedNativeLines"
+  ],
+  "originalHostMethodsPreserved": 12,
+  "originalHostFixtureSHA256": "62414d2c288a224e63cafc2e17ae11844c8d231a68b66628017f4dc3b81ff64b",
+  "originalHostFixtureReconstruction": "Remove the pinned appended selection section only; no import is added or removed",
+  "freshBFTRequired": true,
+  "retainedProductsUsed": false,
+  "deadlines": {
+    "resolve": 240,
+    "build": 900,
+    "boot": 60,
+    "bootstatus": 180,
+    "test": 360,
+    "extractEach": 60,
+    "shutdown": 60,
+    "termGrace": 10,
+    "killGrace": 10
+  },
+  "resourceForecast": {
+    "sourceBytes": 9023656,
+    "buildJobs": 1,
+    "workRAMGiB": 2,
+    "additionalTestDiagnosticBytes": 134217728,
+    "separateRAMReserveBytes": 536870912,
+    "sharedMacAllocation": 0
+  },
+  "diagnostic": {
+    "byteIdenticalToB4": true,
+    "noOutputThresholdSeconds": 180,
+    "sampleSeconds": 1,
+    "sampleDeadlineSeconds": 15,
+    "noNativeWaitCallback": true,
+    "failureAffectsAcceptance": false
+  },
+  "coverage": [
+    "visible Hebrew/English automatic and explicit paragraph direction",
+    "logical handles across mixed bidi runs",
+    "original whole-cell selection geometry with native text endpoints",
+    "wrapped native lines",
+    "source selection load epoch and no storage writes"
+  ],
+  "limitations": [
+    "Empty-cell and hidden-only endpoint fallback is not proven by these three new tests",
+    "No physical iPad or release acceptance"
+  ],
+  "separateFrozenCaretSource": "eb9fd00f35a96b4775d5d25721c4a1aad9cee102",
+  "acceptedCohortsNotInvoked": [
+    "UIKitTable3",
+    "FileOpener2",
+    "reloadXCUI3",
+    "serializedUIKit3",
+    "RichTableLayoutMac4",
+    "Kit141",
+    "RichTextDirection3"
+  ],
+  "sourceReview": "Root reviewed20df: no blocking issue; Native NOT_RUN pending this cohort",
+  "nativeStatus": "NOT_RUN",
+  "CIStatus": "NOT_TRIGGERED"
+}
