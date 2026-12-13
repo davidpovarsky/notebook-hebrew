@@ -923,6 +923,27 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
     }
 
 
+    /// Temporary read-only diagnostics for the actual Selection3 failures. Assertions stay unchanged.
+    private func selectionDiagnosticRect(_ rect: CGRect) -> [Double] {
+        [Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)]
+    }
+
+    private func selectionDiagnosticRects(_ rects: [UITextSelectionRect]) -> [[String: Any]] {
+        rects.map { rect in
+            ["rect": selectionDiagnosticRect(rect.rect),
+             "writingDirection": rect.writingDirection.rawValue,
+             "containsStart": rect.containsStart, "containsEnd": rect.containsEnd,
+             "vertical": rect.isVertical]
+        }
+    }
+
+    private func selectionDiagnostic(_ kind: String, _ value: [String: Any]) {
+        if let data = try? JSONSerialization.data(withJSONObject: value, options: [.sortedKeys]),
+           let text = String(data: data, encoding: .utf8) {
+            print("UIKIT_SELECTION_DIAGNOSTIC " + kind + " " + text)
+        }
+    }
+
     /// A native UITextView backed explicitly by TextKit 1 is an independent selection oracle.
     /// It receives the original rendered cell attributes and width, never a second Markdown renderer.
     private func nativeCellSelection(_ text: NSAttributedString, width: CGFloat,
@@ -943,7 +964,34 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
         layout.ensureLayout(for: container)
         let start = try XCTUnwrap(native.position(from: native.beginningOfDocument, offset: range.location))
         let end = try XCTUnwrap(native.position(from: native.beginningOfDocument, offset: range.upperBound))
-        return native.selectionRects(for: try XCTUnwrap(native.textRange(from: start, to: end)))
+        let rectangles = native.selectionRects(for: try XCTUnwrap(native.textRange(from: start, to: end)))
+        let glyphs = layout.glyphRange(forCharacterRange: range, actualCharacterRange: nil)
+        var lines: [[String: Any]] = []
+        layout.enumerateLineFragments(forGlyphRange: glyphs) { fragment, used, _, lineGlyphs, _ in
+            lines.append(["fragment": self.selectionDiagnosticRect(fragment),
+                          "used": self.selectionDiagnosticRect(used),
+                          "glyphRange": [lineGlyphs.location, lineGlyphs.length]])
+        }
+        var levels = [UInt8](repeating: 0, count: glyphs.length)
+        let levelCount = layout.getGlyphs(in: glyphs, glyphs: nil, properties: nil,
+                                         characterIndexes: nil, bidiLevels: &levels)
+        let attributeIndex = min(range.location, max(0, text.length - 1))
+        let paragraph = text.length > 0 ? text.attribute(.paragraphStyle, at: attributeIndex, effectiveRange: nil) as? NSParagraphStyle : nil
+        selectionDiagnostic("native", [
+            "text": text.string, "textLength": text.length,
+            "range": [range.location, range.length], "width": Double(width),
+            "selectedRange": [native.selectedRange.location, native.selectedRange.length],
+            "inWindow": native.window != nil, "displayScale": Double(native.traitCollection.displayScale),
+            "paragraphDirection": String(describing: paragraph?.baseWritingDirection),
+            "alignment": String(describing: paragraph?.alignment),
+            "rectangles": selectionDiagnosticRects(rectangles),
+            "caretStart": selectionDiagnosticRect(native.caretRect(for: start)),
+            "caretEnd": selectionDiagnosticRect(native.caretRect(for: end)),
+            "glyphBounds": selectionDiagnosticRect(layout.boundingRect(forGlyphRange: glyphs, in: container)),
+            "glyphRange": [glyphs.location, glyphs.length],
+            "bidiLevels": levels, "bidiLevelCount": levelCount, "lines": lines
+        ])
+        return rectangles
     }
 
     private func sourceSelection(_ shown: NSRange, row: Int, column: Int, model: TableModel) throws -> NSRange {
@@ -958,6 +1006,13 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
                                          line: UInt = #line) throws {
         let actualEnds = actual.filter { start ? $0.containsStart : $0.containsEnd }
         let nativeEnds = native.filter { start ? $0.containsStart : $0.containsEnd }
+        selectionDiagnostic("endpoint-comparison", [
+            "start": start, "sourceLine": line,
+            "origin": [Double(origin.x), Double(origin.y)],
+            "actualCount": actual.count, "nativeCount": native.count,
+            "actualEndpoints": selectionDiagnosticRects(actualEnds),
+            "nativeEndpoints": selectionDiagnosticRects(nativeEnds)
+        ])
         XCTAssertEqual(actualEnds.count, 1, file: file, line: line)
         XCTAssertEqual(nativeEnds.count, 1, file: file, line: line)
         let a = try XCTUnwrap(actualEnds.first, file: file, line: line)
@@ -986,6 +1041,7 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
         NotebookSettings.shared.editsTablesAsMarkdown = false
         defer { NotebookSettings.shared.editsTablesAsMarkdown = previous }
         for (word, direction) in [("שלום", "auto"), ("שלום", "ltr"), ("hello", "auto"), ("hello", "rtl")] {
+            selectionDiagnostic("case", ["name": "single-cell", "word": word, "direction": direction])
             let converted = try NotesRichArchive.convertHTML("""
             <table><tr><td dir="\(direction)" style="text-align:start;padding:5px 13px">\(word)</td>
             <td>reference text to give the native cell room</td></tr></table>
@@ -1045,6 +1101,7 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
         let grid = try XCTUnwrap(editor.activeGrid)
         var drawn = try XCTUnwrap(editor.gridDrawing(grid))
         for column in [0, 1] {
+            selectionDiagnostic("case", ["name": "mixed-single-cell", "column": column])
             let text = drawn.model.rows[0][column]
             let shown = NSRange(location: 1, length: text.length - 2)
             let selected = try sourceSelection(shown, row: 0, column: column, model: drawn.model)
@@ -1059,6 +1116,7 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
             try assertSelectionEndpoint(actual, native: oracle, start: false, origin: frame.origin)
             XCTAssertEqual(value.selectedRange, selected)
         }
+        selectionDiagnostic("case", ["name": "mixed-multiple-cells"])
         let firstShown = NSRange(location: 1, length: drawn.model.rows[0][0].length - 1)
         let lastShown = NSRange(location: 0, length: drawn.model.rows[0][1].length - 1)
         let first = try sourceSelection(firstShown, row: 0, column: 0, model: drawn.model)
@@ -1086,6 +1144,7 @@ final class EditorSDKUIKitHostIdentityTests: XCTestCase {
         let previous = NotebookSettings.shared.editsTablesAsMarkdown
         NotebookSettings.shared.editsTablesAsMarkdown = false
         defer { NotebookSettings.shared.editsTablesAsMarkdown = previous }
+        selectionDiagnostic("case", ["name": "wrapped-cell"])
         let words = String(repeating: "שלום abc עולם def ", count: 45)
         let converted = try NotesRichArchive.convertHTML("""
         <table><tr><td dir="rtl" style="padding:9px 21px">\(words)</td>
