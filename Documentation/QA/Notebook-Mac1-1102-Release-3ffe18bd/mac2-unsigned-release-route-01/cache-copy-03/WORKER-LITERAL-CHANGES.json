@@ -1,0 +1,27 @@
+{
+  "schema": "NotebookCacheCopy03LiteralChanges.v1",
+  "beforeSHA256": "dd931ea0e73e77b8d2d53108aed38eac9101c55d5e852c9dac0579bf1eff3717",
+  "afterSHA256": "44564dbf903858edafee3c5b7def21039d0ca24c40285363bbf44b792eabd671",
+  "changes": [
+    {
+      "old": "\"\"\"New bounded Archive source-cache copy adapter; original standalone 1101 copy body is not retained.\"\"\"",
+      "next": "\"\"\"New cache-copy03 binding of dd931: restore an absent b6d root only to exact accepted copy02 rows.\"\"\""
+    },
+    {
+      "old": "    source_before=source_identity(\"source-before\")\n",
+      "next": "    # The accepted copy02 table remains the destination byte/mode authority.\n    baseline=plan[\"restorationBaseline\"]\n    old_copy=receipt(baseline[\"copyResult\"]);old_full=receipt(baseline[\"copyPhysical\"]);old_cache=receipt(baseline[\"cacheFiles\"])\n    assert old_copy[\"outcome\"]==\"PASS\" and old_copy[\"sourceSHA\"]==plan[\"sourceSHA\"]\n    assert old_copy[\"source\"]==str(donor) and old_copy[\"destination\"]==str(dest)\n    assert old_copy[\"sourceUnchanged\"] and old_copy[\"independentFileInodes\"] and old_copy[\"alternateTargetsOwned\"]\n    assert old_copy[\"manifestPath\"]==baseline[\"cacheFiles\"][\"path\"] and old_copy[\"manifestSHA256\"]==baseline[\"cacheFiles\"][\"sha256\"]\n    assert old_full[\"outcome\"]==\"FULL_PHYSICAL_RETURN\" and old_full[\"resultSHA256\"]==baseline[\"copyResult\"][\"sha256\"]\n    historical_rows=old_cache[\"destinationAfter\"]\n    assert old_cache[\"source\"]==str(donor) and old_cache[\"destination\"]==str(dest) and len(historical_rows)==old_copy[\"entryCount\"]==1633\n    absent=receipt(baseline[\"absentResult\"]);absent_full=receipt(baseline[\"absentPhysical\"]);absent_direct=receipt(baseline[\"absentDirect\"])\n    assert ad[\"acceptedAbsentRootReference\"] and baseline[\"acceptedAbsence\"][\"jobID\"]==\"job_7fb7d513f250\"\n    assert absent[\"outcome\"]==\"READ_ONLY_CACHE_INVENTORY_COMPLETE\" and absent[\"inspectionComplete\"] is True\n    assert absent[\"sourceSHA\"]==plan[\"sourceSHA\"] and absent[\"cacheRoot\"]==str(dest) and absent[\"cacheRootAbsent\"] is True\n    assert absent[\"expectedRows\"]==absent[\"missingCount\"]==1633 and absent[\"actualRows\"]==absent[\"extraCount\"]==absent[\"changedCount\"]==0\n    assert absent[\"sourceWrites\"]==absent[\"cacheWrites\"]==0 and absent[\"expectedInventory\"][\"sha256\"]==baseline[\"cacheFiles\"][\"sha256\"]\n    assert absent_full[\"outcome\"]==\"FULL_KNOWN_OPERATION_RETURN\" and absent_full[\"resultSHA256\"]==baseline[\"absentResult\"][\"sha256\"] and absent_full[\"inspectionComplete\"] is True\n    assert absent_direct[\"outcome\"]==\"FULL\" and absent_direct[\"physicalSHA256\"]==baseline[\"absentPhysical\"][\"sha256\"] and absent_direct[\"workerTerminal\"][\"result\"][\"sha256\"]==baseline[\"absentResult\"][\"sha256\"] and absent_direct[\"inspectionComplete\"] is True\n    result.update(restorationBaselineSHA256=baseline[\"cacheFiles\"][\"sha256\"],acceptedAbsenceResultSHA256=baseline[\"absentResult\"][\"sha256\"],historicalDestinationMatchedBeforeCopy=False,historicalDestinationMatchedAfterCopy=False,priorCopyEvidenceUnchanged=False)\n    source_before=source_identity(\"source-before\")\n"
+    },
+    {
+      "old": "    forecast=sum(max(4096,((x.get(\"bytes\",0)+4095)//4096)*4096) for x in selected)+4096+plan[\"evidenceAllowanceBytes\"]+131072\n",
+      "next": "    assert expected==historical_rows,\"Current donor plus original five alternates differs from accepted copy02 destinationAfter\"\n    result[\"historicalDestinationMatchedBeforeCopy\"]=True\n    forecast=sum(max(4096,((x.get(\"bytes\",0)+4095)//4096)*4096) for x in selected)+4096+plan[\"evidenceAllowanceBytes\"]+131072\n"
+    },
+    {
+      "old": "    after=tree_manifest(dest,work_deadline);assert after==expected,\"Cache content/mode delta exceeds five alternates\"\n",
+      "next": "    after=tree_manifest(dest,work_deadline);assert after==expected,\"Cache content/mode delta exceeds five alternates\"\n    assert after==historical_rows,\"Restored destination differs from accepted copy02 destinationAfter\"\n    result[\"historicalDestinationMatchedAfterCopy\"]=True\n"
+    },
+    {
+      "old": "    manifest={\"source\":str(donor),\"sourceBefore\":donor_before,\"destination\":str(dest),\"destinationAfter\":after,\"alternateRebindings\":[{k:v for k,v in x.items() if k!=\"newBytes\"} for x in alternates]}\n",
+      "next": "    for key in (\"copyResult\",\"copyPhysical\",\"cacheFiles\",\"absentResult\",\"absentPhysical\",\"absentDirect\"):\n        binding=baseline[key];assert digest(Path(binding[\"path\"]),work_deadline)==binding[\"sha256\"],\"Prior copy/absence receipt changed\"\n    result[\"priorCopyEvidenceUnchanged\"]=True\n    manifest={\"source\":str(donor),\"sourceBefore\":donor_before,\"destination\":str(dest),\"destinationAfter\":after,\"alternateRebindings\":[{k:v for k,v in x.items() if k!=\"newBytes\"} for x in alternates]}\n"
+    }
+  ]
+}
