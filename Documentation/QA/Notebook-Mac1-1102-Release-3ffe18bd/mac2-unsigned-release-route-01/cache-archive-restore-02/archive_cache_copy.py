@@ -207,6 +207,7 @@ def preserve_source_artifact():
         assert count==before["bytes"];return h.hexdigest()
     try:
         source_dir=os.open(source.parent,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW);fds.append(source_dir)
+        evidence_parent_dir=os.open(ev.parent,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW);fds.append(evidence_parent_dir)
         evidence_dir=os.open(ev,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW);fds.append(evidence_dir)
         fd=os.open(source.name,os.O_RDONLY|os.O_NOFOLLOW,dir_fd=source_dir);fds.append(fd)
         assert same(before,artifact_metadata(os.fstat(fd))) and os.fstat(fd).st_ctime_ns==original.st_ctime_ns
@@ -223,7 +224,7 @@ def preserve_source_artifact():
                 "frozen710Before":before_source,"exactSoleUntrackedStatus":expected_status.decode(),"origin":"UNKNOWN",
                 "operation":"renameatx_np(RENAME_EXCL=4)","noOverwrite":True,"sameFilesystem":True,"automaticRetry":False}
         intent_sha=write(ev/"SOURCE-ARTIFACT-MOVE-INTENT.json",intent)
-        os.fsync(evidence_dir)
+        os.fsync(evidence_dir);os.fsync(evidence_parent_dir)
         result.update(sourceArtifactMoveAttempted=True,sourceArtifactPreserved=False,sourceArtifactRelocationState="DISPATCHED_RECONCILE_ON_FAILURE",
                       sourceArtifactMoveIntentSHA256=intent_sha,sourceArtifactOriginal=str(source),sourceArtifactDestination=str(target),
                       sourceArtifactSHA256=content_sha,sourceArtifactBefore=before)

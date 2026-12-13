@@ -9,8 +9,8 @@
     "workerSHA256": "7faad245feba5e4a1811c8fae829b5ee252861a49f9e4b3571e8b69c08c1fcb2"
   },
   "worker": {
-    "sha256": "4e90150fc28cf75281b509fe23701a993177743905a49449d3758df5ca2d25bf",
-    "bytes": 37989,
+    "sha256": "aed0ebbae7a716cf5c7d784968ab0c635b2a3d8384c5bca49a46cdbcdaa4f7cb",
+    "bytes": 38139,
     "unchangedHelpers": [
       {
         "name": "digest",
@@ -152,8 +152,8 @@
     {
       "name": "archive_cache_copy.py",
       "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-02/archive_cache_copy.py",
-      "bytes": 37989,
-      "sha256": "4e90150fc28cf75281b509fe23701a993177743905a49449d3758df5ca2d25bf"
+      "bytes": 38139,
+      "sha256": "aed0ebbae7a716cf5c7d784968ab0c635b2a3d8384c5bca49a46cdbcdaa4f7cb"
     },
     {
       "name": "RUN-CACHE-COPY.prepared.py",
@@ -189,13 +189,13 @@
       "name": "PLAN.archive-cache-copy.prepared.json",
       "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-02/PLAN.archive-cache-copy.prepared.json",
       "bytes": 18684,
-      "sha256": "e83fec2f438a1c00b3312dc8c6dfa694c891c7d15025deeff30cb492edc1f6ba"
+      "sha256": "27cf32c914083cc94f08b5f49ba299d0477580a021bf2c488a88f1f68b7c0941"
     },
     {
       "name": "ADMISSION.example.json",
       "path": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/mac2-unsigned-release-route-01/cache-archive-restore-02/ADMISSION.example.json",
       "bytes": 872,
-      "sha256": "c5943f64b12a0ac8cafc9a5f09832d8a42565a78949fbc34074a0e3b3f71cfab"
+      "sha256": "48ba4aec52a6c137c105d15288713adb116e63096e4129e264fd13cb76172f92"
     }
   ],
   "transportExact": {
@@ -235,9 +235,9 @@
     "expiredOnly": true,
     "noHostPythonExecution": true,
     "rendererPreviouslyMatchedActualCopy03RemoteExactly": true,
-    "smallFileBytes": 66944,
-    "remoteBytes": 96659,
-    "sshArgumentBytes": 97433,
+    "smallFileBytes": 67094,
+    "remoteBytes": 96859,
+    "sshArgumentBytes": 97633,
     "limit": 131072,
     "allFit": true
   },
@@ -264,8 +264,11 @@
   "noAutomaticArchive": true,
   "intentDurabilityCorrection": {
     "baselineCoreCommit": "beb0b8b0f03e0d6cc14bb7751a4eea72267e3f6d",
-    "oneAddedLine": "os.fsync(evidence_dir)",
-    "position": "Immediately after exclusive/fsynced intent write and before rename dispatch",
+    "sourceOnlyIntermediateCommit": "242fbd8f56b10ae9ba59ce82f0669d101433b9de",
+    "addedOperations": [
+      "Open existing ev.parent with O_DIRECTORY|O_NOFOLLOW and retain FD",
+      "After intent file fsync, fsync evidence_dir and evidence_parent_dir before rename"
+    ],
     "retainedPostMoveDirectoryFsyncs": true,
     "newGate": false
   }
