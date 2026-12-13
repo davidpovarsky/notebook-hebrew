@@ -1,0 +1,38 @@
+Command line invocation:
+    /Applications/Xcode_27.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/_temp/notebook-editor-uikit-unit5-c808f3c2dba0-49125783067-1/derived/Build/Products/NotebookEditorSDKNativeHost_iphonesimulator27.0-arm64.xctestrun -destination "platform=iOS Simulator,id=DDCC9A4E-C26A-4F2A-8A0C-407FA9498F84" -destination-timeout 60 -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 -resultBundlePath /Users/runner/work/_temp/notebook-editor-uikit-unit5-c808f3c2dba0-49125783067-1/uikit-test/Tests.xcresult "-only-testing:NotebookEditorSDKNativeTests/RichTableLayoutTests/testImportedAsymmetricPaddingUsesTheMeasuredNativeTextFrame" "-only-testing:NotebookEditorSDKNativeTests/RichTableLayoutTests/testVerticalAlignmentKeepsHebrewCaretsAndHitTestingInTheDrawnText" "-only-testing:NotebookEditorSDKNativeTests/RichTableLayoutTests/testLargeInsetsCannotShrinkTheTextContainerOutsideItsCell" "-only-testing:NotebookEditorSDKNativeTests/FileOpenerTests/testEachLivePickerKeepsItsOwnSelectionDelegate" "-only-testing:NotebookEditorSDKNativeTests/FileOpenerTests/testCancellationIsTerminalAndReleasesCompletionOwner"
+
+Writing result bundle at path:
+	/Users/runner/work/_temp/notebook-editor-uikit-unit5-c808f3c2dba0-49125783067-1/uikit-test/Tests.xcresult
+
+Test Suite 'Selected tests' started at 2026-12-13 15:16:05.330.
+Test Suite 'NotebookEditorSDKNativeTests.xctest' started at 2026-12-13 15:16:05.331.
+Test Suite 'FileOpenerTests' started at 2026-12-13 15:16:05.331.
+Test Case '-[NotebookEditorSDKNativeTests.FileOpenerTests testCancellationIsTerminalAndReleasesCompletionOwner]' started.
+Test Case '-[NotebookEditorSDKNativeTests.FileOpenerTests testCancellationIsTerminalAndReleasesCompletionOwner]' passed (0.019 seconds).
+Test Case '-[NotebookEditorSDKNativeTests.FileOpenerTests testEachLivePickerKeepsItsOwnSelectionDelegate]' started.
+Test Case '-[NotebookEditorSDKNativeTests.FileOpenerTests testEachLivePickerKeepsItsOwnSelectionDelegate]' passed (0.001 seconds).
+Test Suite 'FileOpenerTests' passed at 2026-12-13 15:16:05.357.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.020 (0.025) seconds
+Test Suite 'RichTableLayoutTests' started at 2026-12-13 15:16:05.357.
+Test Case '-[NotebookEditorSDKNativeTests.RichTableLayoutTests testImportedAsymmetricPaddingUsesTheMeasuredNativeTextFrame]' started.
+Test Case '-[NotebookEditorSDKNativeTests.RichTableLayoutTests testImportedAsymmetricPaddingUsesTheMeasuredNativeTextFrame]' passed (0.064 seconds).
+Test Case '-[NotebookEditorSDKNativeTests.RichTableLayoutTests testLargeInsetsCannotShrinkTheTextContainerOutsideItsCell]' started.
+Test Case '-[NotebookEditorSDKNativeTests.RichTableLayoutTests testLargeInsetsCannotShrinkTheTextContainerOutsideItsCell]' passed (0.003 seconds).
+Test Case '-[NotebookEditorSDKNativeTests.RichTableLayoutTests testVerticalAlignmentKeepsHebrewCaretsAndHitTestingInTheDrawnText]' started.
+Test Case '-[NotebookEditorSDKNativeTests.RichTableLayoutTests testVerticalAlignmentKeepsHebrewCaretsAndHitTestingInTheDrawnText]' passed (0.040 seconds).
+Test Suite 'RichTableLayoutTests' passed at 2026-12-13 15:16:05.465.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.107 (0.108) seconds
+Test Suite 'NotebookEditorSDKNativeTests.xctest' passed at 2026-12-13 15:16:05.465.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.127 (0.134) seconds
+Test Suite 'Selected tests' passed at 2026-12-13 15:16:05.465.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.127 (0.135) seconds
+2026-12-13 15:16:05.887 xcodebuild[11056:35256] [MT] IDETestOperationsObserverDebug: 26.774 elapsed -- Testing started completed.
+2026-12-13 15:16:05.887 xcodebuild[11056:35256] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-13 15:16:05.887 xcodebuild[11056:35256] [MT] IDETestOperationsObserverDebug: 26.774 sec, +26.774 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/notebook-editor-uikit-unit5-c808f3c2dba0-49125783067-1/uikit-test/Tests.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
