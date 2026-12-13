@@ -1,0 +1,9 @@
+# Both-cache restore03: pre-copy resource refusal
+
+The single authorized original3c222 invocation returned FAILED with a bare `AssertionError: `. Its two recorded probes returned Aqua and physical memory17,179,869,184 bytes. Original source places the refusal at the fresh availability/pressure or combined disk/RAM boundary before producer census, source710, packet, retained-artifact qualification, locks and cache creation. The failing operand was not persisted; it is not attributed to RAM, pressure, disk or package state. Later closure free-space data is not substituted for entry evidence.
+
+No source-cache copy, package restoration, rename, resolver or Archive began. No package file or directory was created, no partial destination is claimed, and no lock was acquired. The previous one-time preserved artifact remains governed by its immutable fe4 receipt; this attempt did not reach its verification and does not rewrite that history.
+
+Independent physical return covers exactly5 PIDs/4 process groups absent in two complete kernel samples2.011369 seconds apart. The original aggregate includes natural independent observer0 and two empty known GCP observations. The genuine provider failed1 naturally within the original120-second deadline. This qualifies recorded-scope return only; it does not claim global closure, four free-lock observations or an observed lease-absence sample.
+
+The actual admission, provider texts, original existing Mac probe/result/physical bytes and eight exact GCP metadata files are retained. Source provenance is the immutable staged8-file source, actual GCP entry and admission. The generated remote-source file was not separately reread, and no raw-file equality claim is made for it. No additional resource probe, opaque artifact read, retry, reverse move or successor occurred during custody collection. Retained files are not claimed freed; prospective allocation release is Root’s separate decision.

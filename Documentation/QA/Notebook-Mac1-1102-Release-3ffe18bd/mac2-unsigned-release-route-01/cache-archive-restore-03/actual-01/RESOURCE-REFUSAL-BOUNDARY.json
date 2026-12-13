@@ -1,0 +1,118 @@
+{
+  "schema": "NotebookBothCacheResourceRefusalBoundary.v1",
+  "sourceCommit": "3c222c0bbcf3b57e1aabd06c6add9f2f09dc4f06",
+  "workerSHA256": "648f29a0acbde0641ee5699faddd3449e7c4d60a018bd03691c46278af07dc0f",
+  "actualError": "AssertionError: ",
+  "completedRecordedProbes": [
+    {
+      "label": "manager",
+      "pid": 96660,
+      "stdout": "Aqua\n",
+      "exitCode": 0
+    },
+    {
+      "label": "physical-memory",
+      "pid": 96663,
+      "stdout": "17179869184\n",
+      "exitCode": 0
+    }
+  ],
+  "sourceExcerpt": [
+    {
+      "line": 219,
+      "text": "    for key in [\"peerAdditionalBudgetBytes\",\"peerAdditionalRAMBytes\",\"operatingDiskMarginBytes\",\"operatingRAMMarginBytes\"]:"
+    },
+    {
+      "line": 220,
+      "text": "        assert type(ad[key]) is int and ad[key]>=0"
+    },
+    {
+      "line": 221,
+      "text": "    assert ad[\"operatingDiskMarginBytes\"]>=plan[\"operatingDiskMarginBytes\"] and ad[\"operatingRAMMarginBytes\"]>=plan[\"operatingRAMMarginBytes\"]"
+    },
+    {
+      "line": 222,
+      "text": "    assert ad[\"currentPeerEvidenceReference\"] and isinstance(ad[\"joinedProducerPIDs\"],list)"
+    },
+    {
+      "line": 223,
+      "text": "    assert probe(\"manager\",[\"/bin/launchctl\",\"managername\"],4).decode().strip()==\"Aqua\""
+    },
+    {
+      "line": 224,
+      "text": "    fresh=memory_observation(deadline=min(work_deadline,time.monotonic()+6))"
+    },
+    {
+      "line": 225,
+      "text": "    hw=int(probe(\"physical-memory\",[\"/usr/sbin/sysctl\",\"-n\",\"hw.memsize\"],3))"
+    },
+    {
+      "line": 226,
+      "text": "    needdisk=plan[\"newDiskForecastBytes\"]+ad[\"operatingDiskMarginBytes\"]+ad[\"peerAdditionalBudgetBytes\"]"
+    },
+    {
+      "line": 227,
+      "text": "    needram=plan[\"ownRAMForecastBytes\"]+ad[\"operatingRAMMarginBytes\"]+ad[\"peerAdditionalRAMBytes\"]"
+    },
+    {
+      "line": 228,
+      "text": "    assert fresh[\"available\"] and fresh[\"pressure\"]<4"
+    },
+    {
+      "line": 229,
+      "text": "    assert shutil.disk_usage(src).free>needdisk and hw*fresh[\"freePercent\"]/100>=needram"
+    },
+    {
+      "line": 230,
+      "text": "    census=probe(\"producer-census\",[\"/bin/ps\",\"-axo\",\"pid=,comm=\"],3).decode().splitlines()"
+    },
+    {
+      "line": 231,
+      "text": "    producer_names={\"xcodebuild\",\"swift-frontend\",\"swiftc\",\"clang\",\"xctest\"}"
+    },
+    {
+      "line": 232,
+      "text": "    producers=[{\"pid\":int(x.split(None,1)[0]),\"executable\":x.split(None,1)[1]} for x in census if len(x.split(None,1))==2 and Path(x.split(None,1)[1]).name in producer_names]"
+    },
+    {
+      "line": 233,
+      "text": "    assert all(p[\"pid\"] in ad[\"joinedProducerPIDs\"] for p in producers),(\"Unjoined producer\",producers)"
+    },
+    {
+      "line": 234,
+      "text": "    write(ev/\"FRESH-ADMISSION.json\",{\"at\":now(),\"memory\":fresh,\"freeBytes\":shutil.disk_usage(src).free,\"requiredDiskBytes\":needdisk,\"requiredRAMBytes\":needram,\"producers\":producers,\"peerReference\":ad[\"currentPeerEvidenceReference\"]})"
+    },
+    {
+      "line": 235,
+      "text": "    for binding in [plan[\"sourceStageResult\"],plan[\"sourceStageFull\"],plan[\"archiveProfileRead\"],plan[\"archiveProfileFull\"],plan[\"archiveManagedPlan\"],plan[\"donorManagedLease\"],plan[\"priorCopyResult\"],plan[\"priorCopyFull\"]]:receipt(binding)"
+    }
+  ],
+  "candidateUnrecordedConditions": [
+    {
+      "line": 228,
+      "condition": "assert fresh[\"available\"] and fresh[\"pressure\"]<4"
+    },
+    {
+      "line": 229,
+      "condition": "assert shutil.disk_usage(src).free>needdisk and hw*fresh[\"freePercent\"]/100>=needram"
+    }
+  ],
+  "exactFailingOperandKnown": false,
+  "resourceScalarsPersistedBeforeRefusal": false,
+  "requiredRAMBytes": 9663676416,
+  "requiredDiskBytes": 13606322176,
+  "physicalRAMFromExistingProbe": 17179869184,
+  "laterPhysicalFreeBytes": 53652877312,
+  "laterPhysicalFreeBytesIsEntryProof": false,
+  "locksAcquired": [],
+  "producerCensusReached": false,
+  "tracked710Reached": false,
+  "packetOrArtifactQualified": false,
+  "cacheCopyStarted": false,
+  "packageRestoreStarted": false,
+  "packageFilesCreated": 0,
+  "packageDirectoriesCreated": 0,
+  "unknownValuesPreserved": true,
+  "newMeasurementPerformed": false,
+  "automaticRetry": false
+}
