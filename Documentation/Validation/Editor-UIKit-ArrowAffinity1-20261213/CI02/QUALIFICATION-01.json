@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "at": "2026-12-13T19:53:05.377203+00:00",
+  "sourceSHA": "14050a391cea4867a7d4b98644ee671a7238fdb7",
+  "controlSHA": "b048276d5139c55c25d377d537e0b43c4a4a16be",
+  "runID": 49153652899,
+  "jobID": 151206054068,
+  "runnerID": 1000033775,
+  "providerConclusion": "failure",
+  "producerFileCount": 94,
+  "producerIndexSHA256": "a635d1b02f602d78e46d6f5bc3f0e4c32c90ab37de2b583ee171e41769b0ae8a",
+  "everyProducerFileSHAAndSizeVerified": true,
+  "controlsCheckedAgainstExactGitCommit": 13,
+  "sourceFilesVerified": 449,
+  "sourceBytesVerified": 9039445,
+  "sourceGitModesBlobsBytesAndSHA256Verified": true,
+  "physicalRawSHA256": "831cd60ac5fb1b2e843f7be05179e251bd4438c16631744b366367c0d68be7a1",
+  "rawPhysicalStatus": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+  "originalRawUnchanged": true,
+  "fullJobRawSHA256": "995a0a8b8ab00dd82d6b0a3de79f1fab7e510acdfef68e53b12e14ca4e172101",
+  "nativeStatus": "NOT_RUN",
+  "qualification": "BFT_SIGNATURES_RESOURCES_AND_CUSTODY_PASS; NATIVE_NOT_RUN_TIMEOUT",
+  "BFTStatus": "PASS",
+  "signatureCount": 4,
+  "productMembers": 319,
+  "productsLogicalBytes": 253721781,
+  "productsArchiveBytes": 81365199,
+  "productsSHA256": "0867db07bd66b33c648d720e7547888d44236a6436248a3fa6cd3bf0c61e8698",
+  "productsManifestSHA256": "0a2980bc222f519e75d4af9353020d610198505f034b9bf5d0dfc1322ea66b84",
+  "everyProductSizeModeSHA256CRCVerified": true,
+  "AppleDoubleEntries": [
+    "__MACOSX/Products/Debug-iphonesimulator/._PackageFrameworks",
+    "__MACOSX/Products/._Debug-iphonesimulator"
+  ],
+  "executedCases": 0,
+  "testLogBytes": 0,
+  "nativeOriginalDeadlineSeconds": 360,
+  "phases": [
+    {
+      "path": "uikit-build/OWNED-PHASE-EXIT-build.json",
+      "phase": "build",
+      "pid": 2316,
+      "identity": {
+        "pid": 2316,
+        "ppid": 1515,
+        "pgid": 2316,
+        "birth": [
+          1797190296,
+          949501
+        ]
+      },
+      "seconds": 462.2498625410001,
+      "returncode": 0,
+      "timedOut": false,
+      "cleanupActions": []
+    },
+    {
+      "path": "uikit-build/OWNED-PHASE-EXIT-resolve.json",
+      "phase": "resolve",
+      "pid": 1547,
+      "identity": {
+        "pid": 1547,
+        "ppid": 1515,
+        "pgid": 1547,
+        "birth": [
+          1797190267,
+          634144
+        ]
+      },
+      "seconds": 27.259781749999988,
+      "returncode": 0,
+      "timedOut": false,
+      "cleanupActions": []
+    },
+    {
+      "path": "uikit-test/OWNED-PHASE-EXIT-boot.json",
+      "phase": "boot",
+      "pid": 17802,
+      "identity": {
+        "pid": 17802,
+        "ppid": 17377,
+        "pgid": 17802,
+        "birth": [
+          1797190772,
+          534920
+        ]
+      },
+      "seconds": 3.735257875000002,
+      "returncode": 0,
+      "timedOut": false,
+      "cleanupActions": []
+    },
+    {
+      "path": "uikit-test/OWNED-PHASE-EXIT-bootstatus.json",
+      "phase": "bootstatus",
+      "pid": 17961,
+      "identity": {
+        "pid": 17961,
+        "ppid": 17377,
+        "pgid": 17961,
+        "birth": [
+          1797190776,
+          316205
+        ]
+      },
+      "seconds": 87.07558616699998,
+      "returncode": 0,
+      "timedOut": false,
+      "cleanupActions": []
+    },
+    {
+      "path": "uikit-test/OWNED-PHASE-EXIT-diagnostic-sample.json",
+      "phase": "diagnostic-sample",
+      "pid": 18599,
+      "identity": {
+        "pid": 18599,
+        "ppid": 17377,
+        "pgid": 18599,
+        "birth": [
+          1797191051,
+          2076
+        ]
+      },
+      "seconds": 18.501629833999914,
+      "returncode": -15,
+      "timedOut": true,
+      "cleanupActions": [
+        {
+          "signal": "SIGTERM",
+          "scope": "owned-process-group",
+          "identity": {
+            "pid": 18599,
+            "ppid": 17377,
+            "pgid": 18599,
+            "birth": [
+              1797191051,
+              2076
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "path": "uikit-test/OWNED-PHASE-EXIT-shutdown.json",
+      "phase": "shutdown",
+      "pid": 18706,
+      "identity": {
+        "pid": 18706,
+        "ppid": 17377,
+        "pgid": 18706,
+        "birth": [
+          1797191283,
+          278513
+        ]
+      },
+      "seconds": 50.91532287500013,
+      "returncode": 0,
+      "timedOut": false,
+      "cleanupActions": []
+    },
+    {
+      "path": "uikit-test/OWNED-PHASE-EXIT-test.json",
+      "phase": "test",
+      "pid": 18183,
+      "identity": {
+        "pid": 18183,
+        "ppid": 17377,
+        "pgid": 18183,
+        "birth": [
+          1797190863,
+          635702
+        ]
+      },
+      "seconds": 414.324270417,
+      "returncode": -15,
+      "timedOut": true,
+      "cleanupActions": [
+        {
+          "signal": "SIGTERM",
+          "scope": "owned-process-group",
+          "identity": {
+            "pid": 18183,
+            "ppid": 17377,
+            "pgid": 18183,
+            "birth": [
+              1797190863,
+              635702
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "diagnosticDeclaredDeadlineSeconds": 15,
+  "diagnosticActualSeconds": 18.501629833999914,
+  "diagnosticStatus": "DIAGNOSTIC_ERROR",
+  "diagnosticNativeSignals": [],
+  "noCausalFailureClaimFromSampler": true,
+  "qualifiedFullPhysicalClosure": true,
+  "allGUIPlistsJoinActualCheckedLabels": true,
+  "allOriginalPhaseChildrenReapedAndGroupsClosed": true,
+  "sourceUnchanged": true,
+  "nextPhaseAllocation": 0,
+  "pins": [
+    {
+      "identity": "beautiful-mermaid-swift",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/lukilabs/beautiful-mermaid-swift",
+      "state": {
+        "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+        "version": "1.0.4"
+      }
+    },
+    {
+      "identity": "elk-swift",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/lukilabs/elk-swift",
+      "state": {
+        "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+        "version": "1.0.2"
+      }
+    },
+    {
+      "identity": "swiftmath",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/mgriebling/SwiftMath",
+      "state": {
+        "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+        "version": "1.7.3"
+      }
+    },
+    {
+      "identity": "swiftsoup",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/scinfu/SwiftSoup.git",
+      "state": {
+        "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+        "version": "2.14.4"
+      }
+    }
+  ]
+}
