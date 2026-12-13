@@ -163,3 +163,38 @@ original sources and scopes; they do not qualify this new binding.
 Linux Swift 6.3.3 syntax receipts are retained under `Verification/` with exact
 input hashes and commands. Syntax parsing does not resolve imports, type-check
 modules, link native artifacts or establish a passing XCTest method.
+
+## Source identity inspection
+
+`inspectSourceImport(in:)` delegates to the original source-v1 `inspectManagedSource`
+endpoint inside this child's native operation. It joins the returned signed
+logical identity to the selected `UnifiedDocumentReference`; account, network,
+Space, object and workspace checks remain in the original producer. Inspection
+can remain available when an original editor has removed the importer's paragraph.
+It does not recover write authority, permit overwrite, create a source mapping or
+return an operation/batch acknowledgement. Callers must preserve the original
+`currentState` and optional current reference.
+
+A separate native candidate,
+`NotebookNativeSourceInspectionHostedTests/testOriginalSourceInspectionRetainsCommittedIdentityAfterChildRevocation`,
+creates its own original account/Space and source-v1 input. The callback retains
+the verified commit fields and retires only the Notebook child before delivery.
+A new child on the same live native owner resolves and inspects the committed
+identity without another commit. It also checks a wrong logical ID, retired-child
+admission, exact retained input bytes and the unchanged callback record. The
+callback journal is private **test evidence**, not acceptance of PRO-02's batch
+journal or production crash durability. This test does not remove a structural
+paragraph or qualify structural mutation.
+
+To prepare a separate project for this candidate, the existing
+`Validation/prepare-host.py` accepts `--fixture source-inspection` together with
+its required verified source-root/revision arguments and a new output directory.
+Its default `--fixture managed-editor` retains the earlier selector. Both choices
+use the same original native host files, resource finalization, Cxx linkage and
+entitlements. Neither choice opens a producer SPI or changes capability flags.
+
+The earlier managed-editor fixture at `98d52e3c95e81324c96666a7741aaaa5119a4a93`
+is byte-for-byte unchanged. The new inspection candidate currently has Swift
+syntax validation only; Apple typecheck and XCTest are **NOT_RUN**.
+The distinct structural-export native gate and exact missing original fixture
+conditions are recorded in `Validation/StructuralExport/ACCEPTANCE.md`.
