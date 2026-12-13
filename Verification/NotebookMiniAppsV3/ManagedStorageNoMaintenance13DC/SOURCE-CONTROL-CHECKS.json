@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "scope": "Python source-control fixtures executing unchanged selected function AST; unused Darwin module bindings omitted, toolchain metadata and child objects synthetic, no xcodebuild process executed",
+  "syntheticChildPID": 424242,
+  "originalSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "successorSHA256": "a8fb86bf909080d85d1616b6dea26d544e61554fdf5eae979559fcad3bf91495",
+  "cases": [
+    {
+      "name": "original plan parity",
+      "status": "PASS"
+    },
+    {
+      "name": "insufficient-capacity",
+      "status": "PASS",
+      "actualChildProcesses": 0,
+      "syntheticPopenCalls": 0,
+      "maintenanceCalls": 0,
+      "workspaceLockFree": true,
+      "expectedError": "RuntimeError: next phase cannot fit: available_bytes=4294967296 required_bytes=15032385536",
+      "returnedCode": null
+    },
+    {
+      "name": "spawn-failure",
+      "status": "PASS",
+      "actualChildProcesses": 0,
+      "syntheticPopenCalls": 1,
+      "maintenanceCalls": 0,
+      "workspaceLockFree": true,
+      "expectedError": "FileNotFoundError: intentional source-only spawn failure",
+      "returnedCode": null
+    },
+    {
+      "name": "child-success-low-disk",
+      "status": "PASS",
+      "actualChildProcesses": 0,
+      "syntheticPopenCalls": 1,
+      "maintenanceCalls": 0,
+      "workspaceLockFree": true,
+      "expectedError": null,
+      "returnedCode": 0
+    },
+    {
+      "name": "child-failure-low-disk",
+      "status": "PASS",
+      "actualChildProcesses": 0,
+      "syntheticPopenCalls": 1,
+      "maintenanceCalls": 0,
+      "workspaceLockFree": true,
+      "expectedError": null,
+      "returnedCode": 65
+    },
+    {
+      "name": "managed-path-override-refused",
+      "status": "PASS",
+      "actualChildProcesses": 0,
+      "syntheticPopenCalls": 0,
+      "maintenanceCalls": 0,
+      "workspaceLockFree": true,
+      "expectedError": "ValueError: managed wrapper owns -derivedDataPath; use manual legacy command only when necessary",
+      "returnedCode": null
+    },
+    {
+      "name": "negative-estimate-refused",
+      "status": "PASS",
+      "actualChildProcesses": 0,
+      "syntheticPopenCalls": 0,
+      "maintenanceCalls": 0,
+      "workspaceLockFree": true,
+      "expectedError": "ValueError: negative disk estimate",
+      "returnedCode": null
+    }
+  ],
+  "at": "2026-12-13T18:37:42.731562+00:00",
+  "status": "PASS_SOURCE_CONTROL_CHECKS",
+  "nativeAppleTests": "NOT_RUN",
+  "globalHelperWrites": 0,
+  "sharedCacheWrites": 0
+}

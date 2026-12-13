@@ -1,0 +1,16 @@
+--- predecessor/native_common.py
++++ successor/native_common.py
+@@ -143,8 +143,11 @@
+     return record
+ 
+ def wrapper(need_gib, margin_gib):
+-    return ["/Users/m1/.local/bin/mac-storage", "build", *ALLOCATION,
+-            "--need-gib", str(need_gib), "--margin-gib", str(margin_gib),
++    private_helper = ROOT / "managed-storage-no-maintenance13dc"
++    for name, expected in {'mac_storage612.original.py': '612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9', 'mac_storage_no_maintenance.py': 'a8fb86bf909080d85d1616b6dea26d544e61554fdf5eae979559fcad3bf91495', 'storage_pressure_v4.py': '6444822d29833c700ef25d8cc73c9afc474d589a6b66851bee5d1f237f3218c3', 'storage_retire_v4.py': '7119ab0db1026d2537d855b16d807d01a6b8705549080dd605ef530ec33eb15a'}.items():
++        assert sha(private_helper / name) == expected, name
++    return ["/opt/homebrew/bin/python3.12", "-B", str(private_helper / "mac_storage_no_maintenance.py"),
++            "build", *ALLOCATION, "--need-gib", str(need_gib), "--margin-gib", str(margin_gib),
+             "--", "/usr/bin/xcodebuild"]
+ 
+ def phase(ev, name, command, timeout):

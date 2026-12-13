@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_71cd6f78ae154f7abe62b4e612550390/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_71cd6f78ae154f7abe62b4e612550390/script.py\", line 20, in <module>\n    pct=int(re.search(r'System-wide memory free percentage: (\\d+)%',subprocess.check_output(['/usr/bin/memory_pressure','-Q'],text=True,timeout=8)).group(1));total=int(subprocess.check_output(['/usr/sbin/sysctl','-n','hw.memsize'],text=True,timeout=3));available=total*pct//100;free=shutil.disk_usage(ROOT).free;assert available>=int(6.25*1024**3) and free>=int(8.05*1024**3),(available,free)\nAssertionError: (6528350289, 15514980352)",
+  "duration": 1.88,
+  "returncode": 1,
+  "hub_request_id": "hreq_8d1b1313404c4b63"
+}
