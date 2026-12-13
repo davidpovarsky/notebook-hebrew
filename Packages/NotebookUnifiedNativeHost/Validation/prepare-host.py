@@ -17,6 +17,10 @@ SELECTOR = ("NotebookUnifiedNativeHostTests/NotebookNativeManagedEditorHostedTes
 TEST_FIXTURES = {
     "managed-editor": (
         "NotebookNativeManagedEditorHostedTests.swift", SELECTOR),
+    "managed-assets": (
+        "NotebookNativeManagedAssetsHostedTests.swift",
+        "NotebookUnifiedNativeHostTests/NotebookNativeManagedAssetsHostedTests/"
+        "testOriginalPNGAndPDFExportPreservesBytesAndRefusesRetiredChild"),
     "source-inspection": (
         "NotebookNativeSourceInspectionHostedTests.swift",
         "NotebookUnifiedNativeHostTests/NotebookNativeSourceInspectionHostedTests/"

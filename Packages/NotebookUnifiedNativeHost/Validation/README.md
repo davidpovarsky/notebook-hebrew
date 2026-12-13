@@ -116,3 +116,14 @@ The generated Xcode project passed actual Apple plist parsing but remains source
 preparation only. Apple compilation, module type checking, linking and execution
 of the hosted test are still **NOT_RUN**. The original failed installation and rejected donor copies remain
 documented separately; they were not converted into passing receipts.
+
+## Separate consumer fixtures
+
+The optional `--fixture source-inspection` selects the source-v1 identity
+inspection scenario. `--fixture managed-assets` selects the real PNG/PDF
+ordinary attachment export scenario documented in
+[ManagedAssets/ACCEPTANCE.md](ManagedAssets/ACCEPTANCE.md). Each uses a new
+output directory and the exact selected Notebook commit. Neither selection
+changes the default frozen managed-editor input or its receipts. These newer
+fixtures also remain source candidates until actual Apple compilation and
+native execution are recorded.
