@@ -22,7 +22,32 @@ let bridgeProductPackage: String
 let presentationProductPackage: String
 let platformProductPackage: String
 let textStudioProductPackage: String
-if let suppliedRoot = ProcessInfo.processInfo.environment["NOTEBOOK_HANLIN_SDK_ROOT"] {
+let notebookRoot = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+    .appendingPathComponent("../..").standardizedFileURL
+let installedSDK = notebookRoot.appendingPathComponent("Vendor/HanlinSDK")
+let explicitSDK = ProcessInfo.processInfo.environment["NOTEBOOK_HANLIN_SDK_ROOT"]
+let documentsSDK = ProcessInfo.processInfo.environment["NOTEBOOK_UNIFIED_DOCUMENTS_ROOT"]
+    .map { $0 + "/Dependencies/Hanlin" }
+let defaultSDK = FileManager.default.fileExists(atPath: installedSDK.appendingPathComponent("Package.swift").path)
+    ? installedSDK.path : nil
+let selectedSDK = explicitSDK ?? documentsSDK ?? defaultSDK
+if let suppliedRoot = selectedSDK {
+    if explicitSDK == nil && documentsSDK == nil {
+        let lockURL = notebookRoot.appendingPathComponent("Tools/Hanlin/HanlinSDK.lock.json")
+        let receiptURL = installedSDK.appendingPathComponent(".hanlin-sdk/installation.json")
+        guard let lockData = try? Data(contentsOf: lockURL),
+              let lock = try? JSONSerialization.jsonObject(with: lockData) as? [String: Any],
+              let receiptData = try? Data(contentsOf: receiptURL),
+              let receipt = try? JSONSerialization.jsonObject(with: receiptData) as? [String: Any],
+              receipt["state"] as? String == "installed",
+              let revision = lock["revision"] as? String,
+              receipt["revision"] as? String == revision,
+              let requested = lock["products"] as? [String],
+              let installed = receipt["products"] as? [String],
+              Set(requested) == Set(installed) else {
+            fatalError("Run python3 Tools/Hanlin/prepare.py for Notebook's committed original SDK profile.")
+        }
+    }
     let root = URL(fileURLWithPath: suppliedRoot).standardizedFileURL.resolvingSymlinksInPath()
     guard suppliedRoot.hasPrefix("/"),
           FileManager.default.fileExists(atPath: root.appendingPathComponent("Package.swift").path) else {

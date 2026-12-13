@@ -1,0 +1,446 @@
+{
+  "cLanguageStandard" : null,
+  "cxxLanguageStandard" : null,
+  "defaultLocalization" : "en",
+  "dependencies" : [
+    {
+      "fileSystem" : [
+        {
+          "identity" : "notebookkit",
+          "path" : "/mnt/development/projects/notebook-pro01-gilad-v3-3ebed39c/Packages/NotebookKit",
+          "productFilter" : null,
+          "traits" : [
+            {
+              "name" : "default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fileSystem" : [
+        {
+          "identity" : "hanlinsdk",
+          "nameForTargetDependencyResolutionOnly" : "HanlinSDK",
+          "path" : "/mnt/development/projects/notebook-sdk13dc-native59-yoav-v3-3ebed39c-recovery02/Vendor/HanlinSDK",
+          "productFilter" : null,
+          "traits" : [
+            {
+              "name" : "default"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "name" : "NotebookHanlinMiniApps",
+  "packageKind" : {
+    "root" : [
+      "/mnt/development/projects/notebook-pro01-gilad-v3-3ebed39c/Packages/NotebookHanlinMiniApps"
+    ]
+  },
+  "pkgConfig" : null,
+  "platforms" : [
+    {
+      "options" : [
+
+      ],
+      "platformName" : "ios",
+      "version" : "27.0"
+    },
+    {
+      "options" : [
+
+      ],
+      "platformName" : "macos",
+      "version" : "27.0"
+    }
+  ],
+  "products" : [
+    {
+      "name" : "NotebookHanlinMiniApps",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "NotebookHanlinMiniApps"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "NotebookEditorMiniApps",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "NotebookEditorMiniApps"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "NotebookInlineMiniApps",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "NotebookInlineMiniApps"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "NotebookMiniAppsHost",
+      "settings" : [
+
+      ],
+      "targets" : [
+        "NotebookMiniAppsHost"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    }
+  ],
+  "providers" : null,
+  "swiftLanguageVersions" : [
+    "6"
+  ],
+  "targets" : [
+    {
+      "dependencies" : [
+        {
+          "product" : [
+            "HanlinMiniAppsBridge",
+            "HanlinSDK",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "NotebookHanlinMiniApps",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "NotebookHanlinMiniApps",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "NotebookKit",
+            "NotebookKit",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinMiniAppsPicker",
+            "HanlinSDK",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "NotebookEditorMiniApps",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "product" : [
+            "HanlinMiniAppCore",
+            "HanlinSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinPlatformContracts",
+            "HanlinSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinTextStudioMiniApp",
+            "HanlinSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "NotebookKit",
+            "NotebookKit",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinPresentationKit",
+            "HanlinSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinRichUI",
+            "HanlinSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinChatUI",
+            "HanlinSDK",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "NotebookInlineMiniApps",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "NotebookInlineMiniApps",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinMiniAppCore",
+            "HanlinSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinMiniAppsUI",
+            "HanlinSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "NotebookKit",
+            "NotebookKit",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinPresentationKit",
+            "HanlinSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinRichUI",
+            "HanlinSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinChatUI",
+            "HanlinSDK",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "NotebookMiniAppsHost",
+      "packageAccess" : true,
+      "resources" : [
+        {
+          "path" : "Resources",
+          "rule" : {
+            "process" : {
+
+            }
+          }
+        }
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "NotebookHanlinMiniApps",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinMiniAppsBridge",
+            "HanlinSDK",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "NotebookHanlinMiniAppsTests",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "product" : [
+            "HanlinMiniAppCore",
+            "HanlinSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinPlatformContracts",
+            "HanlinSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinTextStudioMiniApp",
+            "HanlinSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "NotebookInlineMiniApps",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "NotebookMiniAppsHost",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "NotebookKit",
+            "NotebookKit",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinPresentationKit",
+            "HanlinSDK",
+            null,
+            null
+          ]
+        },
+        {
+          "product" : [
+            "HanlinRichUI",
+            "HanlinSDK",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "NotebookInlineMiniAppsTests",
+      "packageAccess" : true,
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    }
+  ],
+  "toolsVersion" : {
+    "_version" : "6.2.0"
+  },
+  "traits" : [
+
+  ]
+}
