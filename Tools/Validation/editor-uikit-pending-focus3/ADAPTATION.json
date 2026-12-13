@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "sourceSHA": "8bbb4dc8abe1e84e81bd221f2ebfb1ab0bbe8ddb",
+  "sourceParent": "76e16c60999f25b541bc09c790648478910476a2",
+  "sourceFiles": 450,
+  "sourceBytes": 9095920,
+  "originalUnitDriver": {
+    "commit": "b8b10bafcfd68a5f8003a26c9d2c1fad9fd8cb96",
+    "path": "Documentation/Validation/UIKit-Rich3-20261211/run_uikit3.py",
+    "SHA256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "byteIdentical": true
+  },
+  "controllerBasis": {
+    "immediateFreshController": "2bf5b58fa6f597524b55597cc2d6d0c32450247f",
+    "freshBuildSHA256": "0807b89c81520a978c7d7a289a93c47bfb9aa89ba3ee843047735a68ef5c61ea",
+    "diagnosticSHA256": "d69412c0b8cd723bc5aaad95e92721cad90330b4d07c218b389d01343be34c4e",
+    "nativeWaitAndDeadlinesUnchanged": true,
+    "qualifierAdaptation": "Same strict exact3 raw/xcresult exact-once acceptance; all24 prior host methods reconstructed before unchanged21/17/15/14 checks."
+  },
+  "cohort": [
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusRestoresTitleAndTextInItsWindow",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusCannotRefocusALaterLoad",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusCannotOverrideANewerFocusRequest"
+  ],
+  "freshBFTRequired": true,
+  "retainedProductsUsed": false,
+  "deadlines": {
+    "resolve": 240,
+    "build": 900,
+    "boot": 60,
+    "bootstatus": 180,
+    "test": 360,
+    "extractEach": 60,
+    "shutdown": 60,
+    "termGrace": 10,
+    "killGrace": 10
+  },
+  "resourceForecast": {
+    "sourceBytes": 9095920,
+    "buildJobs": 1,
+    "workRAMGiB": 2,
+    "additionalTestDiagnosticBytes": 134217728,
+    "separateRAMReserveBytes": 536870912,
+    "sharedMacAllocation": 0
+  },
+  "diagnostic": {
+    "byteIdenticalToB4": true,
+    "noOutputThresholdSeconds": 180,
+    "sampleSeconds": 1,
+    "sampleDeadlineSeconds": 15,
+    "noNativeWaitCallback": true,
+    "failureAffectsAcceptance": false,
+    "knownObservedBudgetLimitation": "Prior sampler phases exceeded the declared15s despite separate termination/reap; actual durations and empty results remain recorded. This adaptation does not revise the original diagnostic or native360s."
+  },
+  "sourceReview": "Parent source review pending; Daniel independent SOURCE PASS of8bbb on2026-12-13. Existing load/window/request ownership and actual EditorContainer/UIResponder fixture reviewed. Linux6.4.3 parse only; Apple/Native NOT_RUN.",
+  "coverage": [
+    "Valid original title/text focus, including nil-request responder fallback",
+    "Retirement by same-byte/different-byte public load including an explicit new title request",
+    "Newer original focusText/focusTitle request before actual main-queue barrier in both directions"
+  ],
+  "limitations": [
+    "Original EditorContainer/foreground UIKit same-window cases; no cross-window, entire navigation or whole keyboard-service claim",
+    "Shared Mac allocation remains0; only actual native execution accepts this source"
+  ],
+  "acceptedCohortsNotInvoked": [
+    "NativeCaret9",
+    "AttachmentPicker2",
+    "reloadXCUI3",
+    "serializedUIKit3",
+    "FileOpener2",
+    "FolderAccessDelegate2",
+    "FolderWindow2",
+    "RichTableLayoutMac4",
+    "Kit141",
+    "WorkspaceRestoration4",
+    "ScrollRestoration3"
+  ],
+  "nativeStatus": "NOT_RUN",
+  "CIStatus": "NOT_TRIGGERED",
+  "guiBindings": {
+    "labelPrefix": "com.notebook.qa.editor-uikit-pending-focus3.",
+    "programDirectory": "Tools/Validation/editor-uikit-pending-focus3",
+    "submitSHA256": "aa7923176d8e1cd4e0c0b959250acf19fea59867a21ed7c1b6903a553365411a",
+    "labelMatchesCoordinator": true,
+    "bothProgramFilesPresentAndInSparseCheckout": true
+  },
+  "runtimeHashes": {
+    "ci_binding.py": "dd17e1777154bd31e704ff45f7f57f0956ec757431085e69e57c6b9496d80387",
+    "test_only.py": "dec79bd7d3c8bcd93e3bed42d1f93c342e0afe1e463981c67591d5abc1753028",
+    "original_uikit.py": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "coordinator.py": "27e808c10a4d96300cd08aad9c1245c46258b8a18c58bb117dd15deb0820b059",
+    "startup_diagnostic.py": "d69412c0b8cd723bc5aaad95e92721cad90330b4d07c218b389d01343be34c4e",
+    "submit_gui_job.py": "aa7923176d8e1cd4e0c0b959250acf19fea59867a21ed7c1b6903a553365411a",
+    "build_only.py": "0807b89c81520a978c7d7a289a93c47bfb9aa89ba3ee843047735a68ef5c61ea",
+    "ci_support.py": "cf39205726cb81d0d2d9396bf5a3185fd674317dbc5913ce12fe8bffae8d3b84",
+    "unit_acceptance.py": "c8a2e0b2e1d1d7b23d5136f3ad1a5bcf361d2b2208cf7ced08e8a1d1b408cf5e"
+  },
+  "separateFrozenScroll3": {
+    "sourceSHA": "b533771df231b81d624708a005833854b558101c",
+    "controlSHA": "1938fa78247a4e798b2b5b38dfaad3017ace76ae",
+    "runID": 49167631516,
+    "selectedHere": false
+  },
+  "separateFrozenWorkspace4": {
+    "sourceSHA": "da7e7ef2c1d76240a8fb0082cead699d3595707b",
+    "controlSHA": "b08cc8eb010634802a7b03f4bd07540e028ca83f",
+    "runID": 49169086429,
+    "selectedHere": false,
+    "status": "FOUR_NATIVE_PASSES_PRESERVED"
+  },
+  "separateFrozenWritingAccessibility3": {
+    "sourceSHA": "99ae2757d777b71937f7ea809a1038ab03c9448f",
+    "controlSHA": "2bf5b58fa6f597524b55597cc2d6d0c32450247f",
+    "runID": 49172669701,
+    "selectedHere": false,
+    "status": "QUEUED_UNQUALIFIED_AT_PREPARATION"
+  }
+}

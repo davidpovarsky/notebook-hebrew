@@ -1,0 +1,53 @@
+name: Notebook original UIKit pending focus regression (3)
+
+on:
+  push:
+    branches:
+      - test/notebook-uikit-pending-focus3-ci-20261213-ilan
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notebook-editor-uikit-pending-focus3-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  editor-uikit-pending-focus3:
+    if: github.ref == 'refs/heads/test/notebook-uikit-pending-focus3-ci-20261213-ilan' && github.event.repository.private == false
+    runs-on: xcode-27
+    timeout-minutes: 50
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out exact current source and isolated CI controls
+        id: checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Packages/NotebookKit/
+            /Packages/NotesSyncKit/
+            /Config/
+            /Tools/Validation/editor-uikit-pending-focus3/
+            /.github/workflows/notebook-editor-uikit-pending-focus3.yml
+
+      - name: Resolve, build and run the three original UIKit pending focus methods
+        run: python3 -B Tools/Validation/editor-uikit-pending-focus3/coordinator.py run
+
+      - name: Independently close owned processes, GUI jobs and simulator
+        if: always() && steps.checkout.outcome == 'success'
+        run: python3 -B Tools/Validation/editor-uikit-pending-focus3/coordinator.py close
+
+      - name: Preserve exact Products, raw xcresult and full receipts
+        if: always() && steps.checkout.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: notebook-uikit-pending-focus3-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/notebook-editor-uikit-pending-focus3-8bbb4dc8abe1-${{ github.run_id }}-${{ github.run_attempt }}/delivery/
+          if-no-files-found: warn
+          retention-days: 1
+          compression-level: 0
