@@ -1,0 +1,50 @@
+{
+  "schema": "NotebookMac1ReadinessPriorReadMetadata.v1",
+  "scope": "Metadata only; no unrelated process lists or partial process rows are included.",
+  "stateRead": {
+    "startedUTC": "2026-12-13T06:12:16.311Z",
+    "finishedUTC": "2026-12-13T06:12:18.393Z",
+    "hostTimestampUTC": "2026-12-13T06:12:18.159018+00:00",
+    "ok": true,
+    "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "kernel": "27.0.0",
+    "arch": "arm64",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "uptimeSeconds": null,
+    "loadAverage": null,
+    "processFieldsSupplied": false,
+    "availableMemoryFieldsSupplied": false,
+    "pressureFieldsSupplied": false,
+    "diskFieldsSupplied": false,
+    "outcome": "STATE_RESPONDED_WITHOUT_REQUIRED_READINESS_FIELDS"
+  },
+  "plainProcessRead": {
+    "startedUTC": "2026-12-13T06:16:26.623Z",
+    "finishedUTC": "2026-12-13T06:16:29.084Z",
+    "command": "/bin/ps -axo pid=,ppid=,pgid=,rss=,comm=",
+    "requestedTimeoutSeconds": 3,
+    "providerReturnCode": 0,
+    "providerDurationSeconds": 0.15,
+    "truncation": {
+      "response_truncated": true,
+      "original_bytes": 368579,
+      "delivered_bytes": 124447,
+      "continuation_available": false,
+      "execution_status": "completed"
+    },
+    "outcome": "DELIVERED_CENSUS_COMPLETENESS_UNQUALIFIED",
+    "followingScalarOrDiskCalls": 0,
+    "opportunityDeadlineUTC": "2026-12-13T06:16:56.623Z",
+    "clientStopRecordUTC": "2026-12-13T06:17:00.345Z",
+    "visibleMatchInterpretation": "No complete original-veto match was visible; this supplied no absence, capacity, GUI or admission claim.",
+    "rawUnrelatedOutputPublished": false
+  },
+  "laterCorrectedRead": {
+    "source": "READ.py",
+    "result": "RESULT.raw.json",
+    "provider": "PROVIDER.raw.json",
+    "doesNotRewritePriorOutcomes": true,
+    "admissionQualified": false,
+    "exclusiveGUIQualified": false
+  }
+}

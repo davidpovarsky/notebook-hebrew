@@ -1,0 +1,67 @@
+{
+  "schema": "NotebookMac1BoundedReadCustody.v1",
+  "repository": "davidpovarsky/notebook-hebrew",
+  "branch": "qa/notebook-mac1-readiness-062206-20261213-3ffe18bd",
+  "parentCommit": "c363cb37ff68950305526a30322c7ef7fc78c29f",
+  "directory": "Documentation/QA/Notebook-Mac1-1102-Release-3ffe18bd/readiness-read-20261213-062206",
+  "owner": "/root/apple_notes_sync",
+  "hostID": "host_4b47bdb65d00e49d",
+  "linkID": "link_6b05f2866b80819186b74f8c85154eac",
+  "purpose": "One authorized corrected in-memory summary of the original producer and capacity reads; no import or Archive admission.",
+  "requestUTC": "2026-12-13T06:22:04.361Z",
+  "responseUTC": "2026-12-13T06:22:07.319Z",
+  "wholeDeadlineUTC": "2026-12-13T06:22:34.361Z",
+  "workerDeadlineUTC": "2026-12-13T06:22:32.361Z",
+  "toolTimeoutSeconds": 28,
+  "sourceSHA256": "fcb5840d0b5d9c60f5936956317c99f80dc84e76a41b673116da048f2f53b16d",
+  "commandSHA256": "607fab04770434dd2bd2f07dc3418b43494ae7aa1f932cbe270a5448bbc723e7",
+  "observedProviderReturnCode": 0,
+  "observedProviderDurationSeconds": 0.21,
+  "providerTextAndStructuredJoin": true,
+  "summaryComplete": true,
+  "bounds": {
+    "wholeSeconds": 30,
+    "maxRSSBytes": 268435456,
+    "maxMetadataBytes": 1048576
+  },
+  "actual": {
+    "endToEndMilliseconds": 2958,
+    "capturedOutputBytes": 368083,
+    "capturedPlusSummaryBytes": 370993,
+    "combinedPeakRSSUpperBoundBytes": 20283392,
+    "processRowCount": 1648,
+    "originalVetoMatches": 0
+  },
+  "limitations": {
+    "pointInTimeOnly": true,
+    "exclusiveGUI": false,
+    "importAdmission": false,
+    "ArchiveAdmission": false,
+    "globalClosure": false
+  },
+  "publication": {
+    "method": "Existing isolated QA Git API evidence route",
+    "GCPHostCalls": 0,
+    "MacHostCalls": 0,
+    "productOrReleaseRefUpdates": 0,
+    "rawUnrelatedProcessListPublished": false
+  },
+  "files": {
+    "READ.py": {
+      "bytes": 4883,
+      "sha256": "fcb5840d0b5d9c60f5936956317c99f80dc84e76a41b673116da048f2f53b16d"
+    },
+    "RESULT.raw.json": {
+      "bytes": 2910,
+      "sha256": "f15295a02fda698335ac4fef18252004b47ca2bff18a7a96eb35e12e96dbf968"
+    },
+    "PROVIDER.raw.json": {
+      "bytes": 3200,
+      "sha256": "6105eff21afaea790dae2df5367e71e721fb0a460e1503082504c5e95eae794c"
+    },
+    "HISTORY.metadata.json": {
+      "bytes": 1873,
+      "sha256": "78b0d554ccdacaabe7d63dc1a6fbd7d86fa81a7436584e4b7c8df01423460e61"
+    }
+  }
+}
