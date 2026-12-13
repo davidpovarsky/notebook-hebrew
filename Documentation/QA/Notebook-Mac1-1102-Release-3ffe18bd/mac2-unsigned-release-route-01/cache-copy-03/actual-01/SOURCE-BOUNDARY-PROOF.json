@@ -1,0 +1,33 @@
+{
+  "schema": "NotebookCopy03TimestampAdmissionFailureBoundary.v1",
+  "sourceCommit": "c391b700c62b54a5868ff3ac8610a4c7cb4e7d0d",
+  "reviewedRemoteSHA256": "4b928b0379cf2fef990f14bae0b790ffc00cd40337858f08242c34a3bd2c9622",
+  "actualRemoteSHA256": "6f1670cac6ca3dc2d4afd3215fe33164a6066f61c0558d69d5fca9c0c4377866",
+  "actualRemoteBytes": 66715,
+  "exactReplacementOnly": [
+    "AD=ROOT_FILL_FRESH_ADMISSION",
+    "FILES=ROOT_FILL_SMALL_FILES"
+  ],
+  "actualAdmissionSHA256": "a31aa960cd50a5b6315aba6e0f1b0ae15640a3b0c2a6978d65bed56cf15cbb6c",
+  "failureLine": 12,
+  "failureLineSource": "deadline=datetime.datetime.fromisoformat(AD[\"absoluteDeadlineUTC\"]).timestamp()",
+  "firstControlDirectoryCreationLine": 42,
+  "launcherExecLine": 52,
+  "sourceInference": "The complete actual traceback stops at timestamp parsing, before the unchanged remote program creates its control/evidence trees or execs the launcher. No worker, donor/cache/source710/lock/managed-lease phase was entered by this program. This is a source-flow finding, not a new physical observer or global closure claim.",
+  "remotePIDRecorded": false,
+  "originalRemoteMutationUnknownPreserved": true,
+  "originalRemoteFullQualified": false,
+  "checks": {
+    "sourceTemplateExact": true,
+    "originalADExact": true,
+    "providerFailedNatural": true,
+    "stderrExactTimestamp": true,
+    "line12Matches": true,
+    "controlCreationLater": true,
+    "launcherExecLater": true,
+    "SSHNatural1": true,
+    "GCPKnownReturn2x": true,
+    "remoteFullMissing": true,
+    "noNativeEntryOutput": true
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "schema": "NotebookCopy03FailedSavedReceiptCustody.v1",
+  "operationRepeated": false,
+  "sourceCommit": "c391b700c62b54a5868ff3ac8610a4c7cb4e7d0d",
+  "readers": [
+    {
+      "source": "import sys\nsys.dont_write_bytecode=True\nimport os,json,hashlib,stat,signal\nsignal.alarm(20)\nROOT=\"/mnt/development/projects/evidence/notebook-cache-copy03-c391b700-20261213-3ffe18bd/actual-01\"\nNAMES=[\"TRANSPORT-RESULT.json\",\"PHYSICAL-CLOSURE.json\",\"import-STDERR.log\",\"import-STDOUT.log\",\"import-SSH-ENTRY.json\"]\nrows={}\nfor name in NAMES:\n path=ROOT+'/'+name\n fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)\n with os.fdopen(fd,'rb') as f:\n  s=os.fstat(f.fileno());assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_size<=65536\n  b=f.read(65537);assert len(b)==s.st_size\n rows[name]={'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'raw':b.decode(),'identity':{'device':s.st_dev,'inode':s.st_ino,'uid':s.st_uid,'gid':s.st_gid,'mode':stat.S_IMODE(s.st_mode)}}\nprint(json.dumps({'readOnly':True,'children':0,'MacCalls':0,'files':rows}),flush=True)\n",
+      "provider": 0,
+      "files": {
+        "TRANSPORT-RESULT.json": {
+          "bytes": 469,
+          "sha256": "6e049b6b15c2c12309fd261a4922a239e9c2a7ae7e0b468b2c1e363f7e8438c9",
+          "identity": {
+            "device": 2049,
+            "inode": 2104241,
+            "uid": 0,
+            "gid": 1003,
+            "mode": 420
+          }
+        },
+        "PHYSICAL-CLOSURE.json": {
+          "bytes": 635,
+          "sha256": "25dc3baa70efd7c602316ebe818a7b7c9414f44339227ef3241c7cbd9316b01d",
+          "identity": {
+            "device": 2049,
+            "inode": 2104242,
+            "uid": 0,
+            "gid": 1003,
+            "mode": 420
+          }
+        },
+        "import-STDERR.log": {
+          "bytes": 140,
+          "sha256": "24b3419a1d828a6b2f61fd494b1c1e808d3ebaf2da65a9891df97c5e3a499a8b",
+          "identity": {
+            "device": 2049,
+            "inode": 2104239,
+            "uid": 0,
+            "gid": 1003,
+            "mode": 420
+          }
+        },
+        "import-STDOUT.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "identity": {
+            "device": 2049,
+            "inode": 2104237,
+            "uid": 0,
+            "gid": 1003,
+            "mode": 420
+          }
+        },
+        "import-SSH-ENTRY.json": {
+          "bytes": 108,
+          "sha256": "2ae15d785692ab95c6afca7a9f82898facca4f6e379c0594e3e4a58dd7a0cd9e",
+          "identity": {
+            "device": 2049,
+            "inode": 2104240,
+            "uid": 0,
+            "gid": 1003,
+            "mode": 420
+          }
+        }
+      }
+    },
+    {
+      "source": "import sys\nsys.dont_write_bytecode=True\nimport os,json,hashlib,stat,signal\nsignal.alarm(20)\nROOT=\"/mnt/development/projects/evidence/notebook-cache-copy03-c391b700-20261213-3ffe18bd/actual-01\"\nrows={}\nfor name in ['ADMISSION.actual.json','import-REMOTE.actual.py']:\n fd=os.open(ROOT+'/'+name,os.O_RDONLY|os.O_NOFOLLOW)\n with os.fdopen(fd,'rb') as f:\n  s=os.fstat(f.fileno()); assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and s.st_size<=131072\n  b=f.read(131073);assert len(b)==s.st_size\n rows[name]={'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'raw':b.decode(),'identity':{'device':s.st_dev,'inode':s.st_ino,'uid':s.st_uid,'gid':s.st_gid,'mode':stat.S_IMODE(s.st_mode)}}\nprint(json.dumps({'readOnly':True,'children':0,'MacCalls':0,'files':rows}),flush=True)\n",
+      "provider": 0,
+      "files": {
+        "ADMISSION.actual.json": {
+          "bytes": 2838,
+          "sha256": "a31aa960cd50a5b6315aba6e0f1b0ae15640a3b0c2a6978d65bed56cf15cbb6c",
+          "identity": {
+            "device": 2049,
+            "inode": 2104236,
+            "uid": 0,
+            "gid": 1003,
+            "mode": 420
+          }
+        },
+        "import-REMOTE.actual.py": {
+          "bytes": 66715,
+          "sha256": "6f1670cac6ca3dc2d4afd3215fe33164a6066f61c0558d69d5fca9c0c4377866",
+          "identity": {
+            "device": 2049,
+            "inode": 2104238,
+            "uid": 0,
+            "gid": 1003,
+            "mode": 420
+          }
+        }
+      }
+    }
+  ],
+  "rootOwnedEvidenceWasReadUsingAuthorizedSudo": true,
+  "noPermissionsChanged": true,
+  "noAdditionalMacCalls": true
+}
