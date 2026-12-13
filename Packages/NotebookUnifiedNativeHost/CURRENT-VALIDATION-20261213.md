@@ -26,7 +26,7 @@ import identity, batch ACK, schema, or shared-write activation was introduced.
   absent, and10 native binaries retain their digest but changed0755→0600.
   This is an observed current donor mismatch, not a new SDK implementation bug.
   PID/PGID4342 closed independently. Donor data was never altered.
-- Original complete-rich native simulator archive ee7d4d9942dbd336d64ab7056b0170297ad6a36b62895acc1219322dfdd76f
+- Original complete-rich native simulator archive ee7d4d9942dbd336d64fdab7056b0170297ad6a36b62895acc1219322dfdd76f
   was read and all10 members matched the original framework inventory.
   Native runtime/product acceptance remains NOT_RUN. The original producer's
   build/typecheck receipt and source capabilities are preserved separately.
@@ -47,3 +47,16 @@ Notebook cleanup PR14/9a493e64835e64425c8b07375e7a237127692d5b is already an
 ancestor of this branch; no duplicate adoption or accepted-test rerun occurred.
 Native-UI-07 is acknowledged for Notebook host adapters only. Canonical SDK
 contracts and actual native UI acceptance remain separate requirements.
+
+
+## Recovery02 — original installation and separate check passed
+
+The unchanged original application-v1 installer succeeded after importing the
+original Git objects into a new isolated source candidate. The separate original
+check exited0 at14:55:22UTC. Full inventory marker fefd46f8 stayed unchanged.
+Source assembly, installer and checker have independent physical closures;
+future3GiB RAM/4GiB NEW returned0 at14:59UTC. All retained inputs remain.
+The full original receipts and inventory are in Verification/SDK73ff/Recovery02.
+This is installation and source inventory acceptance only; Apple/Native remains
+NOT_RUN. The validation project uses frozen Notebook98d52e3c, original e16 host
+files and the unchanged complete-rich artifact selection.
