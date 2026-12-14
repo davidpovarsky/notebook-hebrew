@@ -34,3 +34,11 @@ ACCEPTANCE.json joins the immutable raw build/test/closure receipts. test02/FULL
 This is focused UIKit acceptance for development PR19 into the existing V3 development branch. PR17's localization base and original V3 checkout are preserved. A merge receipt and focused postmerge validation follow separately. This evidence does not establish full-app, physical-device, release or TestFlight acceptance.
 
 Raw Apple build, simulator and dispatch logs are retained byte for byte, including emitted trailing whitespace; source, controls and documentation pass the normal whitespace check.
+
+## Development merge and fresh postmerge acceptance
+
+PR19 was normally merged into the existing V3 development branch at 61d5195c32f5d96e9c5cb0efda9cffefd5b52531, preserving both parents and the unchanged PR17 release intake base. The merged tree equals the validated PR19 head and all 457 native source postimages match the accepted candidate.
+
+A fresh original build-for-testing ran on Mac1 at 18:16:24–18:16:28 UTC. Its own build/controller PIDs were independently absent before the exact Products archive was transported by byte count and SHA256 to Mac2. The original nine UIKit cases and two departure controls then ran once on Mac2 at 18:30:21–18:32:15 UTC: **11 passed, zero failed or skipped**. Independent closure at 18:39:13 UTC confirms all seven known process identities and groups absent, the private simulator shut down, the exited test03 launch label unloaded, and all source and app bundle hashes unchanged. Future owned RAM/NEW is zero.
+
+POSTMERGE-ACCEPTANCE.json joins the unmodified raw result, exact-case qualification and independent closure. POSTMERGE-RAW-ARCHIVE.json locates the retained full xcresult archive; all UTF-8 receipts and logs are committed. The failed first candidate remains preserved. This is focused native component acceptance, not broader Notes, full application or release acceptance.
