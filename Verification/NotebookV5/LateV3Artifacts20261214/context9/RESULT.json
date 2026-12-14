@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "sourceSHA": "b7d5a7fa98dda27c34873b32fb8e011323bdb8d2",
+  "outcome": "FAILED",
+  "status": "FAIL",
+  "testCountPassed": 0,
+  "missingOrFailed": [],
+  "unexpectedCases": [],
+  "executedCases": 9,
+  "startedAt": "2026-12-14T00:46:56.914897+00:00",
+  "plan": {
+    "workspace": "/Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49186653773-1/source",
+    "derived": "/Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49186653773-1/derived",
+    "sources": "/Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49186653773-1/sources",
+    "packages": "/Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49186653773-1/packages",
+    "owner": "sb7d5a7fa98dd-49186653773-1",
+    "identity": "isolated GitHub run paths; not an original managed Mac lease"
+  },
+  "simulator": "DDCC9A4E-C26A-4F2A-8A0C-407FA9498F84",
+  "exitCode": 65,
+  "ownTestPhaseClosure": {
+    "at": "2026-12-14T00:52:58.126333+00:00",
+    "phase": "test",
+    "identity": {
+      "pid": 2793,
+      "ppid": 2362,
+      "pgid": 2793,
+      "birth": [
+        1797209298,
+        233876
+      ]
+    },
+    "pid": 2793,
+    "returncode": 65,
+    "timedOut": false,
+    "childReaped": true,
+    "cleanupActions": [],
+    "seconds": 279.868074667,
+    "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+    "ownedGroupStillExists": false,
+    "leaderIdentityAfter": null,
+    "ownedGroupClosed": true,
+    "logSHA256": "a5065da967f5f1f4e5a981bff2e707165e68648f7d3951a734f7e183700ea14f"
+  },
+  "extract-summary-exit": 0,
+  "extract-tests-exit": 0,
+  "testLogSHA256": "a5065da967f5f1f4e5a981bff2e707165e68648f7d3951a734f7e183700ea14f",
+  "shutdownExitCode": 0,
+  "shutdownPhaseClosure": {
+    "at": "2026-12-14T00:53:24.126584+00:00",
+    "phase": "shutdown",
+    "identity": {
+      "pid": 6762,
+      "ppid": 2362,
+      "pgid": 6762,
+      "birth": [
+        1797209597,
+        889657
+      ]
+    },
+    "pid": 6762,
+    "returncode": 0,
+    "timedOut": false,
+    "childReaped": true,
+    "cleanupActions": [],
+    "seconds": 6.259213999999986,
+    "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+    "ownedGroupStillExists": false,
+    "leaderIdentityAfter": null,
+    "ownedGroupClosed": true,
+    "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-context9/test_only.py\", line 40, in main\n    assert result[\"status\"] == \"NATIVE9_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "nativeObservation": {
+    "status": "FAIL",
+    "executedCases": 9,
+    "simulator": "DDCC9A4E-C26A-4F2A-8A0C-407FA9498F84",
+    "exitCode": 65,
+    "ownTestPhaseClosure": {
+      "at": "2026-12-14T00:52:58.126333+00:00",
+      "phase": "test",
+      "identity": {
+        "pid": 2793,
+        "ppid": 2362,
+        "pgid": 2793,
+        "birth": [
+          1797209298,
+          233876
+        ]
+      },
+      "pid": 2793,
+      "returncode": 65,
+      "timedOut": false,
+      "childReaped": true,
+      "cleanupActions": [],
+      "seconds": 279.868074667,
+      "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+      "ownedGroupStillExists": false,
+      "leaderIdentityAfter": null,
+      "ownedGroupClosed": true,
+      "logSHA256": "a5065da967f5f1f4e5a981bff2e707165e68648f7d3951a734f7e183700ea14f"
+    },
+    "extract-summary-exit": 0,
+    "extract-tests-exit": 0,
+    "testLogSHA256": "a5065da967f5f1f4e5a981bff2e707165e68648f7d3951a734f7e183700ea14f",
+    "shutdownExitCode": 0,
+    "shutdownPhaseClosure": {
+      "at": "2026-12-14T00:53:24.126584+00:00",
+      "phase": "shutdown",
+      "identity": {
+        "pid": 6762,
+        "ppid": 2362,
+        "pgid": 6762,
+        "birth": [
+          1797209597,
+          889657
+        ]
+      },
+      "pid": 6762,
+      "returncode": 0,
+      "timedOut": false,
+      "childReaped": true,
+      "cleanupActions": [],
+      "seconds": 6.259213999999986,
+      "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+      "ownedGroupStillExists": false,
+      "leaderIdentityAfter": null,
+      "ownedGroupClosed": true,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "endedAt": "2026-12-14T00:53:43.896517+00:00"
+}

@@ -1,0 +1,63 @@
+Command line invocation:
+    /Applications/Xcode_27.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49184391696-1/derived/Build/Products/NotebookMiniAppsActionNativeHost_macosx27.0-arm64.xctestrun -destination platform=macOS,arch=arm64 -destination-timeout 60 -parallel-testing-enabled NO -resultBundlePath /Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49184391696-1/Tests.xcresult "-only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testDefaultDenialAndExplicitNonconsumingServiceForwardExactIdentity" "-only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testDelayedWindowWitnessAndLateOldMountCannotBorrowAReplacementRoot" "-only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testInFlightServiceRechecksOriginalPrecommitAfterDetachReconfigureUndoOrRevoke" "-only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testLivePermissionAndProviderErrorsAreForwardedWithoutGrantingNativeEdits" "-only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testNativeNoteReplacementAndSynchronousFactoryReconfigurationRemainStale" "-only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppComposerLifecycleTests/testRetiredInsertedComposerCannotAcknowledgeAnotherSave" "-only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppComposerLifecycleTests/testReloadingSameNoteRetiresTheInsertedComposersNativeLoad" "-only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppComposerLifecycleTests/testRetirementDuringQueuedNativeFlushPreservesWriteWithoutPresentationAcknowledgement"
+
+Writing result bundle at path:
+	/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49184391696-1/Tests.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:cfd80f3b5420e34edaa594d325ff13341ffca949, name:My Mac }
+{ platform:macOS, arch:arm64, variant:Mac Catalyst, id:cfd80f3b5420e34edaa594d325ff13341ffca949, name:My Mac }
+{ platform:macOS, arch:arm64, variant:DriverKit, id:cfd80f3b5420e34edaa594d325ff13341ffca949, name:My Mac }
+{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:cfd80f3b5420e34edaa594d325ff13341ffca949, name:My Mac }
+2026-12-14 00:44:54.235879+0000 NotebookMiniAppsActionNativeHost[32576:96430] [Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-14 00:44:54.235973+0000 NotebookMiniAppsActionNativeHost[32576:96430] [Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-14 00:44:54.237027+0000 NotebookMiniAppsActionNativeHost[32576:96438] [Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-14 00:44:54.237087+0000 NotebookMiniAppsActionNativeHost[32576:96438] [Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-14 00:44:54.237627+0000 NotebookMiniAppsActionNativeHost[32576:96438] [Connection] Will NOT re-try to establish the connection
+2026-12-14 00:44:54.237703+0000 NotebookMiniAppsActionNativeHost[32576:96443] [Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-14 00:44:54.237967+0000 NotebookMiniAppsActionNativeHost[32576:96443] [Connection] Unable to re-register with Process Instance Registry, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-14 00:44:54.234335+0000 NotebookMiniAppsActionNativeHost[32576:96431] [Connection] Unable to get synchronousRemoteObjectProxy, error: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-14 00:44:54.246962+0000 NotebookMiniAppsActionNativeHost[32576:96431] [Application] Error registering app with intents framework: Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.linkd.autoShortcut" UserInfo={NSDebugDescription=connection to service named com.apple.linkd.autoShortcut}
+2026-12-14 00:44:54.524839+0000 NotebookMiniAppsActionNativeHost[32576:96379] ApplePersistenceIgnoreState: Existing state will not be touched. New state will be written to /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/com.itorah.notebook.miniapps-action-host.9a2a7bf0.savedState
+Test Suite 'Selected tests' started at 2026-12-14 00:44:55.469.
+Test Suite 'NotebookMiniAppsActionNativeTests.xctest' started at 2026-12-14 00:44:55.470.
+Test Suite 'NotebookMiniAppActionOwnershipTests' started at 2026-12-14 00:44:55.470.
+Test Case '-[NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests testDefaultDenialAndExplicitNonconsumingServiceForwardExactIdentity]' started.
+2026-12-14 00:44:55.816854+0000 NotebookMiniAppsActionNativeHost[32576:96438] [Common] Unable to obtain a task name port right for pid 170: (os/kern) failure (0x5)
+Test Case '-[NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests testDefaultDenialAndExplicitNonconsumingServiceForwardExactIdentity]' passed (0.553 seconds).
+Test Case '-[NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests testDelayedWindowWitnessAndLateOldMountCannotBorrowAReplacementRoot]' started.
+Test Case '-[NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests testDelayedWindowWitnessAndLateOldMountCannotBorrowAReplacementRoot]' passed (0.156 seconds).
+Test Case '-[NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests testInFlightServiceRechecksOriginalPrecommitAfterDetachReconfigureUndoOrRevoke]' started.
+2026-12-14 00:44:56.305443+0000 NotebookMiniAppsActionNativeHost[32576:96379] [CursorUI] ViewBridge to RemoteViewService Terminated: Error Domain=com.apple.ViewBridge.error Code=18 "(null)" UserInfo={com.apple.ViewBridge.error.hint=this process disconnected remote view controller -- benign unless unexpected, com.apple.ViewBridge.error.description=NSViewBridgeErrorCanceled}
+Test Case '-[NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests testInFlightServiceRechecksOriginalPrecommitAfterDetachReconfigureUndoOrRevoke]' passed (0.455 seconds).
+Test Case '-[NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests testLivePermissionAndProviderErrorsAreForwardedWithoutGrantingNativeEdits]' started.
+Test Case '-[NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests testLivePermissionAndProviderErrorsAreForwardedWithoutGrantingNativeEdits]' passed (0.181 seconds).
+Test Case '-[NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests testNativeNoteReplacementAndSynchronousFactoryReconfigurationRemainStale]' started.
+Test Case '-[NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests testNativeNoteReplacementAndSynchronousFactoryReconfigurationRemainStale]' passed (0.151 seconds).
+Test Suite 'NotebookMiniAppActionOwnershipTests' passed at 2026-12-14 00:44:56.969.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 1.496 (1.499) seconds
+Test Suite 'NotebookMiniAppComposerLifecycleTests' started at 2026-12-14 00:44:56.969.
+Test Case '-[NotebookInlineMiniAppsTests.NotebookMiniAppComposerLifecycleTests testReloadingSameNoteRetiresTheInsertedComposersNativeLoad]' started.
+2026-12-14 00:44:57.887258+0000 NotebookMiniAppsActionNativeHost[32576:96514] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-14 00:44:58.000848+0000 NotebookMiniAppsActionNativeHost[32576:96514] fopen failed for data file: errno = 2 (No such file or directory)
+Test Case '-[NotebookInlineMiniAppsTests.NotebookMiniAppComposerLifecycleTests testReloadingSameNoteRetiresTheInsertedComposersNativeLoad]' passed (1.347 seconds).
+Test Case '-[NotebookInlineMiniAppsTests.NotebookMiniAppComposerLifecycleTests testRetiredInsertedComposerCannotAcknowledgeAnotherSave]' started.
+Test Case '-[NotebookInlineMiniAppsTests.NotebookMiniAppComposerLifecycleTests testRetiredInsertedComposerCannotAcknowledgeAnotherSave]' passed (0.464 seconds).
+Test Case '-[NotebookInlineMiniAppsTests.NotebookMiniAppComposerLifecycleTests testRetirementDuringQueuedNativeFlushPreservesWriteWithoutPresentationAcknowledgement]' started.
+Test Case '-[NotebookInlineMiniAppsTests.NotebookMiniAppComposerLifecycleTests testRetirementDuringQueuedNativeFlushPreservesWriteWithoutPresentationAcknowledgement]' passed (1.042 seconds).
+Test Suite 'NotebookMiniAppComposerLifecycleTests' passed at 2026-12-14 00:44:59.824.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 2.853 (2.855) seconds
+Test Suite 'NotebookMiniAppsActionNativeTests.xctest' passed at 2026-12-14 00:44:59.825.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 4.349 (4.355) seconds
+Test Suite 'Selected tests' passed at 2026-12-14 00:44:59.825.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 4.349 (4.356) seconds
+2026-12-14 00:45:00.423 xcodebuild[32536:96107] [MT] IDETestOperationsObserverDebug: 7.690 elapsed -- Testing started completed.
+2026-12-14 00:45:00.423 xcodebuild[32536:96107] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-14 00:45:00.423 xcodebuild[32536:96107] [MT] IDETestOperationsObserverDebug: 7.690 sec, +7.690 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49184391696-1/Tests.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
