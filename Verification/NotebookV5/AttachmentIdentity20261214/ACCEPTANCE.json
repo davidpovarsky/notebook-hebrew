@@ -1,0 +1,25 @@
+{
+  "schema": "notebook-v5-attachment-identity-acceptance-v1",
+  "agent": "agent-7658883f5c314ba49cac64b7bc1e7641",
+  "conversation": "conv-56df3cb99b3b4f8796b9573fc70be6d5",
+  "baselineSource": "7dd8eaa757df61fed6b7bfd9cbfbd56718133321",
+  "candidateSource": "3ba44564c7b06fab85ced0fd6c532b41f2808e08",
+  "baselineCases": 4,
+  "baselineFailedCases": 2,
+  "baselineAssertionFailures": 6,
+  "candidateCases": 8,
+  "candidateFailedCases": 0,
+  "candidateLogSHA256": "0b04e09ff728abdae7d86725d4ae79704207bcf36f79a9e27dd6ff61ddfdcb30",
+  "candidateClosedUTC": "2026-12-14T19:46:23.545742+00:00",
+  "sourceFilesVerified": 38,
+  "dependencyRevision": "8397a860c6955924b584c50c5265c6aac0970015",
+  "originalDriverSHA256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+  "developmentBase": "073ec7fba9727e0b94914c77d763e5b4bff9dc02",
+  "developmentRoute": "feat/notebook-assets-gilad-v5-20261214 -> feat/notebook-pro01-gilad-v3-20261213; original PR17 base remains feat/hebrew-localization",
+  "postMergeAcceptance": "NOT_RUN; required after actual normal development merge",
+  "limitations": [
+    "Synthetic public NotesSyncEngine.apply and original batch/replay/ACK tests only.",
+    "No live Apple Notes or external native provider activation. No physical device or release acceptance.",
+    "No source schema, outbox, permission, producer identity or CRDT contract change."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "at": "2026-12-14T19:18:04.919639+00:00",
+  "phase": "test",
+  "identity": {
+    "pid": 9008,
+    "ppid": 8978,
+    "pgid": 9008,
+    "birth": [
+      1797275884,
+      918842
+    ]
+  },
+  "runnerPID": 8978,
+  "command": [
+    "/usr/bin/xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/notebook-gilad-v5-56df3cb9-webarchive/Packages/NotesSyncKit",
+    "--scratch-path",
+    "/Users/m1/builds/notebook-gilad-v5-56df3cb9-webarchive/.build",
+    "--cache-path",
+    "/Users/m1/builds/notebook-gilad-v5-56df3cb9-webarchive/private-cache",
+    "--config-path",
+    "/Users/m1/builds/notebook-gilad-v5-56df3cb9-webarchive/config",
+    "--security-path",
+    "/Users/m1/builds/notebook-gilad-v5-56df3cb9-webarchive/security",
+    "--force-resolved-versions",
+    "--skip-update",
+    "--jobs",
+    "2",
+    "--filter",
+    "NotesSyncAssetIdentityTests|NotesSyncBatchTests/(testLostAckReplayReturnsSameReceiptAndRejectsDifferentContent|testFilesCommittedBeforeSessionAckRecoverExactly|testInterruptedPartialBatchKeepsFilesAndResumesSameClaim|testEstimatedAttachmentBudgetReducesBatchBeforeConversion)"
+  ],
+  "timeoutSeconds": 360
+}

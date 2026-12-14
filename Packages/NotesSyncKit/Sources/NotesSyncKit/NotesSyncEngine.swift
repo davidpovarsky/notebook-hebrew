@@ -445,6 +445,21 @@ public actor NotesSyncEngine {
         return try normalizer(note.markdown, note.title, targets)
     }
 
+    // Validate the whole snapshot before publishing any file or checkpoint.
+    // Repeated references may share identical bytes; conflicting bytes must not
+    // silently replace one another in the normalizer's path-to-asset map.
+    private static func hasConsistentAssetPaths(_ assets: [Asset]) -> Bool {
+        var contentsByPath: [String: Data] = [:]
+        for asset in assets {
+            if let previous = contentsByPath[asset.path] {
+                guard previous == asset.data else { return false }
+            } else {
+                contentsByPath[asset.path] = asset.data
+            }
+        }
+        return true
+    }
+
     public func apply(_ snapshot: Snapshot) throws -> Receipt {
         try locked { try applyUnlocked(snapshot) }
     }
@@ -454,7 +469,8 @@ public actor NotesSyncEngine {
         guard snapshot.version == 1, !snapshot.runID.isEmpty, !snapshot.sourceID.isEmpty,
               snapshot.notes.count <= 25_000, Set(snapshot.notes.map(\.id)).count == snapshot.notes.count,
               snapshot.notes.allSatisfy({ !$0.id.isEmpty && $0.markdown.utf8.count <= 8 * 1024 * 1024 }),
-              snapshot.notes.reduce(0, { $0 + $1.markdown.utf8.count + $1.assets.reduce(0, { $0 + $1.data.count }) }) <= 128 * 1024 * 1024 else {
+              snapshot.notes.reduce(0, { $0 + $1.markdown.utf8.count + $1.assets.reduce(0, { $0 + $1.data.count }) }) <= 128 * 1024 * 1024,
+              snapshot.notes.allSatisfy({ Self.hasConsistentAssetPaths($0.assets) }) else {
             throw Failure.invalid(NotesSyncText.text("The export manifest is invalid or contains duplicate identities."))
         }
         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
