@@ -1,0 +1,132 @@
+Building for debugging...
+[Computing dependencies]
+[Using on-disk description]
+[1 / 50]
+[5 / 17] NotebookKitTests-product
+[6 / 17] NotebookKitTests-product
+[9 / 28] NotebookKitTests-product
+[12 / 26] NotebookKitTests-product
+[15 / 26] NotebookKitTests-product
+/Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/Packages/NotebookKit/Tests/NotebookKitTests/TodoListTests.swift:532:22: [1;33mwarning: [1;39mexpression implicitly coerced from 'Date??' to 'Any?'[0;0m
+[0;36m530 |[0;0m         XCTAssertEqual(names(.later), ["later"])
+[0;36m531 |[0;0m         XCTAssertEqual(names(.someday), ["someday", "pharmacy"])
+[0;36m532 |[0;0m         XCTAssertNil([4;39mTodoSection.day(for: .overdue, now: now, calendar: calendar)[0;0m, "nothing can be dragged into Overdue")
+    [0;36m|[0;0m                      |           |- [1;39mnote: [1;39mprovide a default value to avoid this warning[0;0m
+    [0;36m|[0;0m                      |           |- [1;39mnote: [1;39mforce-unwrap the value to avoid this warning[0;0m
+    [0;36m|[0;0m                      |           `- [1;39mnote: [1;39mexplicitly cast to 'Any?' with 'as Any?' to silence this warning[0;0m
+    [0;36m|[0;0m                      `- [1;33mwarning: [1;39mexpression implicitly coerced from 'Date??' to 'Any?'[0;0m
+[0;36m533 |[0;0m         XCTAssertEqual(TodoSection.day(for: .tomorrow, now: now, calendar: calendar), calendar.date(from: DateComponents(year: 2026, month: 10, day: 24)))
+[0;36m534 |[0;0m         XCTAssertEqual(TodoSection.day(for: .someday, now: now, calendar: calendar), .some(nil))
+[17 / 26] NotebookKitTests-product
+[18 / 26] NotebookKitTests-product
+/Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesImportTests.swift:67:44: [1;33mwarning: [1;39minstance method 'makeIterator' is unavailable from asynchronous contexts; this is an error in the Swift 6 language mode[0;0m
+ [0;36m65 |[0;0m         // Folders and files a test made unreadable or unwritable, back as they were, to be deleted.
+ [0;36m66 |[0;0m         if let enumerator = FileManager.default.enumerator(atPath: base.path) {
+ [0;36m67 |[0;0m             for case let path as String in enumerator { chmod(base.appendingPathComponent(path).path, 0o755) }
+    [0;36m|[0;0m                                            `- [1;33mwarning: [1;39minstance method 'makeIterator' is unavailable from asynchronous contexts; this is an error in the Swift 6 language mode[0;0m
+ [0;36m68 |[0;0m         }
+ [0;36m69 |[0;0m         try? FileManager.default.removeItem(at: base)
+
+/Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesSyncServiceTests.swift:18:73: [1;33mwarning: [1;39mbackward matching of the unlabeled trailing closure is deprecated; label the argument with 'readExport' to suppress this warning[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/trailing-closure-matching\TrailingClosureMatching]8;;\]
+ [0;36m16 |[0;0m         let proceed = DispatchSemaphore(value: 0)
+ [0;36m17 |[0;0m         let service = AppleNotesSyncService(defaults: defaults, stateRoot: root.appendingPathComponent("State"),
+ [0;36m18 |[0;0m             bookmarkCreationOptions: [], bookmarkResolutionOptions: []) { _ in
+    [0;36m|[0;0m                                                                         `- [1;33mwarning: [1;39mbackward matching of the unlabeled trailing closure is deprecated; label the argument with 'readExport' to suppress this warning[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/trailing-closure-matching\TrailingClosureMatching]8;;\]
+ [0;36m19 |[0;0m             entered.fulfill()
+ [0;36m20 |[0;0m             guard proceed.wait(timeout: .now() + 10) == .success else { throw CocoaError(.userCancelled) }
+
+NotebookKit.AppleNotesSyncService.init:2:21: [1;39mnote: [1;39m'init(defaults:stateRoot:managedRoot:bookmarkCreationOptions:bookmarkResolutionOptions:readMarkdown:readExport:)' declared here[0;0m
+[0;36m1 |[0;0m class AppleNotesSyncService {
+[0;36m2 |[0;0m @MainActor internal init(defaults: UserDefaults = .standard, stateRoot: URL? = nil, managedRoot: URL? = nil, bookmarkCreationOptions: URL.BookmarkCreationOptions? = nil, bookmarkResolutionOptions: URL.BookmarkResolutionOptions? = nil, readMarkdown: @escaping @Sendable (URL) throws -> String = { try String(contentsOf: $0, encoding: .utf8) }, readExport: @escaping @Sendable (URL) throws -> NotebookKit.AppleNotesSyncEngine.Snapshot = { try AppleNotesSyncExports.read($0) })}
+  [0;36m|[0;0m                     `- [1;39mnote: [1;39m'init(defaults:stateRoot:managedRoot:bookmarkCreationOptions:bookmarkResolutionOptions:readMarkdown:readExport:)' declared here[0;0m
+[0;36m3 |[0;0m 
+
+[#TrailingClosureMatching]: <https://docs.swift.org/compiler/documentation/diagnostics/trailing-closure-matching>
+[19 / 26] NotebookKitTests-product
+[20 / 26] NotebookKitTests-product
+/Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/Packages/NotebookKit/Tests/NotebookKitTests/NoteExporterPrintRequestTests.swift:87:18: [1;33mwarning: [1;39mweak variable 'copy' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m85 |[0;0m         XCTAssertEqual(session.operation.jobTitle, "Original print title")
+ [0;36m86 |[0;0m         XCTAssertEqual(session.copy?.editor.text, text)
+ [0;36m87 |[0;0m         weak var copy: NoteExporter.Copy? = session.copy
+    [0;36m|[0;0m                  `- [1;33mwarning: [1;39mweak variable 'copy' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+ [0;36m88 |[0;0m         XCTAssertNotNil(copy)
+ [0;36m89 |[0;0m         let file = h.folder.appendingPathComponent("synchronous.pdf")
+
+/Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/Packages/NotebookKit/Tests/NotebookKitTests/NoteExporterPrintRequestTests.swift:131:18: [1;33mwarning: [1;39mweak variable 'copy' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+[0;36m129 |[0;0m         let file = h.folder.appendingPathComponent("modal.pdf")
+[0;36m130 |[0;0m         configurePrivatePDF(session.operation, at: file)
+[0;36m131 |[0;0m         weak var copy: NoteExporter.Copy? = session.copy
+    [0;36m|[0;0m                  `- [1;33mwarning: [1;39mweak variable 'copy' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+[0;36m132 |[0;0m 
+[0;36m133 |[0;0m         XCTAssertTrue(session.run(from: h.window), "use the real AppKit didRun callback")
+
+/Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/Packages/NotebookKit/Tests/NotebookKitTests/NoteExporterPrintRequestTests.swift:146:18: [1;33mwarning: [1;39mweak variable 'detachedCopy' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+[0;36m144 |[0;0m         var detached = await detachedRequest.prepare()
+[0;36m145 |[0;0m         XCTAssertNotNil(detached)
+[0;36m146 |[0;0m         weak var detachedCopy: NoteExporter.Copy? = detached?.copy
+    [0;36m|[0;0m                  `- [1;33mwarning: [1;39mweak variable 'detachedCopy' was never mutated; consider changing to 'let' constant[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated\VariableNeverMutated]8;;\::]8;;https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability\WeakMutability]8;;\]
+[0;36m147 |[0;0m         let detachedFile = h.folder.appendingPathComponent("detached-modal.pdf")
+[0;36m148 |[0;0m         if let detached {
+
+[#VariableNeverMutated]: <https://docs.swift.org/compiler/documentation/diagnostics/variable-never-mutated>
+[#WeakMutability]: <https://docs.swift.org/compiler/documentation/diagnostics/weak-mutability>
+[20 / 26] AllIncludingTests
+/Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/Packages/NotebookKit/Tests/NotebookKitTests/QuickLookTests.swift:268:14: [1;33mwarning: [1;39mimmutable value 'image' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m266 |[0;0m 
+[0;36m267 |[0;0m         let started = Date()
+[0;36m268 |[0;0m         let (image, editor) = try await NoteThumbnail.page(of: url, size: NoteThumbnail.size(fitting: CGSize(width: 256, height: 256)), scale: 2)
+    [0;36m|[0;0m              `- [1;33mwarning: [1;39mimmutable value 'image' was never used; consider replacing with '_' or removing it[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/no-usage\NoUsage]8;;\]
+[0;36m269 |[0;0m         XCTAssertLessThan(Date().timeIntervalSince(started), 5, "the folder isn't read")
+[0;36m270 |[0;0m         XCTAssertNil(editor.folder)
+
+[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>
+[20 / 26] NotebookKitTests-product
+[22 / 26] NotebookKitTests-product
+[24 / 26] NotebookKitTests-product
+Build complete! (22,86 secs)
+Test Suite 'Selected tests' started at 2026-12-14 17:45:05.504.
+Test Suite 'NotebookKitTests.xctest' started at 2026-12-14 17:45:05.505.
+Test Suite 'NoteExporterPrintRequestTests' started at 2026-12-14 17:45:05.505.
+Test Case '-[NotebookKitTests.NoteExporterPrintRequestTests testPrintModalCompletionReleasesItsOriginalCopy]' started.
+2026-12-14 17:45:05.723 xctest[17700:134702] Spell server connection invalidated
+2026-12-14 17:45:05.723 xctest[17700:134702] Spell server connection invalidated
+2026-12-14 17:45:05.723 xctest[17700:134702] dataFromCheckingGrammarInString received error Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.naturallanguaged was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.naturallanguaged was invalidated: Connection init failed at lookup with error 3 - No such process.}
+Test Case '-[NotebookKitTests.NoteExporterPrintRequestTests testPrintModalCompletionReleasesItsOriginalCopy]' passed (0.321 seconds).
+Test Case '-[NotebookKitTests.NoteExporterPrintRequestTests testPrintRequestRefusesRetiredAndReentrantOriginalSources]' started.
+Test Case '-[NotebookKitTests.NoteExporterPrintRequestTests testPrintRequestRefusesRetiredAndReentrantOriginalSources]' passed (0.400 seconds).
+Test Case '-[NotebookKitTests.NoteExporterPrintRequestTests testPrintSynchronousCompletionReleasesItsOriginalCopy]' started.
+Test Case '-[NotebookKitTests.NoteExporterPrintRequestTests testPrintSynchronousCompletionReleasesItsOriginalCopy]' passed (0.095 seconds).
+Test Suite 'NoteExporterPrintRequestTests' passed at 2026-12-14 17:45:06.321.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.816 (0.817) seconds
+Test Suite 'NoteExporterSaveRequestTests' started at 2026-12-14 17:45:06.321.
+Test Case '-[NotebookKitTests.NoteExporterSaveRequestTests testCurrentSaveRequestWritesOriginalPDFAndPNG]' started.
+Test Case '-[NotebookKitTests.NoteExporterSaveRequestTests testCurrentSaveRequestWritesOriginalPDFAndPNG]' passed (0.107 seconds).
+Test Case '-[NotebookKitTests.NoteExporterSaveRequestTests testRetiredSaveRequestCannotUseItsChosenFilename]' started.
+Test Case '-[NotebookKitTests.NoteExporterSaveRequestTests testRetiredSaveRequestCannotUseItsChosenFilename]' passed (0.623 seconds).
+Test Case '-[NotebookKitTests.NoteExporterSaveRequestTests testSaveRequestRefusesReentrantOriginalResolverLoad]' started.
+Test Case '-[NotebookKitTests.NoteExporterSaveRequestTests testSaveRequestRefusesReentrantOriginalResolverLoad]' passed (0.185 seconds).
+Test Suite 'NoteExporterSaveRequestTests' passed at 2026-12-14 17:45:07.237.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.915 (0.915) seconds
+Test Suite 'NotebookKitTests.xctest' passed at 2026-12-14 17:45:07.237.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 1.732 (1.732) seconds
+Test Suite 'Selected tests' passed at 2026-12-14 17:45:07.237.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 1.732 (1.733) seconds
+PRINT_REQUEST modal nativeSuccess=true bytes=11184 detachedBytes=11424 copiesReleased=true
+PRINT_REQUEST refused retirement=sameByteLoad load=2
+PRINT_REQUEST refused retirement=anotherDocument load=2
+PRINT_REQUEST refused retirement=delegate load=1
+PRINT_REQUEST refused retirement=folder load=3
+PRINT_REQUEST reentrant callbacks=2 retirements=1
+PRINT_REQUEST synchronous nativeSuccess=true bytes=11168 copyReleased=true
+SAVE_REQUEST current format=pdf bytes=15225
+SAVE_REQUEST current format=png bytes=18688
+SAVE_REQUEST refused retirement=sameByteLoad format=pdf load=2
+SAVE_REQUEST refused retirement=sameByteLoad format=png load=2
+SAVE_REQUEST refused retirement=anotherDocument format=pdf load=2
+SAVE_REQUEST refused retirement=anotherDocument format=png load=2
+SAVE_REQUEST refused retirement=delegate format=pdf load=1
+SAVE_REQUEST refused retirement=delegate format=png load=1
+SAVE_REQUEST refused retirement=folder format=pdf load=3
+SAVE_REQUEST refused retirement=folder format=png load=3
+SAVE_REQUEST reentrant format=pdf callbacks=2 retirements=1
+SAVE_REQUEST reentrant format=png callbacks=2 retirements=1
