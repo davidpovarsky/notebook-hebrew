@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_652774f5a5e443c58dc47c4dee077a11/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_652774f5a5e443c58dc47c4dee077a11/script.py\", line 9, in <module>\n    manifest=read(\"evidence/SOURCE-MANIFEST-CONTEXT9.json\");assert manifest[\"sourceSHA\"]==source and len(manifest[\"files\"])==450\n                                                                   ~~~~~~~~^^^^^^^^^^^^^\nKeyError: 'sourceSHA'",
+  "duration": 0.58,
+  "returncode": 1,
+  "hub_request_id": "hreq_f365e40aef7e411a"
+}

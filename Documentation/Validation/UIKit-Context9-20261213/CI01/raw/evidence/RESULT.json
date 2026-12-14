@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "sourceSHA": "b7d5a7fa98dda27c34873b32fb8e011323bdb8d2",
+  "outcome": "FAILED",
+  "status": "FAILED",
+  "testCountPassed": 0,
+  "missingOrFailed": [],
+  "unexpectedCases": [],
+  "executedCases": 0,
+  "startedAt": "2026-12-14T00:01:52.187546+00:00",
+  "plan": {
+    "workspace": "/Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49180911788-1/source",
+    "derived": "/Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49180911788-1/derived",
+    "sources": "/Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49180911788-1/sources",
+    "packages": "/Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49180911788-1/packages",
+    "owner": "sb7d5a7fa98dd-49180911788-1",
+    "identity": "isolated GitHub run paths; not an original managed Mac lease"
+  },
+  "error": "TimeoutExpired(['/usr/bin/xcodebuild', 'test-without-building', '-xctestrun', '/Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49180911788-1/derived/Build/Products/NotebookEditorSDKNativeHost_iphonesimulator27.0-arm64.xctestrun', '-destination', 'platform=iOS Simulator,id=DDCC9A4E-C26A-4F2A-8A0C-407FA9498F84', '-destination-timeout', '60', '-parallel-testing-enabled', 'NO', '-maximum-concurrent-test-simulator-destinations', '1', '-resultBundlePath', '/Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49180911788-1/uikit-test/Tests.xcresult', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitCurrentWritingAccessibilityActionUsesOriginalToggleAndUndo', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitRetainedWritingAccessibilityActionRejectsAnotherSelection', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitRetainedWritingAccessibilityActionRejectsLaterLoads', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusRestoresTitleAndTextInItsWindow', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusCannotRefocusALaterLoad', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusCannotOverrideANewerFocusRequest', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitExportSnapshotKeepsExactTargetsAndUnresolvedResults', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitExportCopyRetainsOldLinksAndRejectsRetiredMisses', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitExportRefusesReentrantResolverRetirement'], 359.57212612500007)",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-context9/test_only.py\", line 35, in main\n    result.update(m.execute_test(plan, bft, root / \"uikit-build\", expected, env))\n                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-context9/ci_binding.py\", line 53, in <lambda>\n    m.execute_test = lambda plan, bft, folder, expected, env: execute_test(m, plan, bft, folder, expected, env)\n                                                              ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-context9/unit_acceptance.py\", line 185, in execute_test\n    code, closure = m.run_owned(command, m.ROOT / \"source\", env, 360, phase=\"test\")\n                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-context9/original_uikit.py\", line 253, in run_owned\n    raise failure\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/editor-uikit-context9/original_uikit.py\", line 201, in run_owned\n    child.wait(timeout=max(0.001, timeout - (time.monotonic() - started)))\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py\", line 1445, in wait\n    return self._wait(timeout=timeout)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py\", line 2310, in _wait\n    if self._wait_pidfd(timeout) or self._wait_kqueue(timeout):\n                                    ~~~~~~~~~~~~~~~~~^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/subprocess.py\", line 2286, in _wait_kqueue\n    raise TimeoutExpired(self.args, timeout)\nsubprocess.TimeoutExpired: Command '['/usr/bin/xcodebuild', 'test-without-building', '-xctestrun', '/Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49180911788-1/derived/Build/Products/NotebookEditorSDKNativeHost_iphonesimulator27.0-arm64.xctestrun', '-destination', 'platform=iOS Simulator,id=DDCC9A4E-C26A-4F2A-8A0C-407FA9498F84', '-destination-timeout', '60', '-parallel-testing-enabled', 'NO', '-maximum-concurrent-test-simulator-destinations', '1', '-resultBundlePath', '/Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49180911788-1/uikit-test/Tests.xcresult', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitCurrentWritingAccessibilityActionUsesOriginalToggleAndUndo', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitRetainedWritingAccessibilityActionRejectsAnotherSelection', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitRetainedWritingAccessibilityActionRejectsLaterLoads', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusRestoresTitleAndTextInItsWindow', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusCannotRefocusALaterLoad', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusCannotOverrideANewerFocusRequest', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitExportSnapshotKeepsExactTargetsAndUnresolvedResults', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitExportCopyRetainsOldLinksAndRejectsRetiredMisses', '-only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitExportRefusesReentrantResolverRetirement']' timed out after 359.57212612500007 seconds\n",
+  "nativeObservation": {
+    "status": "NOT_RUN",
+    "executedCases": 0,
+    "simulator": "DDCC9A4E-C26A-4F2A-8A0C-407FA9498F84",
+    "testLogSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shutdownExitCode": 0,
+    "shutdownPhaseClosure": {
+      "at": "2026-12-14T00:10:07.281753+00:00",
+      "phase": "shutdown",
+      "identity": {
+        "pid": 19313,
+        "ppid": 18042,
+        "pgid": 19313,
+        "birth": [
+          1797206978,
+          235789
+        ]
+      },
+      "pid": 19313,
+      "returncode": 0,
+      "timedOut": false,
+      "childReaped": true,
+      "cleanupActions": [],
+      "seconds": 29.11513545899993,
+      "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+      "ownedGroupStillExists": false,
+      "leaderIdentityAfter": null,
+      "ownedGroupClosed": true,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "endedAt": "2026-12-14T00:10:36.861969+00:00"
+}

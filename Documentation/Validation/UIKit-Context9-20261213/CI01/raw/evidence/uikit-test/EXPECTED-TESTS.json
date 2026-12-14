@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "sourceSHA": "b7d5a7fa98dda27c34873b32fb8e011323bdb8d2",
+  "count": 9,
+  "target": "NotebookEditorSDKNativeTests",
+  "fixtures": [
+    {
+      "class": "EditorSDKUIKitHostIdentityTests",
+      "path": "source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+      "sha256": "6863282b8d3c324f58a3d52bda83abd1800eb17e97cbc0142a13603eff57a165",
+      "selectedMethods": [
+        "testUIKitCurrentWritingAccessibilityActionUsesOriginalToggleAndUndo",
+        "testUIKitRetainedWritingAccessibilityActionRejectsAnotherSelection",
+        "testUIKitRetainedWritingAccessibilityActionRejectsLaterLoads",
+        "testUIKitPendingFocusRestoresTitleAndTextInItsWindow",
+        "testUIKitPendingFocusCannotRefocusALaterLoad",
+        "testUIKitPendingFocusCannotOverrideANewerFocusRequest",
+        "testUIKitExportSnapshotKeepsExactTargetsAndUnresolvedResults",
+        "testUIKitExportCopyRetainsOldLinksAndRejectsRetiredMisses",
+        "testUIKitExportRefusesReentrantResolverRetirement"
+      ],
+      "allDeclaredMethods": [
+        "testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+        "testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+        "testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+        "testUIKitPendingFocusRestoresTitleAndTextInItsWindow",
+        "testUIKitPendingFocusCannotRefocusALaterLoad",
+        "testUIKitPendingFocusCannotOverrideANewerFocusRequest",
+        "testUIKitCurrentWritingAccessibilityActionUsesOriginalToggleAndUndo",
+        "testUIKitRetainedWritingAccessibilityActionRejectsAnotherSelection",
+        "testUIKitRetainedWritingAccessibilityActionRejectsLaterLoads",
+        "testUIKitWorkspaceBackRestoresOnlyItsCurrentDocument",
+        "testUIKitWorkspaceDeferredBackCannotRestoreAnotherDocument",
+        "testUIKitWorkspaceDeferredBackCannotRestoreAnotherLoadOfTheSameDocument",
+        "testUIKitWorkspaceClosingBeforeDeferredBackRetiresRestorationWithoutAnotherLoad",
+        "testUIKitNewLoadRetiresPendingScrollRestoration",
+        "testUIKitNewerScrollRestorationSurvivesEarlierTimeout",
+        "testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping",
+        "testSamePositionReplacementMountsNewOriginalUIKitEditor",
+        "testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo",
+        "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+        "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+        "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft",
+        "testUIKitExportSnapshotKeepsExactTargetsAndUnresolvedResults",
+        "testUIKitExportCopyRetainsOldLinksAndRejectsRetiredMisses",
+        "testUIKitExportRefusesReentrantResolverRetirement",
+        "testUIKitTableCaretUsesRequestedPositionWithoutChangingSelection",
+        "testUIKitTableCaretKeepsGridGeometryWhileTextIsSelected",
+        "testUIKitTableArrowsEnterTheVisibleRichCellEdge",
+        "testUIKitTableSelectionPreservesNativeWritingDirection",
+        "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+        "testUIKitTableSelectionTracksWrappedNativeLines"
+      ]
+    }
+  ],
+  "caseIdentifiers": [
+    "EditorSDKUIKitHostIdentityTests/testUIKitCurrentWritingAccessibilityActionUsesOriginalToggleAndUndo",
+    "EditorSDKUIKitHostIdentityTests/testUIKitRetainedWritingAccessibilityActionRejectsAnotherSelection",
+    "EditorSDKUIKitHostIdentityTests/testUIKitRetainedWritingAccessibilityActionRejectsLaterLoads",
+    "EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusRestoresTitleAndTextInItsWindow",
+    "EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusCannotRefocusALaterLoad",
+    "EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusCannotOverrideANewerFocusRequest",
+    "EditorSDKUIKitHostIdentityTests/testUIKitExportSnapshotKeepsExactTargetsAndUnresolvedResults",
+    "EditorSDKUIKitHostIdentityTests/testUIKitExportCopyRetainsOldLinksAndRejectsRetiredMisses",
+    "EditorSDKUIKitHostIdentityTests/testUIKitExportRefusesReentrantResolverRetirement"
+  ],
+  "invocations": [
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitCurrentWritingAccessibilityActionUsesOriginalToggleAndUndo",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitRetainedWritingAccessibilityActionRejectsAnotherSelection",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitRetainedWritingAccessibilityActionRejectsLaterLoads",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusRestoresTitleAndTextInItsWindow",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusCannotRefocusALaterLoad",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusCannotOverrideANewerFocusRequest",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitExportSnapshotKeepsExactTargetsAndUnresolvedResults",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitExportCopyRetainsOldLinksAndRejectsRetiredMisses",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitExportRefusesReentrantResolverRetirement"
+  ],
+  "preservedFixtures": [
+    {
+      "path": "source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitReloadUITests.swift",
+      "sha256": "2e95a8d8be17e440440c8d05bc0a97596d2ace05aaecf6a8375061a600130783",
+      "selected": false
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/FileOpenerTests.swift",
+      "sha256": "21d8bcf9848280037aad8f5ef6c8ac3b465ef44f45354c89e6a933da4cf5e6aa",
+      "selected": false
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/FolderAccessTests.swift",
+      "sha256": "25dc2612ca4e1c5ca60ae539439fb800643a0a2aa16537db614ef28259dc697e",
+      "selected": false
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/RichTableLayoutTests.swift",
+      "sha256": "439fde94525346d8488c856c70b864b60f9881cc67244dabdf7b2f4d9ef701d1",
+      "selected": false
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/RichTextDirectionTests.swift",
+      "sha256": "24e382ef8e3d2fb4020ab985b3aa82a2e9b43647bfa8a5ed83884f07731e07eb",
+      "selected": false
+    }
+  ],
+  "preservedOriginalHostFixture": {
+    "path": "source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+    "startMarker": "\n    private func assertNativeTableCaret",
+    "endMarker": "\n}\n\n\n@MainActor\nprivate final class SDKUIKitWeakContentProbe",
+    "addedImport": "import NotesRichImport\n",
+    "insertedSectionSHA256": "cb1ea88b5ce5accb2fca34444353201bf103c5752ac47fd81f5bbc4e289ffa13",
+    "originalSHA256": "f92e943c98b0448b3333d5aea4d089ea056f7999d6812209ba1c265910594df1",
+    "originalDeclaredMethods": [
+      "testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+      "testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+      "testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+      "testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping",
+      "testSamePositionReplacementMountsNewOriginalUIKitEditor",
+      "testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo",
+      "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+      "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+      "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft"
+    ]
+  },
+  "acceptedCohortsNotInvoked": [
+    "NativeCaret9",
+    "AttachmentPicker2",
+    "reloadXCUI3",
+    "serializedUIKit3",
+    "FileOpener2",
+    "FolderAccessDelegate2",
+    "FolderWindow2",
+    "RichTableLayoutMac4",
+    "Kit141",
+    "WorkspaceRestoration4",
+    "ScrollRestoration3"
+  ],
+  "nativeStatus": "NOT_RUN",
+  "preservedSelectionSection": {
+    "startMarker": "\n\n    /// A native UITextView backed explicitly by TextKit 1",
+    "endMarker": "\n}\n\n\n@MainActor\nprivate final class SDKUIKitWeakContentProbe",
+    "sha256": "f37177f0c097292e8e924bd8561f5e213a3d778e0f23245c00af446806a39216",
+    "methods": [
+      "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "testUIKitTableSelectionTracksWrappedNativeLines"
+    ],
+    "selected": false
+  },
+  "separateFrozenCohortsNotInvoked": [
+    {
+      "name": "ArrowAffinity1Diagnostic",
+      "sourceSHA": "14050a391cea4867a7d4b98644ee671a7238fdb7",
+      "runID": 49156528384,
+      "status": "ONE_NATIVE_FAILURE_PRESERVED"
+    },
+    {
+      "name": "SelectionEndpoints3Acceptance",
+      "sourceSHA": "783493cf6230b55a321b36184f65264fb8e2e669",
+      "runID": 49154481301,
+      "status": "THREE_NATIVE_PASSES_PRESERVED"
+    },
+    {
+      "name": "NativeCaret9Acceptance",
+      "sourceSHA": "78f6e90fe032407b426de4b8a57951aeb89b8ca1",
+      "runID": 49163688708,
+      "status": "NINE_NATIVE_PASSES_PRESERVED"
+    },
+    {
+      "name": "ScrollRestoration3",
+      "sourceSHA": "b533771df231b81d624708a005833854b558101c",
+      "controlSHA": "1938fa78247a4e798b2b5b38dfaad3017ace76ae",
+      "runID": 49167631516,
+      "status": "CI01_BUILD_PASS_NATIVE_NOT_RUN_PRESERVED",
+      "separateReuseRunID": 49170815895,
+      "separateReuseStatusAtPreparation": "CI02_ORIGINAL_NATIVE3_PASS_NOT_REPLAYED_HERE",
+      "separateReuseProofSHA": "cea6db331e25a7cd0b9c817bce811b7882b3eff9"
+    },
+    {
+      "name": "WorkspaceRestoration4",
+      "sourceSHA": "da7e7ef2c1d76240a8fb0082cead699d3595707b",
+      "controlSHA": "b08cc8eb010634802a7b03f4bd07540e028ca83f",
+      "runID": 49169086429,
+      "status": "FOUR_NATIVE_PASSES_PRESERVED",
+      "proofSHA": "b3c06bbc907836c0eb0e45518a76d733b825e58d"
+    }
+  ],
+  "regressionReason": "Only the nine still-unaccepted original UIKit methods: writing accessibility authority, queued same-window focus ownership, and export-copy resolver context/output boundaries. AX3 and PendingFocus3 prior attempts acquired no hosted runner; their failed attempts remain preserved. Export3 controller8835 remains frozen and untriggered. Source b7d, all30 current methods and all27 pre-export methods/helpers remain byte-identical; only these9 methods are selected. No accepted cohort is replayed. This is not an AppKit save-panel or late modal print acceptance.",
+  "preservedOutsideArrow": {
+    "baselineSHA": "b8709ea7bebe41ebd852884a32bbc7c19ae526fc",
+    "baselineFixtureSHA256": "03ed2cfb28e41f89d38251b2f9f396e4a0d5dd38643e15921cf7f1dfe2e29afc",
+    "signature": "    func testUIKitTableArrowsEnterTheVisibleRichCellEdge() async throws {",
+    "endMarker": "\n    }\n",
+    "withoutArrowSHA256": "10434d5d6eb6ca82447e940504e9db9b4cb174adf57f7c82c7935f4b0c22cfa9",
+    "preservedHostMethods": 14,
+    "selectedArrowOracle": "Independent UITextView physical point -> closestPosition -> caretRect of that same position; no UIKit keyboard claim; original0.5 tolerance."
+  },
+  "preservedBeforeScrollRestoration": {
+    "path": "source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+    "baselineSHA": "6c85b452857249e8438d9ab54a0826ea478dfc9c",
+    "originalSHA256": "298b2e978f8ba6084f74a62a709eb61e36eb1fa352408d7ea9ed7931954a4011",
+    "originalDeclaredMethods": [
+      "testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+      "testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+      "testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+      "testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping",
+      "testSamePositionReplacementMountsNewOriginalUIKitEditor",
+      "testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo",
+      "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+      "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+      "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft",
+      "testUIKitTableCaretUsesRequestedPositionWithoutChangingSelection",
+      "testUIKitTableCaretKeepsGridGeometryWhileTextIsSelected",
+      "testUIKitTableArrowsEnterTheVisibleRichCellEdge",
+      "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "testUIKitTableSelectionTracksWrappedNativeLines"
+    ],
+    "startMarker": "    /// A delayed bar/inset adjustment must never reuse the place of a superseded load.\n",
+    "endMarker": "    func testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping() async throws {",
+    "insertedSectionSHA256": "215bd07fbac9f34c09f285137523d467dcb2e2c883f0007bbc522fdcd0fca68d",
+    "preservedHostMethods": 15
+  },
+  "preservedBeforeWorkspaceRestoration": {
+    "path": "source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+    "baselineSHA": "b533771df231b81d624708a005833854b558101c",
+    "originalSHA256": "177a8a7eabb925d7e6e36261839630e2cf7a06ae50e532e2b7ffcc98eb2f7868",
+    "originalDeclaredMethods": [
+      "testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+      "testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+      "testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+      "testUIKitNewLoadRetiresPendingScrollRestoration",
+      "testUIKitNewerScrollRestorationSurvivesEarlierTimeout",
+      "testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping",
+      "testSamePositionReplacementMountsNewOriginalUIKitEditor",
+      "testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo",
+      "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+      "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+      "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft",
+      "testUIKitTableCaretUsesRequestedPositionWithoutChangingSelection",
+      "testUIKitTableCaretKeepsGridGeometryWhileTextIsSelected",
+      "testUIKitTableArrowsEnterTheVisibleRichCellEdge",
+      "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "testUIKitTableSelectionTracksWrappedNativeLines"
+    ],
+    "startMarker": "    // MARK: - Original Workspace navigation and deferred restoration\n",
+    "endMarker": "    /// A delayed bar/inset adjustment must never reuse the place of a superseded load.\n",
+    "insertedSectionSHA256": "37dded8a4a21ae8f07997f8cb55ce5d8f40bf94944c69f56d592872031a122ec",
+    "preservedHostMethods": 17
+  },
+  "preservedBeforeWritingAccessibility": {
+    "path": "source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+    "baselineSHA": "24c011fd9f495fba5f60da7911351469b16dfce0",
+    "originalSHA256": "4eacbde538beb099556b97819cab65a3573374f420ab5700389897f2bde0b4e9",
+    "originalDeclaredMethods": [
+      "testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+      "testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+      "testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+      "testUIKitWorkspaceBackRestoresOnlyItsCurrentDocument",
+      "testUIKitWorkspaceDeferredBackCannotRestoreAnotherDocument",
+      "testUIKitWorkspaceDeferredBackCannotRestoreAnotherLoadOfTheSameDocument",
+      "testUIKitWorkspaceClosingBeforeDeferredBackRetiresRestorationWithoutAnotherLoad",
+      "testUIKitNewLoadRetiresPendingScrollRestoration",
+      "testUIKitNewerScrollRestorationSurvivesEarlierTimeout",
+      "testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping",
+      "testSamePositionReplacementMountsNewOriginalUIKitEditor",
+      "testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo",
+      "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+      "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+      "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft",
+      "testUIKitTableCaretUsesRequestedPositionWithoutChangingSelection",
+      "testUIKitTableCaretKeepsGridGeometryWhileTextIsSelected",
+      "testUIKitTableArrowsEnterTheVisibleRichCellEdge",
+      "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "testUIKitTableSelectionTracksWrappedNativeLines"
+    ],
+    "startMarker": "    // MARK: - Retained UIKit writing accessibility actions\n",
+    "endMarker": "    private enum WorkspaceRestorationChange: String {",
+    "insertedSectionSHA256": "916bb7bc5a50864f929d172a001b30d9dfe31123a6eb5e5a7b342eb8968d3c54",
+    "preservedHostMethods": 21
+  },
+  "preservedBeforePendingFocus": {
+    "path": "source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+    "baselineSHA": "76e16c60999f25b541bc09c790648478910476a2",
+    "originalSHA256": "813ab1f4f1aa47c51b1a23b7b698a21e6d3d3e71ceae1c9aef8191e7855460f4",
+    "originalDeclaredMethods": [
+      "testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+      "testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+      "testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+      "testUIKitCurrentWritingAccessibilityActionUsesOriginalToggleAndUndo",
+      "testUIKitRetainedWritingAccessibilityActionRejectsAnotherSelection",
+      "testUIKitRetainedWritingAccessibilityActionRejectsLaterLoads",
+      "testUIKitWorkspaceBackRestoresOnlyItsCurrentDocument",
+      "testUIKitWorkspaceDeferredBackCannotRestoreAnotherDocument",
+      "testUIKitWorkspaceDeferredBackCannotRestoreAnotherLoadOfTheSameDocument",
+      "testUIKitWorkspaceClosingBeforeDeferredBackRetiresRestorationWithoutAnotherLoad",
+      "testUIKitNewLoadRetiresPendingScrollRestoration",
+      "testUIKitNewerScrollRestorationSurvivesEarlierTimeout",
+      "testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping",
+      "testSamePositionReplacementMountsNewOriginalUIKitEditor",
+      "testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo",
+      "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+      "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+      "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft",
+      "testUIKitTableCaretUsesRequestedPositionWithoutChangingSelection",
+      "testUIKitTableCaretKeepsGridGeometryWhileTextIsSelected",
+      "testUIKitTableArrowsEnterTheVisibleRichCellEdge",
+      "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "testUIKitTableSelectionTracksWrappedNativeLines"
+    ],
+    "startMarker": "    // MARK: - Pending UIKit focus ownership\n",
+    "endMarker": "    // MARK: - Retained UIKit writing accessibility actions\n",
+    "insertedSectionSHA256": "4303873ccd47c7c91277276836fa47d075dc8efcfe6b4aa3dcaae36d57daa87d",
+    "preservedHostMethods": 24
+  },
+  "preservedBeforeExportContext": {
+    "path": "source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+    "baselineSHA": "05d2a67957255c86069482c2cb47f5fff9701f2c",
+    "originalSHA256": "66ea39321c64fc6e275373fd6671ee189fe61233f6e5d8cab046e46e2242a06f",
+    "originalDeclaredMethods": [
+      "testSameDocumentUIKitReloadDismantlesContentUntilNewExplicitActivation",
+      "testDirectSameByteUIKitLoadRetiresContentWithoutSessionEditedEvent",
+      "testSynchronousUIKitActivationReloadNeverMountsRetiredContent",
+      "testUIKitPendingFocusRestoresTitleAndTextInItsWindow",
+      "testUIKitPendingFocusCannotRefocusALaterLoad",
+      "testUIKitPendingFocusCannotOverrideANewerFocusRequest",
+      "testUIKitCurrentWritingAccessibilityActionUsesOriginalToggleAndUndo",
+      "testUIKitRetainedWritingAccessibilityActionRejectsAnotherSelection",
+      "testUIKitRetainedWritingAccessibilityActionRejectsLaterLoads",
+      "testUIKitWorkspaceBackRestoresOnlyItsCurrentDocument",
+      "testUIKitWorkspaceDeferredBackCannotRestoreAnotherDocument",
+      "testUIKitWorkspaceDeferredBackCannotRestoreAnotherLoadOfTheSameDocument",
+      "testUIKitWorkspaceClosingBeforeDeferredBackRetiresRestorationWithoutAnotherLoad",
+      "testUIKitNewLoadRetiresPendingScrollRestoration",
+      "testUIKitNewerScrollRestorationSurvivesEarlierTimeout",
+      "testReentrantUIKitLoadCompletionCannotRestoreSupersededScrollMapping",
+      "testSamePositionReplacementMountsNewOriginalUIKitEditor",
+      "testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo",
+      "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+      "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+      "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft",
+      "testUIKitTableCaretUsesRequestedPositionWithoutChangingSelection",
+      "testUIKitTableCaretKeepsGridGeometryWhileTextIsSelected",
+      "testUIKitTableArrowsEnterTheVisibleRichCellEdge",
+      "testUIKitTableSelectionPreservesNativeWritingDirection",
+      "testUIKitTableSelectionKeepsLogicalHandlesAcrossMixedRunsAndCells",
+      "testUIKitTableSelectionTracksWrappedNativeLines"
+    ],
+    "startMarker": "\n    // Export copies use the original resolver",
+    "endMarker": "    func testUIKitTableCaretUsesRequestedPositionWithoutChangingSelection()",
+    "insertedSectionSHA256": "0cf2d569b39b190e9ea9da3b6c5c8c0772c7c808e9baa5203dd90a0ae554f1f4",
+    "preservedHostMethods": 27
+  },
+  "joinedPreviouslyUnacceptedCohorts": [
+    {
+      "name": "WritingAccessibility3",
+      "sourceSHA": "99ae2757d777b71937f7ea809a1038ab03c9448f",
+      "controlSHA": "2bf5b58fa6f597524b55597cc2d6d0c32450247f",
+      "runID": 49172669701,
+      "proofSHA": "6f2d1f2edf532e9f99bbf146c6258f46fcecb3be",
+      "priorStatus": "CI01_PROVIDER_NOT_ENTERED_NO_RUNNER_ZERO_STEPS_ZERO_ARTIFACTS",
+      "methods": [
+        "testUIKitCurrentWritingAccessibilityActionUsesOriginalToggleAndUndo",
+        "testUIKitRetainedWritingAccessibilityActionRejectsAnotherSelection",
+        "testUIKitRetainedWritingAccessibilityActionRejectsLaterLoads"
+      ]
+    },
+    {
+      "name": "PendingFocus3",
+      "sourceSHA": "8bbb4dc8abe1e84e81bd221f2ebfb1ab0bbe8ddb",
+      "controlSHA": "b0f13a93897e760cf229f9be8e5102da2d9ef6ae",
+      "runID": 49174499917,
+      "proofSHA": "7566e1585b2f226a9bfbfac21b1f15571815417a",
+      "priorStatus": "CI01_PROVIDER_NOT_ENTERED_NO_RUNNER_ZERO_STEPS_ZERO_ARTIFACTS",
+      "methods": [
+        "testUIKitPendingFocusRestoresTitleAndTextInItsWindow",
+        "testUIKitPendingFocusCannotRefocusALaterLoad",
+        "testUIKitPendingFocusCannotOverrideANewerFocusRequest"
+      ]
+    },
+    {
+      "name": "ExportContext3",
+      "sourceSHA": "b7d5a7fa98dda27c34873b32fb8e011323bdb8d2",
+      "controlSHA": "8835c44f0e9593bc4d7c37cd9de1847f85261223",
+      "priorStatus": "ISOLATED_CONTROLLER_NOT_TRIGGERED_NATIVE_NOT_RUN",
+      "methods": [
+        "testUIKitExportSnapshotKeepsExactTargetsAndUnresolvedResults",
+        "testUIKitExportCopyRetainsOldLinksAndRejectsRetiredMisses",
+        "testUIKitExportRefusesReentrantResolverRetirement"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+Command line invocation:
+    /Applications/Xcode_27.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -project /Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49180911788-1/source/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj -scheme NotebookEditorSDKNativeHost -configuration Debug -destination "generic/platform=iOS Simulator" -disableAutomaticPackageResolution -onlyUsePackageVersionsFromResolvedFile -skipPackageUpdates -derivedDataPath /Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49180911788-1/derived -clonedSourcePackagesDirPath /Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49180911788-1/sources -packageCachePath /Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49180911788-1/packages
+
+Resolve Package Graph
+
+Fetching from https://github.com/mgriebling/SwiftMath
+
+Fetching from https://github.com/scinfu/SwiftSoup.git
+
+Fetching from https://github.com/lukilabs/elk-swift
+
+Fetching from https://github.com/lukilabs/beautiful-mermaid-swift
+
+Creating working copy of package ‘beautiful-mermaid-swift’
+
+Creating working copy of package ‘SwiftSoup’
+
+Creating working copy of package ‘SwiftMath’
+
+Checking out 1.0.4 of package ‘beautiful-mermaid-swift’
+
+Checking out 1.7.3 of package ‘SwiftMath’
+
+Checking out 2.14.4 of package ‘SwiftSoup’
+
+Creating working copy of package ‘elk-swift’
+
+Checking out 1.0.2 of package ‘elk-swift’
+
+
+Resolved source packages:
+  ElkSwift: https://github.com/lukilabs/elk-swift @ 1.0.2
+  SwiftMath: https://github.com/mgriebling/SwiftMath @ 1.7.3
+  SwiftSoup: https://github.com/scinfu/SwiftSoup.git @ 2.14.4
+  BeautifulMermaidSwift: https://github.com/lukilabs/beautiful-mermaid-swift @ 1.0.4
+  NotesSyncKit: /Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49180911788-1/source/Packages/NotesSyncKit @ local
+  NotebookKit: /Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49180911788-1/source/Packages/NotebookKit @ local
+
+resolved source packages: ElkSwift, SwiftMath, SwiftSoup, BeautifulMermaidSwift, NotesSyncKit, NotebookKit
