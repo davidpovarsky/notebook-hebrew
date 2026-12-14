@@ -77,8 +77,11 @@ final class NoteExporterSaveRequestTests: XCTestCase {
                     h.editor.delegate = nil
                     XCTAssertEqual(h.editor.loadCount, load)
                 case .folder:
-                    h.editor.folder = h.folder.appendingPathComponent("another-origin", isDirectory: true)
-                    XCTAssertEqual(h.editor.loadCount, load)
+                    // Changing the origin uses the public load transaction, just like a host opening another folder.
+                    h.editor.load(text: h.text,
+                                  folder: h.folder.appendingPathComponent("another-origin", isDirectory: true),
+                                  title: h.editor.titleText, meta: "")
+                    XCTAssertEqual(h.editor.loadCount, load + 1)
                 }
                 let retiredText = h.text
                 let written = try await request.write(to: file)
@@ -92,7 +95,9 @@ final class NoteExporterSaveRequestTests: XCTestCase {
 
                 if retirement == .delegate || retirement == .folder {
                     h.editor.delegate = h
-                    h.editor.folder = h.folder
+                    if retirement == .folder {
+                        h.editor.load(text: h.text, folder: h.folder, title: h.editor.titleText, meta: "")
+                    }
                     let revived = try await request.write(to: file)
                     XCTAssertFalse(revived, "an already refused request cannot revive")
                     if format == .pdf { XCTAssertEqual(try Data(contentsOf: file), sentinel) }

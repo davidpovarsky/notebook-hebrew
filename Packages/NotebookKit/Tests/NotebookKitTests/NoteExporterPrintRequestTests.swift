@@ -27,15 +27,20 @@ final class NoteExporterPrintRequestTests: XCTestCase {
                 h.editor.delegate = nil
                 XCTAssertEqual(h.editor.loadCount, load)
             case .folder:
-                h.editor.folder = h.folder.appendingPathComponent("another-origin", isDirectory: true)
-                XCTAssertEqual(h.editor.loadCount, load)
+                // Changing the origin uses the public load transaction, just like a host opening another folder.
+                h.editor.load(text: h.text,
+                              folder: h.folder.appendingPathComponent("another-origin", isDirectory: true),
+                              title: h.editor.titleText, meta: "")
+                XCTAssertEqual(h.editor.loadCount, load + 1)
             }
             // This is the same request that public print captures before its Task can run.
             let prepared = await request.prepare()
             XCTAssertNil(prepared, retirement.rawValue)
             if retirement == .delegate || retirement == .folder {
                 h.editor.delegate = h
-                h.editor.folder = h.folder
+                if retirement == .folder {
+                    h.editor.load(text: h.text, folder: h.folder, title: h.editor.titleText, meta: "")
+                }
                 let revived = await request.prepare()
                 XCTAssertNil(revived, "a refused print request cannot revive")
             }
