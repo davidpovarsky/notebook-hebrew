@@ -1,0 +1,44 @@
+{"source": "f79d7f139a61690107575481d248785506df3cf1", "command": ["swift", "test", "--skip-build", "--package-path", "/Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/Packages/NotebookKit", "--scratch-path", "/Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/.build", "--force-resolved-versions", "--jobs", "2", "--filter", "WeightedTableLayoutTests|RichTableLayoutTests|NoteExporter(Print|Save)RequestTests", "--xunit-output", "/Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/post-merge01/evidence/tests.xml"], "startedUTC": "2026-12-14T17:03:36.399687+00:00", "availableRAMBytes": 16910630912, "freeDiskBytes": 867382423552, "ownedRAMForecastBytes": 1073741824, "ownedNewDiskForecastBytes": 268435456, "sourceFiles": 455, "sourceBeforeMatches": true, "route": "original swift test package on restored Mac1; isolated scratch, storage-plan recorded", "pid": 35992, "pgid": 35992, "finishedUTC": "2026-12-14T17:03:42.996631+00:00", "exitCode": 0, "timedOut": false, "sourceAfterMismatches": [], "ownedGroupAbsent": true, "logSHA256": "c3f5c197120be63618db0fdbe1c109ffac69d3e816426c0900cb85e2b17098c2", "logBytes": 6386}
+ImportedAsymmetricPaddingUsesTheMeasuredNativeTextFrame]' started.
+Test Case '-[NotebookKitTests.RichTableLayoutTests testImportedAsymmetricPaddingUsesTheMeasuredNativeTextFrame]' passed (0.020 seconds).
+Test Case '-[NotebookKitTests.RichTableLayoutTests testLargeInsetsCannotShrinkTheTextContainerOutsideItsCell]' started.
+Test Case '-[NotebookKitTests.RichTableLayoutTests testLargeInsetsCannotShrinkTheTextContainerOutsideItsCell]' passed (0.001 seconds).
+Test Case '-[NotebookKitTests.RichTableLayoutTests testVerticalAlignmentKeepsHebrewCaretsAndHitTestingInTheDrawnText]' started.
+Test Case '-[NotebookKitTests.RichTableLayoutTests testVerticalAlignmentKeepsHebrewCaretsAndHitTestingInTheDrawnText]' passed (0.013 seconds).
+Test Case '-[NotebookKitTests.RichTableLayoutTests testVerticalArrowUsesThePaddedTargetCell]' started.
+Test Case '-[NotebookKitTests.RichTableLayoutTests testVerticalArrowUsesThePaddedTargetCell]' passed (0.107 seconds).
+Test Suite 'RichTableLayoutTests' passed at 2026-12-14 18:03:42.829.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.141 (0.141) seconds
+Test Suite 'WeightedTableLayoutTests' started at 2026-12-14 18:03:42.829.
+Test Case '-[NotebookKitTests.WeightedTableLayoutTests testNarrowViewportKeepsEveryWeightedColumnUsable]' started.
+Test Case '-[NotebookKitTests.WeightedTableLayoutTests testNarrowViewportKeepsEveryWeightedColumnUsable]' passed (0.002 seconds).
+Test Case '-[NotebookKitTests.WeightedTableLayoutTests testRoomyTablePreservesItsAsciiDocColumnProportions]' started.
+Test Case '-[NotebookKitTests.WeightedTableLayoutTests testRoomyTablePreservesItsAsciiDocColumnProportions]' passed (0.001 seconds).
+Test Case '-[NotebookKitTests.WeightedTableLayoutTests testUnequalWeightsShareTheAvailableWidthWithoutCrushingOneColumn]' started.
+Test Case '-[NotebookKitTests.WeightedTableLayoutTests testUnequalWeightsShareTheAvailableWidthWithoutCrushingOneColumn]' passed (0.001 seconds).
+Test Suite 'WeightedTableLayoutTests' passed at 2026-12-14 18:03:42.834.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'NotebookKitTests.xctest' passed at 2026-12-14 18:03:42.834.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 2.412 (2.414) seconds
+Test Suite 'Selected tests' passed at 2026-12-14 18:03:42.834.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 2.412 (2.416) seconds
+PRINT_REQUEST modal nativeSuccess=true bytes=11184 detachedBytes=11424 copiesReleased=true
+PRINT_REQUEST refused retirement=sameByteLoad load=2
+PRINT_REQUEST refused retirement=anotherDocument load=2
+PRINT_REQUEST refused retirement=delegate load=1
+PRINT_REQUEST refused retirement=folder load=3
+PRINT_REQUEST reentrant callbacks=2 retirements=1
+PRINT_REQUEST synchronous nativeSuccess=true bytes=11168 copyReleased=true
+SAVE_REQUEST current format=pdf bytes=15225
+SAVE_REQUEST current format=png bytes=18688
+SAVE_REQUEST refused retirement=sameByteLoad format=pdf load=2
+SAVE_REQUEST refused retirement=sameByteLoad format=png load=2
+SAVE_REQUEST refused retirement=anotherDocument format=pdf load=2
+SAVE_REQUEST refused retirement=anotherDocument format=png load=2
+SAVE_REQUEST refused retirement=delegate format=pdf load=1
+SAVE_REQUEST refused retirement=delegate format=png load=1
+SAVE_REQUEST refused retirement=folder format=pdf load=3
+SAVE_REQUEST refused retirement=folder format=png load=3
+SAVE_REQUEST reentrant format=pdf callbacks=2 retirements=1
+SAVE_REQUEST reentrant format=png callbacks=2 retirements=1
+

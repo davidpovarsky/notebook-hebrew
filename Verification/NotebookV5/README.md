@@ -91,3 +91,13 @@ Composer8 run 49184391696 succeeded at original source 3e87dfad, whereas UIKit
 Context9 run 49186653773 executed nine cases and failed four assertions in its
 single responder-fallback focus case. Their raw source-bound qualification and
 compatibility review are separate from the thirteen passes above.
+
+## Actual development merge and post-merge check
+
+PR18 merged normally into the existing PR17 development branch as
+`f79d7f139a61690107575481d248785506df3cf1`, preserving both original parents.
+The merged tree equals reviewed head b201f9e4 and all 455 staged inputs match.
+The same 13 native cases ran again after the merge and passed 13/13, 0 failures/skips,
+ending 17:03:42 UTC. This is a post-merge repeat, not 13 additional unique cases.
+Raw log SHA256 `c3f5c197120be63618db0fdbe1c109ffac69d3e816426c0900cb85e2b17098c2`.
+Receipts: PostMerge20261214. Original V3 worktree remained clean at 063a1cff.

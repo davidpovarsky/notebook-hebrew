@@ -1,0 +1,66 @@
+Test Suite 'Selected tests' started at 2026-12-14 18:03:40.418.
+Test Suite 'NotebookKitTests.xctest' started at 2026-12-14 18:03:40.420.
+Test Suite 'NoteExporterPrintRequestTests' started at 2026-12-14 18:03:40.420.
+Test Case '-[NotebookKitTests.NoteExporterPrintRequestTests testPrintModalCompletionReleasesItsOriginalCopy]' started.
+2026-12-14 18:03:40.707 xctest[36150:242272] Spell server connection invalidated
+2026-12-14 18:03:40.707 xctest[36150:242272] Spell server connection invalidated
+2026-12-14 18:03:40.707 xctest[36150:242291] dataFromCheckingGrammarInString received error Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.naturallanguaged was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.naturallanguaged was invalidated: Connection init failed at lookup with error 3 - No such process.}
+Test Case '-[NotebookKitTests.NoteExporterPrintRequestTests testPrintModalCompletionReleasesItsOriginalCopy]' passed (0.401 seconds).
+Test Case '-[NotebookKitTests.NoteExporterPrintRequestTests testPrintRequestRefusesRetiredAndReentrantOriginalSources]' started.
+Test Case '-[NotebookKitTests.NoteExporterPrintRequestTests testPrintRequestRefusesRetiredAndReentrantOriginalSources]' passed (0.505 seconds).
+Test Case '-[NotebookKitTests.NoteExporterPrintRequestTests testPrintSynchronousCompletionReleasesItsOriginalCopy]' started.
+Test Case '-[NotebookKitTests.NoteExporterPrintRequestTests testPrintSynchronousCompletionReleasesItsOriginalCopy]' passed (0.138 seconds).
+Test Suite 'NoteExporterPrintRequestTests' passed at 2026-12-14 18:03:41.464.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1.043 (1.044) seconds
+Test Suite 'NoteExporterSaveRequestTests' started at 2026-12-14 18:03:41.464.
+Test Case '-[NotebookKitTests.NoteExporterSaveRequestTests testCurrentSaveRequestWritesOriginalPDFAndPNG]' started.
+Test Case '-[NotebookKitTests.NoteExporterSaveRequestTests testCurrentSaveRequestWritesOriginalPDFAndPNG]' passed (0.136 seconds).
+Test Case '-[NotebookKitTests.NoteExporterSaveRequestTests testRetiredSaveRequestCannotUseItsChosenFilename]' started.
+Test Case '-[NotebookKitTests.NoteExporterSaveRequestTests testRetiredSaveRequestCannotUseItsChosenFilename]' passed (0.838 seconds).
+Test Case '-[NotebookKitTests.NoteExporterSaveRequestTests testSaveRequestRefusesReentrantOriginalResolverLoad]' started.
+Test Case '-[NotebookKitTests.NoteExporterSaveRequestTests testSaveRequestRefusesReentrantOriginalResolverLoad]' passed (0.249 seconds).
+Test Suite 'NoteExporterSaveRequestTests' passed at 2026-12-14 18:03:42.688.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 1.223 (1.224) seconds
+Test Suite 'RichTableLayoutTests' started at 2026-12-14 18:03:42.688.
+Test Case '-[NotebookKitTests.RichTableLayoutTests testImportedAsymmetricPaddingUsesTheMeasuredNativeTextFrame]' started.
+Test Case '-[NotebookKitTests.RichTableLayoutTests testImportedAsymmetricPaddingUsesTheMeasuredNativeTextFrame]' passed (0.020 seconds).
+Test Case '-[NotebookKitTests.RichTableLayoutTests testLargeInsetsCannotShrinkTheTextContainerOutsideItsCell]' started.
+Test Case '-[NotebookKitTests.RichTableLayoutTests testLargeInsetsCannotShrinkTheTextContainerOutsideItsCell]' passed (0.001 seconds).
+Test Case '-[NotebookKitTests.RichTableLayoutTests testVerticalAlignmentKeepsHebrewCaretsAndHitTestingInTheDrawnText]' started.
+Test Case '-[NotebookKitTests.RichTableLayoutTests testVerticalAlignmentKeepsHebrewCaretsAndHitTestingInTheDrawnText]' passed (0.013 seconds).
+Test Case '-[NotebookKitTests.RichTableLayoutTests testVerticalArrowUsesThePaddedTargetCell]' started.
+Test Case '-[NotebookKitTests.RichTableLayoutTests testVerticalArrowUsesThePaddedTargetCell]' passed (0.107 seconds).
+Test Suite 'RichTableLayoutTests' passed at 2026-12-14 18:03:42.829.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.141 (0.141) seconds
+Test Suite 'WeightedTableLayoutTests' started at 2026-12-14 18:03:42.829.
+Test Case '-[NotebookKitTests.WeightedTableLayoutTests testNarrowViewportKeepsEveryWeightedColumnUsable]' started.
+Test Case '-[NotebookKitTests.WeightedTableLayoutTests testNarrowViewportKeepsEveryWeightedColumnUsable]' passed (0.002 seconds).
+Test Case '-[NotebookKitTests.WeightedTableLayoutTests testRoomyTablePreservesItsAsciiDocColumnProportions]' started.
+Test Case '-[NotebookKitTests.WeightedTableLayoutTests testRoomyTablePreservesItsAsciiDocColumnProportions]' passed (0.001 seconds).
+Test Case '-[NotebookKitTests.WeightedTableLayoutTests testUnequalWeightsShareTheAvailableWidthWithoutCrushingOneColumn]' started.
+Test Case '-[NotebookKitTests.WeightedTableLayoutTests testUnequalWeightsShareTheAvailableWidthWithoutCrushingOneColumn]' passed (0.001 seconds).
+Test Suite 'WeightedTableLayoutTests' passed at 2026-12-14 18:03:42.834.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'NotebookKitTests.xctest' passed at 2026-12-14 18:03:42.834.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 2.412 (2.414) seconds
+Test Suite 'Selected tests' passed at 2026-12-14 18:03:42.834.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 2.412 (2.416) seconds
+PRINT_REQUEST modal nativeSuccess=true bytes=11184 detachedBytes=11424 copiesReleased=true
+PRINT_REQUEST refused retirement=sameByteLoad load=2
+PRINT_REQUEST refused retirement=anotherDocument load=2
+PRINT_REQUEST refused retirement=delegate load=1
+PRINT_REQUEST refused retirement=folder load=3
+PRINT_REQUEST reentrant callbacks=2 retirements=1
+PRINT_REQUEST synchronous nativeSuccess=true bytes=11168 copyReleased=true
+SAVE_REQUEST current format=pdf bytes=15225
+SAVE_REQUEST current format=png bytes=18688
+SAVE_REQUEST refused retirement=sameByteLoad format=pdf load=2
+SAVE_REQUEST refused retirement=sameByteLoad format=png load=2
+SAVE_REQUEST refused retirement=anotherDocument format=pdf load=2
+SAVE_REQUEST refused retirement=anotherDocument format=png load=2
+SAVE_REQUEST refused retirement=delegate format=pdf load=1
+SAVE_REQUEST refused retirement=delegate format=png load=1
+SAVE_REQUEST refused retirement=folder format=pdf load=3
+SAVE_REQUEST refused retirement=folder format=png load=3
+SAVE_REQUEST reentrant format=pdf callbacks=2 retirements=1
+SAVE_REQUEST reentrant format=png callbacks=2 retirements=1
