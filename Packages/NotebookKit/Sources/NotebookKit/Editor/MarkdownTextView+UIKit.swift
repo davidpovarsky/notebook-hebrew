@@ -291,8 +291,11 @@ final class MarkdownTextView: UITextView {
     }
 
     override func resignFirstResponder() -> Bool {
+        let editor = controller
+        let resignation = editor?.captureFocusResignation(.text)
         let result = super.resignFirstResponder()
         if result {
+            editor?.didResignFocus(resignation)
             controller?.focusChanged()
             reader.focusCaretLine()
         }
@@ -529,9 +532,13 @@ final class TitleField: UITextField {
     /// back for the text when you leave the title or the note.
     override func resignFirstResponder() -> Bool {
         let textView = superview as? MarkdownTextView
+        let editor = textView?.controller
+        let resignation = editor?.captureFocusResignation(.title)
         textView?.refusesFocus = true
         defer { textView?.refusesFocus = false }
-        return super.resignFirstResponder()
+        let result = super.resignFirstResponder()
+        if result { editor?.didResignFocus(resignation) }
+        return result
     }
 }
 /// A box of a selection in a table typed in as a grid, which UIKit draws with its handles.

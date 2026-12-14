@@ -248,6 +248,21 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// Each restoration owns its expiry, including another request for the same place.
     private(set) var pendingPlaceRequest: UInt64 = 0
     enum Focus { case title, text }
+    /// UIKit can resign a field before notifying its container that the window is leaving.
+    final class FocusResignation {
+        let focus: Focus
+        weak var window: UIWindow?
+        let load: Int
+        let request: (Focus, Date)?
+
+        init(_ focus: Focus, window: UIWindow, load: Int, request: (Focus, Date)?) {
+            self.focus = focus
+            self.window = window
+            self.load = load
+            self.request = request
+        }
+    }
+    var resignedFocus: FocusResignation?
     var pendingFocus: Focus?
     var requestedFocus: (Focus, Date)?
     var isMoving = false
@@ -378,6 +393,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         // Another note: the keyboard goes, unless this one asks for it below.
         pendingFocus = nil
         requestedFocus = nil
+        resignedFocus = nil
         if textView.isFirstResponder || textView.titleField.isFirstResponder { textView.endEditing(true) }
         #else
         forgetTextUndo()
