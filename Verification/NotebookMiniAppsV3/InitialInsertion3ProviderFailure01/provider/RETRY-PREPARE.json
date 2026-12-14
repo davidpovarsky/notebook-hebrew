@@ -1,0 +1,27 @@
+{
+  "status": "PREPARED_NOT_TRIGGERED",
+  "source": "b2dec7dafa9027d14829067b0c791b976c234af3",
+  "route": [
+    "gh",
+    "run",
+    "rerun",
+    "49184850485",
+    "--repo",
+    "davidpovarsky/notebook-hebrew",
+    "--job",
+    "151305992268"
+  ],
+  "routeHelpSHA256": "f56f79380e8f35527e9662a0fc88a7b7e200fd3eeb300e90501f9ef3b456daf5",
+  "coordinatorSHA256": "248c05f99de7d5e8ef4cfa3fc4ffe560bc132ef8cfbbb42a890d8579d3106875",
+  "originalRunRootFunction": "def run_root():\n    assert os.environ.get(\"GITHUB_ACTIONS\") == \"true\"\n    assert os.environ.get(\"RUNNER_ENVIRONMENT\") == \"github-hosted\"\n    assert os.environ.get(\"RUNNER_OS\") == \"macOS\" and os.environ.get(\"RUNNER_ARCH\") == \"ARM64\"\n    assert os.environ.get(\"GITHUB_REF\") == BRANCH\n    run_id, attempt = os.environ[\"GITHUB_RUN_ID\"], os.environ[\"GITHUB_RUN_ATTEMPT\"]\n    assert re.fullmatch(r\"[0-9]+\", run_id) and re.fullmatch(r\"[0-9]+\", attempt)\n    temp = Path(os.environ[\"RUNNER_TEMP\"]).resolve(strict=True)\n    return temp / (\"notebook-insertion3-\" + SOURCE_SHA[:12] + \"-\" + run_id + \"-\" + attempt)",
+  "originalAttemptNamespace": "Uses actual GITHUB_RUN_ATTEMPT without attempt1 hardcode; exclusive fresh root; same source/branch/controls/pins/tests/deadlines.",
+  "requiredBeforeOneRetry": [
+    "Root reviewed schedule after actual Composer8 terminal+return",
+    "Fresh exact same-head current run attempt1/completed and no other retry",
+    "Original provider/branch/job readback",
+    "One new attempt-specific watcher after actual run2/job identity registration"
+  ],
+  "controlChanged": false,
+  "triggered": false,
+  "reasonDeferred": "Root explicitly directed no retry while Composer8 active and newly handed-off Context9/Hanlin attempts are scheduled."
+}
