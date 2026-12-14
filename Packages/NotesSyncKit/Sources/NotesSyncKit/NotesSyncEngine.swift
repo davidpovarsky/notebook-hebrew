@@ -153,7 +153,18 @@ public actor NotesSyncEngine {
         let value = text.components(separatedBy: invalid).joined(separator: "_")
             .trimmingCharacters(in: .whitespacesAndNewlines)
         let visible = value.trimmingCharacters(in: CharacterSet(charactersIn: "."))
-        return String((visible.isEmpty ? "Untitled" : visible).prefix(100))
+        // A displayed character can contain many combining marks. Bound the
+        // decomposed UTF-16 size while retaining whole original characters and
+        // space for the existing conflict, identity and extension suffixes.
+        var result = ""
+        var codeUnits = 0
+        for character in visible {
+            let length = String(character).decomposedStringWithCanonicalMapping.utf16.count
+            guard codeUnits + length <= 100 else { break }
+            result.append(character)
+            codeUnits += length
+        }
+        return result.isEmpty ? "Untitled" : result
     }
 
     /// Only state associated with this selected destination is serialized. flock also covers another intent process;
