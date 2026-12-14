@@ -571,10 +571,13 @@ final class EditorContainer: UIView {
 
     /// The screen with the editor goes, often before the next one takes the editor: the keyboard is kept for it.
     override func willMove(toWindow newWindow: UIWindow?) {
+        let isRemovingEditor = newWindow == nil && editor.view.superview === self
+        // Native window and scroll-view teardown may resign the current responder.
+        // Capture its field before either callback can retire that information.
+        if isRemovingEditor { editor.beginMove() }
         super.willMove(toWindow: newWindow)
-        guard newWindow == nil, editor.view.superview === self else { return }
+        guard isRemovingEditor else { return }
         resignContentScrollView()
-        editor.beginMove()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [editor] in editor.finishMoveIfNowhere() }
     }
 }

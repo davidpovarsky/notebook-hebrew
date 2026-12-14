@@ -148,12 +148,14 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
     }
 
     func makeTextFirstResponder() {
+        resignedFocus = nil
         requestedFocus = (.text, Date())
         pendingFocus = nil
         if textView.window == nil { pendingFocus = .text } else { _ = textView.becomeFirstResponder() }
     }
 
     func makeTitleFirstResponder() {
+        resignedFocus = nil
         requestedFocus = (.title, Date())
         pendingFocus = nil
         if textView.window == nil { pendingFocus = .title } else { _ = textView.titleField.becomeFirstResponder() }
@@ -171,10 +173,36 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
         field.replace(range, withText: string)
     }
 
+    func captureFocusResignation(_ focus: Focus) -> FocusResignation? {
+        guard !isLoading, !isMoving,
+              focus == .title ? textView.titleField.isFirstResponder : textView.isFirstResponder,
+              let window = textView.window else { return nil }
+        return FocusResignation(focus, window: window, load: loadCount, request: requestedFocus)
+    }
+
+    func didResignFocus(_ resignation: FocusResignation?) {
+        guard let resignation, !isLoading, !isMoving,
+              let window = resignation.window, textView.window === window,
+              loadCount == resignation.load, requestedFocus?.0 == resignation.request?.0,
+              requestedFocus?.1 == resignation.request?.1 else { return }
+        resignedFocus = resignation
+        // Only the same native event may transfer this resignation into a move.
+        // A deliberate keyboard dismissal must not revive on a later navigation.
+        DispatchQueue.main.async { [weak self, weak resignation] in
+            guard let self, let resignation, self.resignedFocus === resignation else { return }
+            self.resignedFocus = nil
+        }
+    }
+
+    private func containsFirstResponder(_ view: UIView) -> Bool {
+        view.isFirstResponder || view.subviews.contains(where: containsFirstResponder)
+    }
+
     /// The editor is about to move to another screen: leaving the window takes the keyboard away, and with it
     /// comes back on the new screen.
     func beginMove() {
         isMoving = true
+        defer { resignedFocus = nil }
         // What was asked for a moment ago counts over what has the focus now: as the old screen slides away, UIKit
         // hands the title's focus to the text view it is in.
         if let (focus, date) = requestedFocus, Date().timeIntervalSince(date) < 1.5 {
@@ -183,6 +211,10 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
             pendingFocus = .title
         } else if textView.isFirstResponder {
             pendingFocus = .text
+        } else if let resignation = resignedFocus, resignation.load == loadCount,
+                  let window = resignation.window, textView.window === window,
+                  window.isKeyWindow, !containsFirstResponder(window) {
+            pendingFocus = resignation.focus
         }
     }
 

@@ -33,6 +33,8 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- On iPad and iPhone, moving the editor to another window preserves focus in the title or text, while a later note load or explicit focus request still takes precedence.
+
 - On the Mac, a queued print stays with the note that requested it, and its rendering copy is released when the native print operation finishes.
 - AsciiDoc tables keep usable weighted columns in narrow windows, distributing space across the wider columns without collapsing one below its minimum.
 
