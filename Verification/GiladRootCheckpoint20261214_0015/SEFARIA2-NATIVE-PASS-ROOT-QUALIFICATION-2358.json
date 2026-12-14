@@ -1,0 +1,118 @@
+{
+  "at": "2026-12-13T23:58:17.890843+00:00",
+  "state": "ORIGINAL_SEFARIA_NATIVE2_ACCEPTED",
+  "executionSource": "5c08d365419bbd25ba9ca5c65edaff0907f5f422",
+  "rootHEAD": "d2425e53ea8b2687d55fd81036e2919456c744dd",
+  "fullOriginalFilesVerified": 71,
+  "originalBytesVerified": 788047,
+  "archiveSHA256": "89fb5b7dd2b3057d5299475a07bdc6af3b2761e6c44ca4cde25b6cb5c2bd4d16",
+  "manifestSHA256": "3bb1fa54d2abb65a9695acb5a168fa76df5aa626fad9551fc26276cf002aff59",
+  "nativeResultSHA256": "fb1df302e37de560b0cc011cfeb7c7669ce35e03efb97a5d76692a83372811d7",
+  "physicalSHA256": "839d60015b0e63e93c09efa3d02f0d603e57747c6f2b3a3f1eb02a17018781d9",
+  "independentSHA256": "88e715b8551db9612f5bfd3984ac82c53f12dc1496e63bae0aaba4ec99256a87",
+  "exactRawStartPass": {
+    "NotebookTorahIntegrationTests.NotebookSefariaSourceOwnerTests/testOriginalSefariaSearchRegistrationIsLazyAndRetires": [
+      "started",
+      "passed"
+    ],
+    "NotebookTorahIntegrationTests.NotebookSefariaSourceOwnerTests/testRetiredSefariaOwnerCannotRegisterOrBeginLookup": [
+      "started",
+      "passed"
+    ]
+  },
+  "originalCommands": [
+    {
+      "command": [
+        "/usr/bin/swift",
+        "build",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--build-tests"
+      ],
+      "log": "build.log",
+      "exitCode": 0,
+      "seconds": 209.40672112500002,
+      "sha256": "9b7accc399dc4190098aae7c053b481ad85812f62aa0c2f0b4fa796f36ab9f9f"
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "list",
+        "--skip-build"
+      ],
+      "log": "test-list.log",
+      "exitCode": 0,
+      "seconds": 3.713677125000004,
+      "sha256": "9dd99a7f3ac9e561b903882cdc796502f08b207b9009a6af7189a6169f9a3dc1"
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--skip-build",
+        "--filter",
+        "NotebookSefariaSourceOwnerTests"
+      ],
+      "log": "native.log",
+      "exitCode": 0,
+      "seconds": 1.4773642499999937,
+      "sha256": "e5effdf4fa45b440e5daff02002a6f60b32560b00d4acab6725d7057face3fcc"
+    }
+  ],
+  "sameSevenDependencies": true,
+  "source594Unchanged": true,
+  "currentRootDefiningSourceComparison": [
+    {
+      "path": "Packages/NotebookTorahIntegration/Package.swift",
+      "currentRootByteExactToExecuted": true,
+      "executedSHA256": "fbc6df6bacc76b4cb92c982d2259b8fbd7c9d07696c68f2069f738e11dddf7dc",
+      "rootSHA256": "fbc6df6bacc76b4cb92c982d2259b8fbd7c9d07696c68f2069f738e11dddf7dc"
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Sources/NotebookTorahIntegration/NotebookSefariaSourceOwner.swift",
+      "currentRootByteExactToExecuted": true,
+      "executedSHA256": "d23c62a5affd074697b651c4dfed132ae657e36dcdb205c94934ced77e553b7c",
+      "rootSHA256": "d23c62a5affd074697b651c4dfed132ae657e36dcdb205c94934ced77e553b7c"
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookSefariaSourceOwnerTests.swift",
+      "currentRootByteExactToExecuted": true,
+      "executedSHA256": "433b12096fcb1532812a79245bc32e4e3f4638768f880bbfbd196bde0e69f5f2",
+      "rootSHA256": "433b12096fcb1532812a79245bc32e4e3f4638768f880bbfbd196bde0e69f5f2"
+    }
+  ],
+  "ownFutureRAMGiB": 0,
+  "ownFutureNEWGiB": 0,
+  "retainedCompiledProducts": "Pinned on original Mac derived5bb; not inside this proof archive",
+  "wholeRootApplicationAcceptance": false,
+  "existingSession15AndWorkspace14Rerun": false
+}

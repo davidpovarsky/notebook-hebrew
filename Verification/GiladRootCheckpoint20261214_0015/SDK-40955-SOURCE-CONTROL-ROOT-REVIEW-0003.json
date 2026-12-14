@@ -1,0 +1,86 @@
+{
+  "at": "2026-12-14T00:02:01.104212+00:00",
+  "status": "SOURCE_CONTROL_REVIEWED",
+  "source": "40955f28bec16f8e06ec5442dd2428b4744a69c1",
+  "parent": "245f16939b7eb95d1094e61eafdbcca6f7c01689",
+  "branch": "fix/notebook-hanlin-device-retention-daniel-20261213",
+  "workflow": ".github/workflows/build-ios26-unsigned-ipa.yml",
+  "workflowSHA256": "ba5fcce5cfea87be7d77aeb53724c1a188caf0d0c695867856ad34c3df82b9bd",
+  "workflowBytes": 230967,
+  "originalWorkflowSHA256": "5d2b7d26c6ba75bc3c126752ed61e1cf43d2a7aa26a4c340f71a7696e05a82c1",
+  "actualWholeJobTimeoutAnnotation": [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/davidpovarsky/hanlin-ai/blob/245f16939b7eb95d1094e61eafdbcca6f7c01689/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "The job has exceeded the maximum execution time of 2h0m0s",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/davidpovarsky/hanlin-ai/blob/245f16939b7eb95d1094e61eafdbcca6f7c01689/.github",
+      "start_line": 24,
+      "start_column": null,
+      "end_line": 24,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "The operation was canceled.",
+      "raw_details": ""
+    }
+  ],
+  "originalPriorRun": {
+    "id": 49166752302,
+    "conclusion": "cancelled",
+    "completedAt": "2026-12-13T23:34:11Z"
+  },
+  "allOtherTreeEntriesByteModeExact": 22854,
+  "same46StepsIncludingAllValuesConditionsActions": true,
+  "onlyStepOrderChange": "Same257B Upload IPA moved after successful packaged dyld closure and before optional compiler cache save",
+  "reversedBytesEqualOriginal": true,
+  "deviceJob": "build-ios26-unsigned-ipa",
+  "timeoutMinutes": {
+    "original": 120,
+    "successor": 150
+  },
+  "request": {
+    "ref": "fix/notebook-hanlin-device-retention-daniel-20261213",
+    "inputs": {
+      "composer_validation_only": false,
+      "composer_expected_sha": "",
+      "nativescript_metadata_validation_only": false,
+      "runtime_job_foundation_only": false,
+      "markdown_renderer_validation_only": false,
+      "code_fence_webkit_validation_only": false,
+      "diagnostics_capture_validation_only": false,
+      "scripting_package_test_filter": "",
+      "testflight_upload": false,
+      "testflight_existing_build_number": "",
+      "testflight_audience_source_build": "",
+      "runtime_bundle_only": false,
+      "runtime_bundle_artifact_run_id": "",
+      "runtime_publish_release": false,
+      "runtime_reuse_artifacts_run_id": "",
+      "phase1_validation_only": false,
+      "fast_validation_only": false,
+      "nativescript_poc_only": false,
+      "force_clean_build": false,
+      "measure_warm_rebuild": false,
+      "simulator_e2e_only": false,
+      "full_validation": false,
+      "compare_base_sha": "40955f28bec16f8e06ec5442dd2428b4744a69c1",
+      "target_validation_group": "sdk_native_locked_inputs",
+      "exact_test_selector": ""
+    }
+  },
+  "same25InputsExceptSourceCompareSHA": true,
+  "remoteExact": true,
+  "priorExactSuccessorRuns": 0,
+  "wholeProducerSuccessStillRequired": true,
+  "publisherTriggered": false
+}

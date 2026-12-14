@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "sourceSHA": "5c08d365419bbd25ba9ca5c65edaff0907f5f422",
+  "outcome": "PASSED",
+  "phase": "complete",
+  "expectedTests": 2,
+  "startedAt": "2026-12-13T23:46:43.416280+00:00",
+  "bootstrap": {
+    "manager": "Aqua",
+    "managerUID": "501",
+    "uid": 501
+  },
+  "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "plan": {
+    "workspace": "/Users/m1/builds/notebook-torah-final-010da439/source",
+    "workspace_lock_key": "d23e592e545e6b56021efaf3.workspace.lock",
+    "project": "NotebookTorahIntegration",
+    "profile": "macOS-TorahSession15-Final-010da439",
+    "job_key": "5bb556151acc996a1d3c3da6",
+    "package_key": "531d350288f23d256d9f2e49",
+    "derived": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+    "sources": "/Users/m1/caches/managed/sources/5bb556151acc996a1d3c3da6",
+    "packages": "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49"
+  },
+  "dependenciesBefore": {
+    "maktabah": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/Maktabah",
+      "head": "a2a44d34d312fa2eb229a6b4e003ed88b068faad",
+      "status": ""
+    },
+    "swiftmath": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/SwiftMath",
+      "head": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "status": ""
+    },
+    "swiftsoup": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/SwiftSoup",
+      "head": "8397a860c6955924b584c50c5265c6aac0970015",
+      "status": ""
+    },
+    "torahinspectorkit": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/TorahInspectorKit",
+      "head": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "status": ""
+    },
+    "beautiful-mermaid-swift": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/beautiful-mermaid-swift",
+      "head": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "status": ""
+    },
+    "elk-swift": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/elk-swift",
+      "head": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "status": ""
+    },
+    "zstd": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/zstd",
+      "head": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+      "status": ""
+    }
+  },
+  "capacityForecast": {
+    "rootAgentID": "agent-84692119a8ba45c7bc5b4f066c54a93d",
+    "phase": "sefaria2-native-two-case-original",
+    "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "observedAtEpoch": 1797205602.216832,
+    "ownNeedGiB": 3,
+    "ownRAMNeedGiB": 3,
+    "foreignMarginGiB": 5.5078125,
+    "foreignRAMMarginGiB": 3.375,
+    "osMarginGiB": 4,
+    "osRAMMarginGiB": 2.5,
+    "peerDetails": [
+      {
+        "owner": "Tamar",
+        "RAMGiB": 2,
+        "NEWGiB": 1,
+        "scope": "previous proposal retained conservatively"
+      },
+      {
+        "owner": "Core",
+        "RAMGiB": 0.375,
+        "NEWGiB": 0.0078125,
+        "scope": "unresolved original hreq and Matching376 retained"
+      },
+      {
+        "owner": "Noga",
+        "RAMGiB": 0.5,
+        "NEWGiB": 4,
+        "scope": "job_3059b26476d8 GET/restore part01 retained in full"
+      },
+      {
+        "owner": "ordinary metadata",
+        "RAMGiB": 0.5,
+        "NEWGiB": 0.5
+      }
+    ],
+    "LilachCurrentOwn": "0/0 per msg606f; obsolete proposal not a standing allocation",
+    "SDKCurrentOwn": "0/0 exact55b/1784 returns verified",
+    "resolverOwnReturnSHA256": "4e1a314ef6bbc961d10f02042155435071094407e9fc892aa4d1fb1b55f88428",
+    "normalWorkspaceAndPackageLocks": true,
+    "originalPhaseSeconds": {
+      "build": 900,
+      "discovery": 60,
+      "native": 300
+    },
+    "jobs": 2,
+    "nativeBeforeEntry": "NOT_RUN",
+    "continuousMemoryLimitClaim": false
+  },
+  "freeBytesBefore": 15725977600,
+  "memoryPressure": "kern.memorystatus_vm_pressure_level: 1\nvm.swapusage: total = 6144.00M  used = 4507.56M  free = 1636.44M  (encrypted)\n",
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/swift",
+        "build",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--build-tests"
+      ],
+      "log": "build.log",
+      "exitCode": 0,
+      "seconds": 209.40672112500002,
+      "sha256": "9b7accc399dc4190098aae7c053b481ad85812f62aa0c2f0b4fa796f36ab9f9f"
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "list",
+        "--skip-build"
+      ],
+      "log": "test-list.log",
+      "exitCode": 0,
+      "seconds": 3.713677125000004,
+      "sha256": "9dd99a7f3ac9e561b903882cdc796502f08b207b9009a6af7189a6169f9a3dc1"
+    },
+    {
+      "command": [
+        "/usr/bin/swift",
+        "test",
+        "--jobs",
+        "2",
+        "--package-path",
+        "/Users/m1/builds/notebook-torah-final-010da439/source/Packages/NotebookTorahIntegration",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6",
+        "--cache-path",
+        "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49",
+        "--disable-automatic-resolution",
+        "--skip-update",
+        "--skip-build",
+        "--filter",
+        "NotebookSefariaSourceOwnerTests"
+      ],
+      "log": "native.log",
+      "exitCode": 0,
+      "seconds": 1.4773642499999937,
+      "sha256": "e5effdf4fa45b440e5daff02002a6f60b32560b00d4acab6725d7057face3fcc"
+    }
+  ],
+  "selectedTests": [
+    "NotebookTorahIntegrationTests.NotebookSefariaSourceOwnerTests/testOriginalSefariaSearchRegistrationIsLazyAndRetires",
+    "NotebookTorahIntegrationTests.NotebookSefariaSourceOwnerTests/testRetiredSefariaOwnerCannotRegisterOrBeginLookup"
+  ],
+  "caseResults": {
+    "NotebookTorahIntegrationTests.NotebookSefariaSourceOwnerTests/testOriginalSefariaSearchRegistrationIsLazyAndRetires": [
+      "passed"
+    ],
+    "NotebookTorahIntegrationTests.NotebookSefariaSourceOwnerTests/testRetiredSefariaOwnerCannotRegisterOrBeginLookup": [
+      "passed"
+    ]
+  },
+  "missingOrFailed": [],
+  "unexpectedCases": [],
+  "nativeExitCode": 0,
+  "testCountPassed": 2,
+  "summaries": [
+    "\t Executed 2 tests, with 0 failures (0 unexpected) in 0.038 (0.038) seconds",
+    "\t Executed 2 tests, with 0 failures (0 unexpected) in 0.038 (0.038) seconds",
+    "\t Executed 2 tests, with 0 failures (0 unexpected) in 0.038 (0.039) seconds"
+  ],
+  "sourceMismatches": [],
+  "dependenciesAfter": {
+    "maktabah": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/Maktabah",
+      "head": "a2a44d34d312fa2eb229a6b4e003ed88b068faad",
+      "status": ""
+    },
+    "swiftmath": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/SwiftMath",
+      "head": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "status": ""
+    },
+    "swiftsoup": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/SwiftSoup",
+      "head": "8397a860c6955924b584c50c5265c6aac0970015",
+      "status": ""
+    },
+    "torahinspectorkit": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/TorahInspectorKit",
+      "head": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "status": ""
+    },
+    "beautiful-mermaid-swift": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/beautiful-mermaid-swift",
+      "head": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "status": ""
+    },
+    "elk-swift": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/elk-swift",
+      "head": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "status": ""
+    },
+    "zstd": {
+      "path": "/Users/m1/caches/managed/derived/5bb556151acc996a1d3c3da6/checkouts/zstd",
+      "head": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+      "status": ""
+    }
+  },
+  "nativeLogSHA256": "e5effdf4fa45b440e5daff02002a6f60b32560b00d4acab6725d7057face3fcc",
+  "endedAt": "2026-12-13T23:50:20.196624+00:00",
+  "freeBytesAfter": 16034058240
+}

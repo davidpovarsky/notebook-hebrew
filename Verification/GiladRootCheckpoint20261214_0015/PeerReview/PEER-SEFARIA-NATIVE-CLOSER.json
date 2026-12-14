@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-13T23:47:34.708790+00:00",
+  "reviewer": "Daniel Notebook PRO-01",
+  "status": "SOURCE_CLEAR_ONLY",
+  "originalSHA256": "022da5d608372e49e77609565170452105c2b6b9c1e47caa42527a9d5e0ae61d",
+  "candidateSHA256": "68a58b53f6a414ddf6087438169421087152d1af7767161160b87e96ebd3f58a",
+  "deltaSHA256": "93d859c199c1bf8925d06d1a52586cf0fa0eda3c318c7e4d947ab16193c8f9bd",
+  "originalFunctionBodiesByteExact": [
+    "digest",
+    "verify",
+    "command",
+    "read"
+  ],
+  "verifiedObservationEquivalence": [
+    "All original known PIDs must be absent; existing or reused identity refuses",
+    "All original process groups must be absent; killpg(0) is observation only",
+    "Same original two samples; errors remain CLOSURE_NOT_PROVEN"
+  ],
+  "verifiedImport": "Exact34e76 source hash; non-main module name; no resolver invocation or bytecode writes",
+  "preserved": [
+    "Full original source/result/phase custody checks",
+    "Terminal-owned GUI check and bootout",
+    "Normal workspace/package/run locks",
+    "594 source mode/blob/hash and original lock checks",
+    "60-second deadline",
+    "Physical closure separate from native test acceptance"
+  ],
+  "newReceiptName": "PHYSICAL-CLOSURE-LIBPROC.json",
+  "MacCalls": 0,
+  "sourceWritesToReviewedWorktree": false,
+  "nativeAcceptance": "NOT_RUN_BY_REVIEWER"
+}

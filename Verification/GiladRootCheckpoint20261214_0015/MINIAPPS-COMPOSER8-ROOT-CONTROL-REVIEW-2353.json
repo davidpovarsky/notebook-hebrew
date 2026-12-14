@@ -1,0 +1,153 @@
+{
+  "at": "2026-12-13T23:52:14.110747+00:00",
+  "control": "a06897b4e85c18e017dbd97ebfc5a294c6ff7963",
+  "source": "3e87dfad136ee74914293e0b8d6a0b3667e67fda",
+  "predecessor": "8f14cb43fa32be30a8ff8db5f88c3b431d7bd356",
+  "status": "SOURCE_CONTROL_REVIEWED_FIRST_TRIGGER_ELIGIBLE_SUBJECT_TO_FRESH_ORIGINAL_GATES",
+  "inputVerification": {
+    "Notebook": 476,
+    "SDK": 1678,
+    "bytes": 61484568
+  },
+  "allModesGitBlobsBytesHashesVerified": true,
+  "all1678OriginalProducerRowsExact": true,
+  "runtimeAndWorkflow": [
+    {
+      "path": "Tools/Validation/composer8/DISPATCH-V3-20261213.json",
+      "bytes": 1007,
+      "sha256": "805b80429f1534f04c9e67515702fdc90c18041829753976167a80bbba731942"
+    },
+    {
+      "path": "Tools/Validation/composer8/app_process.py",
+      "bytes": 14279,
+      "sha256": "5e6f3d61914927c52666a81fcd2ac50fb57b490286df4aff3ee8a3a15b1bd9ca"
+    },
+    {
+      "path": "Tools/Validation/composer8/build_only.py",
+      "bytes": 6723,
+      "sha256": "e7246f00351c58b50525805ec5b60cbfeda90d3e65dce0f69f7a99f09d6174c9"
+    },
+    {
+      "path": "Tools/Validation/composer8/ci_support.py",
+      "bytes": 14541,
+      "sha256": "5004bd56f777d2f8dc14972f30e901417066ce5249fb0747700260b0cbc41282"
+    },
+    {
+      "path": "Tools/Validation/composer8/coordinator.py",
+      "bytes": 23210,
+      "sha256": "ab6c2f97bd8d8dc6cffdd70df8c90f086088d369b346c543198b94f08b16472d"
+    },
+    {
+      "path": "Tools/Validation/composer8/manifest.json",
+      "bytes": 761123,
+      "sha256": "aefe8f9a7e546ed960da8707d147339b43e7b9c2e3ee5e895b4d33d5e57bea93"
+    },
+    {
+      "path": "Tools/Validation/composer8/original-Package.resolved",
+      "bytes": 6230,
+      "sha256": "af310a76bacc76462ec56ce03593c27b9deab00aab35553740f352df337a2bdd"
+    },
+    {
+      "path": "Tools/Validation/composer8/product_retention.py",
+      "bytes": 8277,
+      "sha256": "44ce2fe7a0d060567953365d203e74b1225e5cea2dce6e006df34923b325e480"
+    },
+    {
+      "path": "Tools/Validation/composer8/submit_gui_job.py",
+      "bytes": 1494,
+      "sha256": "396893713613fb61f6c2dd8e30c06824af8167b502aef6ca1a0be75727113ab1"
+    },
+    {
+      "path": "Tools/Validation/composer8/test_only.py",
+      "bytes": 7666,
+      "sha256": "b172b100c307ffcd56648f610bd989c549ad51665092ce47f0d33116439b0248"
+    },
+    {
+      "path": "Tools/Validation/composer8/xcode_support.py",
+      "bytes": 26766,
+      "sha256": "af42c60b970d78cd7668a778ffd8847531ae0d697f318efc33abcf6c6eb61af1"
+    },
+    {
+      "path": ".github/workflows/notebook-composer8.yml",
+      "bytes": 2796,
+      "sha256": "a654a8a3e687a2b967144ecad3fb61a67bec7d8bcf81c2e208a81806d9774348"
+    }
+  ],
+  "actualRuntimeDiffVerified": true,
+  "originalCustodyDefinitionsExact": [
+    "capacity",
+    "checked_output",
+    "context",
+    "group_members",
+    "growth",
+    "journal",
+    "now",
+    "qualified_group",
+    "run_owned",
+    "same_process",
+    "save",
+    "sha",
+    "terminate_group",
+    "worker_entry"
+  ],
+  "originalXcodeDefinitionsExact": [
+    "seed_metadata",
+    "xcode_command",
+    "location_key",
+    "verify_dependencies",
+    "decode_build_settings",
+    "validate_build_settings",
+    "descriptor_layout",
+    "verify_built_host"
+  ],
+  "unchangedWholeFiles": [
+    "app_process.py",
+    "product_retention.py",
+    "submit_gui_job.py",
+    "original-Package.resolved"
+  ],
+  "testProductAndFixturesExactToCanonical2ec": true,
+  "expectedTests": [
+    "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testDefaultDenialAndExplicitNonconsumingServiceForwardExactIdentity",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testDelayedWindowWitnessAndLateOldMountCannotBorrowAReplacementRoot",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testInFlightServiceRechecksOriginalPrecommitAfterDetachReconfigureUndoOrRevoke",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testLivePermissionAndProviderErrorsAreForwardedWithoutGrantingNativeEdits",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppActionOwnershipTests/testNativeNoteReplacementAndSynchronousFactoryReconfigurationRemainStale",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppComposerLifecycleTests/testRetiredInsertedComposerCannotAcknowledgeAnotherSave",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppComposerLifecycleTests/testReloadingSameNoteRetiresTheInsertedComposersNativeLoad",
+    "NotebookInlineMiniAppsTests.NotebookMiniAppComposerLifecycleTests/testRetirementDuringQueuedNativeFlushPreservesWriteWithoutPresentationAcknowledgement"
+  ],
+  "firstDispatchOnly": true,
+  "previousApp04RetryMustRemainUntriggered": true,
+  "originalBounds": {
+    "resolve": 240,
+    "settings": 60,
+    "buildForTesting": 900,
+    "buildWhole": 1260,
+    "focusedNative": 300,
+    "eachXcresultExtraction": 60,
+    "testWhole": 480,
+    "jobs": 1,
+    "workflowMinutes": 35
+  },
+  "resources": {
+    "host": "existing xcode-27 standard isolated GitHub VM",
+    "sharedMac": false,
+    "workRAMGiB": 2,
+    "additionalRAMReserveGiB": 0.5,
+    "jobs": 1,
+    "buildOwnIncrementalGiB": 4,
+    "buildTransientGiB": 1,
+    "freshDependencyGiB": 4,
+    "testAdditionalGiB": 0.25,
+    "OSDiskMarginGiB": 4,
+    "ordinaryDiskMarginGiB": 0.5,
+    "buildGrowthGiB": 9,
+    "testTotalGrowthGiB": 9.25,
+    "peakMeasured": false,
+    "hardRSSCap": false,
+    "policy": "Same existing isolated-VM original native allowance; not a new measured footprint or resource guarantee"
+  },
+  "native": "NOT_RUN",
+  "Mac1OrMac2Allocation": 0
+}
