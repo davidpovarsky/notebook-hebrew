@@ -1,0 +1,76 @@
+STAGED {"at": "2026-12-14T17:58:55.365895+00:00", "sourceSHA": "194684aacd40538412e10e118a90884fffa2eb5b", "sourceFiles": 457, "sourceAllMatches": true, "archiveSHA256": "12538c49265361500326f958bdefe27d4141ebf2cff9b614e36ede2b4aac16c2", "oldProductsRetained": "/Users/m1/caches/managed/derived/65a2bc5193c070356563e0ec/Build/Products.Context9.40c0ce25", "newProducts": "/Users/m1/caches/managed/derived/65a2bc5193c070356563e0ec/Build/Products", "descriptorUnmodified": true}
+DISPATCH {"at": "2026-12-14T17:58:55.394663+00:00", "sourceSHA": "194684aacd40538412e10e118a90884fffa2eb5b", "rootBFTPIDsAbsent": [73701, 73638], "availableRAMBytes": 4892704768, "pressure": 1, "freeDiskBytes": 26166730752, "ownRAMForecastBytes": 2281701376, "ownNewDiskForecastBytes": 2684354560, "reserveRAMBytes": 1610612736, "actualAquaDomain": "gui/501", "label": "com.notebook.qa.editor-uikit-context9.gilad-v5-56df3cb9-test02", "noSessionSwitch": true, "bootstrapExit": 0, "stdout": "", "stderr": ""}
+GUI_JOB gui/501/com.notebook.qa.editor-uikit-context9.gilad-v5-56df3cb9-test02 = {
+	active count = 1
+	path = /Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/uikit-context9/GUI/com.notebook.qa.editor-uikit-context9.gilad-v5-56df3cb9-test02.plist
+	type = LaunchAgent
+	state = xpcproxy
+
+	program = /Applications/Xcode.app/Contents/Developer/usr/bin/python3
+	arguments = {
+		/Applications/Xcode.app/Contents/Developer/usr/bin/python3
+		-B
+		/Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/uikit-context9/test02-controller.py
+	}
+
+	stdout path = /Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/uikit-context9/GUI/test02.stdout
+	stderr path = /Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/uikit-context9/GUI/test02.stderr
+	inherited environment = {
+		SSH_AUTH_SOCK => /var/run/com.apple.launchd.3qXmiYSkOn/Listeners
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		OSLogRateLimit => 64
+		PYTHONDONTWRITEBYTECODE => 1
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+		DEVELOPER_DIR => /Applications/Xcode.app/Contents/Developer
+		TMPDIR => /Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/uikit-context9/tmp/
+		XPC_SERVICE_NAME => com.notebook.qa.editor-uikit-context9.gilad-v5-56df3cb9-test02
+	}
+
+	domain = gui/501 [100002]
+	asid = 100002
+	minimum runtime = 10
+	exit timeout = 5
+	runs = 1
+	pid = 78898
+	immediate reason = speculative
+	forks = 0
+	execs = 0
+	initialized = 1
+	trampolined = 0
+	started suspended = 0
+	proxy started suspended = 0
+	checked allocations = 0 (queried = 0)
+	checked allocations reason = no host
+	checked allocations flags = 0x0
+	last exit code = (never exited)
+
+	resource coalition = {
+		ID = 59848
+		type = resource
+		state = active
+		active count = 1
+		name = com.notebook.qa.editor-uikit-context9.gilad-v5-56df3cb9-test02
+	}
+
+	jetsam coalition = {
+		ID = 59849
+		type = jetsam
+		state = active
+		active count = 1
+		name = com.notebook.qa.editor-uikit-context9.gilad-v5-56df3cb9-test02
+	}
+
+	spawn type = daemon (3)
+	jetsam priority = 40
+	jetsam memory limit (active) = (unlimited)
+	jetsam memory limit (inactive) = (unlimited)
+	jetsamproperties category = daemon
+	jetsam thread limit = 32
+	cpumon = default
+	sanitizer flags

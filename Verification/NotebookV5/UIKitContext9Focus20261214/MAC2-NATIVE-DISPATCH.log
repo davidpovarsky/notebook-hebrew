@@ -1,0 +1,70 @@
+{"at": "2026-12-14T17:36:25.063040+00:00", "sourceSHA": "40c0ce25db930635c318e62a57a526a9c62f516c", "rootBFTPIDsAbsent": [68301, 68257], "availableRAMBytes": 4730601472, "pressure": 1, "freeDiskBytes": 29880147968, "ownRAMForecastBytes": 2281701376, "ownNewDiskForecastBytes": 2684354560, "reserveRAMBytes": 1610612736, "actualAquaDomain": "gui/501", "label": "com.notebook.qa.editor-uikit-context9.gilad-v5-56df3cb9-test01", "noSessionSwitch": true, "bootstrapExit": 0, "stdout": "", "stderr": ""}
+GUI_JOB gui/501/com.notebook.qa.editor-uikit-context9.gilad-v5-56df3cb9-test01 = {
+	active count = 1
+	path = /Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/uikit-context9/GUI/com.notebook.qa.editor-uikit-context9.gilad-v5-56df3cb9-test01.plist
+	type = LaunchAgent
+	state = xpcproxy
+
+	program = /Applications/Xcode.app/Contents/Developer/usr/bin/python3
+	arguments = {
+		/Applications/Xcode.app/Contents/Developer/usr/bin/python3
+		-B
+		/Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/uikit-context9/test-controller.py
+	}
+
+	stdout path = /Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/uikit-context9/GUI/test01.stdout
+	stderr path = /Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/uikit-context9/GUI/test01.stderr
+	inherited environment = {
+		SSH_AUTH_SOCK => /var/run/com.apple.launchd.3qXmiYSkOn/Listeners
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		OSLogRateLimit => 64
+		PYTHONDONTWRITEBYTECODE => 1
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+		DEVELOPER_DIR => /Applications/Xcode.app/Contents/Developer
+		TMPDIR => /Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave/uikit-context9/tmp/
+		XPC_SERVICE_NAME => com.notebook.qa.editor-uikit-context9.gilad-v5-56df3cb9-test01
+	}
+
+	domain = gui/501 [100002]
+	asid = 100002
+	minimum runtime = 10
+	exit timeout = 5
+	runs = 1
+	pid = 70879
+	immediate reason = speculative
+	forks = 0
+	execs = 0
+	initialized = 1
+	trampolined = 0
+	started suspended = 0
+	proxy started suspended = 0
+	checked allocations = 0 (queried = 0)
+	checked allocations reason = no host
+	checked allocations flags = 0x0
+	last exit code = (never exited)
+
+	resource coalition = {
+		ID = 59648
+		type = resource
+		state = active
+		active count = 1
+		name = com.notebook.qa.editor-uikit-context9.gilad-v5-56df3cb9-test01
+	}
+
+	jetsam coalition = {
+		ID = 59649
+		type = jetsam
+		state = active
+		active count = 1
+		name = com.notebook.qa.editor-uikit-context9.gilad-v5-56df3cb9-test01
+	}
+
+	spawn type = daemon (3)
+	jetsam pr
+

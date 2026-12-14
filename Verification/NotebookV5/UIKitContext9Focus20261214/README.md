@@ -1,22 +1,36 @@
-# UIKit focus lifecycle candidate — original Context9
+# UIKit focus lifecycle — original Context9 and two departure controls
 
-Product source: 40c0ce25db930635c318e62a57a526a9c62f516c.
-Development base: 6d05996211a7482ea563e2ded96c1b6b3e05d10b, which retains the accepted PR18 merge.
+Accepted candidate source: 194684aacd40538412e10e118a90884fffa2eb5b.
+Development base: 6d05996211a7482ea563e2ded96c1b6b3e05d10b, retaining PR18.
 
-## Product change and baseline
+## Product behavior
 
-The outgoing EditorContainer now captures its ownership decision and calls the original beginMove() before native willMove(toWindow:) teardown. The superclass callback remains unconditional. The existing content-scroll-view resignation, deferred finish, explicit focus precedence, window identity and later-load/request fences remain.
+UIKit can resign an editor field before EditorContainer receives its outgoing window callback. Moving the container callback earlier alone was insufficient: the original direct-first-responder fallback still lost focus.
 
-The historical original Context9 run49186653773 executed nine native UIKit tests: eight passed, and testUIKitPendingFocusRestoresTitleAndTextInItsWindow failed four assertions. Its exact test fixture and both focus lifecycle files match the pre-fix development source byte for byte. The unchanged nine native fixtures are the acceptance target. Historical evidence and all1318 indexed receipt hashes are retained under ../LateV3Artifacts20261214/context9.
+The final change retains a successful native title/text resignation for one main-queue turn. It records the original window weakly, the document load generation and the current focus-request identity. It is published only after the superclass successfully resigns; a changed window, load or focus request rejects it. Explicit focus requests and document loads clear it. The original beginMove consumes it once only when the original window is still key and no other native view owns first responder. Identity-specific cleanup prevents an older callback from clearing a newer hint.
 
-## Actual build, not runtime acceptance
+EditorContainer still captures its outgoing ownership decision before the unconditional superclass callback. The existing actual-responder and recent explicit-focus precedence, scroll-view teardown, move completion, window/load/request fences and original text handling remain.
 
-Mac1's original UIKit app/test host compiled successfully on Xcode27.0 at17:15:08–17:16:50 UTC,101.1seconds, exit0. All456 source file hashes and modes matched before and after the build; the original four dependency pins were unchanged. Four strict/deep signatures, AppIntents, privacy manifest, original resource bundles and the generated test descriptor were verified. Independent17:19:36 readback found both owned processes absent and no source-path compiler or test processes. Source, products and caches are retained.
+## Native failure and correction
 
-No Context9 native pass is claimed by this build. The new Mac1 is headless and has no gui/501 Aqua domain. The original Aqua admission is retained. The exact89,199,280-byte build/source archive SHA256 b5d993daaeb5a3142aed3f0ae582a3a0e1f3bd91dbce4a9cb164dab27322cfb2 is being staged for the verified Mac2 Aqua route, without recompiling or changing its descriptor. The first SSH metadata read timed out after all bytes had arrived; the complete archive was subsequently verified by its full hash, without downloading it again.
+The late V3 run49186653773 executed the original nine cases: eight passed and testUIKitPendingFocusRestoresTitleAndTextInItsWindow failed four assertions, twice each for title/text fallback and restoration. Its fixture and two focus lifecycle source files match the pre-fix development base. All1318 historical receipt hashes are preserved separately under ../LateV3Artifacts20261214/context9.
 
-## Test route
+Candidate40c0ce25 built successfully but reproduced the same four assertions in the same original case on Mac2. test01/evidence retains the raw failure, full xcresult readback, phase identities and independent closure. No acceptance or merge was granted to that candidate.
 
-The existing original driver and strict nine-test qualifier are retained. The operational binding changes only the canonical workspace path/source SHA and test subprocess working directory. The full historical fixture reconstruction assertions, nine selectors, source hashes, boot/test/shutdown timeouts, process birth/group identity checks, strict host signatures, foreground UIKit scene assertions and private-device ownership remain required. No user session is switched. A fresh resource gate and root-coordinated Mac2 window are required immediately before actual native entry.
+Source194684aa built successfully on Mac1 at17:50:37–17:51:26 UTC, exit0/48.385 seconds. Four strict/deep signatures, original framework resources, four dependency pins and the generated descriptor were verified. Its 89,212,359-byte archive, SHA25612538c49265361500326f958bdefe27d4141ebf2cff9b614e36ede2b4aac16c2, was transferred byte-exactly to Mac2.
 
-This candidate must pass the original nine tests before merging through the existing V5-to-V3 development route. PR17's localization base and original V3 worktree remain unchanged. This evidence does not establish full-app, physical-device, release or TestFlight acceptance.
+Actual native execution entered Mac2's existing gui/501 Aqua domain at17:58:55 UTC. The test process79087 ran at17:59:06–18:01:05 UTC, exit0. All eleven cases started and passed exactly once; xcresult and raw test lines agree, with zero failures, skips or unexpected cases. The original nine-test file is byte-identical (SHA2566863282b8d3c324f58a3d52bda83abd1800eb17e97cbc0142a13603eff57a165).
+
+The separate new two-case fixture exercises both title and text: deliberate resignation followed by a later move does not reclaim focus, and a different native field retains focus during a same-turn container move. It is compiled into the original native host target. No original test body, target settings or assertion was weakened.
+
+## Ownership, source and closure
+
+The private simulator C07AD7ED-27BA-4AB6-B6E3-D27D227215CB was reused only after the prior run's independent closure. No user session was switched. Original host signatures, foreground-scene checks, test timeouts, process birth/group identities and private-device gates remained enforced.
+
+The controller completed at18:01:11 UTC. Independent closure at18:06:17 verified all seven owned PIDs and process groups absent, the simulator Shutdown, no owned native process references, all457 source hashes unchanged and the app bundle unchanged. The exited private LaunchAgent was unloaded. Future RAM and NEW reservations returned to zero; source, products and caches remain retained. A failed Sentinel transport yielded no closure artifact and was resolved by a fresh read followed by the successful independent closure; it was never counted as execution evidence.
+
+ACCEPTANCE.json joins the immutable raw build/test/closure receipts. test02/FULL-ARCHIVE.json identifies the retained full evidence archive including the original xcresult. The controller RESULT remains unchanged and still says that independent closure was awaited at the time of its own return.
+
+This is focused UIKit acceptance for development PR19 into the existing V3 development branch. PR17's localization base and original V3 checkout are preserved. A merge receipt and focused postmerge validation follow separately. This evidence does not establish full-app, physical-device, release or TestFlight acceptance.
+
+Raw Apple build, simulator and dispatch logs are retained byte for byte, including emitted trailing whitespace; source, controls and documentation pass the normal whitespace check.
