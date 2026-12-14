@@ -59,20 +59,92 @@ public enum NoteExporter {
 
     /// The system's print panel, with its preview and Save as PDF.
     public static func print(_ editor: EditorController, title: String, from window: NSWindow?) {
+        // Capture the original owner before the task can yield to a later load.
+        let request = PrintRequest(editor: editor, title: title)
         Task { @MainActor in
+            guard let session = await request.prepare() else { return }
+            session.run(from: window)
+        }
+    }
+
+    /// One queued print request's original note and title.
+    @MainActor
+    final class PrintRequest {
+        private let context: ResolvingDelegate
+        private let title: String
+
+        init(editor: EditorController, title: String) {
+            context = ResolvingDelegate(source: editor)
+            self.title = title
+        }
+
+        func prepare() async -> PrintSession? {
+            guard let editor = context.currentSource else { return nil }
             let info = printInfo()
             let copy = await layOut(editor, title: title, width: info.paperSize.width - info.leftMargin - info.rightMargin, margin: 0)
-            guard copy.delegate.isValid else { return }
+            guard context.currentSource === editor, copy.delegate.isValid else { return nil }
             let operation = NSPrintOperation(view: copy.view, printInfo: info)
             operation.jobTitle = title
             operation.showsPrintPanel = true
             operation.showsProgressPanel = true
-            if let window {
-                operation.runModal(for: window, delegate: nil, didRun: nil, contextInfo: nil)
-            } else {
-                operation.run()
+            return PrintSession(copy: copy, operation: operation, context: context)
+        }
+    }
+
+    /// The original copy stays alive until this operation actually returns or calls didRun.
+    @MainActor
+    final class PrintSession: NSObject {
+        let operation: NSPrintOperation
+        private(set) var copy: Copy?
+        private(set) var finished = false
+        private(set) var nativeSuccess: Bool?
+        private let context: ResolvingDelegate
+        private var started = false
+
+        fileprivate init(copy: Copy, operation: NSPrintOperation, context: ResolvingDelegate) {
+            self.copy = copy
+            self.operation = operation
+            self.context = context
+            super.init()
+        }
+
+        @discardableResult
+        func run(from window: NSWindow?) -> Bool {
+            guard !started, !finished else { return false }
+            let identity = ObjectIdentifier(operation)
+            guard context.currentSource != nil, copy?.delegate.isValid == true else {
+                finish(identity: identity, success: nil)
+                return false
             }
-            keepAlive(copy, for: operation)
+            started = true
+            // Register before runModal: a panel-free operation may finish before it returns.
+            NoteExporter.printing[identity] = self
+            if let window {
+                operation.runModal(for: window, delegate: self,
+                                   didRun: #selector(printOperationDidRun(_:success:contextInfo:)), contextInfo: nil)
+            } else {
+                finish(identity: identity, success: operation.run())
+            }
+            return true
+        }
+
+        @objc nonisolated private func printOperationDidRun(_ operation: NSPrintOperation,
+                                                            success: Bool, contextInfo: UnsafeMutableRawPointer?) {
+            // AppKit may deliver didRun from a printing thread. Only values cross back to the owner.
+            let identity = ObjectIdentifier(operation)
+            Task { @MainActor [weak self] in
+                self?.finish(identity: identity, success: success)
+            }
+        }
+
+        private func finish(identity: ObjectIdentifier, success: Bool?) {
+            guard identity == ObjectIdentifier(operation), !finished else { return }
+            finished = true
+            nativeSuccess = success
+            copy = nil
+            if NoteExporter.printing[identity] === self {
+                NoteExporter.printing[identity] = nil
+            }
         }
     }
 
@@ -247,13 +319,6 @@ public enum NoteExporter {
         return info
     }
 
-    private static var printing: [ObjectIdentifier: Copy] = [:]
-
-    /// The copy has to outlive the print panel, which runs after this returns.
-    private static func keepAlive(_ copy: Copy, for operation: NSPrintOperation) {
-        let key = ObjectIdentifier(operation)
-        printing[key] = copy
-        DispatchQueue.main.asyncAfter(deadline: .now() + 600) { printing[key] = nil }
-    }
+    private static var printing: [ObjectIdentifier: PrintSession] = [:]
 }
 #endif

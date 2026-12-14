@@ -1,0 +1,77 @@
+{
+  "status": "SOURCE_PRESERVATION_ONLY",
+  "base": "00bbf358cfa5ea62ce10aeeb3e7e46bf3834c8d5",
+  "product": {
+    "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/NoteExporter.swift",
+    "beforeBytes": 12439,
+    "beforeSHA256": "1d3fd14aa33f27c2f2f4e9cdfbad563612e7de7002b854d5605ebcdc7e180f6a",
+    "afterBytes": 15164,
+    "afterSHA256": "0046235570b6fdd22d37e9fb8cb413b08037a76ac9454c60c66060f7941c81ff"
+  },
+  "fixture": {
+    "path": "Packages/NotebookKit/Tests/NotebookKitTests/NoteExporterPrintRequestTests.swift",
+    "bytes": 10420,
+    "sha256": "16e8f57c9569c40c6881daf65506452c27cc7c35e4a5a9c14a983522f2c55793",
+    "expectedMethods": [
+      "testPrintRequestRefusesRetiredAndReentrantOriginalSources",
+      "testPrintSynchronousCompletionReleasesItsOriginalCopy",
+      "testPrintModalCompletionReleasesItsOriginalCopy"
+    ]
+  },
+  "preservedOriginalSections": [
+    "export and SaveRequest before public print",
+    "data/top/Copy/ResolvingDelegate/layOut/fit/render/printInfo"
+  ],
+  "preservedOriginalFiles": [
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/NoteExporter+UIKit.swift",
+      "bytes": 12471,
+      "sha256": "abba706eaee549c5f0246bf3224be74e0ab7b31fec71b04fe0b59d2c0626a797",
+      "unchangedFrom": "00bbf358cfa5ea62ce10aeeb3e7e46bf3834c8d5"
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/NoteExporterSaveRequestTests.swift",
+      "bytes": 8412,
+      "sha256": "e7fd04282263c4517aa6144af49fabe0de97bd35f6dcb6a826385d81e437b591",
+      "unchangedFrom": "00bbf358cfa5ea62ce10aeeb3e7e46bf3834c8d5"
+    },
+    {
+      "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift",
+      "bytes": 73104,
+      "sha256": "4100264df3aa2744f54b1392462e8c1eacd2005fc21f10367bb9cd485ae6141d",
+      "unchangedFrom": "00bbf358cfa5ea62ce10aeeb3e7e46bf3834c8d5"
+    },
+    {
+      "path": "Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+      "bytes": 120034,
+      "sha256": "6863282b8d3c324f58a3d52bda83abd1800eb17e97cbc0142a13603eff57a165",
+      "unchangedFrom": "00bbf358cfa5ea62ce10aeeb3e7e46bf3834c8d5"
+    },
+    {
+      "path": "Packages/NotebookKit/Tests/NotebookKitTests/EditorHarness.swift",
+      "bytes": 9778,
+      "sha256": "e78f524c6763cb920cc5111b276dcca84addb542f57be2731d45ca9a65a823b5",
+      "unchangedFrom": "00bbf358cfa5ea62ce10aeeb3e7e46bf3834c8d5"
+    },
+    {
+      "path": "Packages/NotebookKit/Package.swift",
+      "bytes": 2885,
+      "sha256": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b",
+      "unchangedFrom": "00bbf358cfa5ea62ce10aeeb3e7e46bf3834c8d5"
+    },
+    {
+      "path": "Packages/NotebookKit/Package.resolved",
+      "bytes": 1203,
+      "sha256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+      "unchangedFrom": "00bbf358cfa5ea62ce10aeeb3e7e46bf3834c8d5"
+    }
+  ],
+  "swiftParse": "NOT_RUN: previously used Linux Swift 6.4.3 tool has been archived; no replacement was installed",
+  "appleCompile": "NOT_RUN",
+  "native": "NOT_RUN",
+  "bounds": [
+    "Real NSPrintOperation private PDF completion fixtures; no user-facing print panel automation",
+    "No acceptance for late preview resolution, real printer output, window closure or external file content immutability"
+  ],
+  "atUTC": "2026-12-14T00:43:58.504793+00:00"
+}
