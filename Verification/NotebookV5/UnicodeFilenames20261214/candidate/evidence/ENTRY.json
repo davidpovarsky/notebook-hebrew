@@ -1,0 +1,35 @@
+{
+  "sourceSHA": "2e2b114bd32a6b0f168c6f82438de4b3e35e01a8",
+  "startedUTC": "2026-12-14T20:06:12.186497+00:00",
+  "controllerPID": 21998,
+  "controllerPGID": 21998,
+  "status": "NOT_RUN",
+  "candidateProductionFix": true,
+  "host": "Mac1-M4",
+  "capacity": {
+    "at": "2026-12-14T20:06:12.236320+00:00",
+    "phase": "resolve",
+    "availableRAMBytes": 26309820416,
+    "pressure": 1,
+    "freeDiskBytes": 757564354560,
+    "ownRAMForecastBytes": 2147483648,
+    "ownNewDiskForecastBytes": 2147483648,
+    "peerRAMMarginBytes": 8589934592,
+    "hostRAMReserveBytes": 2684354560,
+    "forecastNotMeasuredPeak": true,
+    "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   757236.\nPages active:                                 302111.\nPages inactive:                               832944.\nPages speculative:                             15644.\nPages throttled:                                   0.\nPages wired down:                             124069.\nPages purgeable:                               21409.\n\"Translation faults\":                     1715669633.\nPages copy-on-write:                        59033953.\nPages zero filled:                        1309788839.\nPages reactivated:                          14038789.\nPages purged:                                 823381.\nFile-backed pages:                           1068777.\nAnonymous pages:                               81922.\nPages stored in compressor:                    56800.\nPages occupied by compressor:                  18881.\nDecompressions:                              3402642.\nCompressions:                               18227462.\nPageins:                                    24668175.\nPageouts:                                       1143.\nSwapins:                                           0.\nSwapouts:                                          0.\n"
+  },
+  "lockPath": "/Users/m1/.local/state/mac-storage/locks/bebcdff769a1c7dd9d55cd9d.workspace.lock",
+  "originalDriverSHA256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+  "packagePins": [
+    {
+      "identity": "swiftsoup",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/scinfu/SwiftSoup.git",
+      "state": {
+        "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+        "version": "2.14.4"
+      }
+    }
+  ]
+}
