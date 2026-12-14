@@ -1,0 +1,231 @@
+{
+  "at": "2026-12-14T00:31:17.583170+00:00",
+  "control": "ad1639c7428f110aa2c8ac2dbf103737f0084d57",
+  "source": "00bbf358cfa5ea62ce10aeeb3e7e46bf3834c8d5",
+  "status": "SOURCE_CONTROL_REVIEW_PASS_FOR_ORIGINAL_MAC_SOURCE_AND_NATIVE_ENTRY_WITH_FRESH_RESOURCE_ADMISSION",
+  "files": [
+    {
+      "path": "Tools/Validation/appkit-save3-mac1/ADAPTATION.json",
+      "bytes": 4810,
+      "sha256": "d352e238f7817f876358e4912070e6e6ad8468ca16cbf470a366c2df615ee7b4"
+    },
+    {
+      "path": "Tools/Validation/appkit-save3-mac1/ADMISSION_TEMPLATE.json",
+      "bytes": 2030,
+      "sha256": "3400e37c2ce10bf1315618307d3171002f40d2371c62a8cb1a33952ac9190582"
+    },
+    {
+      "path": "Tools/Validation/appkit-save3-mac1/CONTROL-SOURCE-CHECKS.json",
+      "bytes": 3642,
+      "sha256": "b1afd2f57e8dafadfcf86f17c7f39e591e927649a547906e945d8b13fe89c97a"
+    },
+    {
+      "path": "Tools/Validation/appkit-save3-mac1/EXPECTED.json",
+      "bytes": 2092,
+      "sha256": "e6906481956bfaa8098e41be074594c53e83d33cff09ef71fee534954317f7ce"
+    },
+    {
+      "path": "Tools/Validation/appkit-save3-mac1/ORIGINAL-TO-ADAPTER.diff",
+      "bytes": 29203,
+      "sha256": "6935d26a7f6aa58ce9c6d198dd35535d35ef7a95b73dc1dd4bcef44817257085"
+    },
+    {
+      "path": "Tools/Validation/appkit-save3-mac1/README.md",
+      "bytes": 10699,
+      "sha256": "714e1f140f4a1dbb4b8dae03ae84cb4f8a34135ec523244a4ea1c9dce47077ad"
+    },
+    {
+      "path": "Tools/Validation/appkit-save3-mac1/SOURCE-PRESERVATION.json",
+      "bytes": 642,
+      "sha256": "fca0f39e3834a7fcdfee0d8eb10b54db5859e433db8604f7349b15c6a8aaac31"
+    },
+    {
+      "path": "Tools/Validation/appkit-save3-mac1/WINDOW-CONTROL-CHECKS.json",
+      "bytes": 3013,
+      "sha256": "57eab133bdd85e9eb1b62b21d79e9e35a3dcb998e6574ea86742f75dc11c85e3"
+    },
+    {
+      "path": "Tools/Validation/appkit-save3-mac1/WINDOW-SOURCE-PRESERVATION.json",
+      "bytes": 761,
+      "sha256": "55fbc6f19a5e46210b11335955c2659dd0312dc5afb3446d4d5a3648c03d0cd7"
+    },
+    {
+      "path": "Tools/Validation/appkit-save3-mac1/WINDOW-SUCCESSOR.diff",
+      "bytes": 16764,
+      "sha256": "fa34d423504eada4cbec98940eca2c2e7535131a8a9cc1c482fca9872fb93b74"
+    },
+    {
+      "path": "Tools/Validation/appkit-save3-mac1/check_window.py",
+      "bytes": 8040,
+      "sha256": "3c0b1d3fc504142d8cea43e7871b261e8ed74dc76ffe61e8dd7a45295c907e76"
+    },
+    {
+      "path": "Tools/Validation/appkit-save3-mac1/make_launcher.py",
+      "bytes": 4712,
+      "sha256": "b9bd7b7e4b2e6be39bf151e3ba245ef0fdc4d047aee9000484b32f3074f6ec0b"
+    },
+    {
+      "path": "Tools/Validation/appkit-save3-mac1/original_swiftpm_worker.py",
+      "bytes": 7024,
+      "sha256": "6239c30172d81c3b2c583b5e53524b95f62ff1d81d6231f1860827d8aa9f76cc"
+    },
+    {
+      "path": "Tools/Validation/appkit-save3-mac1/original_uikit.py",
+      "bytes": 41724,
+      "sha256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4"
+    },
+    {
+      "path": "Tools/Validation/appkit-save3-mac1/source-manifest.json",
+      "bytes": 145357,
+      "sha256": "0d5bed6c8b8da72f39e1b7c8eb7a62a798ef8571b416a497ac63203a85860e1c"
+    },
+    {
+      "path": "Tools/Validation/appkit-save3-mac1/verify_return.py",
+      "bytes": 7596,
+      "sha256": "b98857fe94dece1bbbf40c4dc3118b3eb73fc98a508419a66258e7777c9eaa45"
+    },
+    {
+      "path": "Tools/Validation/appkit-save3-mac1/worker.py",
+      "bytes": 21618,
+      "sha256": "92b8d5c4760b020efca1be3ee759f73a7ae5da2612dd15334ecc3acab0d48e33"
+    }
+  ],
+  "originalFilesExact": [
+    "original_uikit.py",
+    "original_swiftpm_worker.py",
+    "verify_return.py",
+    "source-manifest.json",
+    "EXPECTED.json"
+  ],
+  "manifestSHA256": "0d5bed6c8b8da72f39e1b7c8eb7a62a798ef8571b416a497ac63203a85860e1c",
+  "sourceCount": 451,
+  "sourceBytes": 9119784,
+  "checksRead": {
+    "schema": 1,
+    "scope": "Source/control and actual finite Linux POSIX cancellation only",
+    "AppleNative": "NOT_RUN",
+    "checks": [
+      {
+        "name": "Original Native900/60/180 plus metadata120 are unchanged",
+        "status": "PASS"
+      },
+      {
+        "name": "Worker whole minimum1420 includes both cleanup paths terminal and independent return",
+        "status": "PASS"
+      },
+      {
+        "name": "Old1140 window refuses before child creation",
+        "status": "PASS"
+      },
+      {
+        "name": "Worker1419.999 refuses",
+        "status": "PASS"
+      },
+      {
+        "name": "Worker1420 qualifies the timing-only boundary",
+        "status": "PASS"
+      },
+      {
+        "name": "Launcher1479.999 refuses",
+        "status": "PASS"
+      },
+      {
+        "name": "Launcher1480 includes original submission commands and cleanup",
+        "status": "PASS"
+      },
+      {
+        "name": "Window1500 maximum remains",
+        "status": "PASS"
+      },
+      {
+        "name": "Window1500.001 refuses",
+        "status": "PASS"
+      },
+      {
+        "name": "Stale admission90.001 refuses",
+        "status": "PASS"
+      },
+      {
+        "name": "Backward wall clock cannot extend anchored monotonic window",
+        "status": "PASS"
+      },
+      {
+        "name": "Forward wall clock reduces available window",
+        "status": "PASS"
+      },
+      {
+        "name": "Native180 cannot enter a100-second remaining window",
+        "status": "PASS"
+      },
+      {
+        "name": "Full Native180 and160 reserve boundary admits without shortening deadline",
+        "status": "PASS"
+      },
+      {
+        "name": "Native180 plus unspent metadata does not borrow reserve",
+        "status": "PASS"
+      },
+      {
+        "name": "Timer expiration marks the original cancellation path",
+        "status": "PASS"
+      },
+      {
+        "name": "No metadata child can enter after expiration even with apparent time",
+        "status": "PASS"
+      },
+      {
+        "name": "All three original SwiftPM command ASTs and phase deadlines are byte-semantic unchanged",
+        "status": "PASS"
+      },
+      {
+        "name": "Original original_uikit.py is unchanged",
+        "status": "PASS"
+      },
+      {
+        "name": "Original original_swiftpm_worker.py is unchanged",
+        "status": "PASS"
+      },
+      {
+        "name": "Original verify_return.py is unchanged",
+        "status": "PASS"
+      },
+      {
+        "name": "Actual one-shot POSIX expiration uses original run_owned cancellation and reaps its child once",
+        "status": "PASS",
+        "seconds": 0.5628380729904165,
+        "samples": [
+          {
+            "identity": null,
+            "groupPresent": false
+          },
+          {
+            "identity": null,
+            "groupPresent": false
+          }
+        ],
+        "receiptSHA256": "941f040edd6d3baff7a2b27f83febf81fd8351c8ff26d29425e75751a3a86e6b"
+      }
+    ],
+    "count": 22,
+    "workerSHA256": "92b8d5c4760b020efca1be3ee759f73a7ae5da2612dd15334ecc3acab0d48e33",
+    "originalDriverSHA256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "noMacEntry": true,
+    "noSwiftExecution": true
+  },
+  "peerSHA256": "a4ba2ee0dbe1721c774ed71de5476498f8c9a84021ef133a7b9bb5684e1dfe23",
+  "review": [
+    "Complete811f runtime and completead163 timing delta read",
+    "1420worker/1480launcher complete-window minimum; original900/60/180 and120metadata retained",
+    "Per-child fullremaining phases+metadata+160reserve; one-shot monotonic deadline to original owned cancellation",
+    "Original actual program/GUIlabel/independent-return unchanged; timer never proves return",
+    "No Apple execution claimed from22 source/control tests"
+  ],
+  "originalNativeEnvelope": {
+    "ownRAMGiB": 2,
+    "additionalRAMReserveGiB": 1,
+    "futureNEWGiB": 4,
+    "retainedDiskReserveGiB": 4
+  },
+  "peerScopeInstruction": "Reconcile current actual/unknown Mac1 scopes; carry Core0.375GiB/8MiB, Noga0.5GiB/4GiB until original return, and distinct CherriNative03unknown2.5GiB/1.5GiB. Tamar unentered2/1 payload proposal is not a standing scope. Owner declarations are not globalidle grants.",
+  "macExecutionOwner": "Ilan single original coordinator; root Sefaria2 scope fully returned0/0"
+}

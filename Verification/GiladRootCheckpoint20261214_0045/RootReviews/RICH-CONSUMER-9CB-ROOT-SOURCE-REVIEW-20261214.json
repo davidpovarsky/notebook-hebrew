@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "at": "2026-12-14T00:41:25.071999+00:00",
+  "status": "SOURCE_REVIEW_PASS_ORIGINAL_NATIVEHOST_COMPILE_AND_ACCEPTANCE_PENDING",
+  "root": "agent-84692119a8ba45c7bc5b4f066c54a93d",
+  "cohort": [
+    "6f548968718a963c6f4a28bab38e20d2d575592d",
+    "49f909a3c29705ae37f623da9dbf2ef247c591d6",
+    "9cb2532c2677ed72777c5168750c655ff82df680"
+  ],
+  "producer": "74af11991e595e39188e835d03ab8c62fec77bf7",
+  "files": [
+    {
+      "path": "Packages/NotebookUnifiedNativeHost/Sources/NotebookUnifiedNativeHost/NotebookNativeManagedEditor.swift",
+      "bytes": 8990,
+      "sha256": "3d6e64af8644e692cbd9173ea8bd695569988da7720591e09133dcd2ebf8150f",
+      "blob": "ad6ae2fd752daff3e20b702cc721b5f5f89bbe80"
+    },
+    {
+      "path": "Packages/NotebookUnifiedNativeHost/Sources/NotebookUnifiedNativeHost/NotebookNativeRichDocument.swift",
+      "bytes": 6326,
+      "sha256": "034eab64815bfd93913439da0c6eb1b06032d269e9028ec9e60fa3773ee1db27",
+      "blob": "fbee46a3b5c33f16222fba062e9f2a36cbd40ff1"
+    },
+    {
+      "path": "Packages/NotebookUnifiedNativeHost/Sources/NotebookUnifiedNativeHost/NotebookNativeRichExport.swift",
+      "bytes": 3102,
+      "sha256": "fedfba1d114fc69da64317b025769d719d94c84a874c6ea1470362c25c9d1758",
+      "blob": "e626f74d7367298bf0f4fcd1e7a8c4b4d075933b"
+    },
+    {
+      "path": "Packages/NotebookUnifiedNativeHost/Sources/NotebookUnifiedNativeHost/NotebookNativeDocumentExport.swift",
+      "bytes": 3184,
+      "sha256": "9dc905a795428fa8cbb4e6a43862d5964f8cebcedaeb535af36320fb07ed3739",
+      "blob": "065ff0bff30c3686f660d07a6de36cb1a296e033"
+    },
+    {
+      "path": "Packages/NotebookUnifiedNativeHost/Sources/NotebookUnifiedNativeHost/NotebookNativeStructuralExport.swift",
+      "bytes": 4395,
+      "sha256": "b79ec248e8d91870459b091e84e1cb83d8e7dc4e912d9b149efadef9b6a3e0b5",
+      "blob": "457036075f06a20399fdff868d34639a178636a6"
+    },
+    {
+      "path": "Packages/NotebookUnifiedNativeHost/Validation/RichOperations/PublicAPICompile.swift",
+      "bytes": 1515,
+      "sha256": "c63b1cd3b5baab6a5db9faf83321d507ef5e49334d0e78bed9051c4f2d5e45ff",
+      "blob": "2893fc0741d3ca7a6113a3a3ef67808b3fc86531"
+    }
+  ],
+  "originalContractsRead": [
+    {
+      "path": "Modules/UnifiedDocumentsSDK/Sources/UnifiedDocumentsSDK/NativeRichDocument.swift",
+      "bytes": 4575,
+      "sha256": "4006c9a25f0faa431985dcbd8918294c484483082fe5605ed0c907d92336d21a"
+    },
+    {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyManagedWorkspaceStructuralScope.swift",
+      "bytes": 4282,
+      "sha256": "a56a959090e4d6f15de3b6fabd5348d4d7d6df78b9455d09203846ec9a7a6e28"
+    },
+    {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralDocumentStore.swift",
+      "bytes": 167225,
+      "sha256": "46201a7f87251035f969af743d6bdb12cce6cffdd6850a07de468f9b9f589efc"
+    }
+  ],
+  "findings": [
+    "Rich export discovers only the original active epoch when the initial epoch is nil, then carries the one returned epoch through asset fetch and final rich-window read; no activation or epoch recapture",
+    "Managed editor admits one original native-rich operation scope and excludes overlapping child work with the existing child authority; existing identity and drain contracts remain",
+    "The facade has a private original Store and weak original child; six public operations reuse original read/prepare/commit/status/retained methods with child authority and Task cancellation checks before and after",
+    "performBody clears the retained store on both normal and throwing completion; original SDK structural scope revokes and drains admitted operations before the child slot can reopen",
+    "Already-admitted mutation and durable journal are preserved when later delivery is refused; cancellation or retirement does not invent rollback or a successful receipt",
+    "Existing bounded sequential asset export and exact style/window comparison remain the source of fidelity; no replacement engine, DTO, parser, transport or shared-write activation"
+  ],
+  "validationLimits": [
+    "All listed consumer files and original NativeRichDocument/StructuralScope were read in full, with relevant AnyStructuralDocumentStore authorization/reservation/commit/status/revoke-drain implementation",
+    "PublicAPICompile.swift is a compile-only fixture and has not been typechecked in the actual full original NativeHost/Cxx app graph",
+    "Rich12 Host9/SDK3 targets do not constitute NotebookUnifiedNativeHost compilation or acceptance",
+    "Current root63f98ca keeps original Vendor/UnifiedDocuments b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599 and does not yet contain RichExport;9cb cannot be cherry-picked independently of6f/49f and coherent74af",
+    "Production authenticated workspace/document mapping and real native host acceptance remain explicit integration work; no synthetic identifiers or production shared writes are introduced"
+  ],
+  "next": "Daniel prepares an isolated coherent consumer/producer source cohort and original full NativeHost/Cxx compile route; PRO-02 retains final product merge and release"
+}

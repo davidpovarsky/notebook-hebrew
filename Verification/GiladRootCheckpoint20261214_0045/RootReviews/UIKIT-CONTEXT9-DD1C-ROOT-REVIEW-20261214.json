@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "at": "2026-12-14T00:39:48.918148+00:00",
+  "status": "ROOT_SOURCE_AND_RETAINED_BUILD_CUSTODY_PASS_NATIVE_PENDING",
+  "sourceSHA": "b7d5a7fa98dda27c34873b32fb8e011323bdb8d2",
+  "controlSHA": "dd1c6afc099b0c5c6bac25eb258179ae0fa4925e",
+  "oldControlSHA": "34fb6217c0360a6852c85a96295bd29de02f1072",
+  "rootAgent": "agent-84692119a8ba45c7bc5b4f066c54a93d",
+  "checks": {
+    "tenRuntimeGitBytesAndPythonAST": 10,
+    "unchangedSourceAndAcceptanceBindings": 8,
+    "originalReuseWholeFileInverse": "PASS",
+    "sourceFiles": 450,
+    "sourceBytes": 9109990,
+    "strictSelectors": [
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitCurrentWritingAccessibilityActionUsesOriginalToggleAndUndo",
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitRetainedWritingAccessibilityActionRejectsAnotherSelection",
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitRetainedWritingAccessibilityActionRejectsLaterLoads",
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusRestoresTitleAndTextInItsWindow",
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusCannotRefocusALaterLoad",
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusCannotOverrideANewerFocusRequest",
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitExportSnapshotKeepsExactTargetsAndUnresolvedResults",
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitExportCopyRetainsOldLinksAndRejectsRetiredMisses",
+      "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitExportRefusesReentrantResolverRetirement"
+    ],
+    "rawReceiptFiles": 94,
+    "pinnedReceipts": 15,
+    "originalArtifactSHA256": "975a18b5ecc39083d4006a492b5699962ca3a44485b05c05c7773b9895321f00"
+  },
+  "reviewedFull": [
+    "reuse_products.py",
+    "build_only.py",
+    "test_only.py",
+    "submit_gui_job.py"
+  ],
+  "reviewedWholeDeltas": [
+    "workflow",
+    "ci_support branch only",
+    "coordinator control tuple and retained outcome only",
+    "test_only donor admission only"
+  ],
+  "buildQualification": {
+    "run": 49180911788,
+    "job": 151293284459,
+    "artifact": 16704544191,
+    "ProductsSHA256": "0a1bb84d8b706a5a4e43d621249c0506150625148080de7e0164ef1596bd539d",
+    "files": 319,
+    "logicalBytes": 255202896,
+    "originalCompilePASS": true,
+    "priorNativeStarts": 0,
+    "startupCause": "UNKNOWN",
+    "source450AndRaw94RootIndependentlyVerified": true,
+    "productsZipQualification": "Ilan original e50f4a0d plus root current artifact SHA; runtime revalidates all319 CRC/SHA/modes/signatures/descriptor before Native"
+  },
+  "newExecution": {
+    "singleBranch": "test/notebook-uikit-context9-reuse-ci-20261214-ilan",
+    "operator": "Ilan",
+    "newCompile": false,
+    "originalResolveSeconds": 240,
+    "originalNativeSeconds": 360,
+    "strictCount": 9,
+    "sharedMacAllocation": 0,
+    "triggeredByThisReview": false
+  },
+  "limits": [
+    "Old failed native attempt and diagnostic timeout retained; no inferred source failure or Native acceptance",
+    "ADAPTATION inherited freshBFTRequired/retainedProductsUsed fields are historical contradictions; actual unchanged build-only route and explicit mode/newCompilation fields govern runtime and perform no compile",
+    "No global resource grant; original fresh hosted capacity/toolchain/signature/resource/closure checks remain mandatory"
+  ]
+}
