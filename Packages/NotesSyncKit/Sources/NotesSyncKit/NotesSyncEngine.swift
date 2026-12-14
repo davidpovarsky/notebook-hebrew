@@ -488,7 +488,7 @@ public actor NotesSyncEngine {
         let snapshotHash = Self.hash(try encoder.encode(snapshot))
             try fm.createDirectory(at: destination, withIntermediateDirectories: true)
             var state = try load()
-            guard state.sourceID == nil || state.sourceID == snapshot.sourceID else {
+            guard state.sourceID?.utf8.elementsEqual(snapshot.sourceID.utf8) ?? true else {
                 throw Failure.invalid(NotesSyncText.text("This destination is linked to a different Notes source."))
             }
             try recover(&state)
