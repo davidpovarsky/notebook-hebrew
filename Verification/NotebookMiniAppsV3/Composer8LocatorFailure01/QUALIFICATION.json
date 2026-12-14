@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-14T00:12:46.999517+00:00",
+  "run": 49181584052,
+  "job": 151295502853,
+  "attempt": 1,
+  "controlSHA": "a06897b4e85c18e017dbd97ebfc5a294c6ff7963",
+  "sourceSHA": "3e87dfad136ee74914293e0b8d6a0b3667e67fda",
+  "producerSHA": "621ab8ce82f122063c0c879219cfa1b1d93fd229",
+  "runnerID": 1000034087,
+  "providerStatus": "completed/failure after actual VM and coordinator entry",
+  "coordinatorStartedAt": "2026-12-14T00:05:14.053706+00:00",
+  "coordinatorEndedAt": "2026-12-14T00:05:23.449154+00:00",
+  "actualFailure": "GUI submit label/path retained action5 namespace while coordinator/workflow use composer8; missing old script prevented original build worker entry",
+  "observedGUIRequestedLabel": "com.notebook.qa.composer8.s3e87dfad136e-49181584052-1-build",
+  "observedGUIActualSubmittedLabel": "com.notebook.qa.action5.s3e87dfad136e-49181584052-1-build",
+  "actualWorkerStderr": "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/action5/build_only.py': [Errno 2] No such file or directory\n",
+  "originalStatusPreserved": true,
+  "resolve": "NOT_ENTERED",
+  "build": "NOT_ENTERED",
+  "native": "NOT_RUN",
+  "executedNativeCases": 0,
+  "products": "NO_PRODUCTS_CREATED",
+  "receiptDelivery": "FAILED: old action5/manifest.json locator; original20 partial receipts retained and independently indexed",
+  "artifact": {
+    "id": 16704299990,
+    "bytes": 27304,
+    "sha256": "6dcd7cd579859296b7cbd0a1dc87616ad6e5d54fa0f6d57c9c18dc9acb4e8c87"
+  },
+  "capacity": {
+    "availableRAMBytes": 3097837568,
+    "pressure": 1,
+    "gate": "Original admission passed; failure is namespace binding"
+  },
+  "custodyQualification": {
+    "originalRecordedCloseStatus": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+    "knownSubmittedProcessPID": 1770,
+    "knownSubmittedProcessReturned": true,
+    "coordinatorAndTrackedGroupsOriginalReceipt": true,
+    "plannedComposer8LabelObservedAbsent": true,
+    "actualAction5SubmittedLabelAbsence": "NOT_VERIFIED",
+    "actualGUIWorkerPIDAndExit": "NOT_RECORDED; stderr proves interpreter attempted nonexistent path, not a recorded worker lifetime",
+    "fullGUICustody": "UNQUALIFIED; original broad closure flag cannot cover the different actual label",
+    "originalReceiptRewritten": false,
+    "sharedMacAllocation": 0
+  },
+  "gcpObserver": {
+    "receipt": "capture/WATCHER-INDEPENDENT-CLOSURE.json",
+    "sha256": "4e292f35c8657996f919e1dd41ae27eb71256119be386bdb8cdd9de81a7dbf21",
+    "physicallyClosed": true
+  },
+  "retry": "NONE; concrete controller successor required before review/single trigger"
+}

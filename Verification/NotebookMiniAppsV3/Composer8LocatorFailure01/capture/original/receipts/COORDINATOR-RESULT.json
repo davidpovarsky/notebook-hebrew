@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "status": "FAILED",
+  "nativeStatus": "NOT_RUN",
+  "phase": "submit-build",
+  "startedAt": "2026-12-14T00:05:14.053706+00:00",
+  "sourceSHA": "3e87dfad136ee74914293e0b8d6a0b3667e67fda",
+  "commands": [
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/composer8/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1",
+        "build"
+      ],
+      "log": "submit-build.log",
+      "exitCode": 0,
+      "seconds": 0.19727199999999812,
+      "sha256": "decba0d440f119fd9ebd1554a2c7aac2be1cd84705f9a4d0c2098e3c87a5a8db",
+      "pid": 1770,
+      "processGroup": 1770,
+      "error": null
+    }
+  ],
+  "error": "AssertionError('com.notebook.qa.action5.s3e87dfad136e-49181584052-1-build\\n')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/composer8/coordinator.py\", line 294, in run\n    launch_phase(root, \"build\", 1260, result)  # One natural resolve240, original build900, return reserve120.\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/composer8/coordinator.py\", line 257, in launch_phase\n    assert rc == 0 and submitted.strip() == item[\"label\"], submitted\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: com.notebook.qa.action5.s3e87dfad136e-49181584052-1-build\n\n",
+  "cleanupSignals": [],
+  "guiClosure": [
+    {
+      "phase": "build",
+      "label": "com.notebook.qa.composer8.s3e87dfad136e-49181584052-1-build",
+      "absent": true,
+      "at": "2026-12-14T00:05:20.410051+00:00"
+    }
+  ],
+  "ownedPhaseAbsenceSamples": [
+    {
+      "sample": 1,
+      "at": "2026-12-14T00:05:20.474635+00:00",
+      "matched": []
+    },
+    {
+      "sample": 2,
+      "at": "2026-12-14T00:05:21.578550+00:00",
+      "matched": []
+    }
+  ],
+  "appClosure": {
+    "schema": 1,
+    "observerPID": 1699,
+    "at": "2026-12-14T00:05:22.837888+00:00",
+    "hostExecutable": "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1/derived/Build/Products/Debug/NotebookMiniAppsActionNativeHost.app/Contents/MacOS/NotebookMiniAppsActionNativeHost",
+    "knownIdentities": [],
+    "signals": [],
+    "samples": [
+      {
+        "at": "2026-12-14T00:05:21.748787+00:00",
+        "sample": 1,
+        "matched": []
+      },
+      {
+        "at": "2026-12-14T00:05:22.837843+00:00",
+        "sample": 2,
+        "matched": []
+      }
+    ],
+    "status": "CLOSED",
+    "witnessFiles": [
+      "APP-HOST-CLOSURE-WITNESSES-1699-1797206721582995000-1.json"
+    ],
+    "receipt": "APP-HOST-CLOSURE-1699-1797206721582995000.json"
+  },
+  "productsRetention": {
+    "status": "NO_PRODUCTS_CREATED",
+    "sourceSHA": "3e87dfad136ee74914293e0b8d6a0b3667e67fda"
+  },
+  "endedAt": "2026-12-14T00:05:23.449154+00:00",
+  "coordinatorExitMustBeObservedByFollowingStep": true
+}
