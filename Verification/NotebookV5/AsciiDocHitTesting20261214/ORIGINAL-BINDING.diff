@@ -1,0 +1,16 @@
+--- original-weighted-baseline01
++++ asciidoc-hit-baseline01
+@@ -2,3 +2,3 @@
+-root=pathlib.Path('/Users/m1/builds/notebook-gilad-v5-56df3cb9-printsave')
+-ev=root/'table-baseline01'/'evidence';ev.mkdir(parents=True,exist_ok=False)
+-plan=subprocess.run(['/Users/m1/.local/bin/mac-storage','plan','--workspace',str(root),'--project','Notebook','--profile','gilad-v5-print-save','--dependency-file',str(root/'Packages/NotebookKit/Package.resolved'),'--dependency-file',str(root/'Packages/NotesSyncKit/Package.resolved')],capture_output=True,text=True,timeout=20)
++root=pathlib.Path('/Users/m1/builds/notebook-gilad-v5-56df3cb9-table-hits')
++ev=root/'baseline01'/'evidence';ev.mkdir(parents=True,exist_ok=False)
++plan=subprocess.run(['/Users/m1/.local/bin/mac-storage','plan','--workspace',str(root),'--project','Notebook','--profile','gilad-v5-asciidoc-hits','--dependency-file',str(root/'Packages/NotebookKit/Package.resolved'),'--dependency-file',str(root/'Packages/NotesSyncKit/Package.resolved')],capture_output=True,text=True,timeout=20)
+@@ -22,3 +22,3 @@
+-assert available>8*1024**3 and free>12*1024**3,(available,free)
+-cmd=['swift','test','--package-path',str(root/'Packages/NotebookKit'),'--scratch-path',str(root/'.build'),'--force-resolved-versions','--jobs','2','--filter','WeightedTableLayoutTests','--xunit-output',str(ev/'tests.xml')]
+-receipt={'source':stage['source'],'command':cmd,'startedUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'availableRAMBytes':available,'freeDiskBytes':free,'ownedRAMForecastBytes':4*1024**3,'ownedNewDiskForecastBytes':4*1024**3,'sourceFiles':len(stage['files']),'sourceBeforeMatches':True,'route':'original swift test package on restored Mac1; isolated scratch, storage-plan recorded'}
++assert available>24*1024**3 and free>24*1024**3,(available,free)
++cmd=['swift','test','--package-path',str(root/'Packages/NotebookKit'),'--scratch-path',str(root/'.build'),'--force-resolved-versions','--jobs','2','--filter','AsciiDocTableHitTestingTests','--xunit-output',str(ev/'tests.xml')]
++receipt={'source':stage['source'],'controllerPID':os.getpid(),'controllerPGID':os.getpgid(os.getpid()),'command':cmd,'startedUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'availableRAMBytes':available,'freeDiskBytes':free,'ownedRAMForecastBytes':4*1024**3,'ownedNewDiskForecastBytes':4*1024**3,'sourceFiles':len(stage['files']),'sourceBeforeMatches':True,'route':'original swift test package on restored Mac1; isolated scratch, storage-plan recorded'}
