@@ -259,11 +259,22 @@ final class TableModel {
         var widths = natural
         let total = natural.reduce(0, +)
         if weights.count == columns, columns > 0 {
-            // As wide as the page, the columns sharing it as `cols` says, none narrower than a word or two.
+            // Keep a usable cell even when the table must extend past a narrow page.
+            let minimum: CGFloat = 56
+            let available = max(maxWidth, minimum * CGFloat(columns))
             let sum = weights.reduce(0, +)
-            widths = weights.map { max(56, floor(maxWidth * $0 / max(1, sum))) }
-            let over = widths.reduce(0, +) - maxWidth
-            if over > 0, let widest = widths.indices.max(by: { widths[$0] < widths[$1] }) { widths[widest] -= over }
+            widths = weights.map { max(minimum, floor(available * $0 / max(1, sum))) }
+            var excess = widths.reduce(0, +) - available
+            while excess > 0.5 {
+                let shrinkable = widths.indices.filter { widths[$0] > minimum }
+                guard !shrinkable.isEmpty else { break }
+                let share = excess / CGFloat(shrinkable.count)
+                for index in shrinkable {
+                    let cut = min(share, widths[index] - minimum)
+                    widths[index] -= cut
+                    excess -= cut
+                }
+            }
         } else if total > maxWidth {
             var excess = total - maxWidth
             while excess > 0.5 {
