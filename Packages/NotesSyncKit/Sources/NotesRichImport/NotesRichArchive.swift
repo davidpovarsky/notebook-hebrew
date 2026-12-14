@@ -457,10 +457,18 @@ public enum NotesRichArchive {
 
         private func resource(_ raw: String) -> Resource? {
             if let exact = resources[raw] { return exact }
-            if let base, let absolute = URL(string: raw, relativeTo: base)?.absoluteURL.absoluteString, let found = resources[absolute] { return found }
-            // Percent-decoded match is allowed only when unique; never use a last-path-component guess.
-            guard let decoded = raw.removingPercentEncoding else { return nil }
-            let matches = resources.filter { $0.key.removingPercentEncoding == decoded }
+            let absolute = base.flatMap { URL(string: raw, relativeTo: $0)?.absoluteURL.absoluteString }
+            if let absolute, let found = resources[absolute] { return found }
+            // Decode both the literal reference and its full resolved URL. A relative
+            // escaped name can refer to an archived absolute URL containing literal spaces.
+            // Only one archived resource may match; never guess by last path component.
+            var decodedURLs = Set<String>()
+            if let decoded = raw.removingPercentEncoding { decodedURLs.insert(decoded) }
+            if let decoded = absolute?.removingPercentEncoding { decodedURLs.insert(decoded) }
+            let matches = resources.filter { entry in
+                guard let decoded = entry.key.removingPercentEncoding else { return false }
+                return decodedURLs.contains(decoded)
+            }
             return matches.count == 1 ? matches.first?.value : nil
         }
         private func safeLink(_ raw: String) -> String? {
