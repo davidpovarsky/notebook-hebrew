@@ -48,6 +48,11 @@ final class MarkdownTableEscapeTests: XCTestCase {
     }
 
     func testPairedBackslashBodyRemainsEditableThroughUndoRedo() throws {
+        let settings = NotebookSettings.shared
+        let before = settings.editsTablesAsMarkdown
+        settings.editsTablesAsMarkdown = false
+        defer { settings.editsTablesAsMarkdown = before }
+
         let value = "folder" + String(repeating: "\\", count: 2)
         let source = "| Name | Path |\n| --- | --- |\n| שלום | " + value + "|"
         let harness = EditorHarness(source)
