@@ -1,0 +1,19 @@
+--- postmerge01 preserved
++++ postmerge02 context only
+@@ -1,6 +1,6 @@
+ import pathlib,subprocess,json,os,re,fcntl,importlib.util,traceback
+ root=pathlib.Path("/Users/m1/builds/notebook-gilad-v5-56df3cb9-webarchive")
+-ev=root/"unicode-postmerge/evidence";ev.mkdir(parents=True,exist_ok=False)
++ev=root/"unicode-postmerge02/evidence";ev.mkdir(parents=True,exist_ok=False)
+ spec=importlib.util.spec_from_file_location("original_uikit",root/"original_uikit.py");m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+ m.EV=ev;m.PHASE="test"
+ stage=json.loads((root/"STAGE.json").read_text());source="0d22a3e35282794cc43c8ae9b1eb35a535119103"
+@@ -14,7 +14,7 @@
+  available=sum(int(re.search(r"Pages "+n+r":\s+(\d+)",vm).group(1)) for n in ["free","inactive","speculative"])*page
+  pressure=int(subprocess.check_output(["/usr/sbin/sysctl","-n","kern.memorystatus_vm_pressure_level"],text=True))
+  s=os.statvfs("/System/Volumes/Data");disk=s.f_bavail*s.f_frsize
+- row={"at":m.utc(),"phase":phase,"availableRAMBytes":available,"pressure":pressure,"freeDiskBytes":disk,"ownRAMForecastBytes":2*1024**3,"ownNewDiskForecastBytes":2*1024**3,"peerRAMMarginBytes":int(16.0*1024**3),"hostRAMReserveBytes":int(2.5*1024**3),"forecastNotMeasuredPeak":True,"vmStat":vm}
++ row={"at":m.utc(),"phase":phase,"availableRAMBytes":available,"pressure":pressure,"freeDiskBytes":disk,"ownRAMForecastBytes":2*1024**3,"ownNewDiskForecastBytes":2*1024**3,"peerRAMMarginBytes":int(16.5*1024**3),"hostRAMReserveBytes":int(2.5*1024**3),"forecastNotMeasuredPeak":True,"vmStat":vm}
+  m.save("CAPACITY-"+phase+".json",row)
+  assert pressure==1 and available>21*1024**3 and disk>24*1024**3,row
+  return row

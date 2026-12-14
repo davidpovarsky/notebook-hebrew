@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_60fd194a7c4c",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1797279178.9998574,
+    "started_at": "2026-12-14T20:12:59.078864+00:00",
+    "finished_at": "2026-12-14T20:13:01.476511+00:00",
+    "duration_s": 2.4,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 600,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"completedUTC\": \"2026-12-14T20:13:01.313035+00:00\", \"exit\": 1, \"transportLog\": \"/mnt/development/projects/notebook-unicode-gilad-v5-56df3cb9/Verification/NotebookV5/UnicodeFilenames20261214/POSTMERGE-DISPATCH.log\"}\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a5ed6070c28446a6a7d393156aee382f/script.py\", line 6, in <module>\n    assert r.returncode==0\n           ^^^^^^^^^^^^^^^\nAssertionError"
+  }
+}

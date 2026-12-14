@@ -1,0 +1,288 @@
+{
+  "schema": 1,
+  "status": "TESTS_PASSED_PHYSICAL_HANDOFF_PENDING",
+  "nativeStatus": "PASSED",
+  "phase": "submit-test",
+  "startedAt": "2026-12-14T00:31:24.140154+00:00",
+  "sourceSHA": "3e87dfad136ee74914293e0b8d6a0b3667e67fda",
+  "commands": [
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/composer8/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49184391696-1",
+        "build"
+      ],
+      "log": "submit-build.log",
+      "exitCode": 0,
+      "seconds": 0.12429058300000406,
+      "sha256": "ada5e0abddabc017e31b4a5885fae8f8a9d7e828e97c6fdea3c7da7073950989",
+      "pid": 1740,
+      "processGroup": 1740,
+      "error": null
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+        "-B",
+        "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/composer8/submit_gui_job.py",
+        "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49184391696-1",
+        "test"
+      ],
+      "log": "submit-test.log",
+      "exitCode": 0,
+      "seconds": 0.5800503750000416,
+      "sha256": "cfbddb5af2e5fde2e17515e2dcc7dd19c4e6bc71eb5c51bd9f854ee2de619fc7",
+      "pid": 31881,
+      "processGroup": 31881,
+      "error": null
+    }
+  ],
+  "build": {
+    "receipt": "BUILD-RESULT.json",
+    "sha256": "fb9dd16b7d59b15193fd5ad4dd0be251e8a63cf81dc051f17b2146a78502bab7",
+    "outcome": "BUILD_PASSED_TESTS_NOT_RUN",
+    "guiTerminal": {
+      "present": true,
+      "target": "gui/501/com.notebook.qa.composer8.s3e87dfad136e-49184391696-1-build",
+      "pid": null,
+      "lastExitCode": 0
+    },
+    "absenceSamples": [
+      {
+        "sample": 1,
+        "at": "2026-12-14T00:44:33.390968+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-14T00:44:34.592191+00:00",
+        "matched": []
+      }
+    ],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.composer8.s3e87dfad136e-49184391696-1-build",
+        "absent": true,
+        "at": "2026-12-14T00:44:34.627331+00:00"
+      }
+    ],
+    "appClosure": {
+      "schema": 1,
+      "observerPID": 1633,
+      "at": "2026-12-14T00:44:36.245468+00:00",
+      "hostExecutable": "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49184391696-1/derived/Build/Products/Debug/NotebookMiniAppsActionNativeHost.app/Contents/MacOS/NotebookMiniAppsActionNativeHost",
+      "knownIdentities": [],
+      "signals": [],
+      "samples": [
+        {
+          "at": "2026-12-14T00:44:35.079984+00:00",
+          "sample": 1,
+          "matched": []
+        },
+        {
+          "at": "2026-12-14T00:44:36.245447+00:00",
+          "sample": 2,
+          "matched": []
+        }
+      ],
+      "status": "CLOSED",
+      "witnessFiles": [
+        "APP-HOST-CLOSURE-WITNESSES-1633-1797209074634269000-1.json"
+      ],
+      "receipt": "APP-HOST-CLOSURE-1633-1797209074634269000.json"
+    }
+  },
+  "test": {
+    "receipt": "RESULT.json",
+    "sha256": "4d01a828961e808940f6371954b5196d1f2624fcb720492f533a12418e21a033",
+    "outcome": "PASSED",
+    "guiTerminal": {
+      "present": true,
+      "target": "gui/501/com.notebook.qa.composer8.s3e87dfad136e-49184391696-1-test",
+      "pid": null,
+      "lastExitCode": 0
+    },
+    "absenceSamples": [
+      {
+        "sample": 1,
+        "at": "2026-12-14T00:45:17.958312+00:00",
+        "matched": []
+      },
+      {
+        "sample": 2,
+        "at": "2026-12-14T00:45:19.008849+00:00",
+        "matched": []
+      }
+    ],
+    "guiClosure": [
+      {
+        "phase": "build",
+        "label": "com.notebook.qa.composer8.s3e87dfad136e-49184391696-1-build",
+        "absent": true,
+        "at": "2026-12-14T00:45:19.022774+00:00"
+      },
+      {
+        "phase": "test",
+        "label": "com.notebook.qa.composer8.s3e87dfad136e-49184391696-1-test",
+        "absent": true,
+        "at": "2026-12-14T00:45:19.041740+00:00"
+      }
+    ],
+    "appClosure": {
+      "schema": 1,
+      "observerPID": 1633,
+      "at": "2026-12-14T00:45:20.175838+00:00",
+      "hostExecutable": "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49184391696-1/derived/Build/Products/Debug/NotebookMiniAppsActionNativeHost.app/Contents/MacOS/NotebookMiniAppsActionNativeHost",
+      "knownIdentities": [
+        {
+          "pid": 32576,
+          "ppid": 1,
+          "pgid": 32576,
+          "birth": [
+            1797209093,
+            195650
+          ],
+          "uid": 501,
+          "executable": "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49184391696-1/derived/Build/Products/Debug/NotebookMiniAppsActionNativeHost.app/Contents/MacOS/NotebookMiniAppsActionNativeHost",
+          "selection": "exact-private-host-executable",
+          "firstObservedAt": "2026-12-14T00:44:53.654110+00:00",
+          "lastObservedAt": "2026-12-14T00:44:59.609570+00:00"
+        }
+      ],
+      "signals": [],
+      "samples": [
+        {
+          "at": "2026-12-14T00:45:19.092675+00:00",
+          "sample": 1,
+          "matched": []
+        },
+        {
+          "at": "2026-12-14T00:45:20.175816+00:00",
+          "sample": 2,
+          "matched": []
+        }
+      ],
+      "status": "CLOSED",
+      "witnessFiles": [
+        "APP-HOST-CLOSURE-WITNESSES-1633-1797209119042433000-1.json"
+      ],
+      "receipt": "APP-HOST-CLOSURE-1633-1797209119042433000.json"
+    }
+  },
+  "cleanupSignals": [],
+  "guiClosure": [
+    {
+      "phase": "build",
+      "label": "com.notebook.qa.composer8.s3e87dfad136e-49184391696-1-build",
+      "absent": true,
+      "at": "2026-12-14T00:45:20.228794+00:00"
+    },
+    {
+      "phase": "test",
+      "label": "com.notebook.qa.composer8.s3e87dfad136e-49184391696-1-test",
+      "absent": true,
+      "at": "2026-12-14T00:45:20.241645+00:00"
+    }
+  ],
+  "ownedPhaseAbsenceSamples": [
+    {
+      "sample": 1,
+      "at": "2026-12-14T00:45:20.275931+00:00",
+      "matched": []
+    },
+    {
+      "sample": 2,
+      "at": "2026-12-14T00:45:21.408400+00:00",
+      "matched": []
+    }
+  ],
+  "appClosure": {
+    "schema": 1,
+    "observerPID": 1633,
+    "at": "2026-12-14T00:45:22.635557+00:00",
+    "hostExecutable": "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49184391696-1/derived/Build/Products/Debug/NotebookMiniAppsActionNativeHost.app/Contents/MacOS/NotebookMiniAppsActionNativeHost",
+    "knownIdentities": [
+      {
+        "pid": 32576,
+        "ppid": 1,
+        "pgid": 32576,
+        "birth": [
+          1797209093,
+          195650
+        ],
+        "uid": 501,
+        "executable": "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49184391696-1/derived/Build/Products/Debug/NotebookMiniAppsActionNativeHost.app/Contents/MacOS/NotebookMiniAppsActionNativeHost",
+        "selection": "exact-private-host-executable",
+        "firstObservedAt": "2026-12-14T00:44:53.654110+00:00",
+        "lastObservedAt": "2026-12-14T00:44:59.609570+00:00"
+      }
+    ],
+    "signals": [],
+    "samples": [
+      {
+        "at": "2026-12-14T00:45:21.515283+00:00",
+        "sample": 1,
+        "matched": []
+      },
+      {
+        "at": "2026-12-14T00:45:22.635539+00:00",
+        "sample": 2,
+        "matched": []
+      }
+    ],
+    "status": "CLOSED",
+    "witnessFiles": [
+      "APP-HOST-CLOSURE-WITNESSES-1633-1797209121409302000-1.json"
+    ],
+    "receipt": "APP-HOST-CLOSURE-1633-1797209121409302000.json"
+  },
+  "productsRetention": {
+    "schema": 1,
+    "phase": "retention",
+    "status": "EXACT_PRODUCTS_ARCHIVED",
+    "sourceSHA": "3e87dfad136ee74914293e0b8d6a0b3667e67fda",
+    "startedAt": "2026-12-14T00:45:23.582066+00:00",
+    "commands": [
+      {
+        "command": [
+          "/usr/bin/ditto",
+          "-c",
+          "-k",
+          "--sequesterRsrc",
+          "--keepParent",
+          "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49184391696-1/derived/Build/Products",
+          "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49184391696-1/delivery/Products.zip"
+        ],
+        "log": "retain-products.log",
+        "exitCode": 0,
+        "seconds": 11.061553208999953,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pid": 33810,
+        "processGroup": 33810,
+        "error": null
+      }
+    ],
+    "sourceProductsPath": "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49184391696-1/derived/Build/Products",
+    "receiptBytesBeforeDelivery": 4790023,
+    "combinedExtraAllocationBytes": 657192536,
+    "members": 785,
+    "archive": "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49184391696-1/delivery/Products.zip",
+    "archiveBytes": 93954344,
+    "archiveSHA256": "ba0562070b7920608dcfb81743931a09cf21689768860abeb52e3dc2927895fd",
+    "manifestSHA256": "bb76d955622f2106b4ce5795ec6456326d5359075f1c21ef589d451b691b66de",
+    "buildReceiptSHA256": "fb9dd16b7d59b15193fd5ad4dd0be251e8a63cf81dc051f17b2146a78502bab7",
+    "originalProductsUnchanged": true,
+    "readbackOfEveryManifestMember": true,
+    "buildOutcome": "BUILD_PASSED_TESTS_NOT_RUN",
+    "limits": "Preservation only. Native result and independent closure are separate. Future reuse must verify source, platform, resources, dependencies and runner routing. This is not a native59 or mounted14 build.",
+    "endedAt": "2026-12-14T00:45:36.161394+00:00"
+  },
+  "nativeExecutedCases": 8,
+  "nativeRawLogSHA256": "103070c84cd4ebd0814481d4b078d328036ea2c4c6c7464c663fc564a9addefe",
+  "nativeResultSHA256": "4d01a828961e808940f6371954b5196d1f2624fcb720492f533a12418e21a033",
+  "endedAt": "2026-12-14T00:45:36.162814+00:00",
+  "coordinatorExitMustBeObservedByFollowingStep": true
+}

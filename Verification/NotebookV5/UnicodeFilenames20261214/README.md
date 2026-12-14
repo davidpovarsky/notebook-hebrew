@@ -21,3 +21,7 @@ The package used original SwiftPM with default Xcode27.0/27A266a and the origina
 ## Development route
 
 Normal PR to feat/notebook-pro01-gilad-v3-20261213, preserving PR17's existing base and the old V3 checkout. Post-merge acceptance is recorded only after actual execution. New fleet activity was observed after candidate closure; the next native entry must use the updated live capacity and peer scope.
+
+## Development merge and actual postmerge status
+
+PR22 merged normally as0d22a3e3. All39 package postimages match the accepted candidate. Postmerge01 and02 both refused before ENTRY/Swift at the original prospective21GiB gate (19.997GiB then15.25GiB actually available). Separate independent closures prove no owned process, unchanged source/dependency and free workspace lock. Both NOT_RUN results are retained; this is not postmerge acceptance. The second attempt followed actual peer closures and a new24.65GiB observation; no identical polling retry or gate reduction occurred. Current allocation0/0, with exact8postmerge pending a real fit.

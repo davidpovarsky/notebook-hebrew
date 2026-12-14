@@ -1,0 +1,41 @@
+{
+  "kind": "started",
+  "pid": 32536,
+  "pgid": 32536,
+  "privateSession": true,
+  "phase": "test",
+  "command": [
+    "/usr/bin/xcodebuild",
+    "test-without-building",
+    "-xctestrun",
+    "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49184391696-1/derived/Build/Products/NotebookMiniAppsActionNativeHost_macosx27.0-arm64.xctestrun",
+    "-destination",
+    "platform=macOS,arch=arm64",
+    "-destination-timeout",
+    "60",
+    "-parallel-testing-enabled",
+    "NO",
+    "-resultBundlePath",
+    "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49184391696-1/Tests.xcresult",
+    "-only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testDefaultDenialAndExplicitNonconsumingServiceForwardExactIdentity",
+    "-only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testDelayedWindowWitnessAndLateOldMountCannotBorrowAReplacementRoot",
+    "-only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testInFlightServiceRechecksOriginalPrecommitAfterDetachReconfigureUndoOrRevoke",
+    "-only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testLivePermissionAndProviderErrorsAreForwardedWithoutGrantingNativeEdits",
+    "-only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testNativeNoteReplacementAndSynchronousFactoryReconfigurationRemainStale",
+    "-only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppComposerLifecycleTests/testRetiredInsertedComposerCannotAcknowledgeAnotherSave",
+    "-only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppComposerLifecycleTests/testReloadingSameNoteRetiresTheInsertedComposersNativeLoad",
+    "-only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppComposerLifecycleTests/testRetirementDuringQueuedNativeFlushPreservesWriteWithoutPresentationAcknowledgement"
+  ],
+  "startedAt": "2026-12-14T00:44:48.164791+00:00",
+  "scopeID": "test:32536:2026-12-14T00:44:48.164791+00:00",
+  "parentPID": 31895,
+  "leaderIdentity": {
+    "pid": 32536,
+    "ppid": 31895,
+    "pgid": 32536,
+    "uid": 501,
+    "lstart": "Mon Dec 14 00:44:48 2026",
+    "command": "/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49184391696-1/derived/Build/Products/NotebookMiniAppsActionNativeHost_macosx27.0-arm64.xctestrun -destination platform=macOS,arch=arm64 -destination-timeout 60 -parallel-testing-enabled NO -resultBundlePath /Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49184391696-1/Tests.xcresult -only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testDefaultDenialAndExplicitNonconsumingServiceForwardExactIdentity -only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testDelayedWindowWitnessAndLateOldMountCannotBorrowAReplacementRoot -only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testInFlightServiceRechecksOriginalPrecommitAfterDetachReconfigureUndoOrRevoke -only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testLivePermissionAndProviderErrorsAreForwardedWithoutGrantingNativeEdits -only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppActionOwnershipTests/testNativeNoteReplacementAndSynchronousFactoryReconfigurationRemainStale -only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppComposerLifecycleTests/testRetiredInsertedComposerCannotAcknowledgeAnotherSave -only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppComposerLifecycleTests/testReloadingSameNoteRetiresTheInsertedComposersNativeLoad -only-testing:NotebookMiniAppsActionNativeTests/NotebookMiniAppComposerLifecycleTests/testRetirementDuringQueuedNativeFlushPreservesWriteWithoutPresentationAcknowledgement"
+  },
+  "identityQualified": true
+}
