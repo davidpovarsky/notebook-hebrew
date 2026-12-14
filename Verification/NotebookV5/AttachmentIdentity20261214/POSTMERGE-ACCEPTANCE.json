@@ -1,0 +1,35 @@
+{
+  "schema": "notebook-v5-attachment-identity-postmerge-v1",
+  "status": "PASS8_AND_PHYSICALLY_CLOSED",
+  "mergeCommit": "236992ba4ff0d9e9374ab678886bc00599c8d79c",
+  "mergeParents": [
+    "073ec7fba9727e0b94914c77d763e5b4bff9dc02",
+    "da066a7ce223b30a763dc417f8baf13b7ba413ad"
+  ],
+  "mergeTree": "1b7d2f46e4b08c6904c3c50076bb245dfe17c952",
+  "sourceFilesVerified": 38,
+  "startedUTC": "2026-12-14T19:53:36.214503+00:00",
+  "finishedUTC": "2026-12-14T19:53:38.801816+00:00",
+  "closedUTC": "2026-12-14T19:54:51.039276+00:00",
+  "testLogSHA256": "ddfa74faf3918ac55cd99042f94ce5b80f740ec4a3c0a3012ae8e0e9bf238378",
+  "closureSHA256": "c269cadc7295fa801ef6cbee299fa60c81e0126d84e34c680e8450c2ea9b5d53",
+  "exactCases": [
+    "NotesSyncAssetIdentityTests/testConflictingAttachmentPathIsRejectedBeforeDurableAcknowledgement",
+    "NotesSyncAssetIdentityTests/testLaterConflictingAttachmentDoesNotPartiallyWriteTheSnapshot",
+    "NotesSyncAssetIdentityTests/testMatchingAttachmentNamesInDifferentNotesStayIndependent",
+    "NotesSyncAssetIdentityTests/testRepeatedIdenticalAttachmentRetainsItsBytesAndLink",
+    "NotesSyncBatchTests/testEstimatedAttachmentBudgetReducesBatchBeforeConversion",
+    "NotesSyncBatchTests/testFilesCommittedBeforeSessionAckRecoverExactly",
+    "NotesSyncBatchTests/testInterruptedPartialBatchKeepsFilesAndResumesSameClaim",
+    "NotesSyncBatchTests/testLostAckReplayReturnsSameReceiptAndRejectsDifferentContent"
+  ],
+  "providerJob": "job_58b63ceeecb0",
+  "ownFutureRAMBytes": 0,
+  "ownFutureNEWBytes": 0,
+  "priorDispatchFailures": "Preserved as NOT_RUN; no native tests repeated.",
+  "PR17BaseUnchanged": "feat/hebrew-localization/9e85e50a1c4f8bfbdd799ccffbd803bb2d69ec39",
+  "originalV3WorktreeUnchanged": "063a1cff3e33f47c6ce164ef8c73d2ee26917107",
+  "limitations": [
+    "Public component tests, not live Notes/external provider/device acceptance."
+  ]
+}

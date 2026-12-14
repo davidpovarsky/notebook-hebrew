@@ -1,0 +1,17 @@
+{
+  "dispatch01": {
+    "job": "job_9fe36e59786f",
+    "status": "NOT_RUN",
+    "error": "Unnecessary os.setsid raised EPERM in the SSH wrapper before runpy/controller entry.",
+    "nativeEntry": false,
+    "testsExecuted": 0
+  },
+  "dispatch02": {
+    "job": "job_2c2702dda8db",
+    "status": "NOT_RUN",
+    "error": "GCP metadata serializer replaced the first PROVIDER token in a filename, leaving an undefined Python name before any SSH dispatch.",
+    "nativeEntry": false,
+    "testsExecuted": 0
+  },
+  "correction": "Direct original controller invocation with python3 -B. No native controller, source, dependency, selector or acceptance guard changed."
+}

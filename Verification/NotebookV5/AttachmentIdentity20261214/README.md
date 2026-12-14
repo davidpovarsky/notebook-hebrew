@@ -19,3 +19,11 @@ PEER-SOURCE-REVIEW.json records Yael's independent source review and its precise
 ## Integration
 
 Normal development PR from feat/notebook-assets-gilad-v5-20261214 to feat/notebook-pro01-gilad-v3-20261213; preserve all V3 history and PR17's existing base feat/hebrew-localization. This component correction does not complete live Apple Notes, external provider or device acceptance.
+
+## Actual development merge and post-merge acceptance
+
+PR21 merged normally as 236992ba4ff0d9e9374ab678886bc00599c8d79c, preserving both development parents. All 38 package postimages matched the validated candidate. The original V3 worktree stayed clean at 063a1cff and PR17's base remained unchanged.
+
+The same 8 cases passed on the merge at 19:53:36–19:53:38 UTC. Independent closure at 19:54:51 verified controller16629, resolve16633 and test16664 absent with their groups, all package files and dependency unchanged, and the workspace lock available. The retained raw test log SHA256 is ddfa74faf3918ac55cd99042f94ce5b80f740ec4a3c0a3012ae8e0e9bf238378.
+
+Two dispatch errors before controller/Swift entry are preserved separately: an unnecessary setsid call in the outer SSH wrapper, then a GCP metadata serialization NameError. Neither ran a test or altered the native controller. The third dispatch directly invoked the unchanged controller and executed the cohort once. Its capacity gate was increased to 13 GiB available to preserve updated peer forecasts and the original host reserve.
