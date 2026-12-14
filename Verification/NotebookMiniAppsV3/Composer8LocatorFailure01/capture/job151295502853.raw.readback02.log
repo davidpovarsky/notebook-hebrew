@@ -1,0 +1,1117 @@
+﻿2026-12-14T00:05:02.2006700Z Current runner version: '2.338.2'
+2026-12-14T00:05:02.2024740Z ##[group]Runner Image Provisioner
+2026-12-14T00:05:02.2025340Z Hosted Compute Agent
+2026-12-14T00:05:02.2025760Z Version: 20261111.635
+2026-12-14T00:05:02.2026160Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T00:05:02.2026660Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T00:05:02.2027120Z Worker ID: {88512583-f4c3-4310-b7cf-9fb4e4cdad15}
+2026-12-14T00:05:02.2027670Z Region: westus
+2026-12-14T00:05:02.2028040Z Cloud: MacCloud
+2026-12-14T00:05:02.2028390Z ##[endgroup]
+2026-12-14T00:05:02.2029450Z ##[group]Operating System
+2026-12-14T00:05:02.2029860Z macOS
+2026-12-14T00:05:02.2030210Z 27.0.1
+2026-12-14T00:05:02.2030590Z 26A434
+2026-12-14T00:05:02.2031060Z ##[endgroup]
+2026-12-14T00:05:02.2031430Z ##[group]Runner Image
+2026-12-14T00:05:02.2031830Z Image: xcode-27-arm64
+2026-12-14T00:05:02.2032200Z Version: 20261123.0387.2
+2026-12-14T00:05:02.2033190Z Included Software: https://github.com/actions/runner-images/blob/xcode-27-arm64/20261123.0387/images/macos/xcode-27-arm64-Readme.md
+2026-12-14T00:05:02.2034480Z Image Release: https://github.com/actions/runner-images/releases/tag/xcode-27-arm64%2F20261123.0387
+2026-12-14T00:05:02.2035310Z ##[endgroup]
+2026-12-14T00:05:02.2036150Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T00:05:02.2037620Z Contents: read
+2026-12-14T00:05:02.2038050Z Metadata: read
+2026-12-14T00:05:02.2038440Z ##[endgroup]
+2026-12-14T00:05:02.2040180Z Secret source: Actions
+2026-12-14T00:05:02.2040820Z Cache mode: write
+2026-12-14T00:05:02.2041310Z Prepare workflow directory
+2026-12-14T00:05:02.2428060Z Prepare all required actions
+2026-12-14T00:05:02.2503950Z Getting action download info
+2026-12-14T00:05:02.8218690Z Download action repository 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-14T00:05:03.1094720Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-14T00:05:03.3637660Z Complete job name: composer8
+2026-12-14T00:05:03.4326870Z ##[group]Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+2026-12-14T00:05:03.4327720Z with:
+2026-12-14T00:05:03.4328050Z   fetch-depth: 3
+2026-12-14T00:05:03.4328390Z   persist-credentials: false
+2026-12-14T00:05:03.4328780Z   sparse-checkout-cone-mode: false
+2026-12-14T00:05:03.4329750Z   sparse-checkout: /Packages/NotebookKit/
+/Packages/NotesSyncKit/
+/Packages/NotebookHanlinMiniApps/
+/Tools/Validation/composer8/
+/.github/workflows/notebook-composer8.yml
+
+2026-12-14T00:05:03.4330760Z   repository: davidpovarsky/notebook-hebrew
+2026-12-14T00:05:03.4333740Z   token: ***
+2026-12-14T00:05:03.4334140Z   ssh-strict: true
+2026-12-14T00:05:03.4334540Z   ssh-user: git
+2026-12-14T00:05:03.4334870Z   clean: true
+2026-12-14T00:05:03.4335390Z   fetch-tags: false
+2026-12-14T00:05:03.4335780Z   show-progress: true
+2026-12-14T00:05:03.4336180Z   lfs: false
+2026-12-14T00:05:03.4336560Z   submodules: false
+2026-12-14T00:05:03.4336920Z   set-safe-directory: true
+2026-12-14T00:05:03.4337480Z   allow-unsafe-pr-checkout: false
+2026-12-14T00:05:03.4338440Z env:
+2026-12-14T00:05:03.4338960Z   DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+2026-12-14T00:05:03.4339550Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-14T00:05:03.4339970Z ##[endgroup]
+2026-12-14T00:05:03.9262820Z Syncing repository: davidpovarsky/notebook-hebrew
+2026-12-14T00:05:03.9267900Z ##[group]Getting Git version info
+2026-12-14T00:05:03.9268730Z Working directory is '/Users/runner/work/notebook-hebrew/notebook-hebrew'
+2026-12-14T00:05:03.9269900Z [command]/opt/homebrew/bin/git version
+2026-12-14T00:05:03.9694940Z git version 2.56.1
+2026-12-14T00:05:03.9721170Z ##[endgroup]
+2026-12-14T00:05:03.9735300Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/c0ff1ec9-fc3d-48f1-a5db-b2541cba063c/.gitconfig'
+2026-12-14T00:05:03.9744630Z Temporarily overriding HOME='/Users/runner/work/_temp/c0ff1ec9-fc3d-48f1-a5db-b2541cba063c' before making global git config changes
+2026-12-14T00:05:03.9749450Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T00:05:03.9752330Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/notebook-hebrew/notebook-hebrew
+2026-12-14T00:05:03.9910400Z Deleting the contents of '/Users/runner/work/notebook-hebrew/notebook-hebrew'
+2026-12-14T00:05:03.9916920Z ##[group]Initializing the repository
+2026-12-14T00:05:03.9919090Z [command]/opt/homebrew/bin/git init /Users/runner/work/notebook-hebrew/notebook-hebrew
+2026-12-14T00:05:04.0317670Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T00:05:04.0318780Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T00:05:04.0321860Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T00:05:04.0323920Z hint: call:
+2026-12-14T00:05:04.0324990Z hint:
+2026-12-14T00:05:04.0326260Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T00:05:04.0328260Z hint:
+2026-12-14T00:05:04.0330000Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T00:05:04.0332380Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T00:05:04.0334080Z hint:
+2026-12-14T00:05:04.0335140Z hint: 	git branch -m <name>
+2026-12-14T00:05:04.0337030Z hint:
+2026-12-14T00:05:04.0337840Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T00:05:04.0339020Z Initialized empty Git repository in /Users/runner/work/notebook-hebrew/notebook-hebrew/.git/
+2026-12-14T00:05:04.0341010Z [command]/opt/homebrew/bin/git remote add origin https://github.com/davidpovarsky/notebook-hebrew
+2026-12-14T00:05:04.0485290Z ##[endgroup]
+2026-12-14T00:05:04.0486100Z ##[group]Disabling automatic garbage collection
+2026-12-14T00:05:04.0492880Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-14T00:05:04.0605280Z ##[endgroup]
+2026-12-14T00:05:04.0606100Z ##[group]Setting up auth
+2026-12-14T00:05:04.0611290Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T00:05:04.0710200Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T00:05:04.2389510Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T00:05:04.2617530Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T00:05:04.4725010Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T00:05:04.4929500Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T00:05:04.6311380Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T00:05:04.6395290Z ##[endgroup]
+2026-12-14T00:05:04.6395990Z ##[group]Fetching the repository
+2026-12-14T00:05:04.6405780Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=3 origin +a06897b4e85c18e017dbd97ebfc5a294c6ff7963:refs/remotes/origin/test/notebook-miniapps-composer8-apphost01-yoav-20261213-3ebed39c
+2026-12-14T00:05:05.1645160Z From https://github.com/davidpovarsky/notebook-hebrew
+2026-12-14T00:05:05.1753670Z  * [new ref]         a06897b4e85c18e017dbd97ebfc5a294c6ff7963 -> origin/test/notebook-miniapps-composer8-apphost01-yoav-20261213-3ebed39c
+2026-12-14T00:05:05.2086220Z ##[endgroup]
+2026-12-14T00:05:05.2199130Z ##[group]Determining the checkout info
+2026-12-14T00:05:05.2335860Z ##[endgroup]
+2026-12-14T00:05:05.2440960Z ##[group]Setting up sparse checkout
+2026-12-14T00:05:05.2552230Z [command]/opt/homebrew/bin/git config core.sparseCheckout true
+2026-12-14T00:05:05.2903730Z [command]/opt/homebrew/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-14T00:05:05.3044830Z .git/info/sparse-checkout
+2026-12-14T00:05:05.3351320Z ##[endgroup]
+2026-12-14T00:05:05.3454610Z ##[group]Checking out the ref
+2026-12-14T00:05:05.3563560Z [command]/opt/homebrew/bin/git checkout --progress --force -B test/notebook-miniapps-composer8-apphost01-yoav-20261213-3ebed39c refs/remotes/origin/test/notebook-miniapps-composer8-apphost01-yoav-20261213-3ebed39c
+2026-12-14T00:05:06.4387720Z Updating files:  30% (153/496)
+2026-12-14T00:05:06.4447990Z Updating files:  31% (154/496)
+2026-12-14T00:05:06.4530780Z Updating files:  32% (159/496)
+2026-12-14T00:05:06.4574570Z Updating files:  33% (164/496)
+2026-12-14T00:05:06.4576150Z Updating files:  34% (169/496)
+2026-12-14T00:05:06.4578830Z Updating files:  35% (174/496)
+2026-12-14T00:05:06.4583160Z Updating files:  36% (179/496)
+2026-12-14T00:05:06.4586670Z Updating files:  37% (184/496)
+2026-12-14T00:05:06.4589450Z Updating files:  38% (189/496)
+2026-12-14T00:05:06.4593010Z Updating files:  39% (194/496)
+2026-12-14T00:05:06.4594450Z Updating files:  40% (199/496)
+2026-12-14T00:05:06.4595660Z Updating files:  41% (204/496)
+2026-12-14T00:05:06.4597020Z Updating files:  42% (209/496)
+2026-12-14T00:05:06.4599560Z Updating files:  43% (214/496)
+2026-12-14T00:05:06.4604130Z Updating files:  44% (219/496)
+2026-12-14T00:05:06.4610790Z Updating files:  45% (224/496)
+2026-12-14T00:05:06.4615710Z Updating files:  46% (229/496)
+2026-12-14T00:05:06.4617520Z Updating files:  47% (234/496)
+2026-12-14T00:05:06.4618850Z Updating files:  48% (239/496)
+2026-12-14T00:05:06.4629830Z Updating files:  49% (244/496)
+2026-12-14T00:05:06.4636460Z Updating files:  50% (248/496)
+2026-12-14T00:05:06.4646410Z Updating files:  51% (253/496)
+2026-12-14T00:05:06.4673460Z Updating files:  52% (258/496)
+2026-12-14T00:05:06.4684880Z Updating files:  53% (263/496)
+2026-12-14T00:05:06.4705690Z Updating files:  54% (268/496)
+2026-12-14T00:05:06.4716960Z Updating files:  55% (273/496)
+2026-12-14T00:05:06.4722050Z Updating files:  56% (278/496)
+2026-12-14T00:05:06.4730290Z Updating files:  57% (283/496)
+2026-12-14T00:05:06.4738610Z Updating files:  58% (288/496)
+2026-12-14T00:05:06.4747220Z Updating files:  59% (293/496)
+2026-12-14T00:05:06.4768780Z Updating files:  60% (298/496)
+2026-12-14T00:05:06.4776540Z Updating files:  61% (303/496)
+2026-12-14T00:05:06.4791570Z Updating files:  62% (308/496)
+2026-12-14T00:05:06.4804070Z Updating files:  63% (313/496)
+2026-12-14T00:05:06.4826330Z Updating files:  64% (318/496)
+2026-12-14T00:05:06.4894010Z Updating files:  65% (323/496)
+2026-12-14T00:05:06.4895570Z Updating files:  66% (328/496)
+2026-12-14T00:05:06.4896980Z Updating files:  67% (333/496)
+2026-12-14T00:05:06.4898180Z Updating files:  68% (338/496)
+2026-12-14T00:05:06.4899400Z Updating files:  69% (343/496)
+2026-12-14T00:05:06.4917720Z Updating files:  70% (348/496)
+2026-12-14T00:05:06.4927870Z Updating files:  71% (353/496)
+2026-12-14T00:05:06.4932330Z Updating files:  72% (358/496)
+2026-12-14T00:05:06.4938780Z Updating files:  73% (363/496)
+2026-12-14T00:05:06.4946000Z Updating files:  74% (368/496)
+2026-12-14T00:05:06.4954710Z Updating files:  75% (372/496)
+2026-12-14T00:05:06.5064870Z Updating files:  76% (377/496)
+2026-12-14T00:05:06.5067680Z Updating files:  77% (382/496)
+2026-12-14T00:05:06.5112950Z Updating files:  78% (387/496)
+2026-12-14T00:05:06.5117750Z Updating files:  79% (392/496)
+2026-12-14T00:05:06.5120390Z Updating files:  80% (397/496)
+2026-12-14T00:05:06.5122440Z Updating files:  81% (402/496)
+2026-12-14T00:05:06.5128110Z Updating files:  82% (407/496)
+2026-12-14T00:05:06.5141330Z Updating files:  83% (412/496)
+2026-12-14T00:05:06.5157860Z Updating files:  84% (417/496)
+2026-12-14T00:05:06.5166570Z Updating files:  85% (422/496)
+2026-12-14T00:05:06.5172650Z Updating files:  86% (427/496)
+2026-12-14T00:05:06.5188270Z Updating files:  87% (432/496)
+2026-12-14T00:05:06.5207100Z Updating files:  88% (437/496)
+2026-12-14T00:05:06.5212750Z Updating files:  89% (442/496)
+2026-12-14T00:05:06.5223070Z Updating files:  90% (447/496)
+2026-12-14T00:05:06.5228860Z Updating files:  91% (452/496)
+2026-12-14T00:05:06.5238290Z Updating files:  92% (457/496)
+2026-12-14T00:05:06.5252230Z Updating files:  93% (462/496)
+2026-12-14T00:05:06.5272290Z Updating files:  94% (467/496)
+2026-12-14T00:05:06.5276070Z Updating files:  95% (472/496)
+2026-12-14T00:05:06.5291100Z Updating files:  96% (477/496)
+2026-12-14T00:05:06.5297080Z Updating files:  97% (482/496)
+2026-12-14T00:05:06.5347490Z Updating files:  98% (487/496)
+2026-12-14T00:05:06.5351110Z Updating files:  99% (492/496)
+2026-12-14T00:05:06.5353720Z Updating files: 100% (496/496)
+2026-12-14T00:05:06.5356060Z Updating files: 100% (496/496), done.
+2026-12-14T00:05:06.5682440Z Switched to a new branch 'test/notebook-miniapps-composer8-apphost01-yoav-20261213-3ebed39c'
+2026-12-14T00:05:06.5748320Z branch 'test/notebook-miniapps-composer8-apphost01-yoav-20261213-3ebed39c' set up to track 'origin/test/notebook-miniapps-composer8-apphost01-yoav-20261213-3ebed39c'.
+2026-12-14T00:05:06.5754380Z ##[endgroup]
+2026-12-14T00:05:06.5908170Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-14T00:05:06.6014510Z a06897b4e85c18e017dbd97ebfc5a294c6ff7963
+2026-12-14T00:05:06.6069850Z ##[group]Removing auth
+2026-12-14T00:05:06.6089710Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T00:05:06.6195090Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T00:05:07.0994680Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T00:05:07.1032600Z http.https://github.com/.extraheader
+2026-12-14T00:05:07.1102220Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T00:05:07.1345580Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T00:05:07.3483030Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T00:05:07.3619080Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T00:05:07.5561700Z ##[endgroup]
+2026-12-14T00:05:07.5829650Z ##[group]Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+2026-12-14T00:05:07.5829960Z with:
+2026-12-14T00:05:07.5830160Z   repository: davidpovarsky/hanlin-ai
+2026-12-14T00:05:07.5830490Z   ref: 621ab8ce82f122063c0c879219cfa1b1d93fd229
+2026-12-14T00:05:07.5830740Z   path: original-hanlin
+2026-12-14T00:05:07.5830940Z   fetch-depth: 2
+2026-12-14T00:05:07.5831180Z   persist-credentials: false
+2026-12-14T00:05:07.5831460Z   sparse-checkout-cone-mode: false
+2026-12-14T00:05:07.5832190Z   sparse-checkout: /Packages/HanlinPlatform/
+/Packages/HanlinPresentationSDK/
+/Packages/HanlinMiniAppsBridge/
+/Packages/HanlinTextStudioMiniApp/
+/Packages/HanlinAgentSDK/
+
+2026-12-14T00:05:07.5835080Z   token: ***
+2026-12-14T00:05:07.5835290Z   ssh-strict: true
+2026-12-14T00:05:07.5835480Z   ssh-user: git
+2026-12-14T00:05:07.5835710Z   clean: true
+2026-12-14T00:05:07.5835890Z   fetch-tags: false
+2026-12-14T00:05:07.5836090Z   show-progress: true
+2026-12-14T00:05:07.5836240Z   lfs: false
+2026-12-14T00:05:07.5836510Z   submodules: false
+2026-12-14T00:05:07.5836670Z   set-safe-directory: true
+2026-12-14T00:05:07.5836890Z   allow-unsafe-pr-checkout: false
+2026-12-14T00:05:07.5837080Z env:
+2026-12-14T00:05:07.5837330Z   DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+2026-12-14T00:05:07.5837680Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-14T00:05:07.5837950Z ##[endgroup]
+2026-12-14T00:05:07.8520460Z Syncing repository: davidpovarsky/hanlin-ai
+2026-12-14T00:05:07.8524520Z ##[group]Getting Git version info
+2026-12-14T00:05:07.8524990Z Working directory is '/Users/runner/work/notebook-hebrew/notebook-hebrew/original-hanlin'
+2026-12-14T00:05:07.8617840Z [command]/opt/homebrew/bin/git version
+2026-12-14T00:05:07.8695500Z git version 2.56.1
+2026-12-14T00:05:07.8711850Z ##[endgroup]
+2026-12-14T00:05:07.8727730Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/6fbde2c5-8016-4706-9391-857d4624fea5/.gitconfig'
+2026-12-14T00:05:07.8738610Z Temporarily overriding HOME='/Users/runner/work/_temp/6fbde2c5-8016-4706-9391-857d4624fea5' before making global git config changes
+2026-12-14T00:05:07.8740190Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T00:05:07.8744190Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/notebook-hebrew/notebook-hebrew/original-hanlin
+2026-12-14T00:05:07.8845010Z ##[group]Initializing the repository
+2026-12-14T00:05:07.8849580Z [command]/opt/homebrew/bin/git init /Users/runner/work/notebook-hebrew/notebook-hebrew/original-hanlin
+2026-12-14T00:05:07.8997510Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T00:05:07.8998340Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T00:05:07.8999130Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T00:05:07.8999610Z hint: call:
+2026-12-14T00:05:07.9001050Z hint:
+2026-12-14T00:05:07.9002310Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T00:05:07.9003090Z hint:
+2026-12-14T00:05:07.9003380Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T00:05:07.9003890Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T00:05:07.9004250Z hint:
+2026-12-14T00:05:07.9004460Z hint: 	git branch -m <name>
+2026-12-14T00:05:07.9004720Z hint:
+2026-12-14T00:05:07.9004990Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T00:05:07.9005680Z Initialized empty Git repository in /Users/runner/work/notebook-hebrew/notebook-hebrew/original-hanlin/.git/
+2026-12-14T00:05:07.9021310Z [command]/opt/homebrew/bin/git remote add origin https://github.com/davidpovarsky/hanlin-ai
+2026-12-14T00:05:07.9167860Z ##[endgroup]
+2026-12-14T00:05:07.9182270Z ##[group]Disabling automatic garbage collection
+2026-12-14T00:05:07.9183020Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-14T00:05:07.9319930Z ##[endgroup]
+2026-12-14T00:05:07.9321500Z ##[group]Setting up auth
+2026-12-14T00:05:07.9326570Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T00:05:07.9452210Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T00:05:08.1415240Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T00:05:08.1509660Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T00:05:08.3662290Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T00:05:08.3978610Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T00:05:08.6073050Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T00:05:08.6391500Z ##[endgroup]
+2026-12-14T00:05:08.6396300Z ##[group]Fetching the repository
+2026-12-14T00:05:08.6403730Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=2 origin 621ab8ce82f122063c0c879219cfa1b1d93fd229
+2026-12-14T00:05:09.3063110Z From https://github.com/davidpovarsky/hanlin-ai
+2026-12-14T00:05:09.3064780Z  * branch            621ab8ce82f122063c0c879219cfa1b1d93fd229 -> FETCH_HEAD
+2026-12-14T00:05:09.3073470Z ##[endgroup]
+2026-12-14T00:05:09.3074020Z ##[group]Determining the checkout info
+2026-12-14T00:05:09.3077620Z ##[endgroup]
+2026-12-14T00:05:09.3078030Z ##[group]Setting up sparse checkout
+2026-12-14T00:05:09.3086990Z [command]/opt/homebrew/bin/git config core.sparseCheckout true
+2026-12-14T00:05:09.3235700Z [command]/opt/homebrew/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-14T00:05:09.3341980Z .git/info/sparse-checkout
+2026-12-14T00:05:09.3355600Z ##[endgroup]
+2026-12-14T00:05:09.3356400Z ##[group]Checking out the ref
+2026-12-14T00:05:09.3365030Z [command]/opt/homebrew/bin/git checkout --progress --force 621ab8ce82f122063c0c879219cfa1b1d93fd229
+2026-12-14T00:05:12.0854170Z Updating files:   0% (1/1678)
+2026-12-14T00:05:12.0890250Z Updating files:   1% (17/1678)
+2026-12-14T00:05:12.0929110Z Updating files:   2% (34/1678)
+2026-12-14T00:05:12.0971760Z Updating files:   3% (51/1678)
+2026-12-14T00:05:12.1032400Z Updating files:   4% (68/1678)
+2026-12-14T00:05:12.1095700Z Updating files:   5% (84/1678)
+2026-12-14T00:05:12.1162920Z Updating files:   6% (101/1678)
+2026-12-14T00:05:12.1204990Z Updating files:   7% (118/1678)
+2026-12-14T00:05:12.1265820Z Updating files:   8% (135/1678)
+2026-12-14T00:05:12.1305580Z Updating files:   9% (152/1678)
+2026-12-14T00:05:12.1391760Z Updating files:  10% (168/1678)
+2026-12-14T00:05:12.1448610Z Updating files:  11% (185/1678)
+2026-12-14T00:05:12.1508800Z Updating files:  12% (202/1678)
+2026-12-14T00:05:12.1527780Z Updating files:  13% (219/1678)
+2026-12-14T00:05:12.1615770Z Updating files:  14% (235/1678)
+2026-12-14T00:05:12.1674100Z Updating files:  15% (252/1678)
+2026-12-14T00:05:12.1711970Z Updating files:  16% (269/1678)
+2026-12-14T00:05:12.1729780Z Updating files:  17% (286/1678)
+2026-12-14T00:05:12.1751030Z Updating files:  18% (303/1678)
+2026-12-14T00:05:12.1776640Z Updating files:  19% (319/1678)
+2026-12-14T00:05:12.1801200Z Updating files:  20% (336/1678)
+2026-12-14T00:05:12.1845920Z Updating files:  21% (353/1678)
+2026-12-14T00:05:12.1956230Z Updating files:  22% (370/1678)
+2026-12-14T00:05:12.1996100Z Updating files:  23% (386/1678)
+2026-12-14T00:05:12.2014180Z Updating files:  24% (403/1678)
+2026-12-14T00:05:12.2046870Z Updating files:  25% (420/1678)
+2026-12-14T00:05:12.2072350Z Updating files:  26% (437/1678)
+2026-12-14T00:05:12.2204190Z Updating files:  27% (454/1678)
+2026-12-14T00:05:12.2274570Z Updating files:  28% (470/1678)
+2026-12-14T00:05:12.2316010Z Updating files:  29% (487/1678)
+2026-12-14T00:05:12.2337770Z Updating files:  30% (504/1678)
+2026-12-14T00:05:12.2362160Z Updating files:  31% (521/1678)
+2026-12-14T00:05:12.2384670Z Updating files:  32% (537/1678)
+2026-12-14T00:05:12.2406830Z Updating files:  33% (554/1678)
+2026-12-14T00:05:12.2446340Z Updating files:  34% (571/1678)
+2026-12-14T00:05:12.2509000Z Updating files:  35% (588/1678)
+2026-12-14T00:05:12.3311920Z Updating files:  36% (605/1678)
+2026-12-14T00:05:12.3331940Z Updating files:  37% (621/1678)
+2026-12-14T00:05:12.3372360Z Updating files:  38% (638/1678)
+2026-12-14T00:05:12.3414790Z Updating files:  39% (655/1678)
+2026-12-14T00:05:12.3472590Z Updating files:  40% (672/1678)
+2026-12-14T00:05:12.3502250Z Updating files:  41% (688/1678)
+2026-12-14T00:05:12.3606910Z Updating files:  42% (705/1678)
+2026-12-14T00:05:12.3919760Z Updating files:  43% (722/1678)
+2026-12-14T00:05:12.3946880Z Updating files:  44% (739/1678)
+2026-12-14T00:05:12.3953520Z Updating files:  45% (756/1678)
+2026-12-14T00:05:12.4009060Z Updating files:  46% (772/1678)
+2026-12-14T00:05:12.4100300Z Updating files:  47% (789/1678)
+2026-12-14T00:05:12.4102340Z Updating files:  48% (806/1678)
+2026-12-14T00:05:12.4111050Z Updating files:  49% (823/1678)
+2026-12-14T00:05:12.4150040Z Updating files:  50% (839/1678)
+2026-12-14T00:05:12.4206150Z Updating files:  51% (856/1678)
+2026-12-14T00:05:12.4244000Z Updating files:  52% (873/1678)
+2026-12-14T00:05:12.4293460Z Updating files:  53% (890/1678)
+2026-12-14T00:05:12.4320100Z Updating files:  54% (907/1678)
+2026-12-14T00:05:12.4345130Z Updating files:  55% (923/1678)
+2026-12-14T00:05:12.4375010Z Updating files:  56% (940/1678)
+2026-12-14T00:05:12.4412930Z Updating files:  57% (957/1678)
+2026-12-14T00:05:12.4551620Z Updating files:  58% (974/1678)
+2026-12-14T00:05:12.4568430Z Updating files:  59% (991/1678)
+2026-12-14T00:05:12.4622480Z Updating files:  60% (1007/1678)
+2026-12-14T00:05:12.4655030Z Updating files:  61% (1024/1678)
+2026-12-14T00:05:12.4683960Z Updating files:  62% (1041/1678)
+2026-12-14T00:05:12.4877280Z Updating files:  63% (1058/1678)
+2026-12-14T00:05:12.4920700Z Updating files:  64% (1074/1678)
+2026-12-14T00:05:12.4968910Z Updating files:  65% (1091/1678)
+2026-12-14T00:05:12.4999970Z Updating files:  66% (1108/1678)
+2026-12-14T00:05:12.5018010Z Updating files:  67% (1125/1678)
+2026-12-14T00:05:12.5054920Z Updating files:  68% (1142/1678)
+2026-12-14T00:05:12.5094920Z Updating files:  69% (1158/1678)
+2026-12-14T00:05:12.5128770Z Updating files:  70% (1175/1678)
+2026-12-14T00:05:12.5153030Z Updating files:  71% (1192/1678)
+2026-12-14T00:05:12.5255120Z Updating files:  71% (1200/1678)
+2026-12-14T00:05:12.5308580Z Updating files:  72% (1209/1678)
+2026-12-14T00:05:12.5388570Z Updating files:  73% (1225/1678)
+2026-12-14T00:05:12.5511310Z Updating files:  74% (1242/1678)
+2026-12-14T00:05:12.5613700Z Updating files:  75% (1259/1678)
+2026-12-14T00:05:12.5646390Z Updating files:  76% (1276/1678)
+2026-12-14T00:05:12.5965720Z Updating files:  77% (1293/1678)
+2026-12-14T00:05:12.6054060Z Updating files:  78% (1309/1678)
+2026-12-14T00:05:12.6120550Z Updating files:  79% (1326/1678)
+2026-12-14T00:05:12.6159850Z Updating files:  80% (1343/1678)
+2026-12-14T00:05:12.6215710Z Updating files:  81% (1360/1678)
+2026-12-14T00:05:12.6373540Z Updating files:  82% (1376/1678)
+2026-12-14T00:05:12.6409300Z Updating files:  83% (1393/1678)
+2026-12-14T00:05:12.6470060Z Updating files:  84% (1410/1678)
+2026-12-14T00:05:12.6551950Z Updating files:  85% (1427/1678)
+2026-12-14T00:05:12.6616000Z Updating files:  86% (1444/1678)
+2026-12-14T00:05:12.6737690Z Updating files:  87% (1460/1678)
+2026-12-14T00:05:12.6799120Z Updating files:  88% (1477/1678)
+2026-12-14T00:05:12.6835080Z Updating files:  89% (1494/1678)
+2026-12-14T00:05:12.6861710Z Updating files:  90% (1511/1678)
+2026-12-14T00:05:12.6896420Z Updating files:  91% (1527/1678)
+2026-12-14T00:05:12.6917670Z Updating files:  92% (1544/1678)
+2026-12-14T00:05:12.6960050Z Updating files:  93% (1561/1678)
+2026-12-14T00:05:12.6978140Z Updating files:  94% (1578/1678)
+2026-12-14T00:05:12.7162950Z Updating files:  95% (1595/1678)
+2026-12-14T00:05:12.7211210Z Updating files:  96% (1611/1678)
+2026-12-14T00:05:12.7256230Z Updating files:  97% (1628/1678)
+2026-12-14T00:05:12.7314400Z Updating files:  98% (1645/1678)
+2026-12-14T00:05:12.7343510Z Updating files:  99% (1662/1678)
+2026-12-14T00:05:12.7357480Z Updating files: 100% (1678/1678)
+2026-12-14T00:05:12.7463870Z Updating files: 100% (1678/1678), done.
+2026-12-14T00:05:12.7972830Z HEAD is now at 621ab8c merge: retain real combined Main resolution in next-wave host preparation
+2026-12-14T00:05:12.8056090Z ##[endgroup]
+2026-12-14T00:05:12.8236090Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-14T00:05:12.8424030Z 621ab8ce82f122063c0c879219cfa1b1d93fd229
+2026-12-14T00:05:12.8469480Z ##[group]Removing auth
+2026-12-14T00:05:12.8471060Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T00:05:12.8545850Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T00:05:13.0233580Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T00:05:13.0328400Z http.https://github.com/.extraheader
+2026-12-14T00:05:13.0445720Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T00:05:13.0629760Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T00:05:13.2263220Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T00:05:13.2366660Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T00:05:13.4465170Z ##[endgroup]
+2026-12-14T00:05:13.4745940Z ##[group]Run python3 -B Tools/Validation/composer8/coordinator.py run
+2026-12-14T00:05:13.4746730Z [36;1mpython3 -B Tools/Validation/composer8/coordinator.py run[0m
+2026-12-14T00:05:13.4821400Z shell: /bin/bash -e {0}
+2026-12-14T00:05:13.4821790Z env:
+2026-12-14T00:05:13.4822170Z   DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+2026-12-14T00:05:13.4822600Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-14T00:05:13.4822970Z ##[endgroup]
+2026-12-14T00:05:20.2281290Z PRESERVATION10_CHILD_STARTED {"kind": "started", "pid": 1770, "pgid": 1770, "privateSession": true, "phase": "submit-build", "command": ["/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15", "-B", "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/composer8/submit_gui_job.py", "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1", "build"], "startedAt": "2026-12-14T00:05:20.106475+00:00", "scopeID": "submit-build:1770:2026-12-14T00:05:20.106475+00:00", "parentPID": 1699, "leaderIdentity": {"pid": 1770, "ppid": 1699, "pgid": 1770, "uid": 501, "lstart": "Mon Dec 14 00:05:20 2026", "command": "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python -B /Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/composer8/submit_gui_job.py /Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1 build"}, "identityQualified": true}
+2026-12-14T00:05:23.4500520Z {
+2026-12-14T00:05:23.4501680Z   "schema": 1,
+2026-12-14T00:05:23.4502290Z   "status": "FAILED",
+2026-12-14T00:05:23.4502820Z   "nativeStatus": "NOT_RUN",
+2026-12-14T00:05:23.4503490Z   "phase": "submit-build",
+2026-12-14T00:05:23.4504130Z   "startedAt": "2026-12-14T00:05:14.053706+00:00",
+2026-12-14T00:05:23.4505540Z   "sourceSHA": "3e87dfad136ee74914293e0b8d6a0b3667e67fda",
+2026-12-14T00:05:23.4507030Z   "commands": [
+2026-12-14T00:05:23.4508650Z     {
+2026-12-14T00:05:23.4512770Z       "command": [
+2026-12-14T00:05:23.4515010Z         "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+2026-12-14T00:05:23.4516080Z         "-B",
+2026-12-14T00:05:23.4517790Z         "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/composer8/submit_gui_job.py",
+2026-12-14T00:05:23.4518840Z         "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1",
+2026-12-14T00:05:23.4519560Z         "build"
+2026-12-14T00:05:23.4521740Z       ],
+2026-12-14T00:05:23.4522290Z       "log": "submit-build.log",
+2026-12-14T00:05:23.4522740Z       "exitCode": 0,
+2026-12-14T00:05:23.4524200Z       "seconds": 0.19727199999999812,
+2026-12-14T00:05:23.4530820Z       "sha256": "decba0d440f119fd9ebd1554a2c7aac2be1cd84705f9a4d0c2098e3c87a5a8db",
+2026-12-14T00:05:23.4533170Z       "pid": 1770,
+2026-12-14T00:05:23.4534700Z       "processGroup": 1770,
+2026-12-14T00:05:23.4535460Z       "error": null
+2026-12-14T00:05:23.4536850Z     }
+2026-12-14T00:05:23.4537890Z   ],
+2026-12-14T00:05:23.4539750Z   "error": "AssertionError('com.notebook.qa.action5.s3e87dfad136e-49181584052-1-build\\n')",
+2026-12-14T00:05:23.4547730Z   "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/composer8/coordinator.py\", line 294, in run\n    launch_phase(root, \"build\", 1260, result)  # One natural resolve240, original build900, return reserve120.\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/composer8/coordinator.py\", line 257, in launch_phase\n    assert rc == 0 and submitted.strip() == item[\"label\"], submitted\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: com.notebook.qa.action5.s3e87dfad136e-49181584052-1-build\n\n",
+2026-12-14T00:05:23.4556490Z   "cleanupSignals": [],
+2026-12-14T00:05:23.4558730Z   "guiClosure": [
+2026-12-14T00:05:23.4560560Z     {
+2026-12-14T00:05:23.4564090Z       "phase": "build",
+2026-12-14T00:05:23.4569550Z       "label": "com.notebook.qa.composer8.s3e87dfad136e-49181584052-1-build",
+2026-12-14T00:05:23.4573030Z       "absent": true,
+2026-12-14T00:05:23.4574720Z       "at": "2026-12-14T00:05:20.410051+00:00"
+2026-12-14T00:05:23.4575700Z     }
+2026-12-14T00:05:23.4576030Z   ],
+2026-12-14T00:05:23.4576530Z   "ownedPhaseAbsenceSamples": [
+2026-12-14T00:05:23.4576950Z     {
+2026-12-14T00:05:23.4577350Z       "sample": 1,
+2026-12-14T00:05:23.4577780Z       "at": "2026-12-14T00:05:20.474635+00:00",
+2026-12-14T00:05:23.4578250Z       "matched": []
+2026-12-14T00:05:23.4578640Z     },
+2026-12-14T00:05:23.4578930Z     {
+2026-12-14T00:05:23.4579290Z       "sample": 2,
+2026-12-14T00:05:23.4579620Z       "at": "2026-12-14T00:05:21.578550+00:00",
+2026-12-14T00:05:23.4580140Z       "matched": []
+2026-12-14T00:05:23.4580460Z     }
+2026-12-14T00:05:23.4580830Z   ],
+2026-12-14T00:05:23.4581190Z   "appClosure": {
+2026-12-14T00:05:23.4581530Z     "schema": 1,
+2026-12-14T00:05:23.4582000Z     "observerPID": 1699,
+2026-12-14T00:05:23.4582450Z     "at": "2026-12-14T00:05:22.837888+00:00",
+2026-12-14T00:05:23.4583550Z     "hostExecutable": "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1/derived/Build/Products/Debug/NotebookMiniAppsActionNativeHost.app/Contents/MacOS/NotebookMiniAppsActionNativeHost",
+2026-12-14T00:05:23.4584540Z     "knownIdentities": [],
+2026-12-14T00:05:23.4584970Z     "signals": [],
+2026-12-14T00:05:23.4585420Z     "samples": [
+2026-12-14T00:05:23.4585760Z       {
+2026-12-14T00:05:23.4586130Z         "at": "2026-12-14T00:05:21.748787+00:00",
+2026-12-14T00:05:23.4586570Z         "sample": 1,
+2026-12-14T00:05:23.4587000Z         "matched": []
+2026-12-14T00:05:23.4587370Z       },
+2026-12-14T00:05:23.4596590Z       {
+2026-12-14T00:05:23.4598160Z         "at": "2026-12-14T00:05:22.837843+00:00",
+2026-12-14T00:05:23.4599070Z         "sample": 2,
+2026-12-14T00:05:23.4599980Z         "matched": []
+2026-12-14T00:05:23.4600950Z       }
+2026-12-14T00:05:23.4601610Z     ],
+2026-12-14T00:05:23.4602570Z     "status": "CLOSED",
+2026-12-14T00:05:23.4603580Z     "witnessFiles": [
+2026-12-14T00:05:23.4604930Z       "APP-HOST-CLOSURE-WITNESSES-1699-1797206721582995000-1.json"
+2026-12-14T00:05:23.4606170Z     ],
+2026-12-14T00:05:23.4640960Z     "receipt": "APP-HOST-CLOSURE-1699-1797206721582995000.json"
+2026-12-14T00:05:23.4641820Z   },
+2026-12-14T00:05:23.4642110Z   "productsRetention": {
+2026-12-14T00:05:23.4642500Z     "status": "NO_PRODUCTS_CREATED",
+2026-12-14T00:05:23.4642890Z     "sourceSHA": "3e87dfad136ee74914293e0b8d6a0b3667e67fda"
+2026-12-14T00:05:23.4643410Z   },
+2026-12-14T00:05:23.4643690Z   "endedAt": "2026-12-14T00:05:23.449154+00:00",
+2026-12-14T00:05:23.4644230Z   "coordinatorExitMustBeObservedByFollowingStep": true
+2026-12-14T00:05:23.4644750Z }
+2026-12-14T00:05:23.4802110Z ##[error]Process completed with exit code 1.
+2026-12-14T00:05:23.5063070Z ##[group]Run python3 -B Tools/Validation/composer8/coordinator.py close
+2026-12-14T00:05:23.5063720Z [36;1mpython3 -B Tools/Validation/composer8/coordinator.py close[0m
+2026-12-14T00:05:23.5155630Z shell: /bin/bash -e {0}
+2026-12-14T00:05:23.5156480Z env:
+2026-12-14T00:05:23.5157200Z   DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+2026-12-14T00:05:23.5158190Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-14T00:05:23.5158780Z ##[endgroup]
+2026-12-14T00:05:26.7234680Z {"receiptDeliveryError": "FileNotFoundError(2, 'No such file or directory')"}
+2026-12-14T00:05:26.7239350Z ##[group]composer8/APP-HOST-CLOSURE-1699-1797206721582995000.json
+2026-12-14T00:05:26.7241130Z {
+2026-12-14T00:05:26.7246520Z   "schema": 1,
+2026-12-14T00:05:26.7247670Z   "observerPID": 1699,
+2026-12-14T00:05:26.7248560Z   "at": "2026-12-14T00:05:22.837888+00:00",
+2026-12-14T00:05:26.7251550Z   "hostExecutable": "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1/derived/Build/Products/Debug/NotebookMiniAppsActionNativeHost.app/Contents/MacOS/NotebookMiniAppsActionNativeHost",
+2026-12-14T00:05:26.7254420Z   "knownIdentities": [],
+2026-12-14T00:05:26.7255250Z   "signals": [],
+2026-12-14T00:05:26.7256220Z   "samples": [
+2026-12-14T00:05:26.7256960Z     {
+2026-12-14T00:05:26.7257840Z       "at": "2026-12-14T00:05:21.748787+00:00",
+2026-12-14T00:05:26.7258900Z       "sample": 1,
+2026-12-14T00:05:26.7259670Z       "matched": []
+2026-12-14T00:05:26.7260650Z     },
+2026-12-14T00:05:26.7261350Z     {
+2026-12-14T00:05:26.7262220Z       "at": "2026-12-14T00:05:22.837843+00:00",
+2026-12-14T00:05:26.7263140Z       "sample": 2,
+2026-12-14T00:05:26.7264000Z       "matched": []
+2026-12-14T00:05:26.7264830Z     }
+2026-12-14T00:05:26.7265640Z   ],
+2026-12-14T00:05:26.7269150Z   "status": "CLOSED",
+2026-12-14T00:05:26.7270210Z   "witnessFiles": [
+2026-12-14T00:05:26.7271520Z     "APP-HOST-CLOSURE-WITNESSES-1699-1797206721582995000-1.json"
+2026-12-14T00:05:26.7272600Z   ],
+2026-12-14T00:05:26.7273720Z   "receipt": "APP-HOST-CLOSURE-1699-1797206721582995000.json"
+2026-12-14T00:05:26.7274810Z }
+2026-12-14T00:05:26.7275340Z 
+2026-12-14T00:05:26.7277200Z ##[endgroup]
+2026-12-14T00:05:26.7279440Z ##[group]composer8/APP-HOST-CLOSURE-1804-1797206725187474000.json
+2026-12-14T00:05:26.7280730Z {
+2026-12-14T00:05:26.7281670Z   "schema": 1,
+2026-12-14T00:05:26.7282620Z   "observerPID": 1804,
+2026-12-14T00:05:26.7283430Z   "at": "2026-12-14T00:05:26.294010+00:00",
+2026-12-14T00:05:26.7286030Z   "hostExecutable": "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1/derived/Build/Products/Debug/NotebookMiniAppsActionNativeHost.app/Contents/MacOS/NotebookMiniAppsActionNativeHost",
+2026-12-14T00:05:26.7288760Z   "knownIdentities": [],
+2026-12-14T00:05:26.7289790Z   "signals": [],
+2026-12-14T00:05:26.7290540Z   "samples": [
+2026-12-14T00:05:26.7291370Z     {
+2026-12-14T00:05:26.7292040Z       "at": "2026-12-14T00:05:25.237088+00:00",
+2026-12-14T00:05:26.7293030Z       "sample": 1,
+2026-12-14T00:05:26.7293770Z       "matched": []
+2026-12-14T00:05:26.7294600Z     },
+2026-12-14T00:05:26.7295360Z     {
+2026-12-14T00:05:26.7296140Z       "at": "2026-12-14T00:05:26.293698+00:00",
+2026-12-14T00:05:26.7329120Z       "sample": 2,
+2026-12-14T00:05:26.7329520Z       "matched": []
+2026-12-14T00:05:26.7329760Z     }
+2026-12-14T00:05:26.7329960Z   ],
+2026-12-14T00:05:26.7330180Z   "status": "CLOSED",
+2026-12-14T00:05:26.7330430Z   "witnessFiles": [
+2026-12-14T00:05:26.7330790Z     "APP-HOST-CLOSURE-WITNESSES-1804-1797206725187474000-1.json"
+2026-12-14T00:05:26.7331210Z   ],
+2026-12-14T00:05:26.7331610Z   "receipt": "APP-HOST-CLOSURE-1804-1797206725187474000.json"
+2026-12-14T00:05:26.7331960Z }
+2026-12-14T00:05:26.7332140Z 
+2026-12-14T00:05:26.7332580Z ##[endgroup]
+2026-12-14T00:05:26.7333200Z ##[group]composer8/APP-HOST-CLOSURE-WITNESSES-1699-1797206721582995000-1.json
+2026-12-14T00:05:26.7333620Z {
+2026-12-14T00:05:26.7333860Z   "at": "2026-12-14T00:05:21.697938+00:00",
+2026-12-14T00:05:26.7335370Z   "sourceSHA": "3e87dfad136ee74914293e0b8d6a0b3667e67fda",
+2026-12-14T00:05:26.7336130Z   "ciCommit": "a06897b4e85c18e017dbd97ebfc5a294c6ff7963",
+2026-12-14T00:05:26.7336520Z   "stage": "before-signal-15",
+2026-12-14T00:05:26.7336830Z   "identities": []
+2026-12-14T00:05:26.7337090Z }
+2026-12-14T00:05:26.7337240Z 
+2026-12-14T00:05:26.7337760Z ##[endgroup]
+2026-12-14T00:05:26.7338380Z ##[group]composer8/APP-HOST-CLOSURE-WITNESSES-1804-1797206725187474000-1.json
+2026-12-14T00:05:26.7345030Z {
+2026-12-14T00:05:26.7346060Z   "at": "2026-12-14T00:05:25.215279+00:00",
+2026-12-14T00:05:26.7346450Z   "sourceSHA": "3e87dfad136ee74914293e0b8d6a0b3667e67fda",
+2026-12-14T00:05:26.7346900Z   "ciCommit": "a06897b4e85c18e017dbd97ebfc5a294c6ff7963",
+2026-12-14T00:05:26.7347250Z   "stage": "before-signal-15",
+2026-12-14T00:05:26.7347540Z   "identities": []
+2026-12-14T00:05:26.7347780Z }
+2026-12-14T00:05:26.7347940Z 
+2026-12-14T00:05:26.7348230Z ##[endgroup]
+2026-12-14T00:05:26.7350180Z ##[group]composer8/BUILD-ADMISSION-1699.json
+2026-12-14T00:05:26.7350590Z {
+2026-12-14T00:05:26.7350880Z   "at": "2026-12-14T00:05:20.069387+00:00",
+2026-12-14T00:05:26.7351380Z   "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+2026-12-14T00:05:26.7351880Z   "hostKind": "standard unique GitHub-hosted VM",
+2026-12-14T00:05:26.7353620Z   "sharedMacScope": false,
+2026-12-14T00:05:26.7354100Z   "observation": "admission",
+2026-12-14T00:05:26.7354450Z   "raw": {
+2026-12-14T00:05:26.7355210Z     "sysctl": "kern.memorystatus_vm_pressure_level: 1\nhw.memsize: 7516192768\nvm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n",
+2026-12-14T00:05:26.7358280Z     "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4201.\nPages active:                                 185025.\nPages inactive:                               182433.\nPages speculative:                              2443.\nPages throttled:                                   0.\nPages wired down:                              60642.\nPages purgeable:                                 687.\n\"Translation faults\":                        2229703.\nPages copy-on-write:                          178754.\nPages zero filled:                            659743.\nPages reactivated:                             90826.\nPages purged:                                   4021.\nFile-backed pages:                            218680.\nAnonymous pages:                              151221.\nPages stored in compressor:                    71600.\nPages occupied by compressor:                  23318.\nDecompressions:                                14468.\nCompressions:                                  95990.\nPageins:                                      285677.\nPageouts:                                         77.\nSwapins:                                           0.\nSwapouts:                                          0.\n"
+2026-12-14T00:05:26.7361100Z   },
+2026-12-14T00:05:26.7361340Z   "measurementComplete": true,
+2026-12-14T00:05:26.7361650Z   "workRAMBytes": 2147483648,
+2026-12-14T00:05:26.7361950Z   "additionalRAMReserveBytes": 536870912,
+2026-12-14T00:05:26.7362270Z   "swiftJobs": 1,
+2026-12-14T00:05:26.7362540Z   "hardRSSCapEnforced": false,
+2026-12-14T00:05:26.7362850Z   "processPeakMeasured": false,
+2026-12-14T00:05:26.7363150Z   "pageSizeBytes": 16384,
+2026-12-14T00:05:26.7363450Z   "vmStatCounters": {
+2026-12-14T00:05:26.7363780Z     "Pages free": 4201,
+2026-12-14T00:05:26.7363970Z     "Pages active": 185025,
+2026-12-14T00:05:26.7364200Z     "Pages inactive": 182433,
+2026-12-14T00:05:26.7364430Z     "Pages speculative": 2443,
+2026-12-14T00:05:26.7364650Z     "Pages throttled": 0,
+2026-12-14T00:05:26.7364860Z     "Pages wired down": 60642,
+2026-12-14T00:05:26.7365100Z     "Pages purgeable": 687,
+2026-12-14T00:05:26.7365290Z     "\"Translation faults\"": 2229703,
+2026-12-14T00:05:26.7365520Z     "Pages copy-on-write": 178754,
+2026-12-14T00:05:26.7365720Z     "Pages zero filled": 659743,
+2026-12-14T00:05:26.7366280Z     "Pages reactivated": 90826,
+2026-12-14T00:05:26.7366510Z     "Pages purged": 4021,
+2026-12-14T00:05:26.7366710Z     "File-backed pages": 218680,
+2026-12-14T00:05:26.7366910Z     "Anonymous pages": 151221,
+2026-12-14T00:05:26.7367110Z     "Pages stored in compressor": 71600,
+2026-12-14T00:05:26.7367340Z     "Pages occupied by compressor": 23318,
+2026-12-14T00:05:26.7367580Z     "Decompressions": 14468,
+2026-12-14T00:05:26.7367780Z     "Compressions": 95990,
+2026-12-14T00:05:26.7367970Z     "Pageins": 285677,
+2026-12-14T00:05:26.7368380Z     "Pageouts": 77,
+2026-12-14T00:05:26.7368530Z     "Swapins": 0,
+2026-12-14T00:05:26.7368700Z     "Swapouts": 0
+2026-12-14T00:05:26.7368840Z   },
+2026-12-14T00:05:26.7368990Z   "availabilityQueues": [
+2026-12-14T00:05:26.7369160Z     "Pages free",
+2026-12-14T00:05:26.7369320Z     "Pages inactive",
+2026-12-14T00:05:26.7369490Z     "Pages speculative"
+2026-12-14T00:05:26.7369660Z   ],
+2026-12-14T00:05:26.7369800Z   "availableRAMBytes": 3097837568,
+2026-12-14T00:05:26.7370060Z   "physicalMemoryBytes": 7516192768,
+2026-12-14T00:05:26.7370310Z   "RAMRequiredBytes": 2684354560,
+2026-12-14T00:05:26.7370490Z   "pressure": 1,
+2026-12-14T00:05:26.7370710Z   "swapUsage": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+2026-12-14T00:05:26.7371010Z   "freeBytes": 48611557376,
+2026-12-14T00:05:26.7371190Z   "diskRequiredBytes": 14495514624
+2026-12-14T00:05:26.7371360Z }
+2026-12-14T00:05:26.7371420Z 
+2026-12-14T00:05:26.7371680Z ##[endgroup]
+2026-12-14T00:05:26.7372060Z ##[group]composer8/BUILD-ADMISSION.json
+2026-12-14T00:05:26.7372260Z {
+2026-12-14T00:05:26.7372400Z   "at": "2026-12-14T00:05:20.069387+00:00",
+2026-12-14T00:05:26.7372710Z   "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+2026-12-14T00:05:26.7373050Z   "hostKind": "standard unique GitHub-hosted VM",
+2026-12-14T00:05:26.7373290Z   "sharedMacScope": false,
+2026-12-14T00:05:26.7373470Z   "observation": "admission",
+2026-12-14T00:05:26.7373700Z   "raw": {
+2026-12-14T00:05:26.7374190Z     "sysctl": "kern.memorystatus_vm_pressure_level: 1\nhw.memsize: 7516192768\nvm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n",
+2026-12-14T00:05:26.7377380Z     "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4201.\nPages active:                                 185025.\nPages inactive:                               182433.\nPages speculative:                              2443.\nPages throttled:                                   0.\nPages wired down:                              60642.\nPages purgeable:                                 687.\n\"Translation faults\":                        2229703.\nPages copy-on-write:                          178754.\nPages zero filled:                            659743.\nPages reactivated:                             90826.\nPages purged:                                   4021.\nFile-backed pages:                            218680.\nAnonymous pages:                              151221.\nPages stored in compressor:                    71600.\nPages occupied by compressor:                  23318.\nDecompressions:                                14468.\nCompressions:                                  95990.\nPageins:                                      285677.\nPageouts:                                         77.\nSwapins:                                           0.\nSwapouts:                                          0.\n"
+2026-12-14T00:05:26.7380060Z   },
+2026-12-14T00:05:26.7380220Z   "measurementComplete": true,
+2026-12-14T00:05:26.7380440Z   "workRAMBytes": 2147483648,
+2026-12-14T00:05:26.7380650Z   "additionalRAMReserveBytes": 536870912,
+2026-12-14T00:05:26.7380860Z   "swiftJobs": 1,
+2026-12-14T00:05:26.7381020Z   "hardRSSCapEnforced": false,
+2026-12-14T00:05:26.7381230Z   "processPeakMeasured": false,
+2026-12-14T00:05:26.7381430Z   "pageSizeBytes": 16384,
+2026-12-14T00:05:26.7381610Z   "vmStatCounters": {
+2026-12-14T00:05:26.7381780Z     "Pages free": 4201,
+2026-12-14T00:05:26.7381930Z     "Pages active": 185025,
+2026-12-14T00:05:26.7382320Z     "Pages inactive": 182433,
+2026-12-14T00:05:26.7382540Z     "Pages speculative": 2443,
+2026-12-14T00:05:26.7382740Z     "Pages throttled": 0,
+2026-12-14T00:05:26.7382940Z     "Pages wired down": 60642,
+2026-12-14T00:05:26.7383190Z     "Pages purgeable": 687,
+2026-12-14T00:05:26.7383410Z     "\"Translation faults\"": 2229703,
+2026-12-14T00:05:26.7383610Z     "Pages copy-on-write": 178754,
+2026-12-14T00:05:26.7384040Z     "Pages zero filled": 659743,
+2026-12-14T00:05:26.7384520Z     "Pages reactivated": 90826,
+2026-12-14T00:05:26.7384700Z     "Pages purged": 4021,
+2026-12-14T00:05:26.7384890Z     "File-backed pages": 218680,
+2026-12-14T00:05:26.7385070Z     "Anonymous pages": 151221,
+2026-12-14T00:05:26.7385270Z     "Pages stored in compressor": 71600,
+2026-12-14T00:05:26.7385490Z     "Pages occupied by compressor": 23318,
+2026-12-14T00:05:26.7385690Z     "Decompressions": 14468,
+2026-12-14T00:05:26.7385880Z     "Compressions": 95990,
+2026-12-14T00:05:26.7386050Z     "Pageins": 285677,
+2026-12-14T00:05:26.7386230Z     "Pageouts": 77,
+2026-12-14T00:05:26.7386370Z     "Swapins": 0,
+2026-12-14T00:05:26.7386530Z     "Swapouts": 0
+2026-12-14T00:05:26.7386660Z   },
+2026-12-14T00:05:26.7386810Z   "availabilityQueues": [
+2026-12-14T00:05:26.7387080Z     "Pages free",
+2026-12-14T00:05:26.7387250Z     "Pages inactive",
+2026-12-14T00:05:26.7387420Z     "Pages speculative"
+2026-12-14T00:05:26.7387570Z   ],
+2026-12-14T00:05:26.7387710Z   "availableRAMBytes": 3097837568,
+2026-12-14T00:05:26.7387910Z   "physicalMemoryBytes": 7516192768,
+2026-12-14T00:05:26.7388130Z   "RAMRequiredBytes": 2684354560,
+2026-12-14T00:05:26.7388320Z   "pressure": 1,
+2026-12-14T00:05:26.7388560Z   "swapUsage": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+2026-12-14T00:05:26.7388850Z   "freeBytes": 48611557376,
+2026-12-14T00:05:26.7389050Z   "diskRequiredBytes": 14495514624
+2026-12-14T00:05:26.7389240Z }
+2026-12-14T00:05:26.7389320Z 
+2026-12-14T00:05:26.7389520Z ##[endgroup]
+2026-12-14T00:05:26.7389770Z ##[group]composer8/BUILD-ALLOCATION.json
+2026-12-14T00:05:26.7389970Z {
+2026-12-14T00:05:26.7390110Z   "coordinatedAtEpoch": 1797206720.068647,
+2026-12-14T00:05:26.7390320Z   "ownIncrementalBytes": 4294967296,
+2026-12-14T00:05:26.7390530Z   "ownTransientBytes": 1073741824,
+2026-12-14T00:05:26.7390750Z   "freshDependencyFetchBytes": 4294967296,
+2026-12-14T00:05:26.7390980Z   "operatingSystemMarginBytes": 4294967296,
+2026-12-14T00:05:26.7391230Z   "ordinaryMarginBytes": 536870912,
+2026-12-14T00:05:26.7391440Z   "peerRemainingBytes": 0,
+2026-12-14T00:05:26.7391630Z   "workRAMBytes": 2147483648,
+2026-12-14T00:05:26.7391810Z   "osRAMMarginBytes": 536870912,
+2026-12-14T00:05:26.7392090Z   "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+2026-12-14T00:05:26.7392440Z   "swiftJobs": 1,
+2026-12-14T00:05:26.7392950Z   "RAMPolicyBasis": "Disposable unique GitHub VM: unchanged 2 GiB work allowance plus 512 MiB additional reserve; no lower measured footprint or hard cap claim",
+2026-12-14T00:05:26.7393490Z   "cacheState": "fresh, empty, no warm claim",
+2026-12-14T00:05:26.7394450Z   "dependencyBudgetBasis": "Original 23-pin nested graph and the AppKit application host: 4 GiB dependency fetch, 4 GiB build growth and 1 GiB transient allowance; 61,451,098 B pinned source including the original AppKit host binding. Provisioning budgets, not measured footprints; no four-pin/warm-cache credit",
+2026-12-14T00:05:26.7395880Z   "RAMScopeLimit": "The established disposable-VM 2 GiB work plus 512 MiB reserve is an admission policy, not a proven peak for this wider graph. OOM, non-normal pressure or growth-budget failure remains a failed attempt",
+2026-12-14T00:05:26.7396560Z   "standardUniqueVM": true,
+2026-12-14T00:05:26.7396730Z   "phase": "build"
+2026-12-14T00:05:26.7396860Z }
+2026-12-14T00:05:26.7396920Z 
+2026-12-14T00:05:26.7397080Z ##[endgroup]
+2026-12-14T00:05:26.7397350Z ##[group]composer8/CI-CONTEXT.json
+2026-12-14T00:05:26.7397520Z {
+2026-12-14T00:05:26.7397630Z   "schema": 1,
+2026-12-14T00:05:26.7398040Z   "sourceSHA": "3e87dfad136ee74914293e0b8d6a0b3667e67fda",
+2026-12-14T00:05:26.7398340Z   "ciCommit": "a06897b4e85c18e017dbd97ebfc5a294c6ff7963",
+2026-12-14T00:05:26.7398640Z   "producerSHA": "621ab8ce82f122063c0c879219cfa1b1d93fd229",
+2026-12-14T00:05:26.7399030Z   "producerSource": "/Users/runner/work/notebook-hebrew/notebook-hebrew/original-hanlin",
+2026-12-14T00:05:26.7399430Z   "ciParentSHA": "3e87dfad136ee74914293e0b8d6a0b3667e67fda",
+2026-12-14T00:05:26.7399740Z   "sourceParentSHA": "7f8476d01685a2b03dd1ef4a2024cb57ce8eb1af",
+2026-12-14T00:05:26.7400390Z   "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+2026-12-14T00:05:26.7400770Z   "source": "/Users/runner/work/notebook-hebrew/notebook-hebrew",
+2026-12-14T00:05:26.7401050Z   "runnerTemp": "/Users/runner/work/_temp",
+2026-12-14T00:05:26.7401420Z   "evidenceDirectory": "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1",
+2026-12-14T00:05:26.7401900Z   "host": "sjc22-bm205-ca8c48bb-ff82-47df-97da-179f0f6fc12a-426D406AD491.local",
+2026-12-14T00:05:26.7402200Z   "uid": 501,
+2026-12-14T00:05:26.7402330Z   "gid": 20,
+2026-12-14T00:05:26.7402460Z   "coordinatorPID": 1699,
+2026-12-14T00:05:26.7402630Z   "coordinatorPGID": 1699,
+2026-12-14T00:05:26.7402800Z   "coordinatorIdentity": {
+2026-12-14T00:05:26.7402960Z     "pid": 1699,
+2026-12-14T00:05:26.7403120Z     "ppid": 1698,
+2026-12-14T00:05:26.7403290Z     "pgid": 1699,
+2026-12-14T00:05:26.7403450Z     "uid": 501,
+2026-12-14T00:05:26.7403590Z     "lstart": "Mon Dec 14 00:05:13 2026",
+2026-12-14T00:05:26.7404220Z     "command": "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python -B Tools/Validation/composer8/coordinator.py run"
+2026-12-14T00:05:26.7404830Z   },
+2026-12-14T00:05:26.7404970Z   "runKey": "s3e87dfad136e-49181584052-1",
+2026-12-14T00:05:26.7405180Z   "githubRunID": "49181584052",
+2026-12-14T00:05:26.7405360Z   "githubRunAttempt": "1",
+2026-12-14T00:05:26.7405700Z   "githubRef": "refs/heads/test/notebook-miniapps-composer8-apphost01-yoav-20261213-3ebed39c",
+2026-12-14T00:05:26.7406120Z   "githubRepository": "davidpovarsky/notebook-hebrew",
+2026-12-14T00:05:26.7406370Z   "runnerName": "GitHub Actions 1000034087",
+2026-12-14T00:05:26.7406590Z   "runnerEnvironment": "github-hosted",
+2026-12-14T00:05:26.7406870Z   "developerDir": "/Applications/Xcode_27.0.app/Contents/Developer",
+2026-12-14T00:05:26.7407400Z   "python": "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+2026-12-14T00:05:26.7407820Z   "controlFiles": {
+2026-12-14T00:05:26.7408190Z     "Tools/Validation/composer8/manifest.json": "aefe8f9a7e546ed960da8707d147339b43e7b9c2e3ee5e895b4d33d5e57bea93",
+2026-12-14T00:05:26.7408810Z     "Tools/Validation/composer8/ci_support.py": "5004bd56f777d2f8dc14972f30e901417066ce5249fb0747700260b0cbc41282",
+2026-12-14T00:05:26.7409430Z     "Tools/Validation/composer8/submit_gui_job.py": "396893713613fb61f6c2dd8e30c06824af8167b502aef6ca1a0be75727113ab1",
+2026-12-14T00:05:26.7410060Z     "Tools/Validation/composer8/build_only.py": "e7246f00351c58b50525805ec5b60cbfeda90d3e65dce0f69f7a99f09d6174c9",
+2026-12-14T00:05:26.7410670Z     "Tools/Validation/composer8/test_only.py": "b172b100c307ffcd56648f610bd989c549ad51665092ce47f0d33116439b0248",
+2026-12-14T00:05:26.7411290Z     "Tools/Validation/composer8/coordinator.py": "ab6c2f97bd8d8dc6cffdd70df8c90f086088d369b346c543198b94f08b16472d",
+2026-12-14T00:05:26.7411940Z     "Tools/Validation/composer8/product_retention.py": "44ce2fe7a0d060567953365d203e74b1225e5cea2dce6e006df34923b325e480",
+2026-12-14T00:05:26.7412600Z     "Tools/Validation/composer8/xcode_support.py": "af42c60b970d78cd7668a778ffd8847531ae0d697f318efc33abcf6c6eb61af1",
+2026-12-14T00:05:26.7413230Z     "Tools/Validation/composer8/app_process.py": "5e6f3d61914927c52666a81fcd2ac50fb57b490286df4aff3ee8a3a15b1bd9ca",
+2026-12-14T00:05:26.7414110Z     "Tools/Validation/composer8/original-Package.resolved": "af310a76bacc76462ec56ce03593c27b9deab00aab35553740f352df337a2bdd",
+2026-12-14T00:05:26.7414810Z     ".github/workflows/notebook-composer8.yml": "a654a8a3e687a2b967144ecad3fb61a67bec7d8bcf81c2e208a81806d9774348"
+2026-12-14T00:05:26.7415200Z   },
+2026-12-14T00:05:26.7415360Z   "createdAt": "2026-12-14T00:05:18.640837+00:00",
+2026-12-14T00:05:26.7415590Z   "canonicalMacCacheOrLeaseUsed": false
+2026-12-14T00:05:26.7415780Z }
+2026-12-14T00:05:26.7415850Z 
+2026-12-14T00:05:26.7416020Z ##[endgroup]
+2026-12-14T00:05:26.7416270Z ##[group]composer8/CLOSED-SCOPES.json
+2026-12-14T00:05:26.7416630Z [
+2026-12-14T00:05:26.7416880Z   {
+2026-12-14T00:05:26.7417150Z     "sourceSHA": "3e87dfad136ee74914293e0b8d6a0b3667e67fda",
+2026-12-14T00:05:26.7417560Z     "ciCommit": "a06897b4e85c18e017dbd97ebfc5a294c6ff7963",
+2026-12-14T00:05:26.7417900Z     "scopeIDs": [
+2026-12-14T00:05:26.7418260Z       "submit-build:1770:2026-12-14T00:05:20.106475+00:00"
+2026-12-14T00:05:26.7418540Z     ],
+2026-12-14T00:05:26.7418780Z     "samples": [
+2026-12-14T00:05:26.7419100Z       {
+2026-12-14T00:05:26.7419340Z         "sample": 1,
+2026-12-14T00:05:26.7419670Z         "at": "2026-12-14T00:05:20.474635+00:00",
+2026-12-14T00:05:26.7419940Z         "matched": []
+2026-12-14T00:05:26.7420250Z       },
+2026-12-14T00:05:26.7420420Z       {
+2026-12-14T00:05:26.7420680Z         "sample": 2,
+2026-12-14T00:05:26.7427140Z         "at": "2026-12-14T00:05:21.578550+00:00",
+2026-12-14T00:05:26.7427350Z         "matched": []
+2026-12-14T00:05:26.7427490Z       }
+2026-12-14T00:05:26.7427600Z     ],
+2026-12-14T00:05:26.7427750Z     "at": "2026-12-14T00:05:21.579695+00:00"
+2026-12-14T00:05:26.7427930Z   },
+2026-12-14T00:05:26.7428040Z   {
+2026-12-14T00:05:26.7428220Z     "sourceSHA": "3e87dfad136ee74914293e0b8d6a0b3667e67fda",
+2026-12-14T00:05:26.7428510Z     "ciCommit": "a06897b4e85c18e017dbd97ebfc5a294c6ff7963",
+2026-12-14T00:05:26.7428740Z     "scopeIDs": [
+2026-12-14T00:05:26.7428900Z       "coordinator:1699:Mon Dec 14 00:05:13 2026"
+2026-12-14T00:05:26.7429100Z     ],
+2026-12-14T00:05:26.7429210Z     "samples": [
+2026-12-14T00:05:26.7429340Z       {
+2026-12-14T00:05:26.7429460Z         "sample": 1,
+2026-12-14T00:05:26.7429620Z         "at": "2026-12-14T00:05:24.073297+00:00",
+2026-12-14T00:05:26.7429820Z         "matched": []
+2026-12-14T00:05:26.7429960Z       },
+2026-12-14T00:05:26.7430070Z       {
+2026-12-14T00:05:26.7430190Z         "sample": 2,
+2026-12-14T00:05:26.7430340Z         "at": "2026-12-14T00:05:25.184913+00:00",
+2026-12-14T00:05:26.7430530Z         "matched": []
+2026-12-14T00:05:26.7430670Z       }
+2026-12-14T00:05:26.7430780Z     ],
+2026-12-14T00:05:26.7430910Z     "at": "2026-12-14T00:05:25.185475+00:00"
+2026-12-14T00:05:26.7431090Z   }
+2026-12-14T00:05:26.7431200Z ]
+2026-12-14T00:05:26.7431270Z 
+2026-12-14T00:05:26.7431440Z ##[endgroup]
+2026-12-14T00:05:26.7431700Z ##[group]composer8/COORDINATOR-RESULT.json
+2026-12-14T00:05:26.7431900Z {
+2026-12-14T00:05:26.7432010Z   "schema": 1,
+2026-12-14T00:05:26.7432140Z   "status": "FAILED",
+2026-12-14T00:05:26.7432290Z   "nativeStatus": "NOT_RUN",
+2026-12-14T00:05:26.7432480Z   "phase": "submit-build",
+2026-12-14T00:05:26.7432660Z   "startedAt": "2026-12-14T00:05:14.053706+00:00",
+2026-12-14T00:05:26.7432920Z   "sourceSHA": "3e87dfad136ee74914293e0b8d6a0b3667e67fda",
+2026-12-14T00:05:26.7433150Z   "commands": [
+2026-12-14T00:05:26.7433280Z     {
+2026-12-14T00:05:26.7433400Z       "command": [
+2026-12-14T00:05:26.7433730Z         "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+2026-12-14T00:05:26.7434090Z         "-B",
+2026-12-14T00:05:26.7434410Z         "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/composer8/submit_gui_job.py",
+2026-12-14T00:05:26.7434910Z         "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1",
+2026-12-14T00:05:26.7435200Z         "build"
+2026-12-14T00:05:26.7435330Z       ],
+2026-12-14T00:05:26.7435460Z       "log": "submit-build.log",
+2026-12-14T00:05:26.7435640Z       "exitCode": 0,
+2026-12-14T00:05:26.7435790Z       "seconds": 0.19727199999999812,
+2026-12-14T00:05:26.7436410Z       "sha256": "decba0d440f119fd9ebd1554a2c7aac2be1cd84705f9a4d0c2098e3c87a5a8db",
+2026-12-14T00:05:26.7436720Z       "pid": 1770,
+2026-12-14T00:05:26.7436870Z       "processGroup": 1770,
+2026-12-14T00:05:26.7437030Z       "error": null
+2026-12-14T00:05:26.7437160Z     }
+2026-12-14T00:05:26.7437270Z   ],
+2026-12-14T00:05:26.7437550Z   "error": "AssertionError('com.notebook.qa.action5.s3e87dfad136e-49181584052-1-build\\n')",
+2026-12-14T00:05:26.7439610Z   "traceback": "Traceback (most recent call last):\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/composer8/coordinator.py\", line 294, in run\n    launch_phase(root, \"build\", 1260, result)  # One natural resolve240, original build900, return reserve120.\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/composer8/coordinator.py\", line 257, in launch_phase\n    assert rc == 0 and submitted.strip() == item[\"label\"], submitted\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: com.notebook.qa.action5.s3e87dfad136e-49181584052-1-build\n\n",
+2026-12-14T00:05:26.7441340Z   "cleanupSignals": [],
+2026-12-14T00:05:26.7441500Z   "guiClosure": [
+2026-12-14T00:05:26.7441630Z     {
+2026-12-14T00:05:26.7441750Z       "phase": "build",
+2026-12-14T00:05:26.7442010Z       "label": "com.notebook.qa.composer8.s3e87dfad136e-49181584052-1-build",
+2026-12-14T00:05:26.7442310Z       "absent": true,
+2026-12-14T00:05:26.7442480Z       "at": "2026-12-14T00:05:20.410051+00:00"
+2026-12-14T00:05:26.7442670Z     }
+2026-12-14T00:05:26.7442780Z   ],
+2026-12-14T00:05:26.7442910Z   "ownedPhaseAbsenceSamples": [
+2026-12-14T00:05:26.7443080Z     {
+2026-12-14T00:05:26.7443190Z       "sample": 1,
+2026-12-14T00:05:26.7443350Z       "at": "2026-12-14T00:05:20.474635+00:00",
+2026-12-14T00:05:26.7443540Z       "matched": []
+2026-12-14T00:05:26.7443670Z     },
+2026-12-14T00:05:26.7443780Z     {
+2026-12-14T00:05:26.7443900Z       "sample": 2,
+2026-12-14T00:05:26.7444050Z       "at": "2026-12-14T00:05:21.578550+00:00",
+2026-12-14T00:05:26.7444240Z       "matched": []
+2026-12-14T00:05:26.7444410Z     }
+2026-12-14T00:05:26.7444550Z   ],
+2026-12-14T00:05:26.7444700Z   "appClosure": {
+2026-12-14T00:05:26.7444830Z     "schema": 1,
+2026-12-14T00:05:26.7444970Z     "observerPID": 1699,
+2026-12-14T00:05:26.7445130Z     "at": "2026-12-14T00:05:22.837888+00:00",
+2026-12-14T00:05:26.7445870Z     "hostExecutable": "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1/derived/Build/Products/Debug/NotebookMiniAppsActionNativeHost.app/Contents/MacOS/NotebookMiniAppsActionNativeHost",
+2026-12-14T00:05:26.7446590Z     "knownIdentities": [],
+2026-12-14T00:05:26.7446750Z     "signals": [],
+2026-12-14T00:05:26.7446890Z     "samples": [
+2026-12-14T00:05:26.7447020Z       {
+2026-12-14T00:05:26.7447150Z         "at": "2026-12-14T00:05:21.748787+00:00",
+2026-12-14T00:05:26.7447350Z         "sample": 1,
+2026-12-14T00:05:26.7447490Z         "matched": []
+2026-12-14T00:05:26.7447630Z       },
+2026-12-14T00:05:26.7447740Z       {
+2026-12-14T00:05:26.7447880Z         "at": "2026-12-14T00:05:22.837843+00:00",
+2026-12-14T00:05:26.7448070Z         "sample": 2,
+2026-12-14T00:05:26.7448220Z         "matched": []
+2026-12-14T00:05:26.7448360Z       }
+2026-12-14T00:05:26.7448470Z     ],
+2026-12-14T00:05:26.7448590Z     "status": "CLOSED",
+2026-12-14T00:05:26.7448740Z     "witnessFiles": [
+2026-12-14T00:05:26.7448970Z       "APP-HOST-CLOSURE-WITNESSES-1699-1797206721582995000-1.json"
+2026-12-14T00:05:26.7449230Z     ],
+2026-12-14T00:05:26.7449420Z     "receipt": "APP-HOST-CLOSURE-1699-1797206721582995000.json"
+2026-12-14T00:05:26.7449660Z   },
+2026-12-14T00:05:26.7449780Z   "productsRetention": {
+2026-12-14T00:05:26.7449960Z     "status": "NO_PRODUCTS_CREATED",
+2026-12-14T00:05:26.7450200Z     "sourceSHA": "3e87dfad136ee74914293e0b8d6a0b3667e67fda"
+2026-12-14T00:05:26.7450420Z   },
+2026-12-14T00:05:26.7450560Z   "endedAt": "2026-12-14T00:05:23.449154+00:00",
+2026-12-14T00:05:26.7450960Z   "coordinatorExitMustBeObservedByFollowingStep": true
+2026-12-14T00:05:26.7451210Z }
+2026-12-14T00:05:26.7451270Z 
+2026-12-14T00:05:26.7451430Z ##[endgroup]
+2026-12-14T00:05:26.7451690Z ##[group]composer8/EXECUTION-ALLOCATION.json
+2026-12-14T00:05:26.7451910Z {
+2026-12-14T00:05:26.7452050Z   "coordinatedAtEpoch": 1797206720.068647,
+2026-12-14T00:05:26.7452260Z   "ownIncrementalBytes": 4294967296,
+2026-12-14T00:05:26.7452460Z   "ownTransientBytes": 1073741824,
+2026-12-14T00:05:26.7452810Z   "freshDependencyFetchBytes": 4294967296,
+2026-12-14T00:05:26.7453040Z   "operatingSystemMarginBytes": 4294967296,
+2026-12-14T00:05:26.7453280Z   "ordinaryMarginBytes": 536870912,
+2026-12-14T00:05:26.7453520Z   "peerRemainingBytes": 0,
+2026-12-14T00:05:26.7453720Z   "workRAMBytes": 2147483648,
+2026-12-14T00:05:26.7453900Z   "osRAMMarginBytes": 536870912,
+2026-12-14T00:05:26.7454190Z   "resourceProfile": "isolated-github-vm-serial-2gib-work-512mib-reserve",
+2026-12-14T00:05:26.7454490Z   "swiftJobs": 1,
+2026-12-14T00:05:26.7454970Z   "RAMPolicyBasis": "Disposable unique GitHub VM: unchanged 2 GiB work allowance plus 512 MiB additional reserve; no lower measured footprint or hard cap claim",
+2026-12-14T00:05:26.7455510Z   "cacheState": "fresh, empty, no warm claim",
+2026-12-14T00:05:26.7456560Z   "dependencyBudgetBasis": "Original 23-pin nested graph and the AppKit application host: 4 GiB dependency fetch, 4 GiB build growth and 1 GiB transient allowance; 61,451,098 B pinned source including the original AppKit host binding. Provisioning budgets, not measured footprints; no four-pin/warm-cache credit",
+2026-12-14T00:05:26.7458070Z   "RAMScopeLimit": "The established disposable-VM 2 GiB work plus 512 MiB reserve is an admission policy, not a proven peak for this wider graph. OOM, non-normal pressure or growth-budget failure remains a failed attempt",
+2026-12-14T00:05:26.7458760Z   "standardUniqueVM": true,
+2026-12-14T00:05:26.7458920Z   "phase": "build"
+2026-12-14T00:05:26.7459050Z }
+2026-12-14T00:05:26.7459120Z 
+2026-12-14T00:05:26.7459270Z ##[endgroup]
+2026-12-14T00:05:26.7459510Z ##[group]composer8/GUI-JOBS.json
+2026-12-14T00:05:26.7459680Z [
+2026-12-14T00:05:26.7459790Z   {
+2026-12-14T00:05:26.7459910Z     "phase": "build",
+2026-12-14T00:05:26.7460160Z     "label": "com.notebook.qa.composer8.s3e87dfad136e-49181584052-1-build",
+2026-12-14T00:05:26.7460470Z     "absenceVerified": true,
+2026-12-14T00:05:26.7460640Z     "submitted": false
+2026-12-14T00:05:26.7460780Z   }
+2026-12-14T00:05:26.7460890Z ]
+2026-12-14T00:05:26.7460950Z 
+2026-12-14T00:05:26.7461100Z ##[endgroup]
+2026-12-14T00:05:26.7461350Z ##[group]composer8/OWNED-CHILDREN.jsonl
+2026-12-14T00:05:26.7464230Z {"kind":"started","pid":1770,"pgid":1770,"privateSession":true,"phase":"submit-build","command":["/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15","-B","/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/composer8/submit_gui_job.py","/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1","build"],"startedAt":"2026-12-14T00:05:20.106475+00:00","scopeID":"submit-build:1770:2026-12-14T00:05:20.106475+00:00","parentPID":1699,"leaderIdentity":{"pid":1770,"ppid":1699,"pgid":1770,"uid":501,"lstart":"Mon Dec 14 00:05:20 2026","command":"/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python -B /Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/composer8/submit_gui_job.py /Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1 build"},"identityQualified":true}
+2026-12-14T00:05:26.7469860Z {"kind":"exited","pid":1770,"pgid":1770,"privateSession":true,"phase":"submit-build","command":["/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15","-B","/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/composer8/submit_gui_job.py","/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1","build"],"startedAt":"2026-12-14T00:05:20.106475+00:00","scopeID":"submit-build:1770:2026-12-14T00:05:20.106475+00:00","parentPID":1699,"leaderIdentity":{"pid":1770,"ppid":1699,"pgid":1770,"uid":501,"lstart":"Mon Dec 14 00:05:20 2026","command":"/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python -B /Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/composer8/submit_gui_job.py /Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1 build"},"identityQualified":true,"returnCode":0,"reaped":true,"error":null,"at":"2026-12-14T00:05:20.293045+00:00","remainingGroupIdentities":[],"unqualifiedRemainingGroup":[]}
+2026-12-14T00:05:26.7473080Z 
+2026-12-14T00:05:26.7473240Z ##[endgroup]
+2026-12-14T00:05:26.7473500Z ##[group]composer8/PHYSICAL-CLOSURE.json
+2026-12-14T00:05:26.7473690Z {
+2026-12-14T00:05:26.7473800Z   "schema": 1,
+2026-12-14T00:05:26.7473960Z   "status": "OWNED_SCOPE_PHYSICALLY_CLOSED",
+2026-12-14T00:05:26.7474180Z   "nativeStatus": "NOT_RUN",
+2026-12-14T00:05:26.7474350Z   "observerPID": 1804,
+2026-12-14T00:05:26.7474500Z   "observerPGID": 1069,
+2026-12-14T00:05:26.7474680Z   "startedAt": "2026-12-14T00:05:23.845778+00:00",
+2026-12-14T00:05:26.7474900Z   "cleanupSignals": [],
+2026-12-14T00:05:26.7475050Z   "guiClosure": [
+2026-12-14T00:05:26.7475180Z     {
+2026-12-14T00:05:26.7475300Z       "phase": "build",
+2026-12-14T00:05:26.7475570Z       "label": "com.notebook.qa.composer8.s3e87dfad136e-49181584052-1-build",
+2026-12-14T00:05:26.7475870Z       "absent": true,
+2026-12-14T00:05:26.7476030Z       "at": "2026-12-14T00:05:24.030986+00:00"
+2026-12-14T00:05:26.7476220Z     }
+2026-12-14T00:05:26.7476330Z   ],
+2026-12-14T00:05:26.7476450Z   "samples": [
+2026-12-14T00:05:26.7476580Z     {
+2026-12-14T00:05:26.7476720Z       "sample": 1,
+2026-12-14T00:05:26.7476910Z       "at": "2026-12-14T00:05:24.073297+00:00",
+2026-12-14T00:05:26.7477120Z       "matched": []
+2026-12-14T00:05:26.7477260Z     },
+2026-12-14T00:05:26.7477370Z     {
+2026-12-14T00:05:26.7477490Z       "sample": 2,
+2026-12-14T00:05:26.7477640Z       "at": "2026-12-14T00:05:25.184913+00:00",
+2026-12-14T00:05:26.7477830Z       "matched": []
+2026-12-14T00:05:26.7477960Z     }
+2026-12-14T00:05:26.7478070Z   ],
+2026-12-14T00:05:26.7478230Z   "appClosure": {
+2026-12-14T00:05:26.7478410Z     "schema": 1,
+2026-12-14T00:05:26.7478540Z     "observerPID": 1804,
+2026-12-14T00:05:26.7479930Z     "at": "2026-12-14T00:05:26.294010+00:00",
+2026-12-14T00:05:26.7480730Z     "hostExecutable": "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1/derived/Build/Products/Debug/NotebookMiniAppsActionNativeHost.app/Contents/MacOS/NotebookMiniAppsActionNativeHost",
+2026-12-14T00:05:26.7481540Z     "knownIdentities": [],
+2026-12-14T00:05:26.7481740Z     "signals": [],
+2026-12-14T00:05:26.7481910Z     "samples": [
+2026-12-14T00:05:26.7482060Z       {
+2026-12-14T00:05:26.7482230Z         "at": "2026-12-14T00:05:25.237088+00:00",
+2026-12-14T00:05:26.7482460Z         "sample": 1,
+2026-12-14T00:05:26.7482650Z         "matched": []
+2026-12-14T00:05:26.7482800Z       },
+2026-12-14T00:05:26.7482910Z       {
+2026-12-14T00:05:26.7483050Z         "at": "2026-12-14T00:05:26.293698+00:00",
+2026-12-14T00:05:26.7483270Z         "sample": 2,
+2026-12-14T00:05:26.7483410Z         "matched": []
+2026-12-14T00:05:26.7483570Z       }
+2026-12-14T00:05:26.7483690Z     ],
+2026-12-14T00:05:26.7483810Z     "status": "CLOSED",
+2026-12-14T00:05:26.7483980Z     "witnessFiles": [
+2026-12-14T00:05:26.7484220Z       "APP-HOST-CLOSURE-WITNESSES-1804-1797206725187474000-1.json"
+2026-12-14T00:05:26.7484500Z     ],
+2026-12-14T00:05:26.7484720Z     "receipt": "APP-HOST-CLOSURE-1804-1797206725187474000.json"
+2026-12-14T00:05:26.7485010Z   },
+2026-12-14T00:05:26.7485150Z   "originalLocalLockNotCreated": true,
+2026-12-14T00:05:26.7485380Z   "processesAndGUIPhysicallyClosed": true,
+2026-12-14T00:05:26.7485650Z   "nextPhaseAllocation": 0,
+2026-12-14T00:05:26.7486700Z   "coordinatorResultSHA256": "074181ba3c2a1053afd5b6650220880cd1e6eb0565bff66aba3f55c7d4e2d6c4",
+2026-12-14T00:05:26.7487140Z   "sourceUnchanged": true,
+2026-12-14T00:05:26.7487340Z   "productAndTestSourcesUnchanged": true,
+2026-12-14T00:05:26.7487560Z   "projectLockMetadata": {
+2026-12-14T00:05:26.7487850Z     "seedSHA256": "af310a76bacc76462ec56ce03593c27b9deab00aab35553740f352df337a2bdd",
+2026-12-14T00:05:26.7488330Z     "actualSHA256": "af310a76bacc76462ec56ce03593c27b9deab00aab35553740f352df337a2bdd",
+2026-12-14T00:05:26.7488750Z     "byteIdentical": true,
+2026-12-14T00:05:26.7489260Z     "pinsExact": true,
+2026-12-14T00:05:26.7489470Z     "pinCount": 23,
+2026-12-14T00:05:26.7489760Z     "seedOriginHash": "a34d3cc6cd4b06474b7b184e3164b5662cf19a51eb799e0c2a4501c01cec48b2",
+2026-12-14T00:05:26.7490240Z     "actualOriginHash": "a34d3cc6cd4b06474b7b184e3164b5662cf19a51eb799e0c2a4501c01cec48b2",
+2026-12-14T00:05:26.7490730Z     "originHashChangedOnlyByOriginalResolver": false
+2026-12-14T00:05:26.7490970Z   },
+2026-12-14T00:05:26.7491120Z   "coordinatorAndPrivateGroupsAbsent": true,
+2026-12-14T00:05:26.7491400Z   "closureObserverReturnsWithThisActionsStep": true,
+2026-12-14T00:05:26.7491660Z   "endedAt": "2026-12-14T00:05:26.705073+00:00"
+2026-12-14T00:05:26.7491860Z }
+2026-12-14T00:05:26.7491930Z 
+2026-12-14T00:05:26.7492130Z ##[endgroup]
+2026-12-14T00:05:26.7492390Z ##[group]composer8/PRODUCTS-RETENTION.json
+2026-12-14T00:05:26.7492580Z {
+2026-12-14T00:05:26.7492710Z   "status": "NO_PRODUCTS_CREATED",
+2026-12-14T00:05:26.7492940Z   "sourceSHA": "3e87dfad136ee74914293e0b8d6a0b3667e67fda"
+2026-12-14T00:05:26.7493170Z }
+2026-12-14T00:05:26.7493250Z 
+2026-12-14T00:05:26.7493400Z ##[endgroup]
+2026-12-14T00:05:26.7493690Z ##[group]composer8/SUBMIT-BUILD-PROCESS.json
+2026-12-14T00:05:26.7493890Z {
+2026-12-14T00:05:26.7494000Z   "kind": "started",
+2026-12-14T00:05:26.7494140Z   "pid": 1770,
+2026-12-14T00:05:26.7494270Z   "pgid": 1770,
+2026-12-14T00:05:26.7494410Z   "privateSession": true,
+2026-12-14T00:05:26.7494580Z   "phase": "submit-build",
+2026-12-14T00:05:26.7494740Z   "command": [
+2026-12-14T00:05:26.7495160Z     "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/bin/python3.15",
+2026-12-14T00:05:26.7495680Z     "-B",
+2026-12-14T00:05:26.7496080Z     "/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/composer8/submit_gui_job.py",
+2026-12-14T00:05:26.7496710Z     "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1",
+2026-12-14T00:05:26.7502100Z     "build"
+2026-12-14T00:05:26.7502250Z   ],
+2026-12-14T00:05:26.7502410Z   "startedAt": "2026-12-14T00:05:20.106475+00:00",
+2026-12-14T00:05:26.7502690Z   "scopeID": "submit-build:1770:2026-12-14T00:05:20.106475+00:00",
+2026-12-14T00:05:26.7502950Z   "parentPID": 1699,
+2026-12-14T00:05:26.7503100Z   "leaderIdentity": {
+2026-12-14T00:05:26.7503250Z     "pid": 1770,
+2026-12-14T00:05:26.7503380Z     "ppid": 1699,
+2026-12-14T00:05:26.7503520Z     "pgid": 1770,
+2026-12-14T00:05:26.7503650Z     "uid": 501,
+2026-12-14T00:05:26.7503790Z     "lstart": "Mon Dec 14 00:05:20 2026",
+2026-12-14T00:05:26.7504840Z     "command": "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python -B /Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/composer8/submit_gui_job.py /Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1 build"
+2026-12-14T00:05:26.7505860Z   },
+2026-12-14T00:05:26.7506020Z   "identityQualified": true
+2026-12-14T00:05:26.7506220Z }
+2026-12-14T00:05:26.7506310Z 
+2026-12-14T00:05:26.7506470Z ##[endgroup]
+2026-12-14T00:05:26.7506720Z ##[group]composer8/storage-plan.json
+2026-12-14T00:05:26.7506900Z {
+2026-12-14T00:05:26.7507100Z   "workspace": "/Users/runner/work/notebook-hebrew/notebook-hebrew",
+2026-12-14T00:05:26.7507550Z   "derived": "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1/derived",
+2026-12-14T00:05:26.7508130Z   "packages": "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1/packages",
+2026-12-14T00:05:26.7509010Z   "sources": "/Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1/sources",
+2026-12-14T00:05:26.7509380Z   "owner": "s3e87dfad136e-49181584052-1",
+2026-12-14T00:05:26.7509680Z   "identity": "isolated GitHub run paths; not an original managed Mac lease"
+2026-12-14T00:05:26.7509960Z }
+2026-12-14T00:05:26.7510020Z 
+2026-12-14T00:05:26.7510180Z ##[endgroup]
+2026-12-14T00:05:26.7510420Z ##[group]composer8/submit-build.log
+2026-12-14T00:05:26.7510680Z com.notebook.qa.action5.s3e87dfad136e-49181584052-1-build
+2026-12-14T00:05:26.7511010Z 
+2026-12-14T00:05:26.7511160Z ##[endgroup]
+2026-12-14T00:05:26.7511470Z ##[group]composer8/GUI/s3e87dfad136e-49181584052-1-build.stderr
+2026-12-14T00:05:26.7512390Z /opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/runner/work/notebook-hebrew/notebook-hebrew/Tools/Validation/action5/build_only.py': [Errno 2] No such file or directory
+2026-12-14T00:05:26.7513170Z 
+2026-12-14T00:05:26.7513320Z ##[endgroup]
+2026-12-14T00:05:26.7513610Z ##[group]composer8/GUI/s3e87dfad136e-49181584052-1-build.stdout
+2026-12-14T00:05:26.7513810Z 
+2026-12-14T00:05:26.7513960Z ##[endgroup]
+2026-12-14T00:05:26.7625030Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-14T00:05:26.7625370Z with:
+2026-12-14T00:05:26.7625530Z   name: notebook-composer8-49181584052-1
+2026-12-14T00:05:26.7625880Z   path: /Users/runner/work/_temp/notebook-composer8-3e87dfad136e-49181584052-1/delivery/
+2026-12-14T00:05:26.7626250Z   if-no-files-found: warn
+2026-12-14T00:05:26.7626410Z   retention-days: 1
+2026-12-14T00:05:26.7626560Z   compression-level: 0
+2026-12-14T00:05:26.7626710Z   overwrite: false
+2026-12-14T00:05:26.7626860Z   include-hidden-files: false
+2026-12-14T00:05:26.7627030Z env:
+2026-12-14T00:05:26.7627230Z   DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+2026-12-14T00:05:26.7627520Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-14T00:05:26.7627690Z ##[endgroup]
+2026-12-14T00:05:27.0187180Z (node:1832) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T00:05:27.0222160Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T00:05:27.0291360Z With the provided path, there will be 20 files uploaded
+2026-12-14T00:05:27.0295150Z Artifact name is valid!
+2026-12-14T00:05:27.0295910Z Root directory input is valid!
+2026-12-14T00:05:27.4881720Z Beginning upload of artifact content to blob storage
+2026-12-14T00:05:27.5257250Z (node:1832) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-14T00:05:27.8900050Z Uploaded bytes 27304
+2026-12-14T00:05:27.9760530Z Finished uploading artifact content to blob storage!
+2026-12-14T00:05:27.9762480Z SHA256 digest of uploaded artifact zip is 6dcd7cd579859296b7cbd0a1dc87616ad6e5d54fa0f6d57c9c18dc9acb4e8c87
+2026-12-14T00:05:27.9765310Z Finalizing artifact upload
+2026-12-14T00:05:28.3416690Z Artifact notebook-composer8-49181584052-1.zip successfully finalized. Artifact ID 16704299990
+2026-12-14T00:05:28.3418940Z Artifact notebook-composer8-49181584052-1 has been successfully uploaded! Final size is 27304 bytes. Artifact ID is 16704299990
+2026-12-14T00:05:28.3441300Z Artifact download URL: https://github.com/davidpovarsky/notebook-hebrew/actions/runs/49181584052/artifacts/16704299990
+2026-12-14T00:05:28.3767600Z Post job cleanup.
+2026-12-14T00:05:28.5656160Z [command]/opt/homebrew/bin/git version
+2026-12-14T00:05:28.5948260Z git version 2.56.1
+2026-12-14T00:05:28.6083890Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/51e4e265-c335-4a46-960a-cd28dc83efd3/.gitconfig'
+2026-12-14T00:05:28.6086400Z Temporarily overriding HOME='/Users/runner/work/_temp/51e4e265-c335-4a46-960a-cd28dc83efd3' before making global git config changes
+2026-12-14T00:05:28.6092090Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T00:05:28.6095110Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/notebook-hebrew/notebook-hebrew/original-hanlin
+2026-12-14T00:05:28.6160130Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T00:05:28.6287390Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T00:05:28.7915780Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T00:05:28.8021160Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T00:05:28.9710100Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T00:05:28.9792930Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T00:05:29.1122710Z Post job cleanup.
+2026-12-14T00:05:29.2369060Z [command]/opt/homebrew/bin/git version
+2026-12-14T00:05:29.2462050Z git version 2.56.1
+2026-12-14T00:05:29.2490480Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/76ef5604-8b93-4657-9248-6792b42b388b/.gitconfig'
+2026-12-14T00:05:29.2499210Z Temporarily overriding HOME='/Users/runner/work/_temp/76ef5604-8b93-4657-9248-6792b42b388b' before making global git config changes
+2026-12-14T00:05:29.2500070Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T00:05:29.2504030Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/notebook-hebrew/notebook-hebrew
+2026-12-14T00:05:29.2607910Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T00:05:29.2698370Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T00:05:29.4314630Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T00:05:29.4428810Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T00:05:29.5950040Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T00:05:29.6040660Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T00:05:29.7571310Z Cleaning up orphan processes
+2026-12-14T00:05:30.8139770Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,134 @@
+{
+  "at": "2026-12-13T23:56:17.267683+00:00",
+  "run": 49181584052,
+  "job": 151295502853,
+  "head": "a06897b4e85c18e017dbd97ebfc5a294c6ff7963",
+  "observer": {
+    "pid": 1418434,
+    "ppid": 512,
+    "pgid": 1418434,
+    "sid": 1418434,
+    "startTick": 9552268
+  },
+  "bootID": "e9252b19-0d90-458d-b0de-9d35451a137e",
+  "sourceSHA256": "4b8dcab5ce0c402152feb43b1a84297101b851924a1c9516cf2f2d318d8fad9d",
+  "watchLimitSeconds": 3300,
+  "wholeProviderSeconds": 3600,
+  "resourceForecast": {
+    "RAMGiB": 0.125,
+    "NEWGiB": 0.0625,
+    "sharedMacRAMGiB": 0,
+    "sharedMacNEWGiB": 0
+  },
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/gh",
+        "run",
+        "watch",
+        "49181584052",
+        "--repo",
+        "davidpovarsky/notebook-hebrew",
+        "--exit-status",
+        "--interval",
+        "30"
+      ],
+      "phase": "WATCH",
+      "startedAt": "2026-12-13T23:56:17.271496+00:00",
+      "identity": {
+        "pid": 1418435,
+        "ppid": 1418434,
+        "pgid": 1418435,
+        "sid": 1418435,
+        "startTick": 9552289
+      },
+      "timeoutSeconds": 3300,
+      "signals": [],
+      "exit": 1,
+      "reaped": true,
+      "endedAt": "2026-12-14T00:06:02.687744+00:00",
+      "identityAfter": null,
+      "groups": [
+        {
+          "at": "2026-12-14T00:06:02.688147+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-14T00:06:03.198488+00:00",
+          "members": []
+        }
+      ],
+      "logSHA256": "45f5a6ae2ef05a25c51ef5209cf4c35e8a6c998191b7c6cb4526f0bb28a44b1b",
+      "physicallyClosed": true
+    },
+    {
+      "command": [
+        "/usr/bin/gh",
+        "api",
+        "repos/davidpovarsky/notebook-hebrew/actions/runs/49181584052"
+      ],
+      "phase": "FINAL-RUN",
+      "startedAt": "2026-12-14T00:06:03.212622+00:00",
+      "identity": {
+        "pid": 1425089,
+        "ppid": 1418434,
+        "pgid": 1425089,
+        "sid": 1425089,
+        "startTick": 9610883
+      },
+      "timeoutSeconds": 25,
+      "signals": [],
+      "exit": 0,
+      "reaped": true,
+      "endedAt": "2026-12-14T00:06:03.628183+00:00",
+      "identityAfter": null,
+      "groups": [
+        {
+          "at": "2026-12-14T00:06:03.628382+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-14T00:06:04.139872+00:00",
+          "members": []
+        }
+      ],
+      "logSHA256": "9fbfaebb50dc51597e99aecfe910936015e850378a58957a69035bf060bec2a0",
+      "physicallyClosed": true
+    },
+    {
+      "command": [
+        "/usr/bin/gh",
+        "api",
+        "repos/davidpovarsky/notebook-hebrew/actions/runs/49181584052/jobs"
+      ],
+      "phase": "FINAL-JOBS",
+      "startedAt": "2026-12-14T00:06:04.151250+00:00",
+      "identity": {
+        "pid": 1425095,
+        "ppid": 1418434,
+        "pgid": 1425095,
+        "sid": 1425095,
+        "startTick": 9610977
+      },
+      "timeoutSeconds": 25,
+      "signals": [],
+      "exit": 0,
+      "reaped": true,
+      "endedAt": "2026-12-14T00:06:04.667054+00:00",
+      "identityAfter": null,
+      "groups": [
+        {
+          "at": "2026-12-14T00:06:04.667244+00:00",
+          "members": []
+        },
+        {
+          "at": "2026-12-14T00:06:05.176929+00:00",
+          "members": []
+        }
+      ],
+      "logSHA256": "0da61bbc7dab85bca3ae042aaf18c9a1b9d51a19afaed6c268f7a7d824e15fa0",
+      "physicallyClosed": true
+    }
+  ],
+  "autoRetry": false
+}
