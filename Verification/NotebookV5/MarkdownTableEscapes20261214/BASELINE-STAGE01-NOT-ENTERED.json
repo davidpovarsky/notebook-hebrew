@@ -1,0 +1,54 @@
+{
+  "utc": "2026-12-14T22:19:50.954349+00:00",
+  "state": "NOT_STAGED_NOT_ENTERED",
+  "nativeState": "NOT_RUN",
+  "reason": "fresh joined RAM gate refused before any source mutation or native phase namespace",
+  "fit": {
+    "utc": "2026-12-14T22:19:04.346894+00:00",
+    "availableRAMBytes": 15675752448,
+    "freeDiskBytes": 717112397824,
+    "pressure": "1",
+    "gateRAMGiB": 22,
+    "gateDiskGiB": 24,
+    "ownStageRAMGiB": 0.25,
+    "ownStageNEWGiB": 0.125,
+    "nativeNotEntered": true,
+    "appleCensusSummary": [
+      {
+        "pid": 54401,
+        "parentPID": 54395,
+        "pgid": 54401,
+        "rssKiB": 249712,
+        "commandPrefix": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python -c import pathlib,subprocess,json,hashlib,os,sys,time,datetime,shutil,signal,base64,re\\012payload=json.load(sys.stdin)\\012base=pathlib.Path('/Users/m1/builds/cherri-roni-v5-e7c1ae98'); src=base/'live-source'\\012assert payload['outputName'].star"
+      },
+      {
+        "pid": 54437,
+        "parentPID": 54401,
+        "pgid": 54437,
+        "rssKiB": 224544,
+        "commandPrefix": "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild test -project Cherri.xcodeproj -scheme Cherri -destination id=A5B52E04-3B5E-4150-82D5-64B651419B58 -destination-timeout 90 -derivedDataPath /Users/m1/builds/cherri-roni-v5-e7c1ae98/LiveDerivedData -clonedSourcePackagesDirPath /Users/m1/builds/cherri-roni-v5-e7c1ae98/live-source/ios/.build/SourcePackages -disable"
+      },
+      {
+        "pid": 54949,
+        "parentPID": 1,
+        "pgid": 54949,
+        "rssKiB": 470336,
+        "commandPrefix": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/m1/builds/pinkha-noam-v5-ud-postmerge24-56df3cb9/source/Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyApplicationSession.swift /Users/m1/builds/pinkha-noam-v5-ud-postmerge24-56df3cb9/source/Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyDestinationAnchoredT"
+      }
+    ]
+  },
+  "sourceBefore": "2aa866537d5b7bbe4d7f10b705fe1315b6d9e2aa",
+  "sourceFilesBeforeExact": 460,
+  "productsBeforeExact": 220,
+  "dependencyPinsBeforeExact": 4,
+  "futureRAMGiB": 0,
+  "futureNEWGiB": 0,
+  "fullRawPath": "/mnt/development/projects/evidence/notebook-gilad-v5-56df3cb9/markdown-escapes/BASELINE-STAGE-ATTEMPT01.json",
+  "fullRawSHA256": "7e964dba3343bf2bdb1f7abbd5e2803099fc90ad7383d0454b46597da802f294",
+  "nativeProposalNotice": {
+    "ok": true,
+    "id": "msg-6d593ad19aa44d21a02d125ad2b615b3",
+    "created_at": 1797286740,
+    "target": "all"
+  }
+}
