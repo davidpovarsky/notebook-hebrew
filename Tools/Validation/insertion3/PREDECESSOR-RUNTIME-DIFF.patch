@@ -1,0 +1,283 @@
+--- Tools/Validation/component-sets2/build_only.py
++++ Tools/Validation/insertion3/build_only.py
+@@ -8,10 +8,10 @@
+ assert os.environ.get("NOTEBOOK_HANLIN_BRIDGE_PACKAGE")==ci["producerSource"]+"/Packages/HanlinMiniAppsBridge"
+ assert os.environ.get("NOTEBOOK_HANLIN_PRESENTATION_PACKAGE")==ci["producerSource"]+"/Packages/HanlinPresentationSDK"
+ ev=root;source=Path(ci["source"])
+-manifestPath=source/"Tools/Validation/component-sets2/manifest.json"
++manifestPath=source/"Tools/Validation/insertion3/manifest.json"
+ manifest=json.loads(manifestPath.read_text())
+ plan=json.loads((ev/"storage-plan.json").read_text())
+-result={"executedTests":0,"testOutcome":"NOT_RUN","derivedPath":plan["derived"],"schema":1,"sourceSHA":manifest["sourceSHA"],"outcome":"BLOCKED","phase":"preflight","startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceFileCount":len(manifest["files"]),"expectedTests":2}
++result={"executedTests":0,"testOutcome":"NOT_RUN","derivedPath":plan["derived"],"schema":1,"sourceSHA":manifest["sourceSHA"],"outcome":"BLOCKED","phase":"preflight","startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceFileCount":len(manifest["files"]),"expectedTests":3}
+ lock=(ev/".run.lock").open("a")
+ fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+@@ -24,9 +24,9 @@
+ 
+ try:
+  assert os.uname().nodename==ci["host"],"CI host changed"
+- assert digest(manifestPath)=="4895040751603e55151a7f148a07cfc6a423ac8306c248d25ccf7eea0ac2d7fe","Frozen input manifest changed"
+- assert manifest["sourceSHA"]=="9a2a7bf01c66c597f3f6b7e3293199571227973b"
+- assert manifest["expectedTests"]==2 and len(manifest["files"])==2145
++ assert digest(manifestPath)=="a69cbb5b605e41a2923458d37f9c88f12534ff2cfd1b061347d3a8ab25be44f1","Frozen input manifest changed"
++ assert manifest["sourceSHA"]=="2632323489df44562b3876917ad53d0475dc2731"
++ assert manifest["expectedTests"]==3 and len(manifest["files"])==2153
+  assert plan["derived"]==str(ev/"derived") and plan["packages"]==str(ev/"packages")
+  assert plan["owner"]==ci["runKey"]
+  verify_ci(ev)
+--- Tools/Validation/component-sets2/ci_support.py
++++ Tools/Validation/insertion3/ci_support.py
+@@ -2,12 +2,12 @@
+ from pathlib import Path
+ import datetime, hashlib, json, os, re, signal, subprocess, time
+ 
+-SOURCE_SHA = "9a2a7bf01c66c597f3f6b7e3293199571227973b"
+-MANIFEST_SHA = "4895040751603e55151a7f148a07cfc6a423ac8306c248d25ccf7eea0ac2d7fe"
+-BRANCH = "refs/heads/feat/notebook-miniapps-component-sets2-yoav-20261213-3ebed39c"
++SOURCE_SHA = "2632323489df44562b3876917ad53d0475dc2731"
++MANIFEST_SHA = "a69cbb5b605e41a2923458d37f9c88f12534ff2cfd1b061347d3a8ab25be44f1"
++BRANCH = "refs/heads/feat/notebook-miniapps-insertion3-yoav-20261214-3ebed39c"
+ DEVELOPER = "/Applications/Xcode_27.0.app/Contents/Developer"
+ GIB = 1024 ** 3
+-SOURCE_PARENT_SHA = "dce965bcdb26c13cdae14708fbf801f844c4694f"
++SOURCE_PARENT_SHA = "d2425e53ea8b2687d55fd81036e2919456c744dd"
+ CI_RAM_PROFILE = "isolated-github-vm-serial-2gib-work-512mib-reserve"
+ PRODUCER_SHA = "621ab8ce82f122063c0c879219cfa1b1d93fd229"
+ PRODUCER_PARENT_SHA = "5e95475217ff1531d1c7017c6c909a1fb1d1cbdc"
+@@ -67,12 +67,12 @@
+ def verify_ci(root):
+     c = context(root)
+     source = Path(c["source"])
+-    manifest_path = source / "Tools/Validation/component-sets2/manifest.json"
++    manifest_path = source / "Tools/Validation/insertion3/manifest.json"
+     assert sha(manifest_path) == MANIFEST_SHA
+     manifest = json.loads(manifest_path.read_text())
+     assert manifest["sourceSHA"] == SOURCE_SHA
+-    assert manifest["sourceFileCount"] == len(manifest["files"]) == 2145
+-    assert manifest["expectedTests"] == len(set(manifest["testNames"])) == 2
++    assert manifest["sourceFileCount"] == len(manifest["files"]) == 2153
++    assert manifest["expectedTests"] == len(set(manifest["testNames"])) == 3
+     assert checked_output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD"]).strip() == c["ciCommit"]
+     producer = source / "original-hanlin"
+     assert c["producerSource"] == str(producer.resolve(strict=True))
+--- Tools/Validation/component-sets2/coordinator.py
++++ Tools/Validation/insertion3/coordinator.py
+@@ -1,4 +1,4 @@
+-"""Run the original component-sets2 phases once, then independently close their owned scope."""
++"""Run the original insertion3 phases once, then independently close their owned scope."""
+ from pathlib import Path
+ from product_retention import retain_products, deliver_receipts
+ import datetime, fcntl, json, os, platform, re, signal, subprocess, sys, time, traceback
+@@ -21,7 +21,7 @@
+     run_id, attempt = os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"]
+     assert re.fullmatch(r"[0-9]+", run_id) and re.fullmatch(r"[0-9]+", attempt)
+     temp = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+-    return temp / ("notebook-component-sets2-" + SOURCE_SHA[:12] + "-" + run_id + "-" + attempt)
++    return temp / ("notebook-insertion3-" + SOURCE_SHA[:12] + "-" + run_id + "-" + attempt)
+ 
+ def ps_rows():
+     return process_rows()
+@@ -181,14 +181,14 @@
+     for name in ("derived", "packages", "tmp", "GUI"):
+         (root / name).mkdir(mode=0o700)
+     source = Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True)
+-    assert HERE == source / "Tools/Validation/component-sets2"
++    assert HERE == source / "Tools/Validation/insertion3"
+     head = output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD"]).strip()
+     assert head == os.environ["GITHUB_SHA"]
+     assert output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD^"]).strip() == SOURCE_SHA
+     assert output(["/usr/bin/git", "-C", str(source), "rev-parse", "HEAD^^"]).strip() == SOURCE_PARENT_SHA
+     changed = output(["/usr/bin/git", "-C", str(source), "diff", "--name-only", SOURCE_SHA, "HEAD"]).splitlines()
+-    assert changed and all(p == ".github/workflows/notebook-component-sets2.yml" or
+-                           p.startswith("Tools/Validation/component-sets2/") for p in changed)
++    assert changed and all(p == ".github/workflows/notebook-insertion3.yml" or
++                           p.startswith("Tools/Validation/insertion3/") for p in changed)
+     producer = (source / "original-hanlin").resolve(strict=True)
+     assert producer.parent == source and not (source / "original-hanlin").is_symlink()
+     assert output(["/usr/bin/git", "-C", str(producer), "rev-parse", "HEAD"]).strip() == PRODUCER_SHA
+@@ -206,9 +206,9 @@
+          "githubRef": os.environ["GITHUB_REF"], "githubRepository": os.environ["GITHUB_REPOSITORY"],
+          "runnerName": os.environ.get("RUNNER_NAME"), "runnerEnvironment": os.environ["RUNNER_ENVIRONMENT"],
+          "developerDir": DEVELOPER, "python": str(Path(sys.executable).resolve(strict=True)),
+-         "controlFiles": {"Tools/Validation/component-sets2/" + n: sha(HERE / n) for n in CONTROL_NAMES},
++         "controlFiles": {"Tools/Validation/insertion3/" + n: sha(HERE / n) for n in CONTROL_NAMES},
+          "createdAt": now(), "canonicalMacCacheOrLeaseUsed": False}
+-    c["controlFiles"][".github/workflows/notebook-component-sets2.yml"] = sha(source / ".github/workflows/notebook-component-sets2.yml")
++    c["controlFiles"][".github/workflows/notebook-insertion3.yml"] = sha(source / ".github/workflows/notebook-insertion3.yml")
+     save(root, "CI-CONTEXT.json", c)
+     verify_ci(root)
+     plan = {"workspace": str(source), "derived": str(root / "derived"),
+@@ -230,7 +230,7 @@
+            "resourceProfile": CI_RAM_PROFILE, "swiftJobs": 1,
+            "RAMPolicyBasis": "Disposable unique GitHub VM: unchanged 2 GiB work allowance plus 512 MiB additional reserve; no lower measured footprint or hard cap claim",
+            "cacheState": "fresh, empty, no warm claim" if build else "this run's authenticated build",
+-           "dependencyBudgetBasis": "Cold combined 8-local-package graph: 4 GiB dependency fetch, 4 GiB build growth and 1 GiB transient allowance; 61,417,712 B pinned source. Provisioning budgets, not measured footprints; no four-pin/warm-cache credit",
++           "dependencyBudgetBasis": "Cold combined 8-local-package graph: 4 GiB dependency fetch, 4 GiB build growth and 1 GiB transient allowance; 61,540,935 B pinned source. Provisioning budgets, not measured footprints; no four-pin/warm-cache credit",
+            "RAMScopeLimit": "The established disposable-VM 2 GiB work plus 512 MiB reserve is an admission policy, not a proven peak for this wider graph. OOM, non-normal pressure or growth-budget failure remains a failed attempt",
+            "standardUniqueVM": True, "phase": phase}
+     save(root, "EXECUTION-ALLOCATION.json", row)
+@@ -242,7 +242,7 @@
+     allocation(root, phase)
+     path = root / "GUI-JOBS.json"
+     items = json.loads(path.read_text()) if path.exists() else []
+-    item = {"phase": phase, "label": "com.notebook.qa.component-sets2." + c["runKey"] + "-" + phase,
++    item = {"phase": phase, "label": "com.notebook.qa.insertion3." + c["runKey"] + "-" + phase,
+             "absenceVerified": False, "submitted": False}
+     items.append(item); save(root, "GUI-JOBS.json", items)
+     assert not gui_state(root, item)["present"], "Owned GUI label already exists"
+@@ -289,7 +289,7 @@
+         prepare(root); entered = True
+         launch_phase(root, "build", 1260, result)  # One natural resolve240, original build900, return reserve120.
+         native = launch_phase(root, "test", 480, result)
+-        assert native["testCountPassed"] == 2 and not native["missingOrFailed"] and not native["unexpectedCases"]
++        assert native["testCountPassed"] == 3 and not native["missingOrFailed"] and not native["unexpectedCases"]
+         result["nativeStatus"] = "PASSED"
+         result["status"] = "TESTS_PASSED_PHYSICAL_HANDOFF_PENDING"
+     except BaseException as error:
+@@ -328,14 +328,14 @@
+     allowed_suffixes = {".json", ".jsonl", ".log", ".txt", ".stdout", ".stderr"}
+     for p in sorted(root.iterdir()):
+         if p.is_file() and (p.suffix in allowed_suffixes or p.name == "Package.resolved"):
+-            print("::group::component-sets2/" + p.name, flush=True)
++            print("::group::insertion3/" + p.name, flush=True)
+             print(p.read_text(errors="replace"), flush=True)
+             print("::endgroup::", flush=True)
+     gui = root / "GUI"
+     if gui.exists():
+         for p in sorted(gui.iterdir()):
+             if p.suffix in {".stdout", ".stderr"}:
+-                print("::group::component-sets2/GUI/" + p.name, flush=True)
++                print("::group::insertion3/GUI/" + p.name, flush=True)
+                 print(p.read_text(errors="replace"), flush=True)
+                 print("::endgroup::", flush=True)
+ 
+--- Tools/Validation/component-sets2/product_retention.py
++++ Tools/Validation/insertion3/product_retention.py
+@@ -120,7 +120,7 @@
+             if path.is_file() and path.suffix in {".stdout", ".stderr"}:
+                 shutil.copy2(path, destination / "GUI" / path.name)
+     c = context(root)
+-    shutil.copy2(Path(c["source"]) / "Tools/Validation/component-sets2/manifest.json", destination / "SOURCE-MANIFEST.json")
++    shutil.copy2(Path(c["source"]) / "Tools/Validation/insertion3/manifest.json", destination / "SOURCE-MANIFEST.json")
+     index = [{"path": str(p.relative_to(destination)), "bytes": p.stat().st_size,
+               "sha256": file_sha(p)} for p in sorted(destination.rglob("*")) if p.is_file()]
+     save(root / "delivery", "RECEIPTS-INDEX.json", {"sourceSHA": SOURCE_SHA, "files": index})
+--- Tools/Validation/component-sets2/submit_gui_job.py
++++ Tools/Validation/insertion3/submit_gui_job.py
+@@ -13,8 +13,8 @@
+ assert re.fullmatch(r"[a-z0-9-]+", name)
+ q = d / (name + ".plist")
+ assert not q.exists()
+-label = "com.notebook.qa.component-sets2." + name
+-program = [c["python"], "-B", str(Path(c["source"]) / "Tools/Validation/component-sets2" /
++label = "com.notebook.qa.insertion3." + name
++program = [c["python"], "-B", str(Path(c["source"]) / "Tools/Validation/insertion3" /
+                                     (phase + "_only.py")), str(root)]
+ q.write_bytes(plistlib.dumps({
+     "Label": label, "ProgramArguments": program, "RunAtLoad": True,
+--- Tools/Validation/component-sets2/test_only.py
++++ Tools/Validation/insertion3/test_only.py
+@@ -8,10 +8,10 @@
+ assert os.environ.get("NOTEBOOK_HANLIN_BRIDGE_PACKAGE")==ci["producerSource"]+"/Packages/HanlinMiniAppsBridge"
+ assert os.environ.get("NOTEBOOK_HANLIN_PRESENTATION_PACKAGE")==ci["producerSource"]+"/Packages/HanlinPresentationSDK"
+ ev=root;source=Path(ci["source"])
+-manifestPath=source/"Tools/Validation/component-sets2/manifest.json"
++manifestPath=source/"Tools/Validation/insertion3/manifest.json"
+ manifest=json.loads(manifestPath.read_text())
+ plan=json.loads((ev/"storage-plan.json").read_text())
+-result={"schema":1,"sourceSHA":manifest["sourceSHA"],"outcome":"BLOCKED","phase":"preflight","startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceFileCount":len(manifest["files"]),"expectedTests":2}
++result={"schema":1,"sourceSHA":manifest["sourceSHA"],"outcome":"BLOCKED","phase":"preflight","startedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sourceFileCount":len(manifest["files"]),"expectedTests":3}
+ lock=(ev/".run.lock").open("a")
+ fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+@@ -24,9 +24,9 @@
+ 
+ try:
+  assert os.uname().nodename==ci["host"],"CI host changed"
+- assert digest(manifestPath)=="4895040751603e55151a7f148a07cfc6a423ac8306c248d25ccf7eea0ac2d7fe","Frozen input manifest changed"
+- assert manifest["sourceSHA"]=="9a2a7bf01c66c597f3f6b7e3293199571227973b"
+- assert manifest["expectedTests"]==2 and len(manifest["files"])==2145
++ assert digest(manifestPath)=="a69cbb5b605e41a2923458d37f9c88f12534ff2cfd1b061347d3a8ab25be44f1","Frozen input manifest changed"
++ assert manifest["sourceSHA"]=="2632323489df44562b3876917ad53d0475dc2731"
++ assert manifest["expectedTests"]==3 and len(manifest["files"])==2153
+  assert plan["derived"]==str(ev/"derived") and plan["packages"]==str(ev/"packages")
+  assert plan["owner"]==ci["runKey"]
+  verify_ci(ev)
+@@ -77,7 +77,7 @@
+  if rc:raise RuntimeError("Original test discovery failed")
+  discovered=re.findall(r"^(NotebookInlineMiniAppsTests\.(\w+)/(test[^\s]+))$",listed,re.M)
+  selected=sorted({full for full,cls,method in discovered if cls in manifest["testClasses"] or full in manifest["testNames"]})
+- assert len(selected)==2,(len(selected),selected)
++ assert len(selected)==3,(len(selected),selected)
+  assert set(selected)==set(manifest["testNames"]),("Different native test identity",selected)
+  assert set(manifest["testNames"]).issubset(selected)
+  result["selectedTests"]=selected
+--- .github/workflows/notebook-component-sets2.yml
++++ .github/workflows/notebook-insertion3.yml
+@@ -1,22 +1,22 @@
+-name: Notebook original component requirement Sets (2)
++name: Notebook original native initial insertion (3)
+ 
+ on:
+   push:
+     branches:
+-      - feat/notebook-miniapps-component-sets2-yoav-20261213-3ebed39c
++      - feat/notebook-miniapps-insertion3-yoav-20261214-3ebed39c
+     paths:
+-      - Tools/Validation/component-sets2/DISPATCH-V3-20261213.json
++      - Tools/Validation/insertion3/DISPATCH-V3-20261214.json
+ 
+ permissions:
+   contents: read
+ 
+ concurrency:
+-  group: notebook-component-sets2-${{ github.ref }}
++  group: notebook-insertion3-${{ github.ref }}
+   cancel-in-progress: false
+ 
+ jobs:
+-  component-sets2:
+-    if: github.ref == 'refs/heads/feat/notebook-miniapps-component-sets2-yoav-20261213-3ebed39c' && github.event.repository.private == false
++  insertion3:
++    if: github.ref == 'refs/heads/feat/notebook-miniapps-insertion3-yoav-20261214-3ebed39c' && github.event.repository.private == false
+     runs-on: xcode-27
+     timeout-minutes: 35
+     env:
+@@ -34,8 +34,8 @@
+             /Packages/NotebookKit/
+             /Packages/NotesSyncKit/
+             /Packages/NotebookHanlinMiniApps/
+-            /Tools/Validation/component-sets2/
+-            /.github/workflows/notebook-component-sets2.yml
++            /Tools/Validation/insertion3/
++            /.github/workflows/notebook-insertion3.yml
+ 
+       - name: Check out the original published nested Hanlin source
+         id: producer
+@@ -54,20 +54,20 @@
+             /Packages/HanlinTextStudioMiniApp/
+             /Packages/HanlinAgentSDK/
+ 
+-      - name: Resolve, build, discover and execute the two new component requirement Set cases
+-        run: python3 -B Tools/Validation/component-sets2/coordinator.py run
++      - name: Resolve, build, discover and execute the three new original initial insertion cases
++        run: python3 -B Tools/Validation/insertion3/coordinator.py run
+ 
+       - name: Close the owned GUI jobs and process groups; emit original logs and receipts
+         if: always() && steps.checkout.outcome == 'success'
+-        run: python3 -B Tools/Validation/component-sets2/coordinator.py close
++        run: python3 -B Tools/Validation/insertion3/coordinator.py close
+ 
+ 
+       - name: Preserve original Products and complete source-bound receipts
+         if: always() && steps.checkout.outcome == 'success'
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: notebook-component-sets2-${{ github.run_id }}-${{ github.run_attempt }}
+-          path: ${{ runner.temp }}/notebook-component-sets2-9a2a7bf01c66-${{ github.run_id }}-${{ github.run_attempt }}/delivery/
++          name: notebook-insertion3-${{ github.run_id }}-${{ github.run_attempt }}
++          path: ${{ runner.temp }}/notebook-insertion3-2632323489df-${{ github.run_id }}-${{ github.run_attempt }}/delivery/
+           if-no-files-found: warn
+           retention-days: 1
+           compression-level: 0
