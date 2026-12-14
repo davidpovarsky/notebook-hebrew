@@ -1,0 +1,15 @@
+{
+  "readOn": "2026-12-14",
+  "purpose": "Explain why displayed-character counts do not establish a volume filename limit. Actual product regression is proven by retained public API tests.",
+  "sources": [
+    {
+      "url": "https://developer.apple.com/library/archive/technotes/tn/tn1150.html",
+      "claim": "HFS Plus names use up to255 UTF-16 elements and decomposed canonical representation."
+    },
+    {
+      "url": "https://developer.apple.com/forums/thread/726970",
+      "claim": "Apple DTS explains that volume formats use differing name constraints and that splitting combining characters is a separate problem from splitting UTF-8 bytes."
+    }
+  ],
+  "qualification": "The new import cases were executed on Mac1 local storage only. No HFS or external FileProvider acceptance is inferred from documentation."
+}
