@@ -1,0 +1,317 @@
+--- 811f/worker.py
++++ window/worker.py
+@@ -17,6 +17,72 @@
+ MANIFEST = "0d5bed6c8b8da72f39e1b7c8eb7a62a798ef8571b416a497ac63203a85860e1c"
+ EXPECTED = "e6906481956bfaa8098e41be074594c53e83d33cff09ef71fee534954317f7ce"
+ GIB = 1024 ** 3
++
++NATIVE_DEADLINES = {"build": 900, "discovery": 60, "test": 180}
++METADATA_SECONDS = 120
++OWNED_CLEANUP_SECONDS = 20  # Unchanged run_owned TERM10 + KILL10.
++TERMINAL_SECONDS = 30
++INDEPENDENT_RETURN_SECONDS = 90
++WINDOW_RESERVE_SECONDS = 2 * OWNED_CLEANUP_SECONDS + TERMINAL_SECONDS + INDEPENDENT_RETURN_SECONDS
++MIN_WORKER_WINDOW_SECONDS = sum(NATIVE_DEADLINES.values()) + METADATA_SECONDS + WINDOW_RESERVE_SECONDS
++ACTION_STOP_RESERVE_SECONDS = OWNED_CLEANUP_SECONDS + TERMINAL_SECONDS + INDEPENDENT_RETURN_SECONDS
++LAUNCHER_SECONDS = 40 + OWNED_CLEANUP_SECONDS  # Two unchanged20s commands; one failure stops submission.
++
++class WindowExpired(KeyboardInterrupt):
++    pass
++
++class WindowDeadline:
++    """One finite action deadline; expiration never proves physical return."""
++    def __init__(self, value):
++        self.ends_at = value["windowEndsAtEpoch"]
++        self.ends_monotonic = time.monotonic() + self.ends_at - time.time()
++        self.expired = False
++        self.checks = []
++        self.armed = False
++        self.previous_handler = None
++        self.action_stop_reserve = None
++
++    def remaining(self):
++        # A wall-clock correction cannot extend the original monotonic window.
++        return min(self.ends_at - time.time(), self.ends_monotonic - time.monotonic())
++
++    def require(self, seconds, scope):
++        remaining = self.remaining()
++        record = {"at": now(), "scope": scope, "remainingSeconds": remaining,
++                  "requiredSeconds": seconds, "expired": self.expired,
++                  "admitted": not self.expired and remaining >= seconds}
++        self.checks.append(record)
++        assert record["admitted"], ("No child is admitted without its complete original window", record)
++        return record
++
++    def expire(self, signum, frame):
++        # One-shot only. Do not reset the timer or interrupt the original cleanup twice.
++        self.expired = True
++        raise WindowExpired("The owned action window ended; original child cancellation must finish")
++
++    def arm(self, reserve_seconds):
++        assert not self.armed and signal.getitimer(signal.ITIMER_REAL) == (0.0, 0.0)
++        self.require(reserve_seconds, "whole-window-timer")
++        self.action_stop_reserve = reserve_seconds
++        self.previous_handler = signal.getsignal(signal.SIGALRM)
++        signal.signal(signal.SIGALRM, self.expire)
++        self.armed = True
++        signal.setitimer(signal.ITIMER_REAL, max(0.001, self.remaining() - reserve_seconds))
++
++    def disarm(self):
++        if self.armed:
++            signal.setitimer(signal.ITIMER_REAL, 0)
++            signal.signal(signal.SIGALRM, self.previous_handler)
++            self.armed = False
++
++    def record(self):
++        return {"windowEndsAtEpoch": self.ends_at, "endsMonotonic": self.ends_monotonic,
++                "remainingSeconds": self.remaining(), "expired": self.expired,
++                "admissions": self.checks, "nativeDeadlinesUnchanged": NATIVE_DEADLINES,
++                "reserveSeconds": WINDOW_RESERVE_SECONDS,
++                "actionStopReserveSeconds": self.action_stop_reserve,
++                "globalPhysicalClosure": "AWAITING_INDEPENDENT_RETURN"}
++
+ 
+ def sha(path):
+     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+@@ -95,10 +161,11 @@
+     assert sha(HERE / "EXPECTED.json") == EXPECTED
+     return value
+ 
+-def fresh_entry(value):
++def fresh_entry(value, launcher=False):
+     epoch = time.time()
+     assert 0 <= epoch - value["createdAtEpoch"] <= 90, "Fresh actual admission is required"
+-    assert 1140 <= value["windowEndsAtEpoch"] - epoch <= 1500
++    minimum = MIN_WORKER_WINDOW_SECONDS + (LAUNCHER_SECONDS if launcher else 0)
++    assert minimum <= value["windowEndsAtEpoch"] - epoch <= 1500, ("Insufficient complete entry window", minimum)
+     assert value["reviewReceipt"], "Concrete source/control and resource review must be recorded"
+ 
+ def inputs(module, metadata, env):
+@@ -153,6 +220,7 @@
+ def main():
+     value = contract()
+     fresh_entry(value)
++    window = WindowDeadline(value)
+     private_directory(PHASE)
+     for name in ("derived", "packages"):
+         private_directory(ROOT / name)
+@@ -167,14 +235,16 @@
+               "startedAt": now(), "commands": [], "tests": "NOT_RUN", "outcome": "RUNNING",
+               "globalPhysicalClosure": "AWAITING_INDEPENDENT_RETURN", "admissionSHA256": sha(ROOT / "ADMISSION.json")}
+     metadata_used, serial = 0.0, 0
++    native_remaining = sum(NATIVE_DEADLINES.values())
+     env = module.original_environment()
+     plan, pins, lock_path, lock_sha = None, None, None, None
+     def metadata(command, command_env, timeout=20):
+         nonlocal metadata_used, serial
+         serial += 1
+         name = "metadata-%03d" % serial
+-        remaining = 120 - metadata_used
++        remaining = METADATA_SECONDS - metadata_used
+         assert remaining > 0, "Original native deadlines do not borrow metadata time"
++        window.require(native_remaining + remaining + WINDOW_RESERVE_SECONDS, name)
+         began = time.monotonic()
+         try:
+             code, closure = module.run_owned(command, SOURCE_ROOT, command_env, min(timeout, remaining), phase=name)
+@@ -186,6 +256,7 @@
+     module.metadata = metadata
+     lock = None
+     try:
++        window.arm(ACTION_STOP_RESERVE_SECONDS)
+         lock = (ROOT / ".native.lock").open("a+b")
+         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+         assert metadata(["/bin/launchctl", "managername"], env) == "Aqua"
+@@ -220,9 +291,13 @@
+         for name, command, deadline in phases:
+             if name == "test":
+                 result["capacityBeforeTest"] = capacity(value, metadata, env)
++            window.require(native_remaining + max(0, METADATA_SECONDS - metadata_used)
++                           + WINDOW_RESERVE_SECONDS, name)
+             result["phase"] = name
++            result["window"] = window.record()
+             save(PHASE / "RESULT.json", result)
+             code, closure = module.run_owned(command, SOURCE_ROOT, env, deadline, phase=name)
++            native_remaining -= deadline
+             log = (PHASE / (name + ".log")).read_text(errors="replace")
+             result["commands"].append({"phase": name, "command": command, "deadline": deadline,
+                                       "closure": closure, "logSHA256": sha(PHASE / (name + ".log"))})
+@@ -240,47 +315,65 @@
+                 assert result["tests"] == "PASS", "The exact three original AppKit cases did not pass exactly once"
+         result["outcome"] = "PASS"
+     except BaseException as error:
++        native_remaining = 0
+         result["outcome"] = "FAIL"
+         result["error"] = repr(error)
+         (PHASE / "EXCEPTION.txt").write_text(traceback.format_exc())
+     finally:
+-        # Capture actual zero/partial execution even if the original run_owned raised on its deadline.
+-        path = PHASE / "test.log"
+-        if path.exists() and result.get("tests") != "PASS":
+-            observed = qualify(path.read_text(errors="replace"), -1,
+-                               json.loads((HERE / "EXPECTED.json").read_text())["caseIdentifiers"])
+-            result["nativeObservation"] = observed
+-            result["tests"] = "NOT_RUN" if observed["actualStartedCases"] == 0 else "FAIL_OR_UNQUALIFIED"
+         try:
+-            result["sourceAfter"] = inputs(module, metadata, env)
+-            assert plan is not None and pins is not None and lock_path is not None, "Dependency admission did not complete"
+-            result["dependenciesAfter"] = {"bare": module.cache_snapshot(plan, pins, env),
+-                                          "checkouts": module.checkout_snapshot(plan, pins, env, True)}
+-            assert sha(lock_path) == lock_sha
++            # Capture actual zero/partial execution even if the original run_owned raised on its deadline.
++            path = PHASE / "test.log"
++            if path.exists() and result.get("tests") != "PASS":
++                observed = qualify(path.read_text(errors="replace"), -1,
++                                   json.loads((HERE / "EXPECTED.json").read_text())["caseIdentifiers"])
++                result["nativeObservation"] = observed
++                result["tests"] = "NOT_RUN" if observed["actualStartedCases"] == 0 else "FAIL_OR_UNQUALIFIED"
++            try:
++                window.require(max(0, METADATA_SECONDS - metadata_used) + WINDOW_RESERVE_SECONDS, "postflight")
++                result["sourceAfter"] = inputs(module, metadata, env)
++                assert plan is not None and pins is not None and lock_path is not None, "Dependency admission did not complete"
++                result["dependenciesAfter"] = {"bare": module.cache_snapshot(plan, pins, env),
++                                              "checkouts": module.checkout_snapshot(plan, pins, env, True)}
++                assert sha(lock_path) == lock_sha
++            except BaseException as error:
++                result["postflightError"] = repr(error)
++                result["outcome"] = "FAIL"
++            exits = [json.loads(p.read_text()) for p in sorted(PHASE.glob("OWNED-PHASE-EXIT-*.json"))]
++            result["phaseExits"] = exits
++            result["ownedGroupsClosed"] = True
++            for receipt in exits:
++                try:
++                    okay = (receipt.get("childReaped") and receipt.get("ownedGroupClosed")
++                            and not module.group_exists(receipt["pid"]))
++                    if not okay:
++                        result["ownedGroupsClosed"] = False
++                except BaseException as error:
++                    result.setdefault("groupReadErrors", []).append(repr(error))
++                    result["ownedGroupsClosed"] = False
++            if not result["ownedGroupsClosed"]:
++                result["outcome"] = "FAIL"
++            result["metadataSeconds"] = metadata_used
++            result["window"] = window.record()
++            if window.expired or window.remaining() < INDEPENDENT_RETURN_SECONDS:
++                result["outcome"] = "FAIL"
++                result["windowFailure"] = "The original return reserve was not preserved; no resource return is claimed"
++            result["finishedAt"] = now()
++            result["phase"] = "complete"
++            save(PHASE / "RESULT.json", result)
+         except BaseException as error:
+-            result["postflightError"] = repr(error)
++            # A timer during final observation cannot turn incomplete custody into PASS.
+             result["outcome"] = "FAIL"
+-        exits = [json.loads(p.read_text()) for p in sorted(PHASE.glob("OWNED-PHASE-EXIT-*.json"))]
+-        result["phaseExits"] = exits
+-        result["ownedGroupsClosed"] = True
+-        for receipt in exits:
+-            try:
+-                okay = (receipt.get("childReaped") and receipt.get("ownedGroupClosed")
+-                        and not module.group_exists(receipt["pid"]))
+-                if not okay:
+-                    result["ownedGroupsClosed"] = False
+-            except BaseException as error:
+-                result.setdefault("groupReadErrors", []).append(repr(error))
+-                result["ownedGroupsClosed"] = False
+-        if not result["ownedGroupsClosed"]:
+-            result["outcome"] = "FAIL"
+-        result["metadataSeconds"] = metadata_used
+-        result["finishedAt"] = now()
+-        result["phase"] = "complete"
+-        save(PHASE / "RESULT.json", result)
+-        if lock is not None:
+-            fcntl.flock(lock, fcntl.LOCK_UN)
+-            lock.close()
++            result["terminalError"] = repr(error)
++            result["window"] = window.record()
++            result["globalPhysicalClosure"] = "CLOSURE_NOT_PROVEN"
++            result["phase"] = "complete"
++            result["finishedAt"] = now()
++            save(PHASE / "RESULT.json", result)
++        finally:
++            if lock is not None:
++                fcntl.flock(lock, fcntl.LOCK_UN)
++                lock.close()
++            window.disarm()
+     return 0 if result["outcome"] == "PASS" else 1
+ 
+ if __name__ == "__main__":
+--- 811f/make_launcher.py
++++ window/make_launcher.py
+@@ -2,12 +2,14 @@
+ from pathlib import Path
+ import json, os, plistlib, re, signal, sys, time
+ from worker import (ROOT, SOURCE_ROOT, PHASE, CONTROL, SOURCE, LABEL, OWNER,
+-                    contract, fresh_entry, original, private_directory, save, now)
++                    contract, fresh_entry, original, private_directory, save, now,
++                    WindowDeadline, MIN_WORKER_WINDOW_SECONDS, OWNED_CLEANUP_SECONDS)
+ 
+ def main(submit):
+     assert submit, "Explicit --submit is required; preparation alone does not run on Mac"
+     c = contract()
+-    fresh_entry(c)
++    fresh_entry(c, launcher=True)
++    window = WindowDeadline(c)
+     assert not PHASE.exists() and not (ROOT / "launcher01").exists()
+     for name in ["derived", "packages"]:
+         private_directory(ROOT / name)
+@@ -37,29 +39,38 @@
+               "program": program, "plist": str(label_path), "submitted": False,
+               "status": "PREPARED_NOT_SUBMITTED", "native": "NOT_RUN"}
+     save(evidence / "RESULT.json", result)
+-    if submit:
+-        code, closure = module.run_owned(["/bin/launchctl", "print", "gui/501/" + LABEL],
+-                                         ROOT, env, 20, phase="label-before")
+-        output = (evidence / "label-before.log").read_text(errors="replace")
+-        assert code != 0 and "Could not find service" in output and LABEL in output, output
+-        result["absenceBefore"] = {"exitCode": code, "closure": closure}
++    try:
++        window.arm(MIN_WORKER_WINDOW_SECONDS + OWNED_CLEANUP_SECONDS)
++        if submit:
++            window.require(MIN_WORKER_WINDOW_SECONDS + 40 + OWNED_CLEANUP_SECONDS, "label-before")
++            code, closure = module.run_owned(["/bin/launchctl", "print", "gui/501/" + LABEL],
++                                             ROOT, env, 20, phase="label-before")
++            output = (evidence / "label-before.log").read_text(errors="replace")
++            assert code != 0 and "Could not find service" in output and LABEL in output, output
++            result["absenceBefore"] = {"exitCode": code, "closure": closure}
++            save(evidence / "RESULT.json", result)
++            window.require(MIN_WORKER_WINDOW_SECONDS + 20 + OWNED_CLEANUP_SECONDS, "bootstrap")
++            result["bootstrapAttempted"] = True
++            result["status"] = "BOOTSTRAP_ATTEMPTED_WORKER_ENTRY_MUST_BE_JOINED"
++            save(evidence / "RESULT.json", result)
++            try:
++                code, closure = module.run_owned(["/bin/launchctl", "bootstrap", "gui/501", str(label_path)],
++                                                 ROOT, env, 20, phase="bootstrap")
++                result["bootstrap"] = {"exitCode": code, "closure": closure}
++                result["submitted"] = code == 0
++                result["status"] = "SUBMITTED_NATIVE_RESULT_PENDING" if code == 0 else "BOOTSTRAP_FAILED"
++                assert code == 0, "The private launch job did not bootstrap"
++            except BaseException as error:
++                result["bootstrapError"] = repr(error)
++                result["workerEntryRequiredEvenOnLauncherFailure"] = True
++                raise
++            finally:
++                result["window"] = window.record()
++                save(evidence / "RESULT.json", result)
++    finally:
++        result["window"] = window.record()
+         save(evidence / "RESULT.json", result)
+-        result["bootstrapAttempted"] = True
+-        result["status"] = "BOOTSTRAP_ATTEMPTED_WORKER_ENTRY_MUST_BE_JOINED"
+-        save(evidence / "RESULT.json", result)
+-        try:
+-            code, closure = module.run_owned(["/bin/launchctl", "bootstrap", "gui/501", str(label_path)],
+-                                             ROOT, env, 20, phase="bootstrap")
+-            result["bootstrap"] = {"exitCode": code, "closure": closure}
+-            result["submitted"] = code == 0
+-            result["status"] = "SUBMITTED_NATIVE_RESULT_PENDING" if code == 0 else "BOOTSTRAP_FAILED"
+-            assert code == 0, "The private launch job did not bootstrap"
+-        except BaseException as error:
+-            result["bootstrapError"] = repr(error)
+-            result["workerEntryRequiredEvenOnLauncherFailure"] = True
+-            raise
+-        finally:
+-            save(evidence / "RESULT.json", result)
++        window.disarm()
+     print(json.dumps(result))
+     return 0
+ 

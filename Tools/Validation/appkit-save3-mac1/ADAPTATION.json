@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "status": "PREPARED_SOURCE_CONTROL_ONLY",
+  "sourceSHA": "00bbf358cfa5ea62ce10aeeb3e7e46bf3834c8d5",
+  "sourceParentSHA": "b7d5a7fa98dda27c34873b32fb8e011323bdb8d2",
+  "requiredControlParent": "00bbf358cfa5ea62ce10aeeb3e7e46bf3834c8d5",
+  "controlPath": "Tools/Validation/appkit-save3-mac1",
+  "sourceFileCount": 451,
+  "sourceBytes": 9119784,
+  "sourceManifestSHA256": "0d5bed6c8b8da72f39e1b7c8eb7a62a798ef8571b416a497ac63203a85860e1c",
+  "expectedSHA256": "e6906481956bfaa8098e41be074594c53e83d33cff09ef71fee534954317f7ce",
+  "originalNative01Worker": {
+    "gitPath": "Documentation/Validation/RichTableLayout-20261213/Native01/worker.py",
+    "sha256": "6239c30172d81c3b2c583b5e53524b95f62ff1d81d6231f1860827d8aa9f76cc",
+    "executedAsIs": false
+  },
+  "originalLifecycleDriver": {
+    "gitSource": "34fb6217c0360a6852c85a96295bd29de02f1072",
+    "gitPath": "Tools/Validation/editor-uikit-context9/original_uikit.py",
+    "sha256": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "functionsUnchanged": true
+  },
+  "runtimeHashes": {
+    "worker.py": "92b8d5c4760b020efca1be3ee759f73a7ae5da2612dd15334ecc3acab0d48e33",
+    "make_launcher.py": "b9bd7b7e4b2e6be39bf151e3ba245ef0fdc4d047aee9000484b32f3074f6ec0b",
+    "verify_return.py": "b98857fe94dece1bbbf40c4dc3118b3eb73fc98a508419a66258e7777c9eaa45",
+    "original_uikit.py": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "original_swiftpm_worker.py": "6239c30172d81c3b2c583b5e53524b95f62ff1d81d6231f1860827d8aa9f76cc",
+    "check_window.py": "3c0b1d3fc504142d8cea43e7871b261e8ed74dc76ffe61e8dd7a45295c907e76"
+  },
+  "scope": "Original SwiftPM SaveRequest3; full SavePanel UI and late AppKit print remain open",
+  "deadlines": {
+    "build": 900,
+    "discovery": 60,
+    "test": 180,
+    "metadataTotal": 120
+  },
+  "budgets": {
+    "workRAMBytes": 2147483648,
+    "additionalRAMReserveBytes": 1073741824,
+    "forecastNewDiskBytes": 4294967296,
+    "retainedDiskReserveBytes": 4294967296,
+    "swiftJobs": 1,
+    "peerForecastsAddedSeparately": true,
+    "hardRSSCapEnforced": false,
+    "peakRAMMeasured": false
+  },
+  "newGlobalPSCalls": 0,
+  "nativeExecution": "NOT_RUN",
+  "sharedMacAdmission": "NOT_PRESENT",
+  "macAllocation": {
+    "Mac1": 0,
+    "Mac2": 0
+  },
+  "differences": [
+    "private immutable source/namespace and exact3 fixture binding",
+    "original ae9 owned Darwin subprocess lifecycle replaces old global ps inventory",
+    "all metadata children use unchanged run_owned with separate bounded aggregate budget",
+    "single absent-only GUI launcher with actual submitted-label join",
+    "separate independent return of worker, launcher, children, groups and original source",
+    "caller must still independently observe the return reader's own exit",
+    "Complete remaining-window admission before each metadata/native child; original phase deadlines are not shortened",
+    "Single monotonic-bound one-shot cancellation timer in worker and launcher; no new child after expiration",
+    "Original811f remains unchanged; independent return is never inferred from timer expiration"
+  ],
+  "priorEvidencePreserved": true,
+  "supersedesControlSHA": "811f665e7e98e358cfcb98f94730be28a82bd355",
+  "priorRuntimeHashes": {
+    "worker.py": "ad9de3321cd6477e1b7fbe90bbd11bae47623f9d8be5bdfdca43fbbd38b68800",
+    "make_launcher.py": "4ebdc5f1d719f8ae24217e1e551faf77010342b0f71cdad71d72fb0111e4cc4a",
+    "verify_return.py": "b98857fe94dece1bbbf40c4dc3118b3eb73fc98a508419a66258e7777c9eaa45",
+    "original_uikit.py": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "original_swiftpm_worker.py": "6239c30172d81c3b2c583b5e53524b95f62ff1d81d6231f1860827d8aa9f76cc"
+  },
+  "priorSourceControlChecks": {
+    "count": 19,
+    "receipt": "CONTROL-SOURCE-CHECKS.json",
+    "scope": "Original811f source-only checks retained; not rerun or relabelled"
+  },
+  "windowControlChecks": {
+    "count": 22,
+    "receipt": "WINDOW-CONTROL-CHECKS.json",
+    "sha256": "57eab133bdd85e9eb1b62b21d79e9e35a3dcb998e6574ea86742f75dc11c85e3",
+    "scope": "Timing source boundaries and one finite Linux POSIX cancellation through original run_owned; Apple NOT_RUN"
+  },
+  "windowTiming": {
+    "minimumWorkerSeconds": 1420,
+    "minimumLauncherSeconds": 1480,
+    "maximumRemainingSeconds": 1500,
+    "metadataSeconds": 120,
+    "originalNativeSeconds": 1140,
+    "originalNativeDeadlinesUnchanged": {
+      "build": 900,
+      "discovery": 60,
+      "test": 180
+    },
+    "nativeCleanupSeconds": 20,
+    "metadataCleanupSeconds": 20,
+    "terminalSeconds": 30,
+    "independentReturnSeconds": 90,
+    "workerActionStopReserveSeconds": 140,
+    "oneShotSIGALRM": true,
+    "hardOSExitUsed": false,
+    "physicalReturnRequiresIndependentOriginalReader": true
+  }
+}

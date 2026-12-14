@@ -1,0 +1,119 @@
+{
+  "at": "2026-12-13T23:51:52.017751+00:00",
+  "scope": "SOURCE_CONTROL_ONLY",
+  "native": "NOT_RUN",
+  "sourceSHA": "00bbf358cfa5ea62ce10aeeb3e7e46bf3834c8d5",
+  "sourceParentSHA": "b7d5a7fa98dda27c34873b32fb8e011323bdb8d2",
+  "tests": [
+    {
+      "name": "exact three raw cases qualify",
+      "result": "PASS",
+      "scope": "synthetic control-only; not Native"
+    },
+    {
+      "name": "missing original case rejected",
+      "result": "PASS",
+      "scope": "synthetic control-only; not Native"
+    },
+    {
+      "name": "duplicate terminal rejected",
+      "result": "PASS",
+      "scope": "synthetic control-only; not Native"
+    },
+    {
+      "name": "duplicate start rejected",
+      "result": "PASS",
+      "scope": "synthetic control-only; not Native"
+    },
+    {
+      "name": "unexpected unfinished case rejected",
+      "result": "PASS",
+      "scope": "synthetic control-only; not Native"
+    },
+    {
+      "name": "skip rejected",
+      "result": "PASS",
+      "scope": "synthetic control-only; not Native"
+    },
+    {
+      "name": "nonzero native exit rejected",
+      "result": "PASS",
+      "scope": "synthetic control-only; not Native"
+    },
+    {
+      "name": "zero cases are not native success",
+      "result": "PASS",
+      "scope": "synthetic control-only; not Native"
+    },
+    {
+      "name": "same lifetime rejected",
+      "result": "PASS",
+      "scope": "synthetic control-only; not Native"
+    },
+    {
+      "name": "same birth changed group remains live",
+      "result": "PASS",
+      "scope": "synthetic control-only; not Native"
+    },
+    {
+      "name": "confirmed absence accepted",
+      "result": "PASS",
+      "scope": "synthetic control-only; not Native"
+    },
+    {
+      "name": "new birth distinguished from original",
+      "result": "PASS",
+      "scope": "synthetic control-only; not Native"
+    },
+    {
+      "name": "mismatched queried pid refused",
+      "result": "PASS",
+      "scope": "synthetic control-only; not Native"
+    },
+    {
+      "name": "original build discovery test deadlines",
+      "result": "PASS",
+      "scope": "synthetic control-only; not Native"
+    },
+    {
+      "name": "original skip-resolution jobs-one flags",
+      "result": "PASS",
+      "scope": "synthetic control-only; not Native"
+    },
+    {
+      "name": "new adapters contain no global ps command",
+      "result": "PASS",
+      "scope": "synthetic control-only; not Native"
+    },
+    {
+      "name": "original ae9 driver byte exact",
+      "result": "PASS",
+      "scope": "synthetic control-only; not Native"
+    },
+    {
+      "name": "original Native01 worker byte exact",
+      "result": "PASS",
+      "scope": "synthetic control-only; not Native"
+    },
+    {
+      "name": "exact three original fixture methods",
+      "result": "PASS",
+      "scope": "synthetic control-only; not Native"
+    }
+  ],
+  "deadlines": {
+    "build": 900,
+    "discovery": 60,
+    "test": 180
+  },
+  "runtimeHashes": {
+    "worker.py": "ad9de3321cd6477e1b7fbe90bbd11bae47623f9d8be5bdfdca43fbbd38b68800",
+    "original_uikit.py": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "make_launcher.py": "4ebdc5f1d719f8ae24217e1e551faf77010342b0f71cdad71d72fb0111e4cc4a",
+    "original_swiftpm_worker.py": "6239c30172d81c3b2c583b5e53524b95f62ff1d81d6231f1860827d8aa9f76cc",
+    "verify_return.py": "b98857fe94dece1bbbf40c4dc3118b3eb73fc98a508419a66258e7777c9eaa45"
+  },
+  "manifestSHA256": "0d5bed6c8b8da72f39e1b7c8eb7a62a798ef8571b416a497ac63203a85860e1c",
+  "expectedSHA256": "e6906481956bfaa8098e41be074594c53e83d33cff09ef71fee534954317f7ce",
+  "actualMacExecution": false
+}

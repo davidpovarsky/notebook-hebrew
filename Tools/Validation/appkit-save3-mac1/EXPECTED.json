@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "sourceSHA": "00bbf358cfa5ea62ce10aeeb3e7e46bf3834c8d5",
+  "sourceParentSHA": "b7d5a7fa98dda27c34873b32fb8e011323bdb8d2",
+  "class": "NotebookKitTests.NoteExporterSaveRequestTests",
+  "caseIdentifiers": [
+    "NotebookKitTests.NoteExporterSaveRequestTests/testCurrentSaveRequestWritesOriginalPDFAndPNG",
+    "NotebookKitTests.NoteExporterSaveRequestTests/testRetiredSaveRequestCannotUseItsChosenFilename",
+    "NotebookKitTests.NoteExporterSaveRequestTests/testSaveRequestRefusesReentrantOriginalResolverLoad"
+  ],
+  "expectedCount": 3,
+  "fixture": "Packages/NotebookKit/Tests/NotebookKitTests/NoteExporterSaveRequestTests.swift",
+  "fixtureSHA256": "e7fd04282263c4517aa6144af49fabe0de97bd35f6dcb6a826385d81e437b591",
+  "lockSHA256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+  "pins": [
+    {
+      "identity": "beautiful-mermaid-swift",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/lukilabs/beautiful-mermaid-swift",
+      "state": {
+        "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+        "version": "1.0.4"
+      }
+    },
+    {
+      "identity": "elk-swift",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/lukilabs/elk-swift",
+      "state": {
+        "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+        "version": "1.0.2"
+      }
+    },
+    {
+      "identity": "swiftmath",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/mgriebling/SwiftMath",
+      "state": {
+        "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+        "version": "1.7.3"
+      }
+    },
+    {
+      "identity": "swiftsoup",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/scinfu/SwiftSoup.git",
+      "state": {
+        "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+        "version": "2.14.4"
+      }
+    }
+  ],
+  "nativeAcceptance": "NOT_RUN",
+  "boundary": "Original SaveRequest transaction and real PDF/PNG output; no complete NSSavePanel UI, window-close, deallocation or late AppKit print acceptance."
+}
