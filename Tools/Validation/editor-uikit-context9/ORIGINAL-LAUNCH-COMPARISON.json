@@ -1,0 +1,72 @@
+{
+  "acceptedRunID": 49163688708,
+  "acceptedSourceSHA": "78f6e90fe032407b426de4b8a57951aeb89b8ca1",
+  "currentRunID": 49180911788,
+  "currentSourceSHA": "b7d5a7fa98dda27c34873b32fb8e011323bdb8d2",
+  "scope": "Original launch/descriptor comparison only, not source or case acceptance equivalence",
+  "normalizedNonSelectorCommand": [
+    "/usr/bin/xcodebuild",
+    "test-without-building",
+    "-xctestrun",
+    "<ROOT>/derived/Build/Products/NotebookEditorSDKNativeHost_iphonesimulator27.0-arm64.xctestrun",
+    "-destination",
+    "platform=iOS Simulator,id=DDCC9A4E-C26A-4F2A-8A0C-407FA9498F84",
+    "-destination-timeout",
+    "60",
+    "-parallel-testing-enabled",
+    "NO",
+    "-maximum-concurrent-test-simulator-destinations",
+    "1",
+    "-resultBundlePath",
+    "<ROOT>/uikit-test/Tests.xcresult"
+  ],
+  "descriptorSHA256": "511d9646acc26a29f5435ef3eb4fba0db622a6eac839e1b8a7be0de1adac01d5",
+  "descriptorTargetsByteSemanticEqual": true,
+  "currentExactInvocations": [
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitCurrentWritingAccessibilityActionUsesOriginalToggleAndUndo",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitRetainedWritingAccessibilityActionRejectsAnotherSelection",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitRetainedWritingAccessibilityActionRejectsLaterLoads",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusRestoresTitleAndTextInItsWindow",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusCannotRefocusALaterLoad",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitPendingFocusCannotOverrideANewerFocusRequest",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitExportSnapshotKeepsExactTargetsAndUnresolvedResults",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitExportCopyRetainsOldLinksAndRejectsRetiredMisses",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testUIKitExportRefusesReentrantResolverRetirement"
+  ],
+  "actualCurrentDiagnostic": {
+    "sourceSHA": "b7d5a7fa98dda27c34873b32fb8e011323bdb8d2",
+    "workerPID": 18042,
+    "status": "DIAGNOSTIC_ERROR",
+    "startedAt": "2026-12-14T00:01:57.837759+00:00",
+    "noOutputThresholdSeconds": 180,
+    "watchDeadlineSeconds": 700,
+    "sampleDurationSeconds": 1,
+    "sampleTimeoutSeconds": 15,
+    "nativeDeadlineChanged": false,
+    "signalsToNativeTarget": [],
+    "acceptanceEffect": "none; native result is established only by original test/raw/xcresult",
+    "target": {
+      "pid": 18794,
+      "ppid": 18042,
+      "pgid": 18794,
+      "birth": [
+        1797206614,
+        771949
+      ]
+    },
+    "processReceiptSHA256": "ac2f96a7287bb6c0f8424e38f4491c36df9bfd72d092c92f561d86ebca2fa004",
+    "testCommandSHA256": "fbe709e5e5bfc7466b4017df64bcbcf8f1f7ca659d3838decd092a8425e8fb82",
+    "noOutputObservedSeconds": 182.562234708,
+    "sampleCommand": [
+      "/usr/bin/sample",
+      "18794",
+      "1",
+      "-file",
+      "/Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49180911788-1/uikit-test/xcodebuild-startup-sample.txt"
+    ],
+    "error": "TimeoutExpired(['/usr/bin/sample', '18794', '1', '-file', '/Users/runner/work/_temp/notebook-editor-uikit-context9-b7d5a7fa98dd-49180911788-1/uikit-test/xcodebuild-startup-sample.txt'], 10.059817915999929)",
+    "endedAt": "2026-12-14T00:07:01.758177+00:00"
+  },
+  "startupCause": "UNKNOWN: sample did not return data; no source or native assertion failure was observed",
+  "newNativeExecution": "NOT_RUN"
+}

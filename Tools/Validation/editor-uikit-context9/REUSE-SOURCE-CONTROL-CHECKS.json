@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-14T00:30:13.027568+00:00",
+  "scope": "Source/control/retained input joins only",
+  "sourceSHA": "b7d5a7fa98dda27c34873b32fb8e011323bdb8d2",
+  "freshSHA": "34fb6217c0360a6852c85a96295bd29de02f1072",
+  "runtimeHashes": {
+    "build_only.py": "07e27be6e385c54dacfeafc26c153f4ef06350ec3bc4f61cc0df3124a462e010",
+    "ci_binding.py": "1045f30cc3dac8d2ae3bde984b8777f8ee056ad1c1b52efd901649cc9e46268e",
+    "ci_support.py": "a8ed161ccbcb7e87a62edf5a1b987e661c3d5d8fbf85a0949cc2ef2ec05421ce",
+    "coordinator.py": "8f078d63dc36d9dd5491a3c51db5351e5012d6ab783aa9f42ae98ee82b3d8bdd",
+    "original_uikit.py": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "reuse_products.py": "4cc152fbad0a70e28b1d10508c8b656e90a486c395ff91976d4dd7a6c1554850",
+    "startup_diagnostic.py": "d69412c0b8cd723bc5aaad95e92721cad90330b4d07c218b389d01343be34c4e",
+    "submit_gui_job.py": "04edd9fe6b6511ac5cb164cf6490879d247ea89b1b9f54153c84969e873bf70b",
+    "test_only.py": "8ca94c52e52f0152afb7b337eeaa35f2eaa43ab66cc56ad05b9c6b5d3cfffb23",
+    "unit_acceptance.py": "68d117ac0159305af7a9027ee7a6b22d4903e9863083777a009cc35cd44cfa3b"
+  },
+  "sourceBindingsUnchanged": {
+    "manifest.json": "37b0fbd9e96f97ee5a026ae630bb128c9e84c4fef96eb0d432c197b404af1f79",
+    "original-source-manifest.json": "68800214f566b1c1e1c7ce00c279ee46d433453767231741780b14a8978bf971",
+    "EXPECTED-UIKIT-CONTEXT9.json": "8a03621bdd0943e71475f4a29f57093173d8dc0841ae279ff2b995f2d0378ee5",
+    "ci_binding.py": "1045f30cc3dac8d2ae3bde984b8777f8ee056ad1c1b52efd901649cc9e46268e",
+    "unit_acceptance.py": "68d117ac0159305af7a9027ee7a6b22d4903e9863083777a009cc35cd44cfa3b",
+    "original_uikit.py": "ae9e8d5200ecc56b0c02e786c1675c01aff43d870b8f6488af0832a0008272d4",
+    "startup_diagnostic.py": "d69412c0b8cd723bc5aaad95e92721cad90330b4d07c218b389d01343be34c4e",
+    "submit_gui_job.py": "04edd9fe6b6511ac5cb164cf6490879d247ea89b1b9f54153c84969e873bf70b"
+  },
+  "donorPinnedReceipts": 15,
+  "sourceInputs": 450,
+  "newBuildInvoked": false,
+  "native": "NOT_RUN",
+  "triggered": false,
+  "runtimeDeltas": {
+    "ci_support.py": "--- fresh/ci_support.py\n+++ reuse/ci_support.py\n@@ -4,7 +4,7 @@\n \n SOURCE_SHA = \"b7d5a7fa98dda27c34873b32fb8e011323bdb8d2\"\n MANIFEST_SHA = \"37b0fbd9e96f97ee5a026ae630bb128c9e84c4fef96eb0d432c197b404af1f79\"\n-BRANCH = \"refs/heads/test/notebook-uikit-context9-ci-20261213-ilan\"\n+BRANCH = \"refs/heads/test/notebook-uikit-context9-reuse-ci-20261214-ilan\"\n DEVELOPER = \"/Applications/Xcode_27.0.app/Contents/Developer\"\n GIB = 1024 ** 3\n SOURCE_PARENT_SHA = \"05d2a67957255c86069482c2cb47f5fff9701f2c\"\n",
+    "coordinator.py": "--- fresh/coordinator.py\n+++ reuse/coordinator.py\n@@ -11,7 +11,7 @@\n CONTROL_NAMES = (\"manifest.json\", \"ci_support.py\", \"submit_gui_job.py\",\n                  \"build_only.py\", \"test_only.py\", \"coordinator.py\", \"ci_binding.py\",\n                  \"original_uikit.py\", \"original-source-manifest.json\", \"EXPECTED-UIKIT-CONTEXT9.json\",\n-                 \"unit_acceptance.py\", \"startup_diagnostic.py\")\n+                 \"unit_acceptance.py\", \"startup_diagnostic.py\", \"reuse_products.py\", \"REUSED-BUILD-INPUT.json\")\n \n def output(command, timeout=20):\n     return subprocess.check_output(command, text=True, timeout=timeout)\n@@ -321,7 +321,7 @@\n     assert state[\"present\"], \"Owned GUI job disappeared before terminal readback\"\n     assert receipt.is_file(), (\"No original phase result\", state)\n     actual = json.loads(receipt.read_text())\n-    expected = \"BUILD_PASSED_TESTS_NOT_RUN\" if phase == \"build\" else \"PASSED\"\n+    expected = \"RETAINED_BUILD_QUALIFIED_TESTS_NOT_RUN\" if phase == \"build\" else \"PASSED\"\n     result[phase] = {\"receipt\": receipt.name, \"sha256\": sha(receipt),\n                      \"outcome\": actual[\"outcome\"], \"guiTerminal\": state,\n                      \"originalWorkerIdentity\": worker_identity, \"originalWorkerAbsent\": True}\n",
+    "test_only.py": "--- fresh/test_only.py\n+++ reuse/test_only.py\n@@ -21,10 +21,12 @@\n             result[\"plan\"] = plan\n             bft_path = root / \"BUILD-RESULT.json\"\n             bft = json.loads(bft_path.read_text())\n-            assert bft[\"sourceSHA\"] == SOURCE_SHA and bft[\"outcome\"] == \"BUILD_PASSED_TESTS_NOT_RUN\"\n-            assert bft[\"status\"] == \"PASS_BFT_SIGNATURES_RESOURCES\" and bft[\"plan\"] == plan\n+            assert bft[\"sourceSHA\"] == SOURCE_SHA and bft[\"outcome\"] == \"RETAINED_BUILD_QUALIFIED_TESTS_NOT_RUN\"\n+            assert bft[\"status\"] == \"PASS_RETAINED_BFT_SIGNATURES_RESOURCES\" and bft[\"plan\"] == plan\n+            assert bft[\"compileInvoked\"] is False and bft[\"retainedBuildRunID\"] == 49180911788\n+            assert sha(root / \"REUSED-BUILD-ADMISSION.json\") == bft[\"reusedBuildAdmissionSHA256\"]\n             m.save(\"BFT-ADMISSION.json\", {\"path\": str(bft_path), \"sha256\": sha(bft_path),\n-                    \"scope\": \"This same isolated Actions run; original BUILD worker has exited and its groups/GUI are independently closed\"})\n+                    \"scope\": \"Immutable BFT from run49180911788 revalidated in this run; no recompilation. Current admission worker physically closed\"})\n             m.save(\"SOURCE-BEFORE.json\", source)\n             m.save(\"DEPENDENCIES-BEFORE.json\", graph(m, plan, env, True))\n             m.save(\"EXPECTED-TESTS.json\", expected)\n"
+  }
+}
