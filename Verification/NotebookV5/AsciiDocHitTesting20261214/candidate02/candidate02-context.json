@@ -1,0 +1,102 @@
+{
+  "utc": "2026-12-14T21:34:22.225332+00:00",
+  "closedPeerReceipt": {
+    "path": "/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/calendar-context-physical-closure.json",
+    "sha256": "54c2d7e232ae20fe1639075e2ecd3a71e1173cad0a11db5d070104ec22079ab7",
+    "bytes": 1957,
+    "original": {
+      "atUTC": "2026-12-14T21:08:15.360990+00:00",
+      "sourceSHA": "18cd386cc2571ca745eb2759f8b781932dda48f0",
+      "resultSHA256": "b93bd257e98380e37f94c431a1f3ac744bda9f7c1fad5e807a500ae20e486676",
+      "finishedUTC": "2026-12-14T21:05:45.323651+00:00",
+      "executionReturncode": 65,
+      "executionSeconds": 57.57767049999893,
+      "knownPids": [
+        36476,
+        37008,
+        37074
+      ],
+      "knownPidsReadback": "",
+      "simulator": "71BD70FB-765E-4395-BC55-0ADC89BA7A85",
+      "deviceState": "Shutdown",
+      "sourceAfter": {
+        "commit": "18cd386cc2571ca745eb2759f8b781932dda48f0",
+        "tree": "464abebaedd41ffb2740d9964fe060912a0a2e05",
+        "verifiedFiles": 1837,
+        "testSHA256": "19769cc7f487f994832749d8d6e58b7fa2f479f0192fb34b7091689971e32c2f",
+        "extraSourceInputs": [],
+        "drift": []
+      },
+      "sdkAfter": {
+        "head": "53492f1a3bdc837e8d507968326e5e803566cf4b",
+        "originalInstallerSHA256": "a3d48015fe40ac67c3e375fbfdf0404cd77c83ae17fdb6e01f975d5c868b4463",
+        "originalInstallerCheckExit": 0,
+        "changedPaths": [
+          "Package.swift",
+          "docs/agent-sdk/unified-package-manifest.json"
+        ],
+        "generatedFiles": {
+          "Package.swift": "9e6efc5ebf54ff4b75c08419052d860a0e763275a6f592d109b227ac94015627",
+          "docs/agent-sdk/unified-package-manifest.json": "cb7f409417b38052041e0d9ed6376d9a70ac1bb20ad51943b470b35d682bfed2"
+        }
+      },
+      "productsUnchanged": true,
+      "databaseObserverStopped": true,
+      "trace": {
+        "diagnosticOnly": true,
+        "simulator": "71BD70FB-765E-4395-BC55-0ADC89BA7A85",
+        "files": [
+          {
+            "path": "/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/diagnostic-calendar-context-phone-en/routing-trace/trace-37074.jsonl",
+            "sha256": "340e1a4ab4458cbbf2022e9df930446d2cc34db77da8c610d89258b50121a8b3",
+            "bytes": 7133,
+            "events": 30,
+            "pid": 37074
+          }
+        ],
+        "events": 30,
+        "applicationArgumentsUnchanged": true
+      },
+      "physicalReturn": true,
+      "RAMGiB": 0,
+      "NEWGiB": 0
+    }
+  },
+  "currentPeerClosure": [
+    {
+      "utc": "2026-12-14T21:34:21.932598+00:00",
+      "knownPIDPGPresent": [],
+      "naamaNamespace": []
+    },
+    {
+      "utc": "2026-12-14T21:34:22.223226+00:00",
+      "knownPIDPGPresent": [],
+      "naamaNamespace": []
+    }
+  ],
+  "joinGiB": {
+    "own": 4,
+    "hostReserve": 2.5,
+    "NoamActualUD19": 2,
+    "YaelProposedSidebar": 2,
+    "ShaniColdSignalsUntilQualifiedReturn": 2,
+    "LiorSyntheticSetupHeadroom": 4,
+    "NaamaArchiveHeadroom": 0.5,
+    "CoreMMetadataHeadroom": 0.25,
+    "ordinaryMetadata": 0.5,
+    "additionalUnassignedPeerHeadroom": 2
+  },
+  "joinedGiB": 19.75,
+  "gateGiB": 20,
+  "originalMinimumGiB": 8,
+  "diskGateGiB": 24,
+  "samePressure": 1,
+  "source": "ee13e5076d8bb106d5ab9d70b955f624aa52e85f",
+  "onlyControlDeltas": [
+    "new evidence namespace candidate02",
+    "replace stale aggregate24 by recomputed20 after exact peer closure; original8 minimum retained"
+  ],
+  "sameTestsAnd540sDeadline": true,
+  "controlSHA256": "f6880f0800612d922ceed212c57c4baf956bbb99941680cf5bae50175dbf6fef",
+  "priorCandidate01NotRunPreserved": true
+}
