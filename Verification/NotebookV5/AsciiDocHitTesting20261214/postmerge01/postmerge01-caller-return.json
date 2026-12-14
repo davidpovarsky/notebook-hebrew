@@ -1,0 +1,36 @@
+{
+  "outerPID": 51538,
+  "outerPGID": 51538,
+  "controllerPID": 51548,
+  "controllerPGID": 51548,
+  "startedUTC": "2026-12-14T22:03:58.544336+00:00",
+  "source": "2aa866537d5b7bbe4d7f10b705fe1315b6d9e2aa",
+  "finishedUTC": "2026-12-14T22:04:01.997609+00:00",
+  "controllerExit": 0,
+  "stdout": "{\"source\": \"2aa866537d5b7bbe4d7f10b705fe1315b6d9e2aa\", \"controllerPID\": 51548, \"controllerPGID\": 51548, \"command\": [\"swift\", \"test\", \"--skip-build\", \"--package-path\", \"/Users/m1/builds/notebook-gilad-v5-56df3cb9-table-hits/Packages/NotebookKit\", \"--scratch-path\", \"/Users/m1/builds/notebook-gilad-v5-56df3cb9-table-hits/.build\", \"--force-resolved-versions\", \"--jobs\", \"2\", \"--filter\", \"AsciiDocTableHitTestingTests|RichTableLayoutTests|WeightedTableLayoutTests\", \"--xunit-output\", \"/Users/m1/builds/notebook-gilad-v5-56df3cb9-table-hits/postmerge01/evidence/tests.xml\"], \"startedUTC\": \"2026-12-14T22:03:58.670273+00:00\", \"availableRAMBytes\": 24655085568, \"freeDiskBytes\": 723268845568, \"ownedRAMForecastBytes\": 1073741824, \"ownedNewDiskForecastBytes\": 268435456, \"sourceFiles\": 460, \"sourceBeforeMatches\": true, \"route\": \"original swift test package on restored Mac1; isolated scratch, storage-plan recorded\", \"pid\": 51553, \"pgid\": 51553, \"finishedUTC\": \"2026-12-14T22:04:01.980292+00:00\", \"exitCode\": 0, \"timedOut\": false, \"sourceAfterMismatches\": [], \"ownedGroupAbsent\": true, \"logSHA256\": \"924782b119369d5b03c9a1e66e57962de27b7aaab265e885c7ca7c9327ef018b\", \"logBytes\": 4266}\n630 xctest[51610:1133050] dataFromCheckingGrammarInString received error Error Domain=NSCocoaErrorDomain Code=4099 \"The connection to service named com.apple.naturallanguaged was invalidated: Connection init failed at lookup with error 3 - No such process.\" UserInfo={NSDebugDescription=The connection to service named com.apple.naturallanguaged was invalidated: Connection init failed at lookup with error 3 - No such process.}\nTest Case '-[NotebookKitTests.AsciiDocTableHitTestingTests testRightMarginKeepsLastAsciiDocCellInEachRow]' passed (0.078 seconds).\nTest Case '-[NotebookKitTests.AsciiDocTableHitTestingTests testSharedColumnEdgesAndVerticalBoundsKeepTheirExistingMeaning]' started.\nTest Case '-[NotebookKitTests.AsciiDocTableHitTestingTests testSharedColumnEdgesAndVerticalBoundsKeepTheirExistingMeaning]' passed (0.083 seconds).\nTest Suite 'AsciiDocTableHitTestingTests' passed at 2026-12-14 23:04:01.790.\n\t Executed 3 tests, with 0 failures (0 unexpected) in 0.323 (0.323) seconds\nTest Suite 'RichTableLayoutTests' started at 2026-12-14 23:04:01.790.\nTest Case '-[NotebookKitTests.RichTableLayoutTests testImportedAsymmetricPaddingUsesTheMeasuredNativeTextFrame]' started.\nTest Case '-[NotebookKitTests.RichTableLayoutTests testImportedAsymmetricPaddingUsesTheMeasuredNativeTextFrame]' passed (0.011 seconds).\nTest Case '-[NotebookKitTests.RichTableLayoutTests testLargeInsetsCannotShrinkTheTextContainerOutsideItsCell]' started.\nTest Case '-[NotebookKitTests.RichTableLayoutTests testLargeInsetsCannotShrinkTheTextContainerOutsideItsCell]' passed (0.001 seconds).\nTest Case '-[NotebookKitTests.RichTableLayoutTests testVerticalAlignmentKeepsHebrewCaretsAndHitTestingInTheDrawnText]' started.\nTest Case '-[NotebookKitTests.RichTableLayoutTests testVerticalAlignmentKeepsHebrewCaretsAndHitTestingInTheDrawnText]' passed (0.005 seconds).\nTest Case '-[NotebookKitTests.RichTableLayoutTests testVerticalArrowUsesThePaddedTargetCell]' started.\nTest Case '-[NotebookKitTests.RichTableLayoutTests testVerticalArrowUsesThePaddedTargetCell]' passed (0.093 seconds).\nTest Suite 'RichTableLayoutTests' passed at 2026-12-14 23:04:01.900.\n\t Executed 4 tests, with 0 failures (0 unexpected) in 0.110 (0.110) seconds\nTest Suite 'WeightedTableLayoutTests' started at 2026-12-14 23:04:01.900.\nTest Case '-[NotebookKitTests.WeightedTableLayoutTests testNarrowViewportKeepsEveryWeightedColumnUsable]' started.\nTest Case '-[NotebookKitTests.WeightedTableLayoutTests testNarrowViewportKeepsEveryWeightedColumnUsable]' passed (0.001 seconds).\nTest Case '-[NotebookKitTests.WeightedTableLayoutTests testRoomyTablePreservesItsAsciiDocColumnProportions]' started.\nTest Case '-[NotebookKitTests.WeightedTableLayoutTests testRoomyTablePreservesItsAsciiDocColumnProportions]' passed (0.000 seconds).\nTest Case '-[NotebookKitTests.WeightedTableLayoutTests testUnequalWeightsShareTheAvailableWidthWithoutCrushingOneColumn]' started.\nTest Case '-[NotebookKitTests.WeightedTableLayoutTests testUnequalWeightsShareTheAvailableWidthWithoutCrushingOneColumn]' passed (0.000 seconds).\nTest Suite 'WeightedTableLayoutTests' passed at 2026-12-14 23:04:01.902.\n\t Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds\nTest Suite 'NotebookKitTests.xctest' passed at 2026-12-14 23:04:01.902.\n\t Executed 10 tests, with 0 failures (0 unexpected) in 0.434 (0.435) seconds\nTest Suite 'Selected tests' passed at 2026-12-14 23:04:01.902.\n\t Executed 10 tests, with 0 failures (0 unexpected) in 0.434 (0.436) seconds\n\n",
+  "stderr": "",
+  "sourceAfterCount": 460,
+  "productsAfterCount": 220,
+  "dependenciesAfter": [
+    {
+      "identity": "swiftmath",
+      "revision": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+      "clean": true
+    },
+    {
+      "identity": "swiftsoup",
+      "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+      "clean": true
+    },
+    {
+      "identity": "beautiful-mermaid-swift",
+      "revision": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+      "clean": true
+    },
+    {
+      "identity": "elk-swift",
+      "revision": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+      "clean": true
+    }
+  ]
+}

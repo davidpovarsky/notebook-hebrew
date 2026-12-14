@@ -15,3 +15,7 @@ This acceptance covers these table cases only. The native log includes the host'
 PR23 merged normally as 2aa866537d5b7bbe4d7f10b705fe1315b6d9e2aa. The two parents and full tree match the premerge proof; all 460 tested source blob identities and modes match. The old V3 physical checkout remains unchanged and clean.
 
 The focused postmerge10 controller is prepared and source-reviewed, with the exact candidate Products retained. It has not entered native execution. At 21:52 UTC its finite resource proposal was withdrawn for the coordinated Zayit turn, leaving own RAM/NEW at zero. This is a pending acceptance boundary, not a new failure or a claimed postmerge PASS. The full prepared context and original failed or refused phases remain separate.
+
+## Postmerge acceptance
+
+After the original Zayit preparation closed without entering a build, a fresh cofit allowed the unchanged reviewed postmerge controller to run. At 22:03:58–22:04:01 UTC all ten exact cases passed on merge 2aa866537d5b7bbe4d7f10b705fe1315b6d9e2aa. The 22:05:39 independent closure verified all four observed process identities and their groups absent twice, all 460 source bytes and modes, four clean original dependency pins, all 220 retained candidate Products entries, and the free workspace lock. Both earlier baseline and candidate archives retained their original bytes. Additional RAM/NEW returned to zero. The earlier prepared-only deferral is retained as a historical phase, not rewritten as a test result.
