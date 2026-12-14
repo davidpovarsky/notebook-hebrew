@@ -1,0 +1,75 @@
+{
+  "observedUTC": "2026-12-14T20:50:02.595888+00:00",
+  "source": "0d22a3e35282794cc43c8ae9b1eb35a535119103",
+  "status": "POSTMERGE03_PASS8_PHYSICALLY_CLOSED",
+  "nativeStarted": "2026-12-14T20:48:08.109555+00:00",
+  "nativeFinished": "2026-12-14T20:48:10.646493+00:00",
+  "nativePassed": 8,
+  "sourceFileCount": 39,
+  "sourceUnchanged": true,
+  "dependency": "8397a860c6955924b584c50c5265c6aac0970015",
+  "dependencyStatus": "",
+  "knownProcessObservations": [
+    {
+      "at": "2026-12-14T20:50:02.490931+00:00",
+      "identities": {
+        "33472": null,
+        "33476": null,
+        "33502": null
+      },
+      "groups": {
+        "33472": false,
+        "33476": false,
+        "33502": false
+      }
+    },
+    {
+      "at": "2026-12-14T20:50:02.491444+00:00",
+      "identities": {
+        "33472": null,
+        "33476": null,
+        "33502": null
+      },
+      "groups": {
+        "33472": false,
+        "33476": false,
+        "33502": false
+      }
+    }
+  ],
+  "processReceipts": [
+    {
+      "path": "PROCESS-test.json",
+      "identity": {
+        "pid": 33502,
+        "ppid": 33472,
+        "pgid": 33502,
+        "birth": [
+          1797281289,
+          115475
+        ]
+      },
+      "sha256": "9eaaee79bb24201c5e1d5b0720486de7dbb58b63cf4342e1fd7ecd45cb96f2b4"
+    },
+    {
+      "path": "PROCESS-resolve.json",
+      "identity": {
+        "pid": 33476,
+        "ppid": 33472,
+        "pgid": 33476,
+        "birth": [
+          1797281288,
+          158672
+        ]
+      },
+      "sha256": "bae5cbbce10e5efa2c72c8e4ce604c5e1e3ed7e0ad9a17a8ba9f97cd72e3c340"
+    }
+  ],
+  "namespaceNativeProcesses": [],
+  "workspaceLockAvailable": true,
+  "futureRAMBytes": 0,
+  "futureNEWBytes": 0,
+  "resultSHA256": "bbaa055aaa669beb5cfdd03b7fecec8d763b6193e397a90a5e6442bd6af11869",
+  "testLogSHA256": "26d427cbafcb2aa25e5ad4a4d0f5562ec184bcc1aa6eef692891507cb43e9a94",
+  "earlierObserverError": "Source-only closure01 expected top-level PID; original PROCESS schema uses identity.pid/pgid. No test rerun or receipt rewrite."
+}

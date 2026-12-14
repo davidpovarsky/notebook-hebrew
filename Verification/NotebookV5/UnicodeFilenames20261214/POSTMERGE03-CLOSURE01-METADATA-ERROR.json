@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9e2e9d0f6512438db7e544ffe9d50e9a/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9e2e9d0f6512438db7e544ffe9d50e9a/script.py\", line 41, in <module>\n    q=subprocess.run([\"sudo\",\"-n\",\"-u\",\"d_povarsky\",\"-H\",\"ssh\",\"-o\",\"BatchMode=yes\",\"-o\",\"ConnectTimeout=8\",\"scaleway-mac\",\"python3\",\"-\"],input=code,capture_output=True,text=True,timeout=60);assert q.returncode==0,(q.stdout,q.stderr);x=json.loads(q.stdout)\n                                                                                                                                                                                                      ^^^^^^^^^^^^^^^\nAssertionError: ('', 'Traceback (most recent call last):\\n  File \"<stdin>\", line 13, in <module>\\nAssertionError: ([{\\'path\\': \\'PROCESS-test.json\\', \\'keys\\': [\\'at\\', \\'phase\\', \\'identity\\', \\'runnerPID\\', \\'command\\', \\'timeoutSeconds\\'], \\'sha256\\': \\'9eaaee79bb24201c5e1d5b0720486de7dbb58b63cf4342e1fd7ecd45cb96f2b4\\'}, {\\'path\\': \\'PROCESS-resolve.json\\', \\'keys\\': [\\'at\\', \\'phase\\', \\'identity\\', \\'runnerPID\\', \\'command\\', \\'timeoutSeconds\\'], \\'sha256\\': \\'bae5cbbce10e5efa2c72c8e4ce604c5e1e3ed7e0ad9a17a8ba9f97cd72e3c340\\'}], {33472}, {33472})\\n')",
+  "duration": 1.66,
+  "returncode": 1,
+  "hub_request_id": "hreq_1f4533a503a946e9"
+}

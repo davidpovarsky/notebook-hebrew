@@ -25,3 +25,7 @@ Normal PR to feat/notebook-pro01-gilad-v3-20261213, preserving PR17's existing b
 ## Development merge and actual postmerge status
 
 PR22 merged normally as0d22a3e3. All39 package postimages match the accepted candidate. Postmerge01 and02 both refused before ENTRY/Swift at the original prospective21GiB gate (19.997GiB then15.25GiB actually available). Separate independent closures prove no owned process, unchanged source/dependency and free workspace lock. Both NOT_RUN results are retained; this is not postmerge acceptance. The second attempt followed actual peer closures and a new24.65GiB observation; no identical polling retry or gate reduction occurred. Current allocation0/0, with exact8postmerge pending a real fit.
+
+## Final postmerge acceptance
+
+Postmerge03 actually ran20:48:08–20:48:10UTC on merge0d22 and passed the same8 exact cases. Fresh available24,162,500,608B/pressure1 passed a22GiB joined gate, rounded up from17GiB peer +2GiB work +2.5GiB host reserve. Earlier failures remain untouched. Independent20:50:02 readback found controller33472, resolver33476 and test33502 plus all groups absent twice, all39sourcefiles and originalSwiftSoup unchanged, and the workspace lock free. TestlogSHA26d427cbafcb2aa25e5ad4a4d0f5562ec184bcc1aa6eef692891507cb43e9a94. Current ownRAM/NEW0/0. POSTMERGE-ACCEPTANCE.json records the completed component scope; broaderS12/live-provider gates remain open.
