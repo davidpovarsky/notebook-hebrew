@@ -819,7 +819,7 @@ final class TableModel {
         return CGRect(x: rect.minX, y: rect.minY + heights[..<row].reduce(0, +), width: rect.width, height: heights[row])
     }
 
-    /// The cell at a point in a table drawn at `rect`: its row (0 is the header) and column.
+    /// The cell in the point's row, with horizontal margins clamped to the nearest column.
     func cell(at point: CGPoint, in rect: CGRect) -> (row: Int, column: Int)? {
         let layout = layout(maxWidth: rect.width)
         var y = rect.minY
@@ -827,7 +827,7 @@ final class TableModel {
             if point.y >= y, point.y < y + height {
                 var x = rect.minX
                 for (columnIndex, width) in layout.columnWidths.enumerated() {
-                    if point.x >= x, point.x < x + width { return (rowIndex, columnIndex) }
+                    if point.x < x + width { return (rowIndex, columnIndex) }
                     x += width
                 }
                 return (rowIndex, max(0, layout.columnWidths.count - 1))
