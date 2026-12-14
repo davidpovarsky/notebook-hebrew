@@ -9,3 +9,9 @@ Candidate ee13e5076d8bb106d5ab9d70b955f624aa52e85f passed all 10 exact native ca
 The earlier baseline01 and candidate01 resource refusals remain NOT_RUN. Candidate02 used a freshly measured resource join after reading the original Naama closure and verifying its known processes were absent; it retained the original controller floors, disk gate, pressure gate and deadline.
 
 This acceptance covers these table cases only. The native log includes the host's spelling-service warning; no spelling-service acceptance is claimed. Postmerge acceptance will be recorded separately after the ordinary development merge into the existing PR17 head branch.
+
+## Development intake
+
+PR23 merged normally as 2aa866537d5b7bbe4d7f10b705fe1315b6d9e2aa. The two parents and full tree match the premerge proof; all 460 tested source blob identities and modes match. The old V3 physical checkout remains unchanged and clean.
+
+The focused postmerge10 controller is prepared and source-reviewed, with the exact candidate Products retained. It has not entered native execution. At 21:52 UTC its finite resource proposal was withdrawn for the coordinated Zayit turn, leaving own RAM/NEW at zero. This is a pending acceptance boundary, not a new failure or a claimed postmerge PASS. The full prepared context and original failed or refused phases remain separate.
