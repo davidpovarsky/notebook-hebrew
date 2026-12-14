@@ -1,0 +1,54 @@
+--- b2dec/.github/workflows/notebook-insertion3.yml
++++ feat/notebook-insertion3-gilad-v5-20261214/.github/workflows/notebook-insertion3.yml
+@@ -6 +6 @@
+-      - feat/notebook-miniapps-insertion3-yoav-20261214-3ebed39c
++      - feat/notebook-insertion3-gilad-v5-20261214
+@@ -19 +19 @@
+-    if: github.ref == 'refs/heads/feat/notebook-miniapps-insertion3-yoav-20261214-3ebed39c' && github.event.repository.private == false
++    if: github.ref == 'refs/heads/feat/notebook-insertion3-gilad-v5-20261214' && github.event.repository.private == false
+@@ -70 +70 @@
+-          path: ${{ runner.temp }}/notebook-insertion3-2632323489df-${{ github.run_id }}-${{ github.run_attempt }}/delivery/
++          path: ${{ runner.temp }}/notebook-insertion3-fc93c4a7f237-${{ github.run_id }}-${{ github.run_attempt }}/delivery/
+--- b2dec/Tools/Validation/insertion3/SourceChecks/namespace_join.py
++++ feat/notebook-insertion3-gilad-v5-20261214/Tools/Validation/insertion3/SourceChecks/namespace_join.py
+@@ -7 +7 @@
+-SOURCE = "2632323489df44562b3876917ad53d0475dc2731"
++SOURCE = "fc93c4a7f23726864933de24ae38f4f5ad69be5b"
+--- b2dec/Tools/Validation/insertion3/build_only.py
++++ feat/notebook-insertion3-gilad-v5-20261214/Tools/Validation/insertion3/build_only.py
+@@ -27,3 +27,3 @@
+- assert digest(manifestPath)=="a69cbb5b605e41a2923458d37f9c88f12534ff2cfd1b061347d3a8ab25be44f1","Frozen input manifest changed"
+- assert manifest["sourceSHA"]=="2632323489df44562b3876917ad53d0475dc2731"
+- assert manifest["expectedTests"]==3 and len(manifest["files"])==2153
++ assert digest(manifestPath)=="f16aacaf12e065b5d19707f50e73844e978cacf13cb2ace12983c3a90b3b9de6","Frozen input manifest changed"
++ assert manifest["sourceSHA"]=="fc93c4a7f23726864933de24ae38f4f5ad69be5b"
++ assert manifest["expectedTests"]==3 and len(manifest["files"])==2159
+--- b2dec/Tools/Validation/insertion3/ci_support.py
++++ feat/notebook-insertion3-gilad-v5-20261214/Tools/Validation/insertion3/ci_support.py
+@@ -5,3 +5,3 @@
+-SOURCE_SHA = "2632323489df44562b3876917ad53d0475dc2731"
+-MANIFEST_SHA = "a69cbb5b605e41a2923458d37f9c88f12534ff2cfd1b061347d3a8ab25be44f1"
+-BRANCH = "refs/heads/feat/notebook-miniapps-insertion3-yoav-20261214-3ebed39c"
++SOURCE_SHA = "fc93c4a7f23726864933de24ae38f4f5ad69be5b"
++MANIFEST_SHA = "f16aacaf12e065b5d19707f50e73844e978cacf13cb2ace12983c3a90b3b9de6"
++BRANCH = "refs/heads/feat/notebook-insertion3-gilad-v5-20261214"
+@@ -10 +10 @@
+-SOURCE_PARENT_SHA = "d2425e53ea8b2687d55fd81036e2919456c744dd"
++SOURCE_PARENT_SHA = "0d22a3e35282794cc43c8ae9b1eb35a535119103"
+@@ -74 +74 @@
+-    assert manifest["sourceFileCount"] == len(manifest["files"]) == 2153
++    assert manifest["sourceFileCount"] == len(manifest["files"]) == 2159
+--- b2dec/Tools/Validation/insertion3/coordinator.py
++++ feat/notebook-insertion3-gilad-v5-20261214/Tools/Validation/insertion3/coordinator.py
+@@ -233 +233 @@
+-           "dependencyBudgetBasis": "Cold combined 8-local-package graph: 4 GiB dependency fetch, 4 GiB build growth and 1 GiB transient allowance; 61,540,935 B pinned source. Provisioning budgets, not measured footprints; no four-pin/warm-cache credit",
++           "dependencyBudgetBasis": "Cold combined 8-local-package graph: 4 GiB dependency fetch, 4 GiB build growth and 1 GiB transient allowance; 61,583,742 B pinned source. Provisioning budgets, not measured footprints; no four-pin/warm-cache credit",
+--- b2dec/Tools/Validation/insertion3/test_only.py
++++ feat/notebook-insertion3-gilad-v5-20261214/Tools/Validation/insertion3/test_only.py
+@@ -27,3 +27,3 @@
+- assert digest(manifestPath)=="a69cbb5b605e41a2923458d37f9c88f12534ff2cfd1b061347d3a8ab25be44f1","Frozen input manifest changed"
+- assert manifest["sourceSHA"]=="2632323489df44562b3876917ad53d0475dc2731"
+- assert manifest["expectedTests"]==3 and len(manifest["files"])==2153
++ assert digest(manifestPath)=="f16aacaf12e065b5d19707f50e73844e978cacf13cb2ace12983c3a90b3b9de6","Frozen input manifest changed"
++ assert manifest["sourceSHA"]=="fc93c4a7f23726864933de24ae38f4f5ad69be5b"
++ assert manifest["expectedTests"]==3 and len(manifest["files"])==2159
