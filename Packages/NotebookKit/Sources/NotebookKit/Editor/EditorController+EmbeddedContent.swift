@@ -576,14 +576,29 @@ extension EditorController {
             inserted += NotebookEmbeddedContentFormat.documentMetadata(content.reference.documentID, syntax: syntax) + "\n\n"
         }
         // Whole-source restore uses original native Undo and keeps frontmatter and untouched paragraphs intact.
+        let before = text
         let next = nsText.replacingCharacters(in: NSRange(location: anchor, length: 0), with: inserted)
-        guard restore(text: next, actionName: String(localized: "Insert Mini App", bundle: .module)) else {
+        let receipt = NotebookEmbeddedContentCommit(reference: content.reference, operationID: content.operationID)
+        let observation = NotebookEmbeddedContentStageObservation(commit: receipt, payload: content.payload)
+        let previousObservation = binding.stageObservation
+        binding.stageObservation = observation
+        defer { binding.stageObservation = previousObservation }
+        let accepted = restore(text: next, actionName: String(localized: "Insert Mini App", bundle: .module))
+        if observation.content != nil {
+            // The original refresh recorded this applied draft before host reentry.
+            // Do not overwrite a newer operation's receipt or revive a retired owner.
+            if embeddedContentBinding === binding, binding.generation == loadCount {
+                updateEmbeddedContentViews()
+            }
+            return receipt
+        }
+        // AppKit can refuse restore's nested edit even when restore returns true.
+        // A refused insertion must leave the caller able to retry the same content.
+        if !accepted || (embeddedContentBinding === binding && binding.generation == loadCount
+                         && before.utf8.elementsEqual(text.utf8)) {
             throw NotebookEmbeddedContentError.readOnly
         }
-        let receipt = NotebookEmbeddedContentCommit(reference: content.reference, operationID: content.operationID)
-        binding.staged[content.reference.instanceID] = receipt
-        updateEmbeddedContentViews()
-        return receipt
+        throw NotebookEmbeddedContentError.staleRevision
     }
 
     /// The existing Void callback keeps its no-op behavior and uses the same typed
