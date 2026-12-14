@@ -1,0 +1,20 @@
+{
+  "reviewer": "/root/yael_pinkha",
+  "reviewType": "source review only",
+  "sourceSHA": "3ba44564c7b06fab85ced0fd6c532b41f2808e08",
+  "engineSHA256": "8b0b2d46927704335549b7c616ec9525d3214229987e114040eefd1d9f71f5ce",
+  "result": "SOURCE_CLEAR",
+  "reviewedScope": [
+    "hasConsistentAssetPaths",
+    "applyUnlocked",
+    "normalized",
+    "locked",
+    "four public apply fixtures"
+  ],
+  "findings": [
+    "Dictionary path comparison matches the existing normalizer target map. Data equality preserves exact content. The map is scoped to one note; repeated identical bytes remain accepted.",
+    "The existing aggregate 128 MiB bound is evaluated before the new byte comparisons. Rejection precedes destination creation, ledger load/recovery, note or asset writes, checkpoint and durable acknowledgement.",
+    "Public apply still enters the original lock helper and may create the state directory and sync.lock. Do not claim zero filesystem writes."
+  ],
+  "nativeAcceptance": "separately recorded baseline and candidate receipts; no native execution claimed by reviewer"
+}
