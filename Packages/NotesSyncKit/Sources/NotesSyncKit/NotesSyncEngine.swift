@@ -468,11 +468,9 @@ public actor NotesSyncEngine {
         guard snapshot.complete else { throw Failure.incomplete }
         guard snapshot.version == 1, !snapshot.runID.isEmpty, !snapshot.sourceID.isEmpty,
               snapshot.notes.count <= 25_000, Set(snapshot.notes.map(\.id)).count == snapshot.notes.count,
-              snapshot.notes.allSatisfy({
-                  !$0.id.isEmpty && $0.markdown.utf8.count <= 8 * 1024 * 1024
-                      && Self.hasConsistentAssetPaths($0.assets)
-              }),
-              snapshot.notes.reduce(0, { $0 + $1.markdown.utf8.count + $1.assets.reduce(0, { $0 + $1.data.count }) }) <= 128 * 1024 * 1024 else {
+              snapshot.notes.allSatisfy({ !$0.id.isEmpty && $0.markdown.utf8.count <= 8 * 1024 * 1024 }),
+              snapshot.notes.reduce(0, { $0 + $1.markdown.utf8.count + $1.assets.reduce(0, { $0 + $1.data.count }) }) <= 128 * 1024 * 1024,
+              snapshot.notes.allSatisfy({ Self.hasConsistentAssetPaths($0.assets) }) else {
             throw Failure.invalid(NotesSyncText.text("The export manifest is invalid or contains duplicate identities."))
         }
         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
