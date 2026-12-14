@@ -1,0 +1,55 @@
+--- a068/Tools/Validation/composer8/ci_support.py
++++ successor/Tools/Validation/composer8/ci_support.py
+@@ -4,7 +4,7 @@
+ 
+ SOURCE_SHA = "3e87dfad136ee74914293e0b8d6a0b3667e67fda"
+ MANIFEST_SHA = "aefe8f9a7e546ed960da8707d147339b43e7b9c2e3ee5e895b4d33d5e57bea93"
+-BRANCH = "refs/heads/test/notebook-miniapps-composer8-apphost01-yoav-20261213-3ebed39c"
++BRANCH = "refs/heads/test/notebook-miniapps-composer8-apphost02-yoav-20261214-3ebed39c"
+ DEVELOPER = "/Applications/Xcode_27.0.app/Contents/Developer"
+ GIB = 1024 ** 3
+ SOURCE_PARENT_SHA = "7f8476d01685a2b03dd1ef4a2024cb57ce8eb1af"
+--- a068/Tools/Validation/composer8/submit_gui_job.py
++++ successor/Tools/Validation/composer8/submit_gui_job.py
+@@ -13,8 +13,8 @@
+ assert re.fullmatch(r"[a-z0-9-]+", name)
+ q = d / (name + ".plist")
+ assert not q.exists()
+-label = "com.notebook.qa.action5." + name
+-program = [c["python"], "-B", str(Path(c["source"]) / "Tools/Validation/action5" /
++label = "com.notebook.qa.composer8." + name
++program = [c["python"], "-B", str(Path(c["source"]) / "Tools/Validation/composer8" /
+                                     (phase + "_only.py")), str(root)]
+ q.write_bytes(plistlib.dumps({
+     "Label": label, "ProgramArguments": program, "RunAtLoad": True,
+--- a068/Tools/Validation/composer8/product_retention.py
++++ successor/Tools/Validation/composer8/product_retention.py
+@@ -134,7 +134,7 @@
+             assert not any(p.is_symlink() for p in source_result.rglob("*")), "Unexpected xcresult symlink"
+             shutil.copytree(source_result, destination / name, dirs_exist_ok=True)
+     c = context(root)
+-    shutil.copy2(Path(c["source"]) / "Tools/Validation/action5/manifest.json", destination / "SOURCE-MANIFEST.json")
++    shutil.copy2(Path(c["source"]) / "Tools/Validation/composer8/manifest.json", destination / "SOURCE-MANIFEST.json")
+     index = [{"path": str(p.relative_to(destination)), "bytes": p.stat().st_size,
+               "sha256": file_sha(p)} for p in sorted(destination.rglob("*")) if p.is_file()]
+     save(root / "delivery", "RECEIPTS-INDEX.json", {"sourceSHA": SOURCE_SHA, "files": index})
+--- a068/.github/workflows/notebook-composer8.yml
++++ successor/.github/workflows/notebook-composer8.yml
+@@ -3,7 +3,7 @@
+ on:
+   push:
+     branches:
+-      - test/notebook-miniapps-composer8-apphost01-yoav-20261213-3ebed39c
++      - test/notebook-miniapps-composer8-apphost02-yoav-20261214-3ebed39c
+     paths:
+       - Tools/Validation/composer8/DISPATCH-V3-20261213.json
+ 
+@@ -16,7 +16,7 @@
+ 
+ jobs:
+   composer8:
+-    if: github.ref == 'refs/heads/test/notebook-miniapps-composer8-apphost01-yoav-20261213-3ebed39c' && github.event.repository.private == false
++    if: github.ref == 'refs/heads/test/notebook-miniapps-composer8-apphost02-yoav-20261214-3ebed39c' && github.event.repository.private == false
+     runs-on: xcode-27
+     timeout-minutes: 35
+     env:

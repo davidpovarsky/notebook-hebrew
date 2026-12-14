@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "status": "SOURCE_REVIEW_REQUIRED_BEFORE_SINGLE_TRIGGER",
+  "preparedAt": "2026-12-14T00:16:47.572446+00:00",
+  "sourceSHA": "3e87dfad136ee74914293e0b8d6a0b3667e67fda",
+  "sourceParentSHA": "7f8476d01685a2b03dd1ef4a2024cb57ce8eb1af",
+  "producerSHA": "621ab8ce82f122063c0c879219cfa1b1d93fd229",
+  "predecessorControl": "a06897b4e85c18e017dbd97ebfc5a294c6ff7963",
+  "precedingRun": 49181584052,
+  "precedingFailureProof": "9021db04d1320c9ef88031fb0ba3571a34c32d5b",
+  "precedingActualGUICustody": "UNQUALIFIED; do not reinterpret original broad closure flag",
+  "triggerBranch": "test/notebook-miniapps-composer8-apphost02-yoav-20261214-3ebed39c",
+  "manifestSHA256": "aefe8f9a7e546ed960da8707d147339b43e7b9c2e3ee5e895b4d33d5e57bea93",
+  "sourceInputCount": 2154,
+  "expectedNativeCases": 8,
+  "nativeStatus": "NOT_RUN",
+  "sourceChanged": false,
+  "selectorOrAssertionChange": false,
+  "capacityOrDeadlineChange": false,
+  "exactRuntimeDelta": [
+    "submit label action5 to composer8",
+    "submit worker directory action5 to composer8",
+    "retention manifest directory action5 to composer8",
+    "ci_support and workflow trigger branch01 to02 only"
+  ],
+  "runtimeFiles": [
+    {
+      "path": "Tools/Validation/composer8/manifest.json",
+      "bytes": 761123,
+      "sha256": "aefe8f9a7e546ed960da8707d147339b43e7b9c2e3ee5e895b4d33d5e57bea93",
+      "changed": false
+    },
+    {
+      "path": "Tools/Validation/composer8/ci_support.py",
+      "bytes": 14541,
+      "sha256": "97ca8355ea6dcb5e3cdb6932f55ec1894c00b67878c0da4c8de76e74b0afb8a9",
+      "changed": true
+    },
+    {
+      "path": "Tools/Validation/composer8/submit_gui_job.py",
+      "bytes": 1498,
+      "sha256": "d03df5b84b2513e4a4602a5b78c1f036841b2b5fbb689f0166f83720cbd056de",
+      "changed": true
+    },
+    {
+      "path": "Tools/Validation/composer8/build_only.py",
+      "bytes": 6723,
+      "sha256": "e7246f00351c58b50525805ec5b60cbfeda90d3e65dce0f69f7a99f09d6174c9",
+      "changed": false
+    },
+    {
+      "path": "Tools/Validation/composer8/test_only.py",
+      "bytes": 7666,
+      "sha256": "b172b100c307ffcd56648f610bd989c549ad51665092ce47f0d33116439b0248",
+      "changed": false
+    },
+    {
+      "path": "Tools/Validation/composer8/coordinator.py",
+      "bytes": 23210,
+      "sha256": "ab6c2f97bd8d8dc6cffdd70df8c90f086088d369b346c543198b94f08b16472d",
+      "changed": false
+    },
+    {
+      "path": "Tools/Validation/composer8/product_retention.py",
+      "bytes": 8279,
+      "sha256": "b930890588fc61e8b5b0b2046961ef1b3db5cd67f5e6aeffce7f3305308f3d7b",
+      "changed": true
+    },
+    {
+      "path": "Tools/Validation/composer8/xcode_support.py",
+      "bytes": 26766,
+      "sha256": "af42c60b970d78cd7668a778ffd8847531ae0d697f318efc33abcf6c6eb61af1",
+      "changed": false
+    },
+    {
+      "path": "Tools/Validation/composer8/app_process.py",
+      "bytes": 14279,
+      "sha256": "5e6f3d61914927c52666a81fcd2ac50fb57b490286df4aff3ee8a3a15b1bd9ca",
+      "changed": false
+    },
+    {
+      "path": "Tools/Validation/composer8/original-Package.resolved",
+      "bytes": 6230,
+      "sha256": "af310a76bacc76462ec56ce03593c27b9deab00aab35553740f352df337a2bdd",
+      "changed": false
+    },
+    {
+      "path": ".github/workflows/notebook-composer8.yml",
+      "bytes": 2796,
+      "sha256": "6001ec101c8a7b50871fdf6dcba5947e07001e3449ed817c1b58e9eb9f32de9f",
+      "changed": true
+    }
+  ],
+  "wholeRuntimeFilesUnchanged": [
+    "manifest.json",
+    "build_only.py",
+    "test_only.py",
+    "coordinator.py",
+    "xcode_support.py",
+    "app_process.py",
+    "original-Package.resolved"
+  ],
+  "allOtherSourceDefinitionsPreservedByReverseEquality": true,
+  "crossFileChecks": {
+    "checkerSHA256": "4815a86d5b4cf1dd3f9c4f22b48eef743e4ce2c9cc2011f73f6132415ef7851b",
+    "resultSHA256": "eb1847c44dd47b32a78604b6a83adb3e047a12b05d7bff4dc3bf220fe6471329",
+    "currentPassCount": 13,
+    "predecessorFiveFailures": [
+      "build.label.submit.coordinator.close",
+      "build.worker.script.present.and.sparse",
+      "test.label.submit.coordinator.close",
+      "test.worker.script.present.and.sparse",
+      "retention.manifest.same.source.and.sparse"
+    ],
+    "actualExecution": false
+  },
+  "deltaSHA256": "ba717857ee722b4d12342128994827a70c6e2e255dfd0e9189d89c8e3c2c5e7c",
+  "oldReview": "PREDECESSOR-CONTROL-REVIEW.json"
+}

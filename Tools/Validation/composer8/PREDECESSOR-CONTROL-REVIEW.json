@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "status": "SOURCE_REVIEW_CANDIDATE_NOT_DISPATCHED",
+  "preparedAt": "2026-12-13T23:43:23.962032+00:00",
+  "sourceSHA": "3e87dfad136ee74914293e0b8d6a0b3667e67fda",
+  "sourceParentSHA": "7f8476d01685a2b03dd1ef4a2024cb57ce8eb1af",
+  "canonicalProductFix": "2ec85a0f7932b152bed124f60827d18025014912",
+  "originalAppHostSource": "bd550698e0cb80ffe3c5aeb39471cce46cb95c3d",
+  "predecessorControlCommit": "8f14cb43fa32be30a8ff8db5f88c3b431d7bd356",
+  "producerSHA": "621ab8ce82f122063c0c879219cfa1b1d93fd229",
+  "manifestSHA256": "aefe8f9a7e546ed960da8707d147339b43e7b9c2e3ee5e895b4d33d5e57bea93",
+  "inputCount": 2154,
+  "sourceBytes": 61484568,
+  "sourceInputs": {
+    "path": "Tools/Validation/composer8/SourceChecks/SOURCE-INPUTS.json",
+    "sha256": "3bbdb80e1e0060bb1aa7719a39fb67a3a89ec96e2ee1d5a1a18c02eca215c028"
+  },
+  "scope": {
+    "scope": "ORIGINAL_MACOS_ACTION5_AND_COMPOSER3_APP_HOST",
+    "testSources": [
+      {
+        "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookMiniAppActionOwnershipTests.swift",
+        "sha256": "85c8367cb6c18855b7e60d69bd92683682773b11f7e99dc7a35f2634125e8dd5",
+        "bytes": 20556
+      },
+      {
+        "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookMiniAppComposerLifecycleTests.swift",
+        "bytes": 14195,
+        "sha256": "0c022ba79f3ff4d1cead10db96d8bc192b26c19a6e43683c5e75da385725a0ff"
+      }
+    ],
+    "expectedTests": 8,
+    "testModule": "NotebookInlineMiniAppsTests",
+    "testTarget": "NotebookMiniAppsActionNativeTests",
+    "appTarget": "NotebookMiniAppsActionNativeHost",
+    "newBuild": true,
+    "originalSwiftUIHostSHA256": "3b9efc23b1f8fbc5a47c9d8f825235224235b36ca9da5892dfeb0af30684643f",
+    "priorNative15Rerun": false,
+    "priorAdapter14Rerun": false,
+    "priorComponentSets2Rerun": false,
+    "priorRemaining20Rerun": false,
+    "originalUIKitMounted14Credit": false,
+    "originalNative59Credit": false,
+    "realApplicationLifecycleRequired": true,
+    "fullDocumentOrRendererAcceptance": false,
+    "testClasses": [
+      "NotebookMiniAppActionOwnershipTests",
+      "NotebookMiniAppComposerLifecycleTests"
+    ],
+    "originalFiveActionAssertionsUnchanged": true,
+    "newComposerLifetimeCases": 3
+  },
+  "resources": {
+    "host": "existing xcode-27 standard isolated GitHub VM",
+    "sharedMac": false,
+    "workRAMGiB": 2,
+    "additionalRAMReserveGiB": 0.5,
+    "jobs": 1,
+    "buildOwnIncrementalGiB": 4,
+    "buildTransientGiB": 1,
+    "freshDependencyGiB": 4,
+    "testAdditionalGiB": 0.25,
+    "OSDiskMarginGiB": 4,
+    "ordinaryDiskMarginGiB": 0.5,
+    "buildGrowthGiB": 9,
+    "testTotalGrowthGiB": 9.25,
+    "peakMeasured": false,
+    "hardRSSCap": false,
+    "policy": "Same existing isolated-VM original native allowance; not a new measured footprint or resource guarantee"
+  },
+  "deadlines": {
+    "resolve": 240,
+    "settings": 60,
+    "buildForTesting": 900,
+    "buildWhole": 1260,
+    "focusedNative": 300,
+    "eachXcresultExtraction": 60,
+    "testWhole": 480,
+    "jobs": 1,
+    "workflowMinutes": 35
+  },
+  "delta": [
+    "New source and immutable manifest binds originalAppKit host plus reviewed composer lifetime fix and3 native fixtures.",
+    "Exactly originalAction5 plus composer3, two classes in same real XCTest target; selected by exact class/method and strict total8.",
+    "Namespaces and branch change; all original capacity/dependency/GUI/custody/app lifecycle/signatures/resources/retention gates remain.",
+    "No rerun or credit for accepted20,15,14,2 or original13dc59/UIKitmounted14."
+  ],
+  "sourceControlChecks": {
+    "path": "Tools/Validation/composer8/SourceChecks/RESULT.json",
+    "sha256": "f6642d9ad901b2ac9dcf96a99e44959125527a05f246eccf8d767ee229a424e8",
+    "scriptSHA256": "d7551b8b9a6eeead12829b90114ab396d3abafaa7ad00f9e1a1a5468699d9b55",
+    "count": 17,
+    "status": "SOURCE_CONTROL_CHECKS_PASS",
+    "native": "NOT_RUN"
+  },
+  "unchangedCustodyDefinitions": [
+    "capacity",
+    "checked_output",
+    "context",
+    "group_members",
+    "growth",
+    "journal",
+    "now",
+    "qualified_group",
+    "run_owned",
+    "same_process",
+    "save",
+    "sha",
+    "terminate_group",
+    "worker_entry"
+  ],
+  "unchangedXcodeDefinitions": [
+    "seed_metadata",
+    "xcode_command",
+    "location_key",
+    "verify_dependencies",
+    "decode_build_settings",
+    "validate_build_settings",
+    "descriptor_layout",
+    "verify_built_host"
+  ],
+  "runtimeFiles": [
+    {
+      "path": "Tools/Validation/composer8/DISPATCH-V3-20261213.json",
+      "bytes": 1007,
+      "sha256": "805b80429f1534f04c9e67515702fdc90c18041829753976167a80bbba731942"
+    },
+    {
+      "path": "Tools/Validation/composer8/app_process.py",
+      "bytes": 14279,
+      "sha256": "5e6f3d61914927c52666a81fcd2ac50fb57b490286df4aff3ee8a3a15b1bd9ca"
+    },
+    {
+      "path": "Tools/Validation/composer8/build_only.py",
+      "bytes": 6723,
+      "sha256": "e7246f00351c58b50525805ec5b60cbfeda90d3e65dce0f69f7a99f09d6174c9"
+    },
+    {
+      "path": "Tools/Validation/composer8/ci_support.py",
+      "bytes": 14541,
+      "sha256": "5004bd56f777d2f8dc14972f30e901417066ce5249fb0747700260b0cbc41282"
+    },
+    {
+      "path": "Tools/Validation/composer8/coordinator.py",
+      "bytes": 23210,
+      "sha256": "ab6c2f97bd8d8dc6cffdd70df8c90f086088d369b346c543198b94f08b16472d"
+    },
+    {
+      "path": "Tools/Validation/composer8/manifest.json",
+      "bytes": 761123,
+      "sha256": "aefe8f9a7e546ed960da8707d147339b43e7b9c2e3ee5e895b4d33d5e57bea93"
+    },
+    {
+      "path": "Tools/Validation/composer8/original-Package.resolved",
+      "bytes": 6230,
+      "sha256": "af310a76bacc76462ec56ce03593c27b9deab00aab35553740f352df337a2bdd"
+    },
+    {
+      "path": "Tools/Validation/composer8/product_retention.py",
+      "bytes": 8277,
+      "sha256": "44ce2fe7a0d060567953365d203e74b1225e5cea2dce6e006df34923b325e480"
+    },
+    {
+      "path": "Tools/Validation/composer8/submit_gui_job.py",
+      "bytes": 1494,
+      "sha256": "396893713613fb61f6c2dd8e30c06824af8167b502aef6ca1a0be75727113ab1"
+    },
+    {
+      "path": "Tools/Validation/composer8/test_only.py",
+      "bytes": 7666,
+      "sha256": "b172b100c307ffcd56648f610bd989c549ad51665092ce47f0d33116439b0248"
+    },
+    {
+      "path": "Tools/Validation/composer8/xcode_support.py",
+      "bytes": 26766,
+      "sha256": "af42c60b970d78cd7668a778ffd8847531ae0d697f318efc33abcf6c6eb61af1"
+    }
+  ],
+  "workflow": {
+    "path": ".github/workflows/notebook-composer8.yml",
+    "sha256": "a654a8a3e687a2b967144ecad3fb61a67bec7d8bcf81c2e208a81806d9774348"
+  },
+  "native": "NOT_RUN",
+  "AppleBuild": "NOT_RUN",
+  "oldAppHost04Retry": "PREPARED_UNTRIGGERED; remain frozen and do not run concurrently with successor",
+  "peerSourceReviews": {
+    "IlanProductAndNew3": "SOURCE PASS for2ec/5a5e/0c022; no Native claim",
+    "IlanPBX": "SOURCE PASS for3e87/f1fdd0d6; no controller or Native claim"
+  }
+}
