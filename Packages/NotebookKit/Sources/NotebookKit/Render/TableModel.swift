@@ -132,14 +132,12 @@ final class TableModel {
     /// table shows its Markdown, as all of them do with Settings › Text › Edit tables as Markdown.
     /// A row being written by hand, its closing pipe still to come where the header has one, shows its Markdown too.
     nonisolated static func fitsGrid(_ units: [UInt16], lines: [MarkdownLine], columns: Int) -> Bool {
-        func closes(_ range: NSRange) -> Bool {
-            var end = range.upperBound
-            while end > range.location, units[end - 1] == 32 || units[end - 1] == 9 { end -= 1 }
-            return end > range.location && units[end - 1] == 124 && (end - 2 < range.location || units[end - 2] != 92)
-        }
         guard let first = lines.first else { return false }
-        let closed = closes(first.range)
-        return lines.allSatisfy { MarkdownParser.tableSlots(units, $0.range).count == columns && closes($0.range) == closed }
+        let closed = MarkdownParser.tableHasClosingPipe(units, first.range)
+        return lines.allSatisfy {
+            MarkdownParser.tableSlots(units, $0.range).count == columns &&
+            MarkdownParser.tableHasClosingPipe(units, $0.range) == closed
+        }
     }
 
     /// Where a cell's text is, or in an empty cell where typing goes: after the space that follows the pipe, as Tab

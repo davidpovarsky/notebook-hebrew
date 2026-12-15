@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-14T22:17:21.235687+00:00",
+  "kind": "source-review-only",
+  "reviewer": "/root/noam_documents",
+  "source": "6c27d7c76324ec71cbc983d86ec5d8c20aabbca6",
+  "fixtureSHA256": "7fd7b3abea3cc237dbf74c94623501ad2a17ed43b1765d262465566a7970abd0",
+  "decision": "SOURCE_CLEAR",
+  "review": "Read the five setting-isolation lines: saved before init, restored with defer including throws. Product delta limited to backslash parity within the row and the two original callers. Scanner/inline/typing unchanged. Empty/odd/plain controls and UTF-16 offset remain valid; final trimming still requires end>start, preserving a single pipe row. Native baseline5 and candidate9 remain required.",
+  "nativeState": "NOT_RUN"
+}
