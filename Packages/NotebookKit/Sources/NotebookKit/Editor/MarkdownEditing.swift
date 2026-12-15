@@ -103,15 +103,12 @@ enum MarkdownEditing {
         let text = document.text
         // Each line's part of the selection, after its list marker, without the spaces around it.
         var parts: [(part: NSRange, spans: [Span])] = []
-        var location = selection.location
-        while location <= NSMaxRange(selection), location <= text.length {
-            let line = document.line(at: location)
+        for line in document.lines(in: selection) {
             let start = max(selection.location, line.contentStart)
             let end = min(NSMaxRange(selection), NSMaxRange(line.range))
             if end > start, let part = document.trimmed(NSRange(location: start, length: end - start)) {
                 parts.append((part, document.spans(on: line.range).filter { $0.style == style }))
             }
-            location = NSMaxRange(line.range) + 1
         }
         guard !parts.isEmpty else {
             return toggle(style, at: selection.location, in: document, restoring: nil).state
@@ -385,6 +382,7 @@ enum MarkdownEditing {
         }
         let document = Document(text, syntax: state.syntax)
         let line = document.line(at: caret)
+        guard caret <= NSMaxRange(line.range) else { return nil }
         let spans = document.spans(on: line.range)
 
         // The line breaks after the styles that end at the caret, or before those that start there.
@@ -422,16 +420,17 @@ enum MarkdownEditing {
                 if line.isList, nested, let out = outdent(in: State(text, caret: caret, syntax: state.syntax)) { return out }
                 let prefix = NSRange(location: line.marker.location, length: line.contentStart - line.marker.location)
                 // In AsciiDoc a line right under an item is its text: a blank line ends the list.
-                let ending = state.syntax == .asciidoc && line.isList ? "\n" : ""
+                let ending = state.syntax == .asciidoc && line.isList ? document.lineBreak(for: line) : ""
                 return document.applying([(prefix, ending)], to: NSRange(location: caret, length: 0))
             }
             continuation = document.string(NSRange(location: line.range.location, length: line.indent)) + nextMarker(after: line, in: document)
         }
         guard changed || !open.isEmpty || split != caret || !continuation.isEmpty else { return nil }
         let replaced = NSRange(location: line.range.location, length: line.range.length)
-        let newLine = left + "\n" + continuation + reopened + right
+        let lineBreak = document.lineBreak(for: line)
+        let newLine = left + lineBreak + continuation + reopened + right
         let enteredMarks = entered.reduce(0) { $0 + $1.opening.length }
-        let newCaret = line.range.location + left.utf16.count + 1 + continuation.utf16.count + reopened.utf16.count + enteredMarks
+        let newCaret = line.range.location + left.utf16.count + lineBreak.utf16.count + continuation.utf16.count + reopened.utf16.count + enteredMarks
         return document.replacing(replaced, with: newLine, caret: newCaret)
     }
 
@@ -569,6 +568,7 @@ enum MarkdownEditing {
         let caret = state.selection.location
         guard !document.isInFence(caret) else { return nil }
         let line = document.line(at: caret)
+        guard caret <= NSMaxRange(line.range) else { return nil }
         let before = document.string(NSRange(location: line.range.location, length: caret - line.range.location))
         let after = document.string(NSRange(location: caret, length: NSMaxRange(line.range) - caret))
         let asciidoc = document.syntax == .asciidoc
@@ -827,13 +827,34 @@ enum MarkdownEditing {
 
         /// The lines a selection touches; at a caret, its line.
         func lines(in selection: NSRange) -> [Line] {
-            var lines = [line(at: selection.location)]
-            while NSMaxRange(lines.last!.range) < NSMaxRange(selection) {
-                lines.append(line(at: NSMaxRange(lines.last!.range) + 1))
+            var current = line(at: selection.location)
+            var lines = [current]
+            let selectionEnd = NSMaxRange(selection)
+            while NSMaxRange(current.range) < selectionEnd {
+                let next = lineEnd(includingBreakOf: current)
+                // A selection of whole lines ends at the start of the next one, which isn't selected.
+                guard next < selectionEnd else { break }
+                current = line(at: next)
+                lines.append(current)
             }
-            // A selection of whole lines ends at the start of the next one, which isn't selected.
-            if lines.count > 1, lines.last!.range.location == NSMaxRange(selection) { lines.removeLast() }
             return lines
+        }
+
+        private func lineEnd(includingBreakOf line: Line) -> Int {
+            NSMaxRange(text.lineRange(for: NSRange(location: line.range.location, length: 0)))
+        }
+
+        /// The current line's separator, or the previous one for an unterminated last line.
+        func lineBreak(for line: Line) -> String {
+            let contentEnd = NSMaxRange(line.range)
+            let fullEnd = lineEnd(includingBreakOf: line)
+            if contentEnd < fullEnd {
+                return string(NSRange(location: contentEnd, length: fullEnd - contentEnd))
+            }
+            guard line.range.location > 0 else { return "\n" }
+            let previous = MarkdownSyntax.lineRange(at: line.range.location - 1, in: text)
+            let previousContentEnd = NSMaxRange(previous)
+            return string(NSRange(location: previousContentEnd, length: line.range.location - previousContentEnd))
         }
 
         /// The line before this one.
