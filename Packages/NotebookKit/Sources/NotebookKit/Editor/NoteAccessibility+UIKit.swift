@@ -49,6 +49,7 @@ final class NoteReader {
         }
         let all: [Any] = above + readingElements().map { element -> Any in
             if case .picture(_, let url?) = element.item.hit, let canvas = canvases[url] { return canvas }
+            if let embedded = view.controller?.embeddedContentView(at: element.item.range.location) { return embedded }
             return element
         }
         given = (above, canvases, all)
@@ -353,8 +354,14 @@ extension EditorController {
     var writingAccessibilityActions: [UIAccessibilityCustomAction]? {
         guard textView.isFirstResponder, let line = document.lines[safe: document.lineIndex(containing: selection.location)],
               case .listItem(let item) = line.kind, item.isTask else { return nil }
+        // An action retained by assistive UI belongs to this selection and load.
+        let load = loadCount
+        let generation = inspectionGeneration
+        let selectedRange = selection
         return [UIAccessibilityCustomAction(name: item.checked ? String(localized: "Mark as Not Done", bundle: .module) : String(localized: "Mark as Done", bundle: .module)) { [weak self] _ in
-            guard let self else { return false }
+            guard let self, self.textView.isFirstResponder, self.textView.isEditable,
+                  self.loadCount == load, self.inspectionGeneration == generation,
+                  self.selection == selectedRange else { return false }
             self.toggleChecked()
             UIAccessibility.post(notification: .announcement, argument: Self.todoState(item.checked ? .open : .done))
             return true

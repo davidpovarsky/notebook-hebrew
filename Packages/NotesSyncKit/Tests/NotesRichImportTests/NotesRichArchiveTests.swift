@@ -244,8 +244,7 @@ final class NotesRichArchiveTests: XCTestCase {
         let result = try NotesRichArchive.convert(original)
         let expected = [
             "unrepresentedMinimumHeight", "unrepresentedTableBorder",
-            "unrepresentedTableBorderCollapse", "unrepresentedTablePadding",
-            "unrepresentedTableVerticalAlignment"
+            "unrepresentedTableBorderCollapse"
         ]
         XCTAssertEqual(result.limitations, expected)
         let report = try XCTUnwrap(result.resources.first { $0.path == "rich-assets/import-limitations.json" })

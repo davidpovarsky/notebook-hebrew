@@ -1,0 +1,158 @@
+{
+  "schema": "pinkha-hanlin-original-application-source-v2",
+  "ready": false,
+  "repository": "https://github.com/davidpovarsky/hanlin-ai.git",
+  "revision": "9de976190130be3d22a8d67efd769cb74b657737",
+  "basisRevision": "8b23f24f22ec27474c7acdbdc549b71e811284ec",
+  "packageName": "HanlinSDK",
+  "destination": "Dependencies/Hanlin",
+  "products": [
+    "HanlinAgentActivityCore",
+    "HanlinAgentActivityUI",
+    "HanlinAgentCore",
+    "HanlinApplication",
+    "HanlinChatCore",
+    "HanlinChatUI",
+    "HanlinExternalBridge",
+    "HanlinExternalBridgeUI",
+    "HanlinHostContracts",
+    "HanlinMiniAppCore",
+    "HanlinMiniAppsBridge",
+    "HanlinMiniAppsPicker",
+    "HanlinMiniAppsUI",
+    "HanlinPersistenceAdapters",
+    "HanlinPlatformContracts",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinScriptUI",
+    "HanlinTextStudioMiniApp",
+    "HanlinTorahTools"
+  ],
+  "bootstrap": {
+    "Scripts/SDK/install.py": {
+      "gitBlob": "57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+      "bytes": 28012,
+      "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301"
+    },
+    "Scripts/SDK/native_artifacts.py": {
+      "gitBlob": "1452ae391816d1b35fe20818816bf3df87889cb6",
+      "bytes": 57346,
+      "sha256": "08b6e367c2deb42c460656c478af66283e375b18b9fd6d50a44a027e239c3fb2"
+    }
+  },
+  "manifestInputs": {
+    "Packages/HanlinAgentSDK/Package.swift": "e3fd67bdf7296b35d72340557fb433aec5cb977c0f49c95048f8b2198f962b6c",
+    "Packages/HanlinAppExtensionsSDK/Package.swift": "f4dab0e973b57ead0d7092aa392cbda81904ffd0eed4c3a3f847bb6e30ce83c9",
+    "Packages/HanlinExpoNativeAPI/Package.swift": "0bc33cff1bb8c3bb532926e90b718cd7655500ba4acffce125307f361dbade3c",
+    "Packages/HanlinExpoRuntime/Package.swift": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490",
+    "Packages/HanlinExpoWidgetSubset/Package.swift": "ed50b8b4f6ee4532ff3ed2af82d7994c7718e958387495280f9a939218323a41",
+    "Packages/HanlinExternalBridge/Package.swift": "077e203d5d653c73dea2a9208f68672480afb7f4dae341fabce5e38405f0df67",
+    "Packages/HanlinMiniAppsBridge/Package.swift": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e",
+    "Packages/HanlinNativeScriptRuntime/Package.swift": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+    "Packages/HanlinParityMiniApp/Package.swift": "66025f0b1fb7db7db9b8a24426319b651858f3454295780ee807edd335cec90b",
+    "Packages/HanlinPlatform/Package.swift": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+    "Packages/HanlinPresentationSDK/Package.swift": "0642766cf6135ed0a6f5026709bac414b085f91fd7a9a319ba5401c999956f8c",
+    "Packages/HanlinProductSplit/Package.swift": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a",
+    "Packages/HanlinQuickJS/Package.swift": "3b3e64732c71724b027fd28236f635073d02a3c208cbd9060fafaf802a47480e",
+    "Packages/HanlinSefariaMiniApp/Package.swift": "7ac94c46688313d32e03c2ffa3bb74c1f1dc00fc8b0b8b7322ae1286b918d50c",
+    "Packages/HanlinSkillFormat/Package.swift": "3878f654329884843943a463a901537c45f894b198a4bc9b9b9169410dc66741",
+    "Packages/HanlinTextStudioMiniApp/Package.swift": "d2049eb9401b85c9ab1734a369b818f930db964aee7ce7bb7bf865ec21af291d",
+    "Packages/HanlinTorahTools/Package.swift": "3dbd7dc864bf80458a480742f87912385981cdd2a5136b362d7af8ca50cd113a",
+    "Packages/HanlinWidgetSDK/Package.swift": "e904096c9681b865223482549521137854e5da1c9a69cb0e7100760a592f1658",
+    "Packages/HanlinWikipediaMiniApp/Package.swift": "01b8cc014f8a5e853b644947fd6684df56b65b37feb08ef23f410fb56c902d8e",
+    "Packages/IOSSystemLite/Package.swift": "06c6721c4b59328ba4f78997c9a8b23330357db12d3a619207dc1bac8cb76bab",
+    "Packages/TorahLibraryKit/Package.swift": "4423074f870fe146b8914dc275db77aedef4cc1b6c0b856dfad844b65c3a21d6",
+    "AI_HLY/Downstream/RuntimeCore/Node/Package.swift": "ec559b80d6970b3c9487a7171c752d0c9184efae1dfc0c7b2181c7a23a185e8f",
+    "Packages/HanlinExpoNativeAPI/Artifacts/Package.swift": "fbecda25b56a15e366ea3743fc7d59c8bf9fa52b2614735ed99e988a7fcdbca4",
+    "Packages/HanlinExpoNativeAPI/Sources/Package.swift": "e8b1e3ffb8098f08dd99298df5c548caaef5e6e69ce92ae53d1e0f8c62370b02",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936",
+    "Vendor/NodeMobile/Package.swift": "3a62865fa76b8d306e37702c5964920492c9b0a2abcdd478258948a944049d61",
+    "Scripts/SDK/application_products.json": "4b6456ae89317c0802fe3d3768c01955b4b03cec2edf711312e17c5bbf4eeb25"
+  },
+  "requiredOriginalSource": {
+    "Packages/HanlinAgentSDK/Sources/HanlinAgentCore/HanlinAgentSession.swift": {
+      "gitBlob": "7bd3fce90c37a0a0469fd22fb82daea0a7549e9d",
+      "bytes": 92959,
+      "sha256": "c8d9fe61f0258c304f2c81e83b0420e3fdc035157339143ea01e5abff95969d8"
+    },
+    "AI_HLY/Downstream/SDK/HanlinApplicationHostModel.swift": {
+      "gitBlob": "9cc299509a769fcf98c242ff28232cfb3be2dbc7",
+      "bytes": 13763,
+      "sha256": "93d553639a2d64ff444af7f9e5b3e18042bcdd6a399f63ba4b62448fe9f002ef"
+    },
+    "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSharedConversationAccess.swift": {
+      "gitBlob": "69f898de9efc5afd70ffc7a985a0b887cd977632",
+      "bytes": 2782,
+      "sha256": "a7392e376b6f58c0f23e8668f811bdfb8b14cc0b7301af5b6848892e876aa212"
+    },
+    "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSharedExecutionConversationStore.swift": {
+      "gitBlob": "5ad1bab1f3f8a8ced4450f2b854d87940a6880a8",
+      "bytes": 2950,
+      "sha256": "32ec5a9e85e1cd3f3806a851248925550a2e4edf70d47cd801dc4251773818c4"
+    },
+    "Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/HanlinSQLiteConversationStore.swift": {
+      "gitBlob": "b6f54f0f60a5629c115f3bd744b8cdacb51a0f34",
+      "bytes": 33550,
+      "sha256": "ca24e7b8b43e67b23b13bab529f9eeab04c23a6eae4d874d9646a74c95865e4d"
+    },
+    "docs/native-artifacts.json": {
+      "gitBlob": "94df60c2e4d7f02e4748c03fcac2a1f4bc2ac987",
+      "bytes": 29918,
+      "sha256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b"
+    },
+    "AI_HLY/Downstream/SDK/HanlinApplicationConfiguration.swift": {
+      "gitBlob": "c368c00f29e3a00fe19d46a599cac00e193083d7",
+      "bytes": 18950,
+      "sha256": "25d38439b5473d3736c678950abee5965142f8a55c66bf5972c2537351f7bac7"
+    },
+    "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift": {
+      "gitBlob": "63298b881b4985231547e1300e2e054b7d6d2183",
+      "bytes": 26561,
+      "sha256": "a653b5171b0dc71754846b107cc9783fa96d0774debc712334db6ad64d07c5a7"
+    },
+    "AI_HLY/Downstream/SDK/HanlinConversationController.swift": {
+      "gitBlob": "cd95a2fef77b96c4fa2d15f2a92b5b9e5be34bd1",
+      "bytes": 50743,
+      "sha256": "a9839d806b1e2004ab7355064697491ca9b17101e7241345a08d5fc890175358"
+    },
+    "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioModels.swift": {
+      "gitBlob": "37da37eb4dc577b70380200c47bee9c4b235891a",
+      "bytes": 2539,
+      "sha256": "1b3be1deda46fed2219e5e91a984e863b263b223cbbc3d0e333661c2cb2ba3dd"
+    },
+    "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioStore.swift": {
+      "gitBlob": "3ae5d9795517ada92e48f022d029b4bb3ee6b6b6",
+      "bytes": 24862,
+      "sha256": "2bc40a0587612eb3678b15700794a66c104ffbcc3e42932dc64d41a407adf6ad"
+    },
+    "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/NativeAppTextStudioViews.swift": {
+      "gitBlob": "24b87eb9761bd8aed65007d999834c9b79dcc33d",
+      "bytes": 36963,
+      "sha256": "03c6f8009ef717263b08fa499cc245c6f8aa1bccef21e266e7219620827d3e5f"
+    },
+    "Packages/HanlinTextStudioMiniApp/Sources/HanlinTextStudioMiniApp/TextStudioMiniApp.swift": {
+      "gitBlob": "32de2d5a45d7cd3fd314f758d7c01136ab23807d",
+      "bytes": 9191,
+      "sha256": "976ee9850a13ab2d6addacdb51118246493af13941835bd9fe537a7c47ca08d8"
+    },
+    "AI_HLY/ChatView.swift": {
+      "gitBlob": "62a8b4a3ffefbcc78c55ac979013f772248af356",
+      "bytes": 199820,
+      "sha256": "746c96f52ae7b6b85cff3403dc4850e49fe58d6d17249d0f478d94691bbba06a"
+    }
+  },
+  "activationRequirements": [
+    "Exact original graph/source review completed in SOURCE_ONLY scope; deliberate coherent profile selection is still required",
+    "Matching original native artifact catalog and producer must be available; no old artifact receipt may qualify this source",
+    "Activate an explicit successor contract only for the unchanged original installer and genuine independent --check; do not rewrite an installed marker",
+    "One canonical HanlinSDK dependency identity and exact original TorahInspectorKit dependency across the consumer graph",
+    "Actual complete Xcode resolution, Apple build, original entitlements/signatures/resources and hosted native acceptance",
+    "Actual model/provider UI, account/Space transition, cancellation and credential-generation acceptance remain separate"
+  ],
+  "runtimeAcceptance": false,
+  "originalGeneratedManifest": {
+    "gitBlob": "cd7098df4dcab5dd56b704adce172e3019bd8600",
+    "bytes": 7353,
+    "sha256": "0451f8e28c70249e348e3ede37a77d9e4befc7e0f79fa4c77f671a740187b4d2"
+  }
+}

@@ -1306,9 +1306,32 @@ final class SidebarOutlineView: NSOutlineView {
     }
 
     override func validateUserInterfaceItem(_ item: any NSValidatedUserInterfaceItem) -> Bool {
+        if item.action == #selector(undo(_:)) {
+            if let menuItem = item as? NSMenuItem { menuItem.title = undoManager?.undoMenuItemTitle ?? String(localized: "Undo", bundle: .module) }
+            if undoManager?.canUndo == true { return true }
+            guard let editor = controller?.workspace.editor, let manager = undoManager else { return false }
+            return editor.textView.undoManager === manager && editor.hasPendingEmbeddedContentInput
+        }
+        if item.action == #selector(redo(_:)) {
+            if let menuItem = item as? NSMenuItem { menuItem.title = undoManager?.redoMenuItemTitle ?? String(localized: "Redo", bundle: .module) }
+            return undoManager?.canRedo == true
+        }
         if item.action == #selector(copy(_:)) { return controller?.selectedURL != nil }
         if item.action == #selector(paste(_:)) { return controller?.pasteFolder != nil && Workspace.canPaste(from: appPasteboard) }
         return super.validateUserInterfaceItem(item)
+    }
+
+    /// The same window manager used by AppKit, after every affected note owner has joined its input.
+    @objc func undo(_ sender: Any?) { performNativeUndo(.undo) }
+    @objc func redo(_ sender: Any?) { performNativeUndo(.redo) }
+
+    private func performNativeUndo(_ direction: NotebookNativeUndoDirection) {
+        guard let workspace = controller?.workspace, let manager = undoManager else { return }
+        if workspace.deferNativeUndo(in: manager, direction: direction, isCurrent: { [weak self, weak manager] in
+            guard let self, let manager else { return false }
+            return self.controller?.workspace === workspace && self.undoManager === manager
+        }) { return }
+        direction.perform(in: manager)
     }
 }
 

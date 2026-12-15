@@ -110,6 +110,32 @@ struct MarkdownEditingTests {
         #expect(toggled(.bold, "- **‹one**\n- **two›**") == "- ‹one\n- two›")
     }
 
+    @Test func lineEndingsKeepMultilineFormattingAndListSelectionsIntact() {
+        #expect(toggled(.bold, "- ‹שלום\r\n- עוֹלָם›\n- untouched") == "- **‹שלום**\r\n- **עוֹלָם›**\n- untouched")
+        #expect(toggled(.bold, "- **‹שלום**\r\n- **עוֹלָם›**\n- untouched") == "- ‹שלום\r\n- עוֹלָם›\n- untouched")
+        #expect(marked(Editing.toggle(.bullet, in: state("‹one\r\ntwo\r\n›three"))) == "- ‹one\r\n- two\r\n›three")
+    }
+
+    @Test func lineEndingsStopEmptyListsWithoutTouchingTheNextLine() {
+        #expect(newline("- [ ] |\r\n- next") == "|\r\n- next")
+        #expect(newline("- |\r\n- next") == "|\r\n- next")
+        var asciiDoc = state("* |\r\n* next")
+        asciiDoc.syntax = .asciidoc
+        #expect(marked(Editing.insertNewline(in: asciiDoc)) == "\r\n|\r\n* next")
+    }
+
+    @Test func lineEndingsUseTheCurrentLineBreakInMixedDocuments() {
+        #expect(newline("top\n- one|\r\n- next") == "top\n- one\r\n- |\r\n- next")
+        #expect(newline("top\r\n- one|\n- next") == "top\r\n- one\n- |\n- next")
+        #expect(newline("- **one |two**\r\n- next") == "- **one** \r\n- **|two**\r\n- next")
+    }
+
+    @Test func lineEndingsAtEndOfFileUseThePreviousBreakOrLF() {
+        #expect(newline("top\nsecond\r\n- last|") == "top\nsecond\r\n- last\r\n- |")
+        #expect(newline("top\r\nsecond\n- last|") == "top\r\nsecond\n- last\n- |")
+        #expect(newline("- single|") == "- single\n- |")
+    }
+
     // MARK: Deleting
 
     func deletedBackward(_ text: String) -> String? {

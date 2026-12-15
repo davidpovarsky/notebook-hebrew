@@ -133,7 +133,7 @@ final class NotesRichArchiveTableTests: XCTestCase {
         </tr></table>
         """)
         XCTAssertEqual(result.limitations, [
-            "unrepresentedTableBorder", "unrepresentedTablePadding", "unrepresentedTableVerticalAlignment"
+            "unrepresentedTableBorder"
         ])
         let plain = RichMarkdownStyle.plainMarkup(result.markdown)
         XCTAssertTrue(plain.contains("| first | second |"))

@@ -1,0 +1,57 @@
+{
+  "phase": "install-attempt01",
+  "invocationID": "fae5dced828b49bfad867e1ef7b1817d",
+  "originalResult": "timeout",
+  "originalExitCodeKind": 2,
+  "originalExitStatus": 15,
+  "originalTerminatingSignal": "SIGTERM from original720s RuntimeMaxSec",
+  "allOwnedProcessesAbsentTwice": true,
+  "samples": [
+    {
+      "utc": "2026-12-13T14:20:51.098992+00:00",
+      "unit": {
+        "MainPID": "0",
+        "Result": "timeout",
+        "ExecMainStartTimestamp": "Sun 2026-12-13 14:08:03 UTC",
+        "ExecMainExitTimestamp": "Sun 2026-12-13 14:20:03 UTC",
+        "ExecMainPID": "742450",
+        "ExecMainCode": "2",
+        "ExecMainStatus": "15",
+        "ControlGroup": "",
+        "MemoryCurrent": "[not set]",
+        "MemoryPeak": "1306537984",
+        "ActiveState": "failed",
+        "SubState": "failed",
+        "InvocationID": "fae5dced828b49bfad867e1ef7b1817d"
+      },
+      "cgroupExists": false,
+      "cgroupPids": [],
+      "knownPidsPresent": []
+    },
+    {
+      "utc": "2026-12-13T14:20:51.411669+00:00",
+      "unit": {
+        "MainPID": "0",
+        "Result": "timeout",
+        "ExecMainStartTimestamp": "Sun 2026-12-13 14:08:03 UTC",
+        "ExecMainExitTimestamp": "Sun 2026-12-13 14:20:03 UTC",
+        "ExecMainPID": "742450",
+        "ExecMainCode": "2",
+        "ExecMainStatus": "15",
+        "ControlGroup": "",
+        "MemoryCurrent": "[not set]",
+        "MemoryPeak": "1306537984",
+        "ActiveState": "failed",
+        "SubState": "failed",
+        "InvocationID": "fae5dced828b49bfad867e1ef7b1817d"
+      },
+      "cgroupExists": false,
+      "cgroupPids": [],
+      "knownPidsPresent": []
+    }
+  ],
+  "installerAcceptance": "FAILED_TIMEOUT_DURING_ORIGINAL_NATIVE_SOURCE_VALIDATION",
+  "nativeExecution": "NOT_RUN",
+  "originalCheck": "NOT_RUN_INSTALL_DID_NOT_SUCCEED",
+  "frozenInputsUnchanged": true
+}

@@ -17,6 +17,7 @@ struct DocumentScreen: View {
     @State private var appleNotesAppendBusy = false
     @State private var appleNotesAppendError: String?
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.notebookWorkspaceExtensions) private var editorExtensions
 
     private var kind: FileKind { FileKind(url: url, isDirectory: false) }
     private var isNote: Bool { kind == .note }
@@ -283,6 +284,11 @@ struct DocumentScreen: View {
     private var moreMenu: some View {
         AppMenuButton {
             if isNote {
+                for editorExtension in editorExtensions {
+                    MenuEntry(editorExtension.title, editorExtension.systemImage, enabled: isLoaded) {
+                        editorExtension.perform(in: workspace)
+                    }
+                }
                 MenuEntry(String(localized: "Find in Note", bundle: .module), "magnifyingglass", keys: "⌘F", enabled: isLoaded) { workspace.editor.findInNote() }
                 if !isInSplitView {
                     MenuEntry(String(localized: "Outline", bundle: .module), "list.bullet.indent") { showsOutline = true }
@@ -565,10 +571,13 @@ final class EditorContainer: UIView {
 
     /// The screen with the editor goes, often before the next one takes the editor: the keyboard is kept for it.
     override func willMove(toWindow newWindow: UIWindow?) {
+        let isRemovingEditor = newWindow == nil && editor.view.superview === self
+        // Native window and scroll-view teardown may resign the current responder.
+        // Capture its field before either callback can retire that information.
+        if isRemovingEditor { editor.beginMove() }
         super.willMove(toWindow: newWindow)
-        guard newWindow == nil, editor.view.superview === self else { return }
+        guard isRemovingEditor else { return }
         resignContentScrollView()
-        editor.beginMove()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [editor] in editor.finishMoveIfNowhere() }
     }
 }

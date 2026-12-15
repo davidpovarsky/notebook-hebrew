@@ -249,9 +249,16 @@ extension EditorController {
                 let right = move == .right
                 let target: Int?
                 if let cell = neighbour(of: (row, column), by: right ? 1 : -1, in: grid) {
-                    let range = grid.contents[cell.row][cell.column]
-                    let rtl = NoteTextDirection.firstStrong(in: text.substring(with: range)) == .rightToLeft
-                    target = right == rtl ? range.upperBound : range.location
+                    if let frame = drawn.model.textFrame(row: cell.row, column: cell.column, in: drawn.rect) {
+                        // Enter the visible edge on the current visual line.
+                        // The original hit test accounts for bidi runs and the
+                        // hidden rich metadata in its source-to-display map.
+                        let y = tableCaretRect(at: place)?.midY ?? frame.midY
+                        let point = NSPoint(x: right ? frame.minX : frame.maxX, y: y)
+                        target = gridIndex(at: point, in: grid, cell: cell)
+                    } else {
+                        target = nil
+                    }
                 } else {
                     target = leaveTable(grid, down: right)
                 }
@@ -295,8 +302,9 @@ extension EditorController {
                 } else if extending {
                     target = direction < 0 ? content.location : content.upperBound
                 } else if grid.rows.indices.contains(row + direction) {
-                    let point = NSPoint(x: x, y: direction < 0 ? (drawn.model.cellFrame(row: row + direction, column: column, in: drawn.rect)?.maxY ?? 0) - TableModel.padding.height - 2
-                                                         : (drawn.model.cellFrame(row: row + direction, column: column, in: drawn.rect)?.minY ?? 0) + TableModel.padding.height + 2)
+                    let targetFrame = drawn.model.textFrame(row: row + direction, column: column, in: drawn.rect)
+                    let point = NSPoint(x: x, y: direction < 0 ? (targetFrame?.maxY ?? 0) - 2
+                                                              : (targetFrame?.minY ?? 0) + 2)
                     target = gridIndex(at: point, in: grid, cell: (row + direction, column))
                 } else {
                     target = leaveTable(grid, down: direction > 0)
@@ -748,6 +756,15 @@ extension EditorController {
               let drawn = gridDrawing(grid) else { return nil }
         return drawn.model.selectionBoxes(for: range, in: drawn.rect)
     }
+
+    #if !os(macOS)
+    /// The same grid selection with the native direction and logical endpoints UIKit needs for its handles.
+    func gridSelectionFragments(_ range: NSRange) -> [TableModel.SelectionFragment]? {
+        guard range.length > 0, let grid = activeGrid, range.location >= grid.range.location, range.upperBound <= grid.range.upperBound,
+              let drawn = gridDrawing(grid) else { return nil }
+        return drawn.model.selectionFragments(for: range, in: drawn.rect)
+    }
+    #endif
 
     /// The place in the table being typed in nearest a point over it, for the loupe and a selection's handles.
     func gridIndex(near point: CGPoint) -> Int? {

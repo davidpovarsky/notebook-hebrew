@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "generatedAtEpoch": 1796917634.1544478,
+  "notebookSourceSHA": "7e17a1bdbe85cb736704b3875643e9d70745d080",
+  "baseSHA": "f206f7a9747022e76d00fe34d374fc3ef12efb11",
+  "providerSHA": "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599",
+  "scope": "Original Notebook Workspace/NoteDocument Torah ownership six scenarios; deterministic provider fixture. Live corpus, Inspector visual UI and shared Hanlin factory are outside this fixture acceptance.",
+  "fixtureCorrection": "Mount original EditorController.view through a genuine UIViewController. Scenario bodies and native binding assertions unchanged.",
+  "testSourceSHA256": "7066c6f417f5d14259ff0f955268b2aefb71689f0d1bd5b40b21e3be5c76f3eb",
+  "scenarios": [
+    "testCurrentOriginalWorkspaceResolvesTypedReferenceAndKeepsNativeDraft",
+    "testSynchronousReplacementDuringOpenKeepsNewNativeBindingAndLookup",
+    "testSynchronousDismissalDuringOpenPreservesRetirementNotice",
+    "testNativeDocumentChangedInsideAuthorityCannotPublishOldCapture",
+    "testReplacementDuringLookupDismissalCannotPublishOldInspectorOrError",
+    "testRetiredLookupCompletionAndCancelCannotDismissReplacement"
+  ],
+  "resolver": {
+    "status": "PASS",
+    "durationSeconds": 54.85785412788391,
+    "literalPinsMatch": true,
+    "pinLockSHA256": "b3540ae0d98c09b0cc0c2f7834e39271401e8c15879f9e83c021fe74947bd189",
+    "checkouts": [
+      {
+        "identity": "maktabah",
+        "path": "/Users/m1/caches/managed/sources/6459a450b8aa34f0b864afb7/checkouts/Maktabah",
+        "head": "a2a44d34d312fa2eb229a6b4e003ed88b068faad",
+        "status": "",
+        "matches": true
+      },
+      {
+        "identity": "swiftmath",
+        "path": "/Users/m1/caches/managed/sources/6459a450b8aa34f0b864afb7/checkouts/SwiftMath",
+        "head": "fa8244ed032f4a1ade4cb0571bf87d2f1a9fd2d7",
+        "status": "",
+        "matches": true
+      },
+      {
+        "identity": "swiftsoup",
+        "path": "/Users/m1/caches/managed/sources/6459a450b8aa34f0b864afb7/checkouts/SwiftSoup",
+        "head": "8397a860c6955924b584c50c5265c6aac0970015",
+        "status": "",
+        "matches": true
+      },
+      {
+        "identity": "torahinspectorkit",
+        "path": "/Users/m1/caches/managed/sources/6459a450b8aa34f0b864afb7/checkouts/TorahInspectorKit",
+        "head": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+        "status": "",
+        "matches": true
+      },
+      {
+        "identity": "beautiful-mermaid-swift",
+        "path": "/Users/m1/caches/managed/sources/6459a450b8aa34f0b864afb7/checkouts/beautiful-mermaid-swift",
+        "head": "6a23a29e91af8f5b3e9fc09945332ca193bd69ec",
+        "status": "",
+        "matches": true
+      },
+      {
+        "identity": "elk-swift",
+        "path": "/Users/m1/caches/managed/sources/6459a450b8aa34f0b864afb7/checkouts/elk-swift",
+        "head": "32f8042e3509a4819f00ff9cd46e829ec2b26da0",
+        "status": "",
+        "matches": true
+      },
+      {
+        "identity": "zstd",
+        "path": "/Users/m1/caches/managed/sources/6459a450b8aa34f0b864afb7/checkouts/zstd",
+        "head": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+        "status": "",
+        "matches": true
+      }
+    ]
+  },
+  "buildForTesting": {
+    "status": "PASS_BFT_SIGNATURES_RESOURCES",
+    "durationSeconds": 139.89434504508972,
+    "exitCode": 0,
+    "allSignatureChecksPass": true,
+    "frameworkResourcesVerified": true,
+    "logSHA256": "27ae7878744ab9c515bc513c20a31fb649ce6775936b2d7eb9f410aadf15865a",
+    "descriptorSHA256": "3796b778a7a63cc0cf1f173d1f45eb880778c105b65ce1654662d50539d448cb",
+    "signatureChecksCount": 4,
+    "signatureChecks": "strict app, strict embedded NotebookKit.framework, strict XCTest, deep strict app"
+  },
+  "nativeSix": {
+    "status": "NOT_RUN",
+    "accepted": false,
+    "totalPlanned": 6,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "notRun": 6,
+    "testCaseOutputObserved": false,
+    "attempts": [
+      {
+        "number": 1,
+        "phase": "first simulator boot",
+        "outcome": "NOT_RUN",
+        "reason": "AddressBookLegacy migration did not complete before240s; own simulator shutdown0"
+      },
+      {
+        "number": 2,
+        "phase": "runner setup",
+        "outcome": "NOT_RUN",
+        "reason": "Additional desktop Simulator.app command used a nonexistent path; orchestration corrected in03; original fixture never required desktop viewer"
+      },
+      {
+        "number": 3,
+        "phase": "original XCTest app launch",
+        "outcome": "NOT_RUN",
+        "bootDurationSeconds": 17,
+        "appInstallation": "Succeeded in original XCTest session log",
+        "launchLastObserved": "Original app launch with wait_for_debugger=1 did not return",
+        "deadlineSeconds": 360,
+        "testLogEndsWith": "BUILD INTERRUPTED",
+        "xcresultReadable": false,
+        "xcresultReaderExit": 64,
+        "xcresultIssue": "Missing Info.plist; staging diagnostics retained",
+        "xcodeExitCode": null,
+        "xcodeExitCodeNote": "Not persisted before secondary JSON parser failure. Original runner RESULT retained; no exit code inferred."
+      },
+      {
+        "number": 4,
+        "phase": "original XCTest app launch after Apple developer authorization",
+        "outcome": "NOT_RUN",
+        "bootAdmission": "Original simctl bootstatus successful on retained migrated device",
+        "appInstallation": "Succeeded in original XCTest session log",
+        "launchLastObserved": "Original launch options wait_for_debugger=1; no TestCase line",
+        "deadlineSeconds": 360,
+        "timedOut": true,
+        "xcodeExitCode": -15,
+        "testCaseLines": [],
+        "xcresultReadable": false,
+        "xcresultReaderExit": 64,
+        "xcresultIssue": "Missing Info.plist; staging diagnostics retained",
+        "logSHA256": "4a1d30d5ca11edd6dafa9e251a65a3f47c781faaf04e0d8281e0b68e430ef7cf",
+        "sessionLogSHA256": "b752c9b7e88ccba6430b2ddcff01fd9cdd2d2325ca8efa1f5c6c49c8a94ae0a0",
+        "authorizationReceiptSHA256": "9766e371afaeba18d301426fdff25a09896073c1ef0712122380550c8a743a24"
+      }
+    ]
+  },
+  "environmentObservation": {
+    "developerToolsMode": "enabled before04 by root original Apple developer authorization",
+    "m1DeveloperGroupMember": true,
+    "debugserverResourceExists": true,
+    "debugserverXcrunLookupExit": 72,
+    "hostEntitlementsOutput": "empty",
+    "rootCause": "Unconfirmed: authorization enabled and rechecked, but04 still stalled before first testcase. No signing/test/descriptor/debugger flag changes.",
+    "earlierDeveloperToolsMode": "disabled before03"
+  },
+  "postClosure": {
+    "closed": true,
+    "at": 1796917552.6341891,
+    "processes": [
+      {
+        "pid": 55541,
+        "absent": true
+      },
+      {
+        "pid": 55716,
+        "absent": true
+      }
+    ],
+    "nativeLockFree": true,
+    "simulatorShutdownExit": 0,
+    "sourceAfter": {
+      "count": 600,
+      "changes": []
+    },
+    "productsAfter": {
+      "files": 152,
+      "changes": [],
+      "descriptorSHA256": "3796b778a7a63cc0cf1f173d1f45eb880778c105b65ce1654662d50539d448cb"
+    },
+    "freeBytes": 9354924032
+  },
+  "simulatorHandoff": {
+    "at": 1796917552.635113,
+    "host": "host_4b47bdb65d00e49d",
+    "udid": "C5254821-2481-49F0-9796-60F4092A737F",
+    "name": "Notebook-Torah-iOS6-010da439",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+    "runtimeBuild": "24A434",
+    "deviceType": "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M4-8GB",
+    "stateAtHandoff": "Shutdown",
+    "fromAgent": "agent-7637af56268d448687a0ffcf943ab7c1",
+    "toAgent": "agent-59c1a58904ab4494a660a555d22a11c7",
+    "conversation": "conv-010da43911c748439d4d1c5e92a92114",
+    "scope": "Sequential root originalHanlin59 qualification; original C525 device retained. Child has no further simulator job. Preserve source/Products/evidence and device; shutdown at completion; no erase/delete granted.",
+    "native6Outcome": "NOT_RUN six after fourth attempt; Apple developer authorization enabled but original host launch still timed out360s before any TestCase. Exact exit-15 recorded.",
+    "closureSHA256": "60cf205f894d747dcd5a0328840fe6fdaf150756331833360675693a5272fe05",
+    "closurePath": "/Users/m1/builds/notebook-pro01-torah-uikit-010da439/evidence-test-04/PHYSICAL-CLOSURE.json"
+  },
+  "productionStatus": "Not merged; no production pin/release change; Asana acceptance stays open.",
+  "resolvedBuildSettings": {
+    "at": 1796917462.844673,
+    "command": [
+      "/usr/bin/xcodebuild",
+      "-showBuildSettings",
+      "-json",
+      "-project",
+      "/Users/m1/builds/notebook-pro01-torah-uikit-010da439/source/Packages/NotebookTorahIntegration/NativeTests/iOS/NotebookTorahNativeHost.xcodeproj",
+      "-scheme",
+      "NotebookTorahNativeHost",
+      "-configuration",
+      "Debug",
+      "-destination",
+      "generic/platform=iOS Simulator",
+      "ARCHS=arm64",
+      "-disableAutomaticPackageResolution",
+      "-onlyUsePackageVersionsFromResolvedFile",
+      "-skipPackageUpdates",
+      "-derivedDataPath",
+      "/Users/m1/caches/managed/derived/6459a450b8aa34f0b864afb7",
+      "-clonedSourcePackagesDirPath",
+      "/Users/m1/caches/managed/sources/6459a450b8aa34f0b864afb7",
+      "-packageCachePath",
+      "/Users/m1/caches/managed/packages/531d350288f23d256d9f2e49"
+    ],
+    "exit": 0,
+    "timedOut": false,
+    "targets": [
+      {
+        "target": "NotebookTorahNativeHost",
+        "settings": {
+          "CODE_SIGNING_ALLOWED": "YES",
+          "CODE_SIGNING_REQUIRED": "YES",
+          "CODE_SIGN_ENTITLEMENTS": "<not emitted>",
+          "CODE_SIGN_INJECT_BASE_ENTITLEMENTS": "YES",
+          "ENABLE_DEBUG_DYLIB": "YES",
+          "DEBUG_DYLIB_EXECUTABLE_NAME": "<not emitted>",
+          "DEVELOPMENT_TEAM": "<not emitted>",
+          "PLATFORM_NAME": "iphonesimulator",
+          "SDKROOT": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+          "PRODUCT_NAME": "NotebookTorahNativeHost",
+          "EXECUTABLE_NAME": "NotebookTorahNativeHost",
+          "ENABLE_HARDENED_RUNTIME": "NO",
+          "ENABLE_TESTABILITY": "YES",
+          "EXPANDED_CODE_SIGN_IDENTITY": "<not emitted>",
+          "CODE_SIGN_STYLE": "Automatic"
+        }
+      }
+    ]
+  },
+  "priorHistoryArchive": {
+    "status": "VERIFIED_OFFLOAD_AND_RESTORE",
+    "at": 1796916821.1409652,
+    "sourceSHA": "7e17a1bdbe85cb736704b3875643e9d70745d080",
+    "archiveSHA256": "9d901ce193d28282205dd0dca1c4cf0844a4ecd4c29b579c26ab48a1bf89d3d6",
+    "archiveBytes": 3437168,
+    "upload": {
+      "schema": 1,
+      "at": "2026-12-10T15:33:36.097047+00:00",
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "status": "VERIFIED_OFFLOAD_OK",
+      "source": "/Users/m1/builds/notebook-pro01-torah-uikit-010da439/torah-uikit-evidence-20261210.tar.gz",
+      "remote": "dev_archive_crypt:evidence/Notebook/7e17a1bdbe85cb736704b3875643e9d70745d080-010da439/torah-uikit-evidence-20261210.tar.gz",
+      "bytes": 3437168,
+      "sha256": "9d901ce193d28282205dd0dca1c4cf0844a4ecd4c29b579c26ab48a1bf89d3d6",
+      "local_deleted": false
+    },
+    "restore": {
+      "schema": 1,
+      "at": "2026-12-10T15:33:40.825230+00:00",
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "status": "VERIFIED_RESTORE_OK",
+      "remote": "dev_archive_crypt:evidence/Notebook/7e17a1bdbe85cb736704b3875643e9d70745d080-010da439/torah-uikit-evidence-20261210.tar.gz",
+      "destination": "/Users/m1/builds/notebook-pro01-torah-uikit-010da439/restore-verified/torah-uikit-evidence-20261210.tar.gz",
+      "bytes": 3437168,
+      "sha256": "9d901ce193d28282205dd0dca1c4cf0844a4ecd4c29b579c26ab48a1bf89d3d6"
+    },
+    "metadataContainer": "bsdtar --acls --xattrs",
+    "restoredRawFiles": 93,
+    "mismatches": [],
+    "sourceAndProductsRetained": true,
+    "localDeleted": false
+  }
+}

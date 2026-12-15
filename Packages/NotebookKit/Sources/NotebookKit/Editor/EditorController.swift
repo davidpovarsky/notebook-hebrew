@@ -24,7 +24,11 @@ public struct LinkSuggestion: Equatable, Sendable {
 /// What the editor needs from the app: where links go and what to do when you follow one.
 @MainActor
 public protocol EditorControllerDelegate: AnyObject {
+    /// The original native load is fully installed. This is not a storage acknowledgement.
+    func editorDocumentDidLoad(_ editor: EditorController)
     func editorTextDidChange(_ editor: EditorController)
+    func editorSelectionDidChange(_ editor: EditorController)
+    func editorTitleDidChange(_ editor: EditorController)
     func editor(_ editor: EditorController, open target: LinkTarget.Kind)
     func editor(_ editor: EditorController, quickLook url: URL)
     func editor(_ editor: EditorController, commitTitle title: String)
@@ -66,6 +70,9 @@ public enum TodoPart: Sendable {
 }
 
 public extension EditorControllerDelegate {
+    func editorDocumentDidLoad(_ editor: EditorController) {}
+    func editorSelectionDidChange(_ editor: EditorController) {}
+    func editorTitleDidChange(_ editor: EditorController) {}
     func editorOutlineDidChange(_ editor: EditorController) {}
     func editorPositionDidChange(_ editor: EditorController) {}
     func editorEditingDidChange(_ editor: EditorController) {}
@@ -110,12 +117,24 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     public let scrollView = NSScrollView()
     /// The undo manager the text was last changed in: the window's, which keeps the changes to files too.
     weak var textUndoManager: UndoManager?
+    /// SDK sessions retain their own native history across host replacement and reattachment.
+    /// Ordinary Notebook controllers leave this nil and keep the original window/file history.
+    var sessionUndoManager: UndoManager?
     /// The picture being dragged with the mouse, until the drag is over.
     var objectDrag: ObjectDrag?
     #endif
     /// Counts the notes loaded, so pictures that finish loading late, or are dropped after another note was opened,
     /// go only into the note they were meant for.
-    var loadCount = 0
+    /// Read-only for native hosts that must reject work from an earlier load.
+    /// This is a controller lifetime counter, not a document or storage revision.
+    public private(set) var loadCount = 0
+    /// Transient native extension fence; never a storage revision.
+    public private(set) var inspectionGeneration: UInt64 = 0
+    private var inspectionSelection = NSRange(location: 0, length: 0)
+    var embeddedContentBinding: NotebookEmbeddedContentBinding?
+    var embeddedContentScan = NotebookEmbeddedContentFormat.scan("")
+    var embeddedContentByLine: [Int: NotebookEmbeddedContentBlock] = [:]
+    var embeddedContentLayoutScheduled = false
 
     private(set) var document = MarkdownParser.parse("")
     /// What the note is written in: Markdown, or AsciiDoc for an `.adoc` file. It is read, drawn and typed in that.
@@ -151,8 +170,14 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// selected and copied.
     var restrictPreviewAssets = false
     public var isReadOnly = false {
-        didSet { updateEditability() }
+        didSet {
+            updateEditability()
+            if isReadOnly { retireEmbeddedContent() }
+        }
     }
+    /// Host capabilities for the embedded editor. Defaults preserve the full Notebook app.
+    public var allowsTitleEditing = true { didSet { updateEditability() } }
+    public var supportedCommands = Set(FormatCommand.allCases)
     private var isApplyingStyle = false
     /// True while the editor changes the text itself, so its own changes aren't taken for typing.
     var isPerformingEdit = false
@@ -217,8 +242,27 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     var isSettingSelection = false
     var isWaitingForTracking = false
     /// A place restored while the note moves to another screen, kept for when it gets there.
-    var pendingPlace: Place?
+    var pendingPlace: Place? {
+        didSet { pendingPlaceRequest &+= 1 }
+    }
+    /// Each restoration owns its expiry, including another request for the same place.
+    private(set) var pendingPlaceRequest: UInt64 = 0
     enum Focus { case title, text }
+    /// UIKit can resign a field before notifying its container that the window is leaving.
+    final class FocusResignation {
+        let focus: Focus
+        weak var window: UIWindow?
+        let load: Int
+        let request: (Focus, Date)?
+
+        init(_ focus: Focus, window: UIWindow, load: Int, request: (Focus, Date)?) {
+            self.focus = focus
+            self.window = window
+            self.load = load
+            self.request = request
+        }
+    }
+    var resignedFocus: FocusResignation?
     var pendingFocus: Focus?
     var requestedFocus: (Focus, Date)?
     var isMoving = false
@@ -304,7 +348,12 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// `text`, which is still on its way, only the title shows, and nothing can be changed; the text fades in when the
     /// note is loaded again with it.
     public func load(text: String?, folder: URL?, title: String, meta: String, focusTitle: Bool = false, syntax: NoteSyntax = .markdown) {
+        #if os(iOS)
+        // A later inset change belongs to this load, never to the note it replaces.
+        pendingPlace = nil
+        #endif
         endDrawing()
+        retireEmbeddedContent()
         self.syntax = syntax
         if isWaitingForText, text != nil, isInWindow { fadeInNextChange() }
         let waiting = text == nil
@@ -344,6 +393,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         // Another note: the keyboard goes, unless this one asks for it below.
         pendingFocus = nil
         requestedFocus = nil
+        resignedFocus = nil
         if textView.isFirstResponder || textView.titleField.isFirstResponder { textView.endEditing(true) }
         #else
         forgetTextUndo()
@@ -361,6 +411,8 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         if focusTitle, !waiting {
             self.focusTitle()
         }
+        // A delegate may re-enter loading; do not mutate the completed load after this callback.
+        delegate?.editorDocumentDidLoad(self)
     }
 
     /// Takes in a new version of the text from disk (changed elsewhere, or merged with it). Only the part that
@@ -436,7 +488,12 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// The note's folder was renamed or moved, or the note into another: pictures and relative links start from where
     /// it is now. The text stays as it is, with the caret and where it is scrolled to.
     public func folderMoved(to folder: URL) {
-        guard folder.standardizedFileURL != self.folder?.standardizedFileURL else { return }
+        updateAssetBaseURL(folder)
+    }
+
+    /// Rebinds or revokes a provider's asset base without reloading text, undo or selection.
+    public func updateAssetBaseURL(_ folder: URL?) {
+        guard folder?.standardizedFileURL != self.folder?.standardizedFileURL else { return }
         self.folder = folder
         // Pictures by relative path are other files now, which tells their lines apart.
         refreshLinks(changed: [])
@@ -476,12 +533,15 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
             composing: suggestionAnchor,
             previewHeight: { [weak self] block in self?.previewHeight(for: block) ?? 0 },
             tablesAsMarkdown: NotebookSettings.shared.editsTablesAsMarkdown,
-            tableFocus: tableFocus
+            tableFocus: tableFocus,
+            embeddedContentByLine: embeddedContentByLine,
+            embeddedMetadataLines: embeddedContentScan.metadataLines
         )
     }
 
     public func textStorage(_ textStorage: NSTextStorage, didProcessEditing editedMask: NSTextStorageEditActions, range editedRange: NSRange, changeInLength delta: Int) {
         guard editedMask.contains(.editedCharacters), !isApplyingStyle else { return }
+        inspectionGeneration &+= 1
         #if os(iOS)
         let oldRange = NSRange(location: editedRange.location, length: editedRange.length - delta)
         let removed = shadowText.substring(with: oldRange)
@@ -502,6 +562,8 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         let update = MarkdownParser.update(document, storage.mutableString, edited: editedRange, changeInLength: delta,
                                            typing: isTypingIn, syntax: syntax)
         document = update.document
+        let oldEmbeddedLines = Set(embeddedContentByLine.keys).union(embeddedContentScan.metadataLines)
+        refreshEmbeddedContent()
         // Keep the revealed punctuation where it was until the caret settles, moved along with the edit.
         let oldEnd = editedRange.location + editedRange.length - delta
         let oldRevealed = revealed
@@ -538,6 +600,9 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
             if let oldIndex, oldIndex >= 0, oldIndex < oldSignatures.count, oldSignatures[oldIndex] == signatures[index] { continue }
             lines.append(index)
         }
+        // Changing only a payload comment also changes the object on its first source line.
+        let embeddedLines = oldEmbeddedLines.union(embeddedContentByLine.keys).union(embeddedContentScan.metadataLines)
+        lines = Array(Set(lines).union(embeddedLines.filter { document.lines.indices.contains($0) })).sorted()
         lineSignatures = signatures
         isApplyingStyle = true
         if isLoading {
@@ -1030,7 +1095,10 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         guard isInWindow, storage.length > 0 else { return load(text: text, folder: folder, title: title, meta: meta, syntax: syntax) }
         let index = firstVisibleCharacter()
         let offset = yPosition(of: index) - visibleRect.minY
+        let expectedLoadCount = loadCount + 1
         load(text: text, folder: folder, title: title, meta: meta, syntax: syntax)
+        // The completion delegate may already have loaded another note.
+        guard loadCount == expectedLoadCount else { return }
         let mapped = min(max(0, map(index)), storage.length)
         layoutManager.ensureLayout(forCharacterRange: NSRange(location: 0, length: min(storage.length, mapped + 1)))
         setScrollTop(max(-topInset, yPosition(of: mapped) - offset))
@@ -1076,6 +1144,10 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
 
     /// The selection moved: show the Markdown next to the caret, follow a link being typed.
     func selectionChanged() {
+        if inspectionSelection != selection {
+            inspectionGeneration &+= 1
+            inspectionSelection = selection
+        }
         flushGlyphs()
         if !isLoading { caretWasPlaced = true }
         // A row or column marked by Delete stays only while nothing else happens.
@@ -1094,6 +1166,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         // The heading's level tag follows the caret, whether or not its #s show.
         marginNeedsDisplay()
         updateCaretContext()
+        if !isLoading { delegate?.editorSelectionDidChange(self) }
     }
 
     /// The selection moved: the lines it left and the ones it is on are drawn again, for the rings round selected
@@ -1135,6 +1208,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         updateCaretContext()
         // A change from another device, or an undo, may have moved the drawings or taken one away.
         if isDrawing { DispatchQueue.main.async { [weak self] in self?.updateDrawingCanvases() } }
+        scheduleEmbeddedContentLayout()
     }
 
     func mouseTrackingEnded() {
