@@ -59,6 +59,13 @@ at the exact Mac paths identified in that index; they are not claimed copied
 by this small receipt set. The GCP's successful original install and separate
 check remain in `../Recovery02/`.
 
+The command entry and result receipts for `source-acquisition02` and
+`source-packet-transfer02` are retained on `development-server` in
+`/mnt/development/projects/agent-evidence/notebook-hebrew/pr17-hygiene-3699c890-readonly-20261215/remaining-nativehost-at-5609c16-readonly/mac02-command-receipts-offload/evidence.tar.zst`
+(SHA-256 `5dbe907fb0b89c400d57b41ed207161c99a312e18881a7d39255de3a6bf0c4a2`).
+Extract the archive to recover their original repository-relative paths.
+The independent restore is recorded in `/mnt/development/projects/agent-evidence/notebook-hebrew/pr17-hygiene-3699c890-readonly-20261215/remaining-nativehost-at-5609c16-readonly/mac02-command-receipts-offload/RESTORE-RESULT.json` beside the archive.
+
 The SDK application marker binds absolute paths. The original application-v1
 producer and its separate `--check` must succeed at the Mac path before a
 host build claims SDK source admission. The local checkout-only
