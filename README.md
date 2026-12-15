@@ -1232,3 +1232,5 @@ Notebook was released under the [MIT License](https://github.com/lukaskaibel/not
 
 Contributions come with terms of their own, so that Notebook can be published on the App Store: see
 [CONTRIBUTING.md](CONTRIBUTING.md#licensing-your-contribution).
+
+[מפת הקוד · Project code atlas](CODE_ATLAS.md)
