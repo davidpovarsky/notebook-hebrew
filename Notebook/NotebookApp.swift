@@ -14,10 +14,10 @@ struct NotebookApp: App {
         return NotebookMiniAppsHost(
             makeActionHandler: actions,
             makeNativeServices: { try application.nativeMiniAppsServices() },
-            makeNativeLibrary: { onSelect in
+            makeNavigableLibrary: { onBack, onSelect in
                 try application.nativeMiniAppsLibrary(
                     catalogFilter: NotebookMiniAppsHost.supportsNativeDocumentItem,
-                    onSelect: onSelect)
+                    onBack: onBack, onSelect: onSelect)
             })
         #else
         return NotebookMiniAppsHost(makeActionHandler: actions)
