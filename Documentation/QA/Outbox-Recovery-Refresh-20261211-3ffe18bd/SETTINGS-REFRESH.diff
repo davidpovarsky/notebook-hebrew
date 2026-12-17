@@ -1,0 +1,387 @@
+diff --git a/Packages/NotebookKit/Sources/NotebookKit/Resources/Localization/en.lproj/Localizable.strings b/Packages/NotebookKit/Sources/NotebookKit/Resources/Localization/en.lproj/Localizable.strings
+index e51459c..5bd0ba5 100644
+--- a/Packages/NotebookKit/Sources/NotebookKit/Resources/Localization/en.lproj/Localizable.strings
++++ b/Packages/NotebookKit/Sources/NotebookKit/Resources/Localization/en.lproj/Localizable.strings
+@@ -5967,3 +5967,5 @@
+ "Notes sync sharing permission iOS" = "For a large Notes library, Shortcuts may require Settings → Apps → Shortcuts → Advanced → Allow Sharing Large Amounts of Data. Run the shortcut manually first and approve only the Notes and Notebook permissions you need. A connection check alone does not verify note import.";
+ 
+ "Notes sync sharing permission Mac" = "For a large Notes library, Shortcuts may require Shortcuts → Settings → Advanced → Allow Sharing Large Amounts of Data. Run the shortcut manually first and approve only the Notes and Notebook permissions you need. A connection check alone does not verify note import.";
++
++"Reload queued changes" = "Reload queued changes";
+diff --git a/Packages/NotebookKit/Sources/NotebookKit/Resources/Localization/he.lproj/Localizable.strings b/Packages/NotebookKit/Sources/NotebookKit/Resources/Localization/he.lproj/Localizable.strings
+index 603199d..7d9c1ee 100644
+--- a/Packages/NotebookKit/Sources/NotebookKit/Resources/Localization/he.lproj/Localizable.strings
++++ b/Packages/NotebookKit/Sources/NotebookKit/Resources/Localization/he.lproj/Localizable.strings
+@@ -5967,3 +5967,5 @@
+ "Notes sync sharing permission iOS" = "בספריית פתקים גדולה, ייתכן שתידרש האפשרות ״אפשר שיתוף כמויות גדולות של נתונים״ בהגדרות ← יישומים ← קיצורים ← מתקדם. הפעילו תחילה את הקיצור ידנית ואשרו רק את ההרשאות הנחוצות לפתקים ולמחברת. בדיקת חיבור לבדה אינה מאמתת ייבוא פתקים.";
+ 
+ "Notes sync sharing permission Mac" = "בספריית פתקים גדולה, ייתכן שתידרש האפשרות ״אפשר שיתוף כמויות גדולות של נתונים״ בקיצורים ← הגדרות ← מתקדם. הפעילו תחילה את הקיצור ידנית ואשרו רק את ההרשאות הנחוצות לפתקים ולמחברת. בדיקת חיבור לבדה אינה מאמתת ייבוא פתקים.";
++
++"Reload queued changes" = "טעינה מחדש של השינויים הממתינים";
+diff --git a/Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift b/Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift
+index 56072d4..d945a91 100644
+--- a/Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift
++++ b/Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift
+@@ -6,6 +6,54 @@ import UniformTypeIdentifiers
+ import UIKit
+ #endif
+ 
++/// A read failure is not evidence that an outgoing claim has disappeared.
++struct AppleNotesSyncOutboxPresentation {
++    typealias Snapshot = (changes: [AppleNotesSyncEngine.Outbound], undoableIDs: Set<String>, claim: NotesSyncEngine.OutboundClaim?)
++
++    struct Request: Equatable {
++        let destination: String
++        let revision: Int
++        let id: UUID
++    }
++    private enum Phase { case unknown, loading, ready, failed }
++    private var phase = Phase.unknown
++    private var request: Request?
++    private(set) var destination: String?
++    private(set) var snapshot: Snapshot?
++
++    var isKnown: Bool { phase == .ready }
++    var isRefreshing: Bool { phase == .loading }
++    var refreshFailed: Bool { phase == .failed }
++
++    mutating func begin(destination: String, revision: Int) -> Request {
++        if self.destination != destination { snapshot = nil }
++        self.destination = destination
++        let next = Request(destination: destination, revision: revision, id: UUID())
++        request = next
++        phase = .loading
++        return next
++    }
++
++    mutating func receive(_ snapshot: Snapshot, for request: Request) {
++        guard self.request == request else { return }
++        self.snapshot = snapshot
++        self.request = nil
++        phase = .ready
++    }
++
++    mutating func fail(_ request: Request) {
++        guard self.request == request else { return }
++        self.request = nil
++        phase = .failed
++    }
++
++    mutating func cancel(_ request: Request) {
++        guard self.request == request else { return }
++        self.request = nil
++        phase = .unknown
++    }
++}
++
+ /// A compact native sync surface; advanced configuration and diagnostics live on a separate screen.
+ /// Notes permissions and automations remain under user control.
+ public struct AppleNotesSyncSettings: View {
+@@ -17,10 +65,7 @@ public struct AppleNotesSyncSettings: View {
+     @State private var presentation = NotesSyncPresentation.shared
+     @State private var shortcuts = NotebookShortcutDistribution.shared
+     @State private var showingFolderPicker = false
+-    @State private var pending: [AppleNotesSyncEngine.Outbound] = []
+-    @State private var undoableIDs: Set<String> = []
+-    @State private var outgoingClaim: NotesSyncEngine.OutboundClaim?
+-    @State private var outboxDestination: String?
++    @State private var outbox = AppleNotesSyncOutboxPresentation()
+     @State private var message: String?
+     @State private var queues = false
+     @State private var sendRecoveryControl: SendRecoveryControl?
+@@ -48,6 +93,10 @@ public struct AppleNotesSyncSettings: View {
+         let selection: Selection
+         let revision: Int
+     }
++    private var pending: [AppleNotesSyncEngine.Outbound] { outbox.snapshot?.changes ?? [] }
++    private var undoableIDs: Set<String> { outbox.snapshot?.undoableIDs ?? [] }
++    private var outgoingClaim: NotesSyncEngine.OutboundClaim? { outbox.snapshot?.claim }
++    private var outboxDestination: String? { outbox.snapshot == nil ? nil : outbox.destination }
+     private var selection: Selection {
+         Selection(destination: service.destinationIdentifier, configured: service.hasDestination, enabled: service.isSyncEnabled)
+     }
+@@ -83,7 +132,7 @@ public struct AppleNotesSyncSettings: View {
+                         }
+                     }
+                 ))
+-                .disabled(queues || service.isRunning || hasUnfinishedSession || outgoingClaim != nil)
++                .disabled(queues || service.isRunning || hasUnfinishedSession || !outbox.isKnown || outgoingClaim != nil)
+                 .accessibilityIdentifier("notesSync.enabled")
+                 LabeledContent(text("Last sync update")) {
+                     if let last = service.lastSync {
+@@ -99,7 +148,7 @@ public struct AppleNotesSyncSettings: View {
+             Section { shortcutConnectionView }
+             #endif
+ 
+-            if service.isSyncEnabled || hasUnfinishedSession {
++            if service.isSyncEnabled || hasUnfinishedSession || outbox.refreshFailed {
+                 Section {
+                     TimelineView(.periodic(from: .now, by: 15)) { _ in
+                         VStack(alignment: .leading, spacing: 14) {
+@@ -129,7 +178,14 @@ public struct AppleNotesSyncSettings: View {
+                         Button {
+                             sendRecoveryControl = SendRecoveryControl(destination: destination, claim: claim)
+                         } label: { Label(text("Resume interrupted send"), systemImage: "arrow.clockwise") }
+-                        .disabled(queues || service.isRunning)
++                        .disabled(queues || service.isRunning || !outbox.isKnown)
++                    }
++                    if outbox.refreshFailed {
++                        Button { Task { await reloadPending() } } label: {
++                            Label(text("Reload queued changes"), systemImage: "arrow.clockwise")
++                        }
++                        .disabled(queues || service.isRunning || outbox.isRefreshing)
++                        .accessibilityIdentifier("notesSync.reloadOutbox")
+                     }
+                     if service.lastError != nil {
+                         Button { showingAdvanced = true } label: {
+@@ -256,8 +312,12 @@ public struct AppleNotesSyncSettings: View {
+         .alert(text("Apple Notes Sync"), isPresented: Binding(get: { message != nil && !showingAdvanced }, set: { if !$0 { message = nil } })) {
+             Button(text("OK")) { message = nil }
+         } message: { Text(message ?? "") }
+-        .task(id: selection) {
++        .task(id: OutboxSelection(selection: selection, revision: service.outboxRevision)) {
+             let destination = service.destinationIdentifier
++            // These reads use separate engine actors but the same nonblocking state lock.
++            // Finish the outgoing read before starting the incoming read.
++            await reloadPending()
++            guard !Task.isCancelled, destination == service.destinationIdentifier else { return }
+             do {
+                 let progress = try await service.refreshBatchProgress()
+                 guard !Task.isCancelled, destination == service.destinationIdentifier else { return }
+@@ -269,9 +329,6 @@ public struct AppleNotesSyncSettings: View {
+                 message = text(error.localizedDescription)
+             }
+         }
+-        .task(id: OutboxSelection(selection: selection, revision: service.outboxRevision)) {
+-            try? await refreshPending()
+-        }
+         .onChange(of: service.batchProgress?.updatedAt) { _, _ in
+             if let progress = service.batchProgress { Task { await presentation.update(progress) } }
+         }
+@@ -374,7 +431,7 @@ public struct AppleNotesSyncSettings: View {
+             }
+             .buttonStyle(.borderedProminent)
+             .controlSize(.large)
+-            .disabled(queues || service.isRunning || !service.isSyncEnabled || cannotStartWithShortcut)
++            .disabled(queues || service.isRunning || !service.isSyncEnabled || !outbox.isKnown || cannotStartWithShortcut)
+             .accessibilityIdentifier("notesSync.start")
+         }
+     }
+@@ -482,7 +539,7 @@ public struct AppleNotesSyncSettings: View {
+                     Text(text("Import and send queued changes")).tag("both")
+                     Text(text("Import only")).tag("importOnly")
+                 }
+-                .disabled(queues || service.isRunning || hasUnfinishedSession || outgoingClaim != nil)
++                .disabled(queues || service.isRunning || hasUnfinishedSession || !outbox.isKnown || outgoingClaim != nil)
+                 #if os(iOS)
+                 Toggle(text("Continue automatically between batches"), isOn: Binding(
+                     get: { presentation.automaticContinuation },
+@@ -524,7 +581,7 @@ public struct AppleNotesSyncSettings: View {
+                                             .labelStyle(.iconOnly)
+                                     }
+                                     .buttonStyle(.borderless)
+-                                    .disabled(queues || service.isRunning)
++                                    .disabled(queues || service.isRunning || !outbox.isKnown)
+                                 }
+                             }
+                         }
+@@ -637,18 +694,35 @@ public struct AppleNotesSyncSettings: View {
+             }
+         }
+     }
++    private func reloadPending() async {
++        do { try await refreshPending() }
++        catch { /* The failed read exposes an inline retry, never an empty queue. */ }
++    }
++
+     private func refreshPending() async throws {
++        try Task.checkCancellation()
+         let captured = selection
+         let revision = service.outboxRevision
+-        pending = []
+-        undoableIDs = []; outgoingClaim = nil; outboxDestination = nil
+-        guard service.hasDestination else { return }
+-        let snapshot = try await service.pendingChangeSnapshot()
+-        guard !Task.isCancelled, captured == selection, revision == service.outboxRevision else { return }
+-        pending = snapshot.changes
+-        undoableIDs = snapshot.undoableIDs
+-        outgoingClaim = snapshot.claim
+-        outboxDestination = captured.destination
++        let request = outbox.begin(destination: captured.destination, revision: revision)
++        guard captured.configured else {
++            outbox.receive((changes: [], undoableIDs: [], claim: nil), for: request)
++            return
++        }
++        do {
++            let snapshot = try await service.pendingChangeSnapshot()
++            guard !Task.isCancelled, captured == selection, revision == service.outboxRevision else {
++                outbox.cancel(request)
++                return
++            }
++            outbox.receive(snapshot, for: request)
++        } catch {
++            if Task.isCancelled || captured != selection || revision != service.outboxRevision {
++                outbox.cancel(request)
++            } else {
++                outbox.fail(request)
++            }
++            throw error
++        }
+     }
+     private func perform(_ action: @escaping @MainActor () async throws -> Void) {
+         queues = true
+diff --git a/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesSyncCheckpointBridgeTests.swift b/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesSyncCheckpointBridgeTests.swift
+index 7f9c2a5..22c8f8e 100644
+--- a/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesSyncCheckpointBridgeTests.swift
++++ b/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesSyncCheckpointBridgeTests.swift
+@@ -1,4 +1,5 @@
+ import Foundation
++import Darwin
+ import NotesSyncKit
+ import XCTest
+ @testable import NotebookKit
+@@ -189,4 +190,144 @@ final class AppleNotesSyncCheckpointBridgeTests: XCTestCase {
+         }
+         XCTAssertEqual(try Data(contentsOf: session), corrupt)
+     }
++    func testCompletedIncomingKeepsClaimUnknownOnBusyThenShowsRecoveryAfterExplicitRetry() async throws {
++        try await withCompletedIncomingAndClaimedOutbox { service, stateFolder, destination, operationID in
++            let progress = try await service.refreshBatchProgress()
++            XCTAssertEqual(progress?.status, .completed)
++            let protectedURLs = [stateFolder.appendingPathComponent("state.json"),
++                                 stateFolder.appendingPathComponent("session-v2.json"),
++                                 destination.appendingPathComponent("Incoming.md")]
++            let before = try protectedURLs.map { try Data(contentsOf: $0) }
++            var viewState = AppleNotesSyncOutboxPresentation()
++            let fd = Darwin.open(stateFolder.appendingPathComponent("sync.lock").path, O_RDWR)
++            XCTAssertGreaterThanOrEqual(fd, 0)
++            guard fd >= 0 else { throw CocoaError(.fileReadNoPermission) }
++            defer { flock(fd, LOCK_UN); Darwin.close(fd) }
++
++            let first = viewState.begin(destination: service.destinationIdentifier, revision: service.outboxRevision)
++            XCTAssertEqual(flock(fd, LOCK_EX | LOCK_NB), 0)
++            do {
++                _ = try await service.pendingChangeSnapshot()
++                XCTFail("The held state lock must make the initial snapshot fail")
++            } catch AppleNotesSyncEngine.Failure.busy {
++                viewState.fail(first)
++            }
++            XCTAssertFalse(viewState.isKnown, "A failed read cannot establish that no claim exists")
++            XCTAssertTrue(viewState.refreshFailed, "The view must offer a read-only retry")
++            XCTAssertNil(viewState.snapshot)
++            XCTAssertEqual(flock(fd, LOCK_UN), 0)
++
++            let retry = viewState.begin(destination: service.destinationIdentifier, revision: service.outboxRevision)
++            let actual = try await service.pendingChangeSnapshot()
++            viewState.receive(actual, for: retry)
++            let capturedClaim = try XCTUnwrap(viewState.snapshot?.claim)
++            XCTAssertTrue(viewState.isKnown)
++            XCTAssertFalse(viewState.refreshFailed)
++            XCTAssertEqual(viewState.snapshot?.changes.map(\.id), [operationID])
++            XCTAssertTrue(try XCTUnwrap(viewState.snapshot).undoableIDs.isEmpty)
++
++            let refresh = viewState.begin(destination: service.destinationIdentifier, revision: service.outboxRevision)
++            XCTAssertEqual(flock(fd, LOCK_EX | LOCK_NB), 0)
++            do {
++                _ = try await service.pendingChangeSnapshot()
++                XCTFail("A second busy read must not erase the captured claim")
++            } catch AppleNotesSyncEngine.Failure.busy {
++                viewState.fail(refresh)
++            }
++            XCTAssertFalse(viewState.isKnown, "State-changing controls stay disabled until a fresh read")
++            XCTAssertTrue(viewState.refreshFailed)
++            XCTAssertEqual(viewState.snapshot?.claim, capturedClaim, "Recovery stays visible for the same destination")
++            XCTAssertEqual(viewState.snapshot?.changes.map(\.id), [operationID])
++            XCTAssertEqual(flock(fd, LOCK_UN), 0)
++
++            let retried = viewState.begin(destination: service.destinationIdentifier, revision: service.outboxRevision)
++            viewState.receive(try await service.pendingChangeSnapshot(), for: retried)
++            XCTAssertTrue(viewState.isKnown)
++            XCTAssertEqual(viewState.snapshot?.claim, capturedClaim)
++            XCTAssertEqual(try protectedURLs.map { try Data(contentsOf: $0) }, before,
++                           "Refresh and retry must not release, ACK, requeue, or rewrite either ledger or note")
++        }
++    }
++
++    func testOutboxRefreshRejectsStaleDestinationRevisionAndCancelledCompletions() async throws {
++        try await withCompletedIncomingAndClaimedOutbox { service, _, _, _ in
++            let actual = try await service.pendingChangeSnapshot()
++            XCTAssertNotNil(actual.claim)
++            let empty: AppleNotesSyncOutboxPresentation.Snapshot = ([], [], nil)
++            let destination = service.destinationIdentifier
++            var viewState = AppleNotesSyncOutboxPresentation()
++
++            let oldRevision = viewState.begin(destination: destination, revision: 1)
++            let currentRevision = viewState.begin(destination: destination, revision: 2)
++            viewState.receive(actual, for: currentRevision)
++            viewState.receive(empty, for: oldRevision)
++            viewState.fail(oldRevision)
++            XCTAssertTrue(viewState.isKnown)
++            XCTAssertEqual(viewState.snapshot?.claim, actual.claim)
++
++            let overlapOld = viewState.begin(destination: destination, revision: 2)
++            let overlapNew = viewState.begin(destination: destination, revision: 2)
++            viewState.receive(empty, for: overlapOld)
++            viewState.fail(overlapOld)
++            viewState.cancel(overlapOld)
++            XCTAssertTrue(viewState.isRefreshing, "An older request with identical selection must not finish the newer read")
++            XCTAssertFalse(viewState.isKnown)
++            XCTAssertEqual(viewState.snapshot?.claim, actual.claim)
++            viewState.receive(actual, for: overlapNew)
++            XCTAssertTrue(viewState.isKnown)
++            XCTAssertEqual(viewState.snapshot?.claim, actual.claim)
++
++            let cancelled = viewState.begin(destination: destination, revision: 2)
++            viewState.cancel(cancelled)
++            viewState.receive(empty, for: cancelled)
++            XCTAssertFalse(viewState.isKnown)
++            XCTAssertEqual(viewState.snapshot?.claim, actual.claim, "Cancellation also preserves the last captured claim")
++
++            let retry = viewState.begin(destination: destination, revision: 2)
++            viewState.receive(actual, for: retry)
++            let oldDestination = viewState.begin(destination: destination, revision: 3)
++            let otherDestination = UUID().uuidString
++            let currentDestination = viewState.begin(destination: otherDestination, revision: 0)
++            XCTAssertNil(viewState.snapshot, "Never display one destination's claim for another destination")
++            viewState.receive(actual, for: oldDestination)
++            viewState.fail(oldDestination)
++            XCTAssertFalse(viewState.isKnown)
++            XCTAssertTrue(viewState.isRefreshing)
++            viewState.receive(empty, for: currentDestination)
++            XCTAssertTrue(viewState.isKnown, "Only the current successful read may establish no claim")
++            XCTAssertNil(viewState.snapshot?.claim)
++            XCTAssertEqual(viewState.destination, otherDestination)
++        }
++    }
++
++    private func withCompletedIncomingAndClaimedOutbox(
++        _ body: @MainActor (AppleNotesSyncService, URL, URL, String) async throws -> Void
++    ) async throws {
++        let fm = FileManager.default
++        let root = fm.temporaryDirectory.appendingPathComponent("notes-outbox-presentation-" + UUID().uuidString)
++        let destination = root.appendingPathComponent("Notes"), stateRoot = root.appendingPathComponent("State")
++        try fm.createDirectory(at: destination, withIntermediateDirectories: true)
++        let suite = "notes-outbox-presentation-" + UUID().uuidString
++        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
++        defer { defaults.removePersistentDomain(forName: suite); try? fm.removeItem(at: root) }
++        let service = AppleNotesSyncService(defaults: defaults, stateRoot: stateRoot,
++            bookmarkCreationOptions: [], bookmarkResolutionOptions: [])
++        try service.chooseDestination(destination)
++        service.batchSize = 1
++        service.syncDirection = "both"
++        let manifest = [NotesSyncManifestItem(sourceID: "incoming", title: "Incoming", createdAt: "2026-12-01T04:00:00Z")]
++        let preparedJSON = try await service.prepareBatchSync(payload: preparePayload(manifest))
++        let prepared = try decode(preparedJSON, as: NotesSyncBatchEnvelope.self)
++        let selected = try XCTUnwrap(prepared.selectedEntries.first)
++        let committedJSON = try await service.commitBatchSync(payload: preparedJSON, files: [
++            .init(name: selected.exportBasename + ".md", data: Data("Preserved incoming body".utf8))
++        ])
++        XCTAssertEqual(try decode(committedJSON, as: NotesSyncBatchEnvelope.self).status, .completed)
++        let operationID = UUID().uuidString
++        try await service.enqueue(kind: .create, id: nil, title: "Pending", markdown: "Unsent body", requestID: operationID)
++        let claimed = try await service.claimPending()
++        XCTAssertEqual(claimed.map(\.id), [operationID])
++        try await body(service, stateRoot.appendingPathComponent(service.destinationIdentifier), destination, operationID)
++    }
++
+ }

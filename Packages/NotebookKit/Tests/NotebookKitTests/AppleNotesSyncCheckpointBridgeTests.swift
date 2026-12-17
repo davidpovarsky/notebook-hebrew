@@ -1,4 +1,5 @@
 import Foundation
+import Darwin
 import NotesSyncKit
 import XCTest
 @testable import NotebookKit
@@ -189,4 +190,144 @@ final class AppleNotesSyncCheckpointBridgeTests: XCTestCase {
         }
         XCTAssertEqual(try Data(contentsOf: session), corrupt)
     }
+    func testCompletedIncomingKeepsClaimUnknownOnBusyThenShowsRecoveryAfterExplicitRetry() async throws {
+        try await withCompletedIncomingAndClaimedOutbox { service, stateFolder, destination, operationID in
+            let progress = try await service.refreshBatchProgress()
+            XCTAssertEqual(progress?.status, .completed)
+            let protectedURLs = [stateFolder.appendingPathComponent("state.json"),
+                                 stateFolder.appendingPathComponent("session-v2.json"),
+                                 destination.appendingPathComponent("Incoming.md")]
+            let before = try protectedURLs.map { try Data(contentsOf: $0) }
+            var viewState = AppleNotesSyncOutboxPresentation()
+            let fd = Darwin.open(stateFolder.appendingPathComponent("sync.lock").path, O_RDWR)
+            XCTAssertGreaterThanOrEqual(fd, 0)
+            guard fd >= 0 else { throw CocoaError(.fileReadNoPermission) }
+            defer { flock(fd, LOCK_UN); Darwin.close(fd) }
+
+            let first = viewState.begin(destination: service.destinationIdentifier, revision: service.outboxRevision)
+            XCTAssertEqual(flock(fd, LOCK_EX | LOCK_NB), 0)
+            do {
+                _ = try await service.pendingChangeSnapshot()
+                XCTFail("The held state lock must make the initial snapshot fail")
+            } catch AppleNotesSyncEngine.Failure.busy {
+                viewState.fail(first)
+            }
+            XCTAssertFalse(viewState.isKnown, "A failed read cannot establish that no claim exists")
+            XCTAssertTrue(viewState.refreshFailed, "The view must offer a read-only retry")
+            XCTAssertNil(viewState.snapshot)
+            XCTAssertEqual(flock(fd, LOCK_UN), 0)
+
+            let retry = viewState.begin(destination: service.destinationIdentifier, revision: service.outboxRevision)
+            let actual = try await service.pendingChangeSnapshot()
+            viewState.receive(actual, for: retry)
+            let capturedClaim = try XCTUnwrap(viewState.snapshot?.claim)
+            XCTAssertTrue(viewState.isKnown)
+            XCTAssertFalse(viewState.refreshFailed)
+            XCTAssertEqual(viewState.snapshot?.changes.map(\.id), [operationID])
+            XCTAssertTrue(try XCTUnwrap(viewState.snapshot).undoableIDs.isEmpty)
+
+            let refresh = viewState.begin(destination: service.destinationIdentifier, revision: service.outboxRevision)
+            XCTAssertEqual(flock(fd, LOCK_EX | LOCK_NB), 0)
+            do {
+                _ = try await service.pendingChangeSnapshot()
+                XCTFail("A second busy read must not erase the captured claim")
+            } catch AppleNotesSyncEngine.Failure.busy {
+                viewState.fail(refresh)
+            }
+            XCTAssertFalse(viewState.isKnown, "State-changing controls stay disabled until a fresh read")
+            XCTAssertTrue(viewState.refreshFailed)
+            XCTAssertEqual(viewState.snapshot?.claim, capturedClaim, "Recovery stays visible for the same destination")
+            XCTAssertEqual(viewState.snapshot?.changes.map(\.id), [operationID])
+            XCTAssertEqual(flock(fd, LOCK_UN), 0)
+
+            let retried = viewState.begin(destination: service.destinationIdentifier, revision: service.outboxRevision)
+            viewState.receive(try await service.pendingChangeSnapshot(), for: retried)
+            XCTAssertTrue(viewState.isKnown)
+            XCTAssertEqual(viewState.snapshot?.claim, capturedClaim)
+            XCTAssertEqual(try protectedURLs.map { try Data(contentsOf: $0) }, before,
+                           "Refresh and retry must not release, ACK, requeue, or rewrite either ledger or note")
+        }
+    }
+
+    func testOutboxRefreshRejectsStaleDestinationRevisionAndCancelledCompletions() async throws {
+        try await withCompletedIncomingAndClaimedOutbox { service, _, _, _ in
+            let actual = try await service.pendingChangeSnapshot()
+            XCTAssertNotNil(actual.claim)
+            let empty: AppleNotesSyncOutboxPresentation.Snapshot = ([], [], nil)
+            let destination = service.destinationIdentifier
+            var viewState = AppleNotesSyncOutboxPresentation()
+
+            let oldRevision = viewState.begin(destination: destination, revision: 1)
+            let currentRevision = viewState.begin(destination: destination, revision: 2)
+            viewState.receive(actual, for: currentRevision)
+            viewState.receive(empty, for: oldRevision)
+            viewState.fail(oldRevision)
+            XCTAssertTrue(viewState.isKnown)
+            XCTAssertEqual(viewState.snapshot?.claim, actual.claim)
+
+            let overlapOld = viewState.begin(destination: destination, revision: 2)
+            let overlapNew = viewState.begin(destination: destination, revision: 2)
+            viewState.receive(empty, for: overlapOld)
+            viewState.fail(overlapOld)
+            viewState.cancel(overlapOld)
+            XCTAssertTrue(viewState.isRefreshing, "An older request with identical selection must not finish the newer read")
+            XCTAssertFalse(viewState.isKnown)
+            XCTAssertEqual(viewState.snapshot?.claim, actual.claim)
+            viewState.receive(actual, for: overlapNew)
+            XCTAssertTrue(viewState.isKnown)
+            XCTAssertEqual(viewState.snapshot?.claim, actual.claim)
+
+            let cancelled = viewState.begin(destination: destination, revision: 2)
+            viewState.cancel(cancelled)
+            viewState.receive(empty, for: cancelled)
+            XCTAssertFalse(viewState.isKnown)
+            XCTAssertEqual(viewState.snapshot?.claim, actual.claim, "Cancellation also preserves the last captured claim")
+
+            let retry = viewState.begin(destination: destination, revision: 2)
+            viewState.receive(actual, for: retry)
+            let oldDestination = viewState.begin(destination: destination, revision: 3)
+            let otherDestination = UUID().uuidString
+            let currentDestination = viewState.begin(destination: otherDestination, revision: 0)
+            XCTAssertNil(viewState.snapshot, "Never display one destination's claim for another destination")
+            viewState.receive(actual, for: oldDestination)
+            viewState.fail(oldDestination)
+            XCTAssertFalse(viewState.isKnown)
+            XCTAssertTrue(viewState.isRefreshing)
+            viewState.receive(empty, for: currentDestination)
+            XCTAssertTrue(viewState.isKnown, "Only the current successful read may establish no claim")
+            XCTAssertNil(viewState.snapshot?.claim)
+            XCTAssertEqual(viewState.destination, otherDestination)
+        }
+    }
+
+    private func withCompletedIncomingAndClaimedOutbox(
+        _ body: @MainActor (AppleNotesSyncService, URL, URL, String) async throws -> Void
+    ) async throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appendingPathComponent("notes-outbox-presentation-" + UUID().uuidString)
+        let destination = root.appendingPathComponent("Notes"), stateRoot = root.appendingPathComponent("State")
+        try fm.createDirectory(at: destination, withIntermediateDirectories: true)
+        let suite = "notes-outbox-presentation-" + UUID().uuidString
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite); try? fm.removeItem(at: root) }
+        let service = AppleNotesSyncService(defaults: defaults, stateRoot: stateRoot,
+            bookmarkCreationOptions: [], bookmarkResolutionOptions: [])
+        try service.chooseDestination(destination)
+        service.batchSize = 1
+        service.syncDirection = "both"
+        let manifest = [NotesSyncManifestItem(sourceID: "incoming", title: "Incoming", createdAt: "2026-12-01T04:00:00Z")]
+        let preparedJSON = try await service.prepareBatchSync(payload: preparePayload(manifest))
+        let prepared = try decode(preparedJSON, as: NotesSyncBatchEnvelope.self)
+        let selected = try XCTUnwrap(prepared.selectedEntries.first)
+        let committedJSON = try await service.commitBatchSync(payload: preparedJSON, files: [
+            .init(name: selected.exportBasename + ".md", data: Data("Preserved incoming body".utf8))
+        ])
+        XCTAssertEqual(try decode(committedJSON, as: NotesSyncBatchEnvelope.self).status, .completed)
+        let operationID = UUID().uuidString
+        try await service.enqueue(kind: .create, id: nil, title: "Pending", markdown: "Unsent body", requestID: operationID)
+        let claimed = try await service.claimPending()
+        XCTAssertEqual(claimed.map(\.id), [operationID])
+        try await body(service, stateRoot.appendingPathComponent(service.destinationIdentifier), destination, operationID)
+    }
+
 }
