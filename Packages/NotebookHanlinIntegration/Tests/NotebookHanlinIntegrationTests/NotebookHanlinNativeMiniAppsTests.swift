@@ -41,6 +41,7 @@ final class NotebookHanlinNativeMiniAppsTests: XCTestCase {
         let before = try original.conversations()
         var selections = 0
         _ = try NotebookHanlinApplication.shared.nativeMiniAppsServices()
+        _ = try NotebookHanlinApplication.shared.launchableMiniAppsLibrary()
         _ = try NotebookHanlinApplication.shared.nativeMiniAppsLibrary { _ in
             selections += 1
         }

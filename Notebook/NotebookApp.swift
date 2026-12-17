@@ -57,10 +57,18 @@ struct NotebookApp: App {
         NotebookShortcuts.updateAppShortcutParameters()
     }
 
+    private var editorExtensions: [NotebookWorkspaceExtension] {
+        var result: [NotebookWorkspaceExtension] = []
+        #if canImport(AI_Hanlin) && canImport(UIKit)
+        result.append(hanlin.miniAppsBrowserExtension)
+        #endif
+        result.append(miniApps.workspaceExtension)
+        result.append(hanlin.workspaceExtension(torahHost: torah))
+        return result
+    }
+
     var body: some Scene {
-        NotebookScene(workspaceExtensions: [
-            miniApps.workspaceExtension,
-            hanlin.workspaceExtension(torahHost: torah),
-        ], settingsContributions: hanlin.settingsContributions)
+        NotebookScene(workspaceExtensions: editorExtensions,
+                      settingsContributions: hanlin.settingsContributions)
     }
 }

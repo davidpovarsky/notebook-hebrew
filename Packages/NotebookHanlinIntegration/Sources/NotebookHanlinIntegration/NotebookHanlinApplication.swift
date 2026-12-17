@@ -8,6 +8,7 @@ import AI_Hanlin
 #if canImport(UIKit)
 import HanlinMiniAppCore
 import HanlinMiniAppsUI
+import Combine
 #endif
 #endif
 
@@ -94,6 +95,29 @@ public final class NotebookHanlinApplication {
     }
 
     #if canImport(AI_Hanlin) && canImport(UIKit)
+    @ObservationIgnored private let miniAppsBrowser = PassthroughSubject<NotebookWorkspacePresentationScope, Never>()
+
+    /// Use the original launcher, with no document filter or insertion callback.
+    func launchableMiniAppsLibrary() throws -> AnyView {
+        AnyView(HanlinMiniAppsLibrary(services: try nativeMiniAppsServices()))
+    }
+
+    public var miniAppsBrowserExtension: NotebookWorkspaceExtension {
+        NotebookWorkspaceExtension(
+            title: String(localized: "Mini Apps", bundle: .module),
+            systemImage: "square.grid.2x2",
+            onScopedInvoke: { [weak self] selection, workspace, scope in
+                // Browsing never retains document access or passes text to a tool.
+                if case .success(let binding) = selection { binding.invalidate() }
+                guard scope.containsEditor(in: workspace) else { return }
+                self?.miniAppsBrowser.send(scope)
+            }
+        ) { content, _, scope in
+            NotebookMiniAppsBrowserRoot(content: content, scope: scope,
+                requests: self.miniAppsBrowser, makeLibrary: self.launchableMiniAppsLibrary)
+        }
+    }
+
     /// Acquires the original configured services without creating a conversation
     /// or borrowing a displayed AI Session. The native document owns a returned
     /// mounted instance, including its original input drain and outer save.
@@ -229,3 +253,43 @@ public final class NotebookHanlinApplication {
     }
     #endif
 }
+
+#if canImport(AI_Hanlin) && canImport(UIKit)
+@MainActor
+private struct NotebookMiniAppsBrowserRoot: View {
+    struct Library: Identifiable {
+        let id = UUID()
+        let view: AnyView
+    }
+
+    let content: AnyView
+    let scope: NotebookWorkspacePresentationScope
+    let requests: PassthroughSubject<NotebookWorkspacePresentationScope, Never>
+    let makeLibrary: @MainActor () throws -> AnyView
+    @State private var library: Library?
+    @State private var showsError = false
+
+    var body: some View {
+        content
+            .onReceive(requests) { origin in
+                guard origin === scope, library == nil, !showsError else { return }
+                do { library = Library(view: try makeLibrary()) }
+                catch { showsError = true }
+            }
+            .sheet(item: $library) { presented in
+                presented.view.toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(String(localized: "Close", bundle: .module), systemImage: "xmark") {
+                            if library?.id == presented.id { library = nil }
+                        }
+                        .labelStyle(.iconOnly)
+                        .accessibilityIdentifier("notebook-miniapps-close")
+                    }
+                }
+            }
+            .alert(String(localized: "Mini Apps Unavailable", bundle: .module), isPresented: $showsError) {
+                Button(String(localized: "OK", bundle: .module), role: .cancel) {}
+            }
+    }
+}
+#endif

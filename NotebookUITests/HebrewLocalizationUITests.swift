@@ -35,6 +35,43 @@ final class HebrewLocalizationUITests: XCTestCase {
         screenshot("hebrew-home")
     }
 
+    func testHebrewMiniAppsLaunchInsideNotebook() {
+        launch(language: "he", locale: "he_IL")
+        XCTAssertTrue(element(beginning: "משימות").waitForExistence(timeout: 45))
+        remote("open טיולים/טיול לירושלים.md")
+        remote("wait 1")
+        let before = remote("text")
+        XCTAssertTrue(before.contains("# טיול לירושלים"))
+        let more = app.buttons["עוד"].firstMatch
+        XCTAssertTrue(more.waitForExistence(timeout: 10))
+        more.tap()
+        let browser = element(beginning: "מיני־אפליקציות")
+        XCTAssertTrue(browser.waitForExistence(timeout: 5))
+        browser.tap()
+        let tools = app.descendants(matching: .any)
+        let textStudio = tools["hanlin-miniapp-nativeapp.textstudio"].firstMatch
+        XCTAssertTrue(textStudio.waitForExistence(timeout: 30))
+        screenshot("hebrew-miniapps-catalog")
+        textStudio.tap()
+        let open = app.buttons["hanlin-miniapps-open"].firstMatch
+        XCTAssertTrue(open.waitForExistence(timeout: 10))
+        screenshot("hebrew-miniapps-details")
+        open.tap()
+        XCTAssertTrue(tools["miniapps.textstudio.editor"].firstMatch.waitForExistence(timeout: 30))
+        XCTAssertEqual(app.state, .runningForeground)
+        screenshot("hebrew-miniapps-textstudio")
+        let done = app.buttons["hanlin-miniapps-app-close"].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 5))
+        done.tap()
+        XCTAssertTrue(done.waitForNonExistence(timeout: 5))
+        let close = app.buttons["notebook-miniapps-close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 5))
+        XCTAssertEqual(close.label, "סגירה")
+        close.tap()
+        XCTAssertTrue(close.waitForNonExistence(timeout: 5))
+        XCTAssertEqual(remote("text"), before)
+    }
+
     func testHebrewMiniAppToolbarAndLibraryRoundTrip() {
         launch(language: "he", locale: "he_IL")
         XCTAssertTrue(element(beginning: "משימות").waitForExistence(timeout: 45))
