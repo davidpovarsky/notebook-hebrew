@@ -572,27 +572,32 @@ private struct NotebookMiniAppComposerView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     if composer.inserted {
-                        Button(String(localized: "Return to Note", bundle: .module)) {
+                        Button(String(localized: "Return to Note", bundle: .module), systemImage: "chevron.backward") {
                             if composer.returnToNote() { close() }
                         }
+                        .labelStyle(.iconOnly)
                         .disabled(composer.isSaving)
                         .accessibilityIdentifier("notebook-miniapp-return-to-note")
                     } else {
-                        Button(String(localized: "Cancel", bundle: .module)) {
+                        Button(String(localized: "Cancel", bundle: .module), systemImage: "xmark") {
                             if composer.hasDraft { confirmsDiscard = true }
                             else if composer.discard() { close() }
                         }
+                        .labelStyle(.iconOnly)
                         .disabled(composer.isSaving)
+                        .accessibilityIdentifier("notebook-miniapp-cancel")
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(composer.inserted
                         ? String(localized: "Retry Saving", bundle: .module)
-                        : String(localized: "Insert", bundle: .module)) {
+                        : String(localized: "Insert", bundle: .module),
+                           systemImage: composer.inserted ? "arrow.clockwise" : "checkmark") {
                         Task { @MainActor in
                             if await composer.save() { close() }
                         }
                     }
+                    .labelStyle(.iconOnly)
                     .disabled(composer.isSaving || !composer.canInsert)
                     .accessibilityIdentifier("notebook-miniapp-insert")
                 }
@@ -605,7 +610,8 @@ private struct NotebookMiniAppComposerView: View {
             library.view
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button(String(localized: "Back", bundle: .module)) { composer.closeLibrary(library) }
+                        Button(String(localized: "Back", bundle: .module), systemImage: "chevron.backward") { composer.closeLibrary(library) }
+                            .labelStyle(.iconOnly)
                             .disabled(composer.isSaving)
                             .accessibilityIdentifier("notebook-miniapp-library-back")
                     }
