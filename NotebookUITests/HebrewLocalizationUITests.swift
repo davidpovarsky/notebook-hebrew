@@ -92,7 +92,14 @@ final class HebrewLocalizationUITests: XCTestCase {
         screenshot("card-" + name)
         card.tap()
         let done = app.buttons["hanlin-miniapps-app-close"].firstMatch
-        XCTAssertTrue(done.waitForExistence(timeout: 30), name)
+        let unavailable = app.buttons["hanlin-miniapps-app-unavailable-close"].firstMatch
+        let presented = app.buttons.matching(NSPredicate(format: "identifier IN %@",
+            ["hanlin-miniapps-app-close", "hanlin-miniapps-app-unavailable-close"])).firstMatch
+        guard presented.waitForExistence(timeout: 30), !unavailable.exists, done.exists else {
+            screenshot("launch-failed-" + name)
+            XCTFail(unavailable.exists ? "Original module unavailable: " + name : "No in-app window: " + name)
+            return
+        }
         XCTAssertEqual(app.state, .runningForeground, name)
         XCTAssertFalse(app.alerts.firstMatch.exists, name)
         XCTAssertTrue(done.isHittable, name)
