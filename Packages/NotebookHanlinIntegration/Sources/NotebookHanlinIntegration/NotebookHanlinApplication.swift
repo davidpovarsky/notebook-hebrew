@@ -8,6 +8,7 @@ import AI_Hanlin
 #if canImport(UIKit)
 import HanlinMiniAppCore
 import HanlinMiniAppsUI
+import Combine
 #endif
 #endif
 
@@ -94,6 +95,37 @@ public final class NotebookHanlinApplication {
     }
 
     #if canImport(AI_Hanlin) && canImport(UIKit)
+    @ObservationIgnored private let miniAppsBrowser = PassthroughSubject<NotebookWorkspacePresentationScope, Never>()
+
+    /// Use the original launcher, with no document filter or insertion callback.
+    func launchableMiniAppsLibrary() async throws -> AnyView {
+        // HanlinMiniAppsApp/MiniAppsLibrary.swift aliases this exact card grid.
+        // Its own provider presents tools in-process. Only the note insertion
+        // sheet below uses the filtered, selection-oriented library.
+        let original = try requireNativeMiniAppsContext()
+        await original.prepareApplication()
+        guard try requireNativeMiniAppsContext() === original else {
+            throw NotebookHanlinProductionError.retiredApplication
+        }
+        return AnyView(HanlinMiniAppsCatalogView().hanlinApplicationContext(original))
+    }
+
+    public var miniAppsBrowserExtension: NotebookWorkspaceExtension {
+        NotebookWorkspaceExtension(
+            title: String(localized: "Mini Apps", bundle: .module),
+            systemImage: "square.grid.2x2",
+            onScopedInvoke: { [weak self] selection, workspace, scope in
+                // Browsing never retains document access or passes text to a tool.
+                if case .success(let binding) = selection { binding.invalidate() }
+                guard scope.containsEditor(in: workspace) else { return }
+                self?.miniAppsBrowser.send(scope)
+            }
+        ) { content, workspace, scope in
+            NotebookMiniAppsBrowserRoot(content: content, scope: scope, workspace: workspace,
+                requests: self.miniAppsBrowser, makeLibrary: self.launchableMiniAppsLibrary)
+        }
+    }
+
     /// Acquires the original configured services without creating a conversation
     /// or borrowing a displayed AI Session. The native document owns a returned
     /// mounted instance, including its original input drain and outer save.
@@ -229,3 +261,58 @@ public final class NotebookHanlinApplication {
     }
     #endif
 }
+
+#if canImport(AI_Hanlin) && canImport(UIKit)
+@MainActor
+private struct NotebookMiniAppsBrowserRoot: View {
+    struct Library: Identifiable {
+        let id = UUID()
+        let view: AnyView
+    }
+
+    let content: AnyView
+    let scope: NotebookWorkspacePresentationScope
+    let workspace: Workspace
+    let requests: PassthroughSubject<NotebookWorkspacePresentationScope, Never>
+    let makeLibrary: @MainActor () async throws -> AnyView
+    @State private var request: UUID?
+    @State private var library: Library?
+    @State private var showsError = false
+
+    var body: some View {
+        content
+            .onReceive(requests) { origin in
+                guard origin === scope, request == nil, library == nil, !showsError else { return }
+                request = UUID()
+            }
+            .task(id: request) {
+                guard let current = request else { return }
+                defer { if request == current { request = nil } }
+                do {
+                    let view = try await makeLibrary()
+                    try Task.checkCancellation()
+                    guard request == current, scope.containsEditor(in: workspace) else { return }
+                    library = Library(view: view)
+                } catch is CancellationError {
+                    return
+                } catch {
+                    if !Task.isCancelled && request == current { showsError = true }
+                }
+            }
+            .sheet(item: $library) { presented in
+                presented.view.toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(String(localized: "Close", bundle: .module), systemImage: "xmark") {
+                            if library?.id == presented.id { library = nil }
+                        }
+                        .labelStyle(.iconOnly)
+                        .accessibilityIdentifier("notebook-miniapps-close")
+                    }
+                }
+            }
+            .alert(String(localized: "Mini Apps Unavailable", bundle: .module), isPresented: $showsError) {
+                Button(String(localized: "OK", bundle: .module), role: .cancel) {}
+            }
+    }
+}
+#endif

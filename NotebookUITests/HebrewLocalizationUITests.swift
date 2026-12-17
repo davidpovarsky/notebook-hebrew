@@ -35,6 +35,87 @@ final class HebrewLocalizationUITests: XCTestCase {
         screenshot("hebrew-home")
     }
 
+    func testHebrewMiniAppsLaunchInsideNotebook() {
+        launch(language: "he", locale: "he_IL")
+        XCTAssertTrue(element(beginning: "משימות").waitForExistence(timeout: 45))
+        remote("open טיולים/טיול לירושלים.md")
+        remote("wait 1")
+        let before = remote("text")
+        XCTAssertTrue(before.contains("# טיול לירושלים"))
+        let more = app.buttons["עוד"].firstMatch
+        XCTAssertTrue(more.waitForExistence(timeout: 10))
+        more.tap()
+        let browser = element(beginning: "מיני־אפליקציות")
+        XCTAssertTrue(browser.waitForExistence(timeout: 5))
+        browser.tap()
+        let tools = app.descendants(matching: .any)
+        let catalog = tools["hanlin-apps-catalog"].firstMatch
+        XCTAssertTrue(catalog.waitForExistence(timeout: 30))
+        screenshot("hebrew-miniapps-catalog")
+        let textStudio = tools["hanlin-package-card-סטודיו טקסט"].firstMatch
+        for _ in 0..<6 {
+            if textStudio.exists && textStudio.isHittable { break }
+            catalog.swipeUp()
+        }
+        XCTAssertTrue(textStudio.isHittable)
+        screenshot("hebrew-miniapps-textstudio-card")
+        textStudio.tap()
+        XCTAssertTrue(tools["miniapps.textstudio.editor"].firstMatch.waitForExistence(timeout: 30))
+        XCTAssertEqual(app.state, .runningForeground)
+        screenshot("hebrew-miniapps-textstudio")
+        let done = app.buttons["hanlin-miniapps-app-close"].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 5))
+        done.tap()
+        XCTAssertTrue(done.waitForNonExistence(timeout: 5))
+        let close = app.buttons["notebook-miniapps-close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 5))
+        XCTAssertEqual(close.label, "סגירה")
+        close.tap()
+        XCTAssertTrue(close.waitForNonExistence(timeout: 5))
+        XCTAssertEqual(remote("text"), before)
+    }
+
+    func testHebrewMiniAppToolbarAndLibraryRoundTrip() {
+        launch(language: "he", locale: "he_IL")
+        XCTAssertTrue(element(beginning: "משימות").waitForExistence(timeout: 45))
+        remote("open טיולים/טיול לירושלים.md")
+        remote("wait 1")
+        let before = remote("text")
+        XCTAssertTrue(before.contains("# טיול לירושלים"))
+        let more = app.buttons["עוד"].firstMatch
+        XCTAssertTrue(more.waitForExistence(timeout: 10))
+        more.tap()
+        let add = element(beginning: "הוספת מיני־אפליקציה")
+        XCTAssertTrue(add.waitForExistence(timeout: 5))
+        add.tap()
+
+        func control(_ id: String, _ label: String) -> XCUIElement {
+            let button = app.buttons["notebook-miniapp-" + id].firstMatch
+            XCTAssertTrue(button.waitForExistence(timeout: 10))
+            XCTAssertEqual(button.label, label)
+            XCTAssertTrue(app.frame.contains(button.frame))
+            XCTAssertGreaterThan(button.frame.height, 0)
+            XCTAssertLessThanOrEqual(button.frame.width, button.frame.height * 1.5)
+            return button
+        }
+
+        let cancel = control("cancel", "ביטול")
+        let insert = control("insert", "הוספה")
+        XCTAssertGreaterThan(cancel.frame.midX, insert.frame.midX)
+        screenshot("hebrew-miniapp-composer")
+        let library = app.buttons["notebook-miniapp-choose-library"].firstMatch
+        XCTAssertTrue(library.waitForExistence(timeout: 10))
+        library.tap()
+        let back = control("library-back", "חזרה")
+        screenshot("hebrew-miniapp-library")
+        back.tap()
+        XCTAssertTrue(back.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(cancel.isHittable)
+        cancel.tap()
+        XCTAssertTrue(cancel.waitForNonExistence(timeout: 5))
+        XCTAssertEqual(remote("text"), before)
+    }
+
     func testMixedHebrewEnglishNoteSurvivesEditingAndReopening() {
         launch(language: "he", locale: "he_IL")
         XCTAssertTrue(element(beginning: "משימות").waitForExistence(timeout: 45), app.debugDescription)

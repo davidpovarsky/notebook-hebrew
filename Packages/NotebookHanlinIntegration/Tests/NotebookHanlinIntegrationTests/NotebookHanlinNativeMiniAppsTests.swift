@@ -36,11 +36,12 @@ final class NotebookHanlinNativeMiniAppsTests: XCTestCase {
         return scopes
     }
 
-    func testOriginalNativeAcquisitionAndLibraryDoNotCreateAnAIConversation() throws {
+    func testOriginalNativeAcquisitionAndLibraryDoNotCreateAnAIConversation() async throws {
         let original = try originalApplication()
         let before = try original.conversations()
         var selections = 0
         _ = try NotebookHanlinApplication.shared.nativeMiniAppsServices()
+        _ = try await NotebookHanlinApplication.shared.launchableMiniAppsLibrary()
         _ = try NotebookHanlinApplication.shared.nativeMiniAppsLibrary { _ in
             selections += 1
         }
