@@ -99,7 +99,11 @@ public final class NotebookHanlinApplication {
 
     /// Use the original launcher, with no document filter or insertion callback.
     func launchableMiniAppsLibrary() throws -> AnyView {
-        AnyView(HanlinMiniAppsLibrary(services: try nativeMiniAppsServices()))
+        // HanlinMiniAppsApp/MiniAppsLibrary.swift aliases this exact card grid.
+        // Its own provider presents tools in-process. Only the note insertion
+        // sheet below uses the filtered, selection-oriented library.
+        _ = try requireNativeMiniAppsContext()
+        return AnyView(HanlinMiniAppsCatalogView())
     }
 
     public var miniAppsBrowserExtension: NotebookWorkspaceExtension {

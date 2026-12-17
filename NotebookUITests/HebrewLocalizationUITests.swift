@@ -49,14 +49,17 @@ final class HebrewLocalizationUITests: XCTestCase {
         XCTAssertTrue(browser.waitForExistence(timeout: 5))
         browser.tap()
         let tools = app.descendants(matching: .any)
-        let textStudio = tools["hanlin-miniapp-nativeapp.textstudio"].firstMatch
-        XCTAssertTrue(textStudio.waitForExistence(timeout: 30))
+        let catalog = tools["hanlin-apps-catalog"].firstMatch
+        XCTAssertTrue(catalog.waitForExistence(timeout: 30))
         screenshot("hebrew-miniapps-catalog")
+        let textStudio = tools["hanlin-package-card-סטודיו טקסט"].firstMatch
+        for _ in 0..<6 {
+            if textStudio.exists && textStudio.isHittable { break }
+            catalog.swipeUp()
+        }
+        XCTAssertTrue(textStudio.isHittable)
+        screenshot("hebrew-miniapps-textstudio-card")
         textStudio.tap()
-        let open = app.buttons["hanlin-miniapps-open"].firstMatch
-        XCTAssertTrue(open.waitForExistence(timeout: 10))
-        screenshot("hebrew-miniapps-details")
-        open.tap()
         XCTAssertTrue(tools["miniapps.textstudio.editor"].firstMatch.waitForExistence(timeout: 30))
         XCTAssertEqual(app.state, .runningForeground)
         screenshot("hebrew-miniapps-textstudio")
