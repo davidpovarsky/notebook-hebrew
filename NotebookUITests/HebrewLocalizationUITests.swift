@@ -84,7 +84,7 @@ final class HebrewLocalizationUITests: XCTestCase {
                                     "The original grid must use the host window, not a page sheet.")
         screenshot("hebrew-miniapps-catalog")
         // The original iOS 27 catalog on an isolated, fresh installation.
-        // Only open the native surface. Never approve permissions, send,
+        // Use local edits only. Never approve permissions, send,
         // record, or alter system data on behalf of this test.
         let builtins = [
             "סטודיו טקסט", "ספריא", "ויקיפדיה", "מקבילת Swift",
@@ -137,16 +137,38 @@ final class HebrewLocalizationUITests: XCTestCase {
         XCTAssertLessThanOrEqual(done.frame.width, done.frame.height * 1.5, name)
         if name == "סטודיו טקסט" {
             let editor = app.descendants(matching: .any)["miniapps.textstudio.editor"].firstMatch
-            XCTAssertTrue(editor.waitForExistence(timeout: 10))
+            exerciseLocalInput(editor, name: name)
         }
         if name == "מקבילת Swift" {
             XCTAssertTrue(app.steppers.firstMatch.waitForExistence(timeout: 10))
+            exerciseLocalInput(app.textFields.firstMatch, name: name)
         }
         screenshot("inside-" + name)
         done.tap()
         XCTAssertTrue(done.waitForNonExistence(timeout: 10), name)
         XCTAssertTrue(catalog.waitForExistence(timeout: 10), name)
         XCTAssertEqual(app.state, .runningForeground, name)
+    }
+
+    // Exercise the actual embedded control on a fresh simulator, without
+    // tapping Save, using the clipboard or sending a request to a service.
+    private func exerciseLocalInput(_ field: XCUIElement, name: String) {
+        XCTAssertTrue(field.waitForExistence(timeout: 10), name)
+        XCTAssertTrue(field.isHittable, name)
+        field.tap()
+        let original = field.value as? String
+        let marker = "837264"
+        field.typeText(marker)
+        let changed = NSPredicate(format: "value CONTAINS %@", marker)
+        let entered = XCTNSPredicateExpectation(predicate: changed, object: field)
+        XCTAssertEqual(XCTWaiter.wait(for: [entered], timeout: 5), .completed, name)
+        XCTAssertEqual(app.state, .runningForeground, name)
+        screenshot("editing-" + name)
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: marker.count))
+        let restored = XCTNSPredicateExpectation(predicate: NSPredicate { element, _ in
+            (element as? XCUIElement)?.value as? String == original
+        }, object: field)
+        XCTAssertEqual(XCTWaiter.wait(for: [restored], timeout: 5), .completed, name)
     }
 
     func testHebrewMiniAppToolbarAndLibraryRoundTrip() {
