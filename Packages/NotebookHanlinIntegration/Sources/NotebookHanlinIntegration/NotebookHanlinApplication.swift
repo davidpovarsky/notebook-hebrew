@@ -98,12 +98,16 @@ public final class NotebookHanlinApplication {
     @ObservationIgnored private let miniAppsBrowser = PassthroughSubject<NotebookWorkspacePresentationScope, Never>()
 
     /// Use the original launcher, with no document filter or insertion callback.
-    func launchableMiniAppsLibrary() throws -> AnyView {
+    func launchableMiniAppsLibrary() async throws -> AnyView {
         // HanlinMiniAppsApp/MiniAppsLibrary.swift aliases this exact card grid.
         // Its own provider presents tools in-process. Only the note insertion
         // sheet below uses the filtered, selection-oriented library.
-        _ = try requireNativeMiniAppsContext()
-        return AnyView(HanlinMiniAppsCatalogView())
+        let original = try requireNativeMiniAppsContext()
+        await original.prepareApplication()
+        guard try requireNativeMiniAppsContext() === original else {
+            throw NotebookHanlinProductionError.retiredApplication
+        }
+        return AnyView(HanlinMiniAppsCatalogView().hanlinApplicationContext(original))
     }
 
     public var miniAppsBrowserExtension: NotebookWorkspaceExtension {
@@ -116,8 +120,8 @@ public final class NotebookHanlinApplication {
                 guard scope.containsEditor(in: workspace) else { return }
                 self?.miniAppsBrowser.send(scope)
             }
-        ) { content, _, scope in
-            NotebookMiniAppsBrowserRoot(content: content, scope: scope,
+        ) { content, workspace, scope in
+            NotebookMiniAppsBrowserRoot(content: content, scope: scope, workspace: workspace,
                 requests: self.miniAppsBrowser, makeLibrary: self.launchableMiniAppsLibrary)
         }
     }
@@ -268,17 +272,32 @@ private struct NotebookMiniAppsBrowserRoot: View {
 
     let content: AnyView
     let scope: NotebookWorkspacePresentationScope
+    let workspace: Workspace
     let requests: PassthroughSubject<NotebookWorkspacePresentationScope, Never>
-    let makeLibrary: @MainActor () throws -> AnyView
+    let makeLibrary: @MainActor () async throws -> AnyView
+    @State private var request: UUID?
     @State private var library: Library?
     @State private var showsError = false
 
     var body: some View {
         content
             .onReceive(requests) { origin in
-                guard origin === scope, library == nil, !showsError else { return }
-                do { library = Library(view: try makeLibrary()) }
-                catch { showsError = true }
+                guard origin === scope, request == nil, library == nil, !showsError else { return }
+                request = UUID()
+            }
+            .task(id: request) {
+                guard let current = request else { return }
+                defer { if request == current { request = nil } }
+                do {
+                    let view = try await makeLibrary()
+                    try Task.checkCancellation()
+                    guard request == current, scope.containsEditor(in: workspace) else { return }
+                    library = Library(view: view)
+                } catch is CancellationError {
+                    return
+                } catch {
+                    if !Task.isCancelled && request == current { showsError = true }
+                }
             }
             .sheet(item: $library) { presented in
                 presented.view.toolbar {
