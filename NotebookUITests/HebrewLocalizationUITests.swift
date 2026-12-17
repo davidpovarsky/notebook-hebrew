@@ -35,6 +35,35 @@ final class HebrewLocalizationUITests: XCTestCase {
         screenshot("hebrew-home")
     }
 
+    func testOriginalMiniAppsCatalogInEnglishPortrait() {
+        XCUIDevice.shared.orientation = .portrait
+        launch(language: "en", locale: "en_US")
+        XCTAssertTrue(element(beginning: "To-dos").waitForExistence(timeout: 45))
+        remote("open Travel/Kyoto trip.md")
+        remote("wait 1")
+        let before = remote("text")
+        XCTAssertTrue(before.contains("Five days in October."))
+        let more = app.buttons["More"].firstMatch
+        XCTAssertTrue(more.waitForExistence(timeout: 10))
+        more.tap()
+        let browser = element(beginning: "Mini Apps")
+        XCTAssertTrue(browser.waitForExistence(timeout: 5))
+        browser.tap()
+        let tools = app.descendants(matching: .any)
+        let grid = tools["hanlin-apps-catalog"].firstMatch
+        XCTAssertTrue(grid.waitForExistence(timeout: 30))
+        let close = app.buttons["hanlin-miniapps-navigation-close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 10))
+        XCTAssertEqual(close.label, "Close")
+        XCTAssertTrue(close.isHittable)
+        XCTAssertGreaterThanOrEqual(grid.frame.width, app.frame.width - 48)
+        XCTAssertTrue(tools["hanlin-package-card-Swift Parity"].firstMatch.waitForExistence(timeout: 15))
+        screenshot("original-catalog-en-portrait")
+        close.tap()
+        XCTAssertTrue(grid.waitForNonExistence(timeout: 10))
+        XCTAssertEqual(remote("text"), before)
+    }
+
     func testHebrewMiniAppsLaunchInsideNotebook() {
         launch(language: "he", locale: "he_IL")
         XCTAssertTrue(element(beginning: "משימות").waitForExistence(timeout: 45))
@@ -51,6 +80,8 @@ final class HebrewLocalizationUITests: XCTestCase {
         let tools = app.descendants(matching: .any)
         let catalog = tools["hanlin-apps-catalog"].firstMatch
         XCTAssertTrue(catalog.waitForExistence(timeout: 30))
+        XCTAssertGreaterThanOrEqual(catalog.frame.width, app.frame.width - 48,
+                                    "The original grid must use the host window, not a page sheet.")
         screenshot("hebrew-miniapps-catalog")
         // The original iOS 27 catalog on an isolated, fresh installation.
         // Only open the native surface. Never approve permissions, send,

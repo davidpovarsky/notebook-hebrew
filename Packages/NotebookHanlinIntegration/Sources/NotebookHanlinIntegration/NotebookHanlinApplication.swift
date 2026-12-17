@@ -310,7 +310,7 @@ private struct NotebookMiniAppsBrowserRoot: View {
                     if !Task.isCancelled && request == current { showsError = true }
                 }
             }
-            .sheet(item: $library) { presented in
+            .fullScreenCover(item: $library) { presented in
                 presented.view
             }
             .alert(String(localized: "Mini Apps Unavailable", bundle: .module), isPresented: $showsError) {
