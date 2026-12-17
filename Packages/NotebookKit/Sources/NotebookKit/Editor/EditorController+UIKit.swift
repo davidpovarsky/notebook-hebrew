@@ -27,6 +27,7 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
         view.delegate = self
         view.titleField.delegate = self
         view.titleField.addTarget(self, action: #selector(titleReturn), for: .editingDidEndOnExit)
+        view.titleField.addTarget(self, action: #selector(embeddedTitleChanged), for: .editingChanged)
         let bar = WritingBar(editor: self)
         writingBar = bar
         view.inputAccessoryView = bar
@@ -131,7 +132,7 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
     /// Nothing can be typed while the note's text is on its way, in the note or its title.
     func updateEditability() {
         textView.isEditable = !isWaitingForText && !isReadOnly
-        textView.titleField.isEnabled = !isWaitingForText && !isReadOnly
+        textView.titleField.isEnabled = !isWaitingForText && !isReadOnly && allowsTitleEditing
         // What a double-tap on a line or a to-do does depends on it.
         textView.reader.invalidate()
     }
@@ -364,6 +365,8 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
 
     // MARK: - Title
 
+    @objc private func embeddedTitleChanged() { delegate?.editorTitleDidChange(self) }
+
     public func textFieldDidBeginEditing(_ textField: UITextField) {
         closeSuggestions()
         delegate?.editorEditingDidChange(self)
@@ -391,6 +394,8 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
 
     /// Taps on checkboxes, links and pictures are the editor's; everywhere else the text view places the caret.
     public func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+        if gestureRecognizer.view === textView, !(gestureRecognizer is UIPanGestureRecognizer),
+           embeddedContentContains(gestureRecognizer.location(in: textView)) { return false }
         // A touch on a drawing while drawing is the canvas's.
         if isDrawing, gestureRecognizer.view === textView, canvas(at: gestureRecognizer.location(in: textView)) != nil { return false }
         guard gestureRecognizer.view === textView, !(gestureRecognizer is UIPanGestureRecognizer) else { return true }

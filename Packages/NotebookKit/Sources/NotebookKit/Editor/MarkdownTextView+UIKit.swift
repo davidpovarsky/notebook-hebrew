@@ -7,7 +7,9 @@ import UIKit
 /// in the middle, the heading level in the margin, and the keys of a hardware keyboard.
 @MainActor
 final class MarkdownTextView: UITextView {
-    weak var controller: EditorController?
+    weak var controller: EditorController? {
+        didSet { controller?.undoStack.editor = controller }
+    }
 
     let titleField = TitleField()
     let metaLabel = UILabel()
@@ -124,6 +126,7 @@ final class MarkdownTextView: UITextView {
     override func layoutSubviews() {
         super.layoutSubviews()
         updateInsets()
+        controller?.scheduleEmbeddedContentLayout()
     }
 
     /// Centres a column of text at most `EditorStyle.contentWidth` wide, with room above for the title.
@@ -251,6 +254,8 @@ final class MarkdownTextView: UITextView {
     /// Holding a picture lifts it (`PictureInteractions`): the text's loupe, which would put the caret there and bring
     /// up the keyboard, leaves pictures alone.
     override func gestureRecognizerShouldBegin(_ recognizer: UIGestureRecognizer) -> Bool {
+        if recognizer.view === self, recognizer !== panGestureRecognizer,
+           controller?.embeddedContentContains(recognizer.location(in: self)) == true { return false }
         // While drawing, a touch on a drawing draws: it doesn't select text or bring up the keyboard. The note still
         // scrolls over it, with a finger where only Apple Pencil draws and with two fingers where a finger draws too.
         if let controller, controller.isDrawing, recognizer.view === self, let canvas = controller.canvas(at: recognizer.location(in: self)) {

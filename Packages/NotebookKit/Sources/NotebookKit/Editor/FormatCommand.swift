@@ -2,16 +2,16 @@ import Foundation
 
 /// The formatting a note can be given, as the Format menu, the toolbar's Aa menu and the bar above the keyboard
 /// offer it.
-enum FormatCommand: CaseIterable, Identifiable {
+public enum FormatCommand: CaseIterable, Identifiable, Hashable, Sendable {
     case title, heading, subheading, body
     case bold, italic, strikethrough, highlight, code, link
     case checklist, bulletedList, numberedList, quote
     case indent, outdent
     case table
 
-    var id: Self { self }
+    public var id: Self { self }
 
-    var name: String {
+    public var name: String {
         switch self {
         case .title: String(localized: "Title", bundle: .module)
         case .heading: String(localized: "Heading", bundle: .module)
@@ -33,7 +33,7 @@ enum FormatCommand: CaseIterable, Identifiable {
         }
     }
 
-    var symbol: String {
+    public var symbol: String {
         switch self {
         case .title: "textformat.size.larger"
         case .heading: "textformat.size"
@@ -61,7 +61,8 @@ enum FormatCommand: CaseIterable, Identifiable {
 }
 
 extension EditorController {
-    func perform(_ command: FormatCommand) {
+    public func perform(_ command: FormatCommand) {
+        guard supports(command) else { return }
         switch command {
         case .title: setLineFormat(.heading(1))
         case .heading: setLineFormat(.heading(2))
