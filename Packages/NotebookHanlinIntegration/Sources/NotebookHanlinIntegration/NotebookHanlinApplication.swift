@@ -61,7 +61,7 @@ public final class NotebookHanlinApplication {
                 if let context, phase != .unavailable, phase != .failed,
                    phase != .retiring, phase != .retired {
                     HanlinSettingsView(context: context, onDone: { dismiss() })
-                        .task { await activate() }
+                        .task { await self.activate() }
                 } else {
                     ContentUnavailableView(
                         String(localized: "Hanlin AI", bundle: .module), systemImage: "bubble.left",
@@ -76,7 +76,7 @@ public final class NotebookHanlinApplication {
     public func workspaceExtension(torahHost: NotebookWorkspaceTorahHost) -> NotebookWorkspaceExtension {
         NotebookHanlinWorkspace.workspaceExtension(torahHost: torahHost)
             .decoratingRoot { [self] content, _ in
-                content.task { await activate(torahHost: torahHost) }
+                content.task { await self.activate(torahHost: torahHost) }
             }
     }
 
