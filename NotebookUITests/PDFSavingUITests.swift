@@ -17,7 +17,6 @@ final class PDFSavingUITests: XCTestCase {
         super.setUp()
         continueAfterFailure = false
         library = FileManager.default.temporaryDirectory.appendingPathComponent("PDFSaving-\(UUID().uuidString)", isDirectory: true)
-        FileManager.default.createFile(atPath: commands.path, contents: nil)
     }
 
     override func tearDown() {
@@ -29,7 +28,7 @@ final class PDFSavingUITests: XCTestCase {
     }
 
     func testAPDFRenamedWhileItIsSavedKeepsWhatWasWritten() throws {
-        launch()
+        try launch()
         let old = folder.appendingPathComponent("Lecture 4.pdf"), new = folder.appendingPathComponent("Eigenvalues.pdf")
         let before = pictures(old)
         remote("open University/Linear algebra/Lecture 4.pdf")
@@ -50,7 +49,7 @@ final class PDFSavingUITests: XCTestCase {
     }
 
     func testWhatIsWrittenWhileASaveRunsGoesAlongWithARename() throws {
-        launch()
+        try launch()
         let old = folder.appendingPathComponent("Lecture 4.pdf"), new = folder.appendingPathComponent("Eigenvalues.pdf")
         let before = pictures(old)
         remote("open University/Linear algebra/Lecture 4.pdf")
@@ -73,7 +72,7 @@ final class PDFSavingUITests: XCTestCase {
     }
 
     func testAPDFMovedWhileItIsSavedKeepsWhatWasWritten() throws {
-        launch()
+        try launch()
         let old = folder.appendingPathComponent("Lecture 4.pdf"), new = library.appendingPathComponent("Archive/Lecture 4.pdf")
         let before = pictures(old)
         remote("open University/Linear algebra/Lecture 4.pdf")
@@ -88,7 +87,7 @@ final class PDFSavingUITests: XCTestCase {
     }
 
     func testUndoOfDeletePageAfterAChangeElsewhereBringsThePageBack() throws {
-        launch()
+        try launch()
         let pdf = folder.appendingPathComponent("Lecture 4.pdf")
         let strokes = notebookStrokes(pdf)
         XCTAssertGreaterThan(strokes[2], 0, "the third page has writing")
@@ -108,7 +107,7 @@ final class PDFSavingUITests: XCTestCase {
     }
 
     func testAPictureTakenOffAndPutBackAfterAChangeElsewhereIsSaved() throws {
-        launch()
+        try launch()
         let pdf = folder.appendingPathComponent("Lecture 4.pdf")
         let before = pictures(pdf)
         remote("open University/Linear algebra/Lecture 4.pdf")
@@ -160,11 +159,26 @@ final class PDFSavingUITests: XCTestCase {
         }
     }
 
-    private func launch() {
+    private func launch() throws {
         app = XCUIApplication()
+        app.terminate()
+        let log = commands.appendingPathExtension("log")
+        try Data().write(to: commands)
+        try Data().write(to: log)
         app.launchArguments = ["-NotebookLibrary", library.path, "-NotebookLibraryName", "Library", "-NotebookDemo", "YES", "-NotebookTips", "hide",
                                "-NotebookSlowDrawingSaves", "3", "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-debugCommandFile", commands.path]
         app.launch()
+
+        let ready = "ready " + commands.path
+        waitFor("debug acknowledgement for \(commands.path)") {
+            let contents = (try? String(contentsOf: log, encoding: .utf8)) ?? ""
+            return contents.components(separatedBy: .newlines).contains(ready)
+        }
+
+        let source = folder.appendingPathComponent("Lecture 4.pdf")
+        waitFor("readable five-page sample PDF at \(source.path)") {
+            PDFDocument(url: source)?.pageCount == 5
+        }
     }
 
     /// The pictures Notebook put in the PDF; -1 when there is no PDF there.

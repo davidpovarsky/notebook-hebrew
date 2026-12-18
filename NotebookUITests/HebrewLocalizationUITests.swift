@@ -3,7 +3,9 @@ import XCTest
 /// Exercises the actual localized app on both device families, including a mixed-language file save/reopen.
 final class HebrewLocalizationUITests: XCTestCase {
     private var app: XCUIApplication!
-    private var commands = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("hebrew-commands-\(UUID().uuidString).txt")
+    private let library = FileManager.default.temporaryDirectory
+        .appendingPathComponent("HebrewAcceptance-\(UUID().uuidString)", isDirectory: true)
+    private let commands = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("hebrew-commands-\(UUID().uuidString).txt")
 
     override func setUp() {
         super.setUp()
@@ -13,13 +15,14 @@ final class HebrewLocalizationUITests: XCTestCase {
 
     override func tearDown() {
         app?.terminate()
+        try? FileManager.default.removeItem(at: library)
         try? FileManager.default.removeItem(at: commands)
         try? FileManager.default.removeItem(at: commands.appendingPathExtension("log"))
         super.tearDown()
     }
 
-    func testHebrewHomeAndLeadingLayout() {
-        launch(language: "he", locale: "he_IL")
+    func testHebrewHomeAndLeadingLayout() throws {
+        try launch(language: "he", locale: "he_IL")
         let todos = element(beginning: "משימות")
         let favorites = element(beginning: "מועדפים")
         XCTAssertTrue(todos.waitForExistence(timeout: 45), app.debugDescription)
@@ -35,9 +38,9 @@ final class HebrewLocalizationUITests: XCTestCase {
         screenshot("hebrew-home")
     }
 
-    func testOriginalMiniAppsCatalogInEnglishPortrait() {
+    func testOriginalMiniAppsCatalogInEnglishPortrait() throws {
         XCUIDevice.shared.orientation = .portrait
-        launch(language: "en", locale: "en_US")
+        try launch(language: "en", locale: "en_US")
         XCTAssertTrue(element(beginning: "To-dos").waitForExistence(timeout: 45))
         remote("open Travel/Kyoto trip.md")
         remote("wait 1")
@@ -65,8 +68,8 @@ final class HebrewLocalizationUITests: XCTestCase {
         XCTAssertEqual(remote("text"), before)
     }
 
-    func testHebrewMiniAppsLaunchInsideNotebook() {
-        launch(language: "he", locale: "he_IL")
+    func testHebrewMiniAppsLaunchInsideNotebook() throws {
+        try launch(language: "he", locale: "he_IL")
         XCTAssertTrue(element(beginning: "משימות").waitForExistence(timeout: 45))
         remote("open טיולים/טיול לירושלים.md")
         remote("wait 1")
@@ -184,8 +187,8 @@ final class HebrewLocalizationUITests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [restored], timeout: 5), .completed, name)
     }
 
-    func testHebrewMiniAppToolbarAndLibraryRoundTrip() {
-        launch(language: "he", locale: "he_IL")
+    func testHebrewMiniAppToolbarAndLibraryRoundTrip() throws {
+        try launch(language: "he", locale: "he_IL")
         XCTAssertTrue(element(beginning: "משימות").waitForExistence(timeout: 45))
         remote("open טיולים/טיול לירושלים.md")
         remote("wait 1")
@@ -225,8 +228,8 @@ final class HebrewLocalizationUITests: XCTestCase {
         XCTAssertEqual(remote("text"), before)
     }
 
-    func testMixedHebrewEnglishNoteSurvivesEditingAndReopening() {
-        launch(language: "he", locale: "he_IL")
+    func testMixedHebrewEnglishNoteSurvivesEditingAndReopening() throws {
+        try launch(language: "he", locale: "he_IL")
         XCTAssertTrue(element(beginning: "משימות").waitForExistence(timeout: 45), app.debugDescription)
         remote("open טיולים/טיול לירושלים.md")
         remote("wait 1")
@@ -246,8 +249,8 @@ final class HebrewLocalizationUITests: XCTestCase {
         XCTAssertTrue(remote("text").contains("שורת בדיקה Hebrew 123"), "The mixed-language edit must be saved to the file.")
     }
 
-    func testEnglishRemainsAvailable() {
-        launch(language: "en", locale: "en_US")
+    func testEnglishRemainsAvailable() throws {
+        try launch(language: "en", locale: "en_US")
         XCTAssertTrue(element(beginning: "To-dos").waitForExistence(timeout: 45), app.debugDescription)
         XCTAssertTrue(element(beginning: "Favorites").waitForExistence(timeout: 15), app.debugDescription)
         remote("open Travel/Kyoto trip.md")
@@ -256,15 +259,35 @@ final class HebrewLocalizationUITests: XCTestCase {
         screenshot("english-editor-regression")
     }
 
-    private func launch(language: String, locale: String) {
-        FileManager.default.createFile(atPath: commands.path, contents: nil)
+    private func launch(language: String, locale: String) throws {
         app = XCUIApplication()
-        app.launchArguments = ["-NotebookLibrary", "~/Documents/HebrewAcceptance-\(UUID().uuidString)",
+        app.terminate()
+        let log = commands.appendingPathExtension("log")
+        try Data().write(to: commands)
+        try Data().write(to: log)
+        app.launchArguments = ["-NotebookLibrary", library.path,
                                "-NotebookLibraryName", language == "he" ? "הספרייה שלי" : "Library",
                                "-NotebookDemo", "YES", "-NotebookTips", "hide",
                                "-AppleLanguages", "(\(language))", "-AppleLocale", locale,
                                "-debugCommandFile", commands.path]
         app.launch()
+
+        let ready = "ready " + commands.path
+        let acknowledged = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            let contents = (try? String(contentsOf: log, encoding: .utf8)) ?? ""
+            return contents.components(separatedBy: .newlines).contains(ready)
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [acknowledged], timeout: 45), .completed,
+                       "The fresh \(locale) launch did not acknowledge debug path \(commands.path).")
+
+        let notePath = language == "he" ? "טיולים/טיול לירושלים.md" : "Travel/Kyoto trip.md"
+        let note = library.appendingPathComponent(notePath)
+        let marker = language == "he" ? "# טיול לירושלים" : "Five days in October."
+        let seeded = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            (try? String(contentsOf: note, encoding: .utf8))?.contains(marker) == true
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [seeded], timeout: 15), .completed,
+                       "The \(locale) sample note was not seeded at \(note.path).")
     }
 
     private func element(beginning label: String) -> XCUIElement {
