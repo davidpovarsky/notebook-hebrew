@@ -144,15 +144,15 @@ final class HebrewLocalizationUITests: XCTestCase {
         }
         if name == "מקבילת Swift" {
             XCTAssertTrue(app.steppers.firstMatch.waitForExistence(timeout: 10))
-            let field = app.textFields.matching(NSPredicate(
-                format: "placeholderValue == %@ OR label == %@", "Name", "Name"
-            )).firstMatch
-            if !field.exists || !field.isHittable {
-                let form = app.collectionViews.containing(.stepper, identifier: nil).firstMatch
-                XCTAssertTrue(form.exists && form.isHittable, name)
-                let start = form.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65))
-                let end = form.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4))
-                start.press(forDuration: 0.05, thenDragTo: end)
+            // The fresh parity fixture starts with a populated Name field.
+            // Bind the visible field by index so its query still resolves after typing.
+            let nameFields = app.textFields.allElementsBoundByIndex.filter { field in
+                field.value as? String == "Hanlin" && field.isHittable
+            }
+            guard nameFields.count == 1, let field = nameFields.first else {
+                screenshot("swift-parity-name-field")
+                XCTFail("Expected one editable Swift Parity name field, found \(nameFields.count).")
+                return
             }
             exerciseLocalInput(field, name: name)
         }
