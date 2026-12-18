@@ -202,7 +202,7 @@ final class HebrewLocalizationUITests: XCTestCase {
         let library = app.buttons["notebook-miniapp-choose-library"].firstMatch
         XCTAssertTrue(library.waitForExistence(timeout: 10))
         library.tap()
-        let back = control("hanlin-miniapps-navigation-back", "חזרה")
+        let back = control("hanlin-miniapps-navigation-back", "חזור")
         screenshot("hebrew-miniapp-library")
         back.tap()
         XCTAssertTrue(back.waitForNonExistence(timeout: 5))
