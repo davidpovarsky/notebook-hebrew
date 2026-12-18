@@ -142,6 +142,9 @@ private final class NotebookEmbeddedBackgroundSave {
                 do {
                     try await workspace.saveAllWithEmbeddedContent()
                 } catch {
+                    // A newer scene request arrived while the save was suspended.
+                    // Honor it under the same lease before reporting a terminal failure.
+                    if requestedAgain { continue }
                     // The existing native draft/recovery and original input
                     // controller remain available for an explicit or foreground retry.
                     workspace.reportEmbeddedContentFailure(error)
