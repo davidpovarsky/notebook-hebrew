@@ -35,6 +35,35 @@ final class HebrewLocalizationUITests: XCTestCase {
         screenshot("hebrew-home")
     }
 
+    func testOriginalMiniAppsCatalogInEnglishPortrait() {
+        XCUIDevice.shared.orientation = .portrait
+        launch(language: "en", locale: "en_US")
+        XCTAssertTrue(element(beginning: "To-dos").waitForExistence(timeout: 45))
+        remote("open Travel/Kyoto trip.md")
+        remote("wait 1")
+        let before = remote("text")
+        XCTAssertTrue(before.contains("Five days in October."))
+        let more = app.buttons["More"].firstMatch
+        XCTAssertTrue(more.waitForExistence(timeout: 10))
+        more.tap()
+        let browser = element(beginning: "Mini Apps")
+        XCTAssertTrue(browser.waitForExistence(timeout: 5))
+        browser.tap()
+        let tools = app.descendants(matching: .any)
+        let grid = tools["hanlin-apps-catalog"].firstMatch
+        XCTAssertTrue(grid.waitForExistence(timeout: 30))
+        let close = app.buttons["hanlin-miniapps-navigation-close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 10))
+        XCTAssertEqual(close.label, "Close")
+        XCTAssertTrue(close.isHittable)
+        XCTAssertGreaterThanOrEqual(grid.frame.width, app.frame.width - 48)
+        XCTAssertTrue(tools["hanlin-package-card-Swift Parity"].firstMatch.waitForExistence(timeout: 15))
+        screenshot("original-catalog-en-portrait")
+        close.tap()
+        XCTAssertTrue(grid.waitForNonExistence(timeout: 10))
+        XCTAssertEqual(remote("text"), before)
+    }
+
     func testHebrewMiniAppsLaunchInsideNotebook() {
         launch(language: "he", locale: "he_IL")
         XCTAssertTrue(element(beginning: "משימות").waitForExistence(timeout: 45))
@@ -51,28 +80,95 @@ final class HebrewLocalizationUITests: XCTestCase {
         let tools = app.descendants(matching: .any)
         let catalog = tools["hanlin-apps-catalog"].firstMatch
         XCTAssertTrue(catalog.waitForExistence(timeout: 30))
+        XCTAssertGreaterThanOrEqual(catalog.frame.width, app.frame.width - 48,
+                                    "The original grid must use the host window, not a page sheet.")
         screenshot("hebrew-miniapps-catalog")
-        let textStudio = tools["hanlin-package-card-סטודיו טקסט"].firstMatch
-        for _ in 0..<6 {
-            if textStudio.exists && textStudio.isHittable { break }
-            catalog.swipeUp()
+        // The original iOS 27 catalog on an isolated, fresh installation.
+        // Use local edits only. Never approve permissions, send,
+        // record, or alter system data on behalf of this test.
+        let builtins = [
+            "סטודיו טקסט", "ספריא", "ויקיפדיה", "מקבילת Swift",
+            "אנשי קשר", "דואר והודעות", "Apple Music", "לכידת מסך",
+            "סריקת מסמכים ונתונים", "שעונים וטיימרים", "תמונות", "תרגום"
+        ]
+        for name in builtins {
+            tryOpenMiniApp(named: name, catalog: catalog)
         }
-        XCTAssertTrue(textStudio.isHittable)
-        screenshot("hebrew-miniapps-textstudio-card")
-        textStudio.tap()
-        XCTAssertTrue(tools["miniapps.textstudio.editor"].firstMatch.waitForExistence(timeout: 30))
-        XCTAssertEqual(app.state, .runningForeground)
-        screenshot("hebrew-miniapps-textstudio")
-        let done = app.buttons["hanlin-miniapps-app-close"].firstMatch
-        XCTAssertTrue(done.waitForExistence(timeout: 5))
-        done.tap()
-        XCTAssertTrue(done.waitForNonExistence(timeout: 5))
-        let close = app.buttons["notebook-miniapps-close"].firstMatch
+        let close = app.buttons["hanlin-miniapps-navigation-close"].firstMatch
         XCTAssertTrue(close.waitForExistence(timeout: 5))
         XCTAssertEqual(close.label, "סגירה")
         close.tap()
         XCTAssertTrue(close.waitForNonExistence(timeout: 5))
         XCTAssertEqual(remote("text"), before)
+    }
+
+    private func tryOpenMiniApp(named name: String, catalog: XCUIElement) {
+        let card = app.descendants(matching: .any)["hanlin-package-card-" + name].firstMatch
+        func visible() -> Bool { card.exists && card.isHittable }
+        // LazyVGrid can unmount offscreen cards. Search both directions
+        // because closing an app restores the previous scroll position.
+        for _ in 0..<6 {
+            if visible() { break }
+            catalog.swipeDown()
+        }
+        for _ in 0..<8 {
+            if visible() { break }
+            catalog.swipeUp()
+        }
+        guard visible() else {
+            screenshot("missing-" + name)
+            XCTFail("Missing original card: " + name)
+            return
+        }
+        screenshot("card-" + name)
+        card.tap()
+        let done = app.buttons["hanlin-miniapps-app-close"].firstMatch
+        let unavailable = app.buttons["hanlin-miniapps-app-unavailable-close"].firstMatch
+        let presented = app.buttons.matching(NSPredicate(format: "identifier IN %@",
+            ["hanlin-miniapps-app-close", "hanlin-miniapps-app-unavailable-close"])).firstMatch
+        guard presented.waitForExistence(timeout: 30), !unavailable.exists, done.exists else {
+            screenshot("launch-failed-" + name)
+            XCTFail(unavailable.exists ? "Original module unavailable: " + name : "No in-app window: " + name)
+            return
+        }
+        XCTAssertEqual(app.state, .runningForeground, name)
+        XCTAssertFalse(app.alerts.firstMatch.exists, name)
+        XCTAssertTrue(done.isHittable, name)
+        XCTAssertLessThanOrEqual(done.frame.width, done.frame.height * 1.5, name)
+        if name == "סטודיו טקסט" {
+            let editor = app.descendants(matching: .any)["miniapps.textstudio.editor"].firstMatch
+            exerciseLocalInput(editor, name: name)
+        }
+        if name == "מקבילת Swift" {
+            XCTAssertTrue(app.steppers.firstMatch.waitForExistence(timeout: 10))
+            exerciseLocalInput(app.textFields.firstMatch, name: name)
+        }
+        screenshot("inside-" + name)
+        done.tap()
+        XCTAssertTrue(done.waitForNonExistence(timeout: 10), name)
+        XCTAssertTrue(catalog.waitForExistence(timeout: 10), name)
+        XCTAssertEqual(app.state, .runningForeground, name)
+    }
+
+    // Exercise the actual embedded control on a fresh simulator, without
+    // tapping Save, using the clipboard or sending a request to a service.
+    private func exerciseLocalInput(_ field: XCUIElement, name: String) {
+        XCTAssertTrue(field.waitForExistence(timeout: 10), name)
+        XCTAssertTrue(field.isHittable, name)
+        field.tap()
+        let original = field.value as? String
+        let marker = "837264"
+        field.typeText(marker)
+        let changed = NSPredicate(format: "value CONTAINS %@", marker)
+        let entered = XCTNSPredicateExpectation(predicate: changed, object: field)
+        XCTAssertEqual(XCTWaiter.wait(for: [entered], timeout: 5), .completed, name)
+        XCTAssertEqual(app.state, .runningForeground, name)
+        screenshot("editing-" + name)
+        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: marker.count))
+        let restored = XCTNSPredicateExpectation(predicate: NSPredicate { element, _ in
+            (element as? XCUIElement)?.value as? String == original
+        }, object: field)
+        XCTAssertEqual(XCTWaiter.wait(for: [restored], timeout: 5), .completed, name)
     }
 
     func testHebrewMiniAppToolbarAndLibraryRoundTrip() {
@@ -90,7 +186,7 @@ final class HebrewLocalizationUITests: XCTestCase {
         add.tap()
 
         func control(_ id: String, _ label: String) -> XCUIElement {
-            let button = app.buttons["notebook-miniapp-" + id].firstMatch
+            let button = app.buttons[id].firstMatch
             XCTAssertTrue(button.waitForExistence(timeout: 10))
             XCTAssertEqual(button.label, label)
             XCTAssertTrue(app.frame.contains(button.frame))
@@ -99,14 +195,14 @@ final class HebrewLocalizationUITests: XCTestCase {
             return button
         }
 
-        let cancel = control("cancel", "ביטול")
-        let insert = control("insert", "הוספה")
+        let cancel = control("notebook-miniapp-cancel", "ביטול")
+        let insert = control("notebook-miniapp-insert", "הוספה")
         XCTAssertGreaterThan(cancel.frame.midX, insert.frame.midX)
         screenshot("hebrew-miniapp-composer")
         let library = app.buttons["notebook-miniapp-choose-library"].firstMatch
         XCTAssertTrue(library.waitForExistence(timeout: 10))
         library.tap()
-        let back = control("library-back", "חזרה")
+        let back = control("hanlin-miniapps-navigation-back", "חזור")
         screenshot("hebrew-miniapp-library")
         back.tap()
         XCTAssertTrue(back.waitForNonExistence(timeout: 5))
@@ -163,7 +259,7 @@ final class HebrewLocalizationUITests: XCTestCase {
     }
 
     private func screenshot(_ name: String) {
-        let attachment = XCTAttachment(screenshot: app.screenshot())
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)

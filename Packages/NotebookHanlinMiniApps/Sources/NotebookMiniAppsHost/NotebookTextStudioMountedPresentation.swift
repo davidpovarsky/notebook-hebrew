@@ -157,11 +157,18 @@ private struct NotebookTextStudioMountedView: View {
             ContentUnavailableView {
                 Label(String(localized: "Mini App Unavailable", bundle: .module),
                       systemImage: "exclamationmark.triangle")
-            } description: {
-                Text(String(localized: "Try opening this mini app again.", bundle: .module))
             } actions: {
-                Button(String(localized: "Retry", bundle: .module)) { owner.retry() }
-                    .disabled(!owner.canRetry)
+                Button {
+                    owner.retry()
+                } label: {
+                    Label(String(localized: "Retry", bundle: .module), systemImage: "arrow.clockwise")
+                        .labelStyle(.iconOnly)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("notebook-textstudio-retry")
+                .disabled(!owner.canRetry)
             }
         } else {
             ProgressView()

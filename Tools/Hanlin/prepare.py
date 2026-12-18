@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 ORIGINAL = HERE / "install-original.py"
 ORIGINAL_SHA256 = "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301"
 NATIVE_HELPER = HERE / "native_artifacts.py"
-NATIVE_HELPER_SHA256 = "08b6e367c2deb42c460656c478af66283e375b18b9fd6d50a44a027e239c3fb2"
+NATIVE_HELPER_SHA256 = "6ced288282196ffda1e9fd02ee9e089eedfd3d54d3ef6c9252c156156e3dcb6b"
 
 
 def main():
