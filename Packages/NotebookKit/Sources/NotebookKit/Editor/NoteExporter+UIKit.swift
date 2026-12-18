@@ -14,14 +14,27 @@ public enum NoteExporter {
 
     /// The note as a PDF file in the temporary folder, named after it, for the share sheet.
     public static func pdfFile(for editor: EditorController, title: String) async -> URL? {
-        guard let data = await pdfData(for: editor, title: title) else { return nil }
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
-        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        await pdfFile(for: editor, title: title, in: FileManager.default.temporaryDirectory, didRenderPage: nil)
+    }
+
+    static func pdfFile(for editor: EditorController, title: String, in directory: URL,
+                        didRenderPage: ((Int) -> Void)?) async -> URL? {
+        guard let data = await pdfData(for: editor, title: title, didRenderPage: didRenderPage),
+              !Task.isCancelled else { return nil }
+        let folder = directory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        do {
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+        } catch {
+            return nil
+        }
         let file = folder.appendingPathComponent((title.isEmpty ? String(localized: "Untitled", bundle: .module) : FileOperations.fileName(from: title)) + ".pdf")
         do {
+            try Task.checkCancellation()
             try data.write(to: file, options: .atomic)
+            try Task.checkCancellation()
             return file
         } catch {
+            try? FileManager.default.removeItem(at: folder)
             return nil
         }
     }
@@ -41,13 +54,20 @@ public enum NoteExporter {
     }
 
     public static func pdfData(for editor: EditorController, title: String) async -> Data? {
-        let width = paper.width - margin * 2
-        let copy = await layOut(editor, width: width)
-        // At the size Settings › Text gives, whatever the system's text size is.
-        return EditorStyle.unscaled { draw(copy, title: title, width: width) }
+        await pdfData(for: editor, title: title, didRenderPage: nil)
     }
 
-    private static func draw(_ copy: Copy, title: String, width: CGFloat) -> Data? {
+    private static func pdfData(for editor: EditorController, title: String,
+                                didRenderPage: ((Int) -> Void)?) async -> Data? {
+        guard !Task.isCancelled else { return nil }
+        let width = paper.width - margin * 2
+        let copy = await layOut(editor, width: width)
+        guard !Task.isCancelled else { return nil }
+        // At the size Settings › Text gives, whatever the system's text size is.
+        return EditorStyle.unscaled { draw(copy, title: title, width: width, didRenderPage: didRenderPage) }
+    }
+
+    private static func draw(_ copy: Copy, title: String, width: CGFloat, didRenderPage: ((Int) -> Void)?) -> Data? {
         let layoutManager = copy.editor.layoutManager
         let container = copy.editor.container
         let heading = settle(copy, title: title, width: width)
@@ -76,12 +96,15 @@ public enum NoteExporter {
         UITraitCollection(userInterfaceStyle: .light).performAsCurrent {
             data = renderer.pdfData { context in
                 for (index, page) in pages.enumerated() {
+                    guard !Task.isCancelled else { return }
                     context.beginPage()
                     drawPage(copy, title: index == 0 ? heading : nil, lines: page.top..<page.bottom, width: width, in: context.cgContext)
+                    didRenderPage?(index + 1)
                 }
             }
         }
-        return copy.delegate.isValid ? data : nil
+        // UIGraphicsPDFRenderer still returns bytes after an early exit.
+        return !Task.isCancelled && copy.delegate.isValid ? data : nil
     }
 
     /// The top of the note on a page `size` points big, `scale` pixels to the point: its PDF's first page, cut off where
@@ -226,7 +249,7 @@ public enum NoteExporter {
                 }
             }
             if !ImageStore.shared.isBusy, !ThumbnailStore.shared.isBusy, !DiagramStore.isBusy, !DrawingStore.shared.isBusy { break }
-            try? await Task.sleep(for: .milliseconds(50))
+            do { try await Task.sleep(for: .milliseconds(50)) } catch { break }
         }
         return Copy(editor: copy, delegate: delegate)
     }
