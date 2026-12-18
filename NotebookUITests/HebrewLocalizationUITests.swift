@@ -57,7 +57,8 @@ final class HebrewLocalizationUITests: XCTestCase {
         XCTAssertEqual(close.label, "Close")
         XCTAssertTrue(close.isHittable)
         XCTAssertGreaterThanOrEqual(grid.frame.width, app.frame.width - 48)
-        XCTAssertTrue(tools["hanlin-package-card-Swift Parity"].firstMatch.waitForExistence(timeout: 15))
+        let parity = revealMiniAppCard(named: "Swift Parity", in: grid)
+        XCTAssertTrue(parity.exists && parity.isHittable)
         screenshot("original-catalog-en-portrait")
         close.tap()
         XCTAssertTrue(grid.waitForNonExistence(timeout: 10))
@@ -102,20 +103,22 @@ final class HebrewLocalizationUITests: XCTestCase {
         XCTAssertEqual(remote("text"), before)
     }
 
-    private func tryOpenMiniApp(named name: String, catalog: XCUIElement) {
+    private func revealMiniAppCard(named name: String, in catalog: XCUIElement) -> XCUIElement {
         let card = app.descendants(matching: .any)["hanlin-package-card-" + name].firstMatch
-        func visible() -> Bool { card.exists && card.isHittable }
-        // LazyVGrid can unmount offscreen cards. Search both directions
-        // because closing an app restores the previous scroll position.
-        for _ in 0..<6 {
-            if visible() { break }
+        // LazyVGrid mounts cards as they approach the viewport. The catalog
+        // restores its scroll position after closing a Mini App.
+        for _ in 0..<6 where !card.exists || !card.isHittable {
             catalog.swipeDown()
         }
-        for _ in 0..<8 {
-            if visible() { break }
+        for _ in 0..<8 where !card.exists || !card.isHittable {
             catalog.swipeUp()
         }
-        guard visible() else {
+        return card
+    }
+
+    private func tryOpenMiniApp(named name: String, catalog: XCUIElement) {
+        let card = revealMiniAppCard(named: name, in: catalog)
+        guard card.exists && card.isHittable else {
             screenshot("missing-" + name)
             XCTFail("Missing original card: " + name)
             return
@@ -141,7 +144,17 @@ final class HebrewLocalizationUITests: XCTestCase {
         }
         if name == "מקבילת Swift" {
             XCTAssertTrue(app.steppers.firstMatch.waitForExistence(timeout: 10))
-            exerciseLocalInput(app.textFields.firstMatch, name: name)
+            let field = app.textFields.matching(NSPredicate(
+                format: "placeholderValue == %@ OR label == %@", "Name", "Name"
+            )).firstMatch
+            if !field.exists || !field.isHittable {
+                let form = app.collectionViews.containing(.stepper, identifier: nil).firstMatch
+                XCTAssertTrue(form.exists && form.isHittable, name)
+                let start = form.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65))
+                let end = form.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4))
+                start.press(forDuration: 0.05, thenDragTo: end)
+            }
+            exerciseLocalInput(field, name: name)
         }
         screenshot("inside-" + name)
         done.tap()
