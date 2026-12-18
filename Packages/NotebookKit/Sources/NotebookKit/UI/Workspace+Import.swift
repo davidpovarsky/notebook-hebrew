@@ -61,7 +61,7 @@ extension Workspace {
         panel.allowedContentTypes = [.folder, UTType(filenameExtension: "webarchive") ?? .data]
         panel.allowsMultipleSelection = true
         panel.prompt = String(localized: "Import", bundle: .module)
-        panel.message = String(localized: "Choose the folder Notes made with File › Export as › Markdown. Its notes go into “\(place(of: folder))”, with their pictures and files.", bundle: .module)
+        panel.message = String(localized: "Import to “\(place(of: folder))”", table: "NotebookUI", bundle: .module)
         let done = { [self] (response: NSApplication.ModalResponse) in
             if response == .OK { importFromAppleNotes(panel.urls, into: folder) }
         }

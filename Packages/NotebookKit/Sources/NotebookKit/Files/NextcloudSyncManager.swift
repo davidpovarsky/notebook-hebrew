@@ -101,7 +101,7 @@ final class NextcloudSyncManager {
         conflicts = ((try? NextcloudSyncEngine.load(Self.stateURL(next)))?.files.values.compactMap(\.conflict) ?? []).sorted { $0.path < $1.path }
         if old?.id != next.id { lastSync = nil; lastAttempt = nil; setPaused(false) }
         error = nil
-        summary = String(localized: "Connected. Synchronize to bring this folder into Notebook.", bundle: .module)
+        summary = String(localized: "Connected", table: "NotebookUI", bundle: .module)
         if workspace.location(containing: local) == nil { workspace.addLocation(local) }
     }
 
@@ -187,7 +187,7 @@ final class NextcloudSyncManager {
                 self.conflicts = result.conflicts
                 self.lastSync = .now
                 self.summary = String(localized: "Downloaded: \(result.downloaded). Uploaded: \(result.uploaded). Unchanged: \(result.unchanged).", bundle: .module)
-                if result.missing > 0 { self.summary += " " + String(localized: "\(result.missing) items are missing on one side. No files were deleted or recreated.", bundle: .module) }
+                if result.missing > 0 { self.summary += " " + String(localized: "Missing on one side (\(result.missing)). No files were deleted or recreated.", table: "NotebookUI", bundle: .module) }
             } catch is CancellationError {
                 self.summary = String(localized: "Synchronization paused. Completed files are saved; try again to continue.", bundle: .module)
             } catch {

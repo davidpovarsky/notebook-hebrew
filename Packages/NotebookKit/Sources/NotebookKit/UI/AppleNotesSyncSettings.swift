@@ -245,12 +245,18 @@ public struct AppleNotesSyncSettings: View {
                     }
                 }
             } header: {
-                Text(text("Install or update the Notes shortcut"))
+                Text(text("Shortcuts"))
             } footer: {
                 #if os(iOS)
-                Text(text("Notes sync sharing permission iOS"))
+                Text(String(
+                    localized: "For large libraries: Settings → Apps → Shortcuts → Advanced → Allow Sharing Large Amounts of Data. Run the shortcut once and grant the required Notes and Notebook permissions.",
+                    table: "NotebookUI", bundle: .module
+                ))
                 #else
-                Text(text("Notes sync sharing permission Mac"))
+                Text(String(
+                    localized: "For large libraries: Shortcuts → Settings → Advanced → Allow Sharing Large Amounts of Data. Run the shortcut once and grant the required Notes and Notebook permissions.",
+                    table: "NotebookUI", bundle: .module
+                ))
                 #endif
             }
 
@@ -378,7 +384,7 @@ public struct AppleNotesSyncSettings: View {
             Label(text("Notes shortcut not connected"), systemImage: "exclamationmark.circle")
             Link(text("Install Notebook Notes Sync"), destination: shortcuts.installURL(for: .sync))
                 .accessibilityIdentifier("notesSync.installAfterNoResponse")
-            Text(text("If it is already installed, check that its name is exactly Notebook Notes Sync and its notification automation is enabled in Shortcuts."))
+            Text(String(localized: "In Shortcuts, check the Notebook Notes Sync name and notification automation.", table: "NotebookUI", bundle: .module))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
             Button(text("Check shortcut connection")) {
@@ -412,7 +418,7 @@ public struct AppleNotesSyncSettings: View {
             }
             LabeledContent(text("Notes saved")) {
                 if let total = progress.totalCount, !progress.isTerminal {
-                    Text("\(progress.committedCount) / \(total)")
+                    Text(String(localized: "\(progress.committedCount) / \(total)", table: "NotebookUI", bundle: .module))
                         .monospacedDigit().contentTransition(.numericText())
                 } else {
                     Text(progress.committedCount, format: .number).monospacedDigit()
@@ -453,7 +459,7 @@ public struct AppleNotesSyncSettings: View {
                 Button {
                     showingQADestinationPicker = true
                 } label: {
-                    Label(text("Choose QA import destination"), systemImage: "folder")
+                    Label(String(localized: "Choose QA import destination", table: "NotebookUI", bundle: .module), systemImage: "folder")
                 }
                 .disabled(queues || service.isRunning || hasUnfinishedSession)
                 .accessibilityIdentifier("notesSync.qaDestinationPicker")
@@ -490,7 +496,7 @@ public struct AppleNotesSyncSettings: View {
             } header: { Text(text("Apple Notes connection")) }
 
             if !pending.isEmpty {
-                Section(text("Queued changes") + " (\(pending.count))") {
+                Section(String(localized: "Queued changes (\(pending.count))", table: "NotebookUI", bundle: .module)) {
                     ForEach(pending) { operation in
                         LabeledContent(operation.title) {
                             HStack {
