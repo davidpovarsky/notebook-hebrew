@@ -350,11 +350,11 @@ enum NotesSyncHostIntegration {
             throw NotesSyncResumeError.openNotebook
         }
         if scheduled {
-            NotesSyncPresentation.shared.triggerMessage = text("Continuation requested. Waiting for the shortcut.")
+            NotesSyncPresentation.shared.triggerMessage = NotesSyncPresentation.text("Waiting for the Notes shortcut…")
             return
         }
         if received {
-            NotesSyncPresentation.shared.triggerMessage = text("Request received. The next batch has not been confirmed yet.")
+            NotesSyncPresentation.shared.triggerMessage = text("Waiting for batch confirmation…")
             return
         }
         if let found, found.status == "scheduled" { _ = try await bridge.cancel(id: found.id) }
@@ -371,7 +371,7 @@ enum NotesSyncHostIntegration {
             expiresAfter: 15 * 60, shortcutRoute: .init(name: shortcutName, input: .json), payload: payload)
         let result = try await iTorahHostBridge.submit(draft)
         receipt.sdkRequestID = result.id; try save(receipt)
-        NotesSyncPresentation.shared.triggerMessage = text("Continuation requested. Waiting for the shortcut.")
+        NotesSyncPresentation.shared.triggerMessage = NotesSyncPresentation.text("Waiting for the Notes shortcut…")
     }
 
     private static func requireBudget(_ receipts: [String: TriggerReceipt],
