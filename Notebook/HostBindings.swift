@@ -1,4 +1,4 @@
-// GENERATED from iTorahShortcutsKit revision 927141c25475f99a0f2a5e1b4e2318005bc99fa1.
+// GENERATED from iTorahShortcutsKit revision 9c2dc84235f3f00f666fa5abc56aba3073634c0c.
 // iOS-only host wrapper; body is generated unchanged by HostIntegration/install.py.
 #if os(iOS)
 // GENERATED from iTorahShortcutsKit/HostIntegration/HostBindings.swift.template.
@@ -268,7 +268,7 @@ public struct iTorahResultQuery:EntityQuery {
 /// The only discoverable custom action shipped by this package. All modes have the same typed output.
 public struct iTorahBridgeIntent:AppIntent {
     public static let title:LocalizedStringResource="iTorah Bridge"
-    public static let description=IntentDescription("Receive, read, return results, send, fail, cancel or remove a local iTorah request. For notification automations, select Associated Content. The notification body is independent of the request. The returned request exposes typed data and lazy file properties.")
+    public static let description=IntentDescription("For notification automations, select Associated Content.")
     public static let supportedModes:IntentModes=[.background]
     @Parameter(title:"Operation",default:.receive) public var operation:BridgeOperation
     @Parameter(title:"Request",inputConnectionBehavior:.connectToPreviousIntentResult) public var request:TriggerRequestEntity
