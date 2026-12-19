@@ -40,26 +40,11 @@ final class HebrewLocalizationUITests: XCTestCase {
 
     func testOriginalMiniAppsCatalogInEnglishPortrait() throws {
         XCUIDevice.shared.orientation = .portrait
-        try launch(language: "en", locale: "en_US")
-        XCTAssertTrue(element(beginning: "To-dos").waitForExistence(timeout: 45))
-        remote("open Travel/Kyoto trip.md")
-        remote("wait 1")
-        let before = remote("text")
-        XCTAssertTrue(before.contains("Five days in October."))
-        let more = app.buttons["More"].firstMatch
-        XCTAssertTrue(more.waitForExistence(timeout: 10))
-        more.tap()
-        let browser = element(beginning: "Mini Apps")
-        XCTAssertTrue(browser.waitForExistence(timeout: 5))
-        browser.tap()
-        let tools = app.descendants(matching: .any)
-        let grid = tools["hanlin-apps-catalog"].firstMatch
-        XCTAssertTrue(grid.waitForExistence(timeout: 30))
+        let (grid, before) = try openMiniAppsCatalog(hebrew: false)
         let close = app.buttons["hanlin-miniapps-navigation-close"].firstMatch
         XCTAssertTrue(close.waitForExistence(timeout: 10))
         XCTAssertEqual(close.label, "Close")
         XCTAssertTrue(close.isHittable)
-        XCTAssertGreaterThanOrEqual(grid.frame.width, app.frame.width - 48)
         let parity = revealMiniAppCard(named: "Swift Parity", in: grid)
         XCTAssertTrue(parity.exists && parity.isHittable)
         screenshot("original-catalog-en-portrait")
@@ -69,23 +54,7 @@ final class HebrewLocalizationUITests: XCTestCase {
     }
 
     func testHebrewMiniAppsLaunchInsideNotebook() throws {
-        try launch(language: "he", locale: "he_IL")
-        XCTAssertTrue(element(beginning: "משימות").waitForExistence(timeout: 45))
-        remote("open טיולים/טיול לירושלים.md")
-        remote("wait 1")
-        let before = remote("text")
-        XCTAssertTrue(before.contains("# טיול לירושלים"))
-        let more = app.buttons["עוד"].firstMatch
-        XCTAssertTrue(more.waitForExistence(timeout: 10))
-        more.tap()
-        let browser = element(beginning: "מיני־אפליקציות")
-        XCTAssertTrue(browser.waitForExistence(timeout: 5))
-        browser.tap()
-        let tools = app.descendants(matching: .any)
-        let catalog = tools["hanlin-apps-catalog"].firstMatch
-        XCTAssertTrue(catalog.waitForExistence(timeout: 30))
-        XCTAssertGreaterThanOrEqual(catalog.frame.width, app.frame.width - 48,
-                                    "The original grid must use the host window, not a page sheet.")
+        let (catalog, before) = try openMiniAppsCatalog(hebrew: true)
         screenshot("hebrew-miniapps-catalog")
         // The original iOS 27 catalog on an isolated, fresh installation.
         // Use local edits only. Never approve permissions, send,
@@ -106,8 +75,79 @@ final class HebrewLocalizationUITests: XCTestCase {
         XCTAssertEqual(remote("text"), before)
     }
 
+    func testSwiftParityInHebrew() throws {
+        try verifySwiftParity(hebrew: true)
+    }
+
+    func testSwiftParityInEnglish() throws {
+        try verifySwiftParity(hebrew: false)
+    }
+
+    private func verifySwiftParity(hebrew: Bool) throws {
+        // The runner opts in after verifying the resolved root SDK and its bundled resources.
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["NOTEBOOK_PARITY_SDK_SHA"] ==
+            "3d16ac4b19d7c4157d91dc406b4fb0a453a351e7", "Requires the localized Hanlin root package")
+        let (catalog, before) = try openMiniAppsCatalog(hebrew: hebrew)
+        let cardID = "hanlin-package-card-hanlin.demo.swift-parity"
+        let card = app.buttons.matching(NSPredicate(format: "identifier == %@", cardID)).firstMatch
+        reveal(card, in: catalog)
+        XCTAssertTrue(card.exists && card.isHittable)
+        XCTAssertEqual(card.label, hebrew ? "מקבילת Swift" : "Swift Parity")
+        let language = hebrew ? "he" : "en"
+        screenshot("parity-catalog-" + language)
+        card.tap()
+        let done = app.buttons["hanlin-miniapps-app-close"].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 30))
+        XCTAssertFalse(app.buttons["hanlin-miniapps-app-unavailable-close"].exists)
+        let field = app.textFields["swift-parity-name"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        XCTAssertEqual(field.identifier, "swift-parity-name")
+        XCTAssertEqual(field.label, hebrew ? "שם" : "Name")
+        XCTAssertEqual(field.value as? String, "Hanlin")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label == %@", hebrew ? "טעינה מחדש" : "Reload")).firstMatch.exists)
+        screenshot("parity-content-" + language)
+        exerciseLocalInput(field, name: "swift-parity-" + language)
+        done.tap()
+        XCTAssertTrue(done.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(catalog.waitForExistence(timeout: 10))
+        let close = app.buttons["hanlin-miniapps-navigation-close"].firstMatch
+        XCTAssertEqual(close.label, hebrew ? "סגירה" : "Close")
+        close.tap()
+        XCTAssertTrue(catalog.waitForNonExistence(timeout: 10))
+        XCTAssertEqual(remote("text"), before)
+    }
+
+    private func openMiniAppsCatalog(hebrew: Bool) throws -> (XCUIElement, String) {
+        try launch(language: hebrew ? "he" : "en", locale: hebrew ? "he_IL" : "en_US")
+        XCTAssertTrue(element(beginning: hebrew ? "משימות" : "To-dos").waitForExistence(timeout: 45))
+        remote(hebrew ? "open טיולים/טיול לירושלים.md" : "open Travel/Kyoto trip.md")
+        remote("wait 1")
+        let before = remote("text")
+        XCTAssertTrue(before.contains(hebrew ? "# טיול לירושלים" : "Five days in October."))
+        let more = app.buttons[hebrew ? "עוד" : "More"].firstMatch
+        XCTAssertTrue(more.waitForExistence(timeout: 10))
+        more.tap()
+        let browser = element(beginning: hebrew ? "מיני־אפליקציות" : "Mini Apps")
+        XCTAssertTrue(browser.waitForExistence(timeout: 5))
+        browser.tap()
+        let catalog = app.descendants(matching: .any)["hanlin-apps-catalog"].firstMatch
+        XCTAssertTrue(catalog.waitForExistence(timeout: 30))
+        XCTAssertGreaterThanOrEqual(catalog.frame.width, app.frame.width - 48,
+                                    "The original grid must use the host window, not a page sheet.")
+        return (catalog, before)
+    }
+
     private func revealMiniAppCard(named name: String, in catalog: XCUIElement) -> XCUIElement {
-        let card = app.descendants(matching: .any)["hanlin-package-card-" + name].firstMatch
+        // Supplemental packages still use a name-based identifier and a combined label.
+        let prefix = "hanlin-package-card-"
+        let match = NSPredicate(format: "identifier == %@ OR (identifier BEGINSWITH %@ AND label == %@)",
+                                prefix + name, prefix, name)
+        let card = app.buttons.matching(match).firstMatch
+        reveal(card, in: catalog)
+        return card
+    }
+
+    private func reveal(_ card: XCUIElement, in catalog: XCUIElement) {
         // LazyVGrid mounts cards as they approach the viewport. The catalog
         // restores its scroll position after closing a Mini App.
         for _ in 0..<6 where !card.exists || !card.isHittable {
@@ -116,7 +156,6 @@ final class HebrewLocalizationUITests: XCTestCase {
         for _ in 0..<8 where !card.exists || !card.isHittable {
             catalog.swipeUp()
         }
-        return card
     }
 
     private func tryOpenMiniApp(named name: String, catalog: XCUIElement) {
