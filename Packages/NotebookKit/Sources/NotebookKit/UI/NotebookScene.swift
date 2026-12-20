@@ -29,6 +29,9 @@ public struct NotebookScene: Scene {
         Window(String(localized: "Notebook", bundle: .module), id: "main") {
             RootView()
                 .modifier(NotebookWorkspaceExtensionModifier(hosts: workspaceExtensions, workspace: workspace))
+                #if ITORAH_BOARD
+                .notebookBoardSheet()
+                #endif
                 .onAppear {
                     workspace.start()
                     AppIconStore.shared.start()

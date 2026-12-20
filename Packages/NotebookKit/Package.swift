@@ -1,5 +1,6 @@
 // swift-tools-version: 6.0
 import PackageDescription
+import Foundation
 
 let package = Package(
     name: "NotebookKit",
@@ -54,3 +55,15 @@ let package = Package(
         ),
     ]
 )
+
+// Development opt-in while the shared SDK lives in a monorepo subdirectory.
+if let path = ProcessInfo.processInfo.environment["ITORAH_BOARD_PACKAGE"], path.hasPrefix("/") {
+    package.dependencies.append(.package(name: "iTorahBoardKit", path: path))
+    for target in package.targets where target.name == "NotebookKit" || target.name == "NotebookKitTests" {
+        target.dependencies += [
+            .product(name: "iTorahBoardKit", package: "iTorahBoardKit"),
+            .product(name: "iTorahBoardApple", package: "iTorahBoardKit")
+        ]
+        target.swiftSettings = (target.swiftSettings ?? []) + [.define("ITORAH_BOARD")]
+    }
+}
