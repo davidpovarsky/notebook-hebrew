@@ -10,11 +10,16 @@ import NotesRichImport
 @testable import NotebookKit
 
 final class RichNotesImportTests: XCTestCase {
-    private func archive() throws -> Data {
+    private func archive(
+        html: String = "<p dir='rtl' style='color:#ff0000;font-size:31px'>שלום</p><p><img src='file:///image.png'></p>",
+        url: String = "file:///image.png",
+        mime: String = "image/png",
+        bytes: Data = Data([137,80,78,71,1,2,3])
+    ) throws -> Data {
         try PropertyListSerialization.data(fromPropertyList: [
             "WebMainResource":["WebResourceMIMEType":"text/html","WebResourceURL":"file:///qa.html",
-                "WebResourceData":Data("<p dir='rtl' style='color:#ff0000;font-size:31px'>שלום</p><p><img src='file:///image.png'></p>".utf8)],
-            "WebSubresources":[["WebResourceURL":"file:///image.png","WebResourceMIMEType":"image/png","WebResourceData":Data([137,80,78,71,1,2,3])]]
+                "WebResourceData":Data(html.utf8)],
+            "WebSubresources":[["WebResourceURL":url,"WebResourceMIMEType":mime,"WebResourceData":bytes]]
         ],format:.binary,options:0)
     }
 
@@ -80,6 +85,48 @@ final class RichNotesImportTests: XCTestCase {
         XCTAssertTrue(try String(contentsOf:notes.appendingPathComponent("QA.md"),encoding:.utf8).contains("שלום"))
         let urls=FileManager.default.enumerator(at:notes,includingPropertiesForKeys:nil)!.allObjects.compactMap{$0 as? URL}
         XCTAssertTrue(urls.contains{(try? Data(contentsOf:$0))==data})
+    }
+
+    func testManualArchiveImportLinksOpaqueAttachmentAndRetainsSource() throws {
+        let manager = FileManager.default
+        let root = manager.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let notes = root.appendingPathComponent("Notes", isDirectory: true)
+        try manager.createDirectory(at: notes, withIntermediateDirectories: true)
+        defer { try? manager.removeItem(at: root) }
+
+        let bytes = Data([0, 1, 2, 127, 128, 255])
+        let resource = "file:///readings.bin"
+        let data = try archive(
+            html: "<p>See <a href='\(resource)'>Readings</a></p>",
+            url: resource, mime: "application/octet-stream", bytes: bytes
+        )
+        let input = root.appendingPathComponent("QA.webarchive")
+        try data.write(to: input)
+        let result = AppleNotesImport.run([input], into: notes)
+        XCTAssertEqual(result.notes, 1)
+        XCTAssertTrue(result.problems.isEmpty)
+
+        let files = try manager.contentsOfDirectory(at: notes, includingPropertiesForKeys: nil)
+        let documents = files.filter { $0.pathExtension == "md" }
+        XCTAssertEqual(documents.count, 1)
+        let note = try XCTUnwrap(documents.first)
+        let markdown = try String(contentsOf: note, encoding: .utf8)
+        // An orphan resource appended as a generic attachment must not satisfy the original link.
+        let pattern = try NSRegularExpression(pattern: #"\[Readings\]\(<?([^)\s>]+)>?\)"#)
+        let match = try XCTUnwrap(pattern.firstMatch(in: markdown, range: NSRange(markdown.startIndex..., in: markdown)))
+        let address = (markdown as NSString).substring(with: match.range(at: 1))
+        let relative = try XCTUnwrap(URL(string: address))
+        XCTAssertNil(relative.scheme)
+        XCTAssertFalse(address.hasPrefix("/"))
+        let target = try XCTUnwrap(URL(string: address, relativeTo: note)?.absoluteURL)
+        let assets = notes.appendingPathComponent(".assets", isDirectory: true)
+        let stored = try manager.contentsOfDirectory(at: assets, includingPropertiesForKeys: nil)
+        let attachment = try XCTUnwrap(stored.first {
+            $0.resolvingSymlinksInPath().path == target.resolvingSymlinksInPath().path
+        })
+        XCTAssertEqual(try Data(contentsOf: attachment), bytes)
+        let source = try XCTUnwrap(stored.first { $0.pathExtension == "webarchive" })
+        XCTAssertEqual(try Data(contentsOf: source), data)
     }
 
     func testPartialLegacySessionRestartsSafelyWithFencedRichStart() async throws {
