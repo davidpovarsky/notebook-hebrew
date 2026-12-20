@@ -327,6 +327,37 @@ final class HebrewLocalizationUITests: XCTestCase {
     }
     #endif
 
+    #if targetEnvironment(simulator)
+    /// Run on a portrait iPhone and a landscape iPad with the software keyboard.
+    func testEditorShareRemainsSeparateFromBridgeWhileTyping() {
+        launch(language: "en", locale: "en_US")
+        XCTAssertTrue(element(beginning: "To-dos").waitForExistence(timeout: 45), app.debugDescription)
+        remote("open Travel/Kyoto trip.md")
+        remote("wait 1")
+        XCTAssertTrue(remote("text").contains("Five days in October."))
+        remote("focus end")
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 15), app.debugDescription)
+
+        let bridge = app.buttons["hanlin.bridge.settings"].firstMatch
+        let share = app.buttons["Share"].firstMatch
+        XCTAssertTrue(bridge.waitForExistence(timeout: 10) && bridge.isHittable, app.debugDescription)
+        XCTAssertTrue(share.waitForExistence(timeout: 10) && share.isHittable, app.debugDescription)
+        screenshot("editor-keyboard-share-geometry")
+        XCTAssertLessThanOrEqual(bridge.frame.maxY, share.frame.minY,
+                                 "Bridge settings \(bridge.frame) cover the editor bar \(share.frame)")
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            let outline = app.buttons.matching(NSPredicate(format: "label IN %@", ["Show Outline", "Hide Outline"])).firstMatch
+            XCTAssertTrue(outline.waitForExistence(timeout: 5), "Expected the split-view editor")
+            XCTAssertFalse(bridge.frame.intersects(outline.frame))
+        }
+
+        share.tap()
+        let copy = app.buttons.matching(NSPredicate(format: "identifier == 'com.apple.UIKit.activity.CopyToPasteboard' OR label == 'Copy'")).firstMatch
+        XCTAssertTrue(copy.waitForExistence(timeout: 15) && copy.isHittable, app.debugDescription)
+        screenshot("editor-keyboard-original-share-sheet")
+    }
+    #endif
+
     func testEnglishRemainsAvailable() {
         launch(language: "en", locale: "en_US")
         XCTAssertTrue(element(beginning: "To-dos").waitForExistence(timeout: 45), app.debugDescription)
