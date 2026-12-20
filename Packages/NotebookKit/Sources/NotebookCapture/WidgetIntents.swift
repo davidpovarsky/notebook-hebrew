@@ -105,17 +105,24 @@ public struct NoteQuery: EntityStringQuery {
         }
     }
 
+    // The catalog and selected notes are published separately. A hidden or removed selection
+    // may still have its old title in the catalog until the next publication.
+    private var visibleCatalog: [WidgetData.CatalogEntry] {
+        let catalog = WidgetData.catalog
+        let notes = WidgetData.notes
+        return catalog.filter { notes[$0.id]?.missing == nil }
+    }
+
     /// The notes opened last and the favourites first, as the app lists them.
     public func suggestedEntities() async throws -> [NoteEntity] {
-        WidgetData.catalog.prefix(50).map { NoteEntity(id: $0.id, title: $0.title, place: $0.place) }
+        visibleCatalog.prefix(50).map { NoteEntity(id: $0.id, title: $0.title, place: $0.place) }
     }
 
     /// Notes whose names have the words typed, in the app's order.
     public func entities(matching string: String) async throws -> [NoteEntity] {
         let words = string.split(separator: " ").map(String.init)
-        return WidgetData.catalog
+        return visibleCatalog
             .filter { entry in words.allSatisfy { entry.title.range(of: $0, options: [.caseInsensitive, .diacriticInsensitive]) != nil } }
-            .prefix(50)
             .map { NoteEntity(id: $0.id, title: $0.title, place: $0.place) }
     }
 }
