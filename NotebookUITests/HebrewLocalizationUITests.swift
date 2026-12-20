@@ -1,4 +1,7 @@
 import XCTest
+#if canImport(AppIntentsTesting) && targetEnvironment(simulator)
+import AppIntentsTesting
+#endif
 
 /// Exercises the actual localized app on both device families, including a mixed-language file save/reopen.
 final class HebrewLocalizationUITests: XCTestCase {
@@ -245,6 +248,78 @@ final class HebrewLocalizationUITests: XCTestCase {
         remote("wait 1")
         XCTAssertTrue(remote("text").contains("שורת בדיקה Hebrew 123"), "The mixed-language edit must be saved to the file.")
     }
+
+    #if canImport(AppIntentsTesting) && targetEnvironment(simulator)
+    @MainActor
+    func testSafariShareOpensInOriginalEditor() throws {
+        launch(language: "en", locale: "en_US")
+        XCTAssertTrue(element(beginning: "To-dos").waitForExistence(timeout: 45), app.debugDescription)
+        let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
+        let token = "NotebookProbe-" + UUID().uuidString
+        let link = try XCTUnwrap(URL(string: "https://example.org/#" + token))
+        safari.open(link)
+        let welcome = safari.buttons["Continue"].firstMatch
+        if welcome.waitForExistence(timeout: 4), welcome.isHittable { welcome.tap() }
+        let share = safari.buttons["Share"].firstMatch
+        if !share.waitForExistence(timeout: 6) {
+            let menu = safari.buttons["More"].firstMatch
+            if menu.exists && menu.isHittable { menu.tap() }
+        }
+        XCTAssertTrue(share.waitForExistence(timeout: 8), safari.debugDescription)
+        share.tap()
+        let target = safari.descendants(matching: .any).matching(NSPredicate(format: "label == 'Notebook Hebrew' OR label == 'Notebook'")).firstMatch
+        if !target.waitForExistence(timeout: 6) {
+            let more = safari.buttons["More"].firstMatch
+            if more.exists && more.isHittable { more.tap() }
+        }
+        XCTAssertTrue(target.waitForExistence(timeout: 8), safari.debugDescription)
+        target.tap()
+        let title = safari.textFields.firstMatch
+        XCTAssertTrue(title.waitForExistence(timeout: 10), safari.debugDescription)
+        title.tap()
+        if let value = title.value as? String {
+            title.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: value.count + 1))
+        }
+        title.typeText(token)
+        screenshot("safari-original-share-sheet")
+        let save = safari.buttons["Save"].firstMatch
+        XCTAssertTrue(save.waitForExistence(timeout: 8), safari.debugDescription)
+        save.tap()
+        XCTAssertTrue(save.waitForNonExistence(timeout: 10), safari.debugDescription)
+        app.activate()
+        remote("wait 2")
+        remote("open Inbox/\(token).md")
+        remote("wait 1")
+        XCTAssertTrue(remote("text").contains(link.absoluteString), remote("dump"))
+        screenshot("safari-share-reopened")
+    }
+
+    /// Exercise the system runner with the installed app and a throwaway library.
+    @available(iOS 27.0, *)
+    @MainActor
+    func testNewNoteSystemIntentReopensMixedText() async throws {
+        launch(language: "en", locale: "en_US")
+        XCTAssertTrue(element(beginning: "To-dos").waitForExistence(timeout: 45), app.debugDescription)
+        let marker = "מחברת Notebook " + UUID().uuidString
+        let definitions = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.NotebookHebrew")
+        let intent = definitions.intents["NewNoteIntent"].makeIntent(text: marker)
+        _ = try await intent.run()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 15))
+        let deadline = Date().addingTimeInterval(20)
+        while !remote("text").contains(marker) && Date() < deadline {
+            try await Task.sleep(for: .milliseconds(250))
+        }
+        XCTAssertTrue(remote("text").contains(marker), remote("dump"))
+        let path = try XCTUnwrap(remote("dump").components(separatedBy: " editing ").first)
+        XCTAssertTrue(path.hasSuffix("/Inbox/Untitled.md"), path)
+        remote("close")
+        remote("wait 1")
+        remote("open Inbox/Untitled.md")
+        remote("wait 1")
+        XCTAssertTrue(remote("text").contains(marker), "The intent's text must survive reopening.")
+        screenshot("new-note-system-intent-reopened")
+    }
+    #endif
 
     func testEnglishRemainsAvailable() {
         launch(language: "en", locale: "en_US")
