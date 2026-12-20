@@ -106,8 +106,14 @@ final class NotebookSupport: HostDiagnosticsAdapter {
         #else
         let local = DiagnosticScope.Environment.production
         #endif
-        privacy = DiagnosticsPrivacy(scope: .init(application: .machberet, environment: environment ?? local, build: number),
-                                     delivery: environment == nil ? nil : delivery)
+        let scope = DiagnosticScope(application: .machberet, environment: environment ?? local, build: number)
+        if environment != nil {
+            privacy = DiagnosticsPrivacy(scope: scope, delivery: delivery)
+        } else if number > 0 {
+            privacy = DiagnosticsPrivacy.configured(scope: scope)
+        } else {
+            privacy = DiagnosticsPrivacy(scope: scope)
+        }
     }
 
     func install() {
@@ -148,7 +154,7 @@ final class NotebookSupport: HostDiagnosticsAdapter {
 
     func snapshot() -> HostDiagnosticsSnapshot {
         let os = ProcessInfo.processInfo.operatingSystemVersion
-        let pin = HostDiagnosticsSnapshot.SDKPin(sdk: .diagnosticsKit, revision: "29335fb9fc8cb86fb0b56ba21c62a9b1415963a5")
+        let pin = HostDiagnosticsSnapshot.SDKPin(sdk: .diagnosticsKit, revision: "a4dbd03c618154c7cdbca90af11fd71bf4aa30a7")
         return .init(os: .init(major: UInt16(clamping: os.majorVersion), minor: UInt16(clamping: os.minorVersion),
                                patch: UInt16(clamping: os.patchVersion)), build: build, sdkPins: [pin].compactMap { $0 })
     }
