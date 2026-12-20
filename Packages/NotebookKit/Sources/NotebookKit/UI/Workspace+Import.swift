@@ -16,7 +16,7 @@ extension Workspace {
         let change = keepForUndo(FileChange(.make, String(localized: "Import", bundle: .module)))
         changeFiles { [self] follow in
             let folder = follow(folder)
-            let report = NotebookOperation.begin?(.appleImport)
+            let finishImport = NotebookOperation.begin?(.appleImport)
             let imported = await Task.detached(priority: .userInitiated) { () -> (result: AppleNotesImport.Result, listings: [FileNode.Listing], madeFolder: Bool, snapshots: [FileSnapshot?]) in
                 let accessing = sources.map { $0.startAccessingSecurityScopedResource() }
                 defer { for (source, did) in zip(sources, accessing) where did { source.stopAccessingSecurityScopedResource() } }
@@ -28,7 +28,7 @@ extension Workspace {
                 // As each is now, for Undo to tell whether you have changed it since.
                 return (result, shown.compactMap { FileNode.listing(of: $0) }, madeFolder, result.added.map { FileSnapshot(of: $0) })
             }.value
-            report?(imported.result.problems.isEmpty ? .success : .failure)
+            finishImport?(imported.result.problems.isEmpty ? .success : .failure)
             let added = imported.result.added
             change.parts = zip(added, imported.snapshots).dropFirst().map { url, snapshot in
                 let part = FileChange(.make, String(localized: "Import", bundle: .module))
