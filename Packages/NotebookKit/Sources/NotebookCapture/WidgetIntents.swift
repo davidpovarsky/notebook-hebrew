@@ -26,6 +26,7 @@ public struct TickTodoIntent: AppIntent {
 
     public func perform() async throws -> some IntentResult {
         guard let row = try? JSONDecoder().decode(WidgetData.TodoRow.self, from: Data(row.utf8)),
+              row.kind == .todo,
               let toggled = WidgetData.commitToggle(row) else {
             throw TickError()
         }
