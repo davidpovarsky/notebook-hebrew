@@ -256,31 +256,37 @@ final class HebrewLocalizationUITests: XCTestCase {
         XCTAssertTrue(element(beginning: "To-dos").waitForExistence(timeout: 45), app.debugDescription)
         let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
         let token = "NotebookProbe-" + UUID().uuidString
-        let link = try XCTUnwrap(URL(string: "https://example.org/#" + token))
+        let link = try XCTUnwrap(URL(string: "https://www.apple.com/accessibility/"))
         safari.open(link)
         let welcome = safari.buttons["Continue"].firstMatch
         if welcome.waitForExistence(timeout: 4), welcome.isHittable { welcome.tap() }
-        let share = safari.buttons["Share"].firstMatch
+        let share = safari.descendants(matching: .any).matching(NSPredicate(format: "label == 'Share' OR label == 'Share…' OR identifier == 'ShareButton'")).firstMatch
         if !share.waitForExistence(timeout: 6) {
-            let menu = safari.buttons["More"].firstMatch
+            let menu = safari.buttons["MoreMenuButton"].firstMatch
             if menu.exists && menu.isHittable { menu.tap() }
         }
         XCTAssertTrue(share.waitForExistence(timeout: 8), safari.debugDescription)
         share.tap()
         let target = safari.descendants(matching: .any).matching(NSPredicate(format: "label == 'Notebook Hebrew' OR label == 'Notebook'")).firstMatch
         if !target.waitForExistence(timeout: 6) {
-            let more = safari.buttons["More"].firstMatch
-            if more.exists && more.isHittable { more.tap() }
+            let more = safari.descendants(matching: .any).matching(NSPredicate(format: "label == 'More'")).firstMatch
+            if more.exists && more.isHittable {
+                more.tap()
+            } else if more.exists {
+                more.swipeLeft()
+                if more.isHittable { more.tap() }
+            }
         }
         XCTAssertTrue(target.waitForExistence(timeout: 8), safari.debugDescription)
         target.tap()
-        let title = safari.textFields.firstMatch
+        let title = safari.textFields.matching(NSPredicate(format: "label == 'Title' OR placeholderValue == 'Untitled'")).firstMatch
         XCTAssertTrue(title.waitForExistence(timeout: 10), safari.debugDescription)
-        title.tap()
+        title.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
         if let value = title.value as? String {
             title.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: value.count + 1))
         }
         title.typeText(token)
+        XCTAssertEqual(title.value as? String, token)
         screenshot("safari-original-share-sheet")
         let save = safari.buttons["Save"].firstMatch
         XCTAssertTrue(save.waitForExistence(timeout: 8), safari.debugDescription)
