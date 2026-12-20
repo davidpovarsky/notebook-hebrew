@@ -17,7 +17,10 @@ extension Workspace {
             return SharedNotes.waiting()
         }.value
         for shared in waiting {
-            if await write(shared.note, files: shared.files) {
+            let report = NotebookOperation.begin?(.share)
+            let saved = await write(shared.note, files: shared.files)
+            report?(saved ? .success : .failure)
+            if saved {
                 await Task.detached(priority: .utility) { SharedNotes.remove(shared.note) }.value
             } else if await Task.detached(priority: .utility, operation: { SharedNotes.failedFirstTime(shared.note) }).value {
                 let name = shared.note.title.map { String(localized: "“\($0)”, shared to Notebook,", bundle: .module) } ?? String(localized: "What was shared to Notebook", bundle: .module)

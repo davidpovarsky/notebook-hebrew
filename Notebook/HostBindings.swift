@@ -1,5 +1,5 @@
 // GENERATED from iTorahShortcutsKit revision 761c2877facc8dcbadccf8af75c6208d111b8992.
-// iOS-only host wrapper; body is generated unchanged by HostIntegration/install.py.
+// iOS-only host wrapper; retains the localized description and omits per-request debug logging.
 #if os(iOS)
 // GENERATED from iTorahShortcutsKit/HostIntegration/HostBindings.swift.template.
 // Compile this file into the APPLICATION target, not the package module.
@@ -199,13 +199,11 @@ public struct TriggerRequestEntity:AppEntity {
 public struct TriggerRequestQuery:EntityQuery {
     public init(){}
     public func entities(for identifiers:[String])async throws->[TriggerRequestEntity] {
-        await iTorahBridge.shared.recordDiagnostic("HOST entity query identifiers="+identifiers.joined(separator:","))
         var rows:[TriggerRequestEntity]=[]
         for id in identifiers {
             if id==TriggerRequestEntity.unboundID {rows.append(.unbound);continue}
             if let row=try? await iTorahBridge.shared.request(id){rows.append(.init(row))}
         }
-        await iTorahBridge.shared.recordDiagnostic("HOST entity query resolved="+rows.map(\.id).joined(separator:","))
         return rows
     }
     public func suggestedEntities()async throws->[TriggerRequestEntity] {
@@ -335,7 +333,6 @@ public struct iTorahBridgeIntent:AppIntent {
         let bridge=iTorahBridge.shared
         let ref=operation == .receive ? "" : (reference ?? "").trimmingCharacters(in:.whitespacesAndNewlines)
         let actual = request.id != TriggerRequestEntity.unboundID
-        await bridge.recordDiagnostic("HOST perform operation="+operation.rawValue+" requestID="+request.id+" explicitID="+String(!ref.isEmpty))
         if actual {
             let row=try await bridge.request(request.id)
             guard row.sourceApp==request.sourceApp else{throw BridgeFailure.invalidRequest}
@@ -343,17 +340,14 @@ public struct iTorahBridgeIntent:AppIntent {
                 let other=try await bridge.resolve(ref)
                 guard other.id==row.id else{throw BridgeFailure.invalidInput}
             }
-            await bridge.recordDiagnostic("Resolved native entity "+row.id)
             return row
         }
         // Compatibility/manual recovery only: a deliberate explicit ID with the
         // unbound sentinel. Never infer identity from notification text or timing.
         if !ref.isEmpty {
             let row=try await bridge.resolve(ref)
-            await bridge.recordDiagnostic("Resolved explicit reference "+row.id)
             return row
         }
-        await bridge.recordDiagnostic("Missing native entity; no notification removed")
         throw BridgeFailure.missingLinkedContent
     }
     private func envelope()async throws->BridgePayload {
