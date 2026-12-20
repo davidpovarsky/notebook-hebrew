@@ -79,8 +79,25 @@ private struct OriginalBridgeRoot: ViewModifier {
     private var contextKey: NotebookBridgeContextKey { .init(mount: key, source: source) }
     private var visibility: NotebookBridgeVisibility { .init(mount: key, isActive: phase == .active) }
 
-    func body(content: Content) -> some View {
+    @ViewBuilder
+    private func navigationRegion(_ content: Content) -> some View {
+        #if os(iOS)
+        // NavigationStack and NavigationSplitView can extend their bars into a
+        // safe-area inset. Give the navigation root the actual remaining frame
+        // below the SDK button, including when the keyboard changes the proposal.
+        GeometryReader { region in
+            content
+                .frame(width: region.size.width,
+                       height: max(0, region.size.height - region.safeAreaInsets.top))
+                .padding(.top, region.safeAreaInsets.top)
+        }
+        #else
         content
+        #endif
+    }
+
+    func body(content: Content) -> some View {
+        navigationRegion(content)
             .hanlinBridgeHost(owner.scene, settingsPlacement: .topInset)
             .onChange(of: key, initial: true) { _, _ in mountObservedRoot() }
             .onAppear { mountObservedRoot() }
