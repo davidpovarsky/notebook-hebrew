@@ -11,6 +11,37 @@ import Testing
 /// network authorization. No model, credential, live session or document grant.
 @Suite(.timeLimit(.minutes(1))) @MainActor
 struct NotebookBridgeRootReplacementTests {
+    @Test func registrationRequiresOriginalHostAndCurrentConfiguration() throws {
+        let first = UUID(), second = UUID(), revision = UUID()
+        let app = "com.davidpovarsky.NotebookHebrew"
+        #expect(throws: NotebookBridgeRegistrationError.self) {
+            try NotebookBridgeRegistration.checkReplacement(
+                revision: revision, expected: UUID(), current: nil, next: first, bundleIdentifier: app, active: true)
+        }
+        try NotebookBridgeRegistration.checkReplacement(
+            revision: revision, expected: revision, current: nil, next: first, bundleIdentifier: app, active: true)
+        try NotebookBridgeRegistration.checkReplacement(
+            revision: revision, expected: revision, current: first, next: second, bundleIdentifier: app, active: true)
+        try NotebookBridgeRegistration.checkReplacement(
+            revision: revision, expected: revision, current: second, next: nil, bundleIdentifier: nil, active: false)
+        #expect(throws: NotebookBridgeRegistrationError.self) {
+            try NotebookBridgeRegistration.checkReplacement(
+                revision: revision, expected: UUID(), current: second, next: nil, bundleIdentifier: app, active: true)
+        }
+        #expect(throws: NotebookBridgeRegistrationError.self) {
+            try NotebookBridgeRegistration.checkReplacement(
+                revision: revision, expected: revision, current: first, next: first, bundleIdentifier: app, active: true)
+        }
+        #expect(throws: NotebookBridgeRegistrationError.self) {
+            try NotebookBridgeRegistration.checkReplacement(
+                revision: revision, expected: revision, current: nil, next: first, bundleIdentifier: app + ".dev", active: true)
+        }
+        #expect(throws: NotebookBridgeRegistrationError.self) {
+            try NotebookBridgeRegistration.checkReplacement(
+                revision: revision, expected: revision, current: nil, next: first, bundleIdentifier: app, active: false)
+        }
+    }
+
     @Test func emptySourceWorkspaceReplacementWaitsForOriginalDrain() async throws {
         let firstWorkspace = NotebookBridgeWorkspaceToken(), secondWorkspace = NotebookBridgeWorkspaceToken()
         let generation = UUID()
