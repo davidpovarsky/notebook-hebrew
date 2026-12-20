@@ -66,4 +66,11 @@ if let path = ProcessInfo.processInfo.environment["ITORAH_BOARD_PACKAGE"], path.
         ]
         target.swiftSettings = (target.swiftSettings ?? []) + [.define("ITORAH_BOARD")]
     }
+    if let unified = ProcessInfo.processInfo.environment["ITORAH_UNIFIED_BOARD_PACKAGE"], unified.hasPrefix("/") {
+        package.dependencies.append(.package(name: "UnifiedBoardDocuments", path: unified))
+        for target in package.targets where target.name == "NotebookKit" || target.name == "NotebookKitTests" {
+            target.dependencies.append(.product(name: "UnifiedBoardDocuments", package: "UnifiedBoardDocuments"))
+            target.swiftSettings = (target.swiftSettings ?? []) + [.define("ITORAH_UNIFIED_BOARD")]
+        }
+    }
 }
