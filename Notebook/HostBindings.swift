@@ -1,4 +1,4 @@
-// GENERATED from iTorahShortcutsKit revision 9c2dc84235f3f00f666fa5abc56aba3073634c0c.
+// GENERATED from iTorahShortcutsKit revision 761c2877facc8dcbadccf8af75c6208d111b8992.
 // iOS-only host wrapper; body is generated unchanged by HostIntegration/install.py.
 #if os(iOS)
 // GENERATED from iTorahShortcutsKit/HostIntegration/HostBindings.swift.template.
