@@ -53,6 +53,14 @@ final class TickTodoIntentTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: queue), original)
     }
 
+    func testNoteReminderCannotUndoPendingTodoWithSameIdentifier() async throws {
+        _ = try await TickTodoIntent(todo).perform()
+        var reminder = todo
+        reminder.kind = .note
+        await expectFailure(TickTodoIntent(reminder))
+        XCTAssertEqual(WidgetData.ticks.map(\.row), [todo])
+    }
+
     func testRoundTripThroughPersistedWidgetQueue() async throws {
         let intent = TickTodoIntent(todo)
         _ = try await intent.perform()
