@@ -122,3 +122,22 @@ final class NewNoteIntentTests: XCTestCase {
         XCTAssertTrue(FileNode.samePath(try XCTUnwrap(Workspace.shared.currentURL), made))
     }
 }
+
+@MainActor
+final class NotebookOperationTests: XCTestCase {
+    func testOperationKeepsOriginalObserverAndNeverDeliversErrorPayload() async throws {
+        let previous = NotebookOperation.begin
+        defer { NotebookOperation.begin = previous }
+        var outcomes = [NotebookOperation.Result]()
+        NotebookOperation.begin = { _ in { outcomes.append($0) } }
+        do {
+            try await NotebookOperation.measure(.sync) {
+                NotebookOperation.begin = nil
+                throw CancellationError()
+            }
+            XCTFail()
+        } catch is CancellationError {}
+        XCTAssertEqual(outcomes.count, 1)
+        guard case .cancelled = outcomes.first else { return XCTFail() }
+    }
+}

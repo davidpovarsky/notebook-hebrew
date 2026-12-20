@@ -221,3 +221,40 @@ final class NotesSyncWave3UITests: XCTestCase {
         add(attachment)
     }
 }
+
+extension NotesSyncWave3UITests {
+    func testHebrewNotebookSupportAndActionsOptIn() throws {
+        try launch(language: "he", locale: "he_IL")
+        try append("settings")
+        XCTAssertTrue(app.navigationBars["הגדרות"].waitForExistence(timeout: 15))
+        let support = app.buttons["notebook-settings-contribution-support"]
+        XCTAssertTrue(reveal(support))
+        support.tap()
+        let captureToggle = app.switches["notebook.actions.capture"].firstMatch
+        XCTAssertTrue(captureToggle.waitForExistence(timeout: 10))
+        XCTAssertEqual(captureToggle.value as? String, "0")
+        captureToggle.tap()
+        XCTAssertEqual(captureToggle.value as? String, "1")
+        captureToggle.tap()
+        XCTAssertEqual(captureToggle.value as? String, "0")
+        let diagnostics = app.switches["אבחון אוטומטי"].firstMatch
+        XCTAssertEqual(diagnostics.value as? String, "0")
+        diagnostics.tap()
+        let allow = app.alerts.buttons["אישור"].firstMatch
+        XCTAssertTrue(allow.waitForExistence(timeout: 5))
+        allow.tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForNonExistence(timeout: 5))
+        XCTAssertEqual(diagnostics.value as? String, "1")
+        diagnostics.tap()
+        XCTAssertEqual(diagnostics.value as? String, "0")
+        app.buttons["notebook.support.report"].tap()
+        let report = app.staticTexts["host_diagnostics_json"]
+        XCTAssertTrue(report.waitForExistence(timeout: 5))
+        XCTAssertFalse(report.label.contains("Sync QA"))
+        XCTAssertFalse(report.label.contains("Documents/"))
+        XCTAssertTrue(app.buttons["host_diagnostics_share"].isEnabled)
+        capture("notebook-support-he")
+        app.buttons["host_diagnostics_cancel"].tap()
+        XCTAssertTrue(report.waitForNonExistence(timeout: 5))
+    }
+}
