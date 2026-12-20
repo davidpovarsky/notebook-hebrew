@@ -15,6 +15,9 @@ public struct NotebookScene: Scene {
     public var body: some Scene {
         Window(String(localized: "Notebook", bundle: .module), id: "main") {
             RootView()
+                #if ITORAH_BOARD
+                .notebookBoardSheet()
+                #endif
                 .onAppear {
                     workspace.start()
                     AppIconStore.shared.start()

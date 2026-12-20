@@ -17,6 +17,9 @@ public struct NotebookScene: Scene {
     public var body: some Scene {
         WindowGroup {
             TouchRootView(workspace: workspace)
+                #if ITORAH_BOARD
+                .notebookBoardSheet()
+                #endif
                 .onAppear {
                     #if DEBUG
                     DebugRemote.startIfRequested(workspace: workspace)
