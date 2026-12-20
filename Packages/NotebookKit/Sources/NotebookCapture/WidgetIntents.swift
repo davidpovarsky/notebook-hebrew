@@ -18,9 +18,17 @@ public struct TickTodoIntent: AppIntent {
         self.row = (try? String(data: JSONEncoder().encode(row), encoding: .utf8)) ?? ""
     }
 
+    private struct TickError: LocalizedError {
+        var errorDescription: String? {
+            String(localized: "The to-do change couldn’t be saved.", bundle: .module)
+        }
+    }
+
     public func perform() async throws -> some IntentResult {
-        guard let data = row.data(using: .utf8), let row = try? JSONDecoder().decode(WidgetData.TodoRow.self, from: data) else { return .result() }
-        let toggled = WidgetData.toggleTick(row)
+        guard let row = try? JSONDecoder().decode(WidgetData.TodoRow.self, from: Data(row.utf8)),
+              let toggled = WidgetData.commitToggle(row) else {
+            throw TickError()
+        }
         let names = (row.notifications ?? []).flatMap { [$0, $0 + ".place"] }
         guard !names.isEmpty else { return .result() }
         // The extension's notification center is the app's: the ones waiting are kept, to give back on an untick.
