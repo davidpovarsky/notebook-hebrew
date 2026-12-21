@@ -1,4 +1,7 @@
 import XCTest
+#if canImport(AppIntentsTesting) && targetEnvironment(simulator)
+import AppIntentsTesting
+#endif
 
 /// Native settings coverage on isolated synthetic folders. Core durability tests own the engine matrix.
 final class NotesSyncWave3UITests: XCTestCase {
@@ -18,6 +21,36 @@ final class NotesSyncWave3UITests: XCTestCase {
         try? FileManager.default.removeItem(at: commands.appendingPathExtension("log"))
         super.tearDown()
     }
+
+    #if canImport(AppIntentsTesting) && targetEnvironment(simulator)
+    /// Match the installed app's system intent to the real, isolated ledger.
+    @available(iOS 27.0, *)
+    @MainActor
+    func testSystemSyncIntentReadsCommittedSession() async throws {
+        struct ProgressReceipt: Decodable, Equatable {
+            let sessionID: String
+            let leaseEpoch: Int
+            let committedCount: Int
+            let status: String
+        }
+        try launch(language: "en", locale: "en_US")
+        try fixture("completed")
+        let log = try String(contentsOf: commands.appendingPathExtension("log"), encoding: .utf8)
+        let marker = "notessyncfixture "
+        let entry = try XCTUnwrap(log.split(separator: "\n").first { $0.hasPrefix(marker + "{") })
+        let expected = try JSONDecoder().decode(ProgressReceipt.self, from: Data(entry.dropFirst(marker.count).utf8))
+        XCTAssertEqual(expected.committedCount, 1)
+        XCTAssertEqual(expected.status, "completed")
+        XCTAssertFalse(expected.sessionID.isEmpty)
+
+        let definitions = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.NotebookHebrew")
+        let intent = definitions.intents["AppleNotesSyncIntent"].makeIntent(action: "syncStatus")
+        let response = try await intent.run()
+        let value: String = try response.value
+        let observed = try JSONDecoder().decode(ProgressReceipt.self, from: Data(value.utf8))
+        XCTAssertEqual(observed, expected)
+    }
+    #endif
 
     func testEnglishSettingsAndCommittedProgress() throws {
         try launch(language: "en", locale: "en_US")
