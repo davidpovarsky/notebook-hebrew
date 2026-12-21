@@ -42,9 +42,30 @@ struct EmptyState: View {
     }
 }
 
+#if os(macOS)
+/// The Mac inspector: the note's outline, or beside To-dos, which has no note to outline, the month its to-dos fall
+/// on. The iPad's inspector has the outline alone, so it asks for `OutlinePanel` directly.
+struct InspectorPanel: View {
+    let workspace: Workspace
+
+    var body: some View {
+        // One width for both: the column keeps the width it has when To-dos and a note take turns in it.
+        Group {
+            if workspace.showsTodos {
+                CalendarPanel(workspace: workspace)
+            } else {
+                OutlinePanel(workspace: workspace)
+            }
+        }
+        .inspectorColumnWidth(min: 200, ideal: 200, max: 360)
+    }
+}
+#endif
+
 /// The inspector: the note's headings, the one you are reading selected, and how long the note is.
 struct OutlinePanel: View {
     let workspace: Workspace
+    @Environment(\.layoutDirection) private var layoutDirection
     /// In a sheet titled "Outline", the list doesn't say it again.
     var showsHeader = true
 
@@ -82,12 +103,18 @@ struct OutlinePanel: View {
                     Section {
                         Text(workspace.currentTitle)
                             .fontWeight(.medium)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .multilineTextAlignment(.leading)
+                            .environment(\.layoutDirection, OutlineTextDirection.direction(of: workspace.currentTitle, fallback: layoutDirection))
                             .tag(-1)
                             .id(-1)
                         ForEach(workspace.outline) { heading in
                             Text(heading.title)
                                 .lineLimit(2)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .multilineTextAlignment(.leading)
                                 .padding(.leading, CGFloat(heading.level - base + 1) * 12)
+                                .environment(\.layoutDirection, OutlineTextDirection.direction(of: heading.title, fallback: layoutDirection))
                                 .tag(heading.id)
                                 .id(heading.id)
                         }
@@ -143,13 +170,19 @@ struct ReminderRow: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("outline-reminder")
+        #if os(macOS)
         .popover(isPresented: $isPicking, arrowEdge: .leading) {
             ReminderPicker(workspace: workspace, url: url) { isPicking = false }
-                #if os(iOS)
-                .frame(minWidth: 340, idealHeight: 520)
-                .presentationDetents([.medium, .large])
-                #endif
         }
+        #else
+        // A sheet, as Remind Me is everywhere else on iPhone and iPad: a popover as wide as the times need doesn't fit
+        // beside a narrow inspector, and from the outline that is already a sheet on the iPhone it needs one anyway.
+        .sheet(isPresented: $isPicking) {
+            ReminderPicker(workspace: workspace, url: url) { isPicking = false }
+                .presentationDetents([.medium, .large])
+        }
+        #endif
     }
 }
 
