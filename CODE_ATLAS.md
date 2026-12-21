@@ -1,5 +1,62 @@
 # Notebook · מחברות בעברית
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`main`)
+
+- **מאגר:** `davidpovarsky/notebook-hebrew` · **ענף:** `main` · **בסיס מסונכרן:** `345755461405` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `569` · **תיקיות קוד:** `30`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (main)
+
+```text
+  .bundle/  (1)
+  .github/  (7)
+  .gitignore
+  AGENTS.md
+  CHANGELOG.md
+  CLAUDE.md
+  CODE_ATLAS.md
+  CONTRIBUTING.md
+  Config/  (16)
+  Design/  (75)
+  Documentation/  (1)
+  EVIDENCE_ARCHIVE.md
+  Gemfile
+  Gemfile.lock
+  LICENSE
+  Notebook/  (23)
+  Notebook.xcodeproj/  (4)
+  NotebookQuickLook/  (6)
+  NotebookShare/  (8)
+  NotebookThumbnail/  (6)
+  NotebookUITests/  (22)
+  NotebookWidgets/  (19)
+  PLAN.md
+  PRIVACY.md
+  Packages/  (316)
+  README.md
+  SECURITY.md
+  Tools/  (19)
+  Website/  (14)
+  fastlane/  (18)
+```
+
+### התפלגות נתיבים (main)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| מסכים וממשק | 182 | `Design/screenshots/app-store/creative/header.mp4` · `Design/screenshots/app-store/creative/header.png` |
+| מימוש | 132 | `Config/notebookkit-resources.sh` · `Notebook/NotebookApp.swift` |
+| בדיקות | 104 | `NotebookUITests/AppleNotesImportUITests.swift` · `NotebookUITests/DeleteFlowUITests.swift` |
+| משאבים ונכסים | 88 | `.bundle/config` · `.gitignore` |
+| בנייה וכלים | 27 | `.github/CODEOWNERS` · `.github/ISSUE_TEMPLATE/bug_report.md` |
+| תיעוד | 25 | `AGENTS.md` · `CHANGELOG.md` |
+| שירותים וליבה | 10 | `NotebookThumbnail/ThumbnailProvider.swift` · `Packages/NotebookKit/Sources/NotebookKit/Drawing/DrawingStore.swift` |
+| מודלים וחוזים | 1 | `Packages/NotebookKit/Sources/NotebookKit/Render/TableModel.swift` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `main`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.
