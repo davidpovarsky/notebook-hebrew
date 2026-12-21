@@ -1,6 +1,7 @@
 #if os(macOS)
 import AppKit
 #else
+import ObjectiveC
 import UIKit
 import UniformTypeIdentifiers
 #endif
@@ -59,8 +60,7 @@ enum FolderAccess {
     }
     #else
     private static var isAsking = false
-    /// The folder picker's delegate, while it is up.
-    private static var picking: FolderPick?
+    private static var delegateKey: UInt8 = 0
     /// The folders given in earlier runs being opened again, off the main thread, once a run: `ask` waits for it.
     private static var resuming: Task<Void, Never>?
 
@@ -75,7 +75,7 @@ enum FolderAccess {
 
     /// Asks for `folder` when Notebook may not write in it yet: an alert that says why, then the folder picker open
     /// at it. `why` ends the sentence "Notebook needs the folder “…” to …". True once it may.
-    static func ask(for folder: URL, to why: String) async -> Bool {
+    static func ask(for folder: URL, to why: String, in window: UIWindow) async -> Bool {
         let folder = folder.standardizedFileURL
         resumeKept()
         await resuming?.value
@@ -87,8 +87,8 @@ enum FolderAccess {
         let allow = UIAlertController(title: String(localized: "Allow Access to “\(name)”?", bundle: .module),
                                       message: String(localized: "Notebook needs the folder “\(name)” to \(why). Tap Open on the next screen to let it.", bundle: .module),
                                       preferredStyle: .alert)
-        guard await answer(allow, cancel: String(localized: "Not Now", bundle: .module), go: String(localized: "Continue", bundle: .module)) else { return false }
-        while let chosen = await pickFolder(at: folder) {
+        guard await answer(allow, cancel: String(localized: "Not Now", bundle: .module), go: String(localized: "Continue", bundle: .module), in: window) else { return false }
+        while let chosen = await pickFolder(at: folder, in: window) {
             // The folder itself, or one it is in.
             if FileNode.isSameOrInside(folder, chosen) {
                 keep(chosen)
@@ -97,7 +97,7 @@ enum FolderAccess {
             let other = UIAlertController(title: String(localized: "Choose “\(name)”", bundle: .module),
                                           message: String(localized: "Notebook needs the folder “\(name)”, or a folder it is in, to \(why). “\(chosen.lastPathComponent)” is somewhere else.", bundle: .module),
                                           preferredStyle: .alert)
-            guard await answer(other, cancel: String(localized: "Cancel", bundle: .module), go: String(localized: "Choose Again", bundle: .module)) else { return false }
+            guard await answer(other, cancel: String(localized: "Cancel", bundle: .module), go: String(localized: "Choose Again", bundle: .module), in: window) else { return false }
         }
         return false
     }
@@ -144,7 +144,7 @@ enum FolderAccess {
     }
 
     /// Shows an alert with two buttons and waits for one: true for `go`. False when it couldn't be shown.
-    private static func answer(_ alert: UIAlertController, cancel: String, go: String) async -> Bool {
+    private static func answer(_ alert: UIAlertController, cancel: String, go: String, in window: UIWindow) async -> Bool {
         await withCheckedContinuation { continuation in
             let reply = Reply(continuation)
             alert.addAction(UIAlertAction(title: cancel, style: .cancel) { _ in reply.give(false) })
@@ -152,40 +152,55 @@ enum FolderAccess {
             alert.addAction(action)
             alert.preferredAction = action
             Task {
-                if await !present(alert) { reply.give(false) }
+                if await !present(alert, in: window) { reply.give(false) }
             }
         }
     }
 
     /// The folder picker, open at `folder`, and the folder chosen in it: nil for Cancel.
-    static func pickFolder(at folder: URL) async -> URL? {
-        defer { picking = nil }
-        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.folder])
-        picker.directoryURL = folder
+    static func pickFolder(at folder: URL, in window: UIWindow? = nil) async -> URL? {
+        var picker: UIDocumentPickerViewController?
         let chosen: URL? = await withCheckedContinuation { continuation in
             let reply = Reply(continuation)
-            let pick = FolderPick { reply.give($0) }
-            picker.delegate = pick
-            picking = pick
+            let shown = makeFolderPicker(at: folder) { reply.give($0) }
+            picker = shown
             Task {
-                if await !present(picker) { reply.give(nil) }
+                if await !present(shown, in: window) { reply.give(nil) }
             }
         }
         // It answers before it closes, and what is put over it meanwhile would close with it.
-        for _ in 0..<100 where picker.presentingViewController != nil {
+        for _ in 0..<100 where picker?.presentingViewController != nil {
             try? await Task.sleep(for: .milliseconds(50))
         }
         return chosen
     }
 
+    /// UIKit keeps its delegate weakly. Each folder picker retains its own answer, including a picker
+    /// opened to renew a location while an independent folder request is still awaiting its result.
+    static func makeFolderPicker(at folder: URL, onPick: @escaping (URL?) -> Void) -> UIDocumentPickerViewController {
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.folder])
+        picker.directoryURL = folder
+        let pick = FolderPick(onPick)
+        picker.delegate = pick
+        objc_setAssociatedObject(picker, &delegateKey, pick, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+        return picker
+    }
+
     /// Puts `controller` in front once nothing is on its way in or out: a picker closed a moment ago, the camera's or
     /// Photos', is still leaving, and UIKit drops what is put over it meanwhile. True once it is in front; false when
     /// it can't be shown.
-    static func present(_ controller: UIViewController) async -> Bool {
+    static func present(_ controller: UIViewController, in window: UIWindow? = nil) async -> Bool {
+        // An editor request stays in the window that made it, including retries after a picker closes.
+        // A window that closes or leaves the foreground must not redirect its request to another note.
+        let targetWindow = window ?? UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .filter { $0.activationState == .foregroundActive }
+            .compactMap(\.keyWindow).first
+        guard let targetWindow else { return false }
         for _ in 0..<100 {
-            guard let root = UIApplication.shared.connectedScenes.compactMap({ ($0 as? UIWindowScene)?.keyWindow?.rootViewController }).first else {
-                return false
-            }
+            guard !targetWindow.isHidden,
+                  targetWindow.windowScene?.activationState == .foregroundActive,
+                  let root = targetWindow.rootViewController else { return false }
             var top = root
             while let presented = top.presentedViewController { top = presented }
             if !top.isBeingDismissed, !top.isBeingPresented, top.transitionCoordinator == nil {
@@ -232,18 +247,24 @@ final class Reply<Value> {
 /// The folder picker's answer, for `FolderAccess.ask`: the folder chosen, or nil.
 @MainActor
 private final class FolderPick: NSObject, UIDocumentPickerDelegate {
-    private let done: (URL?) -> Void
+    private var done: ((URL?) -> Void)?
 
     init(_ done: @escaping (URL?) -> Void) {
         self.done = done
     }
 
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-        done(urls.first)
+        finish(urls.first)
     }
 
     func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
-        done(nil)
+        finish(nil)
+    }
+
+    private func finish(_ url: URL?) {
+        let answer = done
+        done = nil
+        answer?(url)
     }
 }
 #endif

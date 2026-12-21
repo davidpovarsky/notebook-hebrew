@@ -1,0 +1,70 @@
+{
+  "scope": "New diagnostic resolver seed, not a historical accepted lock",
+  "sources": [
+    {
+      "gitRevision": "e16c4ddffa7b6e594e50a2296b36556398c902c3",
+      "originalPath": "Modules/PinkhaAnyUI/Package.resolved",
+      "sha256": "c0523ad4d743cd773e6042c967aae8e0fee27a8952e644e84cca22fc7b981d2e",
+      "preserved": "anytype-Modules_PinkhaAnyUI_Package.resolved"
+    },
+    {
+      "gitRevision": "e16c4ddffa7b6e594e50a2296b36556398c902c3",
+      "originalPath": "Modules/UnifiedDocumentsSDK/Package.resolved",
+      "sha256": "cf02ed1d51c226915474abf22c3433ddf21ea31d5082652cad967cba3708d841",
+      "preserved": "anytype-Modules_UnifiedDocumentsSDK_Package.resolved"
+    },
+    {
+      "gitRevision": "98d52e3c95e81324c96666a7741aaaa5119a4a93",
+      "originalPath": "Packages/NotebookKit/Package.resolved",
+      "sha256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660",
+      "preserved": "notebook-Packages_NotebookKit_Package.resolved"
+    }
+  ],
+  "explicitConflicts": [
+    {
+      "identity": "swift-asn1",
+      "earlier": {
+        "identity": "swift-asn1",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-asn1.git",
+        "state": {
+          "revision": "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+          "version": "1.7.4"
+        }
+      },
+      "later": {
+        "identity": "swift-asn1",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-asn1.git",
+        "state": {
+          "revision": "811e7af3a1829600a9bc34e03ff70d2e849c28c7",
+          "version": "1.7.6"
+        }
+      },
+      "reason": "Seed preference from explicit current consumer constraint; original producer files remain unchanged and resolver decides actual compatibility."
+    },
+    {
+      "identity": "swiftsoup",
+      "earlier": {
+        "identity": "swiftsoup",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/scinfu/SwiftSoup",
+        "state": {
+          "revision": "bba848db50462894e7fc0891d018dfecad4ef11e"
+        }
+      },
+      "later": {
+        "identity": "swiftsoup",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/scinfu/SwiftSoup.git",
+        "state": {
+          "revision": "8397a860c6955924b584c50c5265c6aac0970015",
+          "version": "2.14.4"
+        }
+      },
+      "reason": "Seed preference from explicit current consumer constraint; original producer files remain unchanged and resolver decides actual compatibility."
+    }
+  ],
+  "sdkRevision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+  "productSourceOrManifestModified": false
+}

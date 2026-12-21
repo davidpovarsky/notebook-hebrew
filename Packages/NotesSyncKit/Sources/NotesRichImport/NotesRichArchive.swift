@@ -333,13 +333,14 @@ public enum NotesRichArchive {
             if Self.hasDeclaredBorder(properties) { limitations.insert("unrepresentedTableBorder") }
             for (index, side) in ["top", "right", "bottom", "left"].enumerated() {
                 if let value = properties["padding-\(side)"] ?? Self.sideValue(properties["padding"], side: index),
-                   Self.positiveLayoutLength(value) {
+                   Self.positiveLayoutLength(value),
+                   tag == "table" || Self.cellPaddingLength(value) == nil {
                     limitations.insert("unrepresentedTablePadding")
                 }
             }
             if ["td", "th"].contains(tag) {
                 let value = (properties["vertical-align"] ?? attr(element, "valign")).lowercased()
-                if ["top", "middle", "bottom", "text-top", "text-bottom", "sub", "super"].contains(value)
+                if ["text-top", "text-bottom", "sub", "super"].contains(value)
                     || Self.positiveLayoutLength(value) || Self.length(value).map({ $0 < 0 }) == true {
                     limitations.insert("unrepresentedTableVerticalAlignment")
                 }
@@ -347,6 +348,29 @@ public enum NotesRichArchive {
             if tag == "table", properties["border-collapse"]?.lowercased() == "collapse" {
                 limitations.insert("unrepresentedTableBorderCollapse")
             }
+        }
+
+        private static func cellPaddingLength(_ value: String) -> Double? {
+            guard let value = length(value), value.isFinite, (0...96).contains(value) else { return nil }
+            return value
+        }
+
+        /// Cell geometry is carried once in an empty existing style marker. It is
+        /// neither inherited by inline text nor applied to neighbouring cells.
+        private func cellLayout(_ element: Element) -> RichMarkdownStyle {
+            let properties = css(element)
+            let values = ["top", "right", "bottom", "left"].enumerated().map { index, side -> Double? in
+                guard let value = properties["padding-\(side)"] ?? Self.sideValue(properties["padding"], side: index) else { return nil }
+                return Self.cellPaddingLength(value)
+            }
+            var layout = RichMarkdownStyle()
+            layout.cellPaddingTop = values[0]
+            layout.cellPaddingRight = values[1]
+            layout.cellPaddingBottom = values[2]
+            layout.cellPaddingLeft = values[3]
+            let vertical = (properties["vertical-align"] ?? attr(element, "valign")).lowercased()
+            if ["top", "middle", "bottom"].contains(vertical) { layout.cellVerticalAlignment = vertical }
+            return layout
         }
 
         private func styled(_ element: Element, inherited: RichMarkdownStyle) -> RichMarkdownStyle {
@@ -433,10 +457,18 @@ public enum NotesRichArchive {
 
         private func resource(_ raw: String) -> Resource? {
             if let exact = resources[raw] { return exact }
-            if let base, let absolute = URL(string: raw, relativeTo: base)?.absoluteURL.absoluteString, let found = resources[absolute] { return found }
-            // Percent-decoded match is allowed only when unique; never use a last-path-component guess.
-            guard let decoded = raw.removingPercentEncoding else { return nil }
-            let matches = resources.filter { $0.key.removingPercentEncoding == decoded }
+            let absolute = base.flatMap { URL(string: raw, relativeTo: $0)?.absoluteURL.absoluteString }
+            if let absolute, let found = resources[absolute] { return found }
+            // Decode both the literal reference and its full resolved URL. A relative
+            // escaped name can refer to an archived absolute URL containing literal spaces.
+            // Only one archived resource may match; never guess by last path component.
+            var decodedURLs = Set<String>()
+            if let decoded = raw.removingPercentEncoding { decodedURLs.insert(decoded) }
+            if let decoded = absolute?.removingPercentEncoding { decodedURLs.insert(decoded) }
+            let matches = resources.filter { entry in
+                guard let decoded = entry.key.removingPercentEncoding else { return false }
+                return decodedURLs.contains(decoded)
+            }
             return matches.count == 1 ? matches.first?.value : nil
         }
         private func safeLink(_ raw: String) -> String? {
@@ -594,7 +626,7 @@ public enum NotesRichArchive {
                     let body = hasNestedTable
                         ? try children(cell,style:styled(cell,inherited:rowStyle),depth:depth+1)
                         : try block(cell,inherited:rowStyle,depth:depth+1).joined(separator:"\n")
-                    cells.append(body.replacingOccurrences(of:"\n",with:"\u{2028}"))
+                    cells.append(cellLayout(cell).wrap("") + body.replacingOccurrences(of:"\n",with:"\u{2028}"))
                 }
                 if !cells.isEmpty { rows.append(cells) }
             }

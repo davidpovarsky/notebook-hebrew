@@ -1,0 +1,43 @@
+{
+  "receipts": {
+    "ENTRY.json": {
+      "startedUTC": "2026-12-13T14:31:11.894502+00:00",
+      "pid": 4342,
+      "ppid": 1,
+      "processGroup": 4342,
+      "birth": "Sun Dec 13 15:31:11 2026",
+      "source": "/Users/m1/builds/pinkha-testflight-20261211-r107-owner/source/Dependencies/Hanlin",
+      "destination": "/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/source/Dependencies/Hanlin",
+      "revision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+      "markerSHA256": "83a77f5082293494ff000d5e46126dda330b4dbb8e8dbf22d94ab2c1f395cb9b",
+      "originalInventoryHelperSHA256": "f014ab627b7cd96036032d82394c14abcfd1dbbb794650e7e0d3c921b61502d7",
+      "ownRAMBytes": 536870912,
+      "forecastNewBytes": 2147483648,
+      "deadlineUnix": 1797172631.79073,
+      "nativeOrBuildEntry": false
+    },
+    "DISPATCH.json": {
+      "pid": 4342,
+      "pgid": 4342,
+      "birth": "Sun Dec 13 15:31:11 2026",
+      "utc": "2026-12-13T14:31:11.751454+00:00",
+      "controllerSHA256": "1bfcffab6e46043cc6cc33bac3b8a826690854feaa0354175768cb33c54a3410",
+      "source": "/Users/m1/builds/pinkha-testflight-20261211-r107-owner/source/Dependencies/Hanlin",
+      "revision": "73ff7415a09fa4884ac7dc7447e9a76a6b5c8548",
+      "forecastRAMBytes": 536870912,
+      "forecastNewBytes": 2147483648,
+      "deadlineSeconds": 360,
+      "nativeOrBuildEntry": false
+    },
+    "FAILURE.json": {
+      "status": "COPY_FAILED",
+      "errorType": "AssertionError",
+      "message": "Donor differs from original physical inventory",
+      "elapsedSeconds": 6.3850390911102295,
+      "nativeOrBuildEntry": false,
+      "partialCopyPreserved": true
+    }
+  },
+  "process": "  PID  PPID  PGID STARTED                         RSS COMMAND\n",
+  "stderr": "Traceback (most recent call last):\n  File \"/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/tools/copy-installed-original-r107.py\", line 129, in <module>\n    main()\n  File \"/Users/m1/builds/notebook-native-ud73ff-daniel-3ebed39c/tools/copy-installed-original-r107.py\", line 93, in main\n    assert before == descriptor[\"inventory\"], \"Donor differs from original physical inventory\"\nAssertionError: Donor differs from original physical inventory\n"
+}

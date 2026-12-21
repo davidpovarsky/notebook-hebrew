@@ -3,6 +3,7 @@ import AppKit
 #else
 import UIKit
 #endif
+import NotesRichImport
 
 /// A Markdown table, ready to draw: the cells as styled text and, for each, where its Markdown is, so a click on a
 /// cell can put the caret in it.
@@ -17,6 +18,40 @@ final class TableModel {
     let weights: [CGFloat]
     /// The first row is a header, tinted. AsciiDoc tables may have none.
     let hasHeader: Bool
+    private let cellLayouts: [[CellLayout]]
+
+    private struct CellLayout {
+        let top: CGFloat
+        let right: CGFloat
+        let bottom: CGFloat
+        let left: CGFloat
+        let verticalAlignment: String
+
+        @MainActor init(_ style: RichMarkdownStyle? = nil) {
+            top = style?.cellPaddingTop.map { CGFloat($0) } ?? TableModel.padding.height
+            right = style?.cellPaddingRight.map { CGFloat($0) } ?? TableModel.padding.width
+            bottom = style?.cellPaddingBottom.map { CGFloat($0) } ?? TableModel.padding.height
+            left = style?.cellPaddingLeft.map { CGFloat($0) } ?? TableModel.padding.width
+            verticalAlignment = style?.cellVerticalAlignment ?? "top"
+        }
+    }
+
+    private static func cellLayout(in source: String) -> CellLayout {
+        let units = Array(source.utf16)
+        for span in InlineParser.spans(in: units, range: NSRange(location: 0, length: units.count)) {
+            if case .richStyle(let style) = span.kind,
+               style.cellPaddingTop != nil || style.cellPaddingRight != nil ||
+               style.cellPaddingBottom != nil || style.cellPaddingLeft != nil ||
+               style.cellVerticalAlignment != nil {
+                return CellLayout(style)
+            }
+        }
+        return CellLayout()
+    }
+
+    private func cellLayout(row: Int, column: Int) -> CellLayout {
+        cellLayouts[safe: row]?[safe: column] ?? CellLayout()
+    }
 
     /// Typed in as a grid (a Markdown table whose rows all have its columns): for each drawn row and column, where
     /// its text is in the note, or for an empty cell where typing goes, and for each place in that text the place in
@@ -44,6 +79,7 @@ final class TableModel {
         var contents: [[NSRange]] = []
         var maps: [[[Int]]] = []
         var signature = ""
+        var cellLayouts: [[CellLayout]] = []
         let grid = Self.fitsGrid(units, lines: lines, columns: alignments.count)
         var headerless = false
         for line in lines where line.kind != .tableDelimiter {
@@ -60,6 +96,7 @@ final class TableModel {
             let rowIndex = rows.count
             var row: [NSAttributedString] = []
             var rowMaps: [[Int]] = []
+            var layouts: [CellLayout] = []
             for index in 0..<alignments.count {
                 let source = index < cells.count ? text.substring(with: cells[index]) : ""
                 let revealing = focus.flatMap { $0.row == rowIndex && $0.column == index ? $0.revealing : nil } ?? []
@@ -67,9 +104,11 @@ final class TableModel {
                                                            color: isHeader ? Theme.text : Theme.textBody, revealing: revealing)
                 row.append(rendered.shown)
                 rowMaps.append(rendered.map)
+                layouts.append(Self.cellLayout(in: source))
             }
             rows.append(row)
             ranges.append(cells)
+            cellLayouts.append(layouts)
             if grid {
                 contents.append(zip(slots, cells).map { slot, cell in Self.content(of: cell, in: slot, units) })
                 maps.append(rowMaps)
@@ -79,6 +118,7 @@ final class TableModel {
         self.rows = Self.aligned(rows, columns: alignments)
         self.alignments = alignments
         self.cellRanges = ranges
+        self.cellLayouts = cellLayouts
         self.contents = contents
         self.maps = maps
         self.focus = grid ? focus : nil
@@ -92,14 +132,12 @@ final class TableModel {
     /// table shows its Markdown, as all of them do with Settings › Text › Edit tables as Markdown.
     /// A row being written by hand, its closing pipe still to come where the header has one, shows its Markdown too.
     nonisolated static func fitsGrid(_ units: [UInt16], lines: [MarkdownLine], columns: Int) -> Bool {
-        func closes(_ range: NSRange) -> Bool {
-            var end = range.upperBound
-            while end > range.location, units[end - 1] == 32 || units[end - 1] == 9 { end -= 1 }
-            return end > range.location && units[end - 1] == 124 && (end - 2 < range.location || units[end - 2] != 92)
-        }
         guard let first = lines.first else { return false }
-        let closed = closes(first.range)
-        return lines.allSatisfy { MarkdownParser.tableSlots(units, $0.range).count == columns && closes($0.range) == closed }
+        let closed = MarkdownParser.tableHasClosingPipe(units, first.range)
+        return lines.allSatisfy {
+            MarkdownParser.tableSlots(units, $0.range).count == columns &&
+            MarkdownParser.tableHasClosingPipe(units, $0.range) == closed
+        }
     }
 
     /// Where a cell's text is, or in an empty cell where typing goes: after the space that follows the pipe, as Tab
@@ -159,6 +197,7 @@ final class TableModel {
         self.rows = Self.aligned(rows, columns: alignments)
         self.alignments = Array((alignments + Array(repeating: .leading, count: columns)).prefix(columns))
         cellRanges = ranges
+        cellLayouts = []
         contents = []
         maps = []
         focus = nil
@@ -205,23 +244,25 @@ final class TableModel {
         if let cached = cachedLayouts.first(where: { abs($0.width - maxWidth) < 0.5 }) { return cached.layout }
         let columns = alignments.count
         var natural = Array(repeating: CGFloat(40), count: columns)
-        for row in rows {
+        var minimums = Array(repeating: CGFloat(72), count: columns)
+        for (rowIndex, row) in rows.enumerated() {
             for (index, cell) in row.enumerated() where index < columns {
+                let insets = cellLayout(row: rowIndex, column: index)
+                let horizontal = insets.left + insets.right
                 let width = ceil(cell.boundingRect(with: CGSize(width: 10_000, height: 1_000), options: [.usesLineFragmentOrigin], context: nil).width)
-                natural[index] = max(natural[index], width + Self.padding.width * 2)
+                natural[index] = max(natural[index], width + horizontal, horizontal + 10)
+                minimums[index] = max(minimums[index], horizontal + 10)
             }
         }
         var widths = natural
         let total = natural.reduce(0, +)
         if weights.count == columns, columns > 0 {
-            // As wide as the page, the columns sharing it as `cols` says, none narrower than a word or two.
+            // Keep a usable cell even when the table must extend past a narrow page.
+            let minimum: CGFloat = 56
+            let available = max(maxWidth, minimum * CGFloat(columns))
             let sum = weights.reduce(0, +)
-            widths = weights.map { max(56, floor(maxWidth * $0 / max(1, sum))) }
-            let over = widths.reduce(0, +) - maxWidth
-            if over > 0, let widest = widths.indices.max(by: { widths[$0] < widths[$1] }) { widths[widest] -= over }
-        } else if total > maxWidth {
-            let minimum: CGFloat = 72
-            var excess = total - maxWidth
+            widths = weights.map { max(minimum, floor(available * $0 / max(1, sum))) }
+            var excess = widths.reduce(0, +) - available
             while excess > 0.5 {
                 let shrinkable = widths.indices.filter { widths[$0] > minimum }
                 guard !shrinkable.isEmpty else { break }
@@ -232,16 +273,29 @@ final class TableModel {
                     excess -= cut
                 }
             }
+        } else if total > maxWidth {
+            var excess = total - maxWidth
+            while excess > 0.5 {
+                let shrinkable = widths.indices.filter { widths[$0] > minimums[$0] }
+                guard !shrinkable.isEmpty else { break }
+                let share = excess / CGFloat(shrinkable.count)
+                for index in shrinkable {
+                    let cut = min(share, widths[index] - minimums[index])
+                    widths[index] -= cut
+                    excess -= cut
+                }
+            }
         }
         var heights: [CGFloat] = []
-        for row in rows {
+        for (rowIndex, row) in rows.enumerated() {
             var height: CGFloat = 0
             for (index, cell) in row.enumerated() where index < columns {
-                let textWidth = widths[index] - Self.padding.width * 2
+                let insets = cellLayout(row: rowIndex, column: index)
+                let textWidth = widths[index] - insets.left - insets.right
                 let rect = cell.boundingRect(with: CGSize(width: max(10, textWidth), height: 10_000), options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
-                height = max(height, ceil(rect.height))
+                height = max(height, max(ceil(rect.height), 18) + insets.top + insets.bottom)
             }
-            heights.append(max(height, 18) + Self.padding.height * 2)
+            heights.append(height)
         }
         let layout = Layout(columnWidths: widths, rowHeights: heights, size: CGSize(width: ceil(widths.reduce(0, +)), height: ceil(heights.reduce(0, +))))
         cachedLayouts.append((maxWidth, layout))
@@ -309,18 +363,12 @@ final class TableModel {
             x += width
         }
 
-        y = frame.minY
         for (rowIndex, row) in rows.enumerated() {
-            x = frame.minX
-            let height = layout.rowHeights[rowIndex]
             for (index, cell) in row.enumerated() where index < layout.columnWidths.count {
-                let width = layout.columnWidths[index]
-                let textWidth = width - Self.padding.width * 2
-                cell.draw(with: CGRect(x: x + Self.padding.width, y: y + Self.padding.height, width: textWidth, height: height - Self.padding.height * 2),
-                          options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
-                x += width
+                if let textFrame = textFrame(row: rowIndex, column: index, in: rect) {
+                    cell.draw(with: textFrame, options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
+                }
             }
-            y += height
         }
         NSGraphicsContext.restoreGraphicsState()
 
@@ -395,13 +443,31 @@ final class TableModel {
     /// Where a cell's text is drawn: inside its padding. The cell's paragraph style lines it up in there (`aligned`).
     func textFrame(row: Int, column: Int, in rect: CGRect) -> CGRect? {
         guard let cell = cellFrame(row: row, column: column, in: rect) else { return nil }
-        let width = max(10, cell.width - Self.padding.width * 2)
-        return CGRect(x: cell.minX + Self.padding.width, y: cell.minY + Self.padding.height, width: width, height: cell.height - Self.padding.height * 2)
+        let insets = cellLayout(row: row, column: column)
+        let width = max(10, cell.width - insets.left - insets.right)
+        let availableHeight = max(0, cell.height - insets.top - insets.bottom)
+        var offset: CGFloat = 0
+        if insets.verticalAlignment != "top", let text = rows[safe: row]?[safe: column] {
+            let measured = text.boundingRect(with: CGSize(width: width, height: 10_000),
+                                             options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil)
+            let extra = max(0, availableHeight - max(ceil(measured.height), 18))
+            offset = insets.verticalAlignment == "middle" ? extra / 2 : extra
+        }
+        return CGRect(x: cell.minX + insets.left, y: cell.minY + insets.top + offset,
+                      width: width, height: availableHeight - offset)
     }
 
     /// The caret at a place in what a cell shows: as tall as its text, from above the letters to below them.
     func caretRect(row: Int, column: Int, at offset: Int, in rect: CGRect) -> CGRect? {
         guard let frame = textFrame(row: row, column: column, in: rect), let text = rows[safe: row]?[safe: column] else { return nil }
+        #if !os(macOS)
+        // Use UIKit's caret for this logical position, including its bidi affinity
+        // and pixel rounding. The empty-cell fallback remains below.
+        let place = min(max(0, offset), text.length)
+        if text.length > 0, let caret = CellSelection.carets(text, width: frame.width, offsets: [place])[place] {
+            return caret.offsetBy(dx: frame.minX, dy: frame.minY)
+        }
+        #endif
         let fallback = row == 0 && hasHeader ? Self.headerFont : Self.font
         return CellText.measure(text, width: frame.width) { layout, container in
             let length = text.length
@@ -422,8 +488,7 @@ final class TableModel {
             let location = layout.location(forGlyphAt: glyph)
             // TextKit's own caret places, which know the direction of every run: before the first letter of a
             // Hebrew word is at its right end.
-            let points = layout.insertionPoints(forCharacterAt: character)
-            let point = points.first { $0.index == place } ?? points.last { $0.index < place }
+            let point = layout.insertionPoint(forCharacterAt: character, at: place, in: container)
             let x = line.minX + (point?.x ?? location.x)
             let font = (text.attribute(.font, at: character, effectiveRange: nil) as? NSFont) ?? fallback
             return Self.caret(x: frame.minX + x, baseline: frame.minY + line.minY + location.y, font: font)
@@ -441,11 +506,22 @@ final class TableModel {
             let local = CGPoint(x: point.x - frame.minX, y: min(max(point.y - frame.minY, 0), max(0, layout.usedRect(for: container).height - 1)))
             // The caret place on the clicked line nearest the click, in Hebrew as in English, never inside a letter
             // with vowel points or an emoji.
+            #if os(iOS)
+            // Native hit testing resolves the run at a bidi edge. A list of only
+            // primary insertion points can put both logical ends on the wrong side.
+            var fraction: CGFloat = 0
+            let character = layout.characterIndex(for: local, in: container,
+                fractionOfDistanceBetweenInsertionPoints: &fraction)
+            guard character >= 0, character < text.length else { return text.length }
+            let composed = (text.string as NSString).rangeOfComposedCharacterSequence(at: character)
+            return fraction > 0.5 ? composed.upperBound : composed.location
+            #else
             let glyph = layout.glyphIndex(for: local, in: container)
             let line = layout.lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil)
             let points = layout.insertionPoints(forCharacterAt: layout.characterIndexForGlyph(at: glyph))
             let nearest = points.min { abs(line.minX + $0.x - local.x) < abs(line.minX + $1.x - local.x) }
             return min(text.length, nearest?.index ?? 0)
+            #endif
         }
     }
 
@@ -453,17 +529,7 @@ final class TableModel {
     /// are not visual positions in bidi text; sorting the laid-out insertion points avoids reversing code or words.
     func horizontalOffset(row: Int, column: Int, from offset: Int, right: Bool, in rect: CGRect) -> Int? {
         guard let frame = textFrame(row: row, column: column, in: rect), let text = rows[safe: row]?[safe: column], text.length > 0 else { return nil }
-        return CellText.measure(text, width: frame.width) { layout, _ in
-            func point(_ place: Int) -> CGPoint {
-                let glyph = layout.glyphIndexForCharacter(at: min(place, text.length - 1))
-                let character = min(place, text.length - 1)
-                let line = layout.lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil)
-                let location = layout.location(forGlyphAt: glyph)
-                let points = layout.insertionPoints(forCharacterAt: character)
-                let insertion = points.first { $0.index == place } ?? points.last { $0.index < place }
-                return CGPoint(x: line.minX + (insertion?.x ?? location.x), y: line.midY)
-            }
-            let current = point(min(max(0, offset), text.length))
+        return CellText.measure(text, width: frame.width) { layout, container in
             let string = text.string as NSString
             var places = [0]
             var index = 0
@@ -471,6 +537,24 @@ final class TableModel {
                 index = string.rangeOfComposedCharacterSequence(at: index).upperBound
                 places.append(index)
             }
+            let currentPlace = min(max(0, offset), text.length)
+            #if !os(macOS)
+            // Prepare the same private UIKit cache once for the whole cell. Keep
+            // TextKit's original line grouping while using the drawn caret's x.
+            let carets = CellSelection.carets(text, width: frame.width, offsets: places + [currentPlace])
+            #endif
+            func point(_ place: Int) -> CGPoint {
+                let glyph = layout.glyphIndexForCharacter(at: min(place, text.length - 1))
+                let character = min(place, text.length - 1)
+                let line = layout.lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil)
+                #if !os(macOS)
+                if let caret = carets[place] { return CGPoint(x: caret.minX, y: line.midY) }
+                #endif
+                let location = layout.location(forGlyphAt: glyph)
+                let insertion = layout.insertionPoint(forCharacterAt: character, at: place, in: container)
+                return CGPoint(x: line.minX + (insertion?.x ?? location.x), y: line.midY)
+            }
+            let current = point(currentPlace)
             let candidates = places.filter { $0 != offset }.map { ($0, point($0)) }
             let sameLine = candidates.filter { abs($0.1.y - current.y) < 1 && (right ? $0.1.x > current.x + 0.5 : $0.1.x < current.x - 0.5) }
             if let nearest = sameLine.min(by: { abs($0.1.x - current.x) < abs($1.1.x - current.x) }) { return nearest.0 }
@@ -526,6 +610,126 @@ final class TableModel {
         if touched.count == 1, let only = touched.first { return selectionRects(row: only.row, column: only.column, range: range, in: rect) }
         return touched.compactMap { cellFrame(row: $0.row, column: $0.column, in: rect)?.insetBy(dx: 1, dy: 1) }
     }
+
+    #if !os(macOS)
+    /// UIKit needs the logical endpoints and the direction of each native glyph run as well as its box.
+    /// The AppKit drawing path continues to use selectionBoxes and its original whole-cell highlights.
+    struct SelectionFragment {
+        let rect: CGRect
+        let writingDirection: NSWritingDirection
+        let containsStart: Bool
+        let containsEnd: Bool
+    }
+
+    private func selectionFragments(row: Int, column: Int, range: NSRange, in rect: CGRect) -> [SelectionFragment] {
+        guard let content = contents[safe: row]?[safe: column], let map = maps[safe: row]?[safe: column],
+              let frame = textFrame(row: row, column: column, in: rect), let text = rows[safe: row]?[safe: column] else { return [] }
+        let start = max(range.location, content.location) - content.location
+        let end = min(range.upperBound, content.upperBound) - content.location
+        guard end > start, start >= 0, end < map.count else { return [] }
+        let shown = NSRange(location: map[start], length: map[end] - map[start])
+        guard shown.length > 0 else { return [] }
+        let fragments: [SelectionFragment] = CellText.measure(text, width: frame.width) { layout, container in
+            let glyphs = layout.glyphRange(forCharacterRange: shown, actualCharacterRange: nil)
+            guard glyphs.length > 0 else { return [] }
+            var levels = [UInt8](repeating: 0, count: glyphs.length)
+            guard layout.getGlyphs(in: glyphs, glyphs: nil, properties: nil,
+                                   characterIndexes: nil, bidiLevels: &levels) == glyphs.length else { return [] }
+            var fragments: [SelectionFragment] = []
+            var cursor = glyphs.location
+            while cursor < glyphs.upperBound {
+                var line = NSRange()
+                _ = layout.lineFragmentRect(forGlyphAt: cursor, effectiveRange: &line)
+                let level = levels[cursor - glyphs.location]
+                var end = cursor + 1
+                while end < min(glyphs.upperBound, line.upperBound), levels[end - glyphs.location] == level { end += 1 }
+                let run = NSRange(location: cursor, length: end - cursor)
+                var boxes: [CGRect] = []
+                layout.enumerateEnclosingRects(forGlyphRange: run, withinSelectedGlyphRange: glyphs, in: container) { box, _ in
+                    boxes.append(box)
+                }
+                // TextKit may enumerate boxes in display order. The logical endpoint glyph, rather than
+                // the order of that enumeration, identifies the box that owns a selection handle.
+                func endpointBox(_ glyph: Int) -> Int? {
+                    guard NSLocationInRange(glyph, run) else { return nil }
+                    let glyphBox = layout.boundingRect(forGlyphRange: NSRange(location: glyph, length: 1), in: container)
+                    let point = CGPoint(x: glyphBox.midX, y: glyphBox.midY)
+                    func distance(_ box: CGRect) -> CGFloat {
+                        let dx = max(max(box.minX - point.x, 0), point.x - box.maxX)
+                        let dy = max(max(box.minY - point.y, 0), point.y - box.maxY)
+                        return dx * dx + dy * dy
+                    }
+                    return boxes.indices.min { distance(boxes[$0]) < distance(boxes[$1]) }
+                }
+                let first = endpointBox(glyphs.location)
+                let last = endpointBox(glyphs.upperBound - 1)
+                for (index, box) in boxes.enumerated() {
+                    fragments.append(SelectionFragment(rect: box.offsetBy(dx: frame.minX, dy: frame.minY),
+                        writingDirection: level.isMultiple(of: 2) ? .leftToRight : .rightToLeft,
+                        containsStart: index == first, containsEnd: index == last))
+                }
+                cursor = end
+            }
+            return fragments
+        }
+        // UIKit's handle envelopes are distinct from the glyph-run highlight boxes above.
+        // Query its original TextKit 1 input once for this rendered cell/range, then translate
+        // value snapshots. Keep the existing TextKit fallback if no native endpoints exist.
+        let endpoints = CellSelection.endpoints(text, width: frame.width, range: shown)
+        guard endpoints.count == 2 else { return fragments }
+        return fragments.map {
+            SelectionFragment(rect: $0.rect, writingDirection: $0.writingDirection,
+                              containsStart: false, containsEnd: false)
+        } + endpoints.map {
+            SelectionFragment(rect: $0.rect.offsetBy(dx: frame.minX, dy: frame.minY),
+                              writingDirection: $0.writingDirection,
+                              containsStart: $0.containsStart, containsEnd: $0.containsEnd)
+        }
+    }
+
+    /// Keep the original whole-cell highlight when several cells are selected. Its handles still belong
+    /// at the selected text's native endpoints, not at the physical corners of the first and last cells.
+    func selectionFragments(for range: NSRange, in rect: CGRect) -> [SelectionFragment] {
+        guard range.length > 0 else { return [] }
+        var touched: [(row: Int, column: Int)] = []
+        for (row, cells) in contents.enumerated() {
+            for (column, content) in cells.enumerated() {
+                if NSIntersectionRange(range, content).length > 0 || (content.length == 0 && content.location > range.location && content.location < range.upperBound) {
+                    touched.append((row, column))
+                }
+            }
+        }
+        if touched.count == 1, let only = touched.first {
+            return selectionFragments(row: only.row, column: only.column, range: range, in: rect)
+        }
+        var fragments = touched.compactMap { cell -> SelectionFragment? in
+            guard let box = cellFrame(row: cell.row, column: cell.column, in: rect)?.insetBy(dx: 1, dy: 1) else { return nil }
+            return SelectionFragment(rect: box, writingDirection: .natural, containsStart: false, containsEnd: false)
+        }
+        for start in [true, false] {
+            guard let cell = start ? touched.first : touched.last else { continue }
+            let native = selectionFragments(row: cell.row, column: cell.column, range: range, in: rect)
+            if let endpoint = native.first(where: { start ? $0.containsStart : $0.containsEnd }) {
+                let rightEdge = start == (endpoint.writingDirection == .rightToLeft)
+                let box = CGRect(x: rightEdge ? endpoint.rect.maxX : endpoint.rect.minX,
+                                 y: endpoint.rect.minY, width: 0, height: endpoint.rect.height)
+                fragments.append(SelectionFragment(rect: box, writingDirection: endpoint.writingDirection,
+                    containsStart: start, containsEnd: !start))
+            } else if let content = contents[safe: cell.row]?[safe: cell.column],
+                      let map = maps[safe: cell.row]?[safe: cell.column] {
+                // An empty cell or hidden-only range has no selected glyph. Its existing native caret
+                // remains the endpoint; no visible text direction is invented for an empty selection.
+                let source = min(max((start ? range.location : range.upperBound) - content.location, 0), content.length)
+                if let shown = map[safe: source],
+                   let caret = caretRect(row: cell.row, column: cell.column, at: shown, in: rect) {
+                    fragments.append(SelectionFragment(rect: CGRect(x: caret.minX, y: caret.minY, width: 0, height: caret.height),
+                        writingDirection: .natural, containsStart: start, containsEnd: !start))
+                }
+            }
+        }
+        return fragments
+    }
+    #endif
 
     // MARK: - Handles and the + along the edges
 
@@ -613,7 +817,7 @@ final class TableModel {
         return CGRect(x: rect.minX, y: rect.minY + heights[..<row].reduce(0, +), width: rect.width, height: heights[row])
     }
 
-    /// The cell at a point in a table drawn at `rect`: its row (0 is the header) and column.
+    /// The cell in the point's row, with horizontal margins clamped to the nearest column.
     func cell(at point: CGPoint, in rect: CGRect) -> (row: Int, column: Int)? {
         let layout = layout(maxWidth: rect.width)
         var y = rect.minY
@@ -621,7 +825,7 @@ final class TableModel {
             if point.y >= y, point.y < y + height {
                 var x = rect.minX
                 for (columnIndex, width) in layout.columnWidths.enumerated() {
-                    if point.x >= x, point.x < x + width { return (rowIndex, columnIndex) }
+                    if point.x < x + width { return (rowIndex, columnIndex) }
                     x += width
                 }
                 return (rowIndex, max(0, layout.columnWidths.count - 1))
@@ -687,16 +891,119 @@ enum CellText {
     }
 }
 
+
+#if !os(macOS)
+/// UIKit owns the geometry and affinity of carets and selection handles. This private TextKit 1 view
+/// measures only the current rendered cell; it never joins an editor's window or text storage.
+/// Keeping its stack separate leaves CellText's drawing and hit-test cache untouched.
+@MainActor
+private enum CellSelection {
+    private static let view: UITextView = {
+        let storage = NSTextStorage()
+        let layout = NSLayoutManager()
+        let container = NSTextContainer(size: CGSize(width: 100, height: 10_000))
+        container.lineFragmentPadding = 0
+        layout.usesFontLeading = true
+        layout.addTextContainer(container)
+        storage.addLayoutManager(layout)
+        let view = UITextView(frame: CGRect(x: 0, y: 0, width: 100, height: 10_000),
+                              textContainer: container)
+        view.textContainerInset = .zero
+        view.contentInset = .zero
+        view.isScrollEnabled = false
+        return view
+    }()
+
+    private static func preparedView(_ text: NSAttributedString, width: CGFloat) -> UITextView {
+        let view = self.view
+        if view.bounds.width != width {
+            view.frame = CGRect(x: 0, y: 0, width: width, height: 10_000)
+        }
+        let storage = view.textStorage
+        if storage.length != text.length || !storage.isEqual(to: text) {
+            storage.setAttributedString(text)
+        }
+        view.layoutIfNeeded()
+        let size = CGSize(width: width, height: 10_000)
+        if view.textContainer.size != size { view.textContainer.size = size }
+        view.layoutManager.ensureLayout(for: view.textContainer)
+        return view
+    }
+
+    /// Snapshot values only; UIKit positions never outlive this cell measurement.
+    static func carets(_ text: NSAttributedString, width: CGFloat, offsets: [Int]) -> [Int: CGRect] {
+        guard width > 0, text.length > 0 else { return [:] }
+        let view = preparedView(text, width: width)
+        var result: [Int: CGRect] = [:]
+        for offset in offsets where offset >= 0 && offset <= text.length {
+            guard let position = view.position(from: view.beginningOfDocument, offset: offset) else { continue }
+            let caret = view.caretRect(for: position)
+            guard !caret.isNull, !caret.isInfinite, caret.height > 0 else { continue }
+            result[offset] = caret
+        }
+        return result
+    }
+
+    static func endpoints(_ text: NSAttributedString, width: CGFloat,
+                          range: NSRange) -> [TableModel.SelectionFragment] {
+        guard width > 0, range.location >= 0, range.length > 0,
+              range.upperBound <= text.length else { return [] }
+        let view = preparedView(text, width: width)
+        guard let first = view.position(from: view.beginningOfDocument, offset: range.location),
+              let last = view.position(from: view.beginningOfDocument, offset: range.upperBound),
+              let selected = view.textRange(from: first, to: last) else { return [] }
+        let native = view.selectionRects(for: selected)
+        return [true, false].compactMap { start in
+            guard let endpoint = native.first(where: { start ? $0.containsStart : $0.containsEnd }) else { return nil }
+            let right = start == (endpoint.writingDirection == .rightToLeft)
+            let box = CGRect(x: right ? endpoint.rect.maxX : endpoint.rect.minX,
+                             y: endpoint.rect.minY, width: 0, height: endpoint.rect.height)
+            return TableModel.SelectionFragment(rect: box, writingDirection: endpoint.writingDirection,
+                                                containsStart: start, containsEnd: !start)
+        }
+    }
+}
+#endif
+
 extension NSLayoutManager {
     /// Where the caret can go on the line fragment with this character, as TextKit places it: in the order of the
     /// text, each with its distance from the fragment's left edge, between whole characters only.
-    func insertionPoints(forCharacterAt index: Int) -> [(index: Int, x: CGFloat)] {
-        let count = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: false, inDisplayOrder: false, positions: nil, characterIndexes: nil)
+    func insertionPoints(forCharacterAt index: Int, alternate: Bool = false) -> [(index: Int, x: CGFloat)] {
+        let count = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: alternate, inDisplayOrder: false, positions: nil, characterIndexes: nil)
         guard count > 0 else { return [] }
         var positions = [CGFloat](repeating: 0, count: count)
         var indexes = [Int](repeating: 0, count: count)
-        _ = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: false, inDisplayOrder: false, positions: &positions, characterIndexes: &indexes)
+        _ = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: alternate, inDisplayOrder: false, positions: &positions, characterIndexes: &indexes)
         return zip(indexes, positions).map { (index: $0, x: $1) }
+    }
+
+    /// Choose TextKit's insertion point beside the actual glyph run. At a bidi
+    /// boundary UIKit's primary point may follow the paragraph's other direction.
+    func insertionPoint(forCharacterAt character: Int, at place: Int,
+                        in container: NSTextContainer) -> (index: Int, x: CGFloat)? {
+        let points = insertionPoints(forCharacterAt: character)
+        let primary = points.first { $0.index == place } ?? points.last { $0.index < place }
+        #if os(iOS)
+        guard let primary, primary.index == place, let text = textStorage,
+              character >= 0, character < text.length,
+              let alternate = insertionPoints(forCharacterAt: character, alternate: true)
+                .first(where: { $0.index == place }),
+              abs(alternate.x - primary.x) > 0.01 else { return primary }
+        let composed = (text.string as NSString).rangeOfComposedCharacterSequence(at: character)
+        let glyphs = glyphRange(forCharacterRange: composed, actualCharacterRange: nil)
+        guard glyphs.length > 0 else { return primary }
+        var level: UInt8 = 0
+        guard getGlyphs(in: NSRange(location: glyphs.location, length: 1), glyphs: nil,
+                        properties: nil, characterIndexes: nil, bidiLevels: &level) == 1 else { return primary }
+        let box = boundingRect(forGlyphRange: glyphs, in: container)
+        guard !box.isNull, box.width > 0 else { return primary }
+        let rtl = level % 2 == 1
+        let edge = place > character ? (rtl ? box.minX : box.maxX) : (rtl ? box.maxX : box.minX)
+        let line = lineFragmentRect(forGlyphAt: glyphs.location, effectiveRange: nil)
+        return abs(line.minX + alternate.x - edge) < abs(line.minX + primary.x - edge) ? alternate : primary
+        #else
+        return primary
+        #endif
     }
 
     /// Where the baseline of an empty line of this font is, from its top.

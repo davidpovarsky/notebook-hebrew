@@ -1,0 +1,139 @@
+{
+  "endedAt": "2026-12-13T18:04:06.526722+00:00",
+  "command": [
+    "systemd-run",
+    "--quiet",
+    "--wait",
+    "--collect",
+    "--unit=notebook-sdk8b-graph-daniel-3ebed39c-01.service",
+    "--property=User=999",
+    "--property=Group=999",
+    "--property=MemoryMax=1342177280",
+    "--property=MemorySwapMax=0",
+    "--property=TasksMax=96",
+    "--property=RuntimeMaxSec=300",
+    "--property=KillMode=control-group",
+    "--property=TimeoutStopSec=10",
+    "--property=WorkingDirectory=/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c",
+    "--property=StandardOutput=append:/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/unit-console.log",
+    "--property=StandardError=append:/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/unit-console.log",
+    "/usr/bin/python3",
+    "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/worker.py"
+  ],
+  "systemdClientExit": 1,
+  "stopReason": null,
+  "durationSeconds": 8.50690137699712,
+  "maxOwnedAllocatedGrowth": 23511040,
+  "maxUnitMemoryCurrent": 142061568,
+  "knownIdentities": [
+    {
+      "pid": 1106024,
+      "birth": "7438364",
+      "pgrp": 1106022,
+      "session": 1106022,
+      "state": "R"
+    },
+    {
+      "pid": 1106025,
+      "birth": "7438367",
+      "pgrp": 1106025,
+      "session": 1106025,
+      "state": "S"
+    },
+    {
+      "pid": 1106030,
+      "birth": "7438387",
+      "pgrp": 1106025,
+      "session": 1106025,
+      "state": "S"
+    },
+    {
+      "pid": 1106031,
+      "birth": "7438388",
+      "pgrp": 1106025,
+      "session": 1106025,
+      "state": "S"
+    },
+    {
+      "pid": 1106035,
+      "birth": "7438447",
+      "pgrp": 1106025,
+      "session": 1106025,
+      "state": "R"
+    },
+    {
+      "pid": 1106043,
+      "birth": "7438492",
+      "pgrp": 1106025,
+      "session": 1106025,
+      "state": "R"
+    },
+    {
+      "pid": 1106073,
+      "birth": "7438693",
+      "pgrp": 1106025,
+      "session": 1106025,
+      "state": "S"
+    },
+    {
+      "pid": 1106074,
+      "birth": "7438696",
+      "pgrp": 1106025,
+      "session": 1106025,
+      "state": "S"
+    },
+    {
+      "pid": 1106075,
+      "birth": "7438697",
+      "pgrp": 1106025,
+      "session": 1106025,
+      "state": "S"
+    },
+    {
+      "pid": 1106195,
+      "birth": "7438953",
+      "pgrp": 1106025,
+      "session": 1106025,
+      "state": "R"
+    },
+    {
+      "pid": 1106234,
+      "birth": "7439061",
+      "pgrp": 1106025,
+      "session": 1106025,
+      "state": "R"
+    }
+  ],
+  "snapshots": [
+    {
+      "utc": "2026-12-13T18:04:06.175195+00:00",
+      "knownIdentitiesRemaining": [],
+      "cgroupExists": false,
+      "cgroupPIDs": []
+    },
+    {
+      "utc": "2026-12-13T18:04:06.476016+00:00",
+      "knownIdentitiesRemaining": [],
+      "cgroupExists": false,
+      "cgroupPIDs": []
+    }
+  ],
+  "unitShow": {
+    "code": 0,
+    "stdout": "Result=success\nExecMainCode=0\nExecMainStatus=0\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+    "stderr": ""
+  },
+  "physicallyClosed": true,
+  "futureOwnRAM": 0,
+  "futureOwnNEW": 0,
+  "originalResult": {
+    "status": "FAILED",
+    "endedAt": "2026-12-13T18:04:05.623697+00:00",
+    "error": "original-generate exited 1",
+    "traceback": "Traceback (most recent call last):\n  File \"/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/worker.py\", line 72, in <module>\n    run(\"original-generate\",[sys.executable,generator],timeout=100)\n  File \"/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/worker.py\", line 21, in run\n    if p.returncode not in ok: raise RuntimeError(label+\" exited \"+str(p.returncode))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: original-generate exited 1\n",
+    "native": "NOT_RUN",
+    "SDKInstall": "NOT_RUN",
+    "assetPublication": "NOT_RUN"
+  },
+  "retainedDataNotFreed": true
+}

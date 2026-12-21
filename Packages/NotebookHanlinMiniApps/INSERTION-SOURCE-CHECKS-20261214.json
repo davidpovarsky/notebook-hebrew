@@ -1,0 +1,58 @@
+{
+  "at": "2026-12-14T00:02:45.689680+00:00",
+  "base": "d2425e53ea8b2687d55fd81036e2919456c744dd",
+  "sourceOnly": true,
+  "appleTypecheck": "NOT_RUN",
+  "nativeTests": "NOT_RUN",
+  "scope": "Only insertEmbeddedContent changed; observation, refresh, stage, writer, validation and public API preserved",
+  "product": {
+    "path": "Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+    "sha256": "a858c2228f05a3f896e5c49c7f7da8bbf1b0fc401ae127ff671a8506ae373535"
+  },
+  "fixture": {
+    "path": "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookInlineNativeInsertionTests.swift",
+    "sha256": "4229bd3632d87e83fa78577e7dae68873e5214dcbde4d1d5decf3f6ea27a33e4",
+    "methods": [
+      "testRefusedInitialInsertionRetainsExactOwnerRetryAndOnlyFlushPersists",
+      "testAppliedInitialInsertionKeepsItsReceiptAcrossSynchronousOwnerRetirement",
+      "testInitialInsertionDoesNotOverwriteAReentrantNewerNativeReceipt"
+    ]
+  },
+  "originalTestSources": {
+    "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookInlineNativeStagingTests.swift": "01bd40bf4f5fdb3f7d9f633b529b46fd3f9c3c71a24f1d6817be22717da5d015",
+    "Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookMiniAppComposerLifecycleTests.swift": "0c022ba79f3ff4d1cead10db96d8bc192b26c19a6e43683c5e75da385725a0ff"
+  },
+  "syntax": [
+    {
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-frontend",
+        "-parse",
+        "-target",
+        "arm64-apple-macosx14.0",
+        "/mnt/development/projects/notebook-miniapps-native-insertion-yoav-3ebed39c/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+        "/mnt/development/projects/notebook-miniapps-native-insertion-yoav-3ebed39c/Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookInlineNativeInsertionTests.swift"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-frontend",
+        "-parse",
+        "-target",
+        "arm64-apple-ios17.0-simulator",
+        "/mnt/development/projects/notebook-miniapps-native-insertion-yoav-3ebed39c/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+        "/mnt/development/projects/notebook-miniapps-native-insertion-yoav-3ebed39c/Packages/NotebookHanlinMiniApps/Tests/NotebookInlineMiniAppsTests/NotebookInlineNativeInsertionTests.swift"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "compilerVersion": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n",
+  "diffCheck": 0,
+  "firstPreparationReadNote": "Worktree creation succeeded. A subsequent read searched struct instead of existing final class and raised ValueError; no product edit or native command occurred in that preparation call."
+}

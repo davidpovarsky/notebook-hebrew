@@ -4,10 +4,23 @@ import SwiftUI
 
 /// The app's window, its settings and its menus. The app target only has to show this scene.
 public struct NotebookScene: Scene {
+    private let workspaceExtensions: [NotebookWorkspaceExtension]
+    private let settingsContributions: [NotebookSettingsContribution]
     @State private var workspace = Workspace.shared
     @State private var settings = NotebookSettings.shared
 
-    public init() {
+    public init(workspaceExtension: NotebookWorkspaceExtension? = nil,
+                settingsContributions: [NotebookSettingsContribution] = []) {
+        self.init(workspaceExtensions: workspaceExtension.map { [$0] } ?? [],
+                  settingsContributions: settingsContributions)
+    }
+
+    /// Existing native actions and surfaces, in a stable caller-defined order.
+    /// Each chosen action captures its own selection only when it is invoked.
+    public init(workspaceExtensions: [NotebookWorkspaceExtension],
+                settingsContributions: [NotebookSettingsContribution] = []) {
+        self.workspaceExtensions = workspaceExtensions
+        self.settingsContributions = settingsContributions
         AppIconTip.configure()
         ReminderNotifications.activate()
     }
@@ -15,6 +28,7 @@ public struct NotebookScene: Scene {
     public var body: some Scene {
         Window(String(localized: "Notebook", bundle: .module), id: "main") {
             RootView()
+                .modifier(NotebookWorkspaceExtensionModifier(hosts: workspaceExtensions, workspace: workspace))
                 .onAppear {
                     workspace.start()
                     AppIconStore.shared.start()
@@ -246,6 +260,7 @@ public struct NotebookScene: Scene {
 
         Settings {
             SettingsView(workspace: workspace)
+                .environment(\.notebookSettingsContributions, settingsContributions)
         }
     }
 
@@ -402,6 +417,7 @@ struct GeneralSettings: View {
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
             }
+            NotebookSettingsContributionRows()
         }
         .formStyle(.grouped)
     }

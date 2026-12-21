@@ -454,6 +454,16 @@ public enum MarkdownParser {
         }
     }
 
+    /// A terminal pipe closes the row when its preceding backslashes form complete escape pairs.
+    static func tableHasClosingPipe(_ u: [UInt16], _ range: NSRange) -> Bool {
+        var end = range.upperBound
+        while end > range.location, u[end - 1] == 32 || u[end - 1] == 9 { end -= 1 }
+        guard end > range.location, u[end - 1] == 124 else { return false }
+        var slashStart = end - 1
+        while slashStart > range.location, u[slashStart - 1] == 92 { slashStart -= 1 }
+        return (end - 1 - slashStart) % 2 == 0
+    }
+
     /// The room of each cell of a table row: from one pipe to the next, the spaces around the text included, without
     /// the outer pipes.
     static func tableSlots(_ u: [UInt16], _ range: NSRange) -> [NSRange] {
@@ -463,7 +473,7 @@ public enum MarkdownParser {
         while start < end, u[start] == 32 || u[start] == 9 { start += 1 }
         while end > start, u[end - 1] == 32 || u[end - 1] == 9 { end -= 1 }
         if start < end, u[start] == 124 { start += 1 }
-        if end > start, u[end - 1] == 124, end - 2 < start || u[end - 2] != 92 { end -= 1 }
+        if end > start, tableHasClosingPipe(u, range) { end -= 1 }
         var cellStart = start
         var i = start
         var inCode = false

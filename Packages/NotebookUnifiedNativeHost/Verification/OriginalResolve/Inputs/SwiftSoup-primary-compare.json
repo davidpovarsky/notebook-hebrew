@@ -1,0 +1,2422 @@
+{
+  "ahead_by": 509,
+  "base": "bba848db50462894e7fc0891d018dfecad4ef11e",
+  "base_commit": {
+    "html_url": "https://github.com/scinfu/SwiftSoup/commit/bba848db50462894e7fc0891d018dfecad4ef11e",
+    "sha": "bba848db50462894e7fc0891d018dfecad4ef11e",
+    "url": "https://api.github.com/repos/scinfu/SwiftSoup/commits/bba848db50462894e7fc0891d018dfecad4ef11e"
+  },
+  "behind_by": 0,
+  "files": [
+    {
+      "additions": 29,
+      "changes": 29,
+      "deletions": 0,
+      "filename": ".github/workflows/macos.yml",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 7,
+      "changes": 14,
+      "deletions": 7,
+      "filename": ".github/workflows/ubuntu.yml",
+      "previous_filename": ".github/workflows/swift.yml",
+      "status": "renamed"
+    },
+    {
+      "additions": 9,
+      "changes": 9,
+      "deletions": 0,
+      "filename": ".gitignore",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 103,
+      "changes": 103,
+      "deletions": 0,
+      "filename": "AGENTS.md",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 107,
+      "changes": 107,
+      "deletions": 0,
+      "filename": "Benchmarks/entity-decoding-20260909.md",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 113,
+      "changes": 113,
+      "deletions": 0,
+      "filename": "Benchmarks/entity-escaping-20260909.md",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 112,
+      "changes": 112,
+      "deletions": 0,
+      "filename": "Benchmarks/fragment-append-confirmation-20260908.md",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 89,
+      "changes": 89,
+      "deletions": 0,
+      "filename": "Benchmarks/independent-css-20260909.md",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 83,
+      "changes": 83,
+      "deletions": 0,
+      "filename": "Benchmarks/independent-position-20260909.md",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 45,
+      "changes": 45,
+      "deletions": 0,
+      "filename": "Benchmarks/pattern-reuse-audit-20260909.md",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 44,
+      "changes": 44,
+      "deletions": 0,
+      "filename": "CHANGELOG.md",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 1,
+      "changes": 1,
+      "deletions": 0,
+      "filename": "LICENSE",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 10,
+      "changes": 14,
+      "deletions": 4,
+      "filename": "Package.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 183,
+      "changes": 185,
+      "deletions": 2,
+      "filename": "README.md",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 21,
+      "deletions": 21,
+      "filename": "Sources/ArrayExt.swift",
+      "previous_filename": null,
+      "status": "removed"
+    },
+    {
+      "additions": 370,
+      "changes": 433,
+      "deletions": 63,
+      "filename": "Sources/Attribute.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 117,
+      "changes": 117,
+      "deletions": 0,
+      "filename": "Sources/AttributeMutationTracking.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 1162,
+      "changes": 1255,
+      "deletions": 93,
+      "filename": "Sources/Attributes.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 1,
+      "deletions": 1,
+      "filename": "Sources/BinarySearch.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 15,
+      "changes": 18,
+      "deletions": 3,
+      "filename": "Sources/BooleanAttribute.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 250,
+      "changes": 250,
+      "deletions": 0,
+      "filename": "Sources/ByteSlice.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 8,
+      "changes": 9,
+      "deletions": 1,
+      "filename": "Sources/CharacterExt.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 1427,
+      "changes": 1660,
+      "deletions": 233,
+      "filename": "Sources/CharacterReader.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 15,
+      "changes": 20,
+      "deletions": 5,
+      "filename": "Sources/Cleaner.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 246,
+      "changes": 251,
+      "deletions": 5,
+      "filename": "Sources/Collector.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 9,
+      "changes": 65,
+      "deletions": 56,
+      "filename": "Sources/CombiningEvaluator.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 44,
+      "changes": 53,
+      "deletions": 9,
+      "filename": "Sources/Comment.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 10,
+      "deletions": 10,
+      "filename": "Sources/Connection.swift",
+      "previous_filename": null,
+      "status": "removed"
+    },
+    {
+      "additions": 1178,
+      "changes": 1277,
+      "deletions": 99,
+      "filename": "Sources/CssSelector.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 181,
+      "changes": 197,
+      "deletions": 16,
+      "filename": "Sources/DataNode.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 24,
+      "deletions": 24,
+      "filename": "Sources/DataUtil.swift",
+      "previous_filename": null,
+      "status": "removed"
+    },
+    {
+      "additions": 16,
+      "changes": 16,
+      "deletions": 0,
+      "filename": "Sources/DebugTrace.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 591,
+      "changes": 743,
+      "deletions": 152,
+      "filename": "Sources/Document.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 87,
+      "changes": 130,
+      "deletions": 43,
+      "filename": "Sources/DocumentType.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 2744,
+      "changes": 3451,
+      "deletions": 707,
+      "filename": "Sources/Element.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 96,
+      "changes": 96,
+      "deletions": 0,
+      "filename": "Sources/ElementQuery.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 506,
+      "changes": 797,
+      "deletions": 291,
+      "filename": "Sources/Elements.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 1210,
+      "changes": 1364,
+      "deletions": 154,
+      "filename": "Sources/Entities.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 434,
+      "changes": 549,
+      "deletions": 115,
+      "filename": "Sources/Evaluator.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 1,
+      "changes": 3,
+      "deletions": 2,
+      "filename": "Sources/Exception.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 87,
+      "changes": 111,
+      "deletions": 24,
+      "filename": "Sources/FormElement.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 955,
+      "changes": 1215,
+      "deletions": 260,
+      "filename": "Sources/HtmlTreeBuilder.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 1588,
+      "changes": 2128,
+      "deletions": 540,
+      "filename": "Sources/HtmlTreeBuilderState.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 10,
+      "deletions": 10,
+      "filename": "Sources/HttpStatusException.swift",
+      "previous_filename": null,
+      "status": "removed"
+    },
+    {
+      "additions": 161,
+      "changes": 161,
+      "deletions": 0,
+      "filename": "Sources/LRUCache.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 49,
+      "changes": 54,
+      "deletions": 5,
+      "filename": "Sources/Mutex.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 801,
+      "changes": 1106,
+      "deletions": 305,
+      "filename": "Sources/Node.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 4,
+      "changes": 9,
+      "deletions": 5,
+      "filename": "Sources/NodeTraversor.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 15,
+      "changes": 32,
+      "deletions": 17,
+      "filename": "Sources/NodeVisitor.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 101,
+      "changes": 197,
+      "deletions": 96,
+      "filename": "Sources/OrderedSet.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "changes": 5,
+      "deletions": 3,
+      "filename": "Sources/ParseError.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 2,
+      "changes": 4,
+      "deletions": 2,
+      "filename": "Sources/ParseErrorList.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 63,
+      "changes": 68,
+      "deletions": 5,
+      "filename": "Sources/ParseSettings.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 137,
+      "changes": 217,
+      "deletions": 80,
+      "filename": "Sources/Parser.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 127,
+      "changes": 157,
+      "deletions": 30,
+      "filename": "Sources/ParsingStrings.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 20,
+      "changes": 32,
+      "deletions": 12,
+      "filename": "Sources/Pattern.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 16,
+      "changes": 16,
+      "deletions": 0,
+      "filename": "Sources/Profiler.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 163,
+      "changes": 240,
+      "deletions": 77,
+      "filename": "Sources/QueryParser.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 96,
+      "changes": 96,
+      "deletions": 0,
+      "filename": "Sources/QueryParserCache.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 23,
+      "changes": 23,
+      "deletions": 0,
+      "filename": "Sources/SelectorQueryKey.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 10,
+      "deletions": 10,
+      "filename": "Sources/SerializationException.swift",
+      "previous_filename": null,
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "changes": 39,
+      "deletions": 39,
+      "filename": "Sources/SimpleDictionary.swift",
+      "previous_filename": null,
+      "status": "removed"
+    },
+    {
+      "additions": 41,
+      "changes": 41,
+      "deletions": 0,
+      "filename": "Sources/SourceRange.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 1,
+      "deletions": 1,
+      "filename": "Sources/StreamReader.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 202,
+      "changes": 267,
+      "deletions": 65,
+      "filename": "Sources/String.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 486,
+      "changes": 552,
+      "deletions": 66,
+      "filename": "Sources/StringBuilder.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 1047,
+      "changes": 1133,
+      "deletions": 86,
+      "filename": "Sources/StringUtil.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 52,
+      "changes": 72,
+      "deletions": 20,
+      "filename": "Sources/StructuralEvaluator.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 1,
+      "deletions": 1,
+      "filename": "Sources/SwiftSoup.h",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 310,
+      "changes": 392,
+      "deletions": 82,
+      "filename": "Sources/SwiftSoup.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Sources/Tag.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Sources/TextNode.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Sources/Token.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Sources/TokenQueue.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Sources/Tokeniser.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Sources/TokeniserState.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Sources/TreeBuilder.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Sources/UTF8Arrays.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Sources/UnfairLock.swift",
+      "previous_filename": null,
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Sources/UnicodeScalar.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Sources/Validate.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Sources/Whitelist.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Sources/XmlDeclaration.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Sources/XmlTreeBuilder.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "SwiftSoup.podspec",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "SwiftSoup.xcodeproj/project.pbxproj",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "SwiftSoup.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "SwiftSoup.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "SwiftSoup.xcodeproj/xcshareddata/xcschemes/PerformanceTest.xcscheme",
+      "previous_filename": null,
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "SwiftSoup.xcodeproj/xcshareddata/xcschemes/SwiftSoup-Package.xcscheme",
+      "previous_filename": null,
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "SwiftSoup.xcodeproj/xcshareddata/xcschemes/SwiftSoup-iOS.xcscheme",
+      "previous_filename": null,
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "SwiftSoup.xcodeproj/xcshareddata/xcschemes/SwiftSoup-macOS.xcscheme",
+      "previous_filename": null,
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "SwiftSoup.xcodeproj/xcshareddata/xcschemes/SwiftSoup-watchOS.xcscheme",
+      "previous_filename": null,
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "SwiftSoup.xcodeproj/xcshareddata/xcschemes/SwiftSoup.xcscheme",
+      "previous_filename": "SwiftSoup.xcodeproj/xcshareddata/xcschemes/SwiftSoup-tvOS.xcscheme",
+      "status": "renamed"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests-macOS/ParserBenchmark.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/LinuxMain.swift",
+      "previous_filename": null,
+      "status": "removed"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/AbsoluteAttributeRegressionTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/AmpersandProfileTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/ApostropheReferenceBoundaryTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/AttributeCopyAllocationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/AttributeHashCodeTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/AttributeHashSafetyTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/AttributeInvalidationTraversalTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/AttributeMaterializationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/AttributeObservationReadTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/AttributeObserverRegistrationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/AttributeOwnershipRefinementTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/AttributeOwnershipTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/AttributeParseTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/AttributeStormProfileTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/AttributeTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/AttributeValueIndexUpdateTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/AttributeValueProfileTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/AttributesTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/BenchmarkProfileTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/BlankTextBytesTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/BrowserParityTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/BuildEntities.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/ByteSliceBufferTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/ByteSliceContiguousStorageTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/CSSCommentFastPathTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/CharacterClassificationFastPathTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/CharacterReaderEmptySearchTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/CharacterReaderTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/CharacterReaderUnicodeCursorTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/CharacterReaderUnicodeMatchTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/ChildIndexedReadTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/CleanerConfiguredScopeValidationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/CleanerTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/CompoundSelectorSpellingTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/ContainsTextParityTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/CrashTrace.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/CssCollectorRefinementTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/CssDirectAttributeMutationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/CssEscapeReviewTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/CssIdentifierEscapeTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/CssIndexConsistencyTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/CssSelectorUnicodeRegressionTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/CssTagEscapeTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/CssTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/CustomEvaluatorOrderTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/DOMOperationBenchmarkTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/DataTraversalTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/DeferredAttributeConsistencyTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/DeferredAttributeLegacyContractTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/DeferredAttributeModelTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/DeferredLookupRefinementTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/DetachedElementMatchesTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/DocumentCloneStateTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/DocumentTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/DocumentTypeSystemIdentifierTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/DocumentTypeTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/ElementIdentityHashTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/ElementQueryTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/ElementSiblingPositionTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/ElementSiblingTraversalTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/ElementTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/ElementWrapNoOpTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/ElementsEqBoundaryTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/ElementsRemoveBatchTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/ElementsTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/EmptyCharacterNodesTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/EmptyDocumentRootTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/EntitiesTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/EntityEscapeRunTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/EntityLookupStorageTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/EntityNamedProfileTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/EvaluatorCompatibilityAuditTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/FormCloneAssociationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/FormElementTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/FormattingStackLookupTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/FoundationRemovalCompatibilityTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/FragmentAppendBenchmarkTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/FragmentAppendTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/FragmentConstructionBenchmarkTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/FragmentIndexConstructionTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/FragmentSourceAppendTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/HasAncestorCollectionTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/HasSiblingCacheTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/HtmlParserTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/HtmlScopeRegressionTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/HtmlStackTrackingTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/MatcherCaptureRegressionTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/MutationCompatibilityTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/NoOpTreeMutationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/NodeAttributeMutationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/NodeIdentityHashTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/NodeTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/NodeURLBoundaryTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/NthSelectorBoundaryTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/NumericReferenceNormalizationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/OfTypeTagIdentityTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/OnlyChildExistenceTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/OrderedSetCollectionMembershipTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/OrderedSetGenericBoundaryTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/OrderedSetInsertionTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/OrderedSetMoveShiftTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/OrderedSetOperatorIsolationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/OrderedSetSinglePassSubsetTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/OrderedSetSwapIdentityTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/OrderedSetUpdateTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/OwnerDocumentLookupTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/ParentEvaluatorTerminationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/ParseErrorBudgetTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/ParseSettingsTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/ParsedEvaluatorMutationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/ParserReuseIsolationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/PatternOptionTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/PatternReuseTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/PendingAttributesTransferTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/PendingNamePrefilterTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/PerformanceTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/PlaintextByteProgressTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/PlaintextFragmentContextTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/PreservedTextWhitespaceTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/PublicEmptyAttributeKeyTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/QueryParserCacheTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/QueryParserConcurrencyTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/QueryParserTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/RawTextBodyModeTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/RawTextFragmentContextTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/RawTextRetagSourceReuseTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/RcdataMixedCaseEndTagTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/RegionCursorTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/RelativeHasMatchingTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/RelativeHasParserTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/RemovalAncestorCallbackTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/RemovalFallbackLifetimeTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/RemovalOrderCompatibilityTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/RemovalSnapshotLifetimeTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/SelectorCacheLifetimeTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/SelectorCacheSnapshotTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/SelectorExclusionTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/SelectorTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/SiblingEndpointReadTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/SiblingReindexTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/SingleTextBufferTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/SmallRemovalProfileTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/SourceReuseFragmentMutationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/SourceReuseOutputPolicyTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/SourceReuseSerializationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/SourceReuseTableMutationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/SourceSyntaxAdoptionTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/StackOverflow393Test.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/StackOverflow463Test.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/StringSearchBoundaryTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/StringUtilTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/TagTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/TextAttributePresenceTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/TextEscapeParityTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/TextNodeNBSPPrefilterTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/TextNodeTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/TextSplitBoundaryTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/TextSplitRefinementCompatibilityTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/TextUtil.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/TextareaValueTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/TokenQueueChompContractTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/TokenQueueEmptyIgnoreCaseDelimiterTests.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/TokenQueueTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/TokenizerProfileTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/TreeMutationBoundaryTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/TreeMutationModelTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/URLProtocolValidationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/UTF8ArraysTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/UnicodeBlockSpacingTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/WhitespaceRunTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/WildcardNamespaceSelectorTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/XmlBogusDeclarationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/XmlBorrowedInitializationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/XmlCharsetDeclarationTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/XmlDeclarationConversionTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/XmlFormatDetectionTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/XmlNameStartTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/XmlParseSettingsTest.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tests/SwiftSoupTests/XmlTreeBuilderTest.swift",
+      "previous_filename": null,
+      "status": "modified"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/SwiftSoupProfile/main.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/benchmark_attribute_observers.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/benchmark_blank_text.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/benchmark_character_classification.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/benchmark_child_reads.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/benchmark_cursor_moves.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/benchmark_entities.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/benchmark_exclusion.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/benchmark_feature_flags.sh",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/benchmark_independent_hotspots.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/benchmark_ordered_insertion.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/benchmark_pattern_reuse.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/benchmark_sibling_endpoints.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/benchmark_tokenqueue_search.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/benchmark_whitespace_runs.swift",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/compare_blank_text.py",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/compare_character_classification.py",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/compare_child_reads.py",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/compare_cursor_moves.py",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/compare_entity_benchmarks.py",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/compare_exclusion.py",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/compare_independent_hotspots.py",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/compare_ordered_insertion.py",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/compare_pattern_reuse.py",
+      "previous_filename": null,
+      "status": "added"
+    },
+    {
+      "additions": 0,
+      "changes": 0,
+      "deletions": 0,
+      "filename": "Tools/compare_sibling_endpoints.py",
+      "previous_filename": null,
+      "status": "added"
+    }
+  ],
+  "head": "8397a860c6955924b584c50c5265c6aac0970015",
+  "merge_base_commit": {
+    "html_url": "https://github.com/scinfu/SwiftSoup/commit/bba848db50462894e7fc0891d018dfecad4ef11e",
+    "sha": "bba848db50462894e7fc0891d018dfecad4ef11e",
+    "url": "https://api.github.com/repos/scinfu/SwiftSoup/commits/bba848db50462894e7fc0891d018dfecad4ef11e"
+  },
+  "repository_full_name": "scinfu/SwiftSoup",
+  "status": "ahead",
+  "too_large": null,
+  "total_commits": 509
+}

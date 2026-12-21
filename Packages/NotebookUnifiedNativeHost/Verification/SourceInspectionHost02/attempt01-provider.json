@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_ec9450b593d8\",\"type\":\"job_result\",\"source\":\"script_run@host_d9371d7904a92eba\",\"severity\":\"warning\",\"tool\":\"script_run\",\"host\":\"host_d9371d7904a92eba\",\"status\":\"failed\",\"exit_code\":1,\"created_at\":1797184116.0966556,\"started_at\":\"2026-12-13T17:48:36.117247+00:00\",\"finished_at\":\"2026-12-13T17:48:36.955275+00:00\",\"duration_s\":0.84,\"error\":null,\"output_truncated\":false,\"timeout_s\":30,\"read\":true,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"startedAt\\\": \\\"2026-12-13T17:48:36.220297+00:00\\\", \\\"command\\\": [\\\"python3\\\", \\\"/mnt/development/projects/notebook-native-managed-composition-v3-daniel/Packages/NotebookUnifiedNativeHost/Validation/prepare-host.py\\\", \\\"--notebook-root\\\", \\\"/mnt/development/projects/notebook-native-managed-composition-v3-daniel\\\", \\\"--notebook-revision\\\", \\\"252e06764c65f78b761f97d2e71c70cfa0bc17b1\\\", \\\"--unified-root\\\", \\\"/mnt/development/projects/notebook-native-ud73ff-daniel-3ebed39c-recovery02/source\\\", \\\"--torah-root\\\", \\\"/mnt/development/projects/notebook-torah-fc4-consumer-daniel\\\", \\\"--output\\\", \\\"/mnt/development/projects/notebook-native-ud73ff-daniel-3ebed39c-recovery02/native-host-source-inspection01\\\", \\\"--fixture\\\", \\\"source-inspection\\\"], \\\"returncode\\\": 1, \\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"Traceback (most recent call last):\\\\n  File \\\\\\\"/mnt/development/projects/notebook-native-managed-composition-v3-daniel/Packages/NotebookUnifiedNativeHost/Validation/prepare-host.py\\\\\\\", line 311, in <module>\\\\n    prepare(parser.parse_args())\\\\n  File \\\\\\\"/mnt/development/projects/notebook-native-managed-composition-v3-daniel/Packages/NotebookUnifiedNativeHost/Validation/prepare-host.py\\\\\\\", line 82, in prepare\\\\n    body = checked_source(repository, revision, relative)\\\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\\\n  File \\\\\\\"/mnt/development/projects/notebook-native-managed-composition-v3-daniel/Packages/NotebookUnifiedNativeHost/Validation/prepare-host.py\\\\\\\", line 37, in checked_source\\\\n    actual = path.read_bytes()\\\\n             ^^^^^^^^^^^^^^^^^\\\\n  File \\\\\\\"/usr/lib/python3.12/pathlib.py\\\\\\\", line 1021, in read_bytes\\\\n    with self.open(mode='rb') as f:\\\\n         ^^^^^^^^^^^^^^^^^^^^\\\\n  File \\\\\\\"/usr/lib/python3.12/pathlib.py\\\\\\\", line 1015, in open\\\\n    return io.open(self, mode, buffering, encoding, errors, newline)\\\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\\\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/notebook-native-managed-composition-v3-daniel/Packages/NotebookKit/Package.swift'\\\\n\\\", \\\"appleTypecheck\\\": \\\"NOT_RUN\\\", \\\"nativeXCTest\\\": \\\"NOT_RUN\\\"}\\nTraceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9ba15e69dc90492885d2061eb58e8b91/script.py\\\", line 13, in <module>\\n    assert q.returncode==0\\n           ^^^^^^^^^^^^^^^\\nAssertionError\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_ec9450b593d8",
+      "type": "job_result",
+      "source": "script_run@host_d9371d7904a92eba",
+      "severity": "warning",
+      "tool": "script_run",
+      "host": "host_d9371d7904a92eba",
+      "status": "failed",
+      "exit_code": 1,
+      "created_at": 1797184116.0966556,
+      "started_at": "2026-12-13T17:48:36.117247+00:00",
+      "finished_at": "2026-12-13T17:48:36.955275+00:00",
+      "duration_s": 0.84,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 30,
+      "read": true,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"startedAt\": \"2026-12-13T17:48:36.220297+00:00\", \"command\": [\"python3\", \"/mnt/development/projects/notebook-native-managed-composition-v3-daniel/Packages/NotebookUnifiedNativeHost/Validation/prepare-host.py\", \"--notebook-root\", \"/mnt/development/projects/notebook-native-managed-composition-v3-daniel\", \"--notebook-revision\", \"252e06764c65f78b761f97d2e71c70cfa0bc17b1\", \"--unified-root\", \"/mnt/development/projects/notebook-native-ud73ff-daniel-3ebed39c-recovery02/source\", \"--torah-root\", \"/mnt/development/projects/notebook-torah-fc4-consumer-daniel\", \"--output\", \"/mnt/development/projects/notebook-native-ud73ff-daniel-3ebed39c-recovery02/native-host-source-inspection01\", \"--fixture\", \"source-inspection\"], \"returncode\": 1, \"stdout\": \"\", \"stderr\": \"Traceback (most recent call last):\\n  File \\\"/mnt/development/projects/notebook-native-managed-composition-v3-daniel/Packages/NotebookUnifiedNativeHost/Validation/prepare-host.py\\\", line 311, in <module>\\n    prepare(parser.parse_args())\\n  File \\\"/mnt/development/projects/notebook-native-managed-composition-v3-daniel/Packages/NotebookUnifiedNativeHost/Validation/prepare-host.py\\\", line 82, in prepare\\n    body = checked_source(repository, revision, relative)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/mnt/development/projects/notebook-native-managed-composition-v3-daniel/Packages/NotebookUnifiedNativeHost/Validation/prepare-host.py\\\", line 37, in checked_source\\n    actual = path.read_bytes()\\n             ^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/pathlib.py\\\", line 1021, in read_bytes\\n    with self.open(mode='rb') as f:\\n         ^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/pathlib.py\\\", line 1015, in open\\n    return io.open(self, mode, buffering, encoding, errors, newline)\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/notebook-native-managed-composition-v3-daniel/Packages/NotebookKit/Package.swift'\\n\", \"appleTypecheck\": \"NOT_RUN\", \"nativeXCTest\": \"NOT_RUN\"}\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9ba15e69dc90492885d2061eb58e8b91/script.py\", line 13, in <module>\n    assert q.returncode==0\n           ^^^^^^^^^^^^^^^\nAssertionError"
+    }
+  },
+  "isError": false
+}

@@ -27,6 +27,7 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
         view.delegate = self
         view.titleField.delegate = self
         view.titleField.addTarget(self, action: #selector(titleReturn), for: .editingDidEndOnExit)
+        view.titleField.addTarget(self, action: #selector(embeddedTitleChanged), for: .editingChanged)
         let bar = WritingBar(editor: self)
         writingBar = bar
         view.inputAccessoryView = bar
@@ -131,7 +132,7 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
     /// Nothing can be typed while the note's text is on its way, in the note or its title.
     func updateEditability() {
         textView.isEditable = !isWaitingForText && !isReadOnly
-        textView.titleField.isEnabled = !isWaitingForText && !isReadOnly
+        textView.titleField.isEnabled = !isWaitingForText && !isReadOnly && allowsTitleEditing
         // What a double-tap on a line or a to-do does depends on it.
         textView.reader.invalidate()
     }
@@ -147,12 +148,14 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
     }
 
     func makeTextFirstResponder() {
+        resignedFocus = nil
         requestedFocus = (.text, Date())
         pendingFocus = nil
         if textView.window == nil { pendingFocus = .text } else { _ = textView.becomeFirstResponder() }
     }
 
     func makeTitleFirstResponder() {
+        resignedFocus = nil
         requestedFocus = (.title, Date())
         pendingFocus = nil
         if textView.window == nil { pendingFocus = .title } else { _ = textView.titleField.becomeFirstResponder() }
@@ -170,10 +173,36 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
         field.replace(range, withText: string)
     }
 
+    func captureFocusResignation(_ focus: Focus) -> FocusResignation? {
+        guard !isLoading, !isMoving,
+              focus == .title ? textView.titleField.isFirstResponder : textView.isFirstResponder,
+              let window = textView.window else { return nil }
+        return FocusResignation(focus, window: window, load: loadCount, request: requestedFocus)
+    }
+
+    func didResignFocus(_ resignation: FocusResignation?) {
+        guard let resignation, !isLoading, !isMoving,
+              let window = resignation.window, textView.window === window,
+              loadCount == resignation.load, requestedFocus?.0 == resignation.request?.0,
+              requestedFocus?.1 == resignation.request?.1 else { return }
+        resignedFocus = resignation
+        // Only the same native event may transfer this resignation into a move.
+        // A deliberate keyboard dismissal must not revive on a later navigation.
+        DispatchQueue.main.async { [weak self, weak resignation] in
+            guard let self, let resignation, self.resignedFocus === resignation else { return }
+            self.resignedFocus = nil
+        }
+    }
+
+    private func containsFirstResponder(_ view: UIView) -> Bool {
+        view.isFirstResponder || view.subviews.contains(where: containsFirstResponder)
+    }
+
     /// The editor is about to move to another screen: leaving the window takes the keyboard away, and with it
     /// comes back on the new screen.
     func beginMove() {
         isMoving = true
+        defer { resignedFocus = nil }
         // What was asked for a moment ago counts over what has the focus now: as the old screen slides away, UIKit
         // hands the title's focus to the text view it is in.
         if let (focus, date) = requestedFocus, Date().timeIntervalSince(date) < 1.5 {
@@ -182,6 +211,10 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
             pendingFocus = .title
         } else if textView.isFirstResponder {
             pendingFocus = .text
+        } else if let resignation = resignedFocus, resignation.load == loadCount,
+                  let window = resignation.window, textView.window === window,
+                  window.isKeyWindow, !containsFirstResponder(window) {
+            pendingFocus = resignation.focus
         }
     }
 
@@ -199,10 +232,14 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
     }
 
     func focusWhenShown() {
-        guard let focus = pendingFocus, textView.window != nil else { return }
+        guard let focus = pendingFocus, let window = textView.window else { return }
+        let load = loadCount
+        let request = requestedFocus
         pendingFocus = nil
-        DispatchQueue.main.async { [weak self] in
-            guard let self else { return }
+        DispatchQueue.main.async { [weak self, weak window] in
+            guard let self, let window, self.textView.window === window,
+                  self.loadCount == load, self.requestedFocus?.0 == request?.0,
+                  self.requestedFocus?.1 == request?.1 else { return }
             _ = focus == .title ? self.textView.titleField.becomeFirstResponder() : self.textView.becomeFirstResponder()
         }
     }
@@ -364,6 +401,8 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
 
     // MARK: - Title
 
+    @objc private func embeddedTitleChanged() { delegate?.editorTitleDidChange(self) }
+
     public func textFieldDidBeginEditing(_ textField: UITextField) {
         closeSuggestions()
         delegate?.editorEditingDidChange(self)
@@ -391,6 +430,8 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
 
     /// Taps on checkboxes, links and pictures are the editor's; everywhere else the text view places the caret.
     public func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+        if gestureRecognizer.view === textView, !(gestureRecognizer is UIPanGestureRecognizer),
+           embeddedContentContains(gestureRecognizer.location(in: textView)) { return false }
         // A touch on a drawing while drawing is the canvas's.
         if isDrawing, gestureRecognizer.view === textView, canvas(at: gestureRecognizer.location(in: textView)) != nil { return false }
         guard gestureRecognizer.view === textView, !(gestureRecognizer is UIPanGestureRecognizer) else { return true }

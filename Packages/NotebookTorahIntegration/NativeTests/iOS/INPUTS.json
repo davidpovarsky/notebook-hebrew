@@ -1,0 +1,111 @@
+{
+  "purpose": "Additional iOS companion for same six original native Workspace ownership scenarios; Mac FAIL remains separately open",
+  "sourceBase": "847d31a73696479fda32db93e10becb34721da60",
+  "testMethodCount": 6,
+  "scenarioBodiesSHA256": "59110d6b607234fa0828ff68a340ed7ae737ec66153f98959a67869aa0d5dd3f",
+  "scenarioBodiesByteIdenticalToBase": true,
+  "platformFixture": "Actual foreground UIWindowScene and UIWindow, original Workspace.editor/NoteDocument, real first responder/selection; no injected activation state",
+  "packageManifestSHA256": "fe29c2cdcee76c59511a0edb07d99295af9f47be854152c4222f197604a31501",
+  "originalProviderSHA": "b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599",
+  "inspectorSHA": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+  "lockSeedSHA256": "b3540ae0d98c09b0cc0c2f7834e39271401e8c15879f9e83c021fe74947bd189",
+  "nativeStatus": "BUILD_PASS_NATIVE6_NOT_RUN",
+  "lockAdmission": "PASS at7e17a1bdbe85cb736704b3875643e9d70745d080: original seven literal pins and seven clean checkouts",
+  "macNativeResult": {
+    "sourceSHA": "847d31a73696479fda32db93e10becb34721da60",
+    "status": "FAIL",
+    "passed": 0,
+    "failed": 6,
+    "skipped": 0,
+    "reason": "Actual foreground readiness: running=true, regular policy, visible=true, active=false",
+    "logSHA256": "fcb9a3ad99a0b77b7764fbf2daa9f08b6c83df52fa991bbe9724c7e8bff8d6f1"
+  },
+  "files": [
+    {
+      "path": "Packages/NotebookTorahIntegration/NativeTests/iOS/NotebookTorahNativeHost.swift",
+      "sha256": "3b9efc23b1f8fbc5a47c9d8f825235224235b36ca9da5892dfeb0af30684643f"
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/Tests/NotebookTorahIntegrationTests/NotebookWorkspaceTorahOwnershipTests.swift",
+      "sha256": "7066c6f417f5d14259ff0f955268b2aefb71689f0d1bd5b40b21e3be5c76f3eb"
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/NativeTests/iOS/NotebookTorahNativeHost.xcodeproj/project.pbxproj",
+      "sha256": "e41038f6584bac3241943c63a3dbffd1d93ed559558db860fc562e80a1460a5e"
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/NativeTests/iOS/NotebookTorahNativeHost.xcodeproj/xcshareddata/xcschemes/NotebookTorahNativeHost.xcscheme",
+      "sha256": "ffd19fdce5e33061af7ad7585ea954cc226242f3add9be0eb9764c1fb126c926"
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/NativeTests/iOS/NotebookTorahNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "b3540ae0d98c09b0cc0c2f7834e39271401e8c15879f9e83c021fe74947bd189"
+    },
+    {
+      "path": "Packages/NotebookTorahIntegration/NativeTests/iOS/README.md",
+      "sha256": "d294fa96d8028ebc45684d01054ade28f30a9c4d6649d3cbc9de03bc78786575"
+    },
+    {
+      "path": "Config/notebookkit-resources.sh",
+      "sha256": "fa8b698d3df63e2a63b871c5634fcc79e74e87730d6f2ff70e736ff6a7042971"
+    },
+    {
+      "path": "Config/Shared.xcconfig",
+      "sha256": "15b19743d6fc4e330e8ca676b8d10803b7bbd0699a89772a5e619f2ea1d19bb6"
+    }
+  ],
+  "providerData": "Unchanged explicit repository data fixtures; no live-provider acceptance",
+  "originalEmbedding": {
+    "sourceProject": "Notebook.xcodeproj/project.pbxproj",
+    "resourcePhase": "F10000000000000000000115",
+    "embedPhase": "F10000000000000000000114",
+    "order": [
+      "Sources",
+      "Frameworks",
+      "Resources",
+      "NotebookKit resources",
+      "CodeSignOnCopy Embed Frameworks"
+    ],
+    "resourceScript": "Config/notebookkit-resources.sh",
+    "resourceScriptSHA256": "fa8b698d3df63e2a63b871c5634fcc79e74e87730d6f2ff70e736ff6a7042971",
+    "originalBuildConfiguration": "Config/Shared.xcconfig",
+    "originalBuildConfigurationSHA256": "15b19743d6fc4e330e8ca676b8d10803b7bbd0699a89772a5e619f2ea1d19bb6",
+    "resourceBuildSetting": "ENABLE_USER_SCRIPT_SANDBOXING=NO matches original Shared.xcconfig; no runtime or OS permissions changed",
+    "decodedShellCommand": "\"$SRCROOT/../../../../Config/notebookkit-resources.sh\"\n",
+    "decodedCommandMatchesOriginalAfterPathRebase": true,
+    "generatedAppIntents": "Required original generated extract.actionsdata/extract.packagedata; never synthesized",
+    "signatureGate": "PASS at7e17a1bdbe85cb736704b3875643e9d70745d080: strict app + embedded NotebookKit.framework + XCTest; deep strict app"
+  },
+  "fixtureRevisionBase": "f206f7a9747022e76d00fe34d374fc3ef12efb11",
+  "fixtureCorrection": "Mount the original EditorController.view in a real UIViewController; retain all six scenario bodies and native authority assertions.",
+  "priorIOSBuild": {
+    "sourceSHA": "a1539322bfd05381e6d0f4455a1159b38b8898cb",
+    "status": "FAIL",
+    "exitCode": 65,
+    "testStatus": "NOT_RUN",
+    "resultSHA256": "a8829f7b599e6d3c0088f8be45ee12e7a7424afd1a34142c0cea40762bc2844f",
+    "logSHA256": "678db1db689af6737e7c3732e88dccca56c82434580a471df979c90bd2f79c78",
+    "cause": "EditorController cannot be assigned to UIWindow.rootViewController (expects UIViewController)."
+  },
+  "verifiedIOSBuild": {
+    "sourceSHA": "7e17a1bdbe85cb736704b3875643e9d70745d080",
+    "status": "PASS_BFT_SIGNATURES_RESOURCES",
+    "exitCode": 0,
+    "toolchain": "Xcode27.0/27A266a",
+    "sourceEntriesVerified": 600,
+    "signedAppEntriesUnchangedAfterRuns": 152,
+    "descriptorSHA256": "3796b778a7a63cc0cf1f173d1f45eb880778c105b65ce1654662d50539d448cb",
+    "nativeSixStatus": "NOT_RUN",
+    "nativeSixExecuted": 0,
+    "nativeSixRemaining": 6
+  },
+  "nativeAcceptanceReceipt": {
+    "path": "Packages/NotebookTorahIntegration/NativeTests/iOS/NATIVE-ACCEPTANCE-20261210.json",
+    "sha256": "9b3ed01bb6ec02812af76777846cac3586ef4afac2194285b08bd5a751b780ca",
+    "accepted": false
+  },
+  "evidenceReceipt": {
+    "path": "Packages/NotebookTorahIntegration/NativeTests/iOS/EVIDENCE-20261210.json",
+    "sha256": "302091edc15a32011575b93de63801348f1cb217d4ee8a19f33e57b3eaa873b0"
+  }
+}

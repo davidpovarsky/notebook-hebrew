@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b7303fcd849148648416416cdf211fed/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b7303fcd849148648416416cdf211fed/script.py\", line 40, in <module>\n    assert not git(S,'status','--porcelain=v1','--untracked-files=normal')\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b7303fcd849148648416416cdf211fed/script.py\", line 20, in git\n    assert p.returncode==0\n           ^^^^^^^^^^^^^^^\nAssertionError",
+  "duration": 0.24,
+  "returncode": 1,
+  "hub_request_id": "hreq_8953928192334e88"
+}

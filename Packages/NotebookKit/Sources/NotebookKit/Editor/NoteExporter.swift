@@ -14,6 +14,8 @@ public enum NoteExporter {
 
     /// Asks where to save, then writes the note there.
     public static func export(_ editor: EditorController, title: String, as format: Format, from window: NSWindow?) {
+        // The chosen title and document must still belong together when the panel returns.
+        let request = SaveRequest(editor: editor, title: title, format: format)
         let panel = NSSavePanel()
         panel.allowedContentTypes = [format.type]
         panel.nameFieldStringValue = title.isEmpty ? String(localized: "Untitled", bundle: .module) : title
@@ -21,9 +23,8 @@ public enum NoteExporter {
         let save: (NSApplication.ModalResponse) -> Void = { response in
             guard response == .OK, let url = panel.url else { return }
             Task { @MainActor in
-                let data = await self.data(for: editor, title: title, as: format)
                 do {
-                    try data?.write(to: url, options: .atomic)
+                    try await request.write(to: url)
                 } catch {
                     NSAlert(error: error).runModal()
                 }
@@ -32,21 +33,118 @@ public enum NoteExporter {
         if let window { panel.beginSheetModal(for: window, completionHandler: save) } else { save(panel.runModal()) }
     }
 
+    /// One save panel's original note. A later load or owner cannot use its chosen filename.
+    @MainActor
+    final class SaveRequest {
+        private let context: ResolvingDelegate
+        private let title: String
+        private let format: Format
+
+        init(editor: EditorController, title: String, format: Format) {
+            context = ResolvingDelegate(source: editor)
+            self.title = title
+            self.format = format
+        }
+
+        @discardableResult
+        func write(to url: URL) async throws -> Bool {
+            guard let editor = context.currentSource else { return false }
+            let data = await NoteExporter.data(for: editor, title: title, as: format)
+            // Rendering may wait for assets or re-enter a host callback.
+            guard context.currentSource === editor, let data else { return false }
+            try data.write(to: url, options: .atomic)
+            return true
+        }
+    }
+
     /// The system's print panel, with its preview and Save as PDF.
     public static func print(_ editor: EditorController, title: String, from window: NSWindow?) {
+        // Capture the original owner before the task can yield to a later load.
+        let request = PrintRequest(editor: editor, title: title)
         Task { @MainActor in
+            guard let session = await request.prepare() else { return }
+            session.run(from: window)
+        }
+    }
+
+    /// One queued print request's original note and title.
+    @MainActor
+    final class PrintRequest {
+        private let context: ResolvingDelegate
+        private let title: String
+
+        init(editor: EditorController, title: String) {
+            context = ResolvingDelegate(source: editor)
+            self.title = title
+        }
+
+        func prepare() async -> PrintSession? {
+            guard let editor = context.currentSource else { return nil }
             let info = printInfo()
             let copy = await layOut(editor, title: title, width: info.paperSize.width - info.leftMargin - info.rightMargin, margin: 0)
+            guard context.currentSource === editor, copy.delegate.isValid else { return nil }
             let operation = NSPrintOperation(view: copy.view, printInfo: info)
             operation.jobTitle = title
             operation.showsPrintPanel = true
             operation.showsProgressPanel = true
-            if let window {
-                operation.runModal(for: window, delegate: nil, didRun: nil, contextInfo: nil)
-            } else {
-                operation.run()
+            return PrintSession(copy: copy, operation: operation, context: context)
+        }
+    }
+
+    /// The original copy stays alive until this operation actually returns or calls didRun.
+    @MainActor
+    final class PrintSession: NSObject {
+        let operation: NSPrintOperation
+        private(set) var copy: Copy?
+        private(set) var finished = false
+        private(set) var nativeSuccess: Bool?
+        private let context: ResolvingDelegate
+        private var started = false
+
+        fileprivate init(copy: Copy, operation: NSPrintOperation, context: ResolvingDelegate) {
+            self.copy = copy
+            self.operation = operation
+            self.context = context
+            super.init()
+        }
+
+        @discardableResult
+        func run(from window: NSWindow?) -> Bool {
+            guard !started, !finished else { return false }
+            let identity = ObjectIdentifier(operation)
+            guard context.currentSource != nil, copy?.delegate.isValid == true else {
+                finish(identity: identity, success: nil)
+                return false
             }
-            keepAlive(copy, for: operation)
+            started = true
+            // Register before runModal: a panel-free operation may finish before it returns.
+            NoteExporter.printing[identity] = self
+            if let window {
+                operation.runModal(for: window, delegate: self,
+                                   didRun: #selector(printOperationDidRun(_:success:contextInfo:)), contextInfo: nil)
+            } else {
+                finish(identity: identity, success: operation.run())
+            }
+            return true
+        }
+
+        @objc nonisolated private func printOperationDidRun(_ operation: NSPrintOperation,
+                                                            success: Bool, contextInfo: UnsafeMutableRawPointer?) {
+            // AppKit may deliver didRun from a printing thread. Only values cross back to the owner.
+            let identity = ObjectIdentifier(operation)
+            Task { @MainActor [weak self] in
+                self?.finish(identity: identity, success: success)
+            }
+        }
+
+        private func finish(identity: ObjectIdentifier, success: Bool?) {
+            guard identity == ObjectIdentifier(operation), !finished else { return }
+            finished = true
+            nativeSuccess = success
+            copy = nil
+            if NoteExporter.printing[identity] === self {
+                NoteExporter.printing[identity] = nil
+            }
         }
     }
 
@@ -66,12 +164,14 @@ public enum NoteExporter {
             operation.showsProgressPanel = false
             operation.run()
             defer { try? FileManager.default.removeItem(at: file) }
+            guard copy.delegate.isValid else { return nil }
             return try? Data(contentsOf: file)
         case .png:
             let copy = await layOut(editor, title: title, width: EditorStyle.contentWidth + 96, margin: 48)
             let view = copy.view
             guard let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return nil }
             view.cacheDisplay(in: view.bounds, to: bitmap)
+            guard copy.delegate.isValid else { return nil }
             return bitmap.representation(using: .png, properties: [:])
         }
     }
@@ -94,7 +194,7 @@ public enum NoteExporter {
         // The page's points on the picture's pixels: the page drawn smaller.
         bitmap.size = page.size
         view.cacheDisplay(in: page, to: bitmap)
-        guard let image = bitmap.cgImage else { return nil }
+        guard copy.delegate.isValid, let image = bitmap.cgImage else { return nil }
         return (image, copy)
     }
 
@@ -114,15 +214,59 @@ public enum NoteExporter {
     /// Links resolve as in the note; nothing else the copy does reaches the window.
     final class ResolvingDelegate: EditorControllerDelegate {
         weak var source: EditorController?
-        init(source: EditorController) { self.source = source }
+        private weak var sourceDelegate: EditorControllerDelegate?
+        private let hadDelegate: Bool
+        private let load: Int
+        private let folder: URL?
+        // Optional values preserve an originally unresolved target as a snapshot too.
+        // Data keys keep canonically equivalent but byte-distinct target names apart.
+        private var resolutions: [Data: URL?] = [:]
+        private var invalidated = false
+        var isValid: Bool { !invalidated }
+
+        init(source: EditorController) {
+            self.source = source
+            sourceDelegate = source.delegate
+            hadDelegate = source.delegate != nil
+            load = source.loadCount
+            folder = source.folder?.standardizedFileURL
+        }
+
+        /// A save request also needs the captured owner before it creates a rendering copy.
+        var currentSource: EditorController? {
+            guard !invalidated, let source, isCurrent(source, delegate: sourceDelegate) else {
+                invalidated = true
+                return nil
+            }
+            return source
+        }
+
+        private func isCurrent(_ source: EditorController,
+                               delegate: EditorControllerDelegate?) -> Bool {
+            source.loadCount == load && source.folder?.standardizedFileURL == folder &&
+                source.delegate === delegate && (delegate != nil || !hadDelegate)
+        }
         func editorTextDidChange(_ editor: EditorController) {}
         func editor(_ editor: EditorController, open target: LinkTarget.Kind) {}
         func editor(_ editor: EditorController, quickLook url: URL) {}
         func editor(_ editor: EditorController, commitTitle title: String) {}
         func editor(_ editor: EditorController, suggestionsFor query: String) -> [LinkSuggestion] { [] }
         func editor(_ editor: EditorController, resolve target: String) -> URL? {
-            guard let source else { return nil }
-            return source.delegate?.editor(source, resolve: target)
+            let key = Data(target.utf8)
+            if let resolved = resolutions[key] { return resolved }
+            let delegate = sourceDelegate
+            guard !invalidated, let source, isCurrent(source, delegate: delegate) else {
+                invalidated = true
+                return nil
+            }
+            let resolved = delegate?.editor(source, resolve: target)
+            // A host callback may synchronously load another document or change owner.
+            guard isCurrent(source, delegate: delegate) else {
+                invalidated = true
+                return nil
+            }
+            resolutions[key] = .some(resolved)
+            return resolved
         }
         func editorNoteName(_ editor: EditorController) -> String { "" }
     }
@@ -175,13 +319,6 @@ public enum NoteExporter {
         return info
     }
 
-    private static var printing: [ObjectIdentifier: Copy] = [:]
-
-    /// The copy has to outlive the print panel, which runs after this returns.
-    private static func keepAlive(_ copy: Copy, for operation: NSPrintOperation) {
-        let key = ObjectIdentifier(operation)
-        printing[key] = copy
-        DispatchQueue.main.asyncAfter(deadline: .now() + 600) { printing[key] = nil }
-    }
+    private static var printing: [ObjectIdentifier: PrintSession] = [:]
 }
 #endif

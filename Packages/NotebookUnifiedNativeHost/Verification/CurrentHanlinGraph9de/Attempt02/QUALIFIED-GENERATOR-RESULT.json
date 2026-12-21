@@ -1,0 +1,74 @@
+{
+  "status": "ORIGINAL_GENERATOR_AND_CHECK_PASS_SOURCE_ONLY",
+  "qualifiedAt": "2026-12-13T18:09:29.393088+00:00",
+  "scope": "Original generator outputs and original --check only; not SDK install, Apple compile or Native acceptance",
+  "originalRevision": "8b23f24f22ec27474c7acdbdc549b71e811284ec",
+  "originalCommands": {
+    "original-check-before": {
+      "label": "original-check-before",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/source/Scripts/SDK/generate_manifest.py",
+        "--check"
+      ],
+      "startedAt": "2026-12-13T18:06:45.960056+00:00",
+      "endedAt": "2026-12-13T18:07:03.113079+00:00",
+      "exitCode": 1
+    },
+    "original-generate": {
+      "label": "original-generate",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/source/Scripts/SDK/generate_manifest.py"
+      ],
+      "startedAt": "2026-12-13T18:07:03.113642+00:00",
+      "endedAt": "2026-12-13T18:07:07.895002+00:00",
+      "exitCode": 0
+    },
+    "original-check-after": {
+      "label": "original-check-after",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/source/Scripts/SDK/generate_manifest.py",
+        "--check"
+      ],
+      "startedAt": "2026-12-13T18:07:07.895433+00:00",
+      "endedAt": "2026-12-13T18:07:12.628484+00:00",
+      "exitCode": 0
+    }
+  },
+  "controller02StatusRetained": "FAILED after original commands because added controller asserted historical count759; exact source has760 and original Package.swift already matches",
+  "originalFailedResultSHA256": "3a4b9ff179b363cf5e453703bdf9d1f318c6d042603a303e397f72ccd820c1ae",
+  "originalClosureSHA256": "4ab53a75c7a277f4fe3c2c01ac8a7301bb0f4cc1aa6dde1898a9c78e302f4210",
+  "independentProcessReadback": [
+    {
+      "utc": "2026-12-13T18:09:28.315188+00:00",
+      "remaining": [],
+      "cgroupExists": false
+    },
+    {
+      "utc": "2026-12-13T18:09:28.567657+00:00",
+      "remaining": [],
+      "cgroupExists": false
+    }
+  ],
+  "ownFutureRAM": 0,
+  "ownFutureNEW": 0,
+  "inputsMatched": 27,
+  "applicationSourceCount": 760,
+  "productCount": 58,
+  "targetCount": 128,
+  "retainedPackages": 5,
+  "originalGenerator": {
+    "bytes": 27167,
+    "sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448",
+    "gitBlob": "64082e5c9d42031335e609381aee48f329b3671c",
+    "gitMode": "100644"
+  },
+  "unchangedOriginalPackageSHA256": "d3d24a8f76edddd773ec4f65b81cf809e9987e3f99fa55329cd5fdc34bce0f86",
+  "generatedGraphSHA256": "0451f8e28c70249e348e3ede37a77d9e4befc7e0f79fa4c77f671a740187b4d2",
+  "onlyChangedPath": "docs/agent-sdk/unified-package-manifest.json",
+  "native": "NOT_RUN",
+  "sdkInstall": "NOT_RUN",
+  "assetsPublished": false
+}

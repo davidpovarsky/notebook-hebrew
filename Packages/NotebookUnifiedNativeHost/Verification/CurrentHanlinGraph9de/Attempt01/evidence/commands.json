@@ -1,0 +1,133 @@
+[
+  {
+    "label": "git-init",
+    "command": [
+      "git",
+      "init",
+      "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/source"
+    ],
+    "startedAt": "2026-12-13T18:03:58.167848+00:00",
+    "endedAt": "2026-12-13T18:03:58.201384+00:00",
+    "exitCode": 0
+  },
+  {
+    "label": "git-remote",
+    "command": [
+      "git",
+      "-C",
+      "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/source",
+      "remote",
+      "add",
+      "origin",
+      "https://github.com/davidpovarsky/hanlin-ai.git"
+    ],
+    "startedAt": "2026-12-13T18:03:58.201700+00:00",
+    "endedAt": "2026-12-13T18:03:58.220098+00:00",
+    "exitCode": 0
+  },
+  {
+    "label": "git-promisor",
+    "command": [
+      "git",
+      "-C",
+      "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/source",
+      "config",
+      "remote.origin.promisor",
+      "true"
+    ],
+    "startedAt": "2026-12-13T18:03:58.220583+00:00",
+    "endedAt": "2026-12-13T18:03:58.237994+00:00",
+    "exitCode": 0
+  },
+  {
+    "label": "git-filter",
+    "command": [
+      "git",
+      "-C",
+      "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/source",
+      "config",
+      "remote.origin.partialclonefilter",
+      "blob:none"
+    ],
+    "startedAt": "2026-12-13T18:03:58.238496+00:00",
+    "endedAt": "2026-12-13T18:03:58.247794+00:00",
+    "exitCode": 0
+  },
+  {
+    "label": "git-fetch-exact",
+    "command": [
+      "git",
+      "-C",
+      "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/source",
+      "fetch",
+      "--filter=blob:none",
+      "--no-tags",
+      "--depth=1",
+      "origin",
+      "8b23f24f22ec27474c7acdbdc549b71e811284ec"
+    ],
+    "startedAt": "2026-12-13T18:03:58.248330+00:00",
+    "endedAt": "2026-12-13T18:03:59.121744+00:00",
+    "exitCode": 0
+  },
+  {
+    "label": "git-sparse-init",
+    "command": [
+      "git",
+      "-C",
+      "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/source",
+      "sparse-checkout",
+      "init",
+      "--no-cone"
+    ],
+    "startedAt": "2026-12-13T18:03:59.265192+00:00",
+    "endedAt": "2026-12-13T18:03:59.283992+00:00",
+    "exitCode": 0
+  },
+  {
+    "label": "git-checkout",
+    "command": [
+      "git",
+      "-C",
+      "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/source",
+      "checkout",
+      "-b",
+      "fix/sdk-graph-inputs-8b23-daniel-20261213",
+      "8b23f24f22ec27474c7acdbdc549b71e811284ec"
+    ],
+    "startedAt": "2026-12-13T18:03:59.296185+00:00",
+    "endedAt": "2026-12-13T18:04:03.374063+00:00",
+    "exitCode": 0
+  },
+  {
+    "label": "swift-version",
+    "command": [
+      "swift",
+      "--version"
+    ],
+    "startedAt": "2026-12-13T18:04:03.915352+00:00",
+    "endedAt": "2026-12-13T18:04:04.985639+00:00",
+    "exitCode": 0
+  },
+  {
+    "label": "original-check-before",
+    "command": [
+      "/usr/bin/python3",
+      "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/source/Scripts/SDK/generate_manifest.py",
+      "--check"
+    ],
+    "startedAt": "2026-12-13T18:04:04.986451+00:00",
+    "endedAt": "2026-12-13T18:04:05.303081+00:00",
+    "exitCode": 1
+  },
+  {
+    "label": "original-generate",
+    "command": [
+      "/usr/bin/python3",
+      "/mnt/development/projects/hanlin-sdk8b-graph-daniel-3ebed39c/source/Scripts/SDK/generate_manifest.py"
+    ],
+    "startedAt": "2026-12-13T18:04:05.303809+00:00",
+    "endedAt": "2026-12-13T18:04:05.622965+00:00",
+    "exitCode": 1
+  }
+]

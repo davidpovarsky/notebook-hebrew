@@ -24,6 +24,8 @@ struct StyleEnvironment {
     var tablesAsMarkdown = false
     /// The table being typed in, by where it starts, and the cell the caret is in.
     var tableFocus: (location: Int, focus: TableModel.Focus)?
+    var embeddedContentByLine: [Int: NotebookEmbeddedContentBlock] = [:]
+    var embeddedMetadataLines: Set<Int> = []
 }
 
 /// Turns a parsed note into attributes: fonts, colours, line heights, which punctuation hides and which objects are
@@ -122,7 +124,7 @@ enum MarkdownStyler {
         style.baseWritingDirection = literal ? .leftToRight : NoteTextDirection.paragraph(line, in: text)
         style.alignment = literal ? .left : .natural
         if !literal, let rich = RichStyleRenderer.paragraphStyle(in: line.spans, fallbackToFirstRun: true) {
-            RichStyleRenderer.paragraph(rich, into: style)
+            RichStyleRenderer.paragraph(rich, into: style, automaticDirection: style.baseWritingDirection)
         }
         storage.addAttribute(.paragraphStyle, value: style, range: line.fullRange)
     }
@@ -132,6 +134,24 @@ enum MarkdownStyler {
         let full = line.fullRange
         guard full.upperBound <= s.length else { return }
         s.setAttributes(baseAttributes, range: full)
+
+        if let embedded = env.embeddedContentByLine[index] {
+            if index == embedded.lines.lowerBound {
+                s.addAttribute(.paragraphStyle, value: EditorStyle.objectParagraph(), range: full)
+                s.addAttribute(.notebookObject, value: EditorObject(.interactive(embedded.content.reference), range: embedded.range),
+                               range: NSRange(location: line.range.location, length: 1))
+                hide(s, NSRange(location: line.range.location + 1, length: line.range.length - 1), .always)
+            } else {
+                s.addAttributes([.paragraphStyle: EditorStyle.collapsedParagraph, .font: EditorStyle.tiny], range: full)
+                hide(s, line.range, .always)
+            }
+            return
+        }
+        if env.embeddedMetadataLines.contains(index) {
+            s.addAttributes([.paragraphStyle: EditorStyle.collapsedParagraph, .font: EditorStyle.tiny], range: full)
+            hide(s, line.range, .always)
+            return
+        }
 
         if let blockIndex = line.block {
             let block = doc.blocks[blockIndex]

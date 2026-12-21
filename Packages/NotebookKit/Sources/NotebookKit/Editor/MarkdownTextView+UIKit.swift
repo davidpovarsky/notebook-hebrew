@@ -7,7 +7,9 @@ import UIKit
 /// in the middle, the heading level in the margin, and the keys of a hardware keyboard.
 @MainActor
 final class MarkdownTextView: UITextView {
-    weak var controller: EditorController?
+    weak var controller: EditorController? {
+        didSet { controller?.undoStack.editor = controller }
+    }
 
     let titleField = TitleField()
     let metaLabel = UILabel()
@@ -124,6 +126,7 @@ final class MarkdownTextView: UITextView {
     override func layoutSubviews() {
         super.layoutSubviews()
         updateInsets()
+        controller?.scheduleEmbeddedContentLayout()
     }
 
     /// Centres a column of text at most `EditorStyle.contentWidth` wide, with room above for the title.
@@ -208,7 +211,10 @@ final class MarkdownTextView: UITextView {
     override func caretRect(for position: UITextPosition) -> CGRect {
         let rect = super.caretRect(for: position)
         guard let controller, !rect.isNull, !rect.isInfinite else { return rect }
-        return controller.caretRect(proposed: rect)
+        // UIKit also asks for positions other than the current selection, such
+        // as a selection handle or a proposed insertion point in another cell.
+        let index = offset(from: beginningOfDocument, to: position)
+        return controller.caretRect(proposed: rect, at: index)
     }
 
     #if DEBUG
@@ -223,8 +229,8 @@ final class MarkdownTextView: UITextView {
             let start = offset(from: beginningOfDocument, to: range.start)
             let length = offset(from: range.start, to: range.end)
             if controller.isWholeObject(NSRange(location: start, length: length)) { return [] }
-            if let boxes = controller.gridSelectionRects(NSRange(location: start, length: length)), !boxes.isEmpty {
-                return boxes.enumerated().map { TableSelectionRect(box: $1, starts: $0 == 0, ends: $0 == boxes.count - 1) }
+            if let fragments = controller.gridSelectionFragments(NSRange(location: start, length: length)), !fragments.isEmpty {
+                return fragments.map { TableSelectionRect($0) }
             }
         }
         return super.selectionRects(for: range)
@@ -251,6 +257,8 @@ final class MarkdownTextView: UITextView {
     /// Holding a picture lifts it (`PictureInteractions`): the text's loupe, which would put the caret there and bring
     /// up the keyboard, leaves pictures alone.
     override func gestureRecognizerShouldBegin(_ recognizer: UIGestureRecognizer) -> Bool {
+        if recognizer.view === self, recognizer !== panGestureRecognizer,
+           controller?.embeddedContentContains(recognizer.location(in: self)) == true { return false }
         // While drawing, a touch on a drawing draws: it doesn't select text or bring up the keyboard. The note still
         // scrolls over it, with a finger where only Apple Pencil draws and with two fingers where a finger draws too.
         if let controller, controller.isDrawing, recognizer.view === self, let canvas = controller.canvas(at: recognizer.location(in: self)) {
@@ -283,8 +291,11 @@ final class MarkdownTextView: UITextView {
     }
 
     override func resignFirstResponder() -> Bool {
+        let editor = controller
+        let resignation = editor?.captureFocusResignation(.text)
         let result = super.resignFirstResponder()
         if result {
+            editor?.didResignFocus(resignation)
             controller?.focusChanged()
             reader.focusCaretLine()
         }
@@ -521,28 +532,28 @@ final class TitleField: UITextField {
     /// back for the text when you leave the title or the note.
     override func resignFirstResponder() -> Bool {
         let textView = superview as? MarkdownTextView
+        let editor = textView?.controller
+        let resignation = editor?.captureFocusResignation(.title)
         textView?.refusesFocus = true
         defer { textView?.refusesFocus = false }
-        return super.resignFirstResponder()
+        let result = super.resignFirstResponder()
+        if result { editor?.didResignFocus(resignation) }
+        return result
     }
 }
 /// A box of a selection in a table typed in as a grid, which UIKit draws with its handles.
 final class TableSelectionRect: UITextSelectionRect {
-    private let box: CGRect
-    private let starts: Bool
-    private let ends: Bool
+    private let fragment: TableModel.SelectionFragment
 
-    init(box: CGRect, starts: Bool, ends: Bool) {
-        self.box = box
-        self.starts = starts
-        self.ends = ends
+    init(_ fragment: TableModel.SelectionFragment) {
+        self.fragment = fragment
         super.init()
     }
 
-    override var rect: CGRect { box }
-    override var writingDirection: NSWritingDirection { .natural }
-    override var containsStart: Bool { starts }
-    override var containsEnd: Bool { ends }
+    override var rect: CGRect { fragment.rect }
+    override var writingDirection: NSWritingDirection { fragment.writingDirection }
+    override var containsStart: Bool { fragment.containsStart }
+    override var containsEnd: Bool { fragment.containsEnd }
     override var isVertical: Bool { false }
 }
 /// A table row's handle, drawn as the layout manager draws the column's. Taps on it are the editor's, as on the table.

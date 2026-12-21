@@ -90,6 +90,9 @@ extension Workspace {
     /// Nothing happens when the note isn't the one open any more.
     func restore(_ text: String, in target: VersionTarget, actionName: String) {
         guard target.isCurrent(), target.note.isLoaded else { return beep() }
+        if deferEmbeddedContentMutation(editor: target.editor, isCurrent: target.isCurrent, { [weak self] in
+            self?.restore(text, in: target, actionName: actionName)
+        }) { return }
         target.note.update(text: target.editor.text)
         target.note.keepCopyBeforeRestoring()
         target.editor.restore(text: text, actionName: actionName)

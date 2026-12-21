@@ -229,9 +229,11 @@ enum MarkdownSyntax {
 
     /// The line around a place in the text, without its line break.
     static func lineRange(at location: Int, in text: NSString) -> NSRange {
-        var range = text.lineRange(for: NSRange(location: min(location, text.length), length: 0))
-        if range.length > 0, text.character(at: NSMaxRange(range) - 1) == 10 { range.length -= 1 }
-        return range
+        var start = 0
+        var contentEnd = 0
+        text.getLineStart(&start, end: nil, contentsEnd: &contentEnd,
+                          for: NSRange(location: min(location, text.length), length: 0))
+        return NSRange(location: start, length: contentEnd - start)
     }
 
     static func contains(_ outer: NSRange, _ inner: NSRange) -> Bool {

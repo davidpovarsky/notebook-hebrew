@@ -55,6 +55,8 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     var conflict: Conflict?
     /// Called when the file changed on disk and the new text was taken in.
     @ObservationIgnored var onExternalChange: ((String) -> Void)?
+    /// Pending original renderer fields keep an external source in the existing conflict until the user resolves it.
+    @ObservationIgnored var hasPendingEmbeddedInput: (() -> Bool)?
     @ObservationIgnored var onMove: ((URL) -> Void)?
     @ObservationIgnored var onDelete: (() -> Void)?
     /// Called when the text came in, read in the background.
@@ -774,6 +776,12 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     private func takeIn(_ disk: String, modified: Date?) {
         guard disk != savedText else { return }
         if let modified { self.modified = modified }
+        // Native source can still equal its saved version while an original renderer owns uncommitted fields.
+        // Keep the incoming source in the original conflict instead of replacing the editor beneath that input.
+        if disk != text, hasPendingEmbeddedInput?() == true, !isClosed {
+            conflict = Conflict(otherText: disk, source: String(localized: "another device", bundle: .module), date: self.modified)
+            return
+        }
         if disk == text {
             savedText = disk
         } else if text == savedText {
@@ -1065,5 +1073,48 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         }
         wantsRead = true
         next()
+    }
+}
+
+
+// MARK: - Original native document persistence for inline content
+
+extension NoteDocument {
+    var isEmbeddedContentDraftEditable: Bool {
+        isLoaded && !isClosed && !isDeleted.withLock { $0 }
+    }
+
+    var isEmbeddedContentWritable: Bool {
+        isLoaded && !isClosed && conflict == nil && !isDeleted.withLock { $0 }
+    }
+
+    /// This waits for the existing file coordinator, atomic replacement, conflict handling and
+    /// recovery queue. It never publishes a renderer ACK for a move, conflict or failed write.
+    @MainActor
+    func persistEmbeddedContent(_ receipts: [NotebookEmbeddedContentCommit], from editor: EditorController,
+                                generation: Int) async throws {
+        guard isLoaded, !isClosed, conflict == nil, editor.loadCount == generation,
+              editor.embeddedContentBinding?.document === self else {
+            throw NotebookEmbeddedContentError.closed
+        }
+        typed(in: editor)
+        saveNow()
+        await saved()
+        try Task.checkCancellation()
+        guard isLoaded, !isClosed, conflict == nil, !hasUnsavedChanges,
+              moves == 0, !isDeleted.withLock({ $0 }), editor.loadCount == generation,
+              editor.embeddedContentBinding?.document === self else {
+            throw NotebookEmbeddedContentError.notDurable
+        }
+        let saved = NotebookEmbeddedContentFormat.scan(savedText, syntax: editor.syntax)
+        guard !saved.hasInvalidDocumentIdentity else {
+            throw NotebookEmbeddedContentError.ambiguousDocumentIdentity
+        }
+        for receipt in receipts {
+            guard saved.documentID == receipt.reference.documentID,
+                  saved.blocks.contains(where: {
+                      $0.content.reference == receipt.reference && $0.content.operationID == receipt.operationID
+                  }) else { throw NotebookEmbeddedContentError.notDurable }
+        }
     }
 }

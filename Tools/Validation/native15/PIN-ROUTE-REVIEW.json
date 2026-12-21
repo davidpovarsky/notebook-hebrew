@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "predecessorCICommit": "be6318ff628e1c67a1aabb7466393e45812856c3",
+  "predecessorRunID": 49120877456,
+  "sourceSHA": "be6318ff628e1c67a1aabb7466393e45812856c3",
+  "sourceFirstParentSHA": "93c66cb2d009f300f512bfa633f1d8cb0a17cbc7",
+  "productSourceBytesExactlyEqual": "93c66cb2d009f300f512bfa633f1d8cb0a17cbc7",
+  "producerSHA": "621ab8ce82f122063c0c879219cfa1b1d93fd229",
+  "manifestSHA256": "aba4b2517dfe834978d8fdd413b88dfc5031d8e2072f77019e008ef6f23db070",
+  "fileCount": 2122,
+  "controlChanges": [
+    {
+      "path": "Tools/Validation/native15/test_only.py",
+      "beforeSHA256": "6d20a4f9ea742f388352abbc49f0cdcedf36b541952356be02736f2634c9ad9e",
+      "afterSHA256": "8d03893d72e81924ba26fb01cc85df77949980d008b363c14010bd174d5a2edc"
+    },
+    {
+      "path": "Tools/Validation/native15/coordinator.py",
+      "beforeSHA256": "5552fcca0d3db7b82ff0395ea9eb0f575126922b64d1c8f6ae3e30050e4c4894",
+      "afterSHA256": "5552fcca0d3db7b82ff0395ea9eb0f575126922b64d1c8f6ae3e30050e4c4894"
+    },
+    {
+      "path": "Tools/Validation/native15/submit_gui_job.py",
+      "beforeSHA256": "fd93e57569715d3f556f92a0a181224ee90a97b78836684fe29d9462d118de9e",
+      "afterSHA256": "fd93e57569715d3f556f92a0a181224ee90a97b78836684fe29d9462d118de9e"
+    },
+    {
+      "path": "Tools/Validation/native15/build_only.py",
+      "beforeSHA256": "801cde16d82e7024d9c8e42fe2e8759bcf0c5e1e21af316aabb9ce210c03b21b",
+      "afterSHA256": "99fbf318b63d08eb161fa4f4accae9a599c99838839a5d977aa9d43152285cb7"
+    },
+    {
+      "path": "Tools/Validation/native15/ci_support.py",
+      "beforeSHA256": "21d538f55b48361e485a83e22623f4f840ce7557b9b586d62dd0c6cf5b2ac654",
+      "afterSHA256": "c2971842057ae16f9c8b2f6f7b39097e4b70488bc541426148fd384f5a786bc1"
+    }
+  ],
+  "originalFourPinsUnchanged": true,
+  "packageSwiftFilesUnchanged": true,
+  "testBodiesFilterParserUnchanged": true,
+  "originalPinVerifierUnchanged": true,
+  "combinedResolveDeadlineSeconds": 240,
+  "buildDeadlineSeconds": 900,
+  "outerBuildDeadlineSeconds": 1260,
+  "original15NativeDeadlineSeconds": 300,
+  "pinCorrection": "Original CLI named resolve swiftmath --version1.7.3 after natural resolve; --skip-update and remaining240s. No manual root lock or source manifest edits.",
+  "failedActualVersions": [
+    {
+      "identity": "beautiful-mermaid-swift",
+      "observed": "1.0.4",
+      "expected": "1.0.4"
+    },
+    {
+      "identity": "elk-swift",
+      "observed": "1.0.2",
+      "expected": "1.0.2"
+    },
+    {
+      "identity": "swiftmath",
+      "observed": "1.8.0",
+      "expected": "1.7.3"
+    },
+    {
+      "identity": "swiftsoup",
+      "observed": "2.14.4",
+      "expected": "2.14.4"
+    }
+  ],
+  "failedActualRevisionLimitation": "Original controller stopped before exporting its natural root lock; exact resolved revision hashes for those four were not emitted. Their actual versions above are in original resolve.log. The successor preserves the root lock and workspace state before validation and continues to require all original four exact revisions and versions.",
+  "sourceDiagnosis": "NotebookKit permits SwiftMath from1.7.3 but its pinned lock is transitive to the MiniApps root and was not read as the root lock. Five original Hanlin621 package manifests contain no SwiftMath1.8 constraint. A real downstream solver conflict remains a failure, never a pin substitution.",
+  "primarySwiftPMReferences": [
+    "https://github.com/swiftlang/swift-package-manager/blob/main/Sources/Commands/PackageCommands/Resolve.swift",
+    "https://github.com/swiftlang/swift-package-manager/blob/main/Sources/Workspace/Workspace.swift"
+  ],
+  "sourceReferenceScope": "Official main source confirms named resolve requires existing state; installed Swift6.4.3 CLI help confirms supported version argument. No claim main is the Apple toolchain exact implementation.",
+  "status": "SOURCE_PREPARED_NATIVE_NOT_RUN",
+  "macAllocations": 0
+}
