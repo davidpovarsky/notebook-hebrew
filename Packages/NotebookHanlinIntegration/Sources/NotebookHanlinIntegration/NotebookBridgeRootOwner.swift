@@ -16,6 +16,28 @@ public struct NotebookHanlinBridgeConfiguration {
     }
 }
 
+/// Registration changes only. The authenticated Account owner must retain
+/// the original validator and device transport in its installation factory.
+/// This check cannot issue a session or grant access to any document.
+enum NotebookBridgeRegistrationError: Error {
+    case staleConfiguration
+    case unavailable
+}
+
+enum NotebookBridgeRegistration {
+    static func checkReplacement(revision: UUID, expected: UUID, current: UUID?, next: UUID?,
+                                 bundleIdentifier: String?, active: Bool) throws {
+        guard revision == expected, next == nil || next != current else {
+            throw NotebookBridgeRegistrationError.staleConfiguration
+        }
+        guard next != nil else { return } // Permit teardown even after application failure.
+        guard active, let bundleIdentifier,
+              bundleIdentifier.utf8.elementsEqual("com.davidpovarsky.NotebookHebrew".utf8) else {
+            throw NotebookBridgeRegistrationError.unavailable
+        }
+    }
+}
+
 struct NotebookBridgeMountKey: Hashable {
     let workspace: ObjectIdentifier
     let generation: UUID?
