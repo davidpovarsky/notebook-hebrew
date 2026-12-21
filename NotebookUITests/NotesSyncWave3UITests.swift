@@ -44,7 +44,8 @@ final class NotesSyncWave3UITests: XCTestCase {
         XCTAssertFalse(expected.sessionID.isEmpty)
 
         let definitions = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.NotebookHebrew")
-        let intent = definitions.intents["AppleNotesSyncIntent"].makeIntent(action: "syncStatus")
+        let status = definitions.enums["AppleNotesSyncAction"].makeCase("syncStatus")
+        let intent = definitions.intents["AppleNotesSyncIntent"].makeIntent(action: status)
         let response = try await intent.run()
         let value: String = try response.value
         let observed = try JSONDecoder().decode(ProgressReceipt.self, from: Data(value.utf8))
