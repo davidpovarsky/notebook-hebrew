@@ -11,6 +11,15 @@ import Testing
 /// network authorization. No model, credential, live session or document grant.
 @Suite(.timeLimit(.minutes(1))) @MainActor
 struct NotebookBridgeRootReplacementTests {
+    @Test func staleCallbackCannotTearDownApplicationRegistration() throws {
+        let owner = NotebookHanlinApplication.shared
+        let revision = owner.bridgeRegistrationRevision
+        #expect(throws: NotebookBridgeRegistrationError.staleConfiguration) {
+            try owner.replaceExternalBridge(nil, replacing: UUID())
+        }
+        #expect(owner.bridgeRegistrationRevision == revision)
+    }
+
     @Test func registrationRequiresOriginalHostAndCurrentConfiguration() throws {
         let first = UUID(), second = UUID(), revision = UUID()
         let app = "com.davidpovarsky.NotebookHebrew"
