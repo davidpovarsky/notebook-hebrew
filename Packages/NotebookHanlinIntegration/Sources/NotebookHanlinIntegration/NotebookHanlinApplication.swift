@@ -73,8 +73,31 @@ public final class NotebookHanlinApplication {
         #endif
     }
 
+    /// Observable in NotebookApp's existing editorExtensions. The native root
+    /// already suspends on source changes and drains a replaced configuration.
+    private var externalBridge: NotebookHanlinBridgeConfiguration?
+    // Local callback fence only. Never sent to Account or used as a session ID.
+    public private(set) var bridgeRegistrationRevision = UUID()
+
+    /// The owner revokes the old authority before replacing its installation
+    /// factory. A delayed callback cannot overwrite another account's mount.
+    public func replaceExternalBridge(_ next: NotebookHanlinBridgeConfiguration?,
+                                      replacing expectedRevision: UUID) throws {
+        #if canImport(AI_Hanlin)
+        let active = phase == .active && context != nil && scopes != nil
+        #else
+        let active = false
+        #endif
+        try NotebookBridgeRegistration.checkReplacement(
+            revision: bridgeRegistrationRevision, expected: expectedRevision,
+            current: externalBridge?.generation, next: next?.generation,
+            bundleIdentifier: Bundle.main.bundleIdentifier, active: active)
+        bridgeRegistrationRevision = UUID()
+        externalBridge = next
+    }
+
     public func workspaceExtension(torahHost: NotebookWorkspaceTorahHost) -> NotebookWorkspaceExtension {
-        NotebookHanlinWorkspace.workspaceExtension(torahHost: torahHost)
+        NotebookHanlinWorkspace.workspaceExtension(torahHost: torahHost, bridgeConfiguration: externalBridge)
             .decoratingRoot { [self] content, _ in
                 content.task { await self.activate(torahHost: torahHost) }
             }
@@ -248,6 +271,8 @@ public final class NotebookHanlinApplication {
     func retireAndDrain() async throws {
         if let retirement { try await retirement.value; return }
         phase = .retiring
+        bridgeRegistrationRevision = UUID()
+        externalBridge = nil
         scopes?.closeAdmission()
         startup?.cancel()
         let task = Task { @MainActor [self] in
