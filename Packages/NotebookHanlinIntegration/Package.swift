@@ -18,7 +18,7 @@ if let root = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_ROOT"] {
     inspector = .package(name: "TorahInspectorKit", path: root)
 } else {
     inspector = .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
-        revision: "e856a2ce36460f5a29ff71447fdb764f60446865")
+        revision: "9b09ea0eb8d5fea2845882d42ce12f8600121321")
 }
 
 let package = Package(
