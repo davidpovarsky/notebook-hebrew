@@ -115,6 +115,18 @@ final class HebrewEditorTests: XCTestCase {
         XCTAssertEqual((h.text as NSString).substring(with: content), "שלום abc עולם")
     }
 
+    func testMixedTableCellCaretsAreAtTheLettersTheyComeBefore() throws {
+        let h = EditorHarness("| שם |\n| --- |\n| שלום abc |")
+        h.caret(h.range(of: "abc").location + 1)
+        let drawn = try XCTUnwrap(h.editor.gridDrawing(try XCTUnwrap(h.editor.activeGrid)))
+        let carets = try (0...8).map { try XCTUnwrap(drawn.model.caretRect(row: 1, column: 0, at: $0, in: drawn.rect)) }
+        for place in 1...4 { XCTAssertLessThan(carets[place].minX, carets[place - 1].minX, "Hebrew goes left at \(place)") }
+        for place in 6...8 { XCTAssertGreaterThan(carets[place].minX, carets[place - 1].minX, "English goes right at \(place)") }
+        for place in [0, 1, 2, 3, 6, 7] {
+            XCTAssertEqual(drawn.model.offset(row: 1, column: 0, at: CGPoint(x: carets[place].minX, y: carets[place].midY), in: drawn.rect), place, "a click goes where the caret is drawn")
+        }
+    }
+
     func testPastedMixedTextStaysInItsHebrewCell() throws {
         let source = "| שם | English |\n| --- | --- |\n| שלום | world |"
         let h = EditorHarness(source)

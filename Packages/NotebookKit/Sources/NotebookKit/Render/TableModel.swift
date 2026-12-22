@@ -671,14 +671,40 @@ enum CellText {
 
 extension NSLayoutManager {
     /// Where the caret can go on the line fragment with this character, as TextKit places it: in the order of the
-    /// text, each with its distance from the fragment's left edge, between whole characters only.
+    /// text, each with its distance from the fragment's left edge, between whole characters only. Where Hebrew meets
+    /// English TextKit has two places for one caret; this is the one at the letter that follows, or after the last
+    /// letter at the end of the text.
     func insertionPoints(forCharacterAt index: Int) -> [(index: Int, x: CGFloat)] {
-        let count = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: false, inDisplayOrder: false, positions: nil, characterIndexes: nil)
+        let primary = linePoints(forCharacterAt: index, alternate: false)
+        let alternate = Dictionary(linePoints(forCharacterAt: index, alternate: true).map { ($0.index, $0.x) }, uniquingKeysWith: { first, _ in first })
+        return primary.map { point in
+            guard let other = alternate[point.index], abs(other - point.x) > 0.5, let edge = letterEdge(at: point.index) else { return point }
+            return abs(other - edge) < abs(point.x - edge) ? (index: point.index, x: other) : point
+        }
+    }
+
+    private func linePoints(forCharacterAt index: Int, alternate: Bool) -> [(index: Int, x: CGFloat)] {
+        let count = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: alternate, inDisplayOrder: false, positions: nil, characterIndexes: nil)
         guard count > 0 else { return [] }
         var positions = [CGFloat](repeating: 0, count: count)
         var indexes = [Int](repeating: 0, count: count)
-        _ = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: false, inDisplayOrder: false, positions: &positions, characterIndexes: &indexes)
+        _ = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: alternate, inDisplayOrder: false, positions: &positions, characterIndexes: &indexes)
         return zip(indexes, positions).map { (index: $0, x: $1) }
+    }
+
+    /// Where the letter at a place starts, by the direction it is written in, or where the last one ends for the
+    /// place after it: its distance from the line fragment's left edge.
+    private func letterEdge(at place: Int) -> CGFloat? {
+        let length = textStorage?.length ?? 0
+        guard length > 0, let container = textContainers.first else { return nil }
+        let glyph = glyphIndexForCharacter(at: min(place, length - 1))
+        guard glyph < numberOfGlyphs else { return nil }
+        var level: UInt8 = 0
+        getGlyphs(in: NSRange(location: glyph, length: 1), glyphs: nil, properties: nil, characterIndexes: nil, bidiLevels: &level)
+        let box = boundingRect(forGlyphRange: NSRange(location: glyph, length: 1), in: container)
+        let line = lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil)
+        let startsAtRight = level & 1 != 0
+        return (startsAtRight == (place < length) ? box.maxX : box.minX) - line.minX
     }
 
     /// The caret's distance from its line fragment's left edge at a place in a text this long, shared by drawing the
