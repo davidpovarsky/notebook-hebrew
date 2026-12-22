@@ -12,7 +12,7 @@ if let inspectorRoot = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_
     inspectorDependency = .package(name: "TorahInspectorKit", path: inspectorRoot)
 } else {
     inspectorDependency = .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
-                                  revision: "49d38b4d16312a56a93b9d84333a27872568340e")
+                                  revision: "078bdcee304bbef7c11599f48a7d3693032d0ab1")
 }
 guard let originalSDKRoot = ProcessInfo.processInfo.environment["NOTEBOOK_UNIFIED_DOCUMENTS_ROOT"],
       originalSDKRoot.hasPrefix("/"),
