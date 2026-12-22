@@ -1,14 +1,14 @@
 # Notebook · מחברות בעברית
 
 <!-- code-atlas-live-sync-20261221 -->
-## קטלוג חי לענף הנוכחי (`codex/board02-notebook`)
+## קטלוג חי לענף הנוכחי (`upstream-sync/notebook-hebrew-20261222`)
 
-- **מאגר:** `davidpovarsky/notebook-hebrew` · **ענף:** `codex/board02-notebook` · **בסיס מסונכרן:** `a89820201395` · **תאריך סנכרון:** `2026-12-21`
-- **סה״כ נתיבים במעקב (אחרי ניקיון):** `572` · **תיקיות קוד:** `30`
+- **מאגר:** `davidpovarsky/notebook-hebrew` · **ענף:** `upstream-sync/notebook-hebrew-20261222` · **בסיס מסונכרן:** `d1027c460b2f` · **תאריך סנכרון:** `2026-12-22`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `581` · **תיקיות קוד:** `30`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
 
-### עץ ברמה העליונה (codex/board02-notebook)
+### עץ ברמה העליונה (upstream-sync/notebook-hebrew-20261222)
 
 ```text
   .bundle/  (1)
@@ -20,7 +20,7 @@
   CODE_ATLAS.md
   CONTRIBUTING.md
   Config/  (16)
-  Design/  (75)
+  Design/  (77)
   Documentation/  (1)
   EVIDENCE_ARCHIVE.md
   Gemfile
@@ -31,11 +31,11 @@
   NotebookQuickLook/  (6)
   NotebookShare/  (8)
   NotebookThumbnail/  (6)
-  NotebookUITests/  (22)
+  NotebookUITests/  (23)
   NotebookWidgets/  (19)
   PLAN.md
   PRIVACY.md
-  Packages/  (319)
+  Packages/  (325)
   README.md
   SECURITY.md
   Tools/  (19)
@@ -43,13 +43,13 @@
   fastlane/  (18)
 ```
 
-### התפלגות נתיבים (codex/board02-notebook)
+### התפלגות נתיבים (upstream-sync/notebook-hebrew-20261222)
 
 | סוג משוער | כמות | דוגמאות |
 |---|---:|---|
-| מסכים וממשק | 184 | `Design/screenshots/app-store/creative/header.mp4` · `Design/screenshots/app-store/creative/header.png` |
-| מימוש | 132 | `Config/notebookkit-resources.sh` · `Notebook/NotebookApp.swift` |
-| בדיקות | 105 | `NotebookUITests/AppleNotesImportUITests.swift` · `NotebookUITests/DeleteFlowUITests.swift` |
+| מסכים וממשק | 188 | `Design/screenshots/app-store/creative/header.mp4` · `Design/screenshots/app-store/creative/header.png` |
+| מימוש | 133 | `Config/notebookkit-resources.sh` · `Notebook/NotebookApp.swift` |
+| בדיקות | 109 | `NotebookUITests/AppleNotesImportUITests.swift` · `NotebookUITests/DeleteFlowUITests.swift` |
 | משאבים ונכסים | 88 | `.bundle/config` · `.gitignore` |
 | בנייה וכלים | 27 | `.github/CODEOWNERS` · `.github/ISSUE_TEMPLATE/bug_report.md` |
 | תיעוד | 25 | `AGENTS.md` · `CHANGELOG.md` |

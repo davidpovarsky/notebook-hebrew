@@ -1,18 +1,18 @@
-# notebook-hebrew · מפת תיקיות מימוש חיה (codex/board02-notebook)
+# notebook-hebrew · מפת תיקיות מימוש חיה (upstream-sync/notebook-hebrew-20261222)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/board02-notebook` · גרסה `a898202013` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `upstream-sync/notebook-hebrew-20261222` · גרסה `d1027c460b` · סונכרן `2026-12-22`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
-| `Packages/NotebookKit/Tests/NotebookKitTests` | 81 | בדיקות | `Packages/NotebookKit/Tests/NotebookKitTests/AppReviewTests.swift` |
-| `Packages/NotebookKit/Sources/NotebookKit/UI` | 79 | מסכים וממשק | `Packages/NotebookKit/Sources/NotebookKit/UI/Acknowledgements.swift` |
+| `Packages/NotebookKit/Tests/NotebookKitTests` | 84 | בדיקות | `Packages/NotebookKit/Tests/NotebookKitTests/AppReviewTests.swift` |
+| `Packages/NotebookKit/Sources/NotebookKit/UI` | 81 | מסכים וממשק | `Packages/NotebookKit/Sources/NotebookKit/UI/Acknowledgements.swift` |
 | `Packages/NotebookKit/Sources/NotebookKit/Editor` | 44 | מימוש · מסכים וממשק · שירותים וליבה | `Packages/NotebookKit/Sources/NotebookKit/Editor/DrawingCanvas+AppKit.swift` |
 | `Packages/NotebookKit/Sources/NotebookKit/Files` | 32 | מימוש | `Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesImport.swift` |
-| `NotebookUITests` | 21 | בדיקות | `NotebookUITests/AppleNotesImportUITests.swift` |
+| `NotebookUITests` | 22 | בדיקות | `NotebookUITests/AppleNotesImportUITests.swift` |
 | `Packages/NotebookKit/Sources/NotebookKit/UI/iOS` | 17 | מסכים וממשק | `Packages/NotebookKit/Sources/NotebookKit/UI/iOS/Attachments.swift` |
 | `Packages/NotebookKit/Sources/NotebookKit/Markdown` | 11 | מימוש | `Packages/NotebookKit/Sources/NotebookKit/Markdown/AsciiDocInlineParser.swift` |
 | `Packages/NotebookKit/Sources/NotebookKit/Debug` | 10 | מימוש | `Packages/NotebookKit/Sources/NotebookKit/Debug/DebugFolderIcons.swift` |
-| `Packages/NotebookKit/Sources/NotebookKit/Index` | 8 | מימוש | `Packages/NotebookKit/Sources/NotebookKit/Index/FuzzyMatch.swift` |
+| `Packages/NotebookKit/Sources/NotebookKit/Index` | 9 | מימוש | `Packages/NotebookKit/Sources/NotebookKit/Index/CalendarMonth.swift` |
 | `Tools` | 6 | מימוש · מסכים וממשק · שירותים וליבה | `Tools/app-store-media.sh` |
 | `NotebookWidgets` | 5 | מימוש | `NotebookWidgets/NewNoteControl.swift` |
 | `Packages/NotebookKit/Sources/NotebookCapture` | 5 | מימוש | `Packages/NotebookKit/Sources/NotebookCapture/AppGroup.swift` |
