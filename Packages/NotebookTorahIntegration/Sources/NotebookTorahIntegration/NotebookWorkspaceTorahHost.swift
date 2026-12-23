@@ -839,43 +839,7 @@ private struct NotebookWorkspaceTorahModifier: ViewModifier {
     }
 
     private func lookup(for presentation: NotebookTorahLookupPresentation) -> some View {
-        NavigationStack {
-            Form {
-                if let options = host.runtime?.sourceOptions, !options.isEmpty {
-                    Picker(String(localized: "Source provider", bundle: .module), selection: Binding(get: presentation.sourceID, set: presentation.setSourceID)) {
-                        ForEach(options) { Text($0.title).tag($0.id) }
-                    }
-                    .disabled(host.isResolving)
-                }
-                TextField(String(localized: "Reference or book", bundle: .module), text: Binding(get: presentation.query, set: presentation.setQuery))
-                    .disabled(host.isResolving)
-                    .onSubmit { presentation.resolve() }
-                if let selected = host.runtime?.sourceOptions.first(where: { $0.id == host.selectedSourceID }) {
-                    Text(selected.isOnline
-                        ? String(localized: "Only this typed reference will be sent to the selected online source.", bundle: .module)
-                        : String(localized: "Read from the installed shared Otzaria corpus on this device.", bundle: .module))
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                } else if let provider = host.runtime?.onlineSourceName {
-                    Text(String(localized: "This reference will be requested from \(provider) online.", bundle: .module))
-                }
-                if host.isResolving { ProgressView() }
-            }
-            .navigationTitle(String(localized: "Torah Source", bundle: .module))
-            #if os(iOS)
-            .navigationBarTitleDisplayMode(.inline)
-            #endif
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(String(localized: "Cancel", bundle: .module), role: .cancel) { presentation.cancel() }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(String(localized: "Open", bundle: .module)) { presentation.resolve() }
-                        .disabled(host.isResolving || presentation.query().trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                }
-            }
-            .frame(minWidth: 320, minHeight: 260)
-        }
+        NotebookTorahLookupForm(host: host, presentation: presentation)
     }
 
     @ViewBuilder

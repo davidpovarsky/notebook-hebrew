@@ -31,6 +31,9 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Changed
 
+- The panel with Torah sources, and the sheet that asks which source to open, look like the rest of Notebook: its
+  colours, cards, buttons and search field. Sources are set as your notes are, in the typeface, size and line spacing
+  you chose in Settings › Text.
 - On the Mac, the outline on the right reaches the top of the window, as the sidebar on the left does: the toolbar ends
   at its edge and its button sits above it. With the outline hidden, the button is at the end of the toolbar, where it
   was.
