@@ -296,7 +296,8 @@ extension EditorController {
         try? FileManager.default.createDirectory(at: assets, withIntermediateDirectories: true)
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "yyyy-MM-dd HH.mm.ss"
+        // The original's name, without its English word in a Hebrew one.
+        formatter.dateFormat = NotebookLocalization.isRightToLeft ? "yyyy-MM-dd HH.mm.ss" : "yyyy-MM-dd 'at' HH.mm.ss"
         let note = delegate?.editorNoteName(self) ?? String(localized: "Note", bundle: .module)
         let base = String(localized: "\(note) drawing \(formatter.string(from: Date()))", bundle: .module)
         for counter in 1... {

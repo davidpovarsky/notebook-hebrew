@@ -928,7 +928,7 @@ struct TodoRowView: View {
                 TodoCircle(mark: isTicked ? .done : mark)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(isTicked ? String(localized: "Completed", bundle: .module) : String(localized: "Mark as Done", bundle: .module))
+            .accessibilityLabel(isTicked ? String(localized: "todo.done", defaultValue: "Done", bundle: .module) : String(localized: "Mark as Done", bundle: .module))
             VStack(alignment: .leading, spacing: 3) {
                 // The fields take the place of the words and lines where they are, without a fade: they look the same.
                 if let editing, case .todo = row {

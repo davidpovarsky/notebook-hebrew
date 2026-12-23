@@ -121,6 +121,8 @@ private final class NotebookEmbeddedBackgroundSave {
     private var requestedAgain = false
 
     func request(workspace: Workspace, backgroundTime: Bool) {
+        // Before this returns, as in the original: iOS may suspend Notebook before a task gets its turn.
+        if task == nil, workspace.savesWithoutEmbeddedContent { return workspace.saveAll() }
         requestedAgain = true
         if backgroundTime, lease == .invalid {
             leaseGeneration &+= 1
