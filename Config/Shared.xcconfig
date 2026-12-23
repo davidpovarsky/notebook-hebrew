@@ -53,9 +53,14 @@ CODE_SIGN_ENTITLEMENTS[sdk=macosx*] = $(NOTEBOOK_MAC_ENTITLEMENTS)
 // Sensitive notifications. Debug and Release keep the folders you hide, your reminders and the versions of your notes
 // on the device, so they run in the Simulator without a team, and on your own iPhone or iPad with a free one, which
 // can't have iCloud. In the Simulator they have the App Group.
+//
+// The app, but none of its extensions, also reads the Torah library Maayanot keeps in group.com.davidpovarsky.itorah.
+// The Simulator needs no profile for that group. The App Store build gets it from Notebook-iOS-TorahLibrary.entitlements,
+// not chosen yet: until the group is given to the app's identifier and is in its profile, signing with it fails, and
+// with it every TestFlight build. Then NOTEBOOK_IOS_ENTITLEMENTS[config=AppStore] below names that file.
 NOTEBOOK_IOS_ENTITLEMENTS =
-NOTEBOOK_IOS_ENTITLEMENTS[config=Debug][sdk=iphonesimulator*] = Config/AppGroup.entitlements
-NOTEBOOK_IOS_ENTITLEMENTS[config=Release][sdk=iphonesimulator*] = Config/AppGroup.entitlements
+NOTEBOOK_IOS_ENTITLEMENTS[config=Debug][sdk=iphonesimulator*] = Config/Notebook-iOS-Simulator.entitlements
+NOTEBOOK_IOS_ENTITLEMENTS[config=Release][sdk=iphonesimulator*] = Config/Notebook-iOS-Simulator.entitlements
 NOTEBOOK_IOS_ENTITLEMENTS[config=AppStore] = Config/Notebook-iOS.entitlements
 CODE_SIGN_ENTITLEMENTS[sdk=iphone*] = $(NOTEBOOK_IOS_ENTITLEMENTS)
 

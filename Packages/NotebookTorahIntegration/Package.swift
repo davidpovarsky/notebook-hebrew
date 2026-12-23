@@ -25,6 +25,19 @@ guard originalSDKRoot.hasPrefix("/"),
     fatalError("Initialize the pinned Vendor/UnifiedDocuments submodule or set NOTEBOOK_UNIFIED_DOCUMENTS_ROOT to the verified original checkout containing Modules/PinkhaKit and Modules/PinkhaSharedTorah.")
 }
 
+// The reader of the installed library and its search engine. The same choice as in PinkhaSharedTorah's manifest, whose
+// revision this has to match: SwiftPM refuses two revisions of one package. Tools/Torah/prepare-corpus.py sets the root.
+let corpus: Package.Dependency
+if let root = ProcessInfo.processInfo.environment["OTZARIA_SHARED_CORPUS_ROOT"] {
+    guard root.hasPrefix("/"), FileManager.default.fileExists(atPath: root + "/Package.swift") else {
+        fatalError("OTZARIA_SHARED_CORPUS_ROOT must name the verified original Maktabah checkout.")
+    }
+    corpus = .package(name: "Maktabah", path: root)
+} else {
+    corpus = .package(url: "https://github.com/davidpovarsky/Maktabah.git",
+                      revision: "a2a44d34d312fa2eb229a6b4e003ed88b068faad")
+}
+
 let package = Package(
     name: "NotebookTorahIntegration",
     defaultLocalization: "en",
@@ -33,6 +46,7 @@ let package = Package(
     dependencies: [
         .package(path: "../NotebookKit"),
         inspectorDependency,
+        corpus,
         .package(name: "PinkhaKit", path: originalSDKRoot + "/Modules/PinkhaKit"),
         .package(name: "PinkhaSharedTorah", path: originalSDKRoot + "/Modules/PinkhaSharedTorah"),
     ],
@@ -43,12 +57,15 @@ let package = Package(
             .product(name: "TorahInspectorUI", package: "TorahInspectorKit"),
             .product(name: "PinkhaKit", package: "PinkhaKit"),
             .product(name: "PinkhaSharedTorah", package: "PinkhaSharedTorah"),
+            .product(name: "OtzariaSharedCorpus", package: "Maktabah"),
+            .product(name: "OtzariaSharedZayit", package: "Maktabah"),
         ], resources: [.process("Resources/Localization")]),
         .testTarget(name: "NotebookTorahIntegrationTests", dependencies: [
             "NotebookTorahIntegration",
             .product(name: "NotebookKit", package: "NotebookKit"),
             .product(name: "PinkhaKit", package: "PinkhaKit"),
+            .product(name: "PinkhaSharedTorah", package: "PinkhaSharedTorah"),
             .product(name: "TorahInspectorCore", package: "TorahInspectorKit"),
-        ]),
+        ], linkerSettings: [.linkedLibrary("sqlite3")]),
     ]
 )

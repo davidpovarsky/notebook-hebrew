@@ -11,13 +11,10 @@ hosts through the same NotebookScene and Workspace. The original Mac toolbar
 and iOS More menu expose each original action separately. Each invocation
 captures its own native selection; no binding is shared between consumers.
 
-The app installs the original Sefaria source owner without issuing a request.
-The owner uses the pinned original PinkhaSharedTorahService with no local runtime.
-An explicit typed reference lookup prepares only its original Sefaria registration,
-and the existing Inspector then receives that same registry for explicit search.
-Only those user actions reach the original PinkhaKit transport. Original source
-identity and live transfer verification remain attached to the selected edition;
-this does not enable an Otzaria corpus, Zayit binary, shared writes or an AI grant.
+The app installs `NotebookTorahSources`: the Torah library on the device and
+Sefaria, as two sources you choose between, without opening either or issuing a
+request. See "The library on the device" below. Original source identity and live
+transfer verification remain attached to the selected edition.
 The original Inspector Insert gesture is authorized against a fresh capture of
 the same current note, saved modification, selection range and exact selected
 text. The host independently revalidates its retained original binding before
@@ -28,16 +25,42 @@ This application composition is an unqualified integration candidate. The actual
 new graph, online source, native Inspector visuals and two-action routing still
 require acceptance. See [the exact source and gates](../../Documentation/QA/Notebook-Torah-App-Composition-20261209.md).
 
-The recovered shared corpus owner remains available for its original qualified
-host. It is not installed by this source-only online composition: the original
-native Zayit artifact, entitled shared container, actual corpus and original
-source-relation owner remain separate gates. No local corpus failure is silently
-retried online, and no new database, corpus copy or synchronization engine is made.
+No local failure is retried online, and no new database, corpus copy or
+synchronization engine is made. The source-relation owner remains a separate gate.
 
 Missing canonical Hanlin conversation authority leaves AI unavailable. A local
 file URL is not a Unified Documents identity or an external write token. The
 original SDK mapping owner must provide that binding and the real shared
 conversation factory before common AI document tools can be advertised.
+
+## The library on the device
+
+Maayanot downloads, updates and repairs it, in the App Group
+`group.com.davidpovarsky.itorah`. Notebook reads that copy. `seforim.db` holds the
+texts and the links; the Zayit index beside it is what the search opens.
+
+| | Texts and links | Search |
+| --- | --- | --- |
+| iPhone, iPad | yes | when the build has the engine |
+| Mac | from a folder you choose in Settings | no: the engine has no Mac binary |
+
+Library `v44-20261218123905` has an index of schema 3. Notebook opens it only with
+TorahInspectorKit `d2944ba` or later, and the search only with a Maktabah whose
+engine has the same schema. Older ones say that the library doesn't match. The
+submodule's manifests still pin older revisions of both, and SwiftPM refuses two
+revisions of one package, so a build for this library uses checkouts:
+
+    eval "$(python3 Tools/Torah/prepare-corpus.py)"
+
+Set `TorahInspectorKit`'s revision in this package's manifest first; the script
+reads it from there. It says so when a revision doesn't open the library's schema.
+
+On iPhone and iPad the app needs the App Group. Simulator builds have it. For the
+App Store build, enable the group for the app's identifier, renew the profile, and
+choose `Config/Notebook-iOS-TorahLibrary.entitlements` in `Config/Shared.xcconfig`.
+Apps share a group only when the same team signs both.
+
+The first read of a run checks the database's SHA-256, over all 4.4 GB of it.
 
 ## Host integration
 

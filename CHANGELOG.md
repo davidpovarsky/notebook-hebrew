@@ -24,6 +24,10 @@ versions follow [semantic versioning](https://semver.org).
   through the months, and a click on a day lists its to-dos and reminders under the month, to tick or open. Drag a
   to-do from the list onto a day and its date moves in its note, keeping the time it had; ⌘Z puts the old date back.
   With To-dos limited to a folder, the month shows only that folder's. It starts closed and stays as you leave it.
+- The Torah panel can read the library Maayanot downloads to the device: its books and the links between them, and on
+  iPhone and iPad its search, in builds that include the search engine. Settings › Torah Library shows what is
+  installed; on the Mac you choose the library's folder there. Sefaria stays a source of its own, online, and Notebook
+  never turns to it by itself when the library can't be read.
 
 ### Changed
 
