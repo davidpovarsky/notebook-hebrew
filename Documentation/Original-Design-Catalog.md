@@ -547,6 +547,7 @@ Upstream says Hebrew and Arabic paragraphs still run from the left, with list ma
 
 - [ ] `leading` / `trailing` instead of left / right. Mirror the position only; sizes, gaps and colours stay.
 - [ ] `chevron.backward` / `.forward` instead of `chevron.left` / `.right`. Upstream has fixed ones at `NK/UI/MainView.swift:92`, `NK/UI/Menus/MenuEntry.swift:292`, `NK/UI/CalendarPanel.swift:59`, `NK/UI/TodoSchedulePickers.swift:509`, `:558`, `:899`, `NK/UI/iOS/PhoneHome.swift:125` and `NK/UI/SidebarController.swift:1475`.
+- [ ] Leave the angle of `rotationEffect` as it is: SwiftUI mirrors the turn right to left. Changing it for Hebrew made the unfolded folder's chevron point up (seen in the simulator, 2026-12-23).
 - [ ] Direction per paragraph from its first strong letter, as the outline does it. Code blocks, addresses and formulas stay left to right.
 - [ ] Mirror what the editor draws at a fixed side, in RTL paragraphs only: heading tag (`NK/Editor/NotebookLayoutManager.swift:397`), bullet (`:469`), checkbox (`:484`), quote bar (`:489`), callout symbol (`:562`), front matter pill (`:590`), file card (`:633`), embedded note (`:677`), to-do pill (`:709`), link chip icon (`:499`).
 - [ ] Mirror table column order, the row handle and the add-column bar together (`NK/Render/TableModel.swift:303`, `:494`, `:500`), with hit testing and "Add Column Left / Right" still matching what is seen.
