@@ -25,7 +25,8 @@ final class MarkdownTextView: UITextView {
     /// As tall as the title's font needs.
     private var titleHeight: CGFloat { ceil(titleField.font?.lineHeight ?? 40) + 2 }
 
-    private var isCompact: Bool { bounds.width < 500 }
+    private var isCompact: Bool { Self.isCompact(bounds.width) }
+    private static func isCompact(_ width: CGFloat) -> Bool { width < 500 }
     private var titleTop: CGFloat { isCompact ? 10 : 28 }
     /// The line with the date under the title, as tall as the system's text size makes it.
     private var metaHeight: CGFloat { max(18, ceil(metaLabel.font.lineHeight) + 2) }
@@ -40,8 +41,9 @@ final class MarkdownTextView: UITextView {
         }
     }
     /// The space left and right of the text.
-    var sideMargin: CGFloat {
-        isCompact ? 20 : max(48, floor((bounds.width - EditorStyle.contentWidth) / 2))
+    var sideMargin: CGFloat { Self.sideMargin(forWidth: bounds.width) }
+    static func sideMargin(forWidth width: CGFloat) -> CGFloat {
+        isCompact(width) ? 20 : max(48, floor((width - EditorStyle.contentWidth) / 2))
     }
 
     override init(frame: CGRect, textContainer: NSTextContainer?) {
