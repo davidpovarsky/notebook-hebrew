@@ -71,7 +71,7 @@ struct FormatPanelView: View {
                             .lineLimit(1)
                             .padding(.horizontal, 12)
                             .frame(height: 46)
-                            .foregroundStyle(isOn ? Color.white : Color.primary)
+                            .foregroundStyle(isOn ? Color(Theme.onAccent) : Color.primary)
                             .background(isOn ? Color(Theme.accent) : Color.clear, in: .capsule)
                             .contentShape(.capsule)
                     }
@@ -106,7 +106,7 @@ struct FormatPanelView: View {
             Image(systemName: command.symbol)
                 .font(.system(size: 18, weight: .medium))
                 .frame(width: width, height: 46)
-                .foregroundStyle(isOn ? Color.white : Color.primary)
+                .foregroundStyle(isOn ? Color(Theme.onAccent) : Color.primary)
                 .background(isOn ? Color(Theme.accent) : Color(.tertiarySystemFill))
                 .contentShape(.rect)
         }

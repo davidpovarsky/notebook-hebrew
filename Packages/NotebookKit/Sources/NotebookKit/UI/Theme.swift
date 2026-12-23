@@ -6,6 +6,21 @@ import UIKit
 import NotebookCapture
 import SwiftUI
 
+#if os(iOS)
+/// Colours of the app that embeds the editor. One app has one accent, so it is set once, before the first
+/// `NotebookEditorSession`. Left nil, Notebook keeps its own ink blue with white on it.
+@MainActor
+public enum NotebookEditorAppearance {
+    nonisolated(unsafe) public internal(set) static var accent: UIColor?
+    nonisolated(unsafe) public internal(set) static var onAccent: UIColor?
+
+    public static func use(accent: UIColor?, onAccent: UIColor?) {
+        self.accent = accent
+        self.onAccent = onAccent
+    }
+}
+#endif
+
 /// Design tokens, the same as in Issues. Every colour has a light and a dark value.
 public enum Theme {
     #if os(macOS)
@@ -41,7 +56,10 @@ public enum Theme {
     #else
     /// Notebook's ink blue (`AccentColor`), the app's accent colour (the system has no accent of its own to choose on
     /// iPhone and iPad).
-    static let accent = UIColor(named: "AccentColor") ?? NSColor(light: 0x34508F, dark: 0x93ABE3)
+    static var accent: UIColor { NotebookEditorAppearance.accent ?? notebookAccent }
+    private static let notebookAccent = UIColor(named: "AccentColor") ?? NSColor(light: 0x34508F, dark: 0x93ABE3)
+    /// Symbols and text on a button filled with the accent.
+    static var onAccent: UIColor { NotebookEditorAppearance.onAccent ?? .white }
     #endif
     static let positive = NSColor(light: 0x2F9B67, dark: 0x4CB782)
     static let warning = NSColor(light: 0xB8791C, dark: 0xE5A84B)
