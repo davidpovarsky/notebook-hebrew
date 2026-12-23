@@ -756,7 +756,7 @@ public final class Workspace: NSObject {
                 + Self.singleFilesHint, removableLocation: location.id)
     }
 
-    private static let noFolderReason = String(localized: "The app it comes from gives other apps only single files, not folders, so Notebook can’t see what’s in it.", bundle: .module)
+    private static let noFolderReason = String(localized: "The selected item is a file, so Notebook can’t show it as a folder.", bundle: .module)
 
     /// What such an app does give: its files, which Open File keeps on their own (`Workspace+KeptFiles`).
     #if os(iOS)
