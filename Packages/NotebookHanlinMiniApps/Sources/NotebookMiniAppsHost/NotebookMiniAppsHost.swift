@@ -587,6 +587,9 @@ private struct NotebookMiniAppComposerView: View {
                 }
             }
             .navigationTitle(String(localized: "Add Mini App", bundle: .module))
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     if composer.inserted {
@@ -644,7 +647,7 @@ private struct NotebookMiniAppComposerView: View {
             Text(String(localized: "Open an editable note and try again.", bundle: .module))
         }
         #endif
-        .confirmationDialog(String(localized: "Discard this mini app?", bundle: .module), isPresented: $confirmsDiscard) {
+        .alert(String(localized: "Discard this mini app?", bundle: .module), isPresented: $confirmsDiscard) {
             Button(String(localized: "Discard", bundle: .module), role: .destructive) {
                 if composer.discard() { close() }
             }

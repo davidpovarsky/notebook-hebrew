@@ -10,7 +10,7 @@ struct NextcloudSettingsView: View {
     @State private var isConnecting = false
     @State private var formError: String?
     @State private var browser: NextcloudBrowseRequest?
-    @State private var confirming: NextcloudResolutionRequest?
+    @State private var confirming: NextcloudConflict?
 
     var body: some View {
         Form {
@@ -85,12 +85,14 @@ struct NextcloudSettingsView: View {
                 if !manager.conflicts.isEmpty {
                     Section {
                         ForEach(manager.conflicts) { conflict in
-                            VStack(alignment: .leading, spacing: 8) {
-                                Text(conflict.path).font(.headline)
-                                Text(String(localized: "Both versions are saved. Choose which version becomes the synchronized note.", bundle: .module)).font(.caption)
-                                Button(String(localized: "Keep this device’s version", bundle: .module)) { confirming = .init(conflict: conflict, resolution: .local) }
-                                Button(String(localized: "Use the server’s version", bundle: .module)) { confirming = .init(conflict: conflict, resolution: .server) }
+                            // One action a row: two buttons in one row of a form can both take the tap.
+                            Button { confirming = conflict } label: {
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text(conflict.path)
+                                    Text(String(localized: "Both versions are saved. Choose which version becomes the synchronized note.", bundle: .module)).font(.caption).foregroundStyle(.secondary)
+                                }
                             }
+                            .tint(.primary)
                         }
                     } header: { Text(String(localized: "Conflicts", bundle: .module)) }
                     .disabled(manager.isRunning)
@@ -108,15 +110,15 @@ struct NextcloudSettingsView: View {
         .sheet(item: $browser) { request in
             NextcloudFolderBrowser(client: request.client) { selected in folder = selected; browser = nil }
         }
-        .confirmationDialog(String(localized: "Resolve conflict?", bundle: .module), isPresented: Binding(get: { confirming != nil }, set: { if !$0 { confirming = nil } }), titleVisibility: .visible) {
-            if let request = confirming {
-                Button(String(localized: "Confirm selected version", bundle: .module)) {
-                    confirming = nil
-                    Task { await manager.resolve(request.conflict, keeping: request.resolution, workspace: workspace) }
-                }
-                Button(String(localized: "Cancel", bundle: .module), role: .cancel) { confirming = nil }
+        .alert(String(localized: "Resolve conflict?", bundle: .module), isPresented: Binding(get: { confirming != nil }, set: { if !$0 { confirming = nil } }), presenting: confirming) { conflict in
+            Button(String(localized: "Keep this device’s version", bundle: .module)) {
+                Task { await manager.resolve(conflict, keeping: .local, workspace: workspace) }
             }
-        } message: {
+            Button(String(localized: "Use the server’s version", bundle: .module)) {
+                Task { await manager.resolve(conflict, keeping: .server, workspace: workspace) }
+            }
+            Button(String(localized: "Cancel", bundle: .module), role: .cancel) {}
+        } message: { _ in
             Text(String(localized: "The selected version will replace the synchronized note. Recovery copies are kept. If either side changed again, synchronization will stop for another review.", bundle: .module))
         }
         #if os(iOS)
@@ -128,11 +130,6 @@ struct NextcloudSettingsView: View {
 private struct NextcloudBrowseRequest: Identifiable {
     let id = UUID()
     let client: WebDAVClient
-}
-
-private struct NextcloudResolutionRequest {
-    let conflict: NextcloudConflict
-    let resolution: NextcloudSyncEngine.Resolution
 }
 
 private struct NextcloudFolderBrowser: View {
@@ -151,13 +148,29 @@ private struct NextcloudFolderBrowser: View {
                 if !path.isEmpty {
                     Button(String(localized: "Parent folder", bundle: .module)) { path = path.split(separator: "/").dropLast().joined(separator: "/") }
                 }
-                if loading { ProgressView() }
-                if let error { Text(error).foregroundStyle(.red) }
                 ForEach(entries, id: \.path) { entry in
-                    Button { path = entry.path } label: { Label(entry.path.split(separator: "/").last.map(String.init) ?? entry.path, systemImage: "folder") }
+                    // As the folders to move a note to (`MoveSheet`).
+                    Button { path = entry.path } label: {
+                        Label {
+                            Text(entry.path.split(separator: "/").last.map(String.init) ?? entry.path)
+                        } icon: {
+                            Image(systemName: "folder").foregroundStyle(Color.accentColor)
+                        }
+                    }
+                    .tint(.primary)
+                }
+            }
+            .overlay {
+                if loading {
+                    WaitingIndicator(inCloud: false)
+                } else if let error {
+                    ContentUnavailableView(error, systemImage: "exclamationmark.icloud")
                 }
             }
             .navigationTitle(String(localized: "Choose server folder", bundle: .module))
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(String(localized: "Cancel", bundle: .module)) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {

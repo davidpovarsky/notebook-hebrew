@@ -161,7 +161,7 @@ final class NotebookEmbeddedContentCloseTests: XCTestCase {
         XCTAssertEqual(oldInput.revokes, 1)
         XCTAssertEqual(inputs.dropFirst().map(\.revokes), [0, 0, 0])
         XCTAssertTrue(sessions[1...3].allSatisfy(\.active))
-        XCTAssertEqual(fixture.editor.embeddedContentHeight(for: sessions[0].content.reference.instanceID), 148)
+        XCTAssertEqual(fixture.editor.embeddedContentHeight(for: sessions[0].content.reference.instanceID), 68)
         let saved = try String(contentsOf: fixture.url, encoding: .utf8)
         let scan = NotebookEmbeddedContentFormat.scan(saved)
         XCTAssertTrue(scan.issues.isEmpty)

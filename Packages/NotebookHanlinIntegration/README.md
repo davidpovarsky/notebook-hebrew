@@ -10,7 +10,9 @@ The actual `NotebookApp` links this product and decorates the existing
 source action, existing Inspector and original Workspace controller. The P3
 status strip and persistent settings button use `.topInset`, so the original
 settings remain reachable on the welcome screen and when a native toolbar is
-hidden. The same original settings sheet owns every action. Connection setup
+hidden. The strip is mounted only once a bridge is configured: the original
+Notebook has no bar above its screens, and without a bridge the strip offers
+nothing. The same original settings sheet owns every action. Connection setup
 is lazy and runs only from explicit Connect.
 
 ## Coherent original SDK

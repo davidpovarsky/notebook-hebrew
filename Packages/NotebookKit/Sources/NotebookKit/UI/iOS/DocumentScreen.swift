@@ -61,6 +61,7 @@ struct DocumentScreen: View {
                         }
                     }
                     .navigationTitle(ANSyncText.text("Append to the original note"))
+                    .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
                             Button(ANSyncText.text("Cancel")) { showingAppleNotesAppend = false }
@@ -284,17 +285,20 @@ struct DocumentScreen: View {
     private var moreMenu: some View {
         AppMenuButton {
             if isNote {
-                for editorExtension in editorExtensions {
-                    MenuEntry(editorExtension.title, editorExtension.systemImage, enabled: isLoaded) {
-                        editorExtension.perform(in: workspace)
-                    }
-                }
                 MenuEntry(String(localized: "Find in Note", bundle: .module), "magnifyingglass", keys: "⌘F", enabled: isLoaded) { workspace.editor.findInNote() }
                 if !isInSplitView {
                     MenuEntry(String(localized: "Outline", bundle: .module), "list.bullet.indent") { showsOutline = true }
                 }
                 MenuEntry(String(localized: "Version History", bundle: .module), "clock.arrow.circlepath", enabled: isLoaded) { workspace.browseVersions() }
                 MenuEntry.divider
+                if !editorExtensions.isEmpty {
+                    for editorExtension in editorExtensions {
+                        MenuEntry(editorExtension.title, editorExtension.systemImage, enabled: isLoaded) {
+                            editorExtension.perform(in: workspace)
+                        }
+                    }
+                    MenuEntry.divider
+                }
                 let favorite = workspace.isFavorite(url)
                 MenuEntry(favorite ? String(localized: "Remove from Favorites", bundle: .module) : String(localized: "Add to Favorites", bundle: .module), favorite ? "star.slash" : "star") { workspace.toggleFavorite(url) }
                 // Kept on its own, without its folder: as in its row's menu (`FileActions`).

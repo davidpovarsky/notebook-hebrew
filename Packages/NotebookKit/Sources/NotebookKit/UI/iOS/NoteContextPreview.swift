@@ -29,7 +29,7 @@ struct NoteContextPreview: View {
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     } else {
-                        ProgressView()
+                        WaitingIndicator(inCloud: false)
                     }
                     Spacer(minLength: 0)
                 }
