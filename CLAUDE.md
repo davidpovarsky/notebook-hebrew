@@ -53,6 +53,13 @@ issue to Done when its pull request is merged. When a version ships, close its m
 in its description, move what's left to the next version, rename the board view (named after the version being built)
 and point its filter at the next one, and add a version a week after the last.
 
+## Keep the original design
+
+Before adding or changing anything on screen, read [`Documentation/Original-Design-Catalog.md`](Documentation/Original-Design-Catalog.md):
+the original's components, type, colours, metrics and screens, with where each is in its source. Use the original's
+component. Make one only where it has none, and say in a comment which were considered and why. What the fork adds comes
+after the original's own entries. Go through the catalogue's checklist (section 11) before calling the change done.
+
 <!-- itorah-hygiene-and-catalog-policy-20261221 -->
 ## Repository Cleanliness, Order & Cataloging Rules (Mandatory)
 

@@ -33,6 +33,11 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- The screens this version adds, such as Apple Notes sync, Nextcloud and mini apps in a note, look and behave like the
+  rest of Notebook: the same rows, cards, alerts and messages.
+- Notes are saved at once as you leave the app, and quitting on the Mac is immediate, when no mini app is open.
+- In Hebrew, the arrow of an unfolded folder points down, and sidebar sections you closed stay closed when the app's
+  language changes. Times follow your 24-hour setting.
 - On iPad and iPhone, moving the editor to another window preserves focus in the title or text, while a later note load or explicit focus request still takes precedence.
 
 - On the Mac, a queued print stays with the note that requested it, and its rendering copy is released when the native print operation finishes.

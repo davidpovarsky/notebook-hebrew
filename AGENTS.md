@@ -30,6 +30,13 @@ Keep physical iPad/background/locked acceptance separate from simulator and uplo
 
 See agent.md for the entry point and Documentation/Notes-Sync-Wave3.md for the implementation contract and release record.
 
+## Keep the original design
+
+Before adding or changing anything on screen, read [`Documentation/Original-Design-Catalog.md`](Documentation/Original-Design-Catalog.md):
+the original's components, type, colours, metrics and screens, with where each is in its source. Use the original's
+component. Make one only where it has none, and say in a comment which were considered and why. What the fork adds comes
+after the original's own entries. Go through the catalogue's checklist (section 11) before calling the change done.
+
 <!-- itorah-hygiene-and-catalog-policy-20261221 -->
 ## Repository Cleanliness, Order & Cataloging Rules (Mandatory)
 
