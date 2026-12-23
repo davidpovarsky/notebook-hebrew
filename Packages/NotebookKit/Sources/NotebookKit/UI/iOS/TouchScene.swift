@@ -231,6 +231,10 @@ struct TouchCommands: Commands {
                 .keyboardShortcut("f", modifiers: .command)
             Button { workspace.editor.findInNote(replacing: true) } label: { Label(String(localized: "Find and Replace…", bundle: .module), systemImage: "arrow.left.arrow.right") }
                 .keyboardShortcut("f", modifiers: [.command, .shift])
+            // To the text that has the keyboard, so it never goes in the note while you type a title or a search.
+            Button { _ = UIApplication.shared.sendAction(#selector(MarkdownTextView.pasteWithFormatting(_:)), to: nil, from: nil, for: nil) } label: {
+                Label(String(localized: "Paste with Formatting", bundle: .module), systemImage: "doc.on.clipboard")
+            }
         }
         CommandMenu(String(localized: "Go", bundle: .module)) {
             Button { workspace.searchRequest += 1 } label: { Label(String(localized: "Search", bundle: .module), systemImage: "magnifyingglass") }

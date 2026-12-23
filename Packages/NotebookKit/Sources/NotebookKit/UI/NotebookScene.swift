@@ -73,6 +73,11 @@ public struct NotebookScene: Scene {
                 Button { workspace.attachFiles() } label: { Label(String(localized: "Attach File…", bundle: .module), systemImage: "paperclip") }
                     .keyboardShortcut("a", modifiers: [.command, .shift])
                     .disabled(!workspace.hasNoteInFront)
+                // To the text that has the keyboard, so it never goes in the note while you type a title or a search.
+                Button { if !NSApp.sendAction(#selector(MarkdownTextView.pasteWithFormatting(_:)), to: nil, from: nil) { beep() } } label: {
+                    Label(String(localized: "Paste with Formatting", bundle: .module), systemImage: "doc.on.clipboard")
+                }
+                .disabled(!workspace.hasNoteInFront)
             }
             CommandGroup(replacing: .textEditing) {
                 TextCommands(workspace: workspace, settings: settings)

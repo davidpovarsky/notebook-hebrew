@@ -332,6 +332,11 @@ final class MarkdownTextView: NSTextView {
         if controller?.paste(from: appPasteboard, at: nil) != true { super.paste(sender) }
     }
 
+    @objc func pasteWithFormatting(_ sender: Any?) {
+        guard isEditable else { return beep() }
+        if controller?.paste(from: appPasteboard, at: nil, formatted: true) != true { super.paste(sender) }
+    }
+
     override func pasteAsPlainText(_ sender: Any?) {
         if let string = NSPasteboard.general.string(forType: .string) { insertText(string, replacementRange: selectedRange()) }
     }
