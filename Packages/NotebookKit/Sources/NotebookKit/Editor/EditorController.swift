@@ -162,6 +162,8 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// Host capabilities for the embedded editor. Defaults preserve the full Notebook app.
     public var allowsTitleEditing = true { didSet { updateEditability() } }
     public var supportedCommands = Set(FormatCommand.allCases)
+    /// Set by an embedding session (`NotebookEditorConfiguration.limitsWritingBarToEditing`).
+    var limitsWritingBarToEditing = false
     private var isApplyingStyle = false
     /// True while the editor changes the text itself, so its own changes aren't taken for typing.
     var isPerformingEdit = false

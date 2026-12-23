@@ -11,14 +11,20 @@ public struct NotebookEditorConfiguration: Sendable, Equatable {
     public var supportedCommands: Set<FormatCommand>
     public var toolbarCommands: [FormatCommand]
     public var showsWritingBar: Bool
+    /// The writing bar with only what the editor itself can do: `supportedCommands`, text styles, undo and redo.
+    /// The app's own tools (attachments, drawing, camera, reminders, opening links, choosing the bar's tools) need
+    /// folders and screens a host has not granted, so their buttons would do nothing there.
+    public var limitsWritingBarToEditing: Bool
     public init(isReadOnly: Bool = false,
                 supportedCommands: Set<FormatCommand> = Set(FormatCommand.allCases),
                 toolbarCommands: [FormatCommand] = [.bold, .italic, .checklist, .table],
-                showsWritingBar: Bool = true) {
+                showsWritingBar: Bool = true,
+                limitsWritingBarToEditing: Bool = false) {
         self.isReadOnly = isReadOnly
         self.supportedCommands = supportedCommands
         self.toolbarCommands = toolbarCommands
         self.showsWritingBar = showsWritingBar
+        self.limitsWritingBarToEditing = limitsWritingBarToEditing
     }
 }
 
@@ -713,9 +719,12 @@ public final class NotebookEditorSession: NSObject, EditorControllerDelegate {
         controller.supportedCommands = configuration.supportedCommands
         #if os(iOS)
         // A restricted host supplies its selected native toolbar actions; the full app writing
-        // bar includes other app-level commands and is only shown for the unrestricted command set.
+        // bar includes other app-level commands and is only shown for the unrestricted command set,
+        // unless the host asked for the bar without them.
+        controller.limitsWritingBarToEditing = configuration.limitsWritingBarToEditing
         controller.textView.inputAccessoryView = !controller.isReadOnly && configuration.showsWritingBar
-            && configuration.supportedCommands == Set(FormatCommand.allCases)
+            && (configuration.limitsWritingBarToEditing
+                || configuration.supportedCommands == Set(FormatCommand.allCases))
             ? controller.writingBar : nil
         if controller.textView.isFirstResponder { controller.textView.reloadInputViews() }
         #endif

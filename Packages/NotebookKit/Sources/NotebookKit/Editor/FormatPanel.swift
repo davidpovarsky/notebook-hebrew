@@ -47,7 +47,8 @@ struct FormatPanelView: View {
             }
             styles
             ForEach(Self.rows.indices, id: \.self) { index in
-                row(Self.rows[index])
+                // A host that leaves a command out has no button for it either.
+                row(Self.rows[index].map { $0.filter(editor.supportedCommands.contains) }.filter { !$0.isEmpty })
             }
         }
         .padding(.horizontal, 20)

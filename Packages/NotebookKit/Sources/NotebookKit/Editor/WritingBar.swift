@@ -127,6 +127,14 @@ enum WritingTool: String, CaseIterable, Identifiable {
 
     /// The camera and the scanner only where there is a camera.
     var isAvailable: Bool { source?.isAvailable ?? true }
+
+    /// The tools of a bar limited to editing, in the standard order: a host app has no Settings › Writing Bar.
+    static func editing(_ commands: Set<FormatCommand>) -> [WritingTool] {
+        standard.filter { tool in
+            if let command = tool.command { return commands.contains(command) }
+            return tool == .format || tool == .undo || tool == .redo
+        }
+    }
 }
 
 /// A button on the left of the bar for where the caret is: a style it is in (on, its glass tinted; a tap takes it
@@ -184,13 +192,13 @@ enum CaretTool: CaseIterable, Identifiable {
     /// The buttons for a place in the text, in the order they stand in. When more would come, the link to open and the
     /// to-do's reminder go first, then the styles the caret is in, then moving the line in before moving it out.
     @MainActor
-    static func tools(for caret: CaretContext) -> [CaretTool] {
+    static func tools(for caret: CaretContext, editingOnly: Bool = false) -> [CaretTool] {
         let context = caret.context
         var wanted: [CaretTool] = []
         // A touch keyboard has no Tab to go to the next cell of a table.
         if caret.isInTable { wanted.append(.nextCell) }
-        if caret.link != nil { wanted.append(.openLink) }
-        if context.isChecklist, NotebookSettings.shared.showsTodos { wanted.append(.remind) }
+        if caret.link != nil, !editingOnly { wanted.append(.openLink) }
+        if context.isChecklist, !editingOnly, NotebookSettings.shared.showsTodos { wanted.append(.remind) }
         wanted += allCases.filter { $0.style.map(context.styles.contains) ?? false }
         if context.canIndent { wanted.append(.indent) }
         if context.canOutdent { wanted.append(.outdent) }
@@ -347,9 +355,12 @@ struct WritingBarView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let wanted = CaretTool.tools(for: editor.caretContext)
+            let limited = editor.limitsWritingBarToEditing
+            let wanted = CaretTool.tools(for: editor.caretContext, editingOnly: limited)
             // The tools, and Edit after the last of them.
-            let tools = NotebookSettings.shared.writingBarTools.filter(\.isAvailable).map(Optional.some) + [nil]
+            let tools: [WritingTool?] = limited
+                ? WritingTool.editing(editor.supportedCommands).map(Optional.some)
+                : NotebookSettings.shared.writingBarTools.filter(\.isAvailable).map(Optional.some) + [nil]
             let layout = WritingBarLayout(width: proxy.size.width, caretTools: wanted.count, tools: tools.count)
             let caretTools = Array(wanted.prefix(layout.caretCount))
             HStack(spacing: WritingBar.spacing) {
