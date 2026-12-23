@@ -27,13 +27,14 @@ jobs:
         id: cache
         with:
           path: engine-cache
-          key: zayit-engine-${{ hashFiles('Tools/Torah/TorahCorpus.lock.json') }}
+          key: zayit-engine-${{ hashFiles('Tools/Torah/TorahCorpus.lock.json', '.github/ci-torah-library.py') }}
       - name: Build the search engine
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
           command -v rustup || { echo "no rustup"; which cargo brew; brew install rustup; echo "$(brew --prefix rustup)/bin" >> "$GITHUB_PATH"; export PATH="$(brew --prefix rustup)/bin:$PATH"; rustup default stable; }
           python3 Tools/Torah/prepare-corpus.py
           mkdir -p engine-cache && ditto "$ENGINE" engine-cache/MaktabahZayitSearch.xcframework
+          python3 .github/ci-torah-library.py .build/torah/Maktabah/Vendor/ZayitSearchPort/Rust engine-cache/library
 
   build:
     needs: engine
@@ -52,7 +53,7 @@ jobs:
       - uses: actions/cache/restore@v4
         with:
           path: engine-cache
-          key: zayit-engine-${{ hashFiles('Tools/Torah/TorahCorpus.lock.json') }}
+          key: zayit-engine-${{ hashFiles('Tools/Torah/TorahCorpus.lock.json', '.github/ci-torah-library.py') }}
           fail-on-cache-miss: true
       - uses: actions/cache@v4
         with:
@@ -72,5 +73,40 @@ jobs:
         if: always()
         with:
           name: ${{ matrix.job }}
+          path: out
+          retention-days: 7
+      - uses: actions/upload-artifact@v7.0.2
+        if: matrix.job == 'app-ios'
+        with:
+          name: products
+          path: products.tar
+          retention-days: 7
+
+  # The panel in the real app, from the build above.
+  shots:
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: xcode-27
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iPhone, iPad]
+    name: shots-${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/cache/restore@v4
+        with:
+          path: engine-cache
+          key: zayit-engine-${{ hashFiles('Tools/Torah/TorahCorpus.lock.json', '.github/ci-torah-library.py') }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v5
+        with: {name: products, path: products}
+      - run: bash .github/ci-torah.sh shots ${{ matrix.device }}
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: shots-${{ matrix.device }}
           path: out
           retention-days: 7

@@ -1,7 +1,8 @@
 #!/bin/bash
 # Temporary, for ci-torah-inspector.yml. Full logs go to out/; the run's own log has the errors only.
 set -uo pipefail
-source corpus.env
+[ -f corpus.env ] && source corpus.env
+mkdir -p out
 root=$PWD out=$PWD/out status=0
 flags=(-skipPackagePluginValidation -skipMacroValidation)
 
@@ -34,7 +35,35 @@ tests-macos|tests-ios)
   ;;
 app-ios)
   xcb app-ios . build-for-testing -project Notebook.xcodeproj -scheme NotebookUITests -configuration Debug -destination "generic/platform=iOS Simulator" \
-    -derivedDataPath "$RUNNER_TEMP/dd" ARCHS=arm64 CODE_SIGN_IDENTITY=-
+    -derivedDataPath "$RUNNER_TEMP/dd" ARCHS=arm64 CODE_SIGN_IDENTITY=- &&
+    tar -cf products.tar -C "$RUNNER_TEMP/dd/Build" Products
+  ;;
+shots)
+  mkdir -p "$RUNNER_TEMP/p" && tar -xf products/products.tar -C "$RUNNER_TEMP/p" || exit 1
+  products=$RUNNER_TEMP/p/Products udid=$(simulator "$2")
+  xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b > /dev/null
+  xcrun simctl spawn "$udid" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
+  xcrun simctl status_bar "$udid" override --time 9:41 --batteryState discharging --batteryLevel 100
+  app=$(ls -d "$products"/Debug-iphonesimulator/Notebook*.app | grep -v Runner | head -1)
+  bundle=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")
+  xcrun simctl install "$udid" "$app"
+  xcrun simctl get_app_container "$udid" "$bundle" groups
+  shared=$(xcrun simctl get_app_container "$udid" "$bundle" group.com.davidpovarsky.itorah)
+  export TEST_RUNNER_TORAH_LIBRARY=0
+  if [ -d "$shared" ]; then cp -R engine-cache/library/Otzaria "$shared/" && export TEST_RUNNER_TORAH_LIBRARY=1; fi
+  run=$(ls "$products"/*.xctestrun | head -1)
+  xcb shots . test-without-building -xctestrun "$run" -destination "id=$udid" -only-testing:NotebookUITests/TorahInspectorUITests
+  xcrun xcresulttool export attachments --path "$out/shots.xcresult" --output-path "$out/attachments"
+  python3 - "$out/attachments" <<'PY'
+import json, pathlib, sys
+folder = pathlib.Path(sys.argv[1])
+for test in json.loads((folder / "manifest.json").read_text()):
+    for item in test["attachments"]:
+        name = item["suggestedHumanReadableName"]
+        if name.startswith(("iphone-", "ipad-")):
+            (folder / item["exportedFileName"]).rename(folder / (name.split("_")[0] + ".png"))
+PY
+  rm -rf "$out/shots.xcresult"
   ;;
 app-macos)
   xcb app-macos . build -project Notebook.xcodeproj -scheme Notebook -configuration Debug -destination "platform=macOS,arch=arm64" \
