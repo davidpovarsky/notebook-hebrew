@@ -91,7 +91,6 @@ struct HomeFileRows: View {
         let depth: Int
         var id: URL { node.url }
     }
-    @Environment(\.layoutDirection) private var layoutDirection
 
     var body: some View {
         let unfolded = Set(unfoldedList.split(separator: "\n").map(String.init))
@@ -124,8 +123,7 @@ struct HomeFileRows: View {
                     Button { fold(url, unfolded: unfolded) } label: {
                         Image(systemName: "chevron.forward")
                             .font(.footnote.weight(.semibold))
-                            // Down once unfolded, from pointing left as well as right.
-                            .rotationEffect(.degrees(isUnfolded ? (layoutDirection == .rightToLeft ? -90 : 90) : 0))
+                            .rotationEffect(.degrees(isUnfolded ? 90 : 0))
                             .frame(width: 24, height: 30)
                             .contentShape(Rectangle())
                     }
