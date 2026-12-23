@@ -1,0 +1,76 @@
+# Temporary, on ci/torah-inspector-20261224 only: compiles and tests the Torah panel. Never merge it.
+name: CI Torah inspector
+
+on:
+  push:
+    branches: [ci/torah-inspector-20261224]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-torah-inspector
+  cancel-in-progress: true
+
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+  ENGINE: .build/torah/Maktabah/Vendor/ZayitSearchPort/build/MaktabahZayitSearch.xcframework
+
+jobs:
+  engine:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: engine-cache
+          key: zayit-engine-${{ hashFiles('Tools/Torah/TorahCorpus.lock.json') }}
+      - name: Build the search engine
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          command -v rustup || { echo "no rustup"; which cargo brew; brew install rustup; echo "$(brew --prefix rustup)/bin" >> "$GITHUB_PATH"; export PATH="$(brew --prefix rustup)/bin:$PATH"; rustup default stable; }
+          python3 Tools/Torah/prepare-corpus.py
+          mkdir -p engine-cache && ditto "$ENGINE" engine-cache/MaktabahZayitSearch.xcframework
+
+  build:
+    needs: engine
+    runs-on: xcode-27
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [tests-macos, tests-ios, app-ios, app-macos]
+    name: ${{ matrix.job }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7.1.0
+        with: {python-version: '3.12'}
+      - uses: actions/cache/restore@v4
+        with:
+          path: engine-cache
+          key: zayit-engine-${{ hashFiles('Tools/Torah/TorahCorpus.lock.json') }}
+          fail-on-cache-miss: true
+      - uses: actions/cache@v4
+        with:
+          path: |
+            Vendor/HanlinSDK
+            ~/Library/Caches/org.swift.swiftpm
+          key: packages-${{ matrix.job }}-${{ hashFiles('Tools/Hanlin/HanlinSDK.lock.json', 'Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+      - name: Prepare the dependencies
+        run: |
+          python3 Tools/Hanlin/prepare-app.py
+          python3 Tools/Torah/prepare-corpus.py --xcframework engine-cache/MaktabahZayitSearch.xcframework > corpus.env
+          cat corpus.env
+          mkdir -p out
+      - name: Run
+        run: bash .github/ci-torah.sh ${{ matrix.job }}
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: ${{ matrix.job }}
+          path: out
+          retention-days: 7
