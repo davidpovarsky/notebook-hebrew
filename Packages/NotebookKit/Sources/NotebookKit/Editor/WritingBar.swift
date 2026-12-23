@@ -432,7 +432,7 @@ struct WritingBarView: View {
         return Button { perform(tool) } label: {
             Image(systemName: tool == .remind && editor.caretContext.hasReminder ? "bell.fill" : tool.symbol)
                 .writingBarSymbol()
-                .foregroundStyle(isOn ? Color.white : Color.primary)
+                .foregroundStyle(isOn ? Color(Theme.onAccent) : Color.primary)
                 .frame(width: WritingBar.barHeight, height: WritingBar.barHeight)
                 .contentShape(.circle)
         }

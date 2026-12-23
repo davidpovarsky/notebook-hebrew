@@ -27,7 +27,16 @@ final class MarkdownTextView: UITextView {
     private var titleTop: CGFloat { isCompact ? 10 : 28 }
     /// The line with the date under the title, as tall as the system's text size makes it.
     private var metaHeight: CGFloat { max(18, ceil(metaLabel.font.lineHeight) + 2) }
-    var headerHeight: CGFloat { titleTop + titleHeight + 2 + metaHeight + 14 }
+    var headerHeight: CGFloat { showsTitle ? titleTop + titleHeight + 2 + metaHeight + 14 : titleTop + 6 }
+    /// False in a host that shows the note's place itself: the text starts at the top.
+    var showsTitle = true {
+        didSet {
+            guard showsTitle != oldValue else { return }
+            titleField.isHidden = !showsTitle
+            metaLabel.isHidden = !showsTitle
+            setNeedsLayout()
+        }
+    }
     /// The space left and right of the text.
     var sideMargin: CGFloat {
         isCompact ? 20 : max(48, floor((bounds.width - EditorStyle.contentWidth) / 2))
