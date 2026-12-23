@@ -83,6 +83,15 @@ document and native runtime. This package does not invent a source-relation
 ledger: persist the returned transfer only through the existing host's source
 association/Unified Documents authority once that owner supplies the binding.
 
+## Notes about a source
+
+`NotebookTorahLibrary` fills the panel's Notes and In Documents from the user's own notes, and holds none itself. Pass its
+`notesFetcher` and `relatedDocumentsFetcher` to the repository's initializer, and the same library to
+`NotebookWorkspaceTorahRuntime(library:)`; without it the panel offers no note actions. It reads only while a panel is
+open, through `Workspace.notes(with:)`. The link that ties a note to a source is described in
+[FORK_DECISIONS](../../docs/FORK_DECISIONS.md) and made by `NotebookTorahSourceLink`. `NotebookTorahSession` borrows an
+editor without a library, so it has none of this.
+
 ## Validation and remaining integration gates
 
 The default Kit dependency is the verified original revision

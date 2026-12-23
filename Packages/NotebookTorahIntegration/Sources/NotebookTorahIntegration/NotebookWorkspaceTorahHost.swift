@@ -42,6 +42,8 @@ public struct NotebookWorkspaceTorahRuntime {
     public let verifyTransfer: VerifyTransfer?
     public let sourceSearchAllowsNetwork: Bool
     public let corpus: TorahInspectorCorpusCapability?
+    /// The notes about a source. Without it the panel offers no note actions.
+    public let library: NotebookTorahLibrary?
 
     /// resolveSource must use the original registered provider. validateHost and
     /// authorizeInsertion come from the same authority as common tool dispatch.
@@ -57,7 +59,10 @@ public struct NotebookWorkspaceTorahRuntime {
                 sourceOptions: [NotebookTorahSourceOption] = [],
                 verifyTransfer: VerifyTransfer? = nil,
                 sourceSearchAllowsNetwork: Bool = false,
-                corpus: TorahInspectorCorpusCapability? = nil) {
+                corpus: TorahInspectorCorpusCapability? = nil,
+                library: NotebookTorahLibrary? = nil) {
+        library?.connect(repository)
+        self.library = library
         self.repository = repository
         self.configuration = configuration
         self.onlineSourceName = onlineSourceName
@@ -80,6 +85,7 @@ public struct NotebookWorkspaceTorahRuntime {
                 authorizeInsertion: AuthorizeInsertion? = nil,
                 makeAI: @escaping MakeAI = { _ in nil },
                 onDraftInsertion: @escaping OnDraftInsertion = { _, _, _ in }) {
+        let library = NotebookTorahLibrary()
         let repository = TorahInspectorRepository(
             textFetcher: { reference, requestedProvider in
                 try await registry.read(.init(reference: reference), providerID: requestedProvider ?? providerID,
@@ -92,7 +98,8 @@ public struct NotebookWorkspaceTorahRuntime {
                 let resolved = try await registry.read(.init(reference: reference),
                     providerID: requestedProvider ?? providerID, allowNetwork: allowNetwork)
                 return try await registry.topics(for: resolved.source, allowNetwork: allowNetwork)
-            }, sourceRegistry: registry, allowNetwork: allowNetwork)
+            }, notesFetcher: library.notesFetcher, relatedDocumentsFetcher: library.relatedDocumentsFetcher,
+            sourceRegistry: registry, allowNetwork: allowNetwork)
         self.init(repository: repository, configuration: configuration,
                   onlineSourceName: allowNetwork ? providerID : nil, resolveSource: { reference in
             let resolved = try await registry.read(.init(reference: reference), providerID: providerID,
@@ -101,7 +108,7 @@ public struct NotebookWorkspaceTorahRuntime {
                 canonicalRef: resolved.source.canonicalRef, scope: .section,
                 expectedSource: resolved.source)
         }, validateHost: validateHost, authorizeInsertion: authorizeInsertion, makeAI: makeAI,
-           onDraftInsertion: onDraftInsertion, sourceSearchAllowsNetwork: allowNetwork)
+           onDraftInsertion: onDraftInsertion, sourceSearchAllowsNetwork: allowNetwork, library: library)
     }
 }
 
@@ -148,6 +155,7 @@ public final class NotebookWorkspaceTorahHost {
         return runtime.makeAI(binding)
     }
     @ObservationIgnored private var binding: NotebookWorkspaceEditBinding?
+    @ObservationIgnored private weak var workspace: Workspace?
     @ObservationIgnored private var pending: Task<Void, Never>?
     @ObservationIgnored private var actionID: UUID?
     @ObservationIgnored private var originalSefariaOwner: NotebookSefariaSourceOwner?
@@ -200,7 +208,7 @@ public final class NotebookWorkspaceTorahHost {
 
     public var workspaceExtension: NotebookWorkspaceExtension {
         NotebookWorkspaceExtension(title: String(localized: "Torah Sources", bundle: .module), systemImage: "books.vertical",
-            onScopedInvoke: { [weak self] result, _, scope in self?.open(result, in: scope) }) { [weak self] root, workspace, scope in
+            onScopedInvoke: { [weak self] result, workspace, scope in self?.open(result, workspace: workspace, in: scope) }) { [weak self] root, workspace, scope in
                 if let self {
                     root.modifier(NotebookWorkspaceTorahModifier(host: self, workspace: workspace, scope: scope))
                 } else { root }
@@ -214,6 +222,8 @@ public final class NotebookWorkspaceTorahHost {
         actionID = nil
         binding?.invalidate()
         binding = nil
+        runtime?.library?.detach()
+        workspace = nil
         presentationScope = nil
         selection = nil
         lookupPresentationID = nil
@@ -262,6 +272,15 @@ public final class NotebookWorkspaceTorahHost {
         return actions
     }
 
+    /// The tool for related documents isn't among the Kit's usual ones; it comes with what fills it.
+    func configuration(of runtime: NotebookWorkspaceTorahRuntime) -> TorahInspectorConfiguration {
+        var configuration = runtime.configuration
+        if runtime.library != nil, !configuration.availableTools.contains(.relatedDocuments) {
+            configuration.availableTools.append(.relatedDocuments)
+        }
+        return configuration
+    }
+
     func selectedTool(in scope: NotebookWorkspacePresentationScope) -> Binding<TorahStudyToolID> {
         inspectorValue(\.selectedTool, in: scope)
     }
@@ -301,7 +320,7 @@ public final class NotebookWorkspaceTorahHost {
     }
 
     private func open(_ result: Result<NotebookWorkspaceEditBinding, NotebookWorkspaceEditError>,
-                      in scope: NotebookWorkspacePresentationScope) {
+                      workspace: Workspace, in scope: NotebookWorkspacePresentationScope) {
         // A rejected root has no captured native intention to replace the
         // current owner. Report to that root without retiring another sheet.
         if case .failure(let error) = result {
@@ -337,6 +356,8 @@ public final class NotebookWorkspaceTorahHost {
             }
             try binding.validate()
             self.binding = binding
+            self.workspace = workspace
+            runtime.library?.attach(workspace)
             presentationScope = scope
             lookupQuery = "" // Selected note text is not sent to any service on mount.
             selectedSourceID = runtime.sourceOptions.first?.id ?? ""
@@ -491,6 +512,10 @@ public final class NotebookWorkspaceTorahHost {
                                      selectionID: selectionID, allowsDismissedSelection: true) else { return }
             self.dismiss()
         }, onInsertSegment: insertion, ai: runtime.makeAI(binding), showsCloseButton: true)
+        if let library = runtime.library {
+            connectNotes(&actions, library: library, binding: binding, runtime: runtime,
+                         generation: generation, selectionID: selectionID)
+        }
         if let registry = runtime.repository.sourceRegistry {
             // Only UI ownership: these are the existing native binding,
             // repository and source intention, never a new document identity.
@@ -513,6 +538,122 @@ public final class NotebookWorkspaceTorahHost {
                 }
         }
         return actions
+    }
+
+    /// onOpenInNewTab stays unset: Notebook's windows and tabs each hold a file from the library, and a source is none.
+    private func connectNotes(_ actions: inout TorahInspectorHostActions, library: NotebookTorahLibrary,
+                              binding: NotebookWorkspaceEditBinding, runtime: NotebookWorkspaceTorahRuntime,
+                              generation: UInt64, selectionID: String) {
+        let owned: ((NotebookWorkspaceTorahHost, NotebookWorkspaceEditBinding) -> Void) -> Void = { [weak self, weak binding] act in
+            guard let self, let binding,
+                  self.ownsInspector(binding, runtime: runtime, generation: generation,
+                                     selectionID: selectionID) else { return }
+            act(self, binding)
+        }
+        let open: (String, String?) -> Void = { path, words in
+            owned { host, binding in
+                host.openNote(URL(fileURLWithPath: path), showing: words, binding: binding, runtime: runtime,
+                              generation: generation, selectionID: selectionID)
+            }
+        }
+        let unlink: (String, TorahInspectorSelection, @escaping () -> Void) -> Void = { path, source, didChange in
+            owned { host, binding in
+                host.unlink(source, from: URL(fileURLWithPath: path), library: library, binding: binding,
+                            runtime: runtime, generation: generation, selectionID: selectionID, didChange: didChange)
+            }
+        }
+        actions.onAddNote = { source, _ in
+            owned { host, binding in
+                host.addNote(about: source, library: library, binding: binding, runtime: runtime,
+                             generation: generation, selectionID: selectionID)
+            }
+        }
+        actions.onOpenNote = { note, _, _ in open(note.id, nil) }
+        // The note is the user's own file: the panel lets go of it, and deleting stays with Notebook's file list.
+        actions.noteActionUnlinksSource = true
+        actions.onDeleteNote = { note, source, didChange in unlink(note.id, source, didChange) }
+        actions.onOpenRelatedDocument = { document in open(document.objectID, document.sourceReference) }
+        actions.onUnlinkRelatedDocument = { document, source, didChange in unlink(document.objectID, source, didChange) }
+    }
+
+    /// The new note takes the place of the open one, which the panel belongs to, so the panel closes first.
+    private func addNote(about source: TorahInspectorSelection, library: NotebookTorahLibrary,
+                         binding: NotebookWorkspaceEditBinding, runtime: NotebookWorkspaceTorahRuntime,
+                         generation: UInt64, selectionID: String) {
+        guard pending == nil else { return }
+        let id = UUID()
+        actionID = id
+        pending = Task { @MainActor [weak self] in
+            guard let self else { return }
+            defer { if self.actionID == id { self.pending = nil; self.actionID = nil } }
+            do {
+                try self.validateInspector(binding, runtime: runtime, generation: generation,
+                                           selectionID: selectionID)
+                let draft = await library.draft(about: source)
+                try self.validateInspector(binding, runtime: runtime, generation: generation,
+                                           selectionID: selectionID)
+                guard let workspace = self.workspace else { throw NotebookTorahFailure.staleContext }
+                // Dismissing cancels what is pending, and this isn't done yet.
+                if self.actionID == id { self.pending = nil }
+                self.dismiss()
+                _ = await workspace.newNote(titled: draft.title, beginning: draft.text)
+            } catch is CancellationError {
+            } catch {
+                guard self.actionID == id, !Task.isCancelled,
+                      self.ownsInspector(binding, runtime: runtime, generation: generation,
+                                         selectionID: selectionID) else { return }
+                self.report(error)
+            }
+        }
+    }
+
+    private func openNote(_ url: URL, showing words: String?, binding: NotebookWorkspaceEditBinding,
+                          runtime: NotebookWorkspaceTorahRuntime, generation: UInt64, selectionID: String) {
+        guard pending == nil else { return }
+        do {
+            try validateInspector(binding, runtime: runtime, generation: generation, selectionID: selectionID)
+            guard let workspace else { throw NotebookTorahFailure.staleContext }
+            guard workspace.hasNote(at: url) else { throw NotebookTorahLibraryError.noteMissing }
+            dismiss()
+            workspace.openNote(url, showing: words)
+        } catch {
+            guard ownsInspector(binding, runtime: runtime, generation: generation,
+                                selectionID: selectionID) else { return }
+            report(error)
+        }
+    }
+
+    private func unlink(_ source: TorahInspectorSelection, from url: URL, library: NotebookTorahLibrary,
+                        binding: NotebookWorkspaceEditBinding, runtime: NotebookWorkspaceTorahRuntime,
+                        generation: UInt64, selectionID: String, didChange: @escaping () -> Void) {
+        guard pending == nil else { return }
+        let id = UUID()
+        actionID = id
+        pending = Task { @MainActor [weak self] in
+            guard let self else { return }
+            defer { if self.actionID == id { self.pending = nil; self.actionID = nil } }
+            do {
+                try self.validateInspector(binding, runtime: runtime, generation: generation,
+                                           selectionID: selectionID)
+                guard let workspace = self.workspace else { throw NotebookTorahFailure.staleContext }
+                guard workspace.hasNote(at: url) else { throw NotebookTorahLibraryError.noteMissing }
+                let outcome = await workspace.unlink(library.query(for: source), in: url)
+                guard self.actionID == id,
+                      self.ownsInspector(binding, runtime: runtime, generation: generation,
+                                         selectionID: selectionID) else { return }
+                guard outcome != .failed else { throw NotebookTorahLibraryError.unlinkFailed }
+                library.forgetResults()
+                // Unlinked in the open note itself, its text isn't the one this panel was opened on any more: inserting
+                // from here would be refused, so the panel closes.
+                if (try? binding.validate()) == nil { self.dismiss() } else { didChange() }
+            } catch is CancellationError {
+            } catch {
+                guard self.actionID == id, !Task.isCancelled,
+                      self.ownsInspector(binding, runtime: runtime, generation: generation,
+                                         selectionID: selectionID) else { return }
+                self.report(error)
+            }
+        }
     }
 
     private func ownsInspector(_ binding: NotebookWorkspaceEditBinding,
@@ -742,7 +883,7 @@ private struct NotebookWorkspaceTorahModifier: ViewModifier {
         if let runtime = host.runtime {
             content.torahInspectorSheet(selection: host.inspectorSelection(in: scope), repository: runtime.repository,
                 selectedTool: host.selectedTool(in: scope), selectedDetent: host.selectedDetent(in: scope),
-                configuration: runtime.configuration, actions: host.actions(in: scope))
+                configuration: host.configuration(of: runtime), actions: host.actions(in: scope))
         } else { content }
     }
 }

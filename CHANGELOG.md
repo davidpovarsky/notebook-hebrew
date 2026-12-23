@@ -25,6 +25,10 @@ versions follow [semantic versioning](https://semver.org).
   to-do from the list onto a day and its date moves in its note, keeping the time it had; ⌘Z puts the old date back.
   With To-dos limited to a folder, the month shows only that folder's. It starts closed and stays as you leave it.
 
+- Notes about a Torah source, in the source's panel: Add Note makes an ordinary note that starts with a link to the
+  source, and the panel lists the notes about it and, under In Documents, every note that links to it or quotes it.
+  Unlinking takes out the link and leaves the note and its words; ⌘Z puts it back.
+
 ### Changed
 
 - On the Mac, the outline on the right reaches the top of the window, as the sidebar on the left does: the toolbar ends

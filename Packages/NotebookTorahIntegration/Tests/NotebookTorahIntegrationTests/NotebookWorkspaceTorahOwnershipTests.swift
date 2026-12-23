@@ -194,6 +194,72 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
         return .init(textFetcher: { _, _ in document }, linksFetcher: { _, _ in [] }, topicsFetcher: { _, _ in [] })
     }
 
+    // MARK: - Notes about a source
+
+    private func runtime(library: NotebookTorahLibrary?) -> NotebookWorkspaceTorahRuntime {
+        .init(repository: repository(), resolveSource: { _ in Self.resolved }, validateHost: {}, library: library)
+    }
+
+    func testNoteActionsComeOnlyWithTheirLibraryAndNoTabIsOffered() async throws {
+        let (workspace, _, _) = try await fixture()
+        let host = host()
+        let without = runtime(library: nil)
+        host.install(without)
+        try await presentInspector(host, in: workspace)
+        XCTAssertNil(host.actions.onAddNote)
+        XCTAssertNil(host.actions.onOpenRelatedDocument)
+        XCTAssertFalse(host.configuration(of: without).availableTools.contains(.relatedDocuments))
+
+        let with = runtime(library: NotebookTorahLibrary())
+        host.install(with)
+        try await presentInspector(host, in: workspace)
+        let actions = host.actions
+        XCTAssertNotNil(actions.onAddNote)
+        XCTAssertNotNil(actions.onOpenNote)
+        XCTAssertNotNil(actions.onDeleteNote)
+        XCTAssertTrue(actions.noteActionUnlinksSource)
+        XCTAssertNotNil(actions.onOpenRelatedDocument)
+        XCTAssertNotNil(actions.onUnlinkRelatedDocument)
+        XCTAssertNil(actions.onOpenInNewTab)
+        XCTAssertTrue(host.configuration(of: with).availableTools.contains(.relatedDocuments))
+    }
+
+    func testAddingANoteMakesAFileWithTheLinkAndLeavesTheOpenNoteAlone() async throws {
+        let (workspace, first, _) = try await fixture()
+        let host = host()
+        host.install(runtime(library: NotebookTorahLibrary()))
+        try await presentInspector(host, in: workspace)
+        // Without a folder of its own the note would go to this machine's default library.
+        workspace.selectedFolder = first.deletingLastPathComponent()
+        let folder = try XCTUnwrap(workspace.folderForNewNote)
+        guard folder.path == first.deletingLastPathComponent().path else { return XCTFail("Not the fixture's folder") }
+        try XCTUnwrap(host.actions.onAddNote)(Self.resolved, { XCTFail("The panel is closed before the note is made") })
+        try await until { workspace.currentURL != first && workspace.note?.isLoaded == true }
+        XCTAssertNil(host.selection)
+        let made = try XCTUnwrap(workspace.currentURL)
+        XCTAssertEqual(made.lastPathComponent, "בראשית א א.md")
+        XCTAssertEqual(try String(contentsOf: made, encoding: .utf8),
+                       "[בראשית א א](torah-source://fixture/Genesis%201%3A1)\n\n")
+        XCTAssertEqual(try String(contentsOf: first, encoding: .utf8), "Private selected note text\n")
+    }
+
+    func testNoteActionsOfARetiredPanelDoNothing() async throws {
+        let (workspace, first, second) = try await fixture()
+        let host = host()
+        host.install(runtime(library: NotebookTorahLibrary()))
+        try await presentInspector(host, in: workspace)
+        let retired = host.actions
+        host.dismiss()
+        retired.onAddNote?(Self.resolved, {})
+        retired.onOpenNote?(.init(id: second.path, selectedText: "", note: ""), Self.resolved, {})
+        retired.onDeleteNote?(.init(id: first.path, selectedText: "", note: ""), Self.resolved, {})
+        try await Task.sleep(for: .milliseconds(100))
+        XCTAssertEqual(workspace.currentURL, first)
+        XCTAssertNil(host.notice)
+        let folder = first.deletingLastPathComponent()
+        XCTAssertEqual(Set(try FileManager.default.contentsOfDirectory(atPath: folder.path)), ["First.md", "Second.md"])
+    }
+
     func testCurrentOriginalWorkspaceResolvesTypedReferenceAndKeepsNativeDraft() async throws {
         let (workspace, first, _) = try await fixture()
         let host = host(), repository = repository()
