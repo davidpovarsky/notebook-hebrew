@@ -49,7 +49,7 @@ public struct NotebookWorkspaceTorahRuntime {
     /// authorizeInsertion come from the same authority as common tool dispatch.
     /// makeAI must use the canonical retained chat and its live mount contract.
     public init(repository: TorahInspectorRepository,
-                configuration: TorahInspectorConfiguration = .init(),
+                configuration: TorahInspectorConfiguration = .notebook,
                 onlineSourceName: String? = nil,
                 resolveSource: @escaping ResolveSource,
                 validateHost: @escaping ValidateHost,
@@ -80,7 +80,7 @@ public struct NotebookWorkspaceTorahRuntime {
     /// Thin binding to the shared Kit registry. Engines, source identity, lease
     /// validation and network policy stay with the registered original provider.
     public init(registry: TorahProviderRegistry, providerID: String, allowNetwork: Bool = false,
-                configuration: TorahInspectorConfiguration = .init(),
+                configuration: TorahInspectorConfiguration = .notebook,
                 validateHost: @escaping ValidateHost,
                 authorizeInsertion: AuthorizeInsertion? = nil,
                 makeAI: @escaping MakeAI = { _ in nil },
@@ -182,7 +182,7 @@ public final class NotebookWorkspaceTorahHost {
     /// supplies its real native insertion authority and canonical AI capability
     /// at first installation; an existing caller-installed owner is preserved.
     public func installSefariaIfNeeded(
-        configuration: TorahInspectorConfiguration = .init(),
+        configuration: TorahInspectorConfiguration = .notebook,
         additionalAuthority: NotebookWorkspaceTorahRuntime.ValidateHost? = nil,
         authorizeInsertion: NotebookWorkspaceTorahRuntime.AuthorizeInsertion? = nil,
         makeAI: @escaping NotebookWorkspaceTorahRuntime.MakeAI = { _ in nil },
