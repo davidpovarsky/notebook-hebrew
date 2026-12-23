@@ -19,14 +19,14 @@ xcb() { # name, folder, arguments
 simulator() { # name part
   xcrun simctl list devices available -j | python3 -c '
 import json,sys
-rows=[d for r,v in sorted(json.load(sys.stdin)["devices"].items(),reverse=True) if "iOS" in r for d in v if d["name"].startswith(sys.argv[1])]
+rows=[d for r,v in json.load(sys.stdin)["devices"].items() if r.endswith("iOS-27-0") for d in v if d["name"].startswith(sys.argv[1])]
 print(rows[0]["udid"])' "$1"
 }
 
 case $1 in
 tests-macos|tests-ios)
   if [ $1 = tests-macos ]; then destination="platform=macOS,arch=arm64"; signing=(CODE_SIGN_IDENTITY=-)
-  else xcrun simctl list devices available | head -40; destination="id=$(simulator "iPhone")"; signing=(); fi
+  else xcrun simctl list devices available | head -40; destination="id=$(simulator "iPhone 18 Pro")"; signing=(); fi
   dd=$RUNNER_TEMP/dd
   xcb torah Packages/NotebookTorahIntegration test -scheme NotebookTorahIntegration -destination "$destination" -derivedDataPath "$dd/torah" ${signing[@]+"${signing[@]}"}
   xcb kit Packages/NotebookKit test -scheme NotebookKit-Package -destination "$destination" -derivedDataPath "$dd/kit" \
@@ -40,7 +40,7 @@ app-ios)
   ;;
 shots)
   mkdir -p "$RUNNER_TEMP/p" && tar -xf products/products.tar -C "$RUNNER_TEMP/p" || exit 1
-  products=$RUNNER_TEMP/p/Products udid=$(simulator "$2")
+  products=$RUNNER_TEMP/p/Products udid=$(simulator "$([ $2 = iPad ] && echo "iPad Pro 11" || echo "iPhone 18 Pro")")
   xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b > /dev/null
   xcrun simctl spawn "$udid" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
   xcrun simctl status_bar "$udid" override --time 9:41 --batteryState discharging --batteryLevel 100
