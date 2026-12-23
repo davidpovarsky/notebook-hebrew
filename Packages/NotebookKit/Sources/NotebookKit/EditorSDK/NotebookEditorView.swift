@@ -11,6 +11,13 @@ public struct NotebookEditorView: View {
         self.showsToolbar = showsToolbar
     }
 
+    #if os(iOS)
+    /// The space left and right of the note's text in an editor this wide, for a host that lines up its own words with it.
+    public static func textMargin(forWidth width: CGFloat) -> CGFloat {
+        MarkdownTextView.sideMargin(forWidth: width)
+    }
+    #endif
+
     public var body: some View {
         nativeEditor
             .allowsHitTesting(!session.hasPendingRecovery && !session.isClosedForRecovery)

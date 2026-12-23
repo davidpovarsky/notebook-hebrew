@@ -432,7 +432,7 @@ struct WritingBarView: View {
         return Button { perform(tool) } label: {
             Image(systemName: tool == .remind && editor.caretContext.hasReminder ? "bell.fill" : tool.symbol)
                 .writingBarSymbol()
-                .foregroundStyle(isOn ? Color(Theme.onAccent) : Color.primary)
+                .foregroundStyle(isOn ? Color(Theme.onAccent) : Theme.barTools)
                 .frame(width: WritingBar.barHeight, height: WritingBar.barHeight)
                 .contentShape(.circle)
         }
@@ -459,7 +459,7 @@ struct WritingBarView: View {
         HStack(spacing: 4) {
             ForEach(0..<count, id: \.self) { index in
                 Circle()
-                    .fill(Color.primary.opacity(index == page ? 0.5 : 0.15))
+                    .fill(Theme.barTools.opacity(index == page ? 0.5 : 0.15))
                     .frame(width: 4, height: 4)
             }
         }
@@ -507,7 +507,7 @@ struct WritingBarView: View {
     private func icon(_ tool: WritingTool) -> some View {
         Image(systemName: tool.symbol)
             .writingBarSymbol()
-            .foregroundStyle(.primary)
+            .foregroundStyle(Theme.barTools)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .contentShape(.rect)
             .accessibilityLabel(tool.name)
@@ -536,7 +536,7 @@ struct HideKeyboardButton: View {
         Button(action: action) {
             Image(systemName: "keyboard.chevron.compact.down")
                 .writingBarSymbol()
-                .foregroundStyle(Color.primary)
+                .foregroundStyle(Theme.barTools)
                 .frame(width: WritingBar.barHeight, height: WritingBar.barHeight)
                 .contentShape(.circle)
         }

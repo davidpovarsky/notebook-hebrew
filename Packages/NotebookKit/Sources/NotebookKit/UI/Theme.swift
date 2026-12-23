@@ -13,9 +13,16 @@ public enum NotebookEditorAppearance {
     nonisolated(unsafe) public internal(set) static var accent: UIColor?
     nonisolated(unsafe) public internal(set) static var onAccent: UIColor?
 
-    public static func use(accent: UIColor?, onAccent: UIColor?) {
+    /// The note's text, on the host's own page colour. Left nil, Notebook's blue-grey ink.
+    nonisolated(unsafe) public internal(set) static var text: UIColor?
+    /// The tools of the bar above the keyboard. Left nil, they are drawn like text.
+    nonisolated(unsafe) public internal(set) static var barTools: UIColor?
+
+    public static func use(accent: UIColor?, onAccent: UIColor?, text: UIColor? = nil, barTools: UIColor? = nil) {
         self.accent = accent
         self.onAccent = onAccent
+        self.text = text
+        self.barTools = barTools
     }
 }
 #endif
@@ -42,12 +49,28 @@ public enum Theme {
     static let popoverSelected = NSColor(light: 0xEEEFF2, dark: 0x38383B)
     static let keycap = NSColor(light: 0xD0D2D8, dark: 0x4A4A4E)
 
-    static let text = NSColor(light: 0x1A1B1E, dark: 0xE8E9EB)
-    static let textSecondary = NSColor(light: 0x5F636B, dark: 0x9A9FA8)
-    static let textTertiary = NSColor(light: 0x6E727B, dark: 0x7C818A)
-    static let textBody = NSColor(light: 0x2E3035, dark: 0xC9CCD1)
+    private static let ink = NSColor(light: 0x1A1B1E, dark: 0xE8E9EB)
+    private static let inkSecondary = NSColor(light: 0x5F636B, dark: 0x9A9FA8)
+    private static let inkTertiary = NSColor(light: 0x6E727B, dark: 0x7C818A)
+    private static let inkBody = NSColor(light: 0x2E3035, dark: 0xC9CCD1)
+    private static let inkFaint = NSColor(light: 0xA3A7AF, dark: 0x5A5E66)
+    #if os(iOS)
+    // The quieter shades are the host's text colour thinned, so they keep the hue of its page.
+    static var text: UIColor { NotebookEditorAppearance.text ?? ink }
+    static var textSecondary: UIColor { NotebookEditorAppearance.text?.withAlphaComponent(0.7) ?? inkSecondary }
+    static var textTertiary: UIColor { NotebookEditorAppearance.text?.withAlphaComponent(0.6) ?? inkTertiary }
+    static var textBody: UIColor { NotebookEditorAppearance.text ?? inkBody }
     /// Markdown punctuation shown next to the caret.
-    static let faint = NSColor(light: 0xA3A7AF, dark: 0x5A5E66)
+    static var faint: UIColor { NotebookEditorAppearance.text?.withAlphaComponent(0.4) ?? inkFaint }
+    static var barTools: Color { NotebookEditorAppearance.barTools.map { Color($0) } ?? .primary }
+    #else
+    static let text = ink
+    static let textSecondary = inkSecondary
+    static let textTertiary = inkTertiary
+    static let textBody = inkBody
+    /// Markdown punctuation shown next to the caret.
+    static let faint = inkFaint
+    #endif
 
     #if os(macOS)
     /// The accent colour chosen in System Settings, or Notebook's ink blue (`AccentColor`) when it is set to Multicolour.
