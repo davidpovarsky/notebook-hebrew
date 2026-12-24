@@ -59,6 +59,7 @@ struct NotebookHanlinNativeSource: Codable, Sendable {
     static func capture(_ binding: NotebookWorkspaceEditBinding) throws -> Self {
         try binding.validate()
         let url = binding.selection.fileURL
+        Self.askForDocumentIdentifier(url)
         let before = try FileIdentity(url)
         // This row stores navigation only. Ordinary bookmarks otherwise include
         // an implicit ephemeral scope; exclude it explicitly.
@@ -71,6 +72,18 @@ struct NotebookHanlinNativeSource: Codable, Sendable {
         let result = Self(fileURL: url, identity: before, bookmark: bookmark)
         _ = try result.encoded()
         return result
+    }
+
+    /// The file system numbers only the files it was asked to track, and a plain note is not one of them: without this
+    /// the chat was refused in every ordinary note. The flag leaves the note's text and dates as they are, and the
+    /// number stays through safe saves, renames and moves. A volume that has no such numbers still ends as unavailable.
+    static func askForDocumentIdentifier(_ url: URL) {
+        var url = url
+        url.removeAllCachedResourceValues()
+        guard (try? url.resourceValues(forKeys: [.documentIdentifierKey]))?.documentIdentifier == nil else { return }
+        var status = stat()
+        guard lstat(url.path, &status) == 0, status.st_mode & S_IFMT == S_IFREG else { return }
+        _ = chflags(url.path, status.st_flags | UInt32(UF_TRACKED))
     }
 
     /// The persistent native document identifier survives the original
