@@ -36,6 +36,17 @@ final class NotebookTorahLibraryTests: XCTestCase {
         XCTAssertFalse(Link(providerID: "otzaria", reference: "otzaria:v1:1:5", bookID: "אחר").query(citations: []).matches(link.address))
     }
 
+    /// A link in a note can come from anywhere.
+    func testMalformedLocalAddressesAreNoSource() {
+        for address in ["torah-source:", "torah-source://", "torah-source://otzaria", "torah-source://otzaria/",
+                        "torah-source:///otzaria:v1:1:5", "torah-source://otzaria/a/b", "torah-source://otzaria/a%00b",
+                        "torah-source://otzaria/a%0Ab", "torah-source://me@otzaria/a", "torah-source://otzaria:80/a",
+                        "torah-source://otzaria/a#b", "torah-source://otzaria/" + String(repeating: "a", count: 5_000)] {
+            XCTAssertNil(Link(address: address), address)
+        }
+        XCTAssertNotNil(Link(address: "torah-source://otzaria/otzaria%3Av1%3A1%3A5?book=source.txt"))
+    }
+
     func testADraftIsNamedAfterTheSourceAndStartsWithItsLink() async {
         let document = TorahTextDocument(providerID: "sefaria", requestedRef: "Genesis 1", canonicalRef: "Genesis 1",
             sectionRef: "Genesis 1", hebrewSectionRef: "בראשית א",
@@ -50,6 +61,10 @@ final class NotebookTorahLibraryTests: XCTestCase {
         XCTAssertEqual(draft.title, "בראשית א א")
         XCTAssertEqual(draft.text, "[בראשית א א](https://www.sefaria.org/Genesis.1.1)\n\n")
         XCTAssertEqual(library.query(for: segment).citations, ["בראשית א א", "Genesis 1:1"])
+        // Without the text, by the name the source was opened under.
+        let unread = TorahInspectorSelection(providerID: "sefaria", canonicalRef: "Exodus 1",
+                                             displayMetadata: .init(english: "Exodus 1", hebrew: "שמות א"))
+        XCTAssertEqual(library.query(for: unread).citations, ["שמות א", "Exodus 1"])
         let section = await library.draft(about: .init(providerID: "sefaria", canonicalRef: "Genesis 1"))
         XCTAssertEqual(section.title, "בראשית א")
         do {

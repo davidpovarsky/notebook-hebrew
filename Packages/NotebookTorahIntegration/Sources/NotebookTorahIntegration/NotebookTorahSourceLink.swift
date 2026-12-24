@@ -9,7 +9,7 @@ struct NotebookTorahSourceLink: Sendable, Equatable {
     /// Local corpora number their books, so a number alone could name another book after a new installation.
     let bookID: String?
 
-    private static let scheme = "torah-source"
+    static let scheme = "torah-source"
     private static let sefariaHosts: Set<String> = ["www.sefaria.org", "sefaria.org", "www.sefaria.org.il", "sefaria.org.il"]
     private static let plainCharacters = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.~")
 
@@ -34,6 +34,10 @@ struct NotebookTorahSourceLink: Sendable, Equatable {
             guard Self.sefariaHosts.contains(host.lowercased()) else { return nil }
             self.init(providerID: "sefaria", reference: reference)
         } else if scheme == Self.scheme {
+            // Written here alone, so anything Notebook doesn't write is no address of a source.
+            guard !host.isEmpty, parts.user == nil, parts.password == nil, parts.port == nil, parts.fragment == nil,
+                  reference.utf8.count <= 4_096,
+                  !reference.unicodeScalars.contains(where: CharacterSet.controlCharacters.contains) else { return nil }
             self.init(providerID: host, reference: reference, bookID: parts.queryItems?.first { $0.name == "book" }?.value)
         } else {
             return nil

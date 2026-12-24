@@ -41,6 +41,8 @@ public struct NotebookWorkspaceTorahRuntime {
     public let sourceOptions: [NotebookTorahSourceOption]
     public let verifyTransfer: VerifyTransfer?
     public let sourceSearchAllowsNetwork: Bool
+    /// Whether anything searches the sources on this device. Without it their search says so, and never goes online.
+    public let searchesDevice: Bool
     public let corpus: TorahInspectorCorpusCapability?
     /// The notes about a source. Without it the panel offers no note actions.
     public let library: NotebookTorahLibrary?
@@ -59,6 +61,7 @@ public struct NotebookWorkspaceTorahRuntime {
                 sourceOptions: [NotebookTorahSourceOption] = [],
                 verifyTransfer: VerifyTransfer? = nil,
                 sourceSearchAllowsNetwork: Bool = false,
+                searchesDevice: Bool = true,
                 corpus: TorahInspectorCorpusCapability? = nil,
                 library: NotebookTorahLibrary? = nil) {
         library?.connect(repository)
@@ -74,7 +77,13 @@ public struct NotebookWorkspaceTorahRuntime {
         self.sourceOptions = sourceOptions
         self.verifyTransfer = verifyTransfer
         self.sourceSearchAllowsNetwork = sourceSearchAllowsNetwork
+        self.searchesDevice = searchesDevice
         self.corpus = corpus
+    }
+
+    /// What is typed in the panel's search goes online only from a source that was read online itself.
+    func searchAllowsNetwork(from selection: TorahInspectorSelection) -> Bool {
+        sourceSearchAllowsNetwork && selection.providerID == "sefaria"
     }
 
     /// Thin binding to the shared Kit registry. Engines, source identity, lease
@@ -213,6 +222,9 @@ public final class NotebookWorkspaceTorahHost {
                     root.modifier(NotebookWorkspaceTorahModifier(host: self, workspace: workspace, scope: scope))
                 } else { root }
             }
+            .openingLinks(scheme: NotebookTorahSourceLink.scheme) { [weak self] address, result, workspace, scope in
+                self?.open(result, workspace: workspace, in: scope, at: address)
+            }
     }
 
     public func dismiss() {
@@ -319,13 +331,23 @@ public final class NotebookWorkspaceTorahHost {
         }
     }
 
+    /// `address`: a link tapped in the note, whose source opens without being asked for.
     private func open(_ result: Result<NotebookWorkspaceEditBinding, NotebookWorkspaceEditError>,
-                      workspace: Workspace, in scope: NotebookWorkspacePresentationScope) {
+                      workspace: Workspace, in scope: NotebookWorkspacePresentationScope, at address: String? = nil) {
         // A rejected root has no captured native intention to replace the
         // current owner. Report to that root without retiring another sheet.
         if case .failure(let error) = result {
             noticeScope = scope
             updateNotice(for: error)
+            return
+        }
+        // A link in a note may come from anywhere, so it opens sources on this device alone.
+        let link = address.flatMap(NotebookTorahSourceLink.init(address:))
+        let linked = runtime?.sourceOptions.first { $0.id == link?.providerID && !$0.isOnline }
+        if address != nil, link == nil || (runtime != nil && linked == nil) {
+            if case .success(let unused) = result { unused.invalidate() }
+            noticeScope = scope
+            updateNotice(for: NotebookTorahCorpusError.badLink)
             return
         }
         dismiss()
@@ -359,6 +381,11 @@ public final class NotebookWorkspaceTorahHost {
             self.workspace = workspace
             runtime.library?.attach(workspace)
             presentationScope = scope
+            if let link, let linked {
+                actionID = nil
+                open(link, from: linked)
+                return
+            }
             lookupQuery = "" // Selected note text is not sent to any service on mount.
             selectedSourceID = runtime.sourceOptions.first?.id ?? ""
             lookupPresentationID = id
@@ -368,6 +395,33 @@ public final class NotebookWorkspaceTorahHost {
             capturedBinding?.invalidate()
             guard actionID == id, runtimeGeneration == generation else { return }
             report(error)
+        }
+    }
+
+    private func open(_ link: NotebookTorahSourceLink, from option: NotebookTorahSourceOption) {
+        guard let binding, let runtime, pending == nil else { return }
+        let generation = runtimeGeneration
+        let id = UUID()
+        actionID = id
+        isResolving = true
+        pending = Task { @MainActor [weak self] in
+            guard let self else { return }
+            defer { if self.actionID == id { self.pending = nil; self.actionID = nil; self.isResolving = false } }
+            do {
+                try self.validate(binding, runtime: runtime, generation: generation)
+                let source = try await option.resolve(link.reference)
+                try self.validate(binding, runtime: runtime, generation: generation)
+                guard self.actionID == id else { return }
+                // The library numbers its books anew: the same place can be in another book by now.
+                if let book = link.bookID, source.expectedSource?.stableBookID != book {
+                    throw NotebookTorahCorpusError.anotherBook
+                }
+                self.selection = source
+            } catch is CancellationError {
+            } catch {
+                guard self.actionID == id, self.binding === binding, !Task.isCancelled else { return }
+                self.report(error)
+            }
         }
     }
 
@@ -523,8 +577,15 @@ public final class NotebookWorkspaceTorahHost {
                             String(describing: ObjectIdentifier(runtime.repository)), selectionID]
             guard let encodedIdentity = try? JSONEncoder().encode(identity) else { return actions }
             let ownerID = encodedIdentity.base64EncodedString()
+            let isOnline = selection.providerID == "sefaria"
+            guard isOnline || runtime.searchesDevice else {
+                actions.search = TorahInspectorSearchCapability { _ in NotebookTorahSearchUnavailable() }
+                return actions
+            }
+            // The Kit waits for the library's state before each search, and the library can be long in opening: from
+            // Sefaria the search goes without it.
             actions.search = TorahInspectorSearchCapability(registry: registry, ownerID: ownerID,
-                allowNetwork: runtime.sourceSearchAllowsNetwork, corpus: runtime.corpus,
+                allowNetwork: runtime.searchAllowsNetwork(from: selection), corpus: isOnline ? nil : runtime.corpus,
                 theme: runtime.configuration.theme) { [weak self] in
                     guard let self, self.binding === binding,
                           self.runtime?.repository === runtime.repository,
@@ -733,6 +794,13 @@ public final class NotebookWorkspaceTorahHost {
         try binding.validate()
     }
 
+    /// Asked to open the library's settings, which are Maayanot's. The panel closes, as for any notice: over it the
+    /// alert couldn't show.
+    func libraryAppIsMissing() {
+        guard selection != nil else { return }
+        report(NotebookTorahCorpusError.maayanotMissing)
+    }
+
     private func report(_ error: Error) {
         let scope = presentationScope ?? noticeScope
         dismiss()
@@ -753,8 +821,19 @@ public final class NotebookWorkspaceTorahHost {
         case NotebookTorahFailure.sourceMismatch:
             notice = String(localized: "The quotation does not match the source text.", bundle: .module)
         default:
-            notice = (error as? any LocalizedError)?.errorDescription
+            notice = NotebookTorahCorpusError.message(for: error)
                 ?? String(localized: "The source is currently unavailable. Try again from the active note.", bundle: .module)
+        }
+    }
+}
+
+/// In the search's place where nothing searches the library, as the original says that a page has nothing to show.
+private struct NotebookTorahSearchUnavailable: View {
+    var body: some View {
+        ContentUnavailableView {
+            Label { Text("Search Isn’t Available", bundle: .module) } icon: { Image(systemName: "magnifyingglass") }
+        } description: {
+            Text("This version of Notebook can’t search the library on this device. To search Sefaria online, open a source from Sefaria.", bundle: .module)
         }
     }
 }

@@ -1,15 +1,18 @@
 import Foundation
+import NotebookKit
 import OtzariaSharedCorpus
 import OtzariaSharedZayit
 import PinkhaSharedTorah
 import Synchronization
 import TorahInspectorCore
+import TorahInspectorUI
 #if os(iOS)
 import UIKit
 #endif
 
 public enum NotebookTorahCorpusError: LocalizedError, Equatable, Sendable {
     case notInstalled, noAccess, folderNotConnected, notACorpusFolder, updating, incompatible, damaged
+    case interrupted, unreadable, maayanotMissing, badLink, anotherBook
 
     public var errorDescription: String? {
         switch self {
@@ -27,6 +30,27 @@ public enum NotebookTorahCorpusError: LocalizedError, Equatable, Sendable {
             String(localized: "The installed Torah library doesn't match this version of Notebook. Update both apps.", bundle: .module)
         case .damaged:
             String(localized: "The installed Torah library is damaged. Repair it in Maayanot.", bundle: .module)
+        case .interrupted:
+            String(localized: "Reading the Torah library was interrupted. Try again.", bundle: .module)
+        case .unreadable:
+            String(localized: "The Torah library couldn’t be opened. Try again.", bundle: .module)
+        case .maayanotMissing:
+            String(localized: "Maayanot isn't installed on this device.", bundle: .module)
+        case .badLink:
+            String(localized: "This link doesn’t lead to a source in a library on this device.", bundle: .module)
+        case .anotherBook:
+            String(localized: "The book this link was made for isn’t at its place in the installed library.", bundle: .module)
+        }
+    }
+
+    /// Why something couldn't be done, in the app's language, for errors that say so; nil for the rest. The source
+    /// packages' own descriptions are English only.
+    static func message(for error: any Error) -> String? {
+        switch error {
+        case let error as TorahCorpusAccessError: Self(error).errorDescription
+        case is TorahProviderError, is TorahError: TorahStrings.message(for: error, locale: NotebookLocalization.locale)
+        case is CancellationError: interrupted.errorDescription
+        default: (error as? any LocalizedError)?.errorDescription
         }
     }
 
@@ -50,7 +74,8 @@ public enum NotebookTorahCorpus {
 
     /// A look at the manifests, for the order of the sources. Opening is what validates the library.
     static var isInstalled: Bool {
-        guard let paths = try? locate() else { return false }
+        // Asked on the main thread as the app opens, where a folder on a disk that isn't there must not be waited for.
+        guard let paths = try? locate(mayMount: false) else { return false }
         return isInstalled(at: paths)
     }
 
@@ -88,6 +113,13 @@ public enum NotebookTorahCorpus {
             }
         } catch let error as TorahCorpusAccessError {
             throw NotebookTorahCorpusError(error)
+        } catch let error as NotebookTorahCorpusError {
+            throw error
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch {
+            // The source service keeps only an error's words, which here would be English.
+            throw NotebookTorahCorpusError.unreadable
         }
     }
 
@@ -101,12 +133,12 @@ public enum NotebookTorahCorpus {
 
     /// Maayanot has no Mac app that shares an App Group, and asking for a group's folder there would bring up the
     /// question about other apps' data. The folder is one you choose.
-    private static func locate() throws -> TorahCorpusPaths {
+    private static func locate(mayMount: Bool = true) throws -> TorahCorpusPaths {
         let folder = try Self.folder.withLock { open in
             if let open { return open }
             var isStale = false
             guard let bookmark = UserDefaults.standard.data(forKey: folderKey),
-                  let url = try? URL(resolvingBookmarkData: bookmark, options: .withSecurityScope,
+                  let url = try? URL(resolvingBookmarkData: bookmark, options: mayMount ? .withSecurityScope : [.withSecurityScope, .withoutMounting],
                                      bookmarkDataIsStale: &isStale) else {
                 throw NotebookTorahCorpusError.folderNotConnected
             }
@@ -134,7 +166,7 @@ public enum NotebookTorahCorpus {
         UserDefaults.standard.set(bookmark, forKey: folderKey)
     }
     #else
-    private static func locate() throws -> TorahCorpusPaths {
+    private static func locate(mayMount: Bool = true) throws -> TorahCorpusPaths {
         do { return try .resolveAppGroup() }
         catch let error as TorahCorpusAccessError { throw NotebookTorahCorpusError(error) }
     }
@@ -147,15 +179,22 @@ enum NotebookTorahReading {
     static func run<Value: Sendable>(
         _ operation: @escaping @Sendable () async throws -> Value
     ) async throws -> Value {
-        #if os(iOS)
-        let task = Task { try await operation() }
-        let time = await BackgroundTime { task.cancel() }
-        let result = await withTaskCancellationHandler { await task.result } onCancel: { task.cancel() }
-        await time.end()
-        return try result.get()
-        #else
-        return try await operation()
-        #endif
+        do {
+            #if os(iOS)
+            let task = Task { try await operation() }
+            let time = await BackgroundTime { task.cancel() }
+            let result = await withTaskCancellationHandler { await task.result } onCancel: { task.cancel() }
+            await time.end()
+            return try result.get()
+            #else
+            return try await operation()
+            #endif
+        } catch is CancellationError {
+            // The read ran out of time; whoever asked didn't give up. As a cancellation nobody would be told, and the
+            // source service would keep a cancelled opening for good, with Sefaria failing along with it.
+            try Task.checkCancellation()
+            throw NotebookTorahCorpusError.interrupted
+        }
     }
 
     @Sendable static func protecting(_ original: TorahProviderRegistration) -> TorahProviderRegistration {
@@ -171,11 +210,10 @@ enum NotebookTorahReading {
     final class BackgroundTime {
         private var id = UIBackgroundTaskIdentifier.invalid
 
-        init(onExpiry: @escaping @MainActor @Sendable () -> Void = {}) {
-            id = UIApplication.shared.beginBackgroundTask(withName: "Torah library read") { [weak self] in
-                onExpiry()
-                self?.end()
-            }
+        /// `onExpiry` only cancels. Ending the time there too would let iOS suspend the app with the lock still held,
+        /// which ends the app; a cancelled read lets go within the seconds iOS leaves, and then `run` ends the time.
+        init(onExpiry: @escaping @MainActor @Sendable () -> Void) {
+            id = UIApplication.shared.beginBackgroundTask(withName: "Torah library read", expirationHandler: onExpiry)
         }
 
         func end() {
