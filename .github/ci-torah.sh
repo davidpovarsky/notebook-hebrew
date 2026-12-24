@@ -11,8 +11,8 @@ xcb() { # name, folder, arguments
   echo "== $name"
   (cd "$folder" && xcodebuild "$@" "${flags[@]}" -resultBundlePath "$out/$name.xcresult") > "$out/$name.log" 2>&1
   local code=$?
-  grep -E "error:|warning: unre|\*\* |Executed .* tests|Test run with|✘|failed \(" "$out/$name.log" | sort -u | head -120
-  echo "== $name exit $code"
+  grep -aE "error:|Fatal error|Restarting after|warning: unre|\*\* |Executed .* tests|Test run with|✘|failed \(" "$out/$name.log" | sort -u | head -120
+  echo "== $name exit $code; test cases passed $(grep -acE "^Test Case .* passed" "$out/$name.log"), failed $(grep -acE "^Test Case .* failed" "$out/$name.log"), skipped $(grep -acE "^Test Case .* skipped" "$out/$name.log"), started $(grep -acE "^Test Case .* started" "$out/$name.log")"
   [ $code = 0 ] || { status=1; tail -25 "$out/$name.log"; }
   return $code
 }
@@ -46,7 +46,16 @@ tests-macos|tests-ios)
     xcb torah-build Packages/NotebookTorahIntegration build-for-testing -scheme NotebookTorahIntegration -destination "generic/platform=iOS Simulator" -derivedDataPath "$dd/torah" ARCHS=arm64 || exit 1
     xcb hanlin-build Packages/NotebookHanlinIntegration build-for-testing -scheme NotebookHanlinIntegration -destination "generic/platform=iOS Simulator" -derivedDataPath "$dd/hanlin" ARCHS=arm64 || exit 1
   fi
-  xcb torah Packages/NotebookTorahIntegration test -scheme NotebookTorahIntegration -destination "$destination" -derivedDataPath "$dd/torah" ${signing[@]+"${signing[@]}"}
+  # A package's tests run in a bare xctest, which doesn't look for the bundles of other packages beside itself.
+  if [ $1 = tests-macos ]; then products=Debug platform=macOS; else products=Debug-iphonesimulator platform=iOS; fi
+  export TEST_RUNNER_PACKAGE_RESOURCE_BUNDLE_PATH=$dd/torah/Build/Products/$products
+  # The ownership suite needs a real app around it, which is the native host after this: together they are all the tests.
+  xcb torah Packages/NotebookTorahIntegration test -scheme NotebookTorahIntegration -destination "$destination" -derivedDataPath "$dd/torah" \
+    -skip-testing:NotebookTorahIntegrationTests/NotebookWorkspaceTorahOwnershipTests ${signing[@]+"${signing[@]}"}
+  unset TEST_RUNNER_PACKAGE_RESOURCE_BUNDLE_PATH
+  python3 .github/ci-torah-host.py &&
+    xcb torah-host Packages/NotebookTorahIntegration/NativeTests/$platform test -project NotebookTorahNativeHost.xcodeproj -scheme NotebookTorahNativeHost \
+      -destination "$destination" -derivedDataPath "$dd/torah-host" ARCHS=arm64 || status=1
   xcb kit Packages/NotebookKit test -scheme NotebookKit-Package -destination "$destination" -derivedDataPath "$dd/kit" \
     -only-testing:NotebookKitTests/NoteAddressTests -only-testing:NotebookKitTests/WorkspaceAddressTests -only-testing:NotebookKitTests/NotebookPageTextTests ${signing[@]+"${signing[@]}"}
   xcb hanlin Packages/NotebookHanlinIntegration test -scheme NotebookHanlinIntegration -destination "$destination" -derivedDataPath "$dd/hanlin" ${signing[@]+"${signing[@]}"}
@@ -99,5 +108,5 @@ app-macos)
   ;;
 *) echo "error: no job $1"; exit 1 ;;
 esac
-rm -rf "$out"/*.xcresult/Data/tmp
+rm -rf "$out"/*.xcresult
 exit $status
