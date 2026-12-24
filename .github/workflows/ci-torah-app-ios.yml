@@ -1,5 +1,6 @@
 # Temporary, on ci/torah-inspector-20261224 only: compiles and tests the Torah panel. Never merge it.
-name: CI Torah inspector
+# One workflow a job, so that one GitHub found no runner for can be run again by itself.
+name: CI Torah app-ios
 
 on:
   push:
@@ -9,45 +10,16 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-torah-inspector-${{ github.sha }}
+  group: ci-torah-app-ios
   cancel-in-progress: true
 
 env:
   DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
-  ENGINE: .build/torah/Maktabah/Vendor/ZayitSearchPort/build/MaktabahZayitSearch.xcframework
 
 jobs:
-  engine:
-    # Needs no Xcode 27, and arm64 runners are scarce.
-    runs-on: macos-26-intel
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_26.5.app/Contents/Developer
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with: {persist-credentials: false}
-      - uses: actions/cache@v4
-        id: cache
-        with:
-          path: engine-cache
-          key: zayit-engine-${{ hashFiles('Tools/Torah/TorahCorpus.lock.json', '.github/ci-torah-library.py') }}
-      - name: Build the search engine
-        if: steps.cache.outputs.cache-hit != 'true'
-        run: |
-          command -v rustup || { echo "no rustup"; which cargo brew; brew install rustup; echo "$(brew --prefix rustup)/bin" >> "$GITHUB_PATH"; export PATH="$(brew --prefix rustup)/bin:$PATH"; rustup default stable; }
-          python3 Tools/Torah/prepare-corpus.py
-          mkdir -p engine-cache && ditto "$ENGINE" engine-cache/MaktabahZayitSearch.xcframework
-          python3 .github/ci-torah-library.py .build/torah/Maktabah/Vendor/ZayitSearchPort/Rust engine-cache/library
-
   build:
-    needs: engine
     runs-on: xcode-27
     timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      matrix:
-        job: [tests-macos, tests-ios, app-ios, app-macos]
-    name: ${{ matrix.job }}
     steps:
       - uses: actions/checkout@v7.0.1
         with: {persist-credentials: false}
@@ -63,7 +35,7 @@ jobs:
           path: |
             .build/hanlin-native-cache
             ~/Library/Caches/org.swift.swiftpm
-          key: packages-${{ matrix.job }}-${{ hashFiles('Tools/Hanlin/HanlinSDK.lock.json', 'Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+          key: packages-app-ios-${{ hashFiles('Tools/Hanlin/HanlinSDK.lock.json', 'Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
       - name: Prepare the dependencies
         run: |
           # Its whole history is 800 MB, which prepare-app.py would fetch.
@@ -80,15 +52,14 @@ jobs:
           cat corpus.env
           mkdir -p out
       - name: Run
-        run: bash .github/ci-torah.sh ${{ matrix.job }}
+        run: bash .github/ci-torah.sh app-ios
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
-          name: ${{ matrix.job }}
+          name: app-ios
           path: out
           retention-days: 7
       - uses: actions/upload-artifact@v7.0.2
-        if: matrix.job == 'app-ios'
         with:
           name: products
           path: products*.tar
@@ -97,7 +68,6 @@ jobs:
   # The panel in the real app, from the build above.
   shots:
     needs: build
-    if: ${{ !cancelled() }}
     runs-on: xcode-27
     timeout-minutes: 90
     strategy:
