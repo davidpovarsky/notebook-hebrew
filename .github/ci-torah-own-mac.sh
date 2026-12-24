@@ -7,9 +7,14 @@ mkdir -p "$base/bin" "$base/tmp" "$base/results"
 ln -sf /opt/homebrew/bin/python3.12 "$base/bin/python3"
 export PATH=$base/bin:/opt/homebrew/bin:$PATH RUNNER_TEMP=$base/tmp TORAH_FULL_APP=1
 export DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer
+# A Mac without access to the private package takes it from a copy beside the checkout; no sign-in is put there.
+if [ -d "$base/iTorahShortcutsKit.git" ]; then
+  printf '[url "file://%s/iTorahShortcutsKit.git"]\n\tinsteadOf = https://github.com/davidpovarsky/iTorahShortcutsKit\n[safe]\n\tbareRepository = all\n' "$base" > "$base/gitconfig"
+  export GIT_CONFIG_GLOBAL=$base/gitconfig
+fi
 device() { # name, type
   local udid; udid=$(xcrun simctl list devices | sed -nE "s/^ *$1 \(([0-9A-F-]{36})\).*/\1/p" | head -1)
-  [ -n "$udid" ] || udid=$(xcrun simctl create "$1" "$2" com.apple.CoreSimulator.SimRuntime.iOS-27-2)
+  [ -n "$udid" ] || udid=$(xcrun simctl create "$1" "$2" "com.apple.CoreSimulator.SimRuntime.${TORAH_RUNTIME:-iOS-27-2}")
   echo "$udid"
 }
 export TORAH_SIMULATOR_iPhone=$(device NotebookTorah-iPhone com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro)
@@ -17,7 +22,7 @@ export TORAH_SIMULATOR_iPad=$(device NotebookTorah-iPad com.apple.CoreSimulator.
 say() { echo "$(date +%H:%M:%S) $*" >> "$base/status.txt"; }
 prepare() {
   set -e
-  rm -rf "$base/engine" && gh run download "$run" -R davidpovarsky/notebook-hebrew -n engine -D "$base/engine"
+  [ -f "$base/engine/engine.tar" ] || gh run download "$run" -R davidpovarsky/notebook-hebrew -n engine -D "$base/engine"
   tar -xf "$base/engine/engine.tar"
   git submodule update --init --depth 1 -- Vendor/UnifiedDocuments
   hanlin=$(python3 -c 'import json; print(json.load(open("Tools/Hanlin/HanlinSDK.lock.json"))["revision"])')

@@ -5,6 +5,7 @@ set -uo pipefail
 mkdir -p out
 root=$PWD out=$PWD/out status=0
 flags=(-skipPackagePluginValidation -skipMacroValidation)
+[ -n "${GIT_CONFIG_GLOBAL:-}" ] && flags+=(-scmProvider system)
 
 xcb() { # name, folder, arguments
   local name=$1 folder=$2; shift 2
