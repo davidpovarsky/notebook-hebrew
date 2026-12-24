@@ -193,30 +193,56 @@ final class TorahInspectorUITests: XCTestCase {
         settle(2)
     }
 
+    /// What Maayanot writes while it puts a new library in place. All of it: with a field missing it reads as damage.
+    private static let updateInProgress: Data = {
+        let transaction = "6F9619FF-8B86-4011-B42D-00C04FC964FF", digest = String(repeating: "a", count: 64)
+        func member(_ kind: String, _ payload: String, _ manifest: String, _ type: FileAttributeType) -> [String: Any] {
+            let staged = ".migrating.1-" + transaction
+            return ["version": 1, "kind": kind, "profileID": "production", "transactionID": transaction,
+                    "destinationPayloadName": payload, "destinationMetadataName": manifest,
+                    "stagedPayloadName": payload + staged, "stagedMetadataName": manifest + staged,
+                    "incomingPayload": ["device": 1, "inode": 1, "type": type.rawValue, "size": 1],
+                    "incomingMetadata": ["device": 1, "inode": 2, "type": FileAttributeType.typeRegular.rawValue, "size": 1]]
+        }
+        let record: [String: Any] = [
+            "schemaVersion": 1, "transactionID": transaction, "profileID": "production", "profileVersion": 1,
+            "phase": "publishing", "sourceAssetSHA256": digest, "archiveSHA256": digest, "databaseSHA256": digest,
+            "database": member("database", "seforim.db", "seforim-installation.json", .typeRegular),
+            "zayit": member("zayitInstallation", "index", "zayit-installation.json", .typeDirectory),
+        ]
+        return try! JSONSerialization.data(withJSONObject: record)
+    }()
+
     private func libraryErrors(hebrew: Bool, dark: Bool) throws {
-        let states: [(String, (URL) throws -> Void)] = [
-            ("missing", { try FileManager.default.removeItem(at: $0) }),
-            ("updating", { try Data(#"{"schemaVersion":1,"transactionID":"6F9619FF-8B86-4011-B42D-00C04FC964FF","profileID":"production","profileVersion":1,"phase":"publishing"}"#.utf8)
-                .write(to: $0.appendingPathComponent("corpus-generation-pending.json")) }),
-            ("incompatible", { root in
+        let states: [(String, String, String, (URL) throws -> Void)] = [
+            ("missing", "The Torah library isn't on this device yet. Download it in Maayanot.",
+             "ספריית התורה עדיין לא נמצאת במכשיר. אפשר להוריד אותה במעיינות.", { try FileManager.default.removeItem(at: $0) }),
+            ("updating", "The Torah library is being updated. Try again when the update is done.",
+             "ספריית התורה מתעדכנת כעת. אפשר לנסות שוב כשהעדכון יסתיים.",
+             { try Self.updateInProgress.write(to: $0.appendingPathComponent("corpus-generation-pending.json")) }),
+            ("incompatible", "The installed Torah library doesn't match this version of Notebook. Update both apps.",
+             "ספריית התורה המותקנת אינה מתאימה לגרסה הזאת של מחברת. יש לעדכן את שתי האפליקציות.", { root in
                 let manifest = root.appendingPathComponent("Zayit/zayit-installation.json")
                 let text = try String(contentsOf: manifest, encoding: .utf8)
                 try text.replacingOccurrences(of: #""indexSchemaVersion": 3"#, with: #""indexSchemaVersion": 2"#)
                     .write(to: manifest, atomically: true, encoding: .utf8)
             }),
-            ("damaged", { root in
+            ("damaged", "The installed Torah library is damaged. Repair it in Maayanot.",
+             "ספריית התורה המותקנת פגומה. אפשר לתקן אותה במעיינות.", { root in
                 let database = root.appendingPathComponent("seforim.db")
                 var data = try Data(contentsOf: database)
                 data[data.count - 1] ^= 1
                 try data.write(to: database)
             }),
         ]
-        for (name, damage) in states {
+        for (name, english, inHebrew, damage) in states {
             try install()
             try damage(sharedLibrary())
             try launch(hebrew: hebrew, dark: dark)
             openLibrarySettings()
             picture("library-\(name)")
+            let message = NSPredicate(format: "label CONTAINS %@", hebrew ? inHebrew : english)
+            XCTAssertTrue(app.descendants(matching: .any).matching(message).firstMatch.exists, name + ": " + app.debugDescription)
             app.terminate()
         }
         // Asked for in the lookup, the same is said over the note.
