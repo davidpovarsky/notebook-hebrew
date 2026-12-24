@@ -86,6 +86,7 @@ jobs:
         if: ${{ !cancelled() && steps.app.outcome == 'success' }}
         with: {name: shots-iPad, path: out, retention-days: 7}
       - name: tests-ios
+        timeout-minutes: 100
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         run: |
           rm -rf out

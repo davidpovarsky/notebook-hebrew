@@ -9,7 +9,9 @@ flags=(-skipPackagePluginValidation -skipMacroValidation)
 xcb() { # name, folder, arguments
   local name=$1 folder=$2; shift 2
   echo "== $name"
-  (cd "$folder" && xcodebuild "$@" "${flags[@]}" -resultBundlePath "$out/$name.xcresult") > "$out/$name.log" 2>&1
+  # A test that hangs is failed, so that the ones after it run.
+  local limits=(); case " $* " in *" test "*) limits=(-test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 300);; esac
+  (cd "$folder" && xcodebuild "$@" "${flags[@]}" ${limits[@]+"${limits[@]}"} -resultBundlePath "$out/$name.xcresult") > "$out/$name.log" 2>&1
   local code=$?
   grep -aE "error:|Fatal error|Restarting after|warning: unre|\*\* |Executed .* tests|Test run with|✘|failed \(" "$out/$name.log" | sort -u | head -120
   echo "== $name exit $code; test cases passed $(grep -acE "^Test Case .* passed" "$out/$name.log"), failed $(grep -acE "^Test Case .* failed" "$out/$name.log"), skipped $(grep -acE "^Test Case .* skipped" "$out/$name.log"), started $(grep -acE "^Test Case .* started" "$out/$name.log")"
