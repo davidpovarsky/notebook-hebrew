@@ -63,8 +63,11 @@ tests-macos|tests-ios)
   python3 .github/ci-torah-host.py &&
     xcb torah-host Packages/NotebookTorahIntegration/NativeTests/$platform test -project NotebookTorahNativeHost.xcodeproj -scheme NotebookTorahNativeHost \
       -destination "$destination" -derivedDataPath "$dd/torah-host" ARCHS=arm64 || status=1
-  xcb kit Packages/NotebookKit test -scheme NotebookKit-Package -destination "$destination" -derivedDataPath "$dd/kit" \
-    -only-testing:NotebookKitTests/NoteAddressTests -only-testing:NotebookKitTests/WorkspaceAddressTests -only-testing:NotebookKitTests/NotebookPageTextTests ${signing[@]+"${signing[@]}"}
+  # On the Mac only: some of this package's tests import AppKit.
+  if [ $1 = tests-macos ]; then
+    xcb kit Packages/NotebookKit test -scheme NotebookKit-Package -destination "$destination" -derivedDataPath "$dd/kit" \
+      -only-testing:NotebookKitTests/NoteAddressTests -only-testing:NotebookKitTests/WorkspaceAddressTests -only-testing:NotebookKitTests/NotebookPageTextTests -only-testing:NotebookKitTests/NotebookDatesTests ${signing[@]+"${signing[@]}"}
+  fi
   xcb hanlin Packages/NotebookHanlinIntegration test -scheme NotebookHanlinIntegration -destination "$destination" -derivedDataPath "$dd/hanlin" ${signing[@]+"${signing[@]}"}
   ;;
 app-ios)
