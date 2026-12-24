@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-torah-ios-2
+  group: ci-torah-ios-3
   cancel-in-progress: true
 
 env:
@@ -66,6 +66,9 @@ jobs:
         with: {name: app-ios, path: out, retention-days: 7}
       - run: mkdir products && mv products*.tar products/
         if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+      - uses: actions/upload-artifact@v7.0.2
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        with: {name: products, path: products/products.tar, retention-days: 2}
       - name: shots-iPhone
         if: ${{ !cancelled() && steps.app.outcome == 'success' }}
         run: |
