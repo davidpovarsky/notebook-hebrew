@@ -50,7 +50,7 @@ final class TorahInspectorUITests: XCTestCase {
         try before.write(to: library.appendingPathComponent(note + ".md"), atomically: true, encoding: .utf8)
         openLookup()
         choose("Sefaria · Online", "ספריא · מקוון")
-        type("Genesis 1:1", into: app.textFields.firstMatch)
+        type("Genesis 1:1", into: reference)
         tap(label("Open", "פתח"))
         let segment = beginning("torah-reader-segment-")
         XCTAssertTrue(segment.waitForExistence(timeout: 60), app.debugDescription)
@@ -80,7 +80,7 @@ final class TorahInspectorUITests: XCTestCase {
         openLookup()
         picture("lookup")
         choose("Sefaria · Online", "ספריא · מקוון")
-        type("Genesis 1:1", into: app.textFields.firstMatch)
+        type("Genesis 1:1", into: reference)
         tap(label("Open", "פתח"))
 
         // The lookup closes, and the source opens over the note.
@@ -140,7 +140,7 @@ final class TorahInspectorUITests: XCTestCase {
         try launch(hebrew: hebrew, dark: dark)
         openLookup()
         picture("local-lookup")
-        type("בראשית", into: app.textFields.firstMatch)
+        type("בראשית", into: reference)
         tap(label("Open", "פתח"))
         openCommentariesOfLocalSource()
         picture("local-commentaries")
@@ -217,7 +217,7 @@ final class TorahInspectorUITests: XCTestCase {
         try launch(hebrew: hebrew, dark: dark)
         openLookup()
         choose("Otzaria · On device", "אוצריא · במכשיר")
-        type("בראשית", into: app.textFields.firstMatch)
+        type("בראשית", into: reference)
         tap(label("Open", "פתח"))
         XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 20), app.debugDescription)
         settle()
@@ -229,7 +229,7 @@ final class TorahInspectorUITests: XCTestCase {
         try install()
         try launch(hebrew: hebrew, dark: dark)
         openLookup()
-        type("בראשית", into: app.textFields.firstMatch)
+        type("בראשית", into: reference)
         tap(label("Open", "פתח"))
         openCommentariesOfLocalSource()
         identified("torah-inspector-search-entry").tap()
@@ -293,9 +293,12 @@ final class TorahInspectorUITests: XCTestCase {
         guard let button = more.allElementsBoundByIndex.last(where: \.isHittable) else { return XCTFail(app.debugDescription) }
         button.tap()
         tap(label("Torah Sources", "מקורות תורה"))
-        XCTAssertTrue(app.textFields.firstMatch.waitForExistence(timeout: 15), app.debugDescription)
+        XCTAssertTrue(reference.waitForExistence(timeout: 15), app.debugDescription)
         settle()
     }
+
+    /// The lookup's field. By its name, as the first text field on an iPhone is the title of the note under the lookup.
+    private var reference: XCUIElement { app.textFields[hebrew ? "מראה מקום או ספר" : "Reference or book"].firstMatch }
 
     private func openLibrarySettings() {
         remote("settings")
