@@ -316,7 +316,7 @@ final class TorahInspectorUITests: XCTestCase {
         remote("settings")
         for _ in 0..<8 where !row.exists || !row.isHittable { app.swipeUp(velocity: .slow) }
         row.tap()
-        tap(app.buttons[hebrew ? "עברי" : "Gregorian Dates"].firstMatch)
+        tap(app.buttons[hebrew ? "עברי" : "Gregorian"].firstMatch)
         settle()
     }
 
