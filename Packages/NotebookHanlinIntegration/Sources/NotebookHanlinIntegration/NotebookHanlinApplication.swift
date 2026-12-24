@@ -53,6 +53,13 @@ public final class NotebookHanlinApplication {
         #endif
     }
 
+    #if canImport(AI_Hanlin)
+    /// The assistant's own settings, for a screen of ours that has to send someone there.
+    @ViewBuilder var settingsPage: some View {
+        if let context { NotebookHanlinSettingsPage(context: context) }
+    }
+    #endif
+
     /// Settings remain available without an open note. Model/provider editors,
     /// credentials and persistence are the original SDK's existing surfaces.
     public var settingsContributions: [NotebookSettingsContribution] {
@@ -265,6 +272,16 @@ public final class NotebookHanlinApplication {
     }
     #endif
 }
+
+#if canImport(AI_Hanlin)
+@MainActor
+private struct NotebookHanlinSettingsPage: View {
+    let context: HanlinApplicationContext
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View { HanlinSettingsView(context: context, onDone: { dismiss() }) }
+}
+#endif
 
 #if canImport(AI_Hanlin) && canImport(UIKit)
 @MainActor

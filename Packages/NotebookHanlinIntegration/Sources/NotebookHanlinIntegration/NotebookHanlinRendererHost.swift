@@ -3,6 +3,7 @@ import AI_Hanlin
 import Foundation
 import NotebookKit
 import Observation
+import OSLog
 import SwiftUI
 import TorahInspectorUI
 
@@ -144,6 +145,15 @@ public final class NotebookHanlinRendererHost {
     @ObservationIgnored private var drainFailures: [UUID: any Error] = [:]
     private var installed: [UUID: NotebookHanlinInstallation] = [:]
     private var failures = Set<UUID>()
+    /// The page says only that there is no chat. The kind of the refusal goes to the log, without a note's name or text.
+    @ObservationIgnored private let log = Logger(subsystem: Bundle.main.bundleIdentifier ?? "Notebook", category: "AssistantChat")
+
+    private func note(_ error: any Error, at step: StaticString) {
+        let kind = error as NSError
+        log.error("Refused at \(step.description, privacy: .public): \(kind.domain, privacy: .public) \(kind.code, privacy: .public)")
+    }
+    /// Refused only because the assistant has no model to answer with, which its settings can change.
+    private var withoutModel = Set<UUID>()
     @ObservationIgnored private var seedTasks: [UUID: Task<Void, Never>] = [:]
     @ObservationIgnored private var seedIntentIDs: [UUID: UUID] = [:]
     private var seeding = Set<UUID>()
@@ -206,11 +216,11 @@ public final class NotebookHanlinRendererHost {
             return
         }
         do { try validate(scope, generation: ticket) }
-        catch { failures.insert(id); return }
+        catch { note(error, at: "source"); failures.insert(id); return }
         sourceScenes[id] = scope.executionSceneID
         if let existing = installed[id] {
             do { try existing.validate(); try validate(scope, generation: ticket) }
-            catch { _ = retire(id); failures.insert(id) }
+            catch { note(error, at: "return"); _ = retire(id); failures.insert(id) }
             return
         }
         if let pending = preparing[id] { await pending.value; return }
@@ -247,9 +257,17 @@ public final class NotebookHanlinRendererHost {
                     do { try await owned.retire().value }
                     catch { self.drainFailures[id] = error }
                 }
-                self.failures.insert(id)
+                self.note(error, at: "opening")
+                // Nothing was made yet, so this one may be tried again once a model is chosen; other refusals stay.
+                if case HanlinApplicationError.noChatModelReady = error {
+                    self.withoutModel.insert(id)
+                    self.attempted.remove(id)
+                } else {
+                    self.failures.insert(id)
+                }
             }
         }
+        withoutModel.remove(id)
         preparing[id] = task
         await task.value
         preparing[id] = nil
@@ -389,6 +407,10 @@ public final class NotebookHanlinRendererHost {
                         } else { OriginalConversationUnavailable() }
                     } else if owner.failures.contains(inspector.id) {
                         OriginalConversationUnavailable()
+                    } else if owner.withoutModel.contains(inspector.id) {
+                        ConversationNeedsModel {
+                            Task { await owner.prepare(sourceScope(executionSceneID), generation: generation) }
+                        }
                     } else { ProgressView() }
                 } else { OriginalConversationUnavailable() }
             }
@@ -416,6 +438,26 @@ public final class NotebookHanlinRendererHost {
                     else { throw NotebookHanlinEmbeddingError.staleSource }
                 })
         }
+    }
+}
+
+/// Without a provider, and where Apple's own model is not on, no model can answer. The general refusal said nothing of
+/// it. The page is the system's, and the button opens the assistant's original settings.
+@MainActor
+private struct ConversationNeedsModel: View {
+    let tryAgain: () -> Void
+    @State private var showsSettings = false
+
+    var body: some View {
+        ContentUnavailableView {
+            Label(NotebookNames.assistant, systemImage: "bubble.left")
+        } description: {
+            Text(String(localized: "\(NotebookNames.assistant) has no model to answer with yet. Choose a provider in its settings.", bundle: .module))
+        } actions: {
+            Button(String(localized: "\(NotebookNames.assistant) Settings", bundle: .module)) { showsSettings = true }
+                .accessibilityIdentifier("notebook-assistant-needs-model-settings")
+        }
+        .sheet(isPresented: $showsSettings, onDismiss: tryAgain) { NotebookHanlinApplication.shared.settingsPage }
     }
 }
 
