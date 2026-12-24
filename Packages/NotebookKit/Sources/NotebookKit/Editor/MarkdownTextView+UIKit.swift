@@ -419,7 +419,10 @@ final class MarkdownTextView: UITextView {
         }
         // The Format menu's shortcuts, which its buttons don't get on iPad.
         if isEditable, isFirstResponder {
-            commands += FormatShortcut.all.enumerated().map { index, shortcut in shortcut.keyCommand(action: #selector(formatShortcut(_:)), index: index) }
+            // The list shown while ⌘ is held has no command the host left out.
+            let supported = controller?.supportedCommands ?? []
+            commands += FormatShortcut.all.enumerated().filter { $0.element.command.map(supported.contains) ?? true }
+                .map { index, shortcut in shortcut.keyCommand(action: #selector(formatShortcut(_:)), index: index) }
         }
         return commands
     }
