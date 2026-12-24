@@ -421,7 +421,7 @@ public final class NotebookHanlinRendererHost {
 @MainActor
 private struct OriginalConversationUnavailable: View {
     var body: some View {
-        ContentUnavailableView(String(localized: "Hanlin AI", bundle: .module), systemImage: "bubble.left",
+        ContentUnavailableView(NotebookNames.assistant, systemImage: "bubble.left",
             description: Text(String(localized: "This original conversation is not available for the current note and source.", bundle: .module)))
     }
 }

@@ -1,3 +1,4 @@
+import NotebookKit
 import SwiftUI
 import TorahInspectorCore
 import UniformTypeIdentifiers
@@ -28,12 +29,12 @@ struct NotebookTorahLibrarySettings: View {
                 Section {
                     status
                 } footer: {
-                    Text("The books, their links and the search index are read from the library Maayanot keeps on this device. Notebook makes no copy of its own.", bundle: .module)
+                    Text("The books, their links and the search index are read from the library \(NotebookNames.libraryApp) keeps on this device. Notebook makes no copy of its own.", bundle: .module)
                 }
                 Section { actions }
             }
             .formStyle(.grouped)
-            .navigationTitle(Text("Maayanot Library", bundle: .module))
+            .navigationTitle(Text(NotebookNames.library))
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(action: onDone) { Text("Done", bundle: .module) }
@@ -51,7 +52,7 @@ struct NotebookTorahLibrarySettings: View {
             }
         }
         #else
-        .alert(Text("Maayanot isn't installed on this device.", bundle: .module), isPresented: $maayanotIsMissing) {}
+        .alert(Text("\(NotebookNames.libraryApp) isn't installed on this device.", bundle: .module), isPresented: $maayanotIsMissing) {}
         #endif
         .task(id: attempt) { await refresh() }
     }
@@ -86,7 +87,7 @@ struct NotebookTorahLibrarySettings: View {
         #else
         Button {
             openURL(NotebookTorahLibrarySettings.maayanot) { accepted in maayanotIsMissing = !accepted }
-        } label: { Text("Open Maayanot", bundle: .module) }
+        } label: { Text("Open \(NotebookNames.libraryApp)", bundle: .module) }
         #endif
         Button { attempt += 1 } label: { Text("Check Again", bundle: .module) }
     }

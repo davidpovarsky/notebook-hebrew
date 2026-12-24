@@ -47,6 +47,9 @@ final class TorahInspectorUITests: XCTestCase {
     func testSearchIsNotAvailableInEnglish() throws { try searchUnavailable(hebrew: false, dark: false) }
 
     /// Taken out from the panel, a link in a link leaves its words, and Undo and Redo go over the whole of it.
+    func testAssistantsNameInHebrew() throws { try assistantsName(hebrew: true) }
+    func testAssistantsNameInEnglish() throws { try assistantsName(hebrew: false) }
+
     func testDatesInHebrew() throws { try dates(hebrew: true) }
     func testDatesInEnglish() throws { try dates(hebrew: false) }
 
@@ -224,19 +227,19 @@ final class TorahInspectorUITests: XCTestCase {
 
     private func libraryErrors(hebrew: Bool, dark: Bool) throws {
         let states: [(String, String, String, (URL) throws -> Void)] = [
-            ("missing", "The Maayanot library isn't on this device yet. Download it in Maayanot.",
+            ("missing", "The Maayanot Library isn't on this device yet. Download it in Maayanot.",
              "ספריית מעיינות עדיין לא נמצאת במכשיר. אפשר להוריד אותה במעיינות.", { try FileManager.default.removeItem(at: $0) }),
-            ("updating", "The Maayanot library is being updated. Try again when the update is done.",
+            ("updating", "The Maayanot Library is being updated. Try again when the update is done.",
              "ספריית מעיינות מתעדכנת כעת. אפשר לנסות שוב כשהעדכון יסתיים.",
              { try Self.updateInProgress.write(to: $0.appendingPathComponent("corpus-generation-pending.json")) }),
-            ("incompatible", "The installed Maayanot library doesn't match this version of Notebook. Update both apps.",
+            ("incompatible", "The installed Maayanot Library doesn't match this version of Notebook. Update both apps.",
              "ספריית מעיינות המותקנת אינה מתאימה לגרסה הזאת של מחברת. יש לעדכן את שתי האפליקציות.", { root in
                 let manifest = root.appendingPathComponent("Zayit/zayit-installation.json")
                 let text = try String(contentsOf: manifest, encoding: .utf8)
                 try text.replacingOccurrences(of: #""indexSchemaVersion": 3"#, with: #""indexSchemaVersion": 2"#)
                     .write(to: manifest, atomically: true, encoding: .utf8)
             }),
-            ("damaged", "The installed Maayanot library is damaged. Repair it in Maayanot.",
+            ("damaged", "The installed Maayanot Library is damaged. Repair it in Maayanot.",
              "ספריית מעיינות המותקנת פגומה. אפשר לתקן אותה במעיינות.", { root in
                 let database = root.appendingPathComponent("seforim.db")
                 var data = try Data(contentsOf: database)
@@ -318,6 +321,21 @@ final class TorahInspectorUITests: XCTestCase {
         row.tap()
         tap(app.buttons[hebrew ? "עברי" : "Gregorian"].firstMatch)
         settle()
+    }
+
+    /// The assistant goes by the name in Names.strings, in Settings and on its own pages.
+    private func assistantsName(hebrew: Bool) throws {
+        try launch(hebrew: hebrew, dark: false)
+        remote("open \(note).md")
+        remote("settings")
+        XCTAssertTrue(app.navigationBars[hebrew ? "הגדרות" : "Settings"].waitForExistence(timeout: 15), app.debugDescription)
+        let name = app.buttons[hebrew ? "נבון" : "Navon"].firstMatch
+        for _ in 0..<8 where !name.exists || !name.isHittable { app.swipeUp(velocity: .slow) }
+        XCTAssertFalse(containing("Hanlin").exists, app.debugDescription)
+        name.tap()
+        settle(4)
+        picture("assistant-settings")
+        XCTAssertFalse(containing("Hanlin").exists, app.debugDescription)
     }
 
     private func containing(_ words: String) -> XCUIElement {

@@ -96,9 +96,9 @@ struct DatesSetting: View {
     var body: some View {
         Section {
             Picker(selection: $settings.datesShown) {
-                Text(String(localized: "Hebrew", bundle: .module)).tag(DatesShown.hebrew)
-                Text(String(localized: "Gregorian", bundle: .module)).tag(DatesShown.gregorian)
-                Text(String(localized: "Hebrew and Gregorian", bundle: .module)).tag(DatesShown.both)
+                Label(String(localized: "Hebrew", bundle: .module), systemImage: "character.he").tag(DatesShown.hebrew)
+                Label(String(localized: "Gregorian", bundle: .module), systemImage: "globe").tag(DatesShown.gregorian)
+                Label(String(localized: "Hebrew and Gregorian", bundle: .module), systemImage: "translate").tag(DatesShown.both)
             } label: {
                 #if os(macOS)
                 Text(String(localized: "Dates", bundle: .module))

@@ -27,6 +27,7 @@ versions follow [semantic versioning](https://semver.org).
 - Hebrew dates: with Notebook in Hebrew, dates are in the Hebrew calendar and Hebrew numerals, in notes, To-dos,
   reminders, versions, file details, widgets and the Torah panel, and months are laid out by it. Settings ›
   Dates has Hebrew, Gregorian, or both. What is written in your notes stays as it is.
+- The assistant is called Navon (נבון) everywhere, instead of Hanlin AI.
 - The Torah panel can read the library Maayanot downloads to the device: its books and the links between them, and on
   iPhone and iPad its search, in builds that include the search engine. Settings › Maayanot Library shows what is
   installed; on the Mac you choose the library's folder there. Sefaria stays a source of its own, online, and Notebook
