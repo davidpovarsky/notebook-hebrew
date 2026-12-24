@@ -129,6 +129,13 @@ final class TorahInspectorUITests: XCTestCase {
         XCTAssertTrue(beginning("torah-inspector-related-row-").waitForExistence(timeout: 20), app.debugDescription)
         picture("documents")
 
+        // By the assistant's name in Names.strings, not the kit's "AI".
+        tab("Navon", "נבון").tap()
+        settle(4)
+        picture("assistant")
+        XCTAssertFalse(containing("Hanlin").exists, app.debugDescription)
+        tab("In Documents", "במסמכים").tap()
+
         openSearch()
         let field = identified("torah-unified-search-query")
         XCTAssertTrue(field.waitForExistence(timeout: 10), app.debugDescription)
