@@ -60,6 +60,7 @@ jobs:
           path: out
           retention-days: 7
       - uses: actions/upload-artifact@v7.0.2
+        if: hashFiles('products.tar') != '' && !cancelled()
         with:
           name: products
           path: products*.tar
