@@ -96,20 +96,22 @@ struct DatesSetting: View {
     var body: some View {
         Section {
             Picker(selection: $settings.datesShown) {
-                Text(String(localized: "Hebrew Dates", bundle: .module)).tag(DatesShown.hebrew)
-                Text(String(localized: "Gregorian Dates", bundle: .module)).tag(DatesShown.gregorian)
-                Text(String(localized: "Hebrew and Gregorian", bundle: .module)).tag(DatesShown.both)
+                Label(String(localized: "Hebrew", bundle: .module), systemImage: "character.he").tag(DatesShown.hebrew)
+                Label(String(localized: "Gregorian", bundle: .module), systemImage: "globe").tag(DatesShown.gregorian)
+                Label(String(localized: "Hebrew and Gregorian", bundle: .module), systemImage: "translate").tag(DatesShown.both)
             } label: {
                 #if os(macOS)
-                Text(String(localized: "Show dates as", bundle: .module))
+                Text(String(localized: "Dates", bundle: .module))
                 #else
-                Label(String(localized: "Show dates as", bundle: .module), systemImage: "calendar")
+                Label(String(localized: "Dates", bundle: .module), systemImage: "calendar")
                 #endif
             }
             .accessibilityIdentifier("dates-shown")
         } footer: {
             Text(String(localized: "For example: \(NotebookDates.text(.now, .long, locale: NotebookLocalization.locale)). Only how Notebook shows dates; what is written in your notes stays as it is.", bundle: .module))
+                #if os(macOS)
                 .foregroundStyle(.secondary)
+                #endif
         }
     }
 }

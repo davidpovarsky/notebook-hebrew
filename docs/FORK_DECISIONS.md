@@ -63,3 +63,13 @@ Major product and architecture choices, and what was ruled out. Append only: add
 - **Why:** the owner asked for Hebrew dates with a choice in Settings.
 - **Ruled out:** a package for Hebrew dates (Foundation already has the calendar and the numerals); a day that begins at
   sunset (it depends on a place, and the device's own calendar begins it at midnight).
+
+## 2026-12-24: names in one place
+
+- **Decision:** the assistant (Navon), the library and the app that downloads it are named in `Names.strings`, one per
+  language, and read through `NotebookNames`. Sentences take them by `%@`. The assistant's own screens get the same name
+  by the component's `HanlinHostNames`, set once in `NotebookHanlinApplication`.
+- **Why:** the owner calls the assistant Navon and wants the next rename to be one edit. Module names, storage keys, the
+  licence and the credits keep Hanlin; renaming them would lose saved data or the attribution.
+- **Ruled out:** taking the component's newest branch, which already has `HanlinHostNames`: it differs from the revision
+  Notebook uses by hundreds of commits. Its two commits were picked onto that revision instead.

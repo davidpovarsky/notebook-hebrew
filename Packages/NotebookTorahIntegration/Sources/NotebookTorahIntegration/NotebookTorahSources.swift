@@ -24,7 +24,7 @@ public final class NotebookTorahSources {
 
     public var settingsContribution: NotebookSettingsContribution {
         NotebookSettingsContribution(id: "notebook.torah.library",
-            title: String(localized: "Maayanot Library", bundle: .module), systemImage: "books.vertical") { [self] dismiss in
+            title: NotebookNames.library, systemImage: "books.vertical") { [self] dismiss in
                 NotebookTorahLibrarySettings(sources: self, onDone: { dismiss() })
             }
     }

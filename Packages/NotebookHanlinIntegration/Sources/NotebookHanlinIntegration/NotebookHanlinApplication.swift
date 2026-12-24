@@ -32,6 +32,8 @@ public final class NotebookHanlinApplication {
 
     private init() {
         #if canImport(AI_Hanlin)
+        // Before the first of its screens: its sentences take the names from here.
+        HanlinHostNames.current = .init(assistant: NotebookNames.assistant, application: NotebookNames.app)
         do {
             let policy = try NotebookHanlinApplicationPolicy(bundleIdentifier: Bundle.main.bundleIdentifier)
             let scopes = NotebookHanlinServiceScopes(policy: policy,
@@ -56,7 +58,7 @@ public final class NotebookHanlinApplication {
     public var settingsContributions: [NotebookSettingsContribution] {
         #if canImport(AI_Hanlin)
         return [.init(id: "notebook.hanlin.settings",
-            title: String(localized: "Hanlin AI", bundle: .module), systemImage: "sparkles") {
+            title: NotebookNames.assistant, systemImage: "sparkles") {
                 [self] dismiss in
                 if let context, phase != .unavailable, phase != .failed,
                    phase != .retiring, phase != .retired {
@@ -64,8 +66,8 @@ public final class NotebookHanlinApplication {
                         .task { await self.activate() }
                 } else {
                     ContentUnavailableView(
-                        String(localized: "Hanlin AI", bundle: .module), systemImage: "bubble.left",
-                        description: Text(String(localized: "Hanlin AI could not be opened.", bundle: .module)))
+                        NotebookNames.assistant, systemImage: "bubble.left",
+                        description: Text(String(localized: "\(NotebookNames.assistant) could not be opened.", bundle: .module)))
                 }
             }]
         #else
