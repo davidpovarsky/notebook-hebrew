@@ -122,7 +122,7 @@ func run(hebrew: Bool, dark: Bool) throws {
     pause(3)
     picture(prefix + "note")
     // English names leave no room for the toolbar's last buttons in a window this narrow, so the outline is put away.
-    if !hebrew { click(at: CGPoint(x: 984, y: 61)); pause(1) }
+    if !hebrew, !dark { click(at: CGPoint(x: 984, y: 61)); pause(1) } // The next start remembers it.
     let title = hebrew ? "מקורות תורה" : "Torah Sources"
     click(named(hebrew ? "עוד" : "More"))
     picture(prefix + "menu")
