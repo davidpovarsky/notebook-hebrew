@@ -23,6 +23,20 @@ rows=[d for r,v in json.load(sys.stdin)["devices"].items() if r.endswith("iOS-27
 print(rows[0]["udid"])' "$1"
 }
 
+pictures() { # result name
+  xcrun xcresulttool export attachments --path "$out/$1.xcresult" --output-path "$out/attachments-$1"
+  python3 - "$out/attachments-$1" <<'PY'
+import json, pathlib, sys
+folder = pathlib.Path(sys.argv[1])
+for test in json.loads((folder / "manifest.json").read_text()):
+    for item in test["attachments"]:
+        name = item["suggestedHumanReadableName"]
+        if name.startswith(("iphone-", "ipad-")):
+            (folder / item["exportedFileName"]).rename(folder / (name.split("_")[0] + ".png"))
+PY
+  rm -rf "$out/$1.xcresult"
+}
+
 case $1 in
 tests-macos|tests-ios)
   if [ $1 = tests-macos ]; then destination="platform=macOS,arch=arm64"; signing=(CODE_SIGN_IDENTITY=-)
@@ -41,37 +55,36 @@ app-ios)
   xcb app-ios . build-for-testing -project Notebook.xcodeproj -scheme NotebookUITests -configuration Debug -destination "generic/platform=iOS Simulator" \
     -derivedDataPath "$RUNNER_TEMP/dd" ARCHS=arm64 CODE_SIGN_IDENTITY=- &&
     tar -cf products.tar -C "$RUNNER_TEMP/dd/Build" Products
+  # The same without the search engine, for what the panel says then.
+  unset OTZARIA_ORIGINAL_ZAYIT_XCFRAMEWORK
+  eval "$(python3 Tools/Torah/prepare-corpus.py --without-search)"
+  xcb app-ios-nosearch . build-for-testing -project Notebook.xcodeproj -scheme NotebookUITests -configuration Debug -destination "generic/platform=iOS Simulator" \
+    -derivedDataPath "$RUNNER_TEMP/dd" ARCHS=arm64 CODE_SIGN_IDENTITY=- &&
+    tar -cf products-nosearch.tar -C "$RUNNER_TEMP/dd/Build" Products
   ;;
 shots)
-  mkdir -p "$RUNNER_TEMP/p" && tar -xf products/products.tar -C "$RUNNER_TEMP/p" || exit 1
-  products=$RUNNER_TEMP/p/Products udid=$(simulator "$([ $2 = iPad ] && echo "iPad Pro 11" || echo "iPhone 18 Pro")")
+  udid=$(simulator "$([ $2 = iPad ] && echo "iPad Pro 11" || echo "iPhone 18 Pro")")
   xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b > /dev/null
   xcrun simctl spawn "$udid" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true
   xcrun simctl status_bar "$udid" override --time 9:41 --batteryState discharging --batteryLevel 100
-  app=$(ls -d "$products"/Debug-iphonesimulator/Notebook*.app | grep -v Runner | head -1)
-  bundle=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")
-  xcrun simctl install "$udid" "$app"
-  xcrun simctl get_app_container "$udid" "$bundle" groups
-  shared=$(xcrun simctl get_app_container "$udid" "$bundle" group.com.davidpovarsky.itorah)
-  export TEST_RUNNER_TORAH_LIBRARY=0
-  if [ -d "$shared" ]; then cp -R engine-cache/library/Otzaria "$shared/" && export TEST_RUNNER_TORAH_LIBRARY=1; fi
-  run=$(ls "$products"/*.xctestrun | head -1)
-  xcb shots . test-without-building -xctestrun "$run" -destination "id=$udid" -only-testing:NotebookUITests/TorahInspectorUITests
-  xcrun xcresulttool export attachments --path "$out/shots.xcresult" --output-path "$out/attachments"
-  python3 - "$out/attachments" <<'PY'
-import json, pathlib, sys
-folder = pathlib.Path(sys.argv[1])
-for test in json.loads((folder / "manifest.json").read_text()):
-    for item in test["attachments"]:
-        name = item["suggestedHumanReadableName"]
-        if name.startswith(("iphone-", "ipad-")):
-            (folder / item["exportedFileName"]).rename(folder / (name.split("_")[0] + ".png"))
-PY
-  rm -rf "$out/shots.xcresult"
-  ;;
-app-macos)
-  xcb app-macos . build -project Notebook.xcodeproj -scheme Notebook -configuration Debug -destination "platform=macOS,arch=arm64" \
-    -derivedDataPath "$RUNNER_TEMP/dd" ARCHS=arm64 CODE_SIGNING_ALLOWED=NO
+  export TEST_RUNNER_TORAH_LIBRARY=$PWD/engine-cache/library/Otzaria
+  look() { # name, products, tests
+    mkdir -p "$RUNNER_TEMP/$1" && tar -xf "products/$2.tar" -C "$RUNNER_TEMP/$1" || { status=1; return; }
+    local products=$RUNNER_TEMP/$1/Products app bundle; shift 2
+    app=$(ls -d "$products"/Debug-iphonesimulator/Notebook*.app | grep -v Runner | head -1)
+    bundle=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")
+    xcrun simctl install "$udid" "$app"
+    export TEST_RUNNER_TORAH_SHARED_FOLDER=$(xcrun simctl get_app_container "$udid" "$bundle" group.com.davidpovarsky.itorah)
+    echo "shared: $TEST_RUNNER_TORAH_SHARED_FOLDER"
+    xcb "$name" . test-without-building -xctestrun "$(ls "$products"/*.xctestrun | head -1)" -destination "id=$udid" -parallel-testing-enabled NO "$@"
+    pictures "$name"
+  }
+  name=shots look a products -only-testing:NotebookUITests/TorahInspectorUITests
+  if [ $2 = iPhone ]; then
+    export TEST_RUNNER_TORAH_WITHOUT_SEARCH=1
+    name=shots-nosearch look b products-nosearch -only-testing:NotebookUITests/TorahInspectorUITests/testSearchIsNotAvailableInHebrew \
+      -only-testing:NotebookUITests/TorahInspectorUITests/testSearchIsNotAvailableInEnglish
+  fi
   ;;
 esac
 rm -rf "$out"/*.xcresult/Data/tmp

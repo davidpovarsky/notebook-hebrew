@@ -82,7 +82,7 @@ jobs:
         if: matrix.job == 'app-ios'
         with:
           name: products
-          path: products.tar
+          path: products*.tar
           retention-days: 7
 
   # The panel in the real app, from the build above.
