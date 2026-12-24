@@ -1,6 +1,7 @@
 import Foundation
 import NotebookKit
 import TorahInspectorCore
+import TorahInspectorUI
 
 /// Installs the library on the device and Sefaria in the app's one Torah host, and again when another library folder
 /// is connected. It keeps the owner, whose closures hold it weakly.
