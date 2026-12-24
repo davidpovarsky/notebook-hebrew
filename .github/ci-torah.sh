@@ -86,6 +86,16 @@ shots)
       -only-testing:NotebookUITests/TorahInspectorUITests/testSearchIsNotAvailableInEnglish
   fi
   ;;
+app-macos)
+  xcb app-macos . build -project Notebook.xcodeproj -scheme Notebook -configuration Debug -destination "platform=macOS,arch=arm64" \
+    -derivedDataPath "$RUNNER_TEMP/dd" ARCHS=arm64 CODE_SIGNING_ALLOWED=NO || exit 1
+  mkdir -p "$out/mac"
+  if ! swiftc .github/ci-torah-mac.swift -o "$RUNNER_TEMP/mac-pictures" ||
+     ! "$RUNNER_TEMP/mac-pictures" "$RUNNER_TEMP/dd/Build/Products/Debug/Notebook.app" "$out/mac"; then
+    echo "error: the Mac pictures are not all there"; status=1
+  fi
+  ;;
+*) echo "error: no job $1"; exit 1 ;;
 esac
 rm -rf "$out"/*.xcresult/Data/tmp
 exit $status
