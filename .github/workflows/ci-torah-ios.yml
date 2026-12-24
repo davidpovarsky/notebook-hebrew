@@ -6,6 +6,7 @@ name: CI Torah ios
 on:
   push:
     branches: [ci/torah-inspector-20261224]
+    paths-ignore: ['.github/workflows/ci-torah-macos.yml']
 
 permissions:
   contents: read
@@ -15,7 +16,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+  # The SDK that the Hanlin packages' Expo modules were compiled with; any other refuses them ("SDK does not match").
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
   ios:

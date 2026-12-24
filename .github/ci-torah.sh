@@ -19,7 +19,7 @@ xcb() { # name, folder, arguments
 simulator() { # name part
   xcrun simctl list devices available -j | python3 -c '
 import json,sys
-rows=[d for r,v in json.load(sys.stdin)["devices"].items() if r.endswith("iOS-27-0") for d in v if d["name"].startswith(sys.argv[1])]
+rows=[d for r,v in json.load(sys.stdin)["devices"].items() if r.endswith("iOS-27-2") for d in v if d["name"].startswith(sys.argv[1])]
 print(rows[0]["udid"])' "$1"
 }
 

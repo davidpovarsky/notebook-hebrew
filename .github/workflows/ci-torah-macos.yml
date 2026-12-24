@@ -6,6 +6,7 @@ name: CI Torah macos
 on:
   push:
     branches: [ci/torah-inspector-20261224]
+    paths-ignore: ['.github/workflows/ci-torah-*.yml', '.github/ci-torah.sh']
 
 permissions:
   contents: read
