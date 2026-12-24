@@ -12,6 +12,10 @@ final class TorahInspectorUITests: XCTestCase {
     private var prefix = ""
     private var hebrew = false
 
+    /// Where the Simulator stays light whatever a test asks for, `simctl ui <device> appearance dark` before the dark ones
+    /// and `TEST_RUNNER_TORAH_APPEARANCE_IS_SET=1` do it.
+    private var appearanceIsSet: Bool { ProcessInfo.processInfo.environment["TORAH_APPEARANCE_IS_SET"] == "1" }
+
     override func setUpWithError() throws {
         continueAfterFailure = false
         folder = FileManager.default.temporaryDirectory.appendingPathComponent("TorahInspector-\(UUID().uuidString)")
@@ -22,7 +26,7 @@ final class TorahInspectorUITests: XCTestCase {
 
     override func tearDown() {
         app?.terminate()
-        XCUIDevice.shared.appearance = .light
+        if !appearanceIsSet { XCUIDevice.shared.appearance = .light }
         try? FileManager.default.removeItem(at: folder)
         super.tearDown()
     }
@@ -281,7 +285,7 @@ final class TorahInspectorUITests: XCTestCase {
         }
         try Data().write(to: commands)
         try? FileManager.default.removeItem(at: commands.appendingPathExtension("log"))
-        XCUIDevice.shared.appearance = dark ? .dark : .light
+        if !appearanceIsSet { XCUIDevice.shared.appearance = dark ? .dark : .light }
         app = XCUIApplication()
         app.launchArguments = ["-NotebookLibrary", library.path, "-NotebookLibraryName", hebrew ? "הספרייה שלי" : "Library",
                                "-NotebookTips", "hide", "-AppleLanguages", hebrew ? "(he)" : "(en)",
