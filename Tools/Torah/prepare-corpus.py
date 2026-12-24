@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import plistlib
 import re
 import shlex
 import shutil
@@ -23,6 +24,8 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ENGINE = "Vendor/ZayitSearchPort/build/MaktabahZayitSearch.xcframework"
+FRAMEWORK = "Vendor/ZayitSearchPort/build/framework/MaktabahZayitSearch.xcframework"
+MINIMUM_IOS = "17.0"  # OtzariaSharedZayit's own. A framework above what links it is refused.
 KIT = "https://github.com/davidpovarsky/TorahInspectorKit.git"
 
 
@@ -69,6 +72,50 @@ def require_schema(maktabah, kit, schema):
         raise SystemExit(f"This Maktabah's search engine doesn't open index schema {schema}.")
 
 
+def package_as_framework(maktabah):
+    """The engine as a dynamic framework, made from the original's own static libraries.
+
+    Linked into the app itself it stops the link: "Too many personality routines for compact unwind to encode". An image
+    holds three, and Swift, Objective-C and the C++ of the Hanlin SDK take them all before Rust's. -no_compact_unwind
+    would link, but exceptions and crash reports of the whole app need what it leaves out."""
+    static, dynamic = maktabah / ENGINE, maktabah / FRAMEWORK
+    shutil.rmtree(dynamic.parent, ignore_errors=True)
+    header = (maktabah / "Vendor/ZayitSearchPort/Rust/include/maktabah_zayit_search.h").read_text(encoding="utf-8")
+    symbols = ["_" + name for name in re.findall(r"\b(mzayit_\w+)\(", header)]
+    if not symbols:
+        raise SystemExit("The search engine's header names no functions.")
+    arguments = []
+    for library in plistlib.loads((static / "Info.plist").read_bytes())["AvailableLibraries"]:
+        simulator = library.get("SupportedPlatformVariant") == "simulator"
+        framework = dynamic.parent / library["LibraryIdentifier"] / "MaktabahZayitSearch.framework"
+        framework.mkdir(parents=True)
+        slices = []
+        for arch in library["SupportedArchitectures"]:
+            slices.append(framework.parent / arch)
+            run("xcrun", "--sdk", "iphonesimulator" if simulator else "iphoneos", "clang", "-dynamiclib",
+                "-target", f"{arch}-apple-ios{MINIMUM_IOS}{'-simulator' if simulator else ''}",
+                "-install_name", "@rpath/MaktabahZayitSearch.framework/MaktabahZayitSearch",
+                # Only its own functions: the SQLite and zstd inside it stay apart from the app's.
+                *(f"-Wl,-u,{name},-exported_symbol,{name}" for name in symbols), "-Wl,-dead_strip",
+                static / library["LibraryIdentifier"] / library["LibraryPath"],
+                "-framework", "CoreFoundation", "-o", slices[-1])
+        binary = framework / "MaktabahZayitSearch"
+        run("lipo", "-create", *slices, "-output", binary)
+        for part in slices:
+            part.unlink()
+        exported = output("nm", "-gUj", "-arch", library["SupportedArchitectures"][0], binary).split()
+        if sorted(exported) != sorted(symbols):
+            raise SystemExit(f"The search engine's framework gives {exported}, not {symbols}.")
+        (framework / "Info.plist").write_bytes(plistlib.dumps({
+            "CFBundleIdentifier": "com.davidpovarsky.MaktabahZayitSearch", "CFBundleName": "MaktabahZayitSearch",
+            "CFBundleExecutable": "MaktabahZayitSearch", "CFBundlePackageType": "FMWK",
+            "CFBundleInfoDictionaryVersion": "6.0", "CFBundleVersion": "1", "CFBundleShortVersionString": "0.2.0",
+            "CFBundleSupportedPlatforms": ["iPhoneSimulator" if simulator else "iPhoneOS"],
+            "MinimumOSVersion": MINIMUM_IOS}))
+        arguments += ["-framework", framework]
+    run("xcodebuild", "-create-xcframework", *arguments, "-output", dynamic)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--host-root", type=Path, default=HERE.parents[1])
@@ -93,7 +140,8 @@ def main():
         elif not engine.exists():
             run("bash", "Vendor/ZayitSearchPort/Scripts/build-ios-xcframework.sh", cwd=maktabah)
         run("bash", "Scripts/CI/verify-xcframework.sh", ENGINE, "maktabah_zayit_search.h", cwd=maktabah)
-        variables["OTZARIA_ORIGINAL_ZAYIT_XCFRAMEWORK"] = ENGINE
+        package_as_framework(maktabah)
+        variables["OTZARIA_ORIGINAL_ZAYIT_XCFRAMEWORK"] = FRAMEWORK
     for name, value in variables.items():
         print(f"export {name}={shlex.quote(str(value))}")
 
