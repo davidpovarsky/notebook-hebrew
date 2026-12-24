@@ -47,6 +47,8 @@ for stage in "$@"; do
   case $stage in
     prepare) (prepare) > "$log" 2>&1 ;;
     app-ios) bash .github/ci-torah.sh app-ios > "$log" 2>&1 && mkdir -p products && mv products*.tar products/ ;;
+    iPhone-only) TORAH_ONLY="testDatesInHebrew testDatesInEnglish testLibraryThatCannotBeReadInHebrew" bash .github/ci-torah.sh shots iPhone > "$log" 2>&1 ;;
+    app-macos) rm -rf "$base/tmp/dd/Build"; bash .github/ci-torah.sh app-macos > "$log" 2>&1; built=$?; rm -rf "$base/tmp/dd/Build"; (exit $built) ;;
     iPhone|iPad) bash .github/ci-torah.sh shots $stage > "$log" 2>&1 ;;
     *) bash .github/ci-torah.sh "$stage" > "$log" 2>&1 ;;
   esac

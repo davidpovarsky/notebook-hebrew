@@ -51,7 +51,8 @@ tests-macos|tests-ios)
   dd=$RUNNER_TEMP/dd
   if [ $1 = tests-ios ]; then
     xcb torah-build Packages/NotebookTorahIntegration build-for-testing -scheme NotebookTorahIntegration -destination "generic/platform=iOS Simulator" -derivedDataPath "$dd/torah" ARCHS=arm64 || exit 1
-    xcb hanlin-build Packages/NotebookHanlinIntegration build-for-testing -scheme NotebookHanlinIntegration -destination "generic/platform=iOS Simulator" -derivedDataPath "$dd/hanlin" ARCHS=arm64 || exit 1
+    # The assistant package's tests on iOS run in "the real Notebook Application", a host the repository doesn't have.
+    : xcb hanlin-build Packages/NotebookHanlinIntegration build-for-testing -scheme NotebookHanlinIntegration -destination "generic/platform=iOS Simulator" -derivedDataPath "$dd/hanlin" ARCHS=arm64 || exit 1
   fi
   # A package's tests run in a bare xctest, which doesn't look for the bundles of other packages beside itself.
   if [ $1 = tests-macos ]; then products=Debug platform=macOS; else products=Debug-iphonesimulator platform=iOS; fi
@@ -68,7 +69,7 @@ tests-macos|tests-ios)
     xcb kit Packages/NotebookKit test -scheme NotebookKit-Package -destination "$destination" -derivedDataPath "$dd/kit" \
       -only-testing:NotebookKitTests/NoteAddressTests -only-testing:NotebookKitTests/WorkspaceAddressTests -only-testing:NotebookKitTests/NotebookPageTextTests -only-testing:NotebookKitTests/NotebookDatesTests -only-testing:NotebookKitTests/NotebookNamesTests ${signing[@]+"${signing[@]}"}
   fi
-  xcb hanlin Packages/NotebookHanlinIntegration test -scheme NotebookHanlinIntegration -destination "$destination" -derivedDataPath "$dd/hanlin" ${signing[@]+"${signing[@]}"}
+  [ $1 = tests-ios ] || xcb hanlin Packages/NotebookHanlinIntegration test -scheme NotebookHanlinIntegration -destination "$destination" -derivedDataPath "$dd/hanlin" ${signing[@]+"${signing[@]}"}
   ;;
 app-ios)
   [ -n "${TORAH_FULL_APP:-}" ] || python3 .github/ci-torah-public.py || exit 1
@@ -105,6 +106,10 @@ shots)
     light+=(-skip-testing:$suite/$test) dark+=(-only-testing:$suite/$test)
   done
   xcrun simctl ui "$udid" appearance light
+  if [ -n "${TORAH_ONLY:-}" ]; then # only these, in light
+    only=(); for test in $TORAH_ONLY; do only+=(-only-testing:$suite/$test); done
+    name=shots look a products "${only[@]}"; rm -rf "$out"/*.xcresult; exit $status
+  fi
   name=shots look a products -only-testing:$suite "${light[@]}"
   xcrun simctl ui "$udid" appearance dark
   name=shots-dark look a products "${dark[@]}"
@@ -116,9 +121,11 @@ shots)
   fi
   ;;
 app-macos)
-  python3 .github/ci-torah-public.py || exit 1
+  [ -n "${TORAH_FULL_APP:-}" ] || python3 .github/ci-torah-public.py || exit 1
   xcb app-macos . build -project Notebook.xcodeproj -scheme Notebook -configuration Debug -destination "platform=macOS,arch=arm64" \
     -derivedDataPath "$RUNNER_TEMP/dd" ARCHS=arm64 CODE_SIGNING_ALLOWED=NO || exit 1
+  # Our Mac has nobody signed in at its screen: the app goes to one that has.
+  [ -n "${TORAH_FULL_APP:-}" ] && { tar -czf mac-app.tgz -C "$RUNNER_TEMP/dd/Build/Products/Debug" Notebook.app; exit $?; }
   mkdir -p "$out/mac"
   if ! swiftc .github/ci-torah-mac.swift -o "$RUNNER_TEMP/mac-pictures" ||
      ! "$RUNNER_TEMP/mac-pictures" "$RUNNER_TEMP/dd/Build/Products/Debug/Notebook.app" "$out/mac"; then
