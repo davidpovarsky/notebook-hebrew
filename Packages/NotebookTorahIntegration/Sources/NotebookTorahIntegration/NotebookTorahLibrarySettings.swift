@@ -101,10 +101,9 @@ struct NotebookTorahLibrarySettings: View {
             let availability = try await sources.owner.corpusAvailability()
             try Task.checkCancellation()
             check = .done(availability)
-        } catch is CancellationError {
         } catch {
             guard !Task.isCancelled else { return }
-            check = .failed(error.localizedDescription)
+            check = .failed(NotebookTorahCorpusError.message(for: error) ?? error.localizedDescription)
         }
     }
 

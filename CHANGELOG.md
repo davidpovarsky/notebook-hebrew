@@ -30,7 +30,8 @@ versions follow [semantic versioning](https://semver.org).
   never turns to it by itself when the library can't be read.
 
 - Notes about a Torah source, in the source's panel: Add Note makes an ordinary note that starts with a link to the
-  source, and the panel lists the notes about it and, under In Documents, every note that links to it or quotes it.
+  source, which opens it again when it is in the library on the device, and the panel lists the notes about it and,
+  under In Documents, every note that links to it or quotes it.
   Unlinking takes out the link and leaves the note and its words; ⌘Z puts it back.
 
 ### Changed

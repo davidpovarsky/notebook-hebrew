@@ -36,20 +36,28 @@ public final class NotebookTorahLibrary {
     }
 
     func query(for selection: TorahInspectorSelection) -> NoteAddressQuery {
+        query(for: selection, in: cachedDocument(for: selection))
+    }
+
+    private func query(for selection: TorahInspectorSelection, in document: TorahTextDocument?) -> NoteAddressQuery {
         // Inserting a source writes "(name)" under it: those count as citing it, and stay as written.
-        let names = [cachedDocument(for: selection).flatMap { Self.name(of: selection, in: $0) }, selection.relationshipRef]
+        let names = [document.flatMap { Self.name(of: selection, in: $0) } ?? selection.displayMetadata?.hebrew,
+                     selection.relationshipRef]
         return NotebookTorahSourceLink(selection).query(citations: names.compactMap { $0 }.filter { !$0.isEmpty })
     }
 
     private func notes(about selection: TorahInspectorSelection) async throws -> [TorahInspectorNote] {
-        try await search(selection).hits.filter(\.isSubject).map { hit in
+        try await search(query(for: selection)).hits.filter(\.isSubject).map { hit in
             TorahInspectorNote(id: hit.url.path, selectedText: hit.text.isEmpty ? "" : hit.title,
                                note: hit.text.isEmpty ? hit.title : hit.text)
         }
     }
 
     private func documents(citing selection: TorahInspectorSelection) async throws -> TorahRelatedDocumentsSnapshot {
-        let found = try await search(selection)
+        // Without its text the name that Insert wrote isn't known, and the notes that quote the source would be missed.
+        let document = await document(for: selection)
+        try Task.checkCancellation()
+        let found = try await search(query(for: selection, in: document))
         let documents = found.hits.map { hit in
             TorahRelatedDocument(id: hit.url.path, spaceID: "notebook", objectID: hit.url.path, title: hit.title,
                                  snippet: hit.isSubject ? hit.text : hit.line, sourceReference: hit.shown,
@@ -59,9 +67,9 @@ public final class NotebookTorahLibrary {
             limitations: (found.isPartial ? [.indexFreshnessUnverified] : []) + (found.reachedLimit ? [.resultLimitReached] : []))
     }
 
-    private func search(_ selection: TorahInspectorSelection) async throws -> NoteAddressResults {
+    private func search(_ query: NoteAddressQuery) async throws -> NoteAddressResults {
         guard let workspace else { throw CancellationError() }
-        let found = try await workspace.notes(with: query(for: selection))
+        let found = try await workspace.notes(with: query)
         // The panel closed, or another opened, while the notes were read.
         guard self.workspace === workspace else { throw CancellationError() }
         return found
@@ -69,13 +77,18 @@ public final class NotebookTorahLibrary {
 
     /// A new note about a source: its name for a title, and the link, alone on the first line.
     func draft(about selection: TorahInspectorSelection) async -> (title: String, text: String) {
-        var document = cachedDocument(for: selection)
-        // The section the panel moved on to isn't kept by the repository. Asked for as the panel itself asks.
-        if document == nil { document = try? await repository?.document(for: selection) }
+        let document = await document(for: selection)
         let name = [document.flatMap { Self.name(of: selection, in: $0) }, selection.displayMetadata?.hebrew,
                     selection.displayMetadata?.english].compactMap { $0 }.first { !$0.isEmpty } ?? selection.relationshipRef
         let words = ["\\", "[", "]"].reduce(name) { $0.replacingOccurrences(of: $1, with: "\\" + $1) }
         return (name, NoteMarkup.link(NotebookTorahSourceLink(selection).address, text: words, syntax: .markdown) + "\n\n")
+    }
+
+    /// The section the panel moved on to isn't kept by the repository. Asked for as the panel itself asks, of the
+    /// source's own provider: one on this device is never looked up online.
+    private func document(for selection: TorahInspectorSelection) async -> TorahTextDocument? {
+        if let document = cachedDocument(for: selection) { return document }
+        return try? await repository?.document(for: selection)
     }
 
     private func cachedDocument(for selection: TorahInspectorSelection) -> TorahTextDocument? {

@@ -84,10 +84,10 @@ extension EditorController {
 
     /// Makes several changes, each where it is, as one step of Undo of its own; the selection goes with the text around
     /// it. What is at `anchor` stays where it is on the screen, found at `movedTo` once the changes are made, else the
-    /// caret. Nothing changes while the text isn't in.
+    /// caret. Nothing changes while the text isn't in, or when two of them overlap.
     @discardableResult
     func replace(_ changes: [(range: NSRange, replacement: String)], actionName: String, anchor: Int? = nil, movedTo: Int? = nil) -> Bool {
-        guard !isWaitingForText, !changes.isEmpty, changes.allSatisfy({ $0.range.upperBound <= storage.length }) else { return false }
+        guard !isWaitingForText, !changes.isEmpty, let changes = TextChanges.lastFirst(changes, length: storage.length) else { return false }
         let manager = textView.undoManager
         breakTyping()
         // Outside an event the undo manager would keep its group open until after the next, and take it in.
@@ -95,8 +95,7 @@ extension EditorController {
         if opens { manager?.beginUndoGrouping() }
         var selection = self.selection
         preservingScroll(anchor: anchor, movedTo: movedTo) {
-            // From the last back, so the ranges before stay where they are.
-            for change in changes.sorted(by: { $0.range.location > $1.range.location }) {
+            for change in changes {
                 let delta = (change.replacement as NSString).length - change.range.length
                 if selection.location >= change.range.upperBound {
                     selection.location += delta

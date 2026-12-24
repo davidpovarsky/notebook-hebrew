@@ -40,6 +40,14 @@ extension Workspace {
         if let words, !words.isEmpty { open(url, at: .words(words)) } else { open(url) }
     }
 
+    /// Opens a link in the open note that is an extension's to open; false when it is none's.
+    func openInExtension(_ address: String) -> Bool {
+        let openers = linkOpeners.values.joined().filter { $0.opensLink(address) }
+        guard !openers.isEmpty else { return false }
+        if !openers.contains(where: { $0.openLink(address, in: self) }) { beep() }
+        return true
+    }
+
     /// Takes the links to an address out of a note, leaving their words: as an edit of its text in the editor that shows
     /// it, else in its file, off the main thread. Undo puts them back.
     public func unlink(_ query: NoteAddressQuery, in url: URL) async -> NoteUnlinkOutcome {
@@ -78,18 +86,25 @@ extension Workspace {
         }.value
     }
 
-    /// Undo of `unlink` in a file: what the note said before, if it still says what that made of it.
+    /// Undo of `unlink` in a file, and Redo: what the note said before, if it still says what that made of it.
     private func putBack(_ before: String, over after: String, in url: URL, actionName: String) {
-        _ = changeFiles { [self] follow in
+        // Registered now, as Undo runs: once the file is written it would count as a new change, not as Redo.
+        let other = keepTodoChangeForUndo(actionName) { [weak self] in self?.putBack(after, over: before, in: url, actionName: actionName) }
+        changeFiles { [self] follow in
             let url = follow(url)
             if let editor = editorShowing(url) {
+                // Open by now: the editor keeps its own edit for Undo.
+                other.forget()
                 guard editor.text == after, !editor.isReadOnly, !hasConflict(url),
                       editor.changeLinks([(NSRange(location: 0, length: editor.nsText.length), before)], actionName: actionName) else { return beep() }
                 saveNote(showing: url)
                 return
             }
             let written = await Task.detached(priority: .userInitiated) { FileOperations.rewrite(url) { $0 == after ? before : nil } }.value
-            guard let written else { return beep() }
+            guard let written else {
+                other.forget()
+                return beep()
+            }
             rewritten(url, text: written)
         }
     }

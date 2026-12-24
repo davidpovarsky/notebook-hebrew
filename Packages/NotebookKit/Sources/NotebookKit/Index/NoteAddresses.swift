@@ -40,6 +40,17 @@ public struct NoteAddressResults: Sendable {
     public var reachedLimit: Bool
 }
 
+enum TextChanges {
+    /// Changes in the order to make them, from the last back, so the ranges before stay where they are. Nil when two
+    /// overlap or one is outside the text: the second would then replace words it wasn't meant for.
+    static func lastFirst(_ changes: [(range: NSRange, replacement: String)], length: Int) -> [(range: NSRange, replacement: String)]? {
+        let sorted = changes.sorted { ($0.range.location, $0.range.upperBound) > ($1.range.location, $1.range.upperBound) }
+        guard sorted.allSatisfy({ $0.range.location >= 0 && $0.range.length >= 0 && $0.range.upperBound <= length }),
+              zip(sorted, sorted.dropFirst()).allSatisfy({ $1.range.upperBound <= $0.range.location }) else { return nil }
+        return sorted
+    }
+}
+
 enum NoteAddresses {
     private static let longestExcerpt = 280
 
@@ -126,17 +137,22 @@ enum NoteAddresses {
         return isFound ? hit : nil
     }
 
-    /// The changes that take the links to the address out of a note and leave their words.
+    /// The changes that take the links to the address out of a note and leave their words. They delete what is around
+    /// the words rather than replace the whole link: links can be in one another, and whole ones would overlap.
     static func unlinking(_ query: NoteAddressQuery, in string: NSString, syntax: NoteSyntax) -> [(range: NSRange, replacement: String)] {
-        MarkdownParser.parse(string, syntax: syntax).lines.flatMap(\.spans).compactMap { span in
-            guard address(of: span).map(query.matches) == true, let words = replacement(for: span, in: string, query) else { return nil }
-            return (span.range, words)
+        MarkdownParser.parse(string, syntax: syntax).lines.flatMap(\.spans).flatMap { span -> [(range: NSRange, replacement: String)] in
+            guard address(of: span).map(query.matches) == true, replacement(for: span, in: string, query) != nil else { return [] }
+            return [NSRange(location: span.range.location, length: span.content.location - span.range.location),
+                    NSRange(location: span.content.upperBound, length: span.range.upperBound - span.content.upperBound)]
+                .filter { $0.length > 0 }.map { ($0, "") }
         }
     }
 
-    static func applying(_ changes: [(range: NSRange, replacement: String)], to string: NSString) -> String {
+    /// The text with the changes made; nil when they can't all be made as they are meant (`TextChanges.lastFirst`).
+    static func applying(_ changes: [(range: NSRange, replacement: String)], to string: NSString) -> String? {
+        guard let changes = TextChanges.lastFirst(changes, length: string.length) else { return nil }
         let result = NSMutableString(string: string)
-        for change in changes.sorted(by: { $0.range.location > $1.range.location }) {
+        for change in changes {
             result.replaceCharacters(in: change.range, with: change.replacement)
         }
         return result as String

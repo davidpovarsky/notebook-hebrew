@@ -2,8 +2,9 @@ import XCTest
 
 /// The Torah panel in the real app: asked for from a note's menu, with a source, its commentaries and links, the notes
 /// about it and search, in both languages and appearances. The notes are the test's own, in a folder of its own, so no
-/// iCloud Drive or Apple Notes is read. Texts come from Sefaria, so it needs the network; the one about the library on
-/// the device runs only when a small one was put in the Simulator (`TEST_RUNNER_TORAH_LIBRARY=1`).
+/// iCloud Drive or Apple Notes is read. Texts come from Sefaria, so it needs the network; the ones about the library
+/// on the device need a small one to put in the Simulator's shared folder: `TEST_RUNNER_TORAH_LIBRARY` is its path and
+/// `TEST_RUNNER_TORAH_SHARED_FOLDER` that of the App Group. They skip without.
 final class TorahInspectorUITests: XCTestCase {
     private var app: XCUIApplication!
     private var folder: URL!
@@ -33,6 +34,44 @@ final class TorahInspectorUITests: XCTestCase {
 
     func testLibraryOnTheDeviceInHebrew() throws { try localLibrary(hebrew: true, dark: false) }
     func testLibraryOnTheDeviceInEnglish() throws { try localLibrary(hebrew: false, dark: true) }
+
+    func testLibraryThatCannotBeReadInHebrew() throws { try libraryErrors(hebrew: true, dark: false) }
+    func testLibraryThatCannotBeReadInEnglish() throws { try libraryErrors(hebrew: false, dark: false) }
+
+    /// In a build without the search engine (`prepare-corpus.py --without-search`).
+    func testSearchIsNotAvailableInHebrew() throws { try searchUnavailable(hebrew: true, dark: false) }
+    func testSearchIsNotAvailableInEnglish() throws { try searchUnavailable(hebrew: false, dark: false) }
+
+    /// Taken out from the panel, a link in a link leaves its words, and Undo and Redo go over the whole of it.
+    func testUnlinkingInTheOpenNoteAndUndo() throws {
+        try launch(hebrew: false, dark: false)
+        let link = "https://www.sefaria.org/Genesis.1.1"
+        let before = "See [the *very* [first](\(link)) verse](\(link)) again, and all of this stays.\n"
+        try before.write(to: library.appendingPathComponent(note + ".md"), atomically: true, encoding: .utf8)
+        openLookup()
+        choose("Sefaria · Online", "ספריא · מקוון")
+        type("Genesis 1:1", into: app.textFields.firstMatch)
+        tap(label("Open", "פתח"))
+        let segment = beginning("torah-reader-segment-")
+        XCTAssertTrue(segment.waitForExistence(timeout: 60), app.debugDescription)
+        enlarge()
+        segment.tap()
+        tap(tab("In Documents", "במסמכים"))
+        let row = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND identifier ENDSWITH %@", "torah-inspector-related-row-", note + ".md")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 20), app.debugDescription)
+        row.press(forDuration: 1.2)
+        tap(label("Unlink source", "הסר קישור למקור"))
+        let after = "See the *very* first verse again, and all of this stays."
+        waitForText(after)
+        picture("unlinked")
+        tap(identified("torah-inspector-close"))
+        settle()
+        remote("undo")
+        waitForText(before.trimmingCharacters(in: .newlines))
+        remote("redo")
+        waitForText(after)
+    }
 
     // MARK: What is looked at
 
@@ -97,22 +136,13 @@ final class TorahInspectorUITests: XCTestCase {
     }
 
     private func localLibrary(hebrew: Bool, dark: Bool) throws {
-        try XCTSkipUnless(ProcessInfo.processInfo.environment["TORAH_LIBRARY"] == "1", "No library was put in the Simulator.")
+        try install()
         try launch(hebrew: hebrew, dark: dark)
         openLookup()
         picture("local-lookup")
         type("בראשית", into: app.textFields.firstMatch)
         tap(label("Open", "פתח"))
-        let segment = beginning("torah-reader-segment-")
-        XCTAssertTrue(segment.waitForExistence(timeout: 30), app.debugDescription)
-        enlarge()
-        picture("local-source")
-        segment.tap()
-        XCTAssertTrue(tab("Commentaries", "מפרשים").waitForExistence(timeout: 20), app.debugDescription)
-        tab("Commentaries", "מפרשים").tap()
-        XCTAssertTrue(beginning("torah-inspector-commentary-group-").waitForExistence(timeout: 20), app.debugDescription)
-        beginning("torah-inspector-commentary-group-").tap()
-        settle(2)
+        openCommentariesOfLocalSource()
         picture("local-commentaries")
         identified("torah-inspector-search-entry").tap()
         let field = identified("torah-unified-search-query")
@@ -122,11 +152,108 @@ final class TorahInspectorUITests: XCTestCase {
         settle()
         picture("local-search")
 
+        // A link to the source, tapped in a note.
+        app.terminate()
+        try launch(hebrew: hebrew, dark: dark)
+        let words = hebrew ? "פסוק ראשון" : "first verse"
+        try "[\(words)](torah-source://otzaria/otzaria%3Av1%3A1%3A0?book=genesis.txt)\n"
+            .write(to: library.appendingPathComponent(note + ".md"), atomically: true, encoding: .utf8)
+        remote("open \(note).md")
+        settle(2)
+        remote("tapobject \(words)")
+        XCTAssertTrue(beginning("torah-reader-segment-").waitForExistence(timeout: 30), app.debugDescription)
+        settle()
+        picture("local-link")
+
         app.terminate()
         try launch(hebrew: hebrew, dark: dark)
         openLibrarySettings()
         XCTAssertTrue(app.staticTexts["notebook-fixture"].waitForExistence(timeout: 20), app.debugDescription)
         picture("local-settings-library")
+    }
+
+    private func openCommentariesOfLocalSource() {
+        let segment = beginning("torah-reader-segment-")
+        XCTAssertTrue(segment.waitForExistence(timeout: 30), app.debugDescription)
+        enlarge()
+        picture("local-source")
+        segment.tap()
+        tap(tab("Commentaries", "מפרשים"))
+        let group = beginning("torah-inspector-commentary-group-")
+        XCTAssertTrue(group.waitForExistence(timeout: 20), app.debugDescription)
+        group.tap()
+        settle(2)
+    }
+
+    private func libraryErrors(hebrew: Bool, dark: Bool) throws {
+        let states: [(String, (URL) throws -> Void)] = [
+            ("missing", { try FileManager.default.removeItem(at: $0) }),
+            ("updating", { try Data(#"{"schemaVersion":1,"transactionID":"6F9619FF-8B86-4011-B42D-00C04FC964FF","profileID":"production","profileVersion":1,"phase":"publishing"}"#.utf8)
+                .write(to: $0.appendingPathComponent("corpus-generation-pending.json")) }),
+            ("incompatible", { root in
+                let manifest = root.appendingPathComponent("Zayit/zayit-installation.json")
+                let text = try String(contentsOf: manifest, encoding: .utf8)
+                try text.replacingOccurrences(of: #""indexSchemaVersion": 3"#, with: #""indexSchemaVersion": 2"#)
+                    .write(to: manifest, atomically: true, encoding: .utf8)
+            }),
+            ("damaged", { root in
+                let database = root.appendingPathComponent("seforim.db")
+                var data = try Data(contentsOf: database)
+                data[data.count - 1] ^= 1
+                try data.write(to: database)
+            }),
+        ]
+        for (name, damage) in states {
+            try install()
+            try damage(sharedLibrary())
+            try launch(hebrew: hebrew, dark: dark)
+            openLibrarySettings()
+            picture("library-\(name)")
+            app.terminate()
+        }
+        // Asked for in the lookup, the same is said over the note.
+        try install()
+        try FileManager.default.removeItem(at: sharedLibrary())
+        try launch(hebrew: hebrew, dark: dark)
+        openLookup()
+        choose("Otzaria · On device", "אוצריא · במכשיר")
+        type("בראשית", into: app.textFields.firstMatch)
+        tap(label("Open", "פתח"))
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 20), app.debugDescription)
+        settle()
+        picture("library-alert")
+    }
+
+    private func searchUnavailable(hebrew: Bool, dark: Bool) throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["TORAH_WITHOUT_SEARCH"] == "1", "Only in a build without the search engine.")
+        try install()
+        try launch(hebrew: hebrew, dark: dark)
+        openLookup()
+        type("בראשית", into: app.textFields.firstMatch)
+        tap(label("Open", "פתח"))
+        openCommentariesOfLocalSource()
+        identified("torah-inspector-search-entry").tap()
+        XCTAssertTrue(label("Search Isn’t Available", "החיפוש אינו זמין").waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertFalse(identified("torah-unified-search-query").exists)
+        settle()
+        picture("search-unavailable")
+    }
+
+    private func sharedLibrary() throws -> URL {
+        guard let shared = ProcessInfo.processInfo.environment["TORAH_SHARED_FOLDER"] else {
+            throw XCTSkip("No library to put in the Simulator.")
+        }
+        return URL(fileURLWithPath: shared).appendingPathComponent("Otzaria")
+    }
+
+    /// A whole copy of the small library, as Maayanot would have installed it.
+    private func install() throws {
+        guard let small = ProcessInfo.processInfo.environment["TORAH_LIBRARY"] else {
+            throw XCTSkip("No library to put in the Simulator.")
+        }
+        let place = try sharedLibrary()
+        try? FileManager.default.removeItem(at: place)
+        try FileManager.default.copyItem(at: URL(fileURLWithPath: small), to: place)
     }
 
     // MARK: Steps
@@ -224,6 +351,18 @@ final class TorahInspectorUITests: XCTestCase {
         element.tap()
     }
 
+    /// What the open note says, by the debug remote's `text`.
+    private func waitForText(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
+        let log = commands.appendingPathExtension("log")
+        let says = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            let before = ((try? String(contentsOf: log, encoding: .utf8)) ?? "").count
+            self.remote("text")
+            self.remote("wait 0.2")
+            return ((try? String(contentsOf: log, encoding: .utf8)) ?? "").dropFirst(before).contains(text)
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter().wait(for: [says], timeout: 20), .completed, "never: \(text)", file: file, line: line)
+    }
+
     private func settle(_ seconds: TimeInterval = 1) { Thread.sleep(forTimeInterval: seconds) }
 
     private func picture(_ name: String) {
@@ -236,12 +375,13 @@ final class TorahInspectorUITests: XCTestCase {
     /// Runs a debug remote command in the app.
     private func remote(_ command: String, file: StaticString = #filePath, line: UInt = #line) {
         let log = commands.appendingPathExtension("log")
+        let before = ((try? String(contentsOf: log, encoding: .utf8)) ?? "").count
         let handle = try? FileHandle(forWritingTo: commands)
         handle?.seekToEndOfFile()
         handle?.write(Data((command + "\n").utf8))
         try? handle?.close()
         let answered = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-            ((try? String(contentsOf: log, encoding: .utf8)) ?? "").contains("> \(command)\n")
+            ((try? String(contentsOf: log, encoding: .utf8)) ?? "").dropFirst(before).contains("> \(command)\n")
         }, object: nil)
         XCTAssertEqual(XCTWaiter().wait(for: [answered], timeout: 45), .completed, "no answer to \(command)", file: file, line: line)
     }

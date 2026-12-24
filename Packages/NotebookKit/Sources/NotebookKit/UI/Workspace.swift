@@ -318,6 +318,8 @@ public final class Workspace: NSObject {
     @ObservationIgnored private var preparingMoveFolders: MoveFolders.Key?
     /// Counts the times Move To's folders were sorted again in the background, for the menus that show them.
     private var moveFoldersVersion = 0
+    /// The extensions of each mounted root, for the links in notes that are theirs to open (`openInExtension`).
+    @ObservationIgnored var linkOpeners: [ObjectIdentifier: [NotebookWorkspaceExtension]] = [:]
     /// The last change to files asked for, which the next one waits for (`changeFiles`), and how many are under way.
     @ObservationIgnored private var lastChange: Task<Void, Never>?
     @ObservationIgnored private var changesUnderWay = 0
@@ -3221,6 +3223,7 @@ extension Workspace: EditorControllerDelegate {
     public func editor(_ editor: EditorController, open target: LinkTarget.Kind) {
         switch target {
         case .url(let string):
+            if openInExtension(string) { return }
             if let url = URL(string: string), url.scheme != nil { openExternally(url) }
         case .file(let url):
             if FileManager.default.fileExists(atPath: url.path) { open(url) } else { beep() }
