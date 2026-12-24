@@ -38,39 +38,36 @@ extension EnvironmentValues {
     }
 }
 
-private struct NotebookSettingsPresentation: Identifiable {
-    let id: String
-}
-
-/// Rows within the original settings form. The presented state keeps only the
-/// row identity, so moving or replacing a contribution cannot retain its old view.
+/// Rows within the original settings form.
 @MainActor
 struct NotebookSettingsContributionRows: View {
     @Environment(\.notebookSettingsContributions) private var contributions
-    @State private var presented: NotebookSettingsPresentation?
 
     var body: some View {
-        Group {
-            if !contributions.isEmpty {
-                Section {
-                    ForEach(contributions) { contribution in
-                        Button {
-                            presented = NotebookSettingsPresentation(id: contribution.id)
-                        } label: {
-                            Label(contribution.title, systemImage: contribution.systemImage)
-                        }
-                        .accessibilityIdentifier("notebook-settings-contribution-\(contribution.id)")
-                    }
-                }
+        if !contributions.isEmpty {
+            Section {
+                ForEach(contributions) { NotebookSettingsContributionRow(contribution: $0) }
             }
         }
-        .sheet(item: $presented) { selection in
-            NotebookSettingsContributionContent(id: selection.id)
+    }
+}
+
+/// Each row has a sheet of its own: a form gives a modifier on a section to every row in it, so with one sheet for all,
+/// two rows present it at once and iOS closes it as it opens. A removed contribution takes its row and sheet along.
+@MainActor
+private struct NotebookSettingsContributionRow: View {
+    let contribution: NotebookSettingsContribution
+    @State private var isPresented = false
+
+    var body: some View {
+        Button {
+            isPresented = true
+        } label: {
+            Label(contribution.title, systemImage: contribution.systemImage)
         }
-        .onChange(of: contributions.map(\.id), initial: true) { _, ids in
-            if let presented, !ids.contains(presented.id) {
-                self.presented = nil
-            }
+        .accessibilityIdentifier("notebook-settings-contribution-\(contribution.id)")
+        .sheet(isPresented: $isPresented) {
+            NotebookSettingsContributionContent(id: contribution.id)
         }
     }
 }
