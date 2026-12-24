@@ -1,5 +1,6 @@
 # Temporary, on ci/torah-inspector-20261224 only: compiles and tests the Torah panel. Never merge it.
-# One job after another: only one xcode-27 runner is given at a time, and a job that waits 15 minutes for one is cancelled.
+# Few xcode-27 runners are given, and a job that waits 15 minutes for one is cancelled. So each that comes does all it can,
+# and each stage hands in its results as it ends.
 name: CI Torah
 
 on:
@@ -17,9 +18,9 @@ env:
   DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
 
 jobs:
-  app-macos:
+  macos:
     runs-on: xcode-27
-    timeout-minutes: 120
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v7.0.1
         with: {persist-credentials: false}
@@ -35,8 +36,9 @@ jobs:
           path: |
             .build/hanlin-native-cache
             ~/Library/Caches/org.swift.swiftpm
-          key: packages-app-macos-${{ hashFiles('Tools/Hanlin/HanlinSDK.lock.json', 'Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+          key: packages-macos-${{ hashFiles('Tools/Hanlin/HanlinSDK.lock.json', 'Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
       - name: Prepare the dependencies
+        id: prepare
         run: |
           # Its whole history is 800 MB, which prepare-app.py would fetch.
           time git submodule update --init --depth 1 -- Vendor/UnifiedDocuments
@@ -51,20 +53,26 @@ jobs:
           python3 Tools/Torah/prepare-corpus.py --xcframework engine-cache/MaktabahZayitSearch.xcframework > corpus.env
           cat corpus.env
           mkdir -p out
-      - name: Run
-        run: bash .github/ci-torah.sh app-macos
+      - name: app-macos
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: |
+          rm -rf out
+          bash .github/ci-torah.sh app-macos
       - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: app-macos
-          path: out
-          retention-days: 7
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        with: {name: app-macos, path: out, retention-days: 7}
+      - name: tests-macos
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: |
+          rm -rf out
+          bash .github/ci-torah.sh tests-macos
+      - uses: actions/upload-artifact@v7.0.2
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        with: {name: tests-macos, path: out, retention-days: 7}
 
-  tests-macos:
-    needs: [app-macos]
-    if: ${{ !cancelled() }}
+  ios:
     runs-on: xcode-27
-    timeout-minutes: 120
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v7.0.1
         with: {persist-credentials: false}
@@ -80,8 +88,9 @@ jobs:
           path: |
             .build/hanlin-native-cache
             ~/Library/Caches/org.swift.swiftpm
-          key: packages-tests-macos-${{ hashFiles('Tools/Hanlin/HanlinSDK.lock.json', 'Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+          key: packages-ios-${{ hashFiles('Tools/Hanlin/HanlinSDK.lock.json', 'Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
       - name: Prepare the dependencies
+        id: prepare
         run: |
           # Its whole history is 800 MB, which prepare-app.py would fetch.
           time git submodule update --init --depth 1 -- Vendor/UnifiedDocuments
@@ -96,137 +105,38 @@ jobs:
           python3 Tools/Torah/prepare-corpus.py --xcframework engine-cache/MaktabahZayitSearch.xcframework > corpus.env
           cat corpus.env
           mkdir -p out
-      - name: Run
-        run: bash .github/ci-torah.sh tests-macos
-      - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: tests-macos
-          path: out
-          retention-days: 7
-
-  app-ios:
-    needs: [tests-macos]
-    if: ${{ !cancelled() }}
-    runs-on: xcode-27
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with: {persist-credentials: false}
-      - uses: actions/setup-python@v7.1.0
-        with: {python-version: '3.12'}
-      - uses: actions/cache/restore@v4
-        with:
-          path: engine-cache
-          key: zayit-engine-${{ hashFiles('Tools/Torah/TorahCorpus.lock.json', '.github/ci-torah-library.py') }}
-          fail-on-cache-miss: true
-      - uses: actions/cache@v4
-        with:
-          path: |
-            .build/hanlin-native-cache
-            ~/Library/Caches/org.swift.swiftpm
-          key: packages-app-ios-${{ hashFiles('Tools/Hanlin/HanlinSDK.lock.json', 'Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
-      - name: Prepare the dependencies
+      - name: app-ios
+        id: app
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         run: |
-          # Its whole history is 800 MB, which prepare-app.py would fetch.
-          time git submodule update --init --depth 1 -- Vendor/UnifiedDocuments
-          # The installer clones without contents and then asks for each file by itself, which takes most of an hour here.
-          # It takes a checkout of the locked revision as it is, so that is fetched at once first.
-          hanlin=$(python3 -c 'import json; print(json.load(open("Tools/Hanlin/HanlinSDK.lock.json"))["revision"])')
-          git init -q Vendor/HanlinSDK
-          git -C Vendor/HanlinSDK remote add origin https://github.com/davidpovarsky/hanlin-ai.git
-          time git -C Vendor/HanlinSDK fetch -q --no-tags --depth=1 origin "$hanlin"
-          git -C Vendor/HanlinSDK checkout -q --detach "$hanlin"
-          time python3 -u Tools/Hanlin/prepare-app.py
-          python3 Tools/Torah/prepare-corpus.py --xcframework engine-cache/MaktabahZayitSearch.xcframework > corpus.env
-          cat corpus.env
-          mkdir -p out
-      - name: Run
-        run: bash .github/ci-torah.sh app-ios
+          rm -rf out
+          bash .github/ci-torah.sh app-ios
       - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: app-ios
-          path: out
-          retention-days: 7
-      - uses: actions/upload-artifact@v7.0.2
-        if: hashFiles('products.tar') != '' && !cancelled()
-        with:
-          name: products
-          path: products*.tar
-          retention-days: 7
-
-  # The panel in the real app, from the build above.
-  shots:
-    needs: app-ios
-    if: ${{ !cancelled() && needs.app-ios.result == 'success' }}
-    runs-on: xcode-27
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        device: [iPhone, iPad]
-    name: shots-${{ matrix.device }}
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with: {persist-credentials: false}
-      - uses: actions/cache/restore@v4
-        with:
-          path: engine-cache
-          key: zayit-engine-${{ hashFiles('Tools/Torah/TorahCorpus.lock.json', '.github/ci-torah-library.py') }}
-          fail-on-cache-miss: true
-      - uses: actions/download-artifact@v5
-        with: {name: products, path: products}
-      - run: bash .github/ci-torah.sh shots ${{ matrix.device }}
-      - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: shots-${{ matrix.device }}
-          path: out
-          retention-days: 7
-
-  tests-ios:
-    needs: [shots]
-    if: ${{ !cancelled() }}
-    runs-on: xcode-27
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with: {persist-credentials: false}
-      - uses: actions/setup-python@v7.1.0
-        with: {python-version: '3.12'}
-      - uses: actions/cache/restore@v4
-        with:
-          path: engine-cache
-          key: zayit-engine-${{ hashFiles('Tools/Torah/TorahCorpus.lock.json', '.github/ci-torah-library.py') }}
-          fail-on-cache-miss: true
-      - uses: actions/cache@v4
-        with:
-          path: |
-            .build/hanlin-native-cache
-            ~/Library/Caches/org.swift.swiftpm
-          key: packages-tests-ios-${{ hashFiles('Tools/Hanlin/HanlinSDK.lock.json', 'Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
-      - name: Prepare the dependencies
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        with: {name: app-ios, path: out, retention-days: 7}
+      - run: mkdir products && mv products*.tar products/
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+      - name: shots-iPhone
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
         run: |
-          # Its whole history is 800 MB, which prepare-app.py would fetch.
-          time git submodule update --init --depth 1 -- Vendor/UnifiedDocuments
-          # The installer clones without contents and then asks for each file by itself, which takes most of an hour here.
-          # It takes a checkout of the locked revision as it is, so that is fetched at once first.
-          hanlin=$(python3 -c 'import json; print(json.load(open("Tools/Hanlin/HanlinSDK.lock.json"))["revision"])')
-          git init -q Vendor/HanlinSDK
-          git -C Vendor/HanlinSDK remote add origin https://github.com/davidpovarsky/hanlin-ai.git
-          time git -C Vendor/HanlinSDK fetch -q --no-tags --depth=1 origin "$hanlin"
-          git -C Vendor/HanlinSDK checkout -q --detach "$hanlin"
-          time python3 -u Tools/Hanlin/prepare-app.py
-          python3 Tools/Torah/prepare-corpus.py --xcframework engine-cache/MaktabahZayitSearch.xcframework > corpus.env
-          cat corpus.env
-          mkdir -p out
-      - name: Run
-        run: bash .github/ci-torah.sh tests-ios
+          rm -rf out
+          bash .github/ci-torah.sh shots iPhone
       - uses: actions/upload-artifact@v7.0.2
-        if: always()
-        with:
-          name: tests-ios
-          path: out
-          retention-days: 7
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        with: {name: shots-iPhone, path: out, retention-days: 7}
+      - name: shots-iPad
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        run: |
+          rm -rf out
+          bash .github/ci-torah.sh shots iPad
+      - uses: actions/upload-artifact@v7.0.2
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        with: {name: shots-iPad, path: out, retention-days: 7}
+      - name: tests-ios
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: |
+          rm -rf out
+          bash .github/ci-torah.sh tests-ios
+      - uses: actions/upload-artifact@v7.0.2
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        with: {name: tests-ios, path: out, retention-days: 7}
