@@ -52,8 +52,9 @@ final class SidebarEntry: NSObject {
 
     /// Names a section across reloads, to remember which ones you closed.
     var sectionKey: String? {
-        guard case .header(let title, let location) = kind else { return nil }
-        return location?.uuidString ?? title
+        guard case .header(_, let location) = kind else { return nil }
+        // Recent is the one section that isn't a location. Not its title, which changes with the app's language.
+        return location?.uuidString ?? "Recent"
     }
 
     var url: URL? { nil }

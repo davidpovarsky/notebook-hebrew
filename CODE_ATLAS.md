@@ -1,14 +1,14 @@
 # Notebook · מחברות בעברית
 
 <!-- code-atlas-live-sync-20261221 -->
-## קטלוג חי לענף הנוכחי (`fix/it03-notebook-mini-toolbar-20261217`)
+## קטלוג חי לענף הנוכחי (`fix/it03-notebook-original-navigation-20261217`)
 
-- **מאגר:** `davidpovarsky/notebook-hebrew` · **ענף:** `fix/it03-notebook-mini-toolbar-20261217` · **בסיס מסונכרן:** `58053e795cbf` · **תאריך סנכרון:** `2026-12-21`
+- **מאגר:** `davidpovarsky/notebook-hebrew` · **ענף:** `fix/it03-notebook-original-navigation-20261217` · **בסיס מסונכרן:** `2ec65e4b0229` · **תאריך סנכרון:** `2026-12-21`
 - **סה״כ נתיבים במעקב (אחרי ניקיון):** `1,352` · **תיקיות קוד:** `100`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
 
-### עץ ברמה העליונה (fix/it03-notebook-mini-toolbar-20261217)
+### עץ ברמה העליונה (fix/it03-notebook-original-navigation-20261217)
 
 ```text
   .bundle/  (1)
@@ -45,7 +45,7 @@
   fastlane/  (18)
 ```
 
-### התפלגות נתיבים (fix/it03-notebook-mini-toolbar-20261217)
+### התפלגות נתיבים (fix/it03-notebook-original-navigation-20261217)
 
 | סוג משוער | כמות | דוגמאות |
 |---|---:|---|

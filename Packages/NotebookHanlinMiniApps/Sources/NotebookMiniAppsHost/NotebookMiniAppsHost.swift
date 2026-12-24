@@ -21,7 +21,12 @@ public final class NotebookMiniAppsHost {
     public typealias NativeLibrarySelection = @MainActor (HanlinMiniAppCatalogItem) async throws -> Void
     public typealias NativeLibraryFactory = @MainActor (@escaping NativeLibrarySelection) throws -> AnyView
     @ObservationIgnored private var nativeServicesFactory: NativeServicesFactory?
+    public typealias NavigableLibraryFactory = @MainActor (
+        @escaping @MainActor () -> Void, @escaping NativeLibrarySelection
+    ) throws -> AnyView
     @ObservationIgnored private var nativeLibraryFactory: NativeLibraryFactory?
+    @ObservationIgnored private var navigableLibraryFactory: NavigableLibraryFactory?
+    fileprivate var hasLibraryNavigation: Bool { navigableLibraryFactory != nil }
     #endif
     fileprivate var composer: NotebookMiniAppComposer?
     fileprivate var composerScope: NotebookWorkspacePresentationScope?
@@ -62,6 +67,13 @@ public final class NotebookMiniAppsHost {
         nativeLibraryFactory = makeNativeLibrary
     }
 
+    public convenience init(makeActionHandler: ActionHandlerFactory? = nil,
+                            makeNativeServices: @escaping NativeServicesFactory,
+                            makeNavigableLibrary: @escaping NavigableLibraryFactory) {
+        self.init(makeActionHandler: makeActionHandler, makeNativeServices: makeNativeServices)
+        navigableLibraryFactory = makeNavigableLibrary
+    }
+
     /// Presentation support is deliberately narrower than the standalone catalog.
     /// Only this original app currently supplies a native state/input contract.
     public static func supportsNativeDocumentItem(_ item: HanlinMiniAppCatalogItem) -> Bool {
@@ -69,7 +81,7 @@ public final class NotebookMiniAppsHost {
     }
 
     fileprivate var hasNativeLibrary: Bool {
-        nativeServicesFactory != nil && nativeLibraryFactory != nil
+        nativeServicesFactory != nil && (hasLibraryNavigation || nativeLibraryFactory != nil)
     }
 
     fileprivate func nativeServices() throws -> HanlinMiniAppsServices {
@@ -77,7 +89,9 @@ public final class NotebookMiniAppsHost {
         return try nativeServicesFactory()
     }
 
-    fileprivate func nativeLibrary(onSelect: @escaping NativeLibrarySelection) throws -> AnyView {
+    fileprivate func nativeLibrary(onBack: @escaping @MainActor () -> Void,
+                                   onSelect: @escaping NativeLibrarySelection) throws -> AnyView {
+        if let navigableLibraryFactory { return try navigableLibraryFactory(onBack, onSelect) }
         guard let nativeLibraryFactory else { throw NotebookEmbeddedContentError.rendererUnavailable }
         return try nativeLibraryFactory(onSelect)
     }
@@ -372,6 +386,7 @@ final class NotebookMiniAppComposer: Identifiable {
 
     #if canImport(UIKit)
     var hasNativeLibrary: Bool { host?.hasNativeLibrary == true }
+    var hasLibraryNavigation: Bool { host?.hasLibraryNavigation == true }
 
     func openNativeLibrary(onInserted: @escaping @MainActor () -> Void) throws {
         guard let host, library == nil, !isSaving, !inserted, !hasDraft else {
@@ -379,7 +394,10 @@ final class NotebookMiniAppComposer: Identifiable {
         }
         try binding.validate()
         let id = UUID()
-        let view = try host.nativeLibrary { [weak self] item in
+        let view = try host.nativeLibrary(onBack: { [weak self] in
+            guard let self, let presented = self.library, presented.id == id else { return }
+            self.closeLibrary(presented)
+        }) { [weak self] item in
             guard let self else { throw NotebookInlineMiniAppError.revoked }
             try await self.insertNativeItem(item, libraryID: id)
             // Only the actual native flush above can finish this presentation.
@@ -569,6 +587,9 @@ private struct NotebookMiniAppComposerView: View {
                 }
             }
             .navigationTitle(String(localized: "Add Mini App", bundle: .module))
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     if composer.inserted {
@@ -609,11 +630,13 @@ private struct NotebookMiniAppComposerView: View {
         .sheet(item: composer.libraryBinding()) { library in
             library.view
                 .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button(String(localized: "Back", bundle: .module), systemImage: "chevron.backward") { composer.closeLibrary(library) }
-                            .labelStyle(.iconOnly)
-                            .disabled(composer.isSaving)
-                            .accessibilityIdentifier("notebook-miniapp-library-back")
+                    if !composer.hasLibraryNavigation {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(String(localized: "Back", bundle: .module), systemImage: "chevron.backward") { composer.closeLibrary(library) }
+                                .labelStyle(.iconOnly)
+                                .disabled(composer.isSaving)
+                                .accessibilityIdentifier("notebook-miniapp-library-back")
+                        }
                     }
                 }
                 .interactiveDismissDisabled(composer.isSaving)
@@ -624,7 +647,7 @@ private struct NotebookMiniAppComposerView: View {
             Text(String(localized: "Open an editable note and try again.", bundle: .module))
         }
         #endif
-        .confirmationDialog(String(localized: "Discard this mini app?", bundle: .module), isPresented: $confirmsDiscard) {
+        .alert(String(localized: "Discard this mini app?", bundle: .module), isPresented: $confirmsDiscard) {
             Button(String(localized: "Discard", bundle: .module), role: .destructive) {
                 if composer.discard() { close() }
             }

@@ -390,10 +390,19 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
         pendingPlace = nil
     }
 
-    /// Copy Code first in the menu of a selection in a code block.
+    /// Copy Code first in the menu of a selection in a code block, and Paste with Formatting last when what was copied
+    /// has any. Asking which types there are, unlike reading them, doesn't make iOS ask to allow pasting.
     public func textView(_ textView: UITextView, editMenuForTextIn range: NSRange, suggestedActions: [UIMenuElement]) -> UIMenu? {
+        var suggestedActions = suggestedActions
+        let pastesFormatting = textView.isEditable && syntax == .markdown && activeGrid == nil
+            && UIPasteboard.general.contains(pasteboardTypes: [UTType.html.identifier])
+        if pastesFormatting {
+            suggestedActions.append(UIAction(title: String(localized: "Paste with Formatting", bundle: .module), image: UIImage(systemName: "doc.on.clipboard")) { [weak self] _ in
+                self?.textView.pasteWithFormatting(nil)
+            })
+        }
         guard range.location < storage.length, let block = document.line(containing: range.location)?.block,
-              case .code = document.blocks[block].kind else { return nil }
+              case .code = document.blocks[block].kind else { return pastesFormatting ? UIMenu(children: suggestedActions) : nil }
         let start = document.blocks[block].range.location
         let copyCode = UIAction(title: String(localized: "Copy Code", bundle: .module), image: UIImage(systemName: "doc.on.doc")) { [weak self] _ in self?.copyCode(at: start) }
         return UIMenu(children: [copyCode] + suggestedActions)
@@ -649,9 +658,10 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
         return true
     }
 
-    /// Pastes over the selection. Returns false to leave it to UIKit.
+    /// Pastes over the selection. Returns false to leave it to UIKit. `formatted` is Paste with Formatting; without it,
+    /// text goes in plain as in the original, or a web page's fonts and colours would.
     @discardableResult
-    func paste(from pasteboard: UIPasteboard) -> Bool {
+    func paste(from pasteboard: UIPasteboard, formatted: Bool = false) -> Bool {
         let target = selection
         // Into a cell of a table, its text only.
         if activeGrid != nil {
@@ -680,7 +690,7 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
                 return true
             }
         }
-        if let html = pasteboard.data(forPasteboardType: UTType.html.identifier), pasteRichHTML(html, at: target) { return true }
+        if formatted, let html = pasteboard.data(forPasteboardType: UTType.html.identifier), pasteRichHTML(html, at: target) { return true }
         if let string = pasteboard.string {
             pasteText(string, at: target)
             return true

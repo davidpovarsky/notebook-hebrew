@@ -239,7 +239,8 @@ struct PadSidebar: View {
                         .listRowBackground(Color.clear)
                         .selectionDisabled()
                     if !workspace.recentCardURLs.isEmpty {
-                        Section(String(localized: "Recent", bundle: .module), isExpanded: sectionBinding(String(localized: "Recent", bundle: .module))) {
+                        // Closed sections are kept by these names, which stay the same in every language.
+                        Section(String(localized: "Recent", bundle: .module), isExpanded: sectionBinding("Recent")) {
                             RecentCardRow(workspace: workspace, newFolder: { newFolderIn = $0 })
                                 .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
                                 .listRowBackground(Color.clear)
@@ -260,7 +261,7 @@ struct PadSidebar: View {
                     }
                     let kept = workspace.keptFileURLs
                     if !kept.isEmpty {
-                        Section(String(localized: "Files", bundle: .module), isExpanded: sectionBinding(String(localized: "Files", bundle: .module))) {
+                        Section(String(localized: "Files", bundle: .module), isExpanded: sectionBinding("Files")) {
                             ForEach(kept, id: \.self) { url in
                                 workspace.row(for: url)
                                     .tag(url)

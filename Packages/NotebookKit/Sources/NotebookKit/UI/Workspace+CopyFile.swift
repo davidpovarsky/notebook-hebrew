@@ -30,6 +30,16 @@ extension Workspace {
         copied.file = CopiedFile(name: Self.shownName(url))
     }
 
+    /// Says that something went well in the same capsule, where an alert would have to be dismissed.
+    func showNotice(_ notice: CapsuleNotice) {
+        #if os(macOS)
+        if keyFileNote != nil, let window = keyFileWindow?.window {
+            return CopiedCapsule.show(notice.text, notice: notice, in: window)
+        }
+        #endif
+        copied.file = CopiedFile(name: notice.text, notice: notice)
+    }
+
     #if os(macOS)
     /// The file Copy File (⇧⌘C) takes: the one selected in the sidebar while it has the keyboard, else the file of the
     /// window you are working in, a note's own window or this one.
@@ -105,9 +115,17 @@ extension Workspace {
     }
 }
 
+/// A line of its own for the capsule.
+struct CapsuleNotice: Equatable {
+    let text: String
+    let symbol: String
+}
+
 /// What Copy File copied, for the capsule over the window.
 struct CopiedFile: Equatable {
     let name: String
+    /// Something else that went well, said in place of what was copied.
+    var notice: CapsuleNotice?
     let id = UUID()
 }
 

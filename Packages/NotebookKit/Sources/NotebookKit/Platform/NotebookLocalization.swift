@@ -10,7 +10,16 @@ public enum NotebookLocalization {
     }
 
     public static var locale: Locale {
-        Locale(identifier: language + "_" + (Locale.current.region?.identifier ?? "US"))
+        let current = Locale.current
+        let chosen = Locale.Language(identifier: language)
+        // The user's own locale also has what is set apart from the region, such as 24-hour time, which one made from a
+        // language and a region loses.
+        if current.language.languageCode == chosen.languageCode { return current }
+        var components = Locale.Components(locale: current)
+        components.languageComponents = Locale.Language.Components(identifier: language)
+        components.languageComponents.region = current.region ?? Locale.Region("US")
+        components.hourCycle = current.hourCycle
+        return Locale(components: components)
     }
 
     public static var isRightToLeft: Bool {

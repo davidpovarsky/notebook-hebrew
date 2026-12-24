@@ -1,6 +1,6 @@
-# notebook-hebrew · מפת תיקיות מימוש חיה (fix/it03-notebook-mini-toolbar-20261217)
+# notebook-hebrew · מפת תיקיות מימוש חיה (fix/it03-notebook-original-navigation-20261217)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `fix/it03-notebook-mini-toolbar-20261217` · גרסה `58053e795c` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `fix/it03-notebook-original-navigation-20261217` · גרסה `2ec65e4b02` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|

@@ -523,13 +523,9 @@ struct SearchResultsList: View {
                     if let emoji = item.emoji {
                         Text(emoji)
                     } else {
-                        Image(systemName: item.isInCloud ? (item.symbol ?? kind.symbol) : item.image)
+                        Image(systemName: item.image)
                             .foregroundStyle(item.symbol != nil ? Color.secondary : item.folderIcon?.color?.color ?? Color.theme(kind.tint))
                     }
-                }
-                if kind != .folder, let url = item.result.url {
-                    ICloudDownloadAccessory(workspace: workspace, url: url, initiallyInCloud: item.isInCloud,
-                                            allowsDownloadButton: false)
                 }
             }
             .contentShape(Rectangle())

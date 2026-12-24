@@ -33,6 +33,41 @@ final class PastedNoteTests: XCTestCase {
     }
     #endif
 
+    #if os(macOS)
+    // MARK: - Text copied from a web page
+
+    private func copyFromAPage() {
+        copy("Red text")
+        appPasteboard.setString("<p><span style=\"color:#ff0000;font-family:Georgia\">Red text</span></p>", forType: .html)
+    }
+
+    /// Paste puts in the text alone, as the original does: it once brought the page's fonts and colours into the note.
+    func testPasteLeavesAPagesFormattingOut() {
+        let h = newNote("Before ")
+        h.editor.textView.setSelectedRange(NSRange(location: 7, length: 0))
+        copyFromAPage()
+        h.editor.textView.paste(nil)
+        XCTAssertEqual(h.text, "Before Red text")
+    }
+
+    func testPasteWithFormattingKeepsIt() {
+        let h = newNote("Before ")
+        h.editor.textView.setSelectedRange(NSRange(location: 7, length: 0))
+        copyFromAPage()
+        h.editor.textView.pasteWithFormatting(nil)
+        XCTAssertTrue(h.text.contains("<span data-nb-style="), h.text)
+        XCTAssertTrue(h.text.contains("Red text"), h.text)
+    }
+
+    func testPasteWithFormattingPastesPlainTextThatHasNone() {
+        let h = newNote("Before ")
+        h.editor.textView.setSelectedRange(NSRange(location: 7, length: 0))
+        copy("plain")
+        h.editor.textView.pasteWithFormatting(nil)
+        XCTAssertEqual(h.text, "Before plain")
+    }
+    #endif
+
     // MARK: - Reading a document
 
     func testADocumentGivesItsHeadingAndTheRest() {

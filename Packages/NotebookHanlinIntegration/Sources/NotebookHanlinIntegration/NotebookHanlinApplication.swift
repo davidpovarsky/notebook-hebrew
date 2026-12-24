@@ -61,7 +61,7 @@ public final class NotebookHanlinApplication {
                 if let context, phase != .unavailable, phase != .failed,
                    phase != .retiring, phase != .retired {
                     HanlinSettingsView(context: context, onDone: { dismiss() })
-                        .task { await activate() }
+                        .task { await self.activate() }
                 } else {
                     ContentUnavailableView(
                         String(localized: "Hanlin AI", bundle: .module), systemImage: "bubble.left",
@@ -76,7 +76,7 @@ public final class NotebookHanlinApplication {
     public func workspaceExtension(torahHost: NotebookWorkspaceTorahHost) -> NotebookWorkspaceExtension {
         NotebookHanlinWorkspace.workspaceExtension(torahHost: torahHost)
             .decoratingRoot { [self] content, _ in
-                content.task { await activate(torahHost: torahHost) }
+                content.task { await self.activate(torahHost: torahHost) }
             }
     }
 
@@ -107,7 +107,7 @@ public final class NotebookHanlinApplication {
         guard try requireNativeMiniAppsContext() === original else {
             throw NotebookHanlinProductionError.retiredApplication
         }
-        return AnyView(HanlinMiniAppsCatalogView().hanlinApplicationContext(original))
+        return AnyView(NotebookMiniAppsGrid().hanlinApplicationContext(original))
     }
 
     public var miniAppsBrowserExtension: NotebookWorkspaceExtension {
@@ -141,6 +141,7 @@ public final class NotebookHanlinApplication {
     /// library retains that operation's busy state and error presentation.
     public func nativeMiniAppsLibrary(
         catalogFilter: @escaping @MainActor (HanlinMiniAppCatalogItem) -> Bool = { _ in true },
+        onBack: (@MainActor () -> Void)? = nil,
         onSelect: @escaping @MainActor (HanlinMiniAppCatalogItem) async throws -> Void
     ) throws -> AnyView {
         let original = try requireNativeMiniAppsContext()
@@ -152,7 +153,8 @@ public final class NotebookHanlinApplication {
             return items.filter { catalogFilter($0) }
         }, launch: services.launch, packageManagement: services.packageManagement,
            openInstance: services.openInstance)
-        return AnyView(HanlinMiniAppsLibrary(services: supported, onSelect: { [weak self, weak original] item in
+        let navigation = onBack.map { HanlinMiniAppsNavigationControl.back(action: $0) }
+        return AnyView(HanlinMiniAppsLibrary(services: supported, navigationControl: navigation, onSelect: { [weak self, weak original] item in
             guard let self, let original else {
                 throw NotebookHanlinProductionError.retiredApplication
             }
@@ -264,6 +266,15 @@ public final class NotebookHanlinApplication {
 
 #if canImport(AI_Hanlin) && canImport(UIKit)
 @MainActor
+private struct NotebookMiniAppsGrid: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        HanlinMiniAppsCatalogView(navigationControl: .close(action: { dismiss() }))
+    }
+}
+
+@MainActor
 private struct NotebookMiniAppsBrowserRoot: View {
     struct Library: Identifiable {
         let id = UUID()
@@ -299,16 +310,8 @@ private struct NotebookMiniAppsBrowserRoot: View {
                     if !Task.isCancelled && request == current { showsError = true }
                 }
             }
-            .sheet(item: $library) { presented in
-                presented.view.toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button(String(localized: "Close", bundle: .module), systemImage: "xmark") {
-                            if library?.id == presented.id { library = nil }
-                        }
-                        .labelStyle(.iconOnly)
-                        .accessibilityIdentifier("notebook-miniapps-close")
-                    }
-                }
+            .fullScreenCover(item: $library) { presented in
+                presented.view
             }
             .alert(String(localized: "Mini Apps Unavailable", bundle: .module), isPresented: $showsError) {
                 Button(String(localized: "OK", bundle: .module), role: .cancel) {}
