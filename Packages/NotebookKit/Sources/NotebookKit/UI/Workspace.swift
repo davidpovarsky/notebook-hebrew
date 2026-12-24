@@ -3,6 +3,7 @@ import AppKit
 #else
 import UIKit
 #endif
+import NotebookCapture
 import SwiftUI
 
 /// The app's state: the locations, the file that is open, where you have been, and everything you can do with files.
@@ -1670,7 +1671,7 @@ public final class Workspace: NSObject {
         if let days = calendar.dateComponents([.day], from: date, to: Date()).day, days < 7 {
             return date.formatted(.dateTime.locale(NotebookLocalization.locale).weekday(.wide)) + String(localized: " at \(time)", bundle: .module)
         }
-        return date.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, locale: NotebookLocalization.locale))
+        return NotebookDates.text(date, .abbreviated, time: true, locale: NotebookLocalization.locale)
     }
 
     var canGoBack: Bool { historyIndex > 0 }

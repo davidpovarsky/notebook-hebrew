@@ -17,23 +17,23 @@ public enum NotebookTorahCorpusError: LocalizedError, Equatable, Sendable {
     public var errorDescription: String? {
         switch self {
         case .notInstalled:
-            String(localized: "The Torah library isn't on this device yet. Download it in Maayanot.", bundle: .module)
+            String(localized: "The Maayanot library isn't on this device yet. Download it in Maayanot.", bundle: .module)
         case .noAccess:
             String(localized: "This build of Notebook has no access to the library shared with Maayanot.", bundle: .module)
         case .folderNotConnected:
-            String(localized: "No Torah library folder is connected. Choose one in Settings › Torah Library.", bundle: .module)
+            String(localized: "No Maayanot library folder is connected. Choose one in Settings › Maayanot Library.", bundle: .module)
         case .notACorpusFolder:
             String(localized: "Choose the folder that contains the “Otzaria” folder with the installed library.", bundle: .module)
         case .updating:
-            String(localized: "The Torah library is being updated. Try again when the update is done.", bundle: .module)
+            String(localized: "The Maayanot library is being updated. Try again when the update is done.", bundle: .module)
         case .incompatible:
-            String(localized: "The installed Torah library doesn't match this version of Notebook. Update both apps.", bundle: .module)
+            String(localized: "The installed Maayanot library doesn't match this version of Notebook. Update both apps.", bundle: .module)
         case .damaged:
-            String(localized: "The installed Torah library is damaged. Repair it in Maayanot.", bundle: .module)
+            String(localized: "The installed Maayanot library is damaged. Repair it in Maayanot.", bundle: .module)
         case .interrupted:
-            String(localized: "Reading the Torah library was interrupted. Try again.", bundle: .module)
+            String(localized: "Reading the Maayanot library was interrupted. Try again.", bundle: .module)
         case .unreadable:
-            String(localized: "The Torah library couldn’t be opened. Try again.", bundle: .module)
+            String(localized: "The Maayanot library couldn’t be opened. Try again.", bundle: .module)
         case .maayanotMissing:
             String(localized: "Maayanot isn't installed on this device.", bundle: .module)
         case .badLink:

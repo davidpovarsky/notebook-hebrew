@@ -11,7 +11,7 @@ hosts through the same NotebookScene and Workspace. The original Mac toolbar
 and iOS More menu expose each original action separately. Each invocation
 captures its own native selection; no binding is shared between consumers.
 
-The app installs `NotebookTorahSources`: the Torah library on the device and
+The app installs `NotebookTorahSources`: the Maayanot library on the device and
 Sefaria, as two sources you choose between, without opening either or issuing a
 request. See "The library on the device" below. Original source identity and live
 transfer verification remain attached to the selected edition.

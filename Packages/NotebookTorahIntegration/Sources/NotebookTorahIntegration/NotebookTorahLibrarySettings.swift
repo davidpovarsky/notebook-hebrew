@@ -33,7 +33,7 @@ struct NotebookTorahLibrarySettings: View {
                 Section { actions }
             }
             .formStyle(.grouped)
-            .navigationTitle(Text("Torah Library", bundle: .module))
+            .navigationTitle(Text("Maayanot Library", bundle: .module))
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(action: onDone) { Text("Done", bundle: .module) }

@@ -3,6 +3,7 @@ import AppKit
 #else
 import UIKit
 #endif
+import NotebookCapture
 import SwiftUI
 
 /// Design tokens, the same as in Issues. Every colour has a light and a dark value.
@@ -153,6 +154,9 @@ extension Font {
 /// Notebook's look for a panel that another package draws inside the app, such as the Torah sources. It only names what
 /// the app already uses, so that such a panel follows the app and never brings colours or sizes of its own.
 public enum NotebookPanelStyle {
+    /// A day as Notebook writes it, in the calendar chosen in Settings.
+    public static func date(_ date: Date) -> String { NotebookDates.text(date, .long, locale: NotebookLocalization.locale) }
+
     public static let text = Color.theme(Theme.text)
     public static let textSecondary = Color.theme(Theme.textSecondary)
     /// The text of a note, a shade quieter than titles.

@@ -1,4 +1,5 @@
 import MapKit
+import NotebookCapture
 import SwiftUI
 
 /// A to-do's day, time and place, each picked in a dropdown as Issues picks a due date: a field that has the keyboard
@@ -54,7 +55,7 @@ struct TodoDatePicker: View {
         var rows = days.compactMap { title, symbol, day -> PickRow? in
             guard let day else { return nil }
             let new = TodoDue(day, time: false).at(hour: due?.hour, minute: due?.minute)
-            return PickRow(id: title, title: title, detail: day.formatted(.dateTime.locale(NotebookLocalization.locale).weekday(.abbreviated).day().month(.abbreviated)),
+            return PickRow(id: title, title: title, detail: NotebookDates.text(day, .day(weekday: .abbreviated, month: .abbreviated), locale: NotebookLocalization.locale),
                            symbol: symbol, isChecked: due.map { calendar.isDate($0.date(), inSameDayAs: day) } ?? false) { choose(new) }
         }
         if bar != nil {
@@ -869,7 +870,7 @@ struct MonthGrid: View {
         self.selected = selected
         self.showsDivider = showsDivider
         self.pick = pick
-        var calendar = Calendar.current
+        var calendar = NotebookDates.grid()
         calendar.locale = NotebookLocalization.locale
         _month = State(initialValue: calendar.dateInterval(of: .month, for: selected ?? .now)?.start ?? .now)
     }
@@ -887,7 +888,7 @@ struct MonthGrid: View {
 
     var body: some View {
         let calendar: Calendar = {
-            var value = Calendar.current
+            var value = NotebookDates.grid()
             value.locale = NotebookLocalization.locale
             return value
         }()
@@ -900,7 +901,7 @@ struct MonthGrid: View {
         VStack(spacing: 4) {
             if showsDivider { Divider().padding(.top, 6).padding(.bottom, 4) }
             HStack {
-                Text(month.formatted(.dateTime.locale(NotebookLocalization.locale).month(.wide).year()))
+                Text(NotebookDates.text(month, .month(.wide, year: true), locale: NotebookLocalization.locale, shown: NotebookDates.gridDates))
                     .font(.system(size: size + 0.5, weight: .semibold))
                     .foregroundStyle(Color.theme(Theme.menuText))
                 Spacer()
@@ -934,7 +935,7 @@ struct MonthGrid: View {
         let isSelected = selected.map { calendar.isDate($0, inSameDayAs: day) } ?? false
         let isToday = day == today
         return Button { pick(day) } label: {
-            Text("\(calendar.component(.day, from: day))")
+            Text(NotebookDates.number(day, in: calendar, locale: NotebookLocalization.locale))
                 .font(.system(size: size, weight: isToday || isSelected ? .semibold : .regular))
                 .monospacedDigit()
                 .foregroundStyle(isSelected ? Color.white : isToday ? Color.accentColor : inMonth ? Color.theme(Theme.menuText) : Color.theme(Theme.menuTextTertiary))
@@ -948,12 +949,12 @@ struct MonthGrid: View {
         }
         .buttonStyle(DayButtonStyle())
         .disabled(day < today)
-        .accessibilityLabel(day.formatted(Date.FormatStyle(date: .complete, time: .omitted, locale: NotebookLocalization.locale)))
+        .accessibilityLabel(NotebookDates.text(day, .complete, locale: NotebookLocalization.locale))
     }
 
     private func step(_ symbol: String, _ label: String, by months: Int) -> some View {
         Button {
-            withAnimation(Theme.quick) { month = Calendar.current.date(byAdding: .month, value: months, to: month) ?? month }
+            withAnimation(Theme.quick) { month = NotebookDates.grid().date(byAdding: .month, value: months, to: month) ?? month }
         } label: {
             Image(systemName: symbol)
                 .font(.system(size: size - 2, weight: .semibold))

@@ -1,4 +1,5 @@
 #if os(macOS)
+import NotebookCapture
 import SwiftUI
 
 /// The month beside To-dos, in the Mac's inspector: a dot on each day with something due, and under the month the
@@ -12,7 +13,7 @@ struct CalendarPanel: View {
     @State private var month = Calendar.current.startOfDay(for: .now)
     @State private var selected = Calendar.current.startOfDay(for: .now)
 
-    private var grid: CalendarMonth { CalendarMonth(month: month) }
+    private var grid: CalendarMonth { CalendarMonth(month: month, calendar: NotebookDates.grid()) }
 
     var body: some View {
         // Once per drawing: every row on its day, so each cell only looks its day up.
@@ -50,8 +51,8 @@ struct CalendarPanel: View {
         HStack(spacing: 6) {
             // On one line beside the buttons, in the inspector's 200 points: this year's months by their name alone,
             // another year's short, with the year.
-            Text(grid.month, format: Calendar.current.isDate(grid.month, equalTo: .now, toGranularity: .year)
-                ? .dateTime.month(.wide) : .dateTime.month(.abbreviated).year())
+            Text(NotebookDates.text(grid.month, isThisYear ? .month(.wide, year: false) : .month(.abbreviated, year: true),
+                                    locale: NotebookLocalization.locale, shown: NotebookDates.gridDates))
                 .font(.system(size: 13, weight: .semibold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
@@ -67,6 +68,8 @@ struct CalendarPanel: View {
         .controlSize(.small)
         .padding(.top, 2)
     }
+
+    private var isThisYear: Bool { grid.calendar.isDate(grid.month, equalTo: .now, toGranularity: .year) }
 
     private func step(_ months: Int) {
         withAnimation(Theme.quick) { month = grid.steppingMonth(by: months) }
@@ -105,7 +108,7 @@ struct CalendarPanel: View {
     @ViewBuilder
     private func dayList(_ onDay: [TodoRow]) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(selected, format: .dateTime.weekday(.wide).day().month(.wide))
+            Text(NotebookDates.text(selected, .day(weekday: .wide, month: .wide), locale: NotebookLocalization.locale))
                 .font(.system(size: 11, weight: .semibold))
                 .foregroundStyle(.secondary)
             if onDay.isEmpty {
@@ -202,7 +205,7 @@ private struct CalendarDayCell: View {
     }
 
     private var label: String {
-        let day = cell.date.formatted(date: .long, time: .omitted)
+        let day = NotebookDates.text(cell.date, .long, locale: NotebookLocalization.locale)
         guard count > 0 else { return day }
         return "\(day), \(count) \(count == 1 ? "to-do" : "to-dos")"
     }

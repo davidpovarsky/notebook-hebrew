@@ -1,3 +1,4 @@
+import NotebookCapture
 import SwiftUI
 #if os(iOS)
 import UIKit
@@ -85,6 +86,31 @@ struct TextSettings: View {
         #else
         true
         #endif
+    }
+}
+
+/// The calendar dates are shown in.
+struct DatesSetting: View {
+    @Bindable private var settings = NotebookSettings.shared
+
+    var body: some View {
+        Section {
+            Picker(selection: $settings.datesShown) {
+                Text(String(localized: "Hebrew Dates", bundle: .module)).tag(DatesShown.hebrew)
+                Text(String(localized: "Gregorian Dates", bundle: .module)).tag(DatesShown.gregorian)
+                Text(String(localized: "Hebrew and Gregorian", bundle: .module)).tag(DatesShown.both)
+            } label: {
+                #if os(macOS)
+                Text(String(localized: "Show dates as", bundle: .module))
+                #else
+                Label(String(localized: "Show dates as", bundle: .module), systemImage: "calendar")
+                #endif
+            }
+            .accessibilityIdentifier("dates-shown")
+        } footer: {
+            Text(String(localized: "For example: \(NotebookDates.text(.now, .long, locale: NotebookLocalization.locale)). Only how Notebook shows dates; what is written in your notes stays as it is.", bundle: .module))
+                .foregroundStyle(.secondary)
+        }
     }
 }
 

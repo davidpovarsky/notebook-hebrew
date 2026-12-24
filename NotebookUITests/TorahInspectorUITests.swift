@@ -47,6 +47,9 @@ final class TorahInspectorUITests: XCTestCase {
     func testSearchIsNotAvailableInEnglish() throws { try searchUnavailable(hebrew: false, dark: false) }
 
     /// Taken out from the panel, a link in a link leaves its words, and Undo and Redo go over the whole of it.
+    func testDatesInHebrew() throws { try dates(hebrew: true) }
+    func testDatesInEnglish() throws { try dates(hebrew: false) }
+
     func testUnlinkingInTheOpenNoteAndUndo() throws {
         try launch(hebrew: false, dark: false)
         let link = "https://www.sefaria.org/Genesis.1.1"
@@ -221,20 +224,20 @@ final class TorahInspectorUITests: XCTestCase {
 
     private func libraryErrors(hebrew: Bool, dark: Bool) throws {
         let states: [(String, String, String, (URL) throws -> Void)] = [
-            ("missing", "The Torah library isn't on this device yet. Download it in Maayanot.",
-             "ספריית התורה עדיין לא נמצאת במכשיר. אפשר להוריד אותה במעיינות.", { try FileManager.default.removeItem(at: $0) }),
-            ("updating", "The Torah library is being updated. Try again when the update is done.",
-             "ספריית התורה מתעדכנת כעת. אפשר לנסות שוב כשהעדכון יסתיים.",
+            ("missing", "The Maayanot library isn't on this device yet. Download it in Maayanot.",
+             "ספריית מעיינות עדיין לא נמצאת במכשיר. אפשר להוריד אותה במעיינות.", { try FileManager.default.removeItem(at: $0) }),
+            ("updating", "The Maayanot library is being updated. Try again when the update is done.",
+             "ספריית מעיינות מתעדכנת כעת. אפשר לנסות שוב כשהעדכון יסתיים.",
              { try Self.updateInProgress.write(to: $0.appendingPathComponent("corpus-generation-pending.json")) }),
-            ("incompatible", "The installed Torah library doesn't match this version of Notebook. Update both apps.",
-             "ספריית התורה המותקנת אינה מתאימה לגרסה הזאת של מחברת. יש לעדכן את שתי האפליקציות.", { root in
+            ("incompatible", "The installed Maayanot library doesn't match this version of Notebook. Update both apps.",
+             "ספריית מעיינות המותקנת אינה מתאימה לגרסה הזאת של מחברת. יש לעדכן את שתי האפליקציות.", { root in
                 let manifest = root.appendingPathComponent("Zayit/zayit-installation.json")
                 let text = try String(contentsOf: manifest, encoding: .utf8)
                 try text.replacingOccurrences(of: #""indexSchemaVersion": 3"#, with: #""indexSchemaVersion": 2"#)
                     .write(to: manifest, atomically: true, encoding: .utf8)
             }),
-            ("damaged", "The installed Torah library is damaged. Repair it in Maayanot.",
-             "ספריית התורה המותקנת פגומה. אפשר לתקן אותה במעיינות.", { root in
+            ("damaged", "The installed Maayanot library is damaged. Repair it in Maayanot.",
+             "ספריית מעיינות המותקנת פגומה. אפשר לתקן אותה במעיינות.", { root in
                 let database = root.appendingPathComponent("seforim.db")
                 var data = try Data(contentsOf: database)
                 data[data.count - 1] ^= 1
@@ -277,6 +280,48 @@ final class TorahInspectorUITests: XCTestCase {
         XCTAssertFalse(identified("torah-unified-search-query").exists)
         settle()
         picture("search-unavailable")
+    }
+
+    /// Dates are Hebrew at first in Hebrew and Gregorian in English; Settings shows them in the other calendar, or both.
+    private func dates(hebrew: Bool) throws {
+        try launch(hebrew: hebrew, dark: false)
+        let old = hebrew ? "ישן" : "Old"
+        let file = library.appendingPathComponent(old + ".md")
+        try "- [ ] \(old) 📅 2027-01-12\n".write(to: file, atomically: true, encoding: .utf8)
+        // 24 October 2026, at noon in any place: 13 Heshvan 5787.
+        try FileManager.default.setAttributes([.modificationDate: Date(timeIntervalSince1970: 1_792_843_200)], ofItemAtPath: file.path)
+        settle(3)
+        remote("open \(old).md")
+        let gregorian = "2026", inHebrew = hebrew ? "י״ג בחשון ה׳תשפ״ז" : "13 Heshvan 5787"
+        XCTAssertTrue(containing(hebrew ? inHebrew : gregorian).waitForExistence(timeout: 15), app.debugDescription)
+        XCTAssertFalse(containing(hebrew ? gregorian : inHebrew).exists, app.debugDescription)
+        picture("dates-note")
+        remote("settings")
+        let row = identified("dates-shown")
+        XCTAssertTrue(app.navigationBars[hebrew ? "הגדרות" : "Settings"].waitForExistence(timeout: 15), app.debugDescription)
+        for _ in 0..<8 where !row.exists || !row.isHittable { app.swipeUp(velocity: .slow) }
+        picture("dates-settings")
+        row.tap()
+        settle()
+        picture("dates-choice")
+        tap(app.buttons[hebrew ? "עברי ולועזי" : "Hebrew and Gregorian"].firstMatch)
+        settle()
+        picture("dates-settings-both")
+        tap(label("Done", "סיום"))
+        XCTAssertTrue(containing(inHebrew).waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(containing(gregorian).exists, app.debugDescription)
+        settle()
+        picture("dates-note-both")
+        // Back to the language's own, which leaves the next test the app as it was.
+        remote("settings")
+        for _ in 0..<8 where !row.exists || !row.isHittable { app.swipeUp(velocity: .slow) }
+        row.tap()
+        tap(app.buttons[hebrew ? "עברי" : "Gregorian Dates"].firstMatch)
+        settle()
+    }
+
+    private func containing(_ words: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", words)).firstMatch
     }
 
     private func sharedLibrary() throws -> URL {
@@ -357,7 +402,7 @@ final class TorahInspectorUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars[hebrew ? "הגדרות" : "Settings"].waitForExistence(timeout: 15), app.debugDescription)
         for _ in 0..<6 where !row.exists || !row.isHittable { app.swipeUp(velocity: .slow) }
         row.tap()
-        let page = app.navigationBars[hebrew ? "ספריית התורה" : "Torah Library"]
+        let page = app.navigationBars[hebrew ? "ספריית מעיינות" : "Maayanot Library"]
         XCTAssertTrue(page.waitForExistence(timeout: 10), app.debugDescription)
         settle(3)
         XCTAssertTrue(page.exists, "The page closed by itself: " + app.debugDescription)
