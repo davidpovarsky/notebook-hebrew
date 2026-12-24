@@ -12,7 +12,7 @@ if let inspectorRoot = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_
     inspectorDependency = .package(name: "TorahInspectorKit", path: inspectorRoot)
 } else {
     inspectorDependency = .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
-                                  revision: "8a08a7dd5e6adac83e060c2050b9aa0892363159")
+                                  revision: "1fefaa02d295b69a3701beef080b4fada2e994df")
 }
 // The app pins the ORIGINAL shared repository. Explicit native validation
 // checkouts keep their existing override and are never silently replaced.

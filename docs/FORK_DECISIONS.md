@@ -46,3 +46,12 @@ Major product and architecture choices, and what was ruled out. Append only: add
   - The signed "Catalog14" editions: their own README calls them internal, and no app has an installer for them.
   - Raising one package's pin alone: SwiftPM refuses two revisions of one package. Until Maktabah, anytype-swift and the
     Hanlin SDK agree, `Tools/Torah/prepare-corpus.py` builds from checkouts.
+
+## 2026-12-24: The library's search engine is a framework in the iOS app
+
+- **Decision:** `Tools/Torah/prepare-corpus.py` packages Maktabah's own static engine as a dynamic framework, which Xcode
+  puts in the app. The engine's code and its functions are unchanged.
+- **Why:** linked into the app itself it stopped the link: "Too many personality routines for compact unwind to encode".
+  One binary holds three, and Swift, Objective-C and the Hanlin SDK's C++ take them before the engine's Rust.
+- **Ruled out:** `-no_compact_unwind` (it leaves out what exceptions and crash reports of the whole app read); the app
+  without the search (the owner asked for the indexes too).
