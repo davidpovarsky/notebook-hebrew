@@ -11,6 +11,8 @@ xcb() { # name, folder, arguments
   echo "== $name"
   # A test that hangs is failed, so that the ones after it run.
   local limits=(); case " $* " in *" test "*) limits=(-test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 300);; esac
+  # Our own Mac's disk is shared and nearly full: nothing here is debugged or indexed.
+  [ -n "${TORAH_FULL_APP:-}" ] && case " $* " in *" test-without-building "*) ;; *) limits+=(COMPILER_INDEX_STORE_ENABLE=NO GCC_GENERATE_DEBUGGING_SYMBOLS=NO);; esac
   (cd "$folder" && xcodebuild "$@" "${flags[@]}" ${limits[@]+"${limits[@]}"} -resultBundlePath "$out/$name.xcresult") > "$out/$name.log" 2>&1
   local code=$?
   grep -aE "error:|Fatal error|Restarting after|warning: unre|\*\* |Executed .* tests|Test run with|✘|failed \(" "$out/$name.log" | sort -u | head -120
