@@ -65,7 +65,8 @@ final class TorahInspectorUITests: XCTestCase {
         let after = "See the *very* first verse again, and all of this stays."
         waitForText(after)
         picture("unlinked")
-        tap(identified("torah-inspector-close"))
+        // The panel closes itself, as the note it was asked for in has another text now.
+        XCTAssertTrue(segment.waitForNonExistence(timeout: 20), app.debugDescription)
         settle()
         remote("undo")
         waitForText(before.trimmingCharacters(in: .newlines))
@@ -118,7 +119,7 @@ final class TorahInspectorUITests: XCTestCase {
         XCTAssertTrue(beginning("torah-inspector-related-row-").waitForExistence(timeout: 20), app.debugDescription)
         picture("documents")
 
-        identified("torah-inspector-search-entry").tap()
+        openSearch()
         let field = identified("torah-unified-search-query")
         XCTAssertTrue(field.waitForExistence(timeout: 10), app.debugDescription)
         settle()
@@ -144,7 +145,7 @@ final class TorahInspectorUITests: XCTestCase {
         tap(label("Open", "פתח"))
         openCommentariesOfLocalSource()
         picture("local-commentaries")
-        identified("torah-inspector-search-entry").tap()
+        openSearch()
         let field = identified("torah-unified-search-query")
         XCTAssertTrue(field.waitForExistence(timeout: 10), app.debugDescription)
         type("השמים\n", into: field)
@@ -181,6 +182,9 @@ final class TorahInspectorUITests: XCTestCase {
         tap(tab("Commentaries", "מפרשים"))
         let group = beginning("torah-inspector-commentary-group-")
         XCTAssertTrue(group.waitForExistence(timeout: 20), app.debugDescription)
+        // By its book's name, not by its address in the library.
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "רש״י על בראשית")).firstMatch.exists,
+                      app.debugDescription)
         group.tap()
         settle(2)
     }
@@ -232,7 +236,7 @@ final class TorahInspectorUITests: XCTestCase {
         type("בראשית", into: reference)
         tap(label("Open", "פתח"))
         openCommentariesOfLocalSource()
-        identified("torah-inspector-search-entry").tap()
+        openSearch()
         XCTAssertTrue(label("Search Isn’t Available", "החיפוש אינו זמין").waitForExistence(timeout: 10), app.debugDescription)
         XCTAssertFalse(identified("torah-unified-search-query").exists)
         settle()
@@ -297,6 +301,16 @@ final class TorahInspectorUITests: XCTestCase {
         settle()
     }
 
+    /// Search is on the panel's first page: the pages after it have the way back only.
+    private func openSearch() {
+        let entry = identified("torah-inspector-search-entry")
+        for _ in 0..<4 where !entry.exists {
+            app.navigationBars.allElementsBoundByIndex.last?.buttons.firstMatch.tap()
+            settle(1.5)
+        }
+        tap(entry)
+    }
+
     /// The lookup's field. By its name, as the first text field on an iPhone is the title of the note under the lookup.
     private var reference: XCUIElement { app.textFields[hebrew ? "מראה מקום או ספר" : "Reference or book"].firstMatch }
 
@@ -306,8 +320,10 @@ final class TorahInspectorUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars[hebrew ? "הגדרות" : "Settings"].waitForExistence(timeout: 15), app.debugDescription)
         for _ in 0..<6 where !row.exists || !row.isHittable { app.swipeUp(velocity: .slow) }
         row.tap()
-        XCTAssertTrue(app.navigationBars[hebrew ? "ספריית התורה" : "Torah Library"].waitForExistence(timeout: 10), app.debugDescription)
+        let page = app.navigationBars[hebrew ? "ספריית התורה" : "Torah Library"]
+        XCTAssertTrue(page.waitForExistence(timeout: 10), app.debugDescription)
         settle(3)
+        XCTAssertTrue(page.exists, "The page closed by itself: " + app.debugDescription)
     }
 
     /// Chooses a provider in the lookup's menu, unless it is chosen already.
