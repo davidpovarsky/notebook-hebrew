@@ -69,7 +69,7 @@ if let root = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_ROOT"] {
     inspector = .package(name: "TorahInspectorKit", path: root)
 } else {
     inspector = .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
-        revision: "8a08a7dd5e6adac83e060c2050b9aa0892363159")
+        revision: "1fefaa02d295b69a3701beef080b4fada2e994df")
 }
 
 // Direct test use of the ORIGINAL transport protocol uses the same existing
