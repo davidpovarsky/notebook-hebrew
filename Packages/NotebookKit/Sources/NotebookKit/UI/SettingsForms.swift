@@ -93,18 +93,30 @@ struct TextSettings: View {
 struct DatesSetting: View {
     @Bindable private var settings = NotebookSettings.shared
 
+    private func name(_ dates: DatesShown) -> String {
+        switch dates {
+        case .hebrew: String(localized: "Hebrew", bundle: .module)
+        case .gregorian: String(localized: "Gregorian", bundle: .module)
+        case .both: String(localized: "Hebrew and Gregorian", bundle: .module)
+        }
+    }
+
     var body: some View {
         Section {
             Picker(selection: $settings.datesShown) {
-                Label(String(localized: "Hebrew", bundle: .module), systemImage: "character.he").tag(DatesShown.hebrew)
-                Label(String(localized: "Gregorian", bundle: .module), systemImage: "globe").tag(DatesShown.gregorian)
-                Label(String(localized: "Hebrew and Gregorian", bundle: .module), systemImage: "translate").tag(DatesShown.both)
+                Label(name(.hebrew), systemImage: "character.he").tag(DatesShown.hebrew)
+                Label(name(.gregorian), systemImage: "globe").tag(DatesShown.gregorian)
+                // Two side by side. `translate` has a Chinese character in it, in Hebrew too.
+                Label(name(.both), systemImage: "square.split.2x1").tag(DatesShown.both)
             } label: {
                 #if os(macOS)
                 Text(String(localized: "Dates", bundle: .module))
                 #else
                 Label(String(localized: "Dates", bundle: .module), systemImage: "calendar")
                 #endif
+            } currentValueLabel: {
+                // Without its symbol, which the closed row sets against the word, and which breaks the longest in two.
+                Text(name(settings.datesShown))
             }
             .accessibilityIdentifier("dates-shown")
         } footer: {
