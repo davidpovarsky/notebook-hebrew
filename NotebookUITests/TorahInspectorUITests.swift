@@ -253,7 +253,10 @@ final class TorahInspectorUITests: XCTestCase {
             try launch(hebrew: hebrew, dark: dark)
             openLibrarySettings()
             picture("library-\(name)")
-            let message = NSPredicate(format: "label CONTAINS %@", hebrew ? inHebrew : english)
+            // The names in it have invisible marks around them, which keep their direction apart from the sentence's.
+            let marked = (hebrew ? inHebrew : english).map { NSRegularExpression.escapedPattern(for: String($0)) }
+                .joined(separator: "[\u{2068}\u{2069}]*")
+            let message = NSPredicate(format: "label MATCHES %@", "(?s).*" + marked + ".*")
             XCTAssertTrue(app.descendants(matching: .any).matching(message).firstMatch.exists, name + ": " + app.debugDescription)
             app.terminate()
         }
