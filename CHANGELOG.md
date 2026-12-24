@@ -37,6 +37,8 @@ versions follow [semantic versioning](https://semver.org).
   rest of Notebook: the same rows, cards, alerts and messages.
 - Paste puts in text without the fonts and colours of the page it was copied from. To keep them, choose Paste with
   Formatting, in the Edit menu, or on iPhone and iPad in the menu over the text.
+- In Hebrew, the bar above the keyboard stays on the page of tools you were on when a list or a table changes its
+  buttons, rather than jumping to its last page.
 - Notes are saved at once as you leave the app, and quitting on the Mac is immediate, when no mini app is open.
 - Sidebar sections you closed stay closed when the app's language changes. Times follow your 24-hour setting.
 - On iPad and iPhone, moving the editor to another window preserves focus in the title or text, while a later note load or explicit focus request still takes precedence.

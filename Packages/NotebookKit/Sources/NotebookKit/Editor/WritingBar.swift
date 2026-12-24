@@ -341,9 +341,8 @@ final class WritingBarPresence {
 struct WritingBarView: View {
     let editor: EditorController
     let presence: WritingBarPresence
-    @Environment(\.layoutDirection) private var layoutDirection
     @State private var page = 0
-    @State private var position = ScrollPosition(edge: .leading)
+    @State private var position = ScrollPosition(x: 0)
 
     var body: some View {
         GeometryReader { proxy in
@@ -372,11 +371,11 @@ struct WritingBarView: View {
             .padding(.top, WritingBar.topGap)
             .animation(!presence.isSettled || UIAccessibility.isReduceMotionEnabled ? nil : .spring(duration: Theme.keyboardBarSpring.duration, bounce: Theme.keyboardBarSpring.bounce), value: caretTools)
             // Pages as wide as the capsule is now, and fewer when the buttons for the caret take room: stay on the one
-            // you were on.
+            // you were on. SwiftUI counts x from the leading edge in both directions: mirroring it for right to left, as
+            // was done here once, turned the pages over twice and left the bar on its last one.
             .onChange(of: layout) { _, layout in
                 page = layout.page(page)
-                let physicalPage = layoutDirection == .rightToLeft ? layout.pageCount - 1 - page : page
-                position.scrollTo(x: CGFloat(physicalPage) * layout.toolsWidth)
+                position.scrollTo(x: CGFloat(page) * layout.toolsWidth)
             }
         }
     }
@@ -400,8 +399,7 @@ struct WritingBarView: View {
         .scrollIndicators(.hidden)
         .scrollPosition($position)
         .onScrollGeometryChange(for: Int.self) { geometry in
-            let physicalPage = Int((geometry.contentOffset.x / max(1, geometry.containerSize.width)).rounded())
-            return layout.page(layoutDirection == .rightToLeft ? layout.pageCount - 1 - physicalPage : physicalPage)
+            Int((geometry.contentOffset.x / max(1, geometry.containerSize.width)).rounded())
         } action: { _, shown in
             page = shown
         }

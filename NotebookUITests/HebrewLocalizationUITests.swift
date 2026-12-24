@@ -233,6 +233,33 @@ final class HebrewLocalizationUITests: XCTestCase {
         XCTAssertTrue(remote("text").contains("שורת בדיקה Hebrew 123"), "The mixed-language edit must be saved to the file.")
     }
 
+    /// The bar above the keyboard opens on its first page, the leading tool on the right, and is still there when a
+    /// list's buttons take room and its pages change. Pages mirrored a second time left it on the last one, only Edit.
+    func testHebrewWritingBarKeepsItsFirstPageInAList() {
+        launch(language: "he", locale: "he_IL")
+        XCTAssertTrue(element(beginning: "משימות").waitForExistence(timeout: 45))
+        remote("newnote")
+        remote("wait 1")
+        remote("focus")
+        let hide = app.buttons["הסתרת המקלדת"].firstMatch
+        XCTAssertTrue(hide.waitForExistence(timeout: 20), app.debugDescription)
+        checkFirstPage(beside: hide)
+        remote("type - פריט אחד\\nפריט שני")
+        XCTAssertTrue(app.buttons["הגדלת הזחה"].firstMatch.waitForExistence(timeout: 10), app.debugDescription)
+        remote("wait 1")
+        checkFirstPage(beside: hide)
+        screenshot("hebrew-writing-bar-list")
+    }
+
+    /// The bar's own Format, as an iPad's toolbar has one too: in the bar's line, and there to tap.
+    private func checkFirstPage(beside hide: XCUIElement, line: UInt = #line) {
+        let format = app.buttons.matching(NSPredicate(format: "label == %@", "עיצוב")).allElementsBoundByIndex
+            .first { abs($0.frame.midY - hide.frame.midY) < 10 }
+        XCTAssertEqual(format?.isHittable, true, app.debugDescription, line: line)
+        XCTAssertGreaterThan(format?.frame.midX ?? 0, hide.frame.midX, "The first tool leads, on the right.", line: line)
+        XCTAssertFalse(app.buttons["עריכת סרגל הכתיבה"].firstMatch.isHittable, "Edit waits on the last page.", line: line)
+    }
+
     func testEnglishRemainsAvailable() {
         launch(language: "en", locale: "en_US")
         XCTAssertTrue(element(beginning: "To-dos").waitForExistence(timeout: 45), app.debugDescription)
