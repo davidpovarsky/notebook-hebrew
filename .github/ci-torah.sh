@@ -89,7 +89,16 @@ shots)
     xcb "$name" . test-without-building -xctestrun "$(ls "$products"/*.xctestrun | head -1)" -destination "id=$udid" -parallel-testing-enabled NO "$@"
     pictures "$name"
   }
-  name=shots look a products -only-testing:NotebookUITests/TorahInspectorUITests
+  export TEST_RUNNER_TORAH_APPEARANCE_IS_SET=1
+  suite=NotebookUITests/TorahInspectorUITests light=() dark=()
+  for test in testPanelInHebrewDark testPanelInEnglishDark testLibraryOnTheDeviceInEnglish; do
+    light+=(-skip-testing:$suite/$test) dark+=(-only-testing:$suite/$test)
+  done
+  xcrun simctl ui "$udid" appearance light
+  name=shots look a products -only-testing:$suite "${light[@]}"
+  xcrun simctl ui "$udid" appearance dark
+  name=shots-dark look a products "${dark[@]}"
+  xcrun simctl ui "$udid" appearance light
   if [ $2 = iPhone ]; then
     export TEST_RUNNER_TORAH_WITHOUT_SEARCH=1
     name=shots-nosearch look b products-nosearch -only-testing:NotebookUITests/TorahInspectorUITests/testSearchIsNotAvailableInHebrew \

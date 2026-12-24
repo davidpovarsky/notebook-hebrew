@@ -135,7 +135,14 @@ func run(hebrew: Bool, dark: Bool) throws {
     guard let segment = id("torah-reader-segment-", 60) else { picture(prefix + "failed"); return }
     pause(2)
     picture(prefix + "source")
+    // Opening a verse took the accessibility call about six seconds: what does the app do then?
+    let sample = Process()
+    sample.executableURL = URL(fileURLWithPath: "/usr/bin/sample")
+    sample.arguments = ["\(process.processIdentifier)", "8", "-file", out.appendingPathComponent(prefix + "sample.txt").path]
+    if !dark { try? sample.run(); pause(1) }
+    let before = Date()
     press(segment)
+    print("the verse opened in \(Date().timeIntervalSince(before) - 1) s")
     press(named(hebrew ? "מפרשים" : "Commentaries"))
     let group = id("torah-inspector-commentary-group-", 60)
     picture(prefix + "commentaries")
