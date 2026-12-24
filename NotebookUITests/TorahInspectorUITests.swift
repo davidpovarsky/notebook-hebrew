@@ -341,7 +341,8 @@ final class TorahInspectorUITests: XCTestCase {
     private func openSearch() {
         let entry = identified("torah-inspector-search-entry")
         for _ in 0..<4 where !entry.exists {
-            app.navigationBars.allElementsBoundByIndex.last?.buttons.firstMatch.tap()
+            // By its identifier: on iPad the last bar may be the sidebar's, whose first button is not a way back.
+            app.buttons.matching(identifier: "BackButton").allElementsBoundByIndex.last { $0.isHittable }?.tap()
             settle(1.5)
         }
         tap(entry)
