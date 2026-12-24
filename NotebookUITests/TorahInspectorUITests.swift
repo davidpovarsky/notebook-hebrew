@@ -156,6 +156,12 @@ final class TorahInspectorUITests: XCTestCase {
         XCTAssertTrue(beginning("torah-unified-search-result-").waitForExistence(timeout: 30), app.debugDescription)
         settle()
         picture("local-search")
+        XCTAssertFalse(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'otzaria:'")).firstMatch.exists,
+                       "The library's own address is shown: " + app.debugDescription)
+        beginning("torah-unified-search-result-").tap()
+        XCTAssertTrue(beginning("torah-reader-segment-").waitForExistence(timeout: 30), app.debugDescription)
+        settle()
+        picture("local-search-opened")
 
         // A link to the source, tapped in a note.
         app.terminate()
