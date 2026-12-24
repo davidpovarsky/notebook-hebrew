@@ -43,8 +43,8 @@ tests-macos|tests-ios)
   else xcrun simctl list devices available | head -40; destination="id=$(simulator "iPhone 18 Pro")"; signing=(); fi
   dd=$RUNNER_TEMP/dd
   if [ $1 = tests-ios ]; then
-    xcb torah-build Packages/NotebookTorahIntegration build-for-testing -scheme NotebookTorahIntegration -destination "generic/platform=iOS Simulator" -derivedDataPath "$dd/torah" ARCHS=arm64
-    xcb hanlin-build Packages/NotebookHanlinIntegration build-for-testing -scheme NotebookHanlinIntegration -destination "generic/platform=iOS Simulator" -derivedDataPath "$dd/hanlin" ARCHS=arm64
+    xcb torah-build Packages/NotebookTorahIntegration build-for-testing -scheme NotebookTorahIntegration -destination "generic/platform=iOS Simulator" -derivedDataPath "$dd/torah" ARCHS=arm64 || exit 1
+    xcb hanlin-build Packages/NotebookHanlinIntegration build-for-testing -scheme NotebookHanlinIntegration -destination "generic/platform=iOS Simulator" -derivedDataPath "$dd/hanlin" ARCHS=arm64 || exit 1
   fi
   xcb torah Packages/NotebookTorahIntegration test -scheme NotebookTorahIntegration -destination "$destination" -derivedDataPath "$dd/torah" ${signing[@]+"${signing[@]}"}
   xcb kit Packages/NotebookKit test -scheme NotebookKit-Package -destination "$destination" -derivedDataPath "$dd/kit" \
