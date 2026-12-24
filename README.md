@@ -666,6 +666,8 @@ screens.
   to them where they are; from anywhere else, as copies next to the note.
 - **Copy a whole file,** as ⌘C does in the Finder: Copy in the sidebar's menu, or ⇧⌘C for the file that's open, any
   kind of file. Paste it in the Finder, Mail, Messages or a note.
+- **Paste with formatting.** Paste puts in text without the fonts and colours of the page it was copied from; Paste with
+  Formatting (Edit menu, or the menu over the text on iPhone and iPad) keeps them.
 - **Paste a whole note.** Paste a Markdown file's contents into a new note and its `# Heading` becomes the title, the
   rest the text; a note you've named keeps its name, and the heading is left out. Pasted into the title, the first line
   is the title and the rest goes into the note. On the Mac, ⌘V in the sidebar makes the text a new note in the selected

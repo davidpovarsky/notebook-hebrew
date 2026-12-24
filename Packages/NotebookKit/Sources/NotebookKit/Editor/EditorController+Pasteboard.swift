@@ -78,9 +78,10 @@ extension EditorController {
         return item
     }
 
-    /// Pastes or drops at `index` (or over the selection). Returns false to leave it to AppKit.
+    /// Pastes or drops at `index` (or over the selection). Returns false to leave it to AppKit. `formatted` is Paste
+    /// with Formatting; without it, text goes in plain as in the original, or a web page's fonts and colours would.
     @discardableResult
-    func paste(from pasteboard: NSPasteboard, at index: Int?) -> Bool {
+    func paste(from pasteboard: NSPasteboard, at index: Int?, formatted: Bool = false) -> Bool {
         let target = index.map { NSRange(location: $0, length: 0) } ?? selection
         let fragment = pasteboard.data(forType: Self.fragmentType).flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: String] }?["markdown"]
         if pasteIntoGrid(pasteboard.string(forType: .string) ?? fragment, at: target) { return true }
@@ -108,7 +109,7 @@ extension EditorController {
             return true
         }
 
-        if let html = pasteboard.data(forType: .html), pasteRichHTML(html, at: target) { return true }
+        if formatted, let html = pasteboard.data(forType: .html), pasteRichHTML(html, at: target) { return true }
         if let string = pasteboard.string(forType: .string) {
             pasteText(string, at: target)
             return true
@@ -258,7 +259,6 @@ extension EditorController {
         }
     }
 
-    /// Plain text, with its line breaks made Unix ones.
     /// Preserve rich HTML text when its content is self-contained. Existing image and
     /// file paste paths remain authoritative; unresolved attachments never replace them.
     func pasteRichHTML(_ data: Data, at target: NSRange) -> Bool {
@@ -270,6 +270,7 @@ extension EditorController {
         return true
     }
 
+    /// Plain text, with its line breaks made Unix ones.
     func pasteText(_ string: String, at target: NSRange) {
         let normalized = string.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
         if pasteDocument(normalized, at: target) { return }
@@ -434,7 +435,8 @@ extension EditorController {
         #endif
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
-        formatter.dateFormat = "yyyy-MM-dd HH.mm.ss"
+        // The original's name, without its English word in a Hebrew one.
+        formatter.dateFormat = NotebookLocalization.isRightToLeft ? "yyyy-MM-dd HH.mm.ss" : "yyyy-MM-dd 'at' HH.mm.ss"
         let note = delegate?.editorNoteName(self) ?? String(localized: "Picture", bundle: .module)
         let name = "\(note) \(formatter.string(from: Date())).\(isPhoto ? "jpg" : "png")"
         guard let destination = uniqueAssetURL(named: name), let data = encoded else { return nil }

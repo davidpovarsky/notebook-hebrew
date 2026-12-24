@@ -157,6 +157,12 @@ extension Workspace {
         }.value
     }
 
+    /// No mini app has input to join and nothing waits in the queue: notes are saved at once, as without mini apps.
+    var savesWithoutEmbeddedContent: Bool {
+        !editor.needsEmbeddedContentDrain && !hasEmbeddedContentFileWindows
+            && embeddedContentLifecycle.pending == 0 && embeddedContentLifecycle.fileMutations == 0
+    }
+
     /// The lifecycle-aware background/termination boundary. A rejected drain never marks the workspace as quit.
     public func saveAllWithEmbeddedContent(quitting: Bool = false) async throws {
         try await embeddedContentLifecycle.enqueue { [self] in

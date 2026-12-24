@@ -40,7 +40,7 @@ enum AppleNotesNoteCommands {
                 let service = AppleNotesSyncService.shared
                 try await service.enqueueCopy(of: url, title: url.deletingPathExtension().lastPathComponent,
                                               requestID: UUID().uuidString)
-                workspace.reportInFront(ANSyncText.text("Apple Notes Sync"), ANSyncText.text("Queued for the next sync."))
+                workspace.showNotice(CapsuleNotice(text: ANSyncText.text("Queued for the next sync."), symbol: "clock"))
             } catch {
                 workspace.reportInFront(ANSyncText.text("Apple Notes Sync"), error.localizedDescription)
             }
@@ -78,7 +78,7 @@ enum AppleNotesNoteCommands {
                 Task {
                     do {
                         try await queueAppend(to: url, text: text, workspace: workspace)
-                        workspace.reportInFront(ANSyncText.text("Apple Notes Sync"), ANSyncText.text("Queued for the next sync."))
+                        workspace.showNotice(CapsuleNotice(text: ANSyncText.text("Queued for the next sync."), symbol: "clock"))
                     } catch {
                         workspace.reportInFront(ANSyncText.text("Apple Notes Sync"), error.localizedDescription)
                     }

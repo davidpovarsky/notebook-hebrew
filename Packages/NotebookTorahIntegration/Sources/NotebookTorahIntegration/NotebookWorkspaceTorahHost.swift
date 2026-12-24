@@ -721,6 +721,9 @@ private struct NotebookWorkspaceTorahModifier: ViewModifier {
                 if host.isResolving { ProgressView() }
             }
             .navigationTitle(String(localized: "Torah Source", bundle: .module))
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(String(localized: "Cancel", bundle: .module), role: .cancel) { presentation.cancel() }

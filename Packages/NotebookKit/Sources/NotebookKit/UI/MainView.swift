@@ -135,14 +135,6 @@ struct DocumentToolbar: ToolbarContent {
             ToolbarItemGroup(placement: .principal) {
                 FormatMenu(workspace: workspace)
                     .disabled(!note.isLoaded)
-                ForEach(Array(editorExtensions.enumerated()), id: \.offset) { index, editorExtension in
-                    Button { editorExtension.perform(in: workspace) } label: {
-                        Label(editorExtension.title, systemImage: editorExtension.systemImage)
-                    }
-                    .disabled(!note.isLoaded)
-                    .accessibilityIdentifier(editorExtensions.count == 1
-                        ? "notebook-editor-extension" : "notebook-editor-extension-\(index)")
-                }
                 Button { workspace.editor.beginEditing(then: .checklist) } label: { Label(String(localized: "Checklist", bundle: .module), systemImage: "checklist") }
                     .help(String(localized: "Checklist (⇧⌘L)", bundle: .module))
                     .disabled(!note.isLoaded)
@@ -159,6 +151,14 @@ struct DocumentToolbar: ToolbarContent {
                 .disabled(!note.isLoaded)
                 DrawingToggle(workspace: workspace)
                     .disabled(!note.isLoaded)
+                ForEach(Array(editorExtensions.enumerated()), id: \.offset) { index, editorExtension in
+                    Button { editorExtension.perform(in: workspace) } label: {
+                        Label(editorExtension.title, systemImage: editorExtension.systemImage)
+                    }
+                    .disabled(!note.isLoaded)
+                    .accessibilityIdentifier(editorExtensions.count == 1
+                        ? "notebook-editor-extension" : "notebook-editor-extension-\(index)")
+                }
             }
         } else if workspace.currentPDF != nil {
             // As on the iPad: on, the pages are drawn on right there; off again, what was drawn is in the PDF.

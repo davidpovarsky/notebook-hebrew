@@ -59,21 +59,94 @@ public struct AppleNotesSyncSettings: View {
     private func text(_ value: String) -> String { String(localized: String.LocalizationValue(value), bundle: .module) }
 
     public var body: some View {
-        Form {
-            Section {
-                HStack(spacing: 18) {
-                    connectionIcon("book.closed.fill", color: .accentColor)
-                    Image(systemName: "arrow.left.arrow.right")
-                        .font(.title2.weight(.medium))
-                        .foregroundStyle(.secondary)
-                    connectionIcon("note.text", color: .orange)
-                }
-                .accessibilityHidden(true)
-                .padding(.vertical, 12)
-                .frame(maxWidth: .infinity)
-                .listRowBackground(Color.clear)
+        // Whether progress is stale depends on the clock, so the form is looked at again now and then. The whole form,
+        // not one row: each status and action is a row of its own, as in Notebook's other settings.
+        TimelineView(.periodic(from: .now, by: 15)) { _ in settingsForm }
+        .navigationTitle(text("Apple Notes Sync"))
+        .task { await shortcuts.refresh() }
+        #if os(iOS)
+        .task { await presentation.checkShortcutConnection() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await presentation.checkShortcutConnection() } }
+        }
+        #endif
+        #if os(macOS)
+        // The Mac's settings are tabs, with nothing to push a page onto.
+        .sheet(isPresented: $showingAdvanced) {
+            NavigationStack { advancedSettings }
+                .frame(width: 540, height: 510)
+        }
+        #endif
+        .alert(text("Resume interrupted send"), isPresented: Binding(
+            get: { sendRecoveryControl != nil }, set: { if !$0 { sendRecoveryControl = nil } }),
+            presenting: sendRecoveryControl) { control in
+            Button(text("The previous shortcut has ended — resume")) {
+                perform { try await service.resumeInterruptedSend(destination: control.destination, claim: control.claim) }
             }
+            Button(text("Cancel"), role: .cancel) {}
+        } message: { _ in
+            Text(text("End the previous Notes shortcut first, including any permission dialog. Resuming while it is still running can send a change twice. Pending changes and their retry markers are retained."))
+        }
+        .alert(text("Recover interrupted batch"), isPresented: Binding(
+            get: { batchRecoveryControl != nil }, set: { if !$0 { batchRecoveryControl = nil } }),
+            presenting: batchRecoveryControl) { control in
+            Button(text("The previous shortcut has ended — resume")) { recoverBatch(control) }
+            Button(text("Cancel"), role: .cancel) {}
+        } message: { _ in
+            Text(text("End the previous Notes shortcut first, including any permission dialog. Notebook will retain saved notes and retry only the unfinished batch. Old callbacks will be rejected."))
+        }
+        .alert(text("Cancel sync"), isPresented: Binding(
+            get: { cancellationControl != nil }, set: { if !$0 { cancellationControl = nil } }),
+            presenting: cancellationControl) { control in
+            Button(text("Cancel sync"), role: .destructive) { cancelBatch(control) }
+            Button(text("Keep syncing"), role: .cancel) {}
+        } message: { _ in
+            Text(text("Saved notes are kept. The current batch may finish, then no further batches will start. Queued outgoing changes and uncertain sends are retained."))
+        }
+        .alert(text("Finish cancelling an ended shortcut"), isPresented: Binding(
+            get: { cancellationRetirementControl != nil }, set: { if !$0 { cancellationRetirementControl = nil } }),
+            presenting: cancellationRetirementControl) { control in
+            Button(text("The previous shortcut has ended — cancel remaining sync"), role: .destructive) {
+                cancelBatch(control, confirmedEnded: true)
+            }
+            Button(text("Keep waiting"), role: .cancel) {}
+        } message: { _ in
+            Text(text("End the previous Notes shortcut first, including any permission dialog. Saved notes and incomplete work are kept. Late callbacks will be rejected. This does not retry or acknowledge an uncertain outgoing send."))
+        }
+        .alert(text("Restart cancelled sync"), isPresented: Binding(
+            get: { cancelledRestartControl != nil }, set: { if !$0 { cancelledRestartControl = nil } }),
+            presenting: cancelledRestartControl) { control in
+            Button(text("Restart remaining sync")) { restartCancelledBatch(control) }
+            Button(text("Keep cancelled"), role: .cancel) {}
+        } message: { _ in
+            Text(text("Continue the same inventory from its saved progress. Already saved notes are not imported again. Outgoing retry markers are kept."))
+        }
+        .alert(text("Apple Notes Sync"), isPresented: Binding(get: { message != nil && !showingAdvanced }, set: { if !$0 { message = nil } })) {
+            Button(text("OK")) { message = nil }
+        } message: { Text(message ?? "") }
+        .task(id: selection) {
+            let destination = service.destinationIdentifier
+            do {
+                let progress = try await service.refreshBatchProgress()
+                guard !Task.isCancelled, destination == service.destinationIdentifier else { return }
+                if let progress { await presentation.update(progress) }
+                else { await presentation.clearProgress() }
+            } catch {
+                guard !Task.isCancelled, destination == service.destinationIdentifier else { return }
+                await presentation.clearProgress()
+                message = text(error.localizedDescription)
+            }
+        }
+        .task(id: OutboxSelection(selection: selection, revision: service.outboxRevision)) {
+            try? await refreshPending()
+        }
+        .onChange(of: service.batchProgress?.updatedAt) { _, _ in
+            if let progress = service.batchProgress { Task { await presentation.update(progress) } }
+        }
+    }
 
+    private var settingsForm: some View {
+        Form {
             Section {
                 Toggle(text("Sync notes"), isOn: Binding(
                     get: { service.isSyncEnabled },
@@ -104,14 +177,9 @@ public struct AppleNotesSyncSettings: View {
 
             if service.isSyncEnabled || hasUnfinishedSession {
                 Section {
-                    TimelineView(.periodic(from: .now, by: 15)) { _ in
-                        VStack(alignment: .leading, spacing: 14) {
-                            statusView
-                                .accessibilityIdentifier("notesSync.progress")
-                            syncControls
-                        }
-                        .padding(.vertical, 5)
-                    }
+                    Group { statusView }
+                        .accessibilityIdentifier("notesSync.progress")
+                    syncControls
                     if service.hasDestination, service.lastSync != nil || (presentation.progress?.committedCount ?? 0) > 0 {
                         Button {
                             guard let folder = service.showDestination(in: workspace) else {
@@ -135,9 +203,9 @@ public struct AppleNotesSyncSettings: View {
                         .disabled(queues || service.isRunning)
                     }
                     if service.lastError != nil {
-                        Button { showingAdvanced = true } label: {
+                        advancedLink {
                             Label(text("Sync needs attention"), systemImage: "exclamationmark.circle")
-                                .foregroundStyle(.orange)
+                                .foregroundStyle(Color.theme(Theme.warning))
                         }
                     }
                 }
@@ -187,110 +255,31 @@ public struct AppleNotesSyncSettings: View {
             }
 
             Section {
-                Button { showingAdvanced = true } label: {
-                    HStack {
-                        Label(text("Advanced"), systemImage: "gearshape")
-                        Spacer()
-                        Image(systemName: "chevron.forward").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
-                    }
-                }
+                advancedLink { Label(text("Advanced"), systemImage: "gearshape") }
                 .accessibilityIdentifier("notesSync.advanced")
             }
         }
         .accessibilityIdentifier("notesSync.settings")
-        .navigationTitle(text("Apple Notes Sync"))
-        .task { await shortcuts.refresh() }
+    }
+
+    /// Pushed as Notebook's other settings pages are; a sheet on the Mac.
+    @ViewBuilder private func advancedLink(@ViewBuilder label: () -> some View) -> some View {
         #if os(iOS)
-        .task { await presentation.checkShortcutConnection() }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await presentation.checkShortcutConnection() } }
-        }
+        NavigationLink {
+            advancedSettings
+                .navigationBarTitleDisplayMode(.inline)
+                // Which of the two pages shows `message`.
+                .onAppear { showingAdvanced = true }
+                .onDisappear { showingAdvanced = false }
+        } label: { label() }
+        #else
+        Button { showingAdvanced = true } label: { label() }
         #endif
-        .sheet(isPresented: $showingAdvanced) {
-            NavigationStack { advancedSettings }
-            #if os(macOS)
-            .frame(width: 540, height: 510)
-            #endif
-        }
-        .confirmationDialog(text("Resume interrupted send"), isPresented: Binding(
-            get: { sendRecoveryControl != nil }, set: { if !$0 { sendRecoveryControl = nil } }),
-            presenting: sendRecoveryControl) { control in
-            Button(text("The previous shortcut has ended — resume")) {
-                perform { try await service.resumeInterruptedSend(destination: control.destination, claim: control.claim) }
-            }
-            Button(text("Cancel"), role: .cancel) {}
-        } message: { _ in
-            Text(text("End the previous Notes shortcut first, including any permission dialog. Resuming while it is still running can send a change twice. Pending changes and their retry markers are retained."))
-        }
-        .confirmationDialog(text("Recover interrupted batch"), isPresented: Binding(
-            get: { batchRecoveryControl != nil }, set: { if !$0 { batchRecoveryControl = nil } }),
-            presenting: batchRecoveryControl) { control in
-            Button(text("The previous shortcut has ended — resume")) { recoverBatch(control) }
-            Button(text("Cancel"), role: .cancel) {}
-        } message: { _ in
-            Text(text("End the previous Notes shortcut first, including any permission dialog. Notebook will retain saved notes and retry only the unfinished batch. Old callbacks will be rejected."))
-        }
-        .confirmationDialog(text("Cancel sync"), isPresented: Binding(
-            get: { cancellationControl != nil }, set: { if !$0 { cancellationControl = nil } }),
-            presenting: cancellationControl) { control in
-            Button(text("Cancel sync"), role: .destructive) { cancelBatch(control) }
-            Button(text("Keep syncing"), role: .cancel) {}
-        } message: { _ in
-            Text(text("Saved notes are kept. The current batch may finish, then no further batches will start. Queued outgoing changes and uncertain sends are retained."))
-        }
-        .confirmationDialog(text("Finish cancelling an ended shortcut"), isPresented: Binding(
-            get: { cancellationRetirementControl != nil }, set: { if !$0 { cancellationRetirementControl = nil } }),
-            presenting: cancellationRetirementControl) { control in
-            Button(text("The previous shortcut has ended — cancel remaining sync"), role: .destructive) {
-                cancelBatch(control, confirmedEnded: true)
-            }
-            Button(text("Keep waiting"), role: .cancel) {}
-        } message: { _ in
-            Text(text("End the previous Notes shortcut first, including any permission dialog. Saved notes and incomplete work are kept. Late callbacks will be rejected. This does not retry or acknowledge an uncertain outgoing send."))
-        }
-        .confirmationDialog(text("Restart cancelled sync"), isPresented: Binding(
-            get: { cancelledRestartControl != nil }, set: { if !$0 { cancelledRestartControl = nil } }),
-            presenting: cancelledRestartControl) { control in
-            Button(text("Restart remaining sync")) { restartCancelledBatch(control) }
-            Button(text("Keep cancelled"), role: .cancel) {}
-        } message: { _ in
-            Text(text("Continue the same inventory from its saved progress. Already saved notes are not imported again. Outgoing retry markers are kept."))
-        }
-        .alert(text("Apple Notes Sync"), isPresented: Binding(get: { message != nil && !showingAdvanced }, set: { if !$0 { message = nil } })) {
-            Button(text("OK")) { message = nil }
-        } message: { Text(message ?? "") }
-        .task(id: selection) {
-            let destination = service.destinationIdentifier
-            do {
-                let progress = try await service.refreshBatchProgress()
-                guard !Task.isCancelled, destination == service.destinationIdentifier else { return }
-                if let progress { await presentation.update(progress) }
-                else { await presentation.clearProgress() }
-            } catch {
-                guard !Task.isCancelled, destination == service.destinationIdentifier else { return }
-                await presentation.clearProgress()
-                message = text(error.localizedDescription)
-            }
-        }
-        .task(id: OutboxSelection(selection: selection, revision: service.outboxRevision)) {
-            try? await refreshPending()
-        }
-        .onChange(of: service.batchProgress?.updatedAt) { _, _ in
-            if let progress = service.batchProgress { Task { await presentation.update(progress) } }
-        }
     }
 
     private var hasUnfinishedSession: Bool {
         if let progress = presentation.progress { return !progress.isTerminal && progress.phase != "idle" }
         return false
-    }
-
-    private func connectionIcon(_ symbol: String, color: Color) -> some View {
-        Image(systemName: symbol)
-            .font(.system(size: 28, weight: .semibold))
-            .foregroundStyle(color)
-            .frame(width: 58, height: 58)
-            .background(color.opacity(0.10), in: RoundedRectangle(cornerRadius: 15))
     }
 
     @ViewBuilder private var syncControls: some View {
@@ -300,9 +289,7 @@ public struct AppleNotesSyncSettings: View {
                     cancellationRetirementControl = BatchControl(destination: service.destinationIdentifier, progress: progress)
                 } label: {
                     Label(text("Finish cancelling an ended shortcut"), systemImage: "stop.circle")
-                        .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.bordered)
                 .disabled(queues || service.isRunning)
                 .accessibilityIdentifier("notesSync.finishCancellation")
             } else {
@@ -311,19 +298,13 @@ public struct AppleNotesSyncSettings: View {
                         batchRecoveryControl = BatchControl(destination: service.destinationIdentifier, progress: progress)
                     } label: {
                         Label(text("Recover interrupted batch"), systemImage: "arrow.clockwise")
-                            .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
                     .disabled(queues || service.isRunning)
                     .accessibilityIdentifier("notesSync.recover")
                 } else if progress.canResume {
                     Button { resume(progress) } label: {
                         Label(text("Resume sync"), systemImage: "play.fill")
-                            .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
                     .disabled(queues || service.isRunning || !service.hasDestination)
                     .accessibilityIdentifier("notesSync.resume")
                     #if os(iOS)
@@ -336,47 +317,35 @@ public struct AppleNotesSyncSettings: View {
                     }
                     #endif
                 }
-                HStack(spacing: 12) {
-                    if progress.canPause && !progress.isStale {
-                        Button { perform {
-                            _ = try await service.pauseBatchSync(sessionID: progress.sessionID, leaseEpoch: progress.leaseEpoch)
-                        } } label: {
-                            Label(text("Pause sync"), systemImage: "pause")
-                                .frame(maxWidth: .infinity)
-                        }
-                        .buttonStyle(.bordered)
-                        .disabled(queues)
-                        .accessibilityIdentifier("notesSync.pause")
+                if progress.canPause && !progress.isStale {
+                    Button { perform {
+                        _ = try await service.pauseBatchSync(sessionID: progress.sessionID, leaseEpoch: progress.leaseEpoch)
+                    } } label: {
+                        Label(text("Pause sync"), systemImage: "pause")
                     }
-                    Button(role: .destructive) {
-                        cancellationControl = BatchControl(destination: service.destinationIdentifier, progress: progress)
-                    } label: {
-                        Label(text("Cancel sync"), systemImage: "stop.circle")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.bordered)
-                    .disabled(queues || !service.hasDestination)
-                    .accessibilityIdentifier("notesSync.cancel")
+                    .disabled(queues)
+                    .accessibilityIdentifier("notesSync.pause")
                 }
+                Button(role: .destructive) {
+                    cancellationControl = BatchControl(destination: service.destinationIdentifier, progress: progress)
+                } label: {
+                    Label(text("Cancel sync"), systemImage: "stop.circle")
+                }
+                .disabled(queues || !service.hasDestination)
+                .accessibilityIdentifier("notesSync.cancel")
             }
         } else if let progress = presentation.progress, progress.phase == "cancelled" {
             Button {
                 cancelledRestartControl = BatchControl(destination: service.destinationIdentifier, progress: progress)
             } label: {
                 Label(text("Restart cancelled sync"), systemImage: "play.fill")
-                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
             .disabled(queues || service.isRunning || !service.isSyncEnabled)
             .accessibilityIdentifier("notesSync.restartCancelled")
         } else {
             Button { startSync() } label: {
                 Label(text("Sync now"), systemImage: "arrow.triangle.2.circlepath")
-                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
             .disabled(queues || service.isRunning || !service.isSyncEnabled || cannotStartWithShortcut)
             .accessibilityIdentifier("notesSync.start")
         }
@@ -422,17 +391,17 @@ public struct AppleNotesSyncSettings: View {
     @ViewBuilder private var statusView: some View {
         if presentation.needsAutomationAttention {
             Label(text("Sync needs attention"), systemImage: "exclamationmark.circle")
-                .foregroundStyle(.orange)
+                .foregroundStyle(Color.theme(Theme.warning))
         } else if presentation.waitingForStart {
             Label(text("Waiting for the Notes shortcut…"), systemImage: "clock")
                 .foregroundStyle(.secondary)
         }
         if let progress = presentation.progress {
-            HStack(spacing: 8) {
+            Label {
+                Text(progress.isStale ? text("No recent update") : progress.statusTitle)
+            } icon: {
                 Image(systemName: progress.isStale ? "clock.badge.exclamationmark" : progress.symbol)
-                    .foregroundStyle(progress.isStale ? Color.orange : Color.accentColor)
-                Text(progress.isStale ? text("No recent update") : progress.statusTitle).font(.headline)
-                Spacer(minLength: 0)
+                    .foregroundStyle(progress.isStale ? Color.theme(Theme.warning) : Color.accentColor)
             }
             if let fraction = progress.fraction, !progress.isTerminal {
                 ProgressView(value: fraction)
@@ -455,7 +424,6 @@ public struct AppleNotesSyncSettings: View {
             }
         } else if !presentation.needsAutomationAttention && !presentation.waitingForStart && !cannotStartWithShortcut {
             Label(text("Ready to sync"), systemImage: "checkmark.circle")
-                .font(.headline)
         }
     }
 
@@ -585,11 +553,13 @@ public struct AppleNotesSyncSettings: View {
             } header: { Text(text("Diagnostics")) }
         }
         .navigationTitle(text("Advanced"))
+        #if os(macOS)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button(text("Done")) { showingAdvanced = false }
             }
         }
+        #endif
         .fileImporter(isPresented: $showingFolderPicker, allowedContentTypes: [.folder]) { result in
             do { try service.chooseSource(result.get()) }
             catch { message = error.localizedDescription }

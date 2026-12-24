@@ -26,7 +26,7 @@ protocol EditorLayoutSource: AnyObject {
 
 extension EditorLayoutSource {
     func tableOverlay(for location: Int) -> TableModel.Overlay { TableModel.Overlay() }
-    func embeddedContentHeight(for instanceID: UUID) -> CGFloat { 148 }
+    func embeddedContentHeight(for instanceID: UUID) -> CGFloat { 68 }
 }
 
 /// TextKit 1 layout with Notebook's live preview: hidden Markdown punctuation gets no glyph at all, objects (checkboxes,
@@ -236,7 +236,7 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
         case .noteEmbed:
             return NSRect(x: 0, y: 0, width: width, height: 116)
         case .interactive(let reference):
-            return NSRect(x: 0, y: 0, width: width, height: source?.embeddedContentHeight(for: reference.instanceID) ?? 148)
+            return NSRect(x: 0, y: 0, width: width, height: source?.embeddedContentHeight(for: reference.instanceID) ?? 68)
         case .horizontalRule:
             return NSRect(x: 0, y: 0, width: width, height: 4)
         case .table(let model):

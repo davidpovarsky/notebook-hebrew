@@ -361,13 +361,89 @@ final class NotebookEmbeddedContentSession {
 private struct NotebookInlineContentView: View {
     @Bindable var session: NotebookEmbeddedContentSession
 
+    /// The card of a file in a note, as `drawFileCard` draws it: its colours, sizes and corner, which a mini app in the
+    /// note has too.
+    private static let corner = RoundedRectangle(cornerRadius: 10)
+
     var body: some View {
+        Group {
+            if session.active && !session.fullScreen { opened } else { closed }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(Color.theme(Theme.card), in: Self.corner)
+        .overlay(Self.corner.strokeBorder(Color.theme(Theme.cardBorder), lineWidth: 1))
+        .sheet(isPresented: $session.fullScreen) {
+            NavigationStack {
+                ScrollView {
+                    if let presentation = session.presentation {
+                        presentation.view.frame(maxWidth: .infinity, alignment: .leading).padding()
+                    }
+                    if let error = session.error {
+                        Text(error).foregroundStyle(.red).padding()
+                    }
+                }
+                .navigationTitle(session.content.reference.title)
+                #if os(iOS)
+                .navigationBarTitleDisplayMode(.inline)
+                #endif
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button(String(localized: "Done", bundle: .module), action: session.returnToNote)
+                            .disabled(session.busy)
+                    }
+                }
+            }
+            .interactiveDismissDisabled(true)
+        }
+    }
+
+    /// The whole card opens it, as a file's card does.
+    private var closed: some View {
+        Button(action: session.activate) {
+            HStack(spacing: 12) {
+                Image(systemName: "square.stack.3d.up")
+                    .font(.system(size: 22))
+                    .foregroundStyle(Color.theme(Theme.accent))
+                    .frame(width: 40)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(session.content.reference.title)
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(Color.theme(Theme.text))
+                    if let error = session.error {
+                        Text(error).foregroundStyle(.red).font(.system(size: 12.5))
+                            .accessibilityAddTraits(.updatesFrequently)
+                    } else {
+                        Text(session.content.reference.fallbackSummary)
+                            .font(.system(size: 12.5))
+                            .foregroundStyle(Color.theme(Theme.textTertiary))
+                    }
+                }
+                .lineLimit(1)
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 10)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            .contentShape(Self.corner)
+        }
+        .buttonStyle(.plain)
+        .disabled(session.fullScreen)
+        .accessibilityLabel(String(localized: "Open mini app", bundle: .module))
+        .accessibilityValue(session.content.reference.title)
+        .accessibilityIdentifier("notebook-miniapp-open-\(session.content.reference.instanceID.uuidString.lowercased())")
+    }
+
+    private var opened: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Label(session.content.reference.title, systemImage: "square.stack.3d.up")
-                    .font(.headline)
+            HStack(spacing: 14) {
+                Label {
+                    Text(session.content.reference.title).foregroundStyle(Color.theme(Theme.text))
+                } icon: {
+                    Image(systemName: "square.stack.3d.up").foregroundStyle(Color.theme(Theme.accent))
+                }
+                .font(.system(size: 14, weight: .semibold))
+                .lineLimit(1)
                 Spacer(minLength: 8)
-                if session.active {
+                Group {
                     Button(action: session.expand) {
                         Image(systemName: "arrow.up.left.and.arrow.down.right")
                     }
@@ -381,20 +457,11 @@ private struct NotebookInlineContentView: View {
                     .accessibilityIdentifier("notebook-miniapp-close-\(session.content.reference.instanceID.uuidString.lowercased())")
                     .disabled(session.busy)
                 }
+                .buttonStyle(.plain)
+                .foregroundStyle(Color.theme(Theme.textSecondary))
             }
-            if session.active, !session.fullScreen, let presentation = session.presentation {
+            if let presentation = session.presentation {
                 ScrollView { presentation.view.frame(maxWidth: .infinity, alignment: .leading) }
-            } else {
-                Text(session.content.reference.fallbackSummary)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(2)
-                if !session.fullScreen {
-                    Button(String(localized: "Open mini app", bundle: .module), action: session.activate)
-                        .buttonStyle(.bordered)
-                        .accessibilityValue(session.content.reference.title)
-                        .accessibilityIdentifier("notebook-miniapp-open-\(session.content.reference.instanceID.uuidString.lowercased())")
-                }
             }
             if let error = session.error {
                 Text(error).font(.caption).foregroundStyle(.red)
@@ -402,29 +469,6 @@ private struct NotebookInlineContentView: View {
             }
         }
         .padding(12)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(.background, in: RoundedRectangle(cornerRadius: 10))
-        .overlay(RoundedRectangle(cornerRadius: 10).stroke(.secondary.opacity(0.25)))
-        .sheet(isPresented: $session.fullScreen) {
-            NavigationStack {
-                ScrollView {
-                    if let presentation = session.presentation {
-                        presentation.view.frame(maxWidth: .infinity, alignment: .leading).padding()
-                    }
-                    if let error = session.error {
-                        Text(error).foregroundStyle(.red).padding()
-                    }
-                }
-                .navigationTitle(session.content.reference.title)
-                .toolbar {
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button(String(localized: "Done", bundle: .module), action: session.returnToNote)
-                            .disabled(session.busy)
-                    }
-                }
-            }
-            .interactiveDismissDisabled(true)
-        }
     }
 }
 
@@ -838,7 +882,7 @@ extension EditorController {
     }
 
     func embeddedContentHeight(for instanceID: UUID) -> CGFloat {
-        embeddedContentBinding?.mounts[instanceID]?.session.active == true ? 360 : 148
+        embeddedContentBinding?.mounts[instanceID]?.session.active == true ? 360 : 68 // Closed, as high as a file's card.
     }
 
     func refreshEmbeddedContent() {

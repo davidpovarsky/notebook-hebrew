@@ -9,9 +9,10 @@ import SwiftUI
 /// the window you are working in, on iPhone and iPad above the bar at the bottom. VoiceOver says it too.
 struct CopiedCapsuleView: View {
     let name: String
+    var notice: CapsuleNotice?
 
     var body: some View {
-        Label(String(localized: "Copied “\(name)”", bundle: .module), systemImage: "doc.on.doc")
+        Label(Self.text(name, notice), systemImage: notice?.symbol ?? "doc.on.doc")
             .font(.callout.weight(.medium))
             .lineLimit(1)
             .truncationMode(.middle)
@@ -25,8 +26,12 @@ struct CopiedCapsuleView: View {
     /// How long it stays.
     static let shownFor = Duration.seconds(1.6)
 
-    static func announce(_ name: String) {
-        let text = String(localized: "Copied “\(name)”", bundle: .module)
+    private static func text(_ name: String, _ notice: CapsuleNotice?) -> String {
+        notice?.text ?? String(localized: "Copied “\(name)”", bundle: .module)
+    }
+
+    static func announce(_ name: String, notice: CapsuleNotice? = nil) {
+        let text = text(name, notice)
         #if os(macOS)
         NSAccessibility.post(element: NSApp as Any, notification: .announcementRequested,
                              userInfo: [.announcement: text, .priority: NSAccessibilityPriorityLevel.high.rawValue])
@@ -57,14 +62,14 @@ private struct CopiedCapsuleOverlay: ViewModifier {
         content
             .overlay(alignment: .bottom) {
                 if let copied = workspace.copied.file {
-                    CopiedCapsuleView(name: copied.name)
+                    CopiedCapsuleView(name: copied.name, notice: copied.notice)
                         .padding(.bottom, bottom)
                         .padding(.horizontal, 20)
                         .transition(reduceMotion ? .opacity : .opacity.combined(with: .offset(y: 12)).combined(with: .scale(scale: 0.94)))
                         .id(copied.id)
                         .allowsHitTesting(false)
                         .task {
-                            CopiedCapsuleView.announce(copied.name)
+                            CopiedCapsuleView.announce(copied.name, notice: copied.notice)
                             #if os(macOS) && DEBUG
                             CopiedCapsule.lastName = copied.name
                             #endif
@@ -88,15 +93,15 @@ enum CopiedCapsule {
     static var lastName: String?
     #endif
 
-    static func show(_ name: String, in window: NSWindow) {
-        CopiedCapsuleView.announce(name)
+    static func show(_ name: String, notice: CapsuleNotice? = nil, in window: NSWindow) {
+        CopiedCapsuleView.announce(name, notice: notice)
         #if DEBUG
         lastName = name
         #endif
         guard let content = window.contentView else { return }
         shown?.removeFromSuperview()
         let model = Model()
-        let host = PassThroughHostingView(rootView: Overlay(name: name, model: model))
+        let host = PassThroughHostingView(rootView: Overlay(name: name, notice: notice, model: model))
         host.sizingOptions = []
         host.frame = content.bounds
         host.autoresizingMask = [.width, .height]
@@ -120,13 +125,14 @@ enum CopiedCapsule {
 
     private struct Overlay: View {
         let name: String
+        let notice: CapsuleNotice?
         let model: Model
         @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
         var body: some View {
             VStack {
                 Spacer()
-                CopiedCapsuleView(name: name)
+                CopiedCapsuleView(name: name, notice: notice)
                     .opacity(model.isShown ? 1 : 0)
                     .offset(y: model.isShown || reduceMotion ? 0 : 12)
                     .scaleEffect(model.isShown || reduceMotion ? 1 : 0.94)

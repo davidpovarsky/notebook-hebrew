@@ -461,23 +461,21 @@ public final class NotebookAppDelegate: NSObject, NSApplicationDelegate {
         MainActor.assumeIsolated {
             let workspace = Workspace.shared
             guard !embeddedTerminationPending else { return .terminateLater }
+            if workspace.savesWithoutEmbeddedContent {
+                workspace.saveAll(quitting: true)
+                PDFDrawingSession.saveAll()
+                guard NoteDocument.isWriting || workspace.isWritingTodos || PDFInk.isWriting else { return .terminateNow }
+                replyOnceWritten(workspace)
+                return .terminateLater
+            }
             embeddedTerminationPending = true
             Task { @MainActor in
                 do {
                     // No timeout can release an original renderer whose input or native receipt is still unknown.
                     try await workspace.saveAllWithEmbeddedContent(quitting: true)
                     PDFDrawingSession.saveAll()
-                    let reply = QuitReply()
-                    Task { @MainActor in
-                        await workspace.todosWritten()
-                        await PDFInk.written()
-                        reply.send()
-                    }
-                    // Preserve the original to-do/PDF timeout, starting only after the embedded input was saved.
-                    Task { @MainActor in
-                        try? await Task.sleep(for: .seconds(10))
-                        reply.send()
-                    }
+                    // The wait for to-dos and PDFs starts only after the embedded input was saved.
+                    replyOnceWritten(workspace)
                 } catch {
                     embeddedTerminationPending = false
                     workspace.reportEmbeddedContentFailure(error)
@@ -485,6 +483,20 @@ public final class NotebookAppDelegate: NSObject, NSApplicationDelegate {
                 }
             }
             return .terminateLater
+        }
+    }
+
+    /// The to-dos and PDFs are waited for ten seconds at most: quitting never gets stuck.
+    @MainActor private func replyOnceWritten(_ workspace: Workspace) {
+        let reply = QuitReply()
+        Task { @MainActor in
+            await workspace.todosWritten()
+            await PDFInk.written()
+            reply.send()
+        }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(10))
+            reply.send()
         }
     }
 

@@ -30,8 +30,16 @@ public enum NotebookHanlinWorkspace {
     public static func workspaceExtension(torahHost: NotebookWorkspaceTorahHost,
                                           bridgeConfiguration: NotebookHanlinBridgeConfiguration?) -> NotebookWorkspaceExtension {
         torahHost.workspaceExtension.decoratingRoot { content, workspace in
-            content.modifier(OriginalBridgeRoot(workspace: workspace, configuration: bridgeConfiguration))
-                .modifier(NotebookHanlinExecutionSceneRoot())
+            // The bridge's settings bar takes a strip off the top of every screen. Without a bridge to connect to it has
+            // nothing to offer, and the original app has no such bar, so it is there only once one is configured.
+            Group {
+                if let bridgeConfiguration {
+                    content.modifier(OriginalBridgeRoot(workspace: workspace, configuration: bridgeConfiguration))
+                } else {
+                    content
+                }
+            }
+            .modifier(NotebookHanlinExecutionSceneRoot())
         }
     }
 
