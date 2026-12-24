@@ -156,6 +156,20 @@ enum CaretTool: CaseIterable, Identifiable {
         }
     }
 
+    /// The command a host may leave out (`NotebookEditorConfiguration.supportedCommands`).
+    var command: FormatCommand? {
+        switch self {
+        case .bold: .bold
+        case .italic: .italic
+        case .strikethrough: .strikethrough
+        case .highlight: .highlight
+        case .code: .code
+        case .outdent: .outdent
+        case .indent: .indent
+        case .nextCell, .remind, .openLink: nil
+        }
+    }
+
     var name: String {
         switch self {
         case .bold: String(localized: "Bold", bundle: .module)
@@ -192,7 +206,8 @@ enum CaretTool: CaseIterable, Identifiable {
     /// The buttons for a place in the text, in the order they stand in. When more would come, the link to open and the
     /// to-do's reminder go first, then the styles the caret is in, then moving the line in before moving it out.
     @MainActor
-    static func tools(for caret: CaretContext, editingOnly: Bool = false) -> [CaretTool] {
+    static func tools(for caret: CaretContext, editingOnly: Bool = false,
+                      commands: Set<FormatCommand> = Set(FormatCommand.allCases)) -> [CaretTool] {
         let context = caret.context
         var wanted: [CaretTool] = []
         // A touch keyboard has no Tab to go to the next cell of a table.
@@ -202,6 +217,8 @@ enum CaretTool: CaseIterable, Identifiable {
         wanted += allCases.filter { $0.style.map(context.styles.contains) ?? false }
         if context.canIndent { wanted.append(.indent) }
         if context.canOutdent { wanted.append(.outdent) }
+        // Before the limit, so a command the host left out does not take the place of one it has.
+        wanted.removeAll { $0.command.map { !commands.contains($0) } ?? false }
         let chosen = wanted.prefix(limit)
         return allCases.filter(chosen.contains)
     }
@@ -307,7 +324,9 @@ final class WritingBar: UIView {
 
 extension WritingBar: UIContextMenuInteractionDelegate {
     func contextMenuInteraction(_ interaction: UIContextMenuInteraction, configurationForMenuAtLocation location: CGPoint) -> UIContextMenuConfiguration? {
-        UIContextMenuConfiguration(actionProvider: { [weak self] _ in
+        // A limited bar's tools are the host's choice; there is nothing to edit.
+        guard editor?.limitsWritingBarToEditing != true else { return nil }
+        return UIContextMenuConfiguration(actionProvider: { [weak self] _ in
             UIMenu(children: [
                 UIAction(title: String(localized: "Edit Writing Bar…", bundle: .module), image: UIImage(systemName: "slider.horizontal.3")) { _ in self?.editor?.editWritingBar() },
             ])
@@ -356,7 +375,7 @@ struct WritingBarView: View {
     var body: some View {
         GeometryReader { proxy in
             let limited = editor.limitsWritingBarToEditing
-            let wanted = CaretTool.tools(for: editor.caretContext, editingOnly: limited)
+            let wanted = CaretTool.tools(for: editor.caretContext, editingOnly: limited, commands: editor.supportedCommands)
             // The tools, and Edit after the last of them.
             let tools: [WritingTool?] = limited
                 ? WritingTool.editing(editor.supportedCommands).map(Optional.some)
