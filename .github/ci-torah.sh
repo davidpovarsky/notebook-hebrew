@@ -52,6 +52,7 @@ tests-macos|tests-ios)
   xcb hanlin Packages/NotebookHanlinIntegration test -scheme NotebookHanlinIntegration -destination "$destination" -derivedDataPath "$dd/hanlin" ${signing[@]+"${signing[@]}"}
   ;;
 app-ios)
+  python3 .github/ci-torah-public.py || exit 1
   xcb app-ios . build-for-testing -project Notebook.xcodeproj -scheme NotebookUITests -configuration Debug -destination "generic/platform=iOS Simulator" \
     -derivedDataPath "$RUNNER_TEMP/dd" ARCHS=arm64 CODE_SIGN_IDENTITY=- &&
     tar -cf products.tar -C "$RUNNER_TEMP/dd/Build" Products
@@ -87,6 +88,7 @@ shots)
   fi
   ;;
 app-macos)
+  python3 .github/ci-torah-public.py || exit 1
   xcb app-macos . build -project Notebook.xcodeproj -scheme Notebook -configuration Debug -destination "platform=macOS,arch=arm64" \
     -derivedDataPath "$RUNNER_TEMP/dd" ARCHS=arm64 CODE_SIGNING_ALLOWED=NO || exit 1
   mkdir -p "$out/mac"
