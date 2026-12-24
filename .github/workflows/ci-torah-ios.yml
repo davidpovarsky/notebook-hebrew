@@ -1,7 +1,7 @@
 # Temporary, on ci/torah-inspector-20261224 only: compiles and tests the Torah panel. Never merge it.
 # Few xcode-27 runners are given, and a job that waits 15 minutes for one is cancelled. So each that comes does all it can,
 # and each stage hands in its results as it ends.
-name: CI Torah
+name: CI Torah ios
 
 on:
   push:
@@ -11,65 +11,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-torah
+  group: ci-torah-ios
   cancel-in-progress: true
 
 env:
   DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
 
 jobs:
-  macos:
-    runs-on: xcode-27
-    timeout-minutes: 350
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with: {persist-credentials: false}
-      - uses: actions/setup-python@v7.1.0
-        with: {python-version: '3.12'}
-      - uses: actions/cache/restore@v4
-        with:
-          path: engine-cache
-          key: zayit-engine-${{ hashFiles('Tools/Torah/TorahCorpus.lock.json', '.github/ci-torah-library.py') }}
-          fail-on-cache-miss: true
-      - uses: actions/cache@v4
-        with:
-          path: |
-            .build/hanlin-native-cache
-            ~/Library/Caches/org.swift.swiftpm
-          key: packages-macos-${{ hashFiles('Tools/Hanlin/HanlinSDK.lock.json', 'Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
-      - name: Prepare the dependencies
-        id: prepare
-        run: |
-          # Its whole history is 800 MB, which prepare-app.py would fetch.
-          time git submodule update --init --depth 1 -- Vendor/UnifiedDocuments
-          # The installer clones without contents and then asks for each file by itself, which takes most of an hour here.
-          # It takes a checkout of the locked revision as it is, so that is fetched at once first.
-          hanlin=$(python3 -c 'import json; print(json.load(open("Tools/Hanlin/HanlinSDK.lock.json"))["revision"])')
-          git init -q Vendor/HanlinSDK
-          git -C Vendor/HanlinSDK remote add origin https://github.com/davidpovarsky/hanlin-ai.git
-          time git -C Vendor/HanlinSDK fetch -q --no-tags --depth=1 origin "$hanlin"
-          git -C Vendor/HanlinSDK checkout -q --detach "$hanlin"
-          time python3 -u Tools/Hanlin/prepare-app.py
-          python3 Tools/Torah/prepare-corpus.py --xcframework engine-cache/MaktabahZayitSearch.xcframework > corpus.env
-          cat corpus.env
-          mkdir -p out
-      - name: app-macos
-        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
-        run: |
-          rm -rf out
-          bash .github/ci-torah.sh app-macos
-      - uses: actions/upload-artifact@v7.0.2
-        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
-        with: {name: app-macos, path: out, retention-days: 7}
-      - name: tests-macos
-        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
-        run: |
-          rm -rf out
-          bash .github/ci-torah.sh tests-macos
-      - uses: actions/upload-artifact@v7.0.2
-        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
-        with: {name: tests-macos, path: out, retention-days: 7}
-
   ios:
     runs-on: xcode-27
     timeout-minutes: 350
