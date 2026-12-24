@@ -176,6 +176,7 @@ public final class NotebookHanlinRendererHost {
         guard factory != nil, (try? binding.validate()) != nil else { return nil }
         let ticket = generation
         return TorahInspectorAICapability(id: "notebook-original-hanlin-" + ticket.uuidString + "-" + binding.selection.id.uuidString,
+            title: NotebookNames.assistant,
             onContextRetired: { [weak self] in _ = self?.retire($0) }) { [weak self] inspector in
                 if let self {
                     OriginalConversationSurface(owner: self, binding: binding, inspector: inspector,
