@@ -287,7 +287,7 @@ struct TodoRowView: View {
                          : row.due.formatted(.dateTime.locale(locale).weekday(.abbreviated).hour().minute()))
         } else if row.isOverdue(at: date) {
             let days = Calendar.current.dateComponents([.day], from: row.due, to: date).day ?? 0
-            parts.append(days < 7 ? row.due.formatted(.dateTime.locale(locale).weekday(.wide)) : row.due.formatted(.dateTime.locale(locale).day().month()))
+            parts.append(days < 7 ? row.due.formatted(.dateTime.locale(locale).weekday(.wide)) : NotebookDates.text(row.due, .day(month: .abbreviated), locale: locale))
         }
         // A to-do in no note has no note to name.
         if row.kind == .todo, !row.note.isEmpty { parts.append(row.note) }

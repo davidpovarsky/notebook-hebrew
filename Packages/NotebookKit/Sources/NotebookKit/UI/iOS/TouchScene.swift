@@ -421,6 +421,7 @@ struct TouchSettings: View {
                     Text(String(localized: "Sync", bundle: .module))
                 }
                 NotebookSettingsContributionRows()
+                DatesSetting()
                 TodosSetting()
                 Section {
                     Picker(selection: Bindable(NotebookSettings.shared).newNoteKind) {

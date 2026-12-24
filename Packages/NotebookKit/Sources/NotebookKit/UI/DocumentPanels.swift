@@ -3,6 +3,7 @@ import AppKit
 #else
 import UIKit
 #endif
+import NotebookCapture
 import PDFKit
 import SwiftUI
 
@@ -242,8 +243,8 @@ struct FileInfoPanel: View {
             return nil
         }.value
         if let detail { facts.append(detail) }
-        if let created = values?.creationDate { facts.append((String(localized: "Created", bundle: .module), created.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, locale: NotebookLocalization.locale)))) }
-        if let modified = values?.contentModificationDate { facts.append((String(localized: "Modified", bundle: .module), modified.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened, locale: NotebookLocalization.locale)))) }
+        if let created = values?.creationDate { facts.append((String(localized: "Created", bundle: .module), NotebookDates.text(created, .abbreviated, time: true, locale: NotebookLocalization.locale))) }
+        if let modified = values?.contentModificationDate { facts.append((String(localized: "Modified", bundle: .module), NotebookDates.text(modified, .abbreviated, time: true, locale: NotebookLocalization.locale))) }
         if !place.isEmpty { facts.append((String(localized: "Where", bundle: .module), place)) }
         return facts
     }

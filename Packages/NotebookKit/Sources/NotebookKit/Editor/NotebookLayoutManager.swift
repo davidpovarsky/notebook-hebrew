@@ -3,6 +3,7 @@ import AppKit
 #else
 import UIKit
 #endif
+import NotebookCapture
 
 /// What the layout manager asks the editor while it lays out and draws.
 @MainActor
@@ -692,7 +693,7 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
         let values = filesOutOfReach ? nil : try? url.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey])
         var details: [String] = []
         if let size = values?.fileSize { details.append(Int64(size).formatted(ByteCountFormatStyle(style: .file, locale: NotebookLocalization.locale))) }
-        if let date = values?.contentModificationDate { details.append(date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted, locale: NotebookLocalization.locale))) }
+        if let date = values?.contentModificationDate { details.append(NotebookDates.text(date, .abbreviated, locale: NotebookLocalization.locale)) }
         let detailsRect = NSRect(x: rightToLeft ? words.minX : badge.maxX + 8, y: rect.minY + 37, width: max(0, words.width - badgeWidth - 8), height: 18)
         NSAttributedString(string: details.joined(separator: " · "), attributes: [.font: NSFont.systemFont(ofSize: 12.5), .foregroundColor: Theme.textTertiary,
                                                                                  .paragraphStyle: detailsParagraph])

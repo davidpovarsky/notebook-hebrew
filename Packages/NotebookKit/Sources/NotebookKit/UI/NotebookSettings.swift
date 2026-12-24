@@ -98,6 +98,18 @@ public final class NotebookSettings {
         }
     }
 
+    /// The calendar dates are shown in (`NotebookDates`).
+    public var datesShown: DatesShown {
+        get { NotebookDates.shown }
+        set {
+            guard newValue != NotebookDates.shown else { return }
+            NotebookDates.shown = newValue
+            Workspace.shared.datesChanged()
+            NotificationCenter.default.post(name: .notebookTypographyChanged, object: nil)
+            NotificationCenter.default.post(name: .notebookSidebarOptionsChanged, object: nil)
+        }
+    }
+
     /// The sidebar shows only notes and folders.
     public var showsOnlyNotes: Bool {
         didSet { changedSidebar("showsOnlyNotes", showsOnlyNotes) }

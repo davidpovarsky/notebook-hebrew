@@ -412,6 +412,7 @@ struct GeneralSettings: View {
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
             }
+            DatesSetting()
             Section(String(localized: "Search", bundle: .module)) {
                 LabeledContent(String(localized: "Indexed", bundle: .module)) {
                     Text(workspace.index.isBuilding ? String(localized: "Reading your files…", bundle: .module) : String(localized: "\(workspace.index.count) files", bundle: .module))

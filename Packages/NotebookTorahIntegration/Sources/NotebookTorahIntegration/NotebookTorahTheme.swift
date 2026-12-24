@@ -34,6 +34,7 @@ enum NotebookTorahComponents {
             button: { AnyView(NotebookTorahButton(context: $0)) },
             container: { container($0) },
             searchField: { AnyView(NotebookTorahSearchField(context: $0)) },
+            date: { NotebookPanelStyle.date($0) },
             rowSpacing: NotebookPanelStyle.cardSpacing,
             // The side margins of the Format panel and of Customize Folder.
             contentInsets: EdgeInsets(top: 14, leading: 20, bottom: 20, trailing: 20)

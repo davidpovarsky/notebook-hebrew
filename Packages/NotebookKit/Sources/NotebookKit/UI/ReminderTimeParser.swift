@@ -1,4 +1,5 @@
 import Foundation
+import NotebookCapture
 
 /// Reads the time of a reminder typed in a few words, as Issues reads due dates: "thursday evening", "tomorrow at 9",
 /// "fri 3pm", "in 3 weeks", "in 2 hours", "next monday", "the 12th", "12.11. 14:30" or "nov 12". The last word may be
@@ -532,8 +533,7 @@ enum ReminderTimeParser {
         }
 
         private func title(_ day: Day, _ time: Time?, _ date: Date) -> String {
-            let sameYear = calendar.isDate(date, equalTo: now, toGranularity: .year)
-            let name = day.title ?? date.formatted(sameYear ? style.weekday(.wide).day().month(.wide) : style.weekday(.wide).day().month(.wide).year())
+            let name = day.title ?? dated(date, weekday: .wide, month: .wide)
             guard let time else { return name }
             guard let words = time.words, day.isNamed else { return String(localized: "\(name) at \(clock(date))", bundle: .module) }
             if day.start == today {
@@ -554,20 +554,17 @@ enum ReminderTimeParser {
             if typedOut || calendar.isDate(date, inSameDayAs: now) { return clock }
             let days = calendar.dateComponents([.day], from: today, to: calendar.startOfDay(for: date)).day ?? 0
             if days < 7 { return date.formatted(style.weekday(.abbreviated)) + " " + clock }
-            let sameYear = calendar.isDate(date, equalTo: now, toGranularity: .year)
-            let dated = style.weekday(.abbreviated).day().month(.abbreviated).hour().minute()
-            return date.formatted(sameYear ? dated : dated.year())
+            return dated(date, weekday: .abbreviated, month: .abbreviated, time: true)
         }
 
         /// A day as its row shows it beside its name: "Sat, Oct 24", with the year when it isn't this one.
         func relative(_ day: Date) -> String {
-            let sameYear = calendar.isDate(day, equalTo: now, toGranularity: .year)
-            let dated = style.weekday(.abbreviated).day().month(.abbreviated)
-            return date(of: day, style: sameYear ? dated : dated.year())
+            dated(day, weekday: .abbreviated, month: .abbreviated)
         }
 
-        private func date(of day: Date, style: Date.FormatStyle) -> String {
-            day.formatted(style)
+        private func dated(_ date: Date, weekday: Date.FormatStyle.Symbol.Weekday, month: Date.FormatStyle.Symbol.Month, time: Bool = false) -> String {
+            NotebookDates.text(date, .day(weekday: weekday, month: month, year: .unlessIn(now)), time: time,
+                               locale: calendar.locale ?? NotebookLocalization.locale, calendar: calendar)
         }
 
         /// "In 19 Days".

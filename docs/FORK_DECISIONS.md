@@ -55,3 +55,11 @@ Major product and architecture choices, and what was ruled out. Append only: add
   One binary holds three, and Swift, Objective-C and the Hanlin SDK's C++ take them before the engine's Rust.
 - **Ruled out:** `-no_compact_unwind` (it leaves out what exceptions and crash reports of the whole app read); the app
   without the search (the owner asked for the indexes too).
+
+## 2026-12-24: Hebrew dates come from Foundation
+
+- **Decision:** every shown date goes through `NotebookDates`, with Foundation's Hebrew calendar and the `hebr` numerals
+  of the locale. Hebrew is the default in Hebrew; Settings has Hebrew, Gregorian or both. Dates in files stay Gregorian.
+- **Why:** the owner asked for Hebrew dates with a choice in Settings.
+- **Ruled out:** a package for Hebrew dates (Foundation already has the calendar and the numerals); a day that begins at
+  sunset (it depends on a place, and the device's own calendar begins it at midnight).
