@@ -52,7 +52,9 @@ func click(_ element: AXUIElement?) {
     guard let element, let at = attribute(element, kAXPositionAttribute), let of = attribute(element, kAXSizeAttribute) else { return }
     var place = CGPoint.zero, size = CGSize.zero
     AXValueGetValue(at as! AXValue, .cgPoint, &place); AXValueGetValue(of as! AXValue, .cgSize, &size)
-    let middle = CGPoint(x: place.x + size.width / 2, y: place.y + size.height / 2)
+    click(at: CGPoint(x: place.x + size.width / 2, y: place.y + size.height / 2))
+}
+func click(at middle: CGPoint) {
     for type in [CGEventType.mouseMoved, .leftMouseDown, .leftMouseUp] {
         CGEvent(mouseEventSource: nil, mouseType: type, mouseCursorPosition: middle, mouseButton: .left)?.post(tap: .cghidEventTap)
         pause(0.15)
@@ -119,6 +121,8 @@ func run(hebrew: Bool, dark: Bool) throws {
     try remote("appearance \(dark ? "dark" : "light")\nopen \(note).md")
     pause(3)
     picture(prefix + "note")
+    // English names leave no room for the toolbar's last buttons in a window this narrow, so the outline is put away.
+    if !hebrew { click(at: CGPoint(x: 984, y: 61)); pause(1) }
     let title = hebrew ? "מקורות תורה" : "Torah Sources"
     click(named(hebrew ? "עוד" : "More"))
     picture(prefix + "menu")
