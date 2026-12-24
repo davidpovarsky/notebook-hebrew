@@ -199,10 +199,16 @@ enum NotebookTorahReading {
 
     @Sendable static func protecting(_ original: TorahProviderRegistration) -> TorahProviderRegistration {
         TorahProviderRegistration(descriptor: original.descriptor,
-            read: original.read.map { read in { request in try await run { try await read(request) } } },
-            links: original.links.map { links in { source in try await run { try await links(source) } } },
-            topics: original.topics.map { topics in { source in try await run { try await topics(source) } } },
-            search: original.search.map { search in { request in try await run { try await search(request) } } })
+            read: finishing(original.read), links: finishing(original.links),
+            topics: finishing(original.topics), search: finishing(original.search))
+    }
+
+    /// Its types are written out: as closures inside the call above, the compiler gave up on them without saying why.
+    private static func finishing<Request: Sendable, Value: Sendable>(
+        _ read: (@Sendable (Request) async throws -> Value)?
+    ) -> (@Sendable (Request) async throws -> Value)? {
+        guard let read else { return nil }
+        return { request in try await run { try await read(request) } }
     }
 
     #if os(iOS)
