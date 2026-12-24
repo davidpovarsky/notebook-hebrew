@@ -39,6 +39,7 @@ public final class NotebookTorahSources {
     #endif
 
     private func install() {
-        host.install(owner.runtime(authorizeInsertion: authorizeInsertion, makeAI: makeAI))
+        host.install(owner.runtime(authorizeInsertion: authorizeInsertion, makeAI: makeAI,
+                                   onLibraryAppMissing: { [weak host] in host?.libraryAppIsMissing() }))
     }
 }

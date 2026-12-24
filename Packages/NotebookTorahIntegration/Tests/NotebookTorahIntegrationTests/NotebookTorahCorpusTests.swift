@@ -74,6 +74,95 @@ final class NotebookTorahCorpusTests: XCTestCase {
         await opened.retire()
     }
 
+    /// Kept as a cancellation, an opening iOS cut short failed Sefaria as well until the app was started again.
+    func testAnInterruptedOpeningIsReportedAndTriedAgain() async throws {
+        let library = try await LibraryFixture.make()
+        defer { library.remove() }
+        let openings = Counter(), network = NetworkWitness()
+        let paths = library.paths
+        let owner = try NotebookSharedTorahSourceOwner(localRuntime: {
+            guard await openings.next() > 1 else {
+                return try await NotebookTorahReading.run { throw CancellationError() }
+            }
+            return try await NotebookTorahCorpus.open(paths, withSearch: false)
+        }, transport: network, isCorpusInstalled: { true })
+        do {
+            _ = try await owner.corpusAvailability()
+            XCTFail("The library wasn't opened.")
+        } catch {
+            XCTAssertEqual(error.localizedDescription, NotebookTorahCorpusError.interrupted.localizedDescription)
+        }
+        let status = try await owner.sources.prepare()
+        XCTAssertEqual(status.providerIDs, ["sefaria"])
+        let availability = try await owner.corpusAvailability()
+        XCTAssertEqual(availability.status, .ready)
+        await owner.invalidateAndDrain()
+    }
+
+    func testOnlyAReadCutShortIsInterruptedAndNotOneGivenUp() async {
+        do {
+            try await NotebookTorahReading.run { throw CancellationError() }
+            XCTFail("The read was cut short.")
+        } catch {
+            XCTAssertEqual(error as? NotebookTorahCorpusError, .interrupted)
+        }
+        let givenUp = Task {
+            withUnsafeCurrentTask { $0?.cancel() }
+            try await NotebookTorahReading.run { try Task.checkCancellation(); throw CancellationError() }
+        }
+        do {
+            try await givenUp.value
+            XCTFail("The read was given up.")
+        } catch {
+            XCTAssertTrue(error is CancellationError)
+        }
+    }
+
+    func testSefariaDoesNotWaitForTheLibraryToOpen() async throws {
+        let held = NotebookTorahGate(), network = NetworkWitness()
+        let owner = try NotebookSharedTorahSourceOwner(localRuntime: {
+            await held.pass()
+            throw NotebookTorahCorpusError.notInstalled
+        }, transport: network, isCorpusInstalled: { true })
+        let runtime = owner.runtime()
+        let sefaria = try XCTUnwrap(runtime.sourceOptions.first { $0.id == "sefaria" })
+        let verify = try XCTUnwrap(runtime.verifyTransfer)
+        let answered = expectation(description: "Sefaria answered")
+        let asked = Task { @MainActor in
+            _ = try? await sefaria.resolve("Genesis 1:1")
+            // Inserting a quotation has its text read again, by the same service.
+            _ = try? await verify(.init(providerID: "sefaria", canonicalRef: "Genesis 1:1", hebrewRef: nil, text: "בראשית"))
+            answered.fulfill()
+        }
+        await fulfillment(of: [answered], timeout: 20)
+        let requests = await network.count
+        XCTAssertGreaterThan(requests, 0)
+        let registered = await owner.sources.registry.descriptors()
+        XCTAssertEqual(registered.map(\.id), ["sefaria"])
+        await held.open()
+        await asked.value
+        await owner.invalidateAndDrain()
+    }
+
+    func testSearchFromTheLibraryNeverReachesSefaria() async throws {
+        let library = try await LibraryFixture.make()
+        defer { library.remove() }
+        let (owner, network) = try makeOwner(library.paths)
+        let runtime = owner.runtime()
+        let selection = try await runtime.resolveSource("ספר מקור")
+        XCTAssertFalse(runtime.searchAllowsNetwork(from: selection))
+        XCTAssertTrue(runtime.searchAllowsNetwork(from: .init(providerID: "sefaria", canonicalRef: "Genesis 1")))
+        XCTAssertFalse(owner.runtime(allowOnlineSources: false)
+            .searchAllowsNetwork(from: .init(providerID: "sefaria", canonicalRef: "Genesis 1")))
+        XCTAssertEqual(runtime.searchesDevice, NotebookTorahCorpus.hasSearchEngine)
+        let found = try await owner.sources.registry.search(.init(query: "מילים שהוקלדו",
+            allowNetwork: runtime.searchAllowsNetwork(from: selection)))
+        XCTAssertEqual(found.failures.map(\.error), [.networkDisabled("sefaria")])
+        let requests = await network.count
+        XCTAssertEqual(requests, 0)
+        await owner.invalidateAndDrain()
+    }
+
     private func makeOwner(_ paths: TorahCorpusPaths) throws -> (NotebookSharedTorahSourceOwner, NetworkWitness) {
         let network = NetworkWitness()
         let sources = try PinkhaSharedTorahService(localRuntime: {
@@ -90,6 +179,15 @@ private actor NetworkWitness: TorahHTTPTransport {
     func data(for request: URLRequest) async throws -> (Data, HTTPURLResponse) {
         count += 1
         throw URLError(.notConnectedToInternet)
+    }
+}
+
+private actor Counter {
+    private var count = 0
+
+    func next() -> Int {
+        count += 1
+        return count
     }
 }
 
