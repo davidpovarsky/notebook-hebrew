@@ -118,6 +118,8 @@ public struct NotebookWorkspaceExtension {
     private var decorate: @MainActor (AnyView, Workspace, NotebookWorkspacePresentationScope?) -> AnyView
     private let requiresScope: Bool
     private var scope: NotebookWorkspacePresentationScope?
+    private var linkScheme: String?
+    private var onOpenLink: (@MainActor (String, Result<NotebookWorkspaceEditBinding, NotebookWorkspaceEditError>, Workspace, NotebookWorkspacePresentationScope) -> Void)?
 
     public init<Decorated: View>(title: String, systemImage: String,
         onInvoke: @escaping @MainActor (Result<NotebookWorkspaceEditBinding, NotebookWorkspaceEditError>) -> Void,
@@ -178,6 +180,31 @@ public struct NotebookWorkspaceExtension {
         catch { invoke(.failure(error as? NotebookWorkspaceEditError ?? .noActiveNote), workspace, scope) }
     }
 
+    /// Has the host open the links in notes whose address has this scheme, instead of another app. It gets the address
+    /// as written, which may be malformed, with the same capture and originating root as the action.
+    public func openingLinks(scheme: String,
+        _ open: @escaping @MainActor (String, Result<NotebookWorkspaceEditBinding, NotebookWorkspaceEditError>, Workspace, NotebookWorkspacePresentationScope) -> Void
+    ) -> NotebookWorkspaceExtension {
+        var opening = self
+        opening.linkScheme = scheme
+        opening.onOpenLink = open
+        return opening
+    }
+
+    /// By its beginning alone: a malformed address is the host's to refuse, not another app's to get.
+    func opensLink(_ address: String) -> Bool {
+        guard let linkScheme else { return false }
+        return address.lowercased().hasPrefix(linkScheme.lowercased() + ":")
+    }
+
+    /// False outside the window the editor is in.
+    func openLink(_ address: String, in workspace: Workspace) -> Bool {
+        guard let onOpenLink, let scope, scope.containsEditor(in: workspace) else { return false }
+        do { onOpenLink(address, .success(try workspace.captureNativeSelection()), workspace, scope) }
+        catch { onOpenLink(address, .failure(error as? NotebookWorkspaceEditError ?? .noActiveNote), workspace, scope) }
+        return true
+    }
+
     func root(_ content: AnyView, workspace: Workspace) -> AnyView {
         decorate(content, workspace, scope)
     }
@@ -212,6 +239,8 @@ struct NotebookWorkspaceExtensionModifier: ViewModifier {
                 host.root(root, workspace: workspace)
             }
             .notebookWorkspacePresentationRoot(scope)
+            .onAppear { workspace.linkOpeners[ObjectIdentifier(scope)] = scoped }
+            .onDisappear { workspace.linkOpeners[ObjectIdentifier(scope)] = nil }
         }
     }
 }
