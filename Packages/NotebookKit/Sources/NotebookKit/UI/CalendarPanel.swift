@@ -162,7 +162,9 @@ private struct CalendarDayCell: View {
 
     var body: some View {
         Button(action: action) {
-            Text(cell.date, format: .dateTime.day())
+            // Numbered in the calendar the month is laid out in: `.dateTime` would put the device's numbers under a
+            // Hebrew month's name.
+            Text(NotebookDates.number(cell.date, in: NotebookDates.grid(), locale: NotebookLocalization.locale))
                 .font(.system(size: 11, weight: cell.isToday ? .semibold : .regular).monospacedDigit())
                 .foregroundStyle(color)
                 // The dot hangs from the number, 1.5 pt under its baseline, so it keeps the same distance to the
