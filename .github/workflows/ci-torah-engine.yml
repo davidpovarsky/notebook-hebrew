@@ -1,0 +1,23 @@
+# Temporary, on ci/torah-inspector-20261224 only: hands out the search engine and the small library built before. Never merge it.
+name: CI Torah engine
+on:
+  push:
+    branches: [ci/torah-inspector-20261224]
+    paths: ['.github/workflows/ci-torah-engine.yml']
+permissions:
+  contents: read
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/cache/restore@v4
+        with:
+          path: engine-cache
+          key: zayit-engine-${{ hashFiles('Tools/Torah/TorahCorpus.lock.json', '.github/ci-torah-library.py') }}
+          fail-on-cache-miss: true
+      - run: tar -cf engine.tar engine-cache && sha256sum engine.tar && find engine-cache -maxdepth 4
+      - uses: actions/upload-artifact@v7.0.2
+        with: {name: engine, path: engine.tar, retention-days: 2}

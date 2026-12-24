@@ -3,10 +3,7 @@
 # and each stage hands in its results as it ends.
 name: CI Torah ios
 
-on:
-  push:
-    branches: [ci/torah-inspector-20261224]
-    paths-ignore: ['.github/workflows/ci-torah-macos.yml']
+on: workflow_dispatch
 
 permissions:
   contents: read
