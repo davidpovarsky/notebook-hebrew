@@ -73,3 +73,12 @@ Major product and architecture choices, and what was ruled out. Append only: add
   licence and the credits keep Hanlin; renaming them would lose saved data or the attribution.
 - **Ruled out:** taking the component's newest branch, which already has `HanlinHostNames`: it differs from the revision
   Notebook uses by hundreds of commits. Its two commits were picked onto that revision instead.
+
+## 2026-12-24: a note's chat asks the file system for its document identifier
+
+- **Decision:** before a note is tied to its chat, `NotebookHanlinNativeSource` sets `UF_TRACKED` on the file, so the
+  file system gives it a document identifier. Nothing else in the file changes, its dates included.
+- **Why:** plain files have no identifier until asked for, on iOS and on the Mac, so the chat was refused in every
+  ordinary note. The identifier was measured to stay through atomic, coordinated and `replaceItemAt` saves and a move.
+- **Ruled out:** the path as the identity (a new note at an old path would get the old note's chat); an identifier
+  written into the note (it would change what the owner wrote).

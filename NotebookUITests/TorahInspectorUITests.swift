@@ -133,6 +133,9 @@ final class TorahInspectorUITests: XCTestCase {
         tab("Navon", "נבון").tap()
         settle(4)
         picture("assistant")
+        // The chat itself, not only its name: it was refused in every plain note, for want of a document identifier.
+        XCTAssertFalse(containing(hebrew ? "השיחה המקורית אינה זמינה" : "This original conversation is not available").exists,
+                       app.debugDescription)
         XCTAssertFalse(containing("Hanlin").exists, app.debugDescription)
         tab("In Documents", "במסמכים").tap()
 
