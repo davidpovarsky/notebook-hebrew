@@ -19,6 +19,8 @@ xcb() { # name, folder, arguments
   return $code
 }
 simulator() { # name part
+  # On our own Mac others have simulators too, so the run names its own.
+  local own=TORAH_SIMULATOR_${1%% *}; [ -n "${!own:-}" ] && { echo "${!own}"; return; }
   xcrun simctl list devices available -j | python3 -c '
 import json,sys
 rows=[d for r,v in json.load(sys.stdin)["devices"].items() if r.endswith("iOS-27-2") for d in v if d["name"].startswith(sys.argv[1])]
@@ -63,7 +65,7 @@ tests-macos|tests-ios)
   xcb hanlin Packages/NotebookHanlinIntegration test -scheme NotebookHanlinIntegration -destination "$destination" -derivedDataPath "$dd/hanlin" ${signing[@]+"${signing[@]}"}
   ;;
 app-ios)
-  python3 .github/ci-torah-public.py || exit 1
+  [ -n "${TORAH_FULL_APP:-}" ] || python3 .github/ci-torah-public.py || exit 1
   xcb app-ios . build-for-testing -project Notebook.xcodeproj -scheme NotebookUITests -configuration Debug -destination "generic/platform=iOS Simulator" \
     -derivedDataPath "$RUNNER_TEMP/dd" ARCHS=arm64 CODE_SIGN_IDENTITY=- &&
     tar -cf products.tar -C "$RUNNER_TEMP/dd/Build" Products
