@@ -29,8 +29,11 @@ prepare() {
   if [ ! -d Vendor/HanlinSDK/.git ]; then
     git init -q Vendor/HanlinSDK
     git -C Vendor/HanlinSDK remote add origin https://github.com/davidpovarsky/hanlin-ai.git
+  fi
+  # Another revision than the last run's too.
+  if [ "$(git -C Vendor/HanlinSDK rev-parse -q --verify HEAD)" != "$hanlin" ]; then
     git -C Vendor/HanlinSDK fetch -q --no-tags --depth=1 origin "$hanlin"
-    git -C Vendor/HanlinSDK checkout -q --detach "$hanlin"
+    git -C Vendor/HanlinSDK checkout -q -f --detach "$hanlin"
   fi
   python3 -u Tools/Hanlin/prepare-app.py
   python3 Tools/Torah/prepare-corpus.py --xcframework engine-cache/MaktabahZayitSearch.xcframework > corpus.env

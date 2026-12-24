@@ -66,7 +66,7 @@ tests-macos|tests-ios)
   # On the Mac only: some of this package's tests import AppKit.
   if [ $1 = tests-macos ]; then
     xcb kit Packages/NotebookKit test -scheme NotebookKit-Package -destination "$destination" -derivedDataPath "$dd/kit" \
-      -only-testing:NotebookKitTests/NoteAddressTests -only-testing:NotebookKitTests/WorkspaceAddressTests -only-testing:NotebookKitTests/NotebookPageTextTests -only-testing:NotebookKitTests/NotebookDatesTests ${signing[@]+"${signing[@]}"}
+      -only-testing:NotebookKitTests/NoteAddressTests -only-testing:NotebookKitTests/WorkspaceAddressTests -only-testing:NotebookKitTests/NotebookPageTextTests -only-testing:NotebookKitTests/NotebookDatesTests -only-testing:NotebookKitTests/NotebookNamesTests ${signing[@]+"${signing[@]}"}
   fi
   xcb hanlin Packages/NotebookHanlinIntegration test -scheme NotebookHanlinIntegration -destination "$destination" -derivedDataPath "$dd/hanlin" ${signing[@]+"${signing[@]}"}
   ;;
