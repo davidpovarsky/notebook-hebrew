@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-torah-inspector
+  group: ci-torah-inspector-${{ github.sha }}
   cancel-in-progress: true
 
 env:
@@ -66,7 +66,9 @@ jobs:
           key: packages-${{ matrix.job }}-${{ hashFiles('Tools/Hanlin/HanlinSDK.lock.json', 'Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
       - name: Prepare the dependencies
         run: |
-          python3 Tools/Hanlin/prepare-app.py
+          # Its whole history is 800 MB, which prepare-app.py would fetch.
+          time git submodule update --init --depth 1 -- Vendor/UnifiedDocuments
+          time python3 -u Tools/Hanlin/prepare-app.py
           python3 Tools/Torah/prepare-corpus.py --xcframework engine-cache/MaktabahZayitSearch.xcframework > corpus.env
           cat corpus.env
           mkdir -p out
