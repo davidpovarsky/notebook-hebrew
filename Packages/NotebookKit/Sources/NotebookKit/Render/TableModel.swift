@@ -967,8 +967,23 @@ private enum CellSelection {
 
 extension NSLayoutManager {
     /// Where the caret can go on the line fragment with this character, as TextKit places it: in the order of the
-    /// text, each with its distance from the fragment's left edge, between whole characters only.
-    func insertionPoints(forCharacterAt index: Int, alternate: Bool = false) -> [(index: Int, x: CGFloat)] {
+    /// text, each with its distance from the fragment's left edge, between whole characters only. Where Hebrew meets
+    /// English TextKit has two places for one caret; on the Mac this is the one at the letter that follows, or after
+    /// the last letter at the end of the text. iOS chooses in insertionPoint(forCharacterAt:at:in:).
+    func insertionPoints(forCharacterAt index: Int) -> [(index: Int, x: CGFloat)] {
+        let primary = linePoints(forCharacterAt: index, alternate: false)
+        #if os(macOS)
+        let alternate = Dictionary(linePoints(forCharacterAt: index, alternate: true).map { ($0.index, $0.x) }, uniquingKeysWith: { first, _ in first })
+        return primary.map { point in
+            guard let other = alternate[point.index], abs(other - point.x) > 0.5, let edge = letterEdge(at: point.index) else { return point }
+            return abs(other - edge) < abs(point.x - edge) ? (index: point.index, x: other) : point
+        }
+        #else
+        return primary
+        #endif
+    }
+
+    private func linePoints(forCharacterAt index: Int, alternate: Bool) -> [(index: Int, x: CGFloat)] {
         let count = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: alternate, inDisplayOrder: false, positions: nil, characterIndexes: nil)
         guard count > 0 else { return [] }
         var positions = [CGFloat](repeating: 0, count: count)
@@ -976,6 +991,23 @@ extension NSLayoutManager {
         _ = getLineFragmentInsertionPoints(forCharacterAt: index, alternatePositions: alternate, inDisplayOrder: false, positions: &positions, characterIndexes: &indexes)
         return zip(indexes, positions).map { (index: $0, x: $1) }
     }
+
+    #if os(macOS)
+    /// Where the letter at a place starts, by the direction it is written in, or where the last one ends for the
+    /// place after it: its distance from the line fragment's left edge.
+    private func letterEdge(at place: Int) -> CGFloat? {
+        let length = textStorage?.length ?? 0
+        guard length > 0, let container = textContainers.first else { return nil }
+        let glyph = glyphIndexForCharacter(at: min(place, length - 1))
+        guard glyph < numberOfGlyphs else { return nil }
+        var level: UInt8 = 0
+        getGlyphs(in: NSRange(location: glyph, length: 1), glyphs: nil, properties: nil, characterIndexes: nil, bidiLevels: &level)
+        let box = boundingRect(forGlyphRange: NSRange(location: glyph, length: 1), in: container)
+        let line = lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil)
+        let startsAtRight = level & 1 != 0
+        return (startsAtRight == (place < length) ? box.maxX : box.minX) - line.minX
+    }
+    #endif
 
     /// Choose TextKit's insertion point beside the actual glyph run. At a bidi
     /// boundary UIKit's primary point may follow the paragraph's other direction.
@@ -986,7 +1018,7 @@ extension NSLayoutManager {
         #if os(iOS)
         guard let primary, primary.index == place, let text = textStorage,
               character >= 0, character < text.length,
-              let alternate = insertionPoints(forCharacterAt: character, alternate: true)
+              let alternate = linePoints(forCharacterAt: character, alternate: true)
                 .first(where: { $0.index == place }),
               abs(alternate.x - primary.x) > 0.01 else { return primary }
         let composed = (text.string as NSString).rangeOfComposedCharacterSequence(at: character)
