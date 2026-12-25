@@ -8,7 +8,8 @@ and Otzaria. The package supplies `NotebookUnifiedEditorStorage`; it reuses
 ## Pinned original source
 
 The application defaults to its original `Vendor/UnifiedDocuments` Git submodule
-at `b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599`. Explicit verified
+at `01d017f4f27d1444b94668748ac264ab52953311`, which adds the shared board
+modules to the `b849ee4f42dac6a8c0ff6202f88f8ed46d8bb599` it had before. Explicit verified
 `NOTEBOOK_UNIFIED_DOCUMENTS_ROOT` checkouts continue to take precedence.
 The default does not activate shared writes or replace the original operation
 lifetime/enrollment contract. Native proof remains source-bound.

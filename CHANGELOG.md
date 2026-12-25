@@ -41,6 +41,10 @@ versions follow [semantic versioning](https://semver.org).
   source, which opens it again when it is in the library on the device, and the panel lists the notes about it and,
   under In Documents, every note that links to it or quotes it.
   Unlinking takes out the link and leaves the note and its words; ⌘Z puts it back.
+- Boards in notes: a page to draw, write and put shapes and pictures on freely. Board is in the Attach menu on iPhone and
+  iPad, in Format on the Mac and in ⌘K. It shows in the note as a picture, which other apps show too; tap it
+  (double-click it on the Mac) to go on working on it. Boards are kept next to the note and save by themselves. They
+  aren't shared with the other iTorah apps yet.
 
 ### Changed
 

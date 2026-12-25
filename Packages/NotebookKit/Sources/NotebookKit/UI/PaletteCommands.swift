@@ -76,6 +76,12 @@ extension Workspace {
                     toggleDrawing()
                 })
             }
+            if isLoaded, note != nil, editor.hasBoards {
+                list.append(PaletteCommand(id: "board", title: String(localized: "Insert Board", bundle: .module), symbol: "rectangle.on.rectangle.angled", section: section,
+                                           keywords: ["whiteboard", "canvas", "shapes", "sketch"]) { [self] in
+                    editor.insertBoard()
+                })
+            }
             list.append(PaletteCommand(id: "copy-file", title: String(localized: "Copy File", bundle: .module), symbol: "doc.on.doc", section: section, keys: ["⇧", "⌘", "C"],
                                        keywords: ["clipboard", "pasteboard"]) { [self] in
                 copyFile(url)

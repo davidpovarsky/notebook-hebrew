@@ -13,6 +13,10 @@ final class EditorHarness: NSObject, EditorControllerDelegate {
     /// The lines of the to-dos whose Remind Me was asked for.
     var todoReminders: [Int] = []
     var notes: [String: URL] = [:]
+    /// Whether boards open from the note, as in the main window.
+    var showsBoards = false
+    /// The pictures opened in Quick Look.
+    var quickLooked: [URL] = []
     /// The names the title gave the note, as it was left or set.
     var committedTitles: [String] = []
 
@@ -173,7 +177,8 @@ final class EditorHarness: NSObject, EditorControllerDelegate {
 
     func editorTextDidChange(_ editor: EditorController) { onTextChange?(editor) }
     func editor(_ editor: EditorController, open target: LinkTarget.Kind) { opened.append(target) }
-    func editor(_ editor: EditorController, quickLook url: URL) {}
+    func editor(_ editor: EditorController, quickLook url: URL) { quickLooked.append(url) }
+    func editorShowsBoards(_ editor: EditorController) -> Bool { showsBoards }
     func editor(_ editor: EditorController, commitTitle title: String) { committedTitles.append(title) }
     func editor(_ editor: EditorController, suggestionsFor query: String) -> [LinkSuggestion] {
         let names = ["Budget", "Kyoto trip", "Recipes"]
