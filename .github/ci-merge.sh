@@ -18,6 +18,7 @@ app-ios) python3 .github/ci-merge-public.py &&
   xcb app-ios . build-for-testing -project Notebook.xcodeproj -scheme NotebookUITests -configuration Debug -destination "generic/platform=iOS Simulator" -derivedDataPath "$dd" ARCHS=arm64 CODE_SIGN_IDENTITY=- || exit 1
   app=$(ls -d "$dd"/Build/Products/Debug-iphonesimulator/Notebook*.app | grep -v Runner | head -1)
   xcrun assetutil --info "$app/Assets.car" > "$out/assets.json"; cp "$app"/AppIcon*.png "$out"/ ; ls "$app" | head -60 ;;
+kit-ios) xcb kit-ios Packages/NotebookKit build -scheme NotebookKit -destination "generic/platform=iOS Simulator" -derivedDataPath "$dd-ios" ARCHS=arm64 CODE_SIGNING_ALLOWED=NO ;;
 app-macos) python3 .github/ci-merge-public.py &&
   xcb app-macos . build -project Notebook.xcodeproj -scheme Notebook -configuration Debug -destination "platform=macOS,arch=arm64" -derivedDataPath "$dd" ARCHS=arm64 CODE_SIGNING_ALLOWED=NO ;;
 tests-kit) xcb kit Packages/NotebookKit test -scheme NotebookKit-Package -destination "platform=macOS,arch=arm64" -derivedDataPath "$dd" -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -maximum-test-execution-time-allowance 300 CODE_SIGN_IDENTITY=- ;;

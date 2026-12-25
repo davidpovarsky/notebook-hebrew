@@ -33,10 +33,10 @@ jobs:
           cat corpus.env
       - name: tests-kit
         run: bash .github/ci-merge.sh tests-kit
-      - name: app-ios
+      - name: kit-ios
         if: ${{ !cancelled() }}
         env: {DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer}
-        run: bash .github/ci-merge.sh app-ios
+        run: bash .github/ci-merge.sh kit-ios
       - uses: actions/upload-artifact@v7.0.2
         if: ${{ !cancelled() }}
         with: {name: boards, path: out, retention-days: 3}
