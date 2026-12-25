@@ -4,6 +4,9 @@ import NotebookKit
 import NotebookMiniAppsHost
 import NotebookTorahIntegration
 import SwiftUI
+#if os(iOS) && !targetEnvironment(macCatalyst)
+import iTorahWindowActions
+#endif
 
 @main
 struct NotebookApp: App {
@@ -53,9 +56,15 @@ struct NotebookApp: App {
         _torah = State(initialValue: torah)
         _torahSources = State(initialValue: torahSources)
         NotebookSettings.importFolioSettings()
+        #if os(iOS)
+        NotebookSupport.shared.install()
+        #endif
         QuickCapture.start()
         #if os(iOS)
         NotesSyncHostIntegration.install()
+        #endif
+        #if os(iOS) && !targetEnvironment(macCatalyst)
+        AppWindowMonitor.shared.start()
         #endif
         NotebookShortcuts.updateAppShortcutParameters()
     }
@@ -72,7 +81,15 @@ struct NotebookApp: App {
 
     var body: some Scene {
         NotebookScene(workspaceExtensions: editorExtensions,
-                      settingsContributions: hanlin.settingsContributions
-                          + (torahSources.map { [$0.settingsContribution] } ?? []))
+                      settingsContributions: settingsContributions)
+    }
+
+    private var settingsContributions: [NotebookSettingsContribution] {
+        var result = hanlin.settingsContributions
+        if let torahSources { result.append(torahSources.settingsContribution) }
+        #if os(iOS)
+        result.append(NotebookSupport.shared.settings)
+        #endif
+        return result
     }
 }

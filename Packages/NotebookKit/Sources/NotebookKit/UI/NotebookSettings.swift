@@ -45,7 +45,14 @@ public struct Typography: Hashable, Codable {
     public enum Spacing: String, CaseIterable, Codable, Identifiable {
         case compact, normal, relaxed
         public var id: String { rawValue }
-        public var name: String { rawValue.capitalized }
+        public var name: String {
+            switch self {
+            case .compact: String(localized: "Compact", table: "NotebookUI", bundle: .module)
+            case .normal: String(localized: "Normal", table: "NotebookUI", bundle: .module)
+            case .relaxed: String(localized: "Relaxed", table: "NotebookUI", bundle: .module)
+            }
+        }
+
         /// Line height as a multiple of the font size.
         var factor: CGFloat {
             switch self {
@@ -59,7 +66,14 @@ public struct Typography: Hashable, Codable {
     public enum Width: String, CaseIterable, Codable, Identifiable {
         case narrow, medium, wide
         public var id: String { rawValue }
-        public var name: String { rawValue.capitalized }
+        public var name: String {
+            switch self {
+            case .narrow: String(localized: "Narrow", table: "NotebookUI", bundle: .module)
+            case .medium: String(localized: "Medium", bundle: .module)
+            case .wide: String(localized: "Wide", table: "NotebookUI", bundle: .module)
+            }
+        }
+
         var points: CGFloat {
             switch self {
             case .narrow: 580

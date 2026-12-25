@@ -1,4 +1,7 @@
 import XCTest
+#if canImport(AppIntentsTesting) && targetEnvironment(simulator)
+import AppIntentsTesting
+#endif
 
 /// Native settings coverage on isolated synthetic folders. Core durability tests own the engine matrix.
 final class NotesSyncWave3UITests: XCTestCase {
@@ -18,6 +21,37 @@ final class NotesSyncWave3UITests: XCTestCase {
         try? FileManager.default.removeItem(at: commands.appendingPathExtension("log"))
         super.tearDown()
     }
+
+    #if canImport(AppIntentsTesting) && targetEnvironment(simulator)
+    /// Match the installed app's system intent to the real, isolated ledger.
+    @available(iOS 27.0, *)
+    @MainActor
+    func testSystemSyncIntentReadsCommittedSession() async throws {
+        struct ProgressReceipt: Decodable, Equatable {
+            let sessionID: String
+            let leaseEpoch: Int
+            let committedCount: Int
+            let status: String
+        }
+        try launch(language: "en", locale: "en_US")
+        try fixture("completed")
+        let log = try String(contentsOf: commands.appendingPathExtension("log"), encoding: .utf8)
+        let marker = "notessyncfixture "
+        let entry = try XCTUnwrap(log.split(separator: "\n").first { $0.hasPrefix(marker + "{") })
+        let expected = try JSONDecoder().decode(ProgressReceipt.self, from: Data(entry.dropFirst(marker.count).utf8))
+        XCTAssertEqual(expected.committedCount, 1)
+        XCTAssertEqual(expected.status, "completed")
+        XCTAssertFalse(expected.sessionID.isEmpty)
+
+        let definitions = IntentDefinitions(bundleIdentifier: "com.davidpovarsky.NotebookHebrew")
+        let status = definitions.enums["AppleNotesSyncAction"].makeCase("syncStatus")
+        let intent = definitions.intents["AppleNotesSyncIntent"].makeIntent(action: status)
+        let response = try await intent.run()
+        let value: String = try response.value
+        let observed = try JSONDecoder().decode(ProgressReceipt.self, from: Data(value.utf8))
+        XCTAssertEqual(observed, expected)
+    }
+    #endif
 
     func testEnglishSettingsAndCommittedProgress() throws {
         try launch(language: "en", locale: "en_US")
@@ -219,5 +253,48 @@ final class NotesSyncWave3UITests: XCTestCase {
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
+    }
+}
+
+extension NotesSyncWave3UITests {
+    func testHebrewNotebookSupportAndActionsOptIn() throws {
+        try launch(language: "he", locale: "he_IL")
+        try append("settings")
+        XCTAssertTrue(app.navigationBars["הגדרות"].waitForExistence(timeout: 15))
+        let support = app.buttons["notebook-settings-contribution-support"]
+        XCTAssertTrue(reveal(support))
+        support.tap()
+        let captureToggle = app.switches["notebook.actions.capture"].firstMatch
+        XCTAssertTrue(captureToggle.waitForExistence(timeout: 10))
+        XCTAssertEqual(captureToggle.value as? String, "0")
+        flip(captureToggle)
+        XCTAssertEqual(captureToggle.value as? String, "1")
+        flip(captureToggle)
+        XCTAssertEqual(captureToggle.value as? String, "0")
+        let diagnostics = app.switches["אבחון אוטומטי"].firstMatch
+        XCTAssertEqual(diagnostics.value as? String, "0")
+        flip(diagnostics)
+        let allow = app.alerts.buttons["אישור"].firstMatch
+        XCTAssertTrue(allow.waitForExistence(timeout: 5))
+        allow.tap()
+        XCTAssertTrue(app.alerts.firstMatch.waitForNonExistence(timeout: 5))
+        XCTAssertEqual(diagnostics.value as? String, "1")
+        flip(diagnostics)
+        XCTAssertEqual(diagnostics.value as? String, "0")
+        app.buttons["notebook.support.report"].tap()
+        let report = app.staticTexts["host_diagnostics_json"]
+        XCTAssertTrue(report.waitForExistence(timeout: 5))
+        XCTAssertFalse(report.label.contains("Sync QA"))
+        XCTAssertFalse(report.label.contains("Documents/"))
+        XCTAssertTrue(app.buttons["host_diagnostics_share"].isEnabled)
+        capture("notebook-support-he")
+        app.buttons["host_diagnostics_cancel"].tap()
+        XCTAssertTrue(report.waitForNonExistence(timeout: 5))
+    }
+
+    /// A row's switch is at its end, the left in Hebrew, and a tap in the middle of the row does nothing.
+    private func flip(_ row: XCUIElement) {
+        let control = row.switches.firstMatch
+        (control.exists ? control : row).tap()
     }
 }

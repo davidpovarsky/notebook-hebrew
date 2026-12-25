@@ -47,6 +47,8 @@ public protocol EditorControllerDelegate: AnyObject {
     func editorEditingDidChange(_ editor: EditorController)
     /// Drawing mode started or ended, or Undo and Redo in it have something else to do.
     func editorDrawingDidChange(_ editor: EditorController)
+    /// Whether boards can be opened from this editor: where the window shows them (`NotebookBoards`).
+    func editorShowsBoards(_ editor: EditorController) -> Bool
     /// The reminder under the title, or the writing bar's bell, was tapped: to set, change or remove the note's reminder.
     func editorShowReminder(_ editor: EditorController)
     /// A to-do's pill or bell was clicked: to set, change or remove its date or place, or with `.reminder` both.
@@ -77,6 +79,7 @@ public extension EditorControllerDelegate {
     func editorPositionDidChange(_ editor: EditorController) {}
     func editorEditingDidChange(_ editor: EditorController) {}
     func editorDrawingDidChange(_ editor: EditorController) {}
+    func editorShowsBoards(_ editor: EditorController) -> Bool { false }
     func editorShowReminder(_ editor: EditorController) {}
     func editor(_ editor: EditorController, showTodoReminderOnLine line: Int, part: TodoPart) {}
     func editor(_ editor: EditorController, tickedRepeatingTodo source: String, line: Int, next: String) {}
@@ -178,6 +181,8 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// Host capabilities for the embedded editor. Defaults preserve the full Notebook app.
     public var allowsTitleEditing = true { didSet { updateEditability() } }
     public var supportedCommands = Set(FormatCommand.allCases)
+    /// Set by an embedding session (`NotebookEditorConfiguration.limitsWritingBarToEditing`).
+    var limitsWritingBarToEditing = false
     private var isApplyingStyle = false
     /// True while the editor changes the text itself, so its own changes aren't taken for typing.
     var isPerformingEdit = false

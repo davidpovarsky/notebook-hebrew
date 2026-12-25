@@ -37,13 +37,26 @@ versions follow [semantic versioning](https://semver.org).
   installed; on the Mac you choose the library's folder there. Sefaria stays a source of its own, online, and Notebook
   never turns to it by itself when the library can't be read.
 
+- On iPad, two actions in Shortcuts, Get App Window Location and Get App Window Details, tell where Notebook's window is
+  on the screen and how large it is, and which side is free for another app.
+- On iPhone and iPad, Settings › Shortcuts and Diagnostics. You can prepare a support report, read it and then share it,
+  and allow automatic diagnostics, which are off until you do and never hold the text, name or place of a note. With
+  Create Notes from Menu Items on, an action in Shortcuts, Create Note from Menu Item, makes a note of an item in a menu
+  once you confirm it.
 - Notes about a Torah source, in the source's panel: Add Note makes an ordinary note that starts with a link to the
   source, which opens it again when it is in the library on the device, and the panel lists the notes about it and,
   under In Documents, every note that links to it or quotes it.
   Unlinking takes out the link and leaves the note and its words; ⌘Z puts it back.
+- Boards in notes: a page to draw, write and put shapes and pictures on freely. Board is in the Attach menu on iPhone and
+  iPad, in Format on the Mac and in ⌘K. It shows in the note as a picture, which other apps show too; tap it
+  (double-click it on the Mac) to go on working on it. Boards are kept next to the note and save by themselves. They
+  aren't shared with the other iTorah apps yet.
 
 ### Changed
 
+- Notebook Hebrew has an icon of its own: a spiral notebook and a pencil on orange.
+- The settings for Apple Notes sync and Nextcloud say less and are in Hebrew throughout, as are the choices of line
+  spacing and text width.
 - The panel with Torah sources, and the sheet that asks which source to open, look like the rest of Notebook: its
   colours, cards, buttons and search field. Sources are set as your notes are, in the typeface, size and line spacing
   you chose in Settings › Text.
@@ -53,10 +66,22 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- A to-do ticked in a widget is only shown as done once that is saved. If it can't be, the widget says so, and to-dos
+  ticked before are kept.
+- On the Mac, in a table cell that mixes Hebrew and English, the caret before an English word is at its start rather
+  than at its far end, and the arrow keys and clicks go to the same place.
+- In Hebrew, the welcome screen reads in the right order where English words come in.
+- A PDF export you cancel on iPhone or iPad leaves nothing behind, and the next one starts afresh.
+- On iPhone and iPad, a save asked for while another one was failing is tried again instead of being dropped.
+- Widgets no longer offer notes that are gone, and choosing a note for one searches all of your notes.
+- On iPad and iPhone, Notebook should no longer quit by itself seconds after it opens: the engine that runs mini apps
+  now has the address space it needs to start.
 - The screens this version adds, such as Apple Notes sync, Nextcloud and mini apps in a note, look and behave like the
   rest of Notebook: the same rows, cards, alerts and messages.
 - Paste puts in text without the fonts and colours of the page it was copied from. To keep them, choose Paste with
   Formatting, in the Edit menu, or on iPhone and iPad in the menu over the text.
+- In Hebrew, the bar above the keyboard stays on the page of tools you were on when a list or a table changes its
+  buttons, rather than jumping to its last page.
 - Notes are saved at once as you leave the app, and quitting on the Mac is immediate, when no mini app is open.
 - Sidebar sections you closed stay closed when the app's language changes. Times follow your 24-hour setting.
 - On iPad and iPhone, moving the editor to another window preserves focus in the title or text, while a later note load or explicit focus request still takes precedence.

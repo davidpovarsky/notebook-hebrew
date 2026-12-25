@@ -57,7 +57,8 @@ final class HebrewLocalizationUITests: XCTestCase {
         XCTAssertEqual(close.label, "Close")
         XCTAssertTrue(close.isHittable)
         XCTAssertGreaterThanOrEqual(grid.frame.width, app.frame.width - 48)
-        XCTAssertTrue(tools["hanlin-package-card-Swift Parity"].firstMatch.waitForExistence(timeout: 15))
+        let parity = revealMiniAppCard(named: "Swift Parity", in: grid)
+        XCTAssertTrue(parity.exists && parity.isHittable)
         screenshot("original-catalog-en-portrait")
         close.tap()
         XCTAssertTrue(grid.waitForNonExistence(timeout: 10))
@@ -102,20 +103,22 @@ final class HebrewLocalizationUITests: XCTestCase {
         XCTAssertEqual(remote("text"), before)
     }
 
-    private func tryOpenMiniApp(named name: String, catalog: XCUIElement) {
+    private func revealMiniAppCard(named name: String, in catalog: XCUIElement) -> XCUIElement {
         let card = app.descendants(matching: .any)["hanlin-package-card-" + name].firstMatch
-        func visible() -> Bool { card.exists && card.isHittable }
-        // LazyVGrid can unmount offscreen cards. Search both directions
-        // because closing an app restores the previous scroll position.
-        for _ in 0..<6 {
-            if visible() { break }
+        // LazyVGrid mounts cards as they approach the viewport. The catalog
+        // restores its scroll position after closing a Mini App.
+        for _ in 0..<6 where !card.exists || !card.isHittable {
             catalog.swipeDown()
         }
-        for _ in 0..<8 {
-            if visible() { break }
+        for _ in 0..<8 where !card.exists || !card.isHittable {
             catalog.swipeUp()
         }
-        guard visible() else {
+        return card
+    }
+
+    private func tryOpenMiniApp(named name: String, catalog: XCUIElement) {
+        let card = revealMiniAppCard(named: name, in: catalog)
+        guard card.exists && card.isHittable else {
             screenshot("missing-" + name)
             XCTFail("Missing original card: " + name)
             return
@@ -141,7 +144,17 @@ final class HebrewLocalizationUITests: XCTestCase {
         }
         if name == "מקבילת Swift" {
             XCTAssertTrue(app.steppers.firstMatch.waitForExistence(timeout: 10))
-            exerciseLocalInput(app.textFields.firstMatch, name: name)
+            // The fresh parity fixture starts with a populated Name field.
+            // Bind the visible field by index so its query still resolves after typing.
+            let nameFields = app.textFields.allElementsBoundByIndex.filter { field in
+                field.value as? String == "Hanlin" && field.isHittable
+            }
+            guard nameFields.count == 1, let field = nameFields.first else {
+                screenshot("swift-parity-name-field")
+                XCTFail("Expected one editable Swift Parity name field, found \(nameFields.count).")
+                return
+            }
+            exerciseLocalInput(field, name: name)
         }
         screenshot("inside-" + name)
         done.tap()
@@ -232,6 +245,64 @@ final class HebrewLocalizationUITests: XCTestCase {
         remote("wait 1")
         XCTAssertTrue(remote("text").contains("שורת בדיקה Hebrew 123"), "The mixed-language edit must be saved to the file.")
     }
+
+    /// The bar above the keyboard opens on its first page, the leading tool on the right, and is still there when a
+    /// list's buttons take room and its pages change. Pages mirrored a second time left it on the last one, only Edit.
+    func testHebrewWritingBarKeepsItsFirstPageInAList() {
+        launch(language: "he", locale: "he_IL")
+        XCTAssertTrue(element(beginning: "משימות").waitForExistence(timeout: 45))
+        remote("newnote")
+        remote("wait 1")
+        remote("focus")
+        let hide = app.buttons["הסתרת המקלדת"].firstMatch
+        XCTAssertTrue(hide.waitForExistence(timeout: 20), app.debugDescription)
+        checkFirstPage(beside: hide)
+        remote("type - פריט אחד\\nפריט שני")
+        XCTAssertTrue(app.buttons["הגדלת הזחה"].firstMatch.waitForExistence(timeout: 10), app.debugDescription)
+        remote("wait 1")
+        checkFirstPage(beside: hide)
+        screenshot("hebrew-writing-bar-list")
+    }
+
+    /// The bar's own Format, as an iPad's toolbar has one too: in the bar's line, and there to tap.
+    private func checkFirstPage(beside hide: XCUIElement, line: UInt = #line) {
+        let format = app.buttons.matching(NSPredicate(format: "label == %@", "עיצוב")).allElementsBoundByIndex
+            .first { abs($0.frame.midY - hide.frame.midY) < 10 }
+        XCTAssertEqual(format?.isHittable, true, app.debugDescription, line: line)
+        XCTAssertGreaterThan(format?.frame.midX ?? 0, hide.frame.midX, "The first tool leads, on the right.", line: line)
+        XCTAssertFalse(app.buttons["עריכת סרגל הכתיבה"].firstMatch.isHittable, "Edit waits on the last page.", line: line)
+    }
+
+    #if targetEnvironment(simulator)
+    /// Run on a portrait iPhone and a landscape iPad with the software keyboard.
+    func testEditorShareRemainsSeparateFromBridgeWhileTyping() {
+        launch(language: "en", locale: "en_US")
+        XCTAssertTrue(element(beginning: "To-dos").waitForExistence(timeout: 45), app.debugDescription)
+        remote("open Travel/Kyoto trip.md")
+        remote("wait 1")
+        XCTAssertTrue(remote("text").contains("Five days in October."))
+        remote("focus end")
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 15), app.debugDescription)
+
+        let bridge = app.buttons["hanlin.bridge.settings"].firstMatch
+        let share = app.buttons["Share"].firstMatch
+        XCTAssertTrue(bridge.waitForExistence(timeout: 10) && bridge.isHittable, app.debugDescription)
+        XCTAssertTrue(share.waitForExistence(timeout: 10) && share.isHittable, app.debugDescription)
+        screenshot("editor-keyboard-share-geometry")
+        XCTAssertLessThanOrEqual(bridge.frame.maxY, share.frame.minY,
+                                 "Bridge settings \(bridge.frame) cover the editor bar \(share.frame)")
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            let outline = app.buttons.matching(NSPredicate(format: "label IN %@", ["Show Outline", "Hide Outline"])).firstMatch
+            XCTAssertTrue(outline.waitForExistence(timeout: 5), "Expected the split-view editor")
+            XCTAssertFalse(bridge.frame.intersects(outline.frame))
+        }
+
+        share.tap()
+        let copy = app.buttons.matching(NSPredicate(format: "identifier == 'com.apple.UIKit.activity.CopyToPasteboard' OR label == 'Copy'")).firstMatch
+        XCTAssertTrue(copy.waitForExistence(timeout: 15) && copy.isHittable, app.debugDescription)
+        screenshot("editor-keyboard-original-share-sheet")
+    }
+    #endif
 
     func testEnglishRemainsAvailable() {
         launch(language: "en", locale: "en_US")

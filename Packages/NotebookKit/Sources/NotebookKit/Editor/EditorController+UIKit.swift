@@ -534,11 +534,11 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
             closeSuggestions()
             follow(kind)
         case .picture(let range, let url):
-            // A tap opens a drawing for drawing, as in Notes, and any other picture in Quick Look.
+            // A tap opens a drawing for drawing, as in Notes, a board to work on, and any other picture in Quick Look.
             if let drawing = drawing(at: range) {
                 beginDrawing(in: drawing)
             } else if let url {
-                delegate?.editor(self, quickLook: url)
+                openPicture(url)
             } else {
                 makeTextFirstResponder()
                 setSelection(range)

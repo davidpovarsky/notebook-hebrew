@@ -15,12 +15,12 @@ struct NextcloudSettingsView: View {
     var body: some View {
         Form {
             Section {
-                TextField(String(localized: "Server address", bundle: .module), text: $server, prompt: Text("https://cloud.example.com"))
+                TextField(String(localized: "Server address", bundle: .module), text: $server, prompt: Text(verbatim: "https://cloud.example.com"))
                     .autocorrectionDisabled()
                 TextField(String(localized: "Account ID", bundle: .module), text: $account)
                     .autocorrectionDisabled()
                 SecureField(String(localized: "App password", bundle: .module), text: $password)
-                TextField(String(localized: "Remote folder", bundle: .module), text: $folder, prompt: Text("Notes"))
+                TextField(String(localized: "Remote folder", bundle: .module), text: $folder)
                     .autocorrectionDisabled()
                 Button(String(localized: "Choose server folder", bundle: .module)) {
                     do {
@@ -47,10 +47,6 @@ struct NextcloudSettingsView: View {
                         if isConnecting { Spacer(); ProgressView() }
                     }
                 }
-            } header: {
-                Text("Nextcloud")
-            } footer: {
-                Text(String(localized: "Use your Nextcloud account ID and an app password from Settings → Security. The password is stored securely on this device. Choose an existing folder dedicated to your notes.", bundle: .module))
             }
             .disabled(isConnecting || manager.isRunning)
             if let message = formError ?? manager.error {
@@ -79,8 +75,6 @@ struct NextcloudSettingsView: View {
                     }
                     if let date = manager.lastSync { LabeledContent(String(localized: "Last synchronization", bundle: .module)) { Text(date, style: .relative) } }
                     if !manager.summary.isEmpty { Text(manager.summary).font(.footnote).foregroundStyle(.secondary) }
-                } footer: {
-                    Text(String(localized: "Synchronizes this folder and its attachments while Notebook is open. Changes on both sides are kept as conflicts for review. Deletions are never propagated. Keep using the local folder when offline.", bundle: .module))
                 }
                 if !manager.conflicts.isEmpty {
                     Section {
@@ -100,10 +94,10 @@ struct NextcloudSettingsView: View {
                 Section {
                     Button(String(localized: "Disconnect Nextcloud", bundle: .module), role: .destructive) { manager.disconnect() }
                         .disabled(manager.isRunning || isConnecting)
-                } footer: { Text(String(localized: "Disconnecting keeps all downloaded notes and attachments.", bundle: .module)) }
+                }
             }
         }
-        .navigationTitle("Nextcloud")
+        .navigationTitle(Text(verbatim: "Nextcloud"))
         .task {
             if let connection = manager.connection { server = connection.server; account = connection.account; folder = connection.folder }
         }
@@ -174,7 +168,7 @@ private struct NextcloudFolderBrowser: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(String(localized: "Cancel", bundle: .module)) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(String(localized: "Choose", bundle: .module)) { select(path) }.disabled(loading || error != nil)
+                    Button(String(localized: "Choose", table: "NotebookUI", bundle: .module)) { select(path) }.disabled(loading || error != nil)
                 }
             }
             .task(id: path) {

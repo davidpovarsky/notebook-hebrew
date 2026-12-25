@@ -464,7 +464,7 @@ public final class NotebookAppDelegate: NSObject, NSApplicationDelegate {
             if workspace.savesWithoutEmbeddedContent {
                 workspace.saveAll(quitting: true)
                 PDFDrawingSession.saveAll()
-                guard NoteDocument.isWriting || workspace.isWritingTodos || PDFInk.isWriting else { return .terminateNow }
+                guard NoteDocument.isWriting || workspace.isWritingTodos || PDFInk.isWriting || NotebookBoards.shared.needsSaving else { return .terminateNow }
                 replyOnceWritten(workspace)
                 return .terminateLater
             }
@@ -486,12 +486,13 @@ public final class NotebookAppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    /// The to-dos and PDFs are waited for ten seconds at most: quitting never gets stuck.
+    /// The to-dos, PDFs and the open board are waited for ten seconds at most: quitting never gets stuck.
     @MainActor private func replyOnceWritten(_ workspace: Workspace) {
         let reply = QuitReply()
         Task { @MainActor in
             await workspace.todosWritten()
             await PDFInk.written()
+            await NotebookBoards.shared.saved()
             reply.send()
         }
         Task { @MainActor in

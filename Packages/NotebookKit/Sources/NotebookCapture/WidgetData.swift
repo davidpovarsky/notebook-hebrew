@@ -115,8 +115,13 @@ public enum WidgetData {
     /// in one coordinated go, as the app takes ticks away in the same way.
     @discardableResult
     public static func toggleTick(_ row: TodoRow) -> (ticked: Bool, withdrawn: Data?) {
+        commitToggle(row) ?? (false, nil)
+    }
+
+    /// Only notify the app after the coordinated write has succeeded.
+    static func commitToggle(_ row: TodoRow) -> (ticked: Bool, withdrawn: Data?)? {
         var result: (ticked: Bool, withdrawn: Data?) = (false, nil)
-        changeTicks { ticks in
+        let committed = changeTicks { ticks in
             if let index = ticks.firstIndex(where: { $0.row.id == row.id }) {
                 result = (false, ticks.remove(at: index).withdrawn)
             } else {
@@ -124,6 +129,7 @@ public enum WidgetData {
                 result = (true, nil)
             }
         }
+        guard committed else { return nil }
         CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(), CFNotificationName(notification), nil, nil, true)
         return result
     }
@@ -147,16 +153,31 @@ public enum WidgetData {
 
     private static let ticksName = "ticked.json"
 
-    private static func changeTicks(_ change: (inout [Tick]) -> Void) {
-        guard let folder else { return }
-        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    @discardableResult
+    private static func changeTicks(_ change: (inout [Tick]) -> Void) -> Bool {
+        guard let folder else { return false }
+        do {
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        } catch {
+            return false
+        }
+        var committed = false
         NSFileCoordinator().coordinate(writingItemAt: folder.appendingPathComponent(ticksName), options: .forMerging, error: nil) { url in
-            var ticks = decoded([Tick].self, from: url) ?? []
+            var ticks: [Tick]
+            do {
+                ticks = try decode([Tick].self, from: url)
+            } catch CocoaError.fileReadNoSuchFile {
+                ticks = []
+            } catch {
+                // Never replace a pending queue that could not be read or decoded.
+                return
+            }
             let before = ticks
             change(&ticks)
             guard ticks != before else { return }
-            encoded(ticks, to: url)
+            committed = encoded(ticks, to: url)
         }
+        return committed
     }
 
     /// Posted when a to-do was ticked in a widget.
@@ -324,15 +345,20 @@ public enum WidgetData {
     }
 
     private static func decoded<T: Decodable>(_ type: T.Type, from url: URL) -> T? {
-        guard let data = try? Data(contentsOf: url) else { return nil }
-        let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
-        return try? decoder.decode(type, from: data)
+        try? decode(type, from: url)
     }
 
-    private static func encoded<T: Encodable>(_ value: T, to url: URL) {
+    private static func decode<T: Decodable>(_ type: T.Type, from url: URL) throws -> T {
+        let data = try Data(contentsOf: url)
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        return try decoder.decode(type, from: data)
+    }
+
+    @discardableResult
+    private static func encoded<T: Encodable>(_ value: T, to url: URL) -> Bool {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
-        try? encoder.encode(value).write(to: url, options: .atomic)
+        return (try? encoder.encode(value).write(to: url, options: .atomic)) != nil
     }
 }

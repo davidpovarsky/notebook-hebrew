@@ -130,6 +130,9 @@ func beep() {
 /// Opens a web address or another app's link in the app the system has for it.
 @MainActor
 func openExternally(_ url: URL) {
+    #if ITORAH_BOARD
+    if NotebookBoardLinks.route(url) { return }
+    #endif
     #if os(macOS)
     NSWorkspace.shared.open(url)
     #else

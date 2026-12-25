@@ -16,6 +16,7 @@ extension Workspace {
         let change = keepForUndo(FileChange(.make, String(localized: "Import", bundle: .module)))
         changeFiles { [self] follow in
             let folder = follow(folder)
+            let finishImport = NotebookOperation.begin?(.appleImport)
             let imported = await Task.detached(priority: .userInitiated) { () -> (result: AppleNotesImport.Result, listings: [FileNode.Listing], madeFolder: Bool, snapshots: [FileSnapshot?]) in
                 let accessing = sources.map { $0.startAccessingSecurityScopedResource() }
                 defer { for (source, did) in zip(sources, accessing) where did { source.stopAccessingSecurityScopedResource() } }
@@ -27,6 +28,7 @@ extension Workspace {
                 // As each is now, for Undo to tell whether you have changed it since.
                 return (result, shown.compactMap { FileNode.listing(of: $0) }, madeFolder, result.added.map { FileSnapshot(of: $0) })
             }.value
+            finishImport?(imported.result.problems.isEmpty ? .success : .failure)
             let added = imported.result.added
             change.parts = zip(added, imported.snapshots).dropFirst().map { url, snapshot in
                 let part = FileChange(.make, String(localized: "Import", bundle: .module))
@@ -61,7 +63,7 @@ extension Workspace {
         panel.allowedContentTypes = [.folder, UTType(filenameExtension: "webarchive") ?? .data]
         panel.allowsMultipleSelection = true
         panel.prompt = String(localized: "Import", bundle: .module)
-        panel.message = String(localized: "Choose the folder Notes made with File › Export as › Markdown. Its notes go into “\(place(of: folder))”, with their pictures and files.", bundle: .module)
+        panel.message = String(localized: "Import to “\(place(of: folder))”", table: "NotebookUI", bundle: .module)
         let done = { [self] (response: NSApplication.ModalResponse) in
             if response == .OK { importFromAppleNotes(panel.urls, into: folder) }
         }

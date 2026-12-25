@@ -127,6 +127,14 @@ enum WritingTool: String, CaseIterable, Identifiable {
 
     /// The camera and the scanner only where there is a camera.
     var isAvailable: Bool { source?.isAvailable ?? true }
+
+    /// The tools of a bar limited to editing, in the standard order: a host app has no Settings › Writing Bar.
+    static func editing(_ commands: Set<FormatCommand>) -> [WritingTool] {
+        standard.filter { tool in
+            if let command = tool.command { return commands.contains(command) }
+            return tool == .format || tool == .undo || tool == .redo
+        }
+    }
 }
 
 /// A button on the left of the bar for where the caret is: a style it is in (on, its glass tinted; a tap takes it
@@ -145,6 +153,20 @@ enum CaretTool: CaseIterable, Identifiable {
         case .highlight: .highlight
         case .code: .code
         default: nil
+        }
+    }
+
+    /// The command a host may leave out (`NotebookEditorConfiguration.supportedCommands`).
+    var command: FormatCommand? {
+        switch self {
+        case .bold: .bold
+        case .italic: .italic
+        case .strikethrough: .strikethrough
+        case .highlight: .highlight
+        case .code: .code
+        case .outdent: .outdent
+        case .indent: .indent
+        case .nextCell, .remind, .openLink: nil
         }
     }
 
@@ -184,16 +206,19 @@ enum CaretTool: CaseIterable, Identifiable {
     /// The buttons for a place in the text, in the order they stand in. When more would come, the link to open and the
     /// to-do's reminder go first, then the styles the caret is in, then moving the line in before moving it out.
     @MainActor
-    static func tools(for caret: CaretContext) -> [CaretTool] {
+    static func tools(for caret: CaretContext, editingOnly: Bool = false,
+                      commands: Set<FormatCommand> = Set(FormatCommand.allCases)) -> [CaretTool] {
         let context = caret.context
         var wanted: [CaretTool] = []
         // A touch keyboard has no Tab to go to the next cell of a table.
         if caret.isInTable { wanted.append(.nextCell) }
-        if caret.link != nil { wanted.append(.openLink) }
-        if context.isChecklist, NotebookSettings.shared.showsTodos { wanted.append(.remind) }
+        if caret.link != nil, !editingOnly { wanted.append(.openLink) }
+        if context.isChecklist, !editingOnly, NotebookSettings.shared.showsTodos { wanted.append(.remind) }
         wanted += allCases.filter { $0.style.map(context.styles.contains) ?? false }
         if context.canIndent { wanted.append(.indent) }
         if context.canOutdent { wanted.append(.outdent) }
+        // Before the limit, so a command the host left out does not take the place of one it has.
+        wanted.removeAll { $0.command.map { !commands.contains($0) } ?? false }
         let chosen = wanted.prefix(limit)
         return allCases.filter(chosen.contains)
     }
@@ -299,7 +324,9 @@ final class WritingBar: UIView {
 
 extension WritingBar: UIContextMenuInteractionDelegate {
     func contextMenuInteraction(_ interaction: UIContextMenuInteraction, configurationForMenuAtLocation location: CGPoint) -> UIContextMenuConfiguration? {
-        UIContextMenuConfiguration(actionProvider: { [weak self] _ in
+        // A limited bar's tools are the host's choice; there is nothing to edit.
+        guard editor?.limitsWritingBarToEditing != true else { return nil }
+        return UIContextMenuConfiguration(actionProvider: { [weak self] _ in
             UIMenu(children: [
                 UIAction(title: String(localized: "Edit Writing Bar…", bundle: .module), image: UIImage(systemName: "slider.horizontal.3")) { _ in self?.editor?.editWritingBar() },
             ])
@@ -341,15 +368,17 @@ final class WritingBarPresence {
 struct WritingBarView: View {
     let editor: EditorController
     let presence: WritingBarPresence
-    @Environment(\.layoutDirection) private var layoutDirection
     @State private var page = 0
-    @State private var position = ScrollPosition(edge: .leading)
+    @State private var position = ScrollPosition(x: 0)
 
     var body: some View {
         GeometryReader { proxy in
-            let wanted = CaretTool.tools(for: editor.caretContext)
+            let limited = editor.limitsWritingBarToEditing
+            let wanted = CaretTool.tools(for: editor.caretContext, editingOnly: limited, commands: editor.supportedCommands)
             // The tools, and Edit after the last of them.
-            let tools = NotebookSettings.shared.writingBarTools.filter(\.isAvailable).map(Optional.some) + [nil]
+            let tools: [WritingTool?] = limited
+                ? WritingTool.editing(editor.supportedCommands).map(Optional.some)
+                : NotebookSettings.shared.writingBarTools.filter(\.isAvailable).map(Optional.some) + [nil]
             let layout = WritingBarLayout(width: proxy.size.width, caretTools: wanted.count, tools: tools.count)
             let caretTools = Array(wanted.prefix(layout.caretCount))
             HStack(spacing: WritingBar.spacing) {
@@ -372,11 +401,11 @@ struct WritingBarView: View {
             .padding(.top, WritingBar.topGap)
             .animation(!presence.isSettled || UIAccessibility.isReduceMotionEnabled ? nil : .spring(duration: Theme.keyboardBarSpring.duration, bounce: Theme.keyboardBarSpring.bounce), value: caretTools)
             // Pages as wide as the capsule is now, and fewer when the buttons for the caret take room: stay on the one
-            // you were on.
+            // you were on. SwiftUI counts x from the leading edge in both directions: mirroring it for right to left, as
+            // was done here once, turned the pages over twice and left the bar on its last one.
             .onChange(of: layout) { _, layout in
                 page = layout.page(page)
-                let physicalPage = layoutDirection == .rightToLeft ? layout.pageCount - 1 - page : page
-                position.scrollTo(x: CGFloat(physicalPage) * layout.toolsWidth)
+                position.scrollTo(x: CGFloat(page) * layout.toolsWidth)
             }
         }
     }
@@ -400,8 +429,7 @@ struct WritingBarView: View {
         .scrollIndicators(.hidden)
         .scrollPosition($position)
         .onScrollGeometryChange(for: Int.self) { geometry in
-            let physicalPage = Int((geometry.contentOffset.x / max(1, geometry.containerSize.width)).rounded())
-            return layout.page(layoutDirection == .rightToLeft ? layout.pageCount - 1 - physicalPage : physicalPage)
+            Int((geometry.contentOffset.x / max(1, geometry.containerSize.width)).rounded())
         } action: { _, shown in
             page = shown
         }
@@ -421,7 +449,7 @@ struct WritingBarView: View {
         return Button { perform(tool) } label: {
             Image(systemName: tool == .remind && editor.caretContext.hasReminder ? "bell.fill" : tool.symbol)
                 .writingBarSymbol()
-                .foregroundStyle(isOn ? Color.white : Color.primary)
+                .foregroundStyle(isOn ? Color(Theme.onAccent) : Theme.barTools)
                 .frame(width: WritingBar.barHeight, height: WritingBar.barHeight)
                 .contentShape(.circle)
         }
@@ -448,7 +476,7 @@ struct WritingBarView: View {
         HStack(spacing: 4) {
             ForEach(0..<count, id: \.self) { index in
                 Circle()
-                    .fill(Color.primary.opacity(index == page ? 0.5 : 0.15))
+                    .fill(Theme.barTools.opacity(index == page ? 0.5 : 0.15))
                     .frame(width: 4, height: 4)
             }
         }
@@ -496,7 +524,7 @@ struct WritingBarView: View {
     private func icon(_ tool: WritingTool) -> some View {
         Image(systemName: tool.symbol)
             .writingBarSymbol()
-            .foregroundStyle(.primary)
+            .foregroundStyle(Theme.barTools)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .contentShape(.rect)
             .accessibilityLabel(tool.name)
@@ -525,7 +553,7 @@ struct HideKeyboardButton: View {
         Button(action: action) {
             Image(systemName: "keyboard.chevron.compact.down")
                 .writingBarSymbol()
-                .foregroundStyle(Color.primary)
+                .foregroundStyle(Theme.barTools)
                 .frame(width: WritingBar.barHeight, height: WritingBar.barHeight)
                 .contentShape(.circle)
         }

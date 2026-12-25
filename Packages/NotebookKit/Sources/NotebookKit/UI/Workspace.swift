@@ -3245,6 +3245,8 @@ extension Workspace: EditorControllerDelegate {
         quickLook(url)
     }
 
+    public func editorShowsBoards(_ editor: EditorController) -> Bool { editor === self.editor }
+
     #if os(iOS)
     public func editor(_ editor: EditorController, mayWriteIn folder: URL) -> Bool {
         FolderAccess.mayWrite(in: folder)

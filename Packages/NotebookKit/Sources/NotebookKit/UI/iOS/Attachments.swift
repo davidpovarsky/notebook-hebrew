@@ -198,7 +198,7 @@ extension UIImage {
     }
 }
 
-/// The attachment menu of a toolbar: the photo library, the camera, the scanner and files.
+/// The attachment menu of a toolbar: the photo library, the camera, the scanner and files, and after them a new board.
 struct AttachmentMenu: View {
     let editor: EditorController
 
@@ -211,9 +211,13 @@ struct AttachmentMenu: View {
     }
 
     static func entries(_ editor: EditorController) -> [MenuEntry] {
-        AttachmentSource.available.map { source in
+        var entries = AttachmentSource.available.map { source in
             MenuEntry(source.name, source.symbol) { AttachmentPicker.shared.present(source, for: editor) }
         }
+        if editor.hasBoards {
+            entries.append(MenuEntry(String(localized: "Board", bundle: .module), "rectangle.on.rectangle.angled") { editor.insertBoard() })
+        }
+        return entries
     }
 }
 #endif

@@ -25,14 +25,25 @@ final class MarkdownTextView: UITextView {
     /// As tall as the title's font needs.
     private var titleHeight: CGFloat { ceil(titleField.font?.lineHeight ?? 40) + 2 }
 
-    private var isCompact: Bool { bounds.width < 500 }
+    private var isCompact: Bool { Self.isCompact(bounds.width) }
+    private static func isCompact(_ width: CGFloat) -> Bool { width < 500 }
     private var titleTop: CGFloat { isCompact ? 10 : 28 }
     /// The line with the date under the title, as tall as the system's text size makes it.
     private var metaHeight: CGFloat { max(18, ceil(metaLabel.font.lineHeight) + 2) }
-    var headerHeight: CGFloat { titleTop + titleHeight + 2 + metaHeight + 14 }
+    var headerHeight: CGFloat { showsTitle ? titleTop + titleHeight + 2 + metaHeight + 14 : titleTop + 6 }
+    /// False in a host that shows the note's place itself: the text starts at the top.
+    var showsTitle = true {
+        didSet {
+            guard showsTitle != oldValue else { return }
+            titleField.isHidden = !showsTitle
+            metaLabel.isHidden = !showsTitle
+            setNeedsLayout()
+        }
+    }
     /// The space left and right of the text.
-    var sideMargin: CGFloat {
-        isCompact ? 20 : max(48, floor((bounds.width - EditorStyle.contentWidth) / 2))
+    var sideMargin: CGFloat { Self.sideMargin(forWidth: bounds.width) }
+    static func sideMargin(forWidth width: CGFloat) -> CGFloat {
+        isCompact(width) ? 20 : max(48, floor((width - EditorStyle.contentWidth) / 2))
     }
 
     override init(frame: CGRect, textContainer: NSTextContainer?) {
@@ -408,7 +419,10 @@ final class MarkdownTextView: UITextView {
         }
         // The Format menu's shortcuts, which its buttons don't get on iPad.
         if isEditable, isFirstResponder {
-            commands += FormatShortcut.all.enumerated().map { index, shortcut in shortcut.keyCommand(action: #selector(formatShortcut(_:)), index: index) }
+            // The list shown while ⌘ is held has no command the host left out.
+            let supported = controller?.supportedCommands ?? []
+            commands += FormatShortcut.all.enumerated().filter { $0.element.command.map(supported.contains) ?? true }
+                .map { index, shortcut in shortcut.keyCommand(action: #selector(formatShortcut(_:)), index: index) }
         }
         return commands
     }

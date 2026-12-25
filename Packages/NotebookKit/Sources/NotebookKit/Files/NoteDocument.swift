@@ -172,7 +172,10 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         // A note on this device is read at once, unless a note open on it, or just left, is writing it: that read would
         // wait for the write.
         let pending = Self.isBeingWritten(url) ? .reading : Self.wait(for: url)
-        let loaded = pending == nil ? Self.read(url) ?? "" : ""
+        let report = pending == nil ? NotebookOperation.begin?(.load) : nil
+        let source = pending == nil ? Self.read(url) : nil
+        let loaded = source ?? ""
+        report?(source == nil ? .failure : .success)
         taken = loaded
         savedText = loaded
         self.pending = pending
@@ -251,6 +254,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     private func readInBackground() {
         reads += 1
         let attempt = reads
+        let report = NotebookOperation.begin?(.load)
         let coordinator = NSFileCoordinator()
         reader = coordinator
         let intent = NSFileAccessIntent.readingIntent(with: url, options: [])
@@ -261,7 +265,10 @@ public final class NoteDocument: NSObject, NSFilePresenter {
             let text = error == nil ? (try? Data(contentsOf: intent.url)).flatMap(Self.decode) : nil
             let modified = Self.modificationDate(intent.url)
             DispatchQueue.main.async {
-                MainActor.assumeIsolated { self.finishReading(attempt, text: text, modified: modified) }
+                MainActor.assumeIsolated {
+                    report?(attempt != self.reads || self.isClosed ? .cancelled : (text == nil ? .failure : .success))
+                    self.finishReading(attempt, text: text, modified: modified)
+                }
             }
         }
     }
@@ -712,12 +719,23 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// ask it to save first (`.withoutChanges`), and a plain write, unlike one `.forReplacing`, is no deletion to it. So
     /// nothing here waits for the main thread. The read makes iCloud bring down a newer version first.
     private func save() {
+        let report = NotebookOperation.begin?(.save)
         let (base, mine) = (savedText, text)
         let read = NSFileAccessIntent.readingIntent(with: url, options: .withoutChanges)
         let write = NSFileAccessIntent.writingIntent(with: url, options: [])
         work { finish in
             NSFileCoordinator(filePresenter: self).coordinate(with: [read, write], queue: Self.fileQueue) { error in
-                finish(error.map { .notWritten($0.localizedDescription, copying: false) } ?? self.write(mine, over: base, at: write.url))
+                let outcome = error.map { Outcome.notWritten($0.localizedDescription, copying: false) } ?? self.write(mine, over: base, at: write.url)
+                if let report {
+                    let status: NotebookOperation.Result
+                    switch outcome {
+                    case .written: status = .success
+                    case .changed: status = .cancelled
+                    default: status = .failure
+                    }
+                    DispatchQueue.main.async { report(status) }
+                }
+                finish(outcome)
             }
         }
     }

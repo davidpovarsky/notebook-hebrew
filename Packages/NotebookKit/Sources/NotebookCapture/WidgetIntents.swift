@@ -18,9 +18,18 @@ public struct TickTodoIntent: AppIntent {
         self.row = (try? String(data: JSONEncoder().encode(row), encoding: .utf8)) ?? ""
     }
 
+    private struct TickError: LocalizedError {
+        var errorDescription: String? {
+            String(localized: "The to-do change couldn’t be saved.", bundle: .module)
+        }
+    }
+
     public func perform() async throws -> some IntentResult {
-        guard let data = row.data(using: .utf8), let row = try? JSONDecoder().decode(WidgetData.TodoRow.self, from: data) else { return .result() }
-        let toggled = WidgetData.toggleTick(row)
+        guard let row = try? JSONDecoder().decode(WidgetData.TodoRow.self, from: Data(row.utf8)),
+              row.kind == .todo,
+              let toggled = WidgetData.commitToggle(row) else {
+            throw TickError()
+        }
         let names = (row.notifications ?? []).flatMap { [$0, $0 + ".place"] }
         guard !names.isEmpty else { return .result() }
         // The extension's notification center is the app's: the ones waiting are kept, to give back on an untick.
@@ -105,17 +114,24 @@ public struct NoteQuery: EntityStringQuery {
         }
     }
 
+    // The catalog and selected notes are published separately. A hidden or removed selection
+    // may still have its old title in the catalog until the next publication.
+    private var visibleCatalog: [WidgetData.CatalogEntry] {
+        let catalog = WidgetData.catalog
+        let notes = WidgetData.notes
+        return catalog.filter { notes[$0.id]?.missing == nil }
+    }
+
     /// The notes opened last and the favourites first, as the app lists them.
     public func suggestedEntities() async throws -> [NoteEntity] {
-        WidgetData.catalog.prefix(50).map { NoteEntity(id: $0.id, title: $0.title, place: $0.place) }
+        visibleCatalog.prefix(50).map { NoteEntity(id: $0.id, title: $0.title, place: $0.place) }
     }
 
     /// Notes whose names have the words typed, in the app's order.
     public func entities(matching string: String) async throws -> [NoteEntity] {
         let words = string.split(separator: " ").map(String.init)
-        return WidgetData.catalog
+        return visibleCatalog
             .filter { entry in words.allSatisfy { entry.title.range(of: $0, options: [.caseInsensitive, .diacriticInsensitive]) != nil } }
-            .prefix(50)
             .map { NoteEntity(id: $0.id, title: $0.title, place: $0.place) }
     }
 }

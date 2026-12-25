@@ -112,7 +112,7 @@ extension EditorController {
         stopDrawingInput(session)
         var anchor = anchor
         for (picture, insertion) in empty {
-            let removed = removeDrawing(picture, insertion: insertion)
+            let removed = removePicture(picture, insertion: insertion, actionName: String(localized: "Delete Drawing", bundle: .module))
             if let range = removed, let index = anchor, index >= range.location {
                 anchor = max(range.location, index - range.length)
             }
@@ -198,6 +198,24 @@ extension EditorController {
         drawingObjects().first { $0.picture == picture }?.index
     }
 
+    /// The character a picture of the note is on, be it a drawing or any other.
+    private func pictureIndex(_ picture: URL) -> Int? {
+        var found: Int?
+        storage.enumerateAttribute(.notebookObject, in: NSRange(location: 0, length: storage.length)) { value, range, stop in
+            guard let object = value as? EditorObject else { return }
+            let shown: URL? = switch object.kind {
+            case .image(let url, _, _): url
+            case .drawing(let url): url
+            default: nil
+            }
+            if let shown, FileNode.samePath(shown, picture) {
+                found = range.location
+                stop.pointee = true
+            }
+        }
+        return found
+    }
+
     /// The part of the note on screen, in the text view's coordinates: between the bar at the top and the tools (or
     /// the keyboard) at the bottom.
     private var shownRect: CGRect {
@@ -266,7 +284,21 @@ extension EditorController {
         let file = DrawingFile(size: CGSize(width: width, height: height))
         guard file.writeStrokes(picture: picture) else { return nil }
         DrawingStore.shared.setLive(file, for: picture)
-        let markdown = NoteMarkup.picture(Self.markdownPath(picture.lastPathComponent), alt: String(localized: "Drawing", bundle: .module), syntax: syntax)
+        let insertion = insertPicture(picture, alt: String(localized: "Drawing", bundle: .module), at: caret, writing: writing,
+                                      actionName: String(localized: "Insert Drawing", bundle: .module))
+        return (picture, insertion)
+    }
+
+    /// Where something new goes in without moving the note: at the caret while you are `writing`, otherwise on screen.
+    var insertionPlace: (character: Int, writing: Bool) {
+        let writing = isWritingInView
+        return (writing ? selection.location : lineInView(), writing)
+    }
+
+    /// Puts a picture already in `.assets` in on a line of its own, as `insertDrawing` says where. Returns what was put
+    /// in and what was there before.
+    func insertPicture(_ picture: URL, alt: String, at caret: Int, writing: Bool, actionName: String) -> (location: Int, inserted: String, replaced: String) {
+        let markdown = NoteMarkup.picture(Self.markdownPath(picture.lastPathComponent), alt: alt, syntax: syntax)
         let caret = min(caret, storage.length)
         let line = nsText.lineRange(for: NSRange(location: caret, length: 0))
         var lineEnd = line.upperBound
@@ -286,12 +318,17 @@ extension EditorController {
             text = "\n" + markdown + (atEnd ? "\n" : "")
         }
         let replaced = nsText.substring(with: range)
-        replace(range, with: text, select: NSRange(location: range.location + (text as NSString).length, length: 0), actionName: String(localized: "Insert Drawing", bundle: .module))
-        return (picture, (range.location, text, replaced))
+        replace(range, with: text, select: NSRange(location: range.location + (text as NSString).length, length: 0), actionName: actionName)
+        return (range.location, text, replaced)
     }
 
     /// "Note drawing 2026-10-16 at 10.20.15.png", with neither the picture nor its strokes there yet.
     private func newDrawingURL() -> URL? {
+        newPictureURL { note, date in String(localized: "\(note) drawing \(date)", bundle: .module) }
+    }
+
+    /// A place in `.assets` for a new picture and the file next to it, `named` from the note's name and the time.
+    func newPictureURL(named name: (_ note: String, _ date: String) -> String) -> URL? {
         guard let folder, let assets = assetsFolder, delegate?.editor(self, mayWriteIn: folder) ?? true else { return nil }
         try? FileManager.default.createDirectory(at: assets, withIntermediateDirectories: true)
         let formatter = DateFormatter()
@@ -299,31 +336,26 @@ extension EditorController {
         // The original's name, without its English word in a Hebrew one.
         formatter.dateFormat = NotebookLocalization.isRightToLeft ? "yyyy-MM-dd HH.mm.ss" : "yyyy-MM-dd 'at' HH.mm.ss"
         let note = delegate?.editorNoteName(self) ?? String(localized: "Note", bundle: .module)
-        let base = String(localized: "\(note) drawing \(formatter.string(from: Date()))", bundle: .module)
-        for counter in 1... {
-            let picture = assets.appendingPathComponent((counter == 1 ? base : "\(base) \(counter)") + ".png")
-            if !FileManager.default.fileExists(atPath: picture.path), !FileManager.default.fileExists(atPath: DrawingFile.strokesURL(for: picture).path) {
-                return picture
-            }
-        }
-        return nil
+        return FileOperations.uniqueAssetURL(named: name(note, formatter.string(from: Date())) + ".png", in: assets)
     }
 
-    /// Takes out a drawing put in at the start of drawing mode, putting back what was there, and its files. Returns
-    /// where the text was taken out and how much shorter it got.
+    /// Takes out a drawing put in at the start of drawing mode, or a new board, putting back what was there, and its
+    /// files. Returns where the text was taken out and how much shorter it got.
     @discardableResult
-    private func removeDrawing(_ picture: URL, insertion: (location: Int, inserted: String, replaced: String)) -> NSRange? {
+    func removePicture(_ picture: URL, insertion: (location: Int, inserted: String, replaced: String), actionName: String) -> NSRange? {
         defer {
             try? FileManager.default.removeItem(at: picture)
-            try? FileManager.default.removeItem(at: DrawingFile.strokesURL(for: picture))
+            for companion in FileOperations.companionNames(of: picture.lastPathComponent) {
+                try? FileManager.default.removeItem(at: picture.deletingLastPathComponent().appendingPathComponent(companion))
+            }
         }
         let inserted = NSRange(location: insertion.location, length: (insertion.inserted as NSString).length)
         if inserted.upperBound <= storage.length, nsText.substring(with: inserted) == insertion.inserted {
-            replace(inserted, with: insertion.replaced, select: NSRange(location: insertion.location + (insertion.replaced as NSString).length, length: 0), actionName: String(localized: "Delete Drawing", bundle: .module))
+            replace(inserted, with: insertion.replaced, select: NSRange(location: insertion.location + (insertion.replaced as NSString).length, length: 0), actionName: actionName)
             return NSRange(location: inserted.location, length: inserted.length - (insertion.replaced as NSString).length)
-        } else if let index = drawingIndex(picture), let object = layoutManager.object(at: index) {
+        } else if let index = pictureIndex(picture), let object = layoutManager.object(at: index) {
             let line = nsText.lineRange(for: object.range(at: index))
-            replace(line, with: "", select: NSRange(location: line.location, length: 0), actionName: String(localized: "Delete Drawing", bundle: .module))
+            replace(line, with: "", select: NSRange(location: line.location, length: 0), actionName: actionName)
             return line
         }
         return nil

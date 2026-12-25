@@ -122,3 +122,71 @@ final class NewNoteIntentTests: XCTestCase {
         XCTAssertTrue(FileNode.samePath(try XCTUnwrap(Workspace.shared.currentURL), made))
     }
 }
+
+@MainActor
+final class NotebookOperationTests: XCTestCase {
+    func testOperationKeepsOriginalObserverAndNeverDeliversErrorPayload() async throws {
+        let previous = NotebookOperation.begin
+        defer { NotebookOperation.begin = previous }
+        var outcomes = [NotebookOperation.Result]()
+        NotebookOperation.begin = { _ in { outcomes.append($0) } }
+        do {
+            try await NotebookOperation.measure(.sync) {
+                NotebookOperation.begin = nil
+                throw CancellationError()
+            }
+            XCTFail()
+        } catch is CancellationError {}
+        XCTAssertEqual(outcomes.count, 1)
+        guard case .cancelled = outcomes.first else { return XCTFail() }
+    }
+
+    /// Measuring a save only watches it: the note is written, and a change made elsewhere is taken in rather than
+    /// written over, whether anyone is watching or not.
+    func testMeasuredSavesWriteTheNoteAndKeepChangesMadeElsewhere() async throws {
+        let previous = NotebookOperation.begin
+        defer { NotebookOperation.begin = previous }
+        for isMeasured in [false, true] {
+            var saves = [NotebookOperation.Result](), loads = [NotebookOperation.Result](), began = 0
+            let watch: @MainActor (NotebookOperation.Kind) -> NotebookOperation.Completion? = { kind in
+                began += 1
+                let finish: NotebookOperation.Completion = { result in
+                    switch kind {
+                    case .save: saves.append(result)
+                    case .load: loads.append(result)
+                    default: XCTFail("\(kind)")
+                    }
+                }
+                return finish
+            }
+            NotebookOperation.begin = isMeasured ? watch : nil
+            let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            defer { try? FileManager.default.removeItem(at: folder) }
+            let url = folder.appendingPathComponent("Measured.md")
+            try "one\ntwo\nthree".write(to: url, atomically: true, encoding: .utf8)
+
+            let note = NoteDocument(url: url, history: nil)
+            XCTAssertEqual(note.text, "one\ntwo\nthree")
+            note.update(text: "one here\ntwo\nthree")
+            try await TestRun.wait { (try? String(contentsOf: url, encoding: .utf8)) != "one here\ntwo\nthree" }
+            XCTAssertEqual(try String(contentsOf: url, encoding: .utf8), "one here\ntwo\nthree")
+            await NoteDocument.allWritten()
+
+            // Not told to the note, as an app that doesn't coordinate its writes changes a file.
+            try Data("one here\ntwo\nthree there".utf8).write(to: url)
+            note.update(text: "one here again\ntwo\nthree")
+            note.close()
+            await NoteDocument.allWritten()
+            XCTAssertEqual(try String(contentsOf: url, encoding: .utf8), "one here again\ntwo\nthree there")
+
+            guard isMeasured else { continue }
+            try await TestRun.wait { saves.count + loads.count < began }
+            XCTAssertEqual(loads.count, 1)
+            guard case .success = loads.first, case .success = saves.first, case .success = saves.last else {
+                return XCTFail("loads \(loads), saves \(saves)")
+            }
+            XCTAssertEqual(saves.count + loads.count, began, "each is told how it ended, once")
+        }
+    }
+}

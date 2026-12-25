@@ -176,6 +176,18 @@ Each drawing is a PNG in `.assets`, which every Markdown app shows, with white b
 mode too. Next to it, a `.drawing` file keeps the strokes, so you can go on drawing in it later, on any of your
 devices; the picture is made again from them a moment after every stroke.
 
+### Boards
+
+A board is a page of its own in a note, to draw and write on and to put boxes, circles, lines, text and pictures on and
+move them about. Choose Board in the Attach menu on iPhone and iPad, Format › Board on the Mac, or Insert Board in ⌘K: it
+goes into the note where you are and opens over the window, with Apple's drawing tools and a `+` for shapes and text.
+It saves by itself as you work, and Done takes you back to the note, where the board shows as a picture. Tap it
+(double-click it on the Mac) to open it again; a new board you leave empty goes away.
+
+Like a drawing, a board is a PNG in `.assets` that every Markdown app shows, with a `.board` file next to it that keeps
+what is on it. Change a board on two devices at once and both changes are kept; a thing changed on both is there twice.
+Boards are only in Notebook for now, not shared with the other iTorah apps.
+
 ### Handwritten notes
 
 On iPhone and iPad a note can also be written by hand, as in GoodNotes. On the iPad, New Note asks which: a typed
@@ -531,9 +543,9 @@ a heading scrolls there. On the Mac it reaches the top of the window as the side
 beside To-dos it holds [the month](#a-month-beside-to-dos). In Settings › Text you pick the typeface (San Francisco,
 New York, Rounded or Monospaced,
 each shown in itself), the size, the line spacing and the line width; on iPhone and iPad the system's text size makes
-notes larger or smaller on top of that, as it does the text of other apps (not in a PDF or printout). The icon is the cover of a leather notebook, filling the icon with its elastic band and
-a ribbon hanging from the top, and Settings › App Icon makes it yours: pick the leather, the band and the ribbon, and
-the Dock shows your notebook while the app is open. Links, the caret, folders and the icons of files are in ink blue to go with it, or in the accent colour you chose
+notes larger or smaller on top of that, as it does the text of other apps (not in a PDF or printout). The icon is a spiral notebook and a
+pencil on orange. On the Mac, Settings › App Icon puts a leather notebook of your own in the Dock while the app is
+open: pick the leather, the band and the ribbon. Links, the caret, folders and the icons of files are in ink blue to go with it, or in the accent colour you chose
 in System Settings. Press Space on a note in the Finder, or tap one in the Files app on an iPhone or iPad, and Quick
 Look shows it in the same look, with its title on top. The icons of notes in the Finder and the Files app show the top
 of each note that way too.
@@ -596,6 +608,9 @@ screens.
   Home Screen, the Lock Screen and the Mac's desktop, and a control for Control Center, the Lock Screen and the iPhone's
   Action button: Notebook opens with a new note in the default folder, the caret in its title. In a shortcut of your
   own it takes text for the note to start with.
+- **A report when something goes wrong.** On iPhone and iPad, Settings › Shortcuts and Diagnostics prepares a report with
+  the versions of the app and the system, which you read before you share it. Automatic diagnostics are off until you
+  allow them, and never hold the text, name or place of a note.
 - **Widgets for the day.** Today shows the to-dos for today and the overdue ones, as Reminders does, and ticks them
   off from the Home Screen, writing the tick into the note the next time Notebook opens; Note shows a note of your
   choice, styled as in the note, on the Home Screen, the Lock Screen or the Mac's desktop. Notebook keeps what they
@@ -674,6 +689,8 @@ screens.
   folder, named the same way, and copies copied files there, as the Finder does.
 - **Drawings in notes,** with PencilKit: Apple Pencil, a finger, the mouse, the trackpad or a tablet. Each is a PNG
   that other apps show, with its strokes kept next to it so it stays a drawing in Notebook.
+- **Boards in notes,** with PaperKit: ink, shapes, text and pictures on one page, moved about freely. Each is a PNG
+  too, with what is on it kept next to it.
 - **Handwritten notes** on iPhone and iPad: PDFs of blank, lined, squared, dotted or Cornell paper to write in with
   Apple Pencil or a finger, with pages that come as you need them, all of them at a glance to reorder, and pictures to
   place on them.
@@ -709,7 +726,7 @@ screens.
 Everything is plain Markdown, or AsciiDoc in a `.adoc` note, kept character for character as it is written, so other
 apps and Asciidoctor keep reading your notes. Notebook adds no files of its own besides the
 `.assets` folders for pictures and files you add to notes, and in them, next to each drawing's picture, a `.drawing`
-file with its strokes. A folder's symbol and colour are kept on the folder, as the Finder keeps them, not in a file.
+file with its strokes, and next to each board's, a `.board` file with what is on it. A folder's symbol and colour are kept on the folder, as the Finder keeps them, not in a file.
 What isn't part of a note or a folder, such as the folders you hide, the reminders of notes you set and your Home and
 Work, is kept in the app's settings and iCloud's key-value store, not in your folders. So are the files you keep on
 their own on iPhone and iPad, each with the bookmark that lets Notebook open it again. A to-do's date and place are part of the
@@ -759,6 +776,7 @@ delete it.
 | Title | The file name, `Weekend.md` | A large title above the text; editing it renames the file |
 | Picture | `![](.assets/Weekend%202026-10-14%20at%2015.32.10.png)` | The picture, fitted to the width |
 | Drawing | `![Drawing](.assets/Weekend%20drawing%202026-10-16%20at%2010.20.15.png)`, with `Weekend drawing 2026-10-16 at 10.20.15.drawing` next to the picture | The drawing, as wide as the text, to draw in again |
+| Board | `![Board](.assets/Weekend%20board%202026-10-16%20at%2010.20.15.png)`, with `Weekend board 2026-10-16 at 10.20.15.board` next to the picture | The board as a picture, to open and work on |
 | Link to a note or file | `[[Recipes]]`, `[[Recipes\|text]]`, `[[Offer.pdf]]` | A link you click; dashed when the target doesn't exist yet |
 | Embed | `![[Recipes]]`, `![[Offer.pdf]]`, `![[Kyoto.jpg]]` | An excerpt of the note, a card for the file, the picture |
 | Web link | `[text](https://…)` | The text, with a pencil to edit the address |
@@ -964,6 +982,7 @@ While writing:
 | Space on a selected picture | Quick Look |
 | Drag a picture or file in a note | Move it to another line, where the caret shows; ⌥ drops a copy. Into another note, the sidebar, the Finder or another app: a copy |
 | Double-click a drawing | Draw in it |
+| Double-click a board | Open it to work on |
 | Esc, or start typing | Stop drawing; typing goes on below the drawing |
 | Shift while drawing | A straight line, level or upright when it nearly is (in a PDF too) |
 | ↑ on the first line, ← or Delete at the very start | Into the title, at its end |
@@ -1022,6 +1041,7 @@ Replace; otherwise ⌥⌘F searches. On iPhone and iPad:
 | Swipe a to-do in To-dos to the left | Delete; all the way across deletes it at once |
 | Shake the iPhone in To-dos | Undo or Redo what you last did to a to-do |
 | Tap a drawing | Draw in it |
+| Tap a board | Open it to work on |
 | Write with Apple Pencil in a note (iPad) | Start a drawing there, or go on in the drawing you touched |
 | Tap the pen above a PDF | Write and draw on its pages; what you write is saved into the PDF as you go |
 | While writing on a PDF: pull past the last page and let go | A new page, of the paper and size of the page before it |
@@ -1091,6 +1111,7 @@ Packages/NotebookKit/        Everything else, as one framework in the app's Fram
     Markdown/                Notebook's Markdown and AsciiDoc readers, which keep every character's position in the file
     Render/                  Tables, maths, diagrams and code highlighting
     Drawing/                 Drawings: the strokes file and its picture, and drawing them in notes
+    Boards/                  Boards: the file and its picture, two devices' changes put together, and the board's screen
     Files/                   Locations, the file tree read in the background, file operations, saving, watching, the
                              three-way merge, the hidden folders and reminders kept in iCloud's key-value store,
                              folders' symbols and colours kept where the Finder keeps them, version history
@@ -1194,6 +1215,8 @@ bundle IDs, shared App Group and iCloud container. The [Hebrew localization repo
 records the exact tested source, successful unsigned device archive, and remaining signing and App Store Connect setup.
 It is not yet available as a signed IPA or through TestFlight. A valid distribution certificate, profiles containing
 all required entitlements, and the fork's own App Store Connect app record are needed before upload.
+The iPhone and iPad app asks for Extended Virtual Addressing, which the JavaScript engine of its mini apps needs to
+start: turn it on for the app's identifier on the developer website, and make its profile again.
 
 The inherited `fastlane` files, store metadata and `Design/app-store.md` still describe the upstream app and its
 identifiers. They are retained as upstream reference and are not the configured release pipeline for this fork.

@@ -25,6 +25,7 @@
 "%@ changed, or its note moved, after you ticked it in the widget, so Notebook left it as it is." = "%@ השתנה, או שהפתק שלו הועבר, מאז הסימון בווידג׳ט. לכן מחברת השאירה אותו ללא שינוי.";
 "%@ changed, or their notes moved, after you ticked them in the widget, so Notebook left them as they are." = "%@ השתנו, או שהפתקים שלהם הועברו, מאז הסימון בווידג׳ט. לכן מחברת השאירה אותם ללא שינוי.";
 "%@ couldn’t be added to your notes. Notebook keeps it and tries again each time it opens." = "לא ניתן היה להוסיף את %@ לפתקים. מחברת שומרת את התוכן ומנסה שוב בכל פתיחה.";
+"%@ board %@" = "%@ — לוח %@";
 "%@ drawing %@" = "%@ — ציור %@";
 "%@ · %@" = "%@ · %@";
 "%@ › Notebook › Unsaved Notes" = "%@ › מחברת › Unsaved Notes";
@@ -244,6 +245,9 @@
 "Clear Row" = "ניקוי השורה";
 "Clear owned test notifications" = "נקה התראות בדיקה של האפליקציה";
 "Click Open to show iCloud Drive in Notebook." = "יש ללחוץ על ״פתיחה״ כדי להציג את iCloud Drive במחברת.";
+"Board" = "לוח";
+"Board unavailable" = "הלוח אינו זמין";
+"Could not save board" = "לא ניתן היה לשמור את הלוח";
 "Close" = "סגירה";
 "Code" = "קוד";
 "Cognac" = "קוניאק";
@@ -308,6 +312,7 @@
 "Delay seconds" = "השהיה בשניות";
 "Delete" = "מחיקה";
 "Delete Column" = "מחיקת עמודה";
+"Delete Board" = "מחיקת הלוח";
 "Delete Drawing" = "מחיקת הציור";
 "Delete Empty Note" = "מחיקת פתק ריק";
 "Delete Notes Left Empty" = "מחיקת פתקים שנותרו ריקים";
@@ -338,6 +343,9 @@
 "Draw" = "ציור";
 "Draw in the note" = "ציור בפתק";
 "Draw on the PDF" = "ציור על ה־PDF";
+"Discard" = "ביטול השינויים";
+"Discard Changes" = "ביטול השינויים";
+"Discard changes?" = "לבטל את השינויים?";
 "Drawing" = "ציור";
 "Drawing diagram…" = "התרשים נוצר…";
 "Drawing on page %lld" = "ציור בעמוד %lld";
@@ -353,6 +361,7 @@
 "Duration" = "משך זמן";
 "Duration seconds" = "משך בשניות";
 "Edit" = "עריכה";
+"Edit Board" = "עריכת הלוח";
 "Edit Drawing" = "עריכת הציור";
 "Edit Link" = "עריכת הקישור";
 "Edit To-do" = "עריכת משימה";
@@ -4739,8 +4748,8 @@
 "Every day" = "כל יום";
 "Every kind of file has an icon of its own, in the accent colour unless you choose another. A folder takes the colour you give it with Customize Folder." = "לכל סוג קובץ יש סמל משלו, בצבע ההדגשה אלא אם נבחר צבע אחר. תיקייה משתמשת בצבע שנבחר עבורה ב״התאמה אישית של תיקייה״.";
 "Every month" = "כל חודש";
-"Every note is a .md file. Move it in Files, open it anywhere." = "כל פתק הוא קובץ ‎.md. אפשר להעביר אותו בקבצים ולפתוח אותו בכל מקום.";
-"Every note is a .md file. Move it in Finder, open it anywhere." = "כל פתק הוא קובץ ‎.md. אפשר להעביר אותו ב־Finder ולפתוח אותו בכל מקום.";
+"Every note is a .md file. Move it in Files, open it anywhere." = "כל פתק הוא קובץ md, ואפשר להעביר אותו בקבצים ולפתוח אותו בכל מקום.";
+"Every note is a .md file. Move it in Finder, open it anywhere." = "כל פתק הוא קובץ md, ואפשר להעביר אותו ב־Finder ולפתוח אותו בכל מקום.";
 "Every two days" = "כל יומיים";
 "Every two months" = "כל חודשיים";
 "Every two weeks" = "כל שבועיים";
@@ -4876,6 +4885,7 @@
 "Indexed" = "באינדקס";
 "Info" = "פרטים";
 "Insert" = "הוספה";
+"Insert Board" = "הוספת לוח";
 "Insert Drawing" = "הוספת ציור";
 "Insert Table" = "הוספת טבלה";
 "Install or update the Notes shortcut" = "התקנה או עדכון של קיצור הפתקים";
@@ -4892,6 +4902,7 @@
 "JSON / Dictionary" = "JSON / מילון";
 "Jump to Selection" = "מעבר לבחירה";
 "Keep" = "שמירה";
+"Keep Editing" = "המשך העריכה";
 "Keep Both" = "שמירת שתי הגרסאות";
 "Keep Folders on Top" = "תיקיות בראש הרשימה";
 "Keep Notes on This %@" = "שמירת פתקים ב־%@ הזה";
@@ -5355,6 +5366,7 @@
 "Smileys and People" = "פרצופים ואנשים";
 "Some embedded content in this note cannot be imported yet. Export that content separately from Apple Notes." = "חלק מהתוכן המוטמע בפתק עדיין אינו נתמך בייבוא. יש לייצא את התוכן הזה בנפרד מאפליקציית פתקים.";
 "Some notes changed during export. Run sync again to import their latest versions." = "חלק מהפתקים השתנו בזמן הייצוא. הפעילו שוב את הסנכרון כדי לייבא את הגרסאות המעודכנות.";
+"Something on this board can’t be saved." = "יש בלוח פריט שלא ניתן לשמור.";
 "Something couldn’t be imported." = "לא ניתן היה לייבא פריט.";
 "Sort By" = "מיון לפי";
 "Sort by" = "מיון לפי";
@@ -5755,6 +5767,8 @@
 "The item is unavailable. Check that it still exists and that its app is signed in, then choose it again in Files." = "הפריט אינו זמין. בדקו שהוא עדיין קיים ושהאפליקציה שלו מחוברת לחשבון, ואז בחרו אותו שוב ב״קבצים״.";
 "The name “%@” is already taken." = "השם ״%@״ כבר נמצא בשימוש.";
 "The note batch does not match its reserved identities." = "מנת הפתקים אינה תואמת לפריטים שהוקצו לה.";
+"The board couldn’t be saved" = "לא ניתן היה לשמור את הלוח";
+"There is too much on this board. Delete something, or go on in a new board." = "יש יותר מדי תוכן בלוח. אפשר למחוק ממנו משהו או להמשיך בלוח חדש.";
 "The note couldn’t be made." = "לא ניתן היה ליצור את הפתק.";
 "The note export contains conflicting PDF attachment links. Try exporting a fresh copy from Apple Notes." = "ייצוא הפתק כולל קישורים מתנגשים לקובצי PDF. אפשר לנסות לייצא עותק חדש מאפליקציית פתקים.";
 "The note export contains too many items. Try exporting smaller copies of the note." = "ייצוא הפתק כולל יותר מדי פריטים. אפשר לנסות לייצא עותקים קטנים יותר של הפתק.";
@@ -5791,6 +5805,8 @@
 "This change has already been acknowledged." = "כבר התקבל אישור לביצוע השינוי הזה.";
 "This destination is linked to a different Notes source." = "תיקיית היעד הזו מקושרת למקור פתקים אחר.";
 "This folder exceeds the synchronization limit. Choose a smaller folder; individual files must be under 64 MB." = "התיקייה חורגת ממגבלת הסנכרון. בחרו תיקייה קטנה יותר; גודל כל קובץ חייב להיות קטן מ־64 מגה־בייט.";
+"This board can’t be opened" = "לא ניתן לפתוח את הלוח";
+"Its file may still be in iCloud, or a newer version of Notebook made it." = "ייתכן שהקובץ שלו עדיין ב־iCloud, או שנוצר בגרסה חדשה יותר של מחברת.";
 "This formula couldn't be read. Click to edit it." = "לא ניתן לפענח את הנוסחה. לחיצה תאפשר לערוך אותה.";
 "This note can’t be opened right now." = "לא ניתן לפתוח את הפתק כרגע.";
 "This note does not support appending to Apple Notes." = "פתק זה אינו תומך בהוספת טקסט ל־Apple Notes.";
@@ -5915,8 +5931,8 @@
 "couldn’t be written" = "לא ניתן לשמור";
 "expanded" = "מורחב";
 "failed" = "נכשל";
-"iCloud Drive keeps your Mac, iPhone and iPad in step." = "iCloud Drive מסנכרן בין ה־Mac, ה־iPhone וה־iPad שלך.";
-"iCloud Drive keeps your iPhone, iPad and Mac in step." = "iCloud Drive מסנכרן בין ה־iPhone, ה־iPad וה־Mac שלך.";
+"iCloud Drive keeps your Mac, iPhone and iPad in step." = "הפתקים מסתנכרנים דרך iCloud Drive בין ה־Mac, ה־iPhone וה־iPad שלך.";
+"iCloud Drive keeps your iPhone, iPad and Mac in step." = "הפתקים מסתנכרנים דרך iCloud Drive בין ה־iPhone, ה־iPad וה־Mac שלך.";
 "iTorah Bridge" = "גשר iTorah";
 "iTorah Bridge storage is unavailable." = "האחסון של גשר iTorah אינו זמין.";
 "iTorah Object" = "אובייקט iTorah";
