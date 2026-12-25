@@ -33,7 +33,8 @@ public final class NotebookHanlinApplication {
     private init() {
         #if canImport(AI_Hanlin)
         // Before the first of its screens: its sentences take the names from here.
-        HanlinHostNames.current = .init(assistant: NotebookNames.assistant, application: NotebookNames.app)
+        // This is its only host name; the app's own is given by NotebookBridgeRootOwner, where it is needed.
+        HanlinAssistantName.host = NotebookNames.assistant
         do {
             let policy = try NotebookHanlinApplicationPolicy(bundleIdentifier: Bundle.main.bundleIdentifier)
             let scopes = NotebookHanlinServiceScopes(policy: policy,

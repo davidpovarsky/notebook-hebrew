@@ -82,3 +82,13 @@ Major product and architecture choices, and what was ruled out. Append only: add
   ordinary note. The identifier was measured to stay through atomic, coordinated and `replaceItemAt` saves and a move.
 - **Ruled out:** the path as the identity (a new note at an old path would get the old note's chat); an identifier
   written into the note (it would change what the owner wrote).
+
+## 2026-12-25: moving to the assistant's current line
+
+- **Decision:** Notebook moves from the older revision with picked commits to the assistant's current line. Its name
+  still comes from `NotebookNames`, now by `HanlinAssistantName.host`. `Tools/Hanlin` takes the installer pair of that
+  line, already public in hanlin-ai at 93352c3d. The lock changes last, to the commit that holds a native catalog
+  published for its own inputs.
+- **Why:** the owner wants the assistant's new screens. The picked commits fell further behind with every change there.
+- **Ruled out:** pinning a commit whose native catalog was made from other inputs, or relaxing the installer's check:
+  the app would link libraries that do not match the source beside them.
