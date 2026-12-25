@@ -4,6 +4,9 @@ import NotebookKit
 import NotebookMiniAppsHost
 import NotebookTorahIntegration
 import SwiftUI
+#if os(iOS) && !targetEnvironment(macCatalyst)
+import iTorahWindowActions
+#endif
 
 @main
 struct NotebookApp: App {
@@ -56,6 +59,9 @@ struct NotebookApp: App {
         QuickCapture.start()
         #if os(iOS)
         NotesSyncHostIntegration.install()
+        #endif
+        #if os(iOS) && !targetEnvironment(macCatalyst)
+        AppWindowMonitor.shared.start()
         #endif
         NotebookShortcuts.updateAppShortcutParameters()
     }
