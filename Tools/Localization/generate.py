@@ -74,6 +74,14 @@ def main() -> None:
     permissions = {
         "CFBundleDisplayName": ("Notebook Hebrew", "מחברת"),
         "CFBundleName": ("Notebook Hebrew", "מחברת"),
+        "NSMicrophoneUsageDescription": (
+            "Notebook uses the microphone when you talk to the assistant or record sound.",
+            "מחברת משתמשת במיקרופון כשאתם מדברים עם העוזר או מקליטים.",
+        ),
+        "NSFaceIDUsageDescription": (
+            "Notebook uses Face ID only when you ask to unlock or approve something.",
+            "מחברת משתמשת ב־Face ID רק כשתבקשו לפתוח נעילה או לאשר פעולה.",
+        ),
         "NSCameraUsageDescription": (
             "Notebook uses the camera to take photos and scan documents into your notes.",
             "מחברת משתמשת במצלמה לצילום תמונות ולסריקת מסמכים לתוך הפתקים שלכם."),
