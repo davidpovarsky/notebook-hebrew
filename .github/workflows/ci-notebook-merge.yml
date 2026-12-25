@@ -14,10 +14,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {job: app-ios, xcode: '27.2'}
-          - {job: app-macos, xcode: '27.0'}
-          - {job: tests-kit, xcode: '27.0'}
-          - {job: tests-hanlin, xcode: '27.0'}
+          - {job: apps, xcode: '27.2'}
+          - {job: compare, xcode: '27.0'}
     name: ${{ matrix.job }}
     runs-on: xcode-27
     timeout-minutes: 120
