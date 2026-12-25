@@ -148,16 +148,18 @@ final class NotebookOperationTests: XCTestCase {
         defer { NotebookOperation.begin = previous }
         for isMeasured in [false, true] {
             var saves = [NotebookOperation.Result](), loads = [NotebookOperation.Result](), began = 0
-            NotebookOperation.begin = !isMeasured ? nil : { kind in
+            let watch: @MainActor (NotebookOperation.Kind) -> NotebookOperation.Completion? = { kind in
                 began += 1
-                return { result in
+                let finish: NotebookOperation.Completion = { result in
                     switch kind {
                     case .save: saves.append(result)
                     case .load: loads.append(result)
                     default: XCTFail("\(kind)")
                     }
                 }
+                return finish
             }
+            NotebookOperation.begin = isMeasured ? watch : nil
             let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             defer { try? FileManager.default.removeItem(at: folder) }
