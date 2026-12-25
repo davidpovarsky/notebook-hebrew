@@ -32,6 +32,10 @@ public struct NotebookScene: Scene {
             TouchRootView(workspace: workspace)
                 .modifier(NotebookWorkspaceExtensionModifier(hosts: workspaceExtensions, workspace: workspace))
                 .environment(\.notebookSettingsContributions, settingsContributions)
+                #if ITORAH_BOARD
+                .notebookBoardSheet()
+                #endif
+                .notebookBoards()
                 .onAppear {
                     #if DEBUG
                     DebugRemote.startIfRequested(workspace: workspace)

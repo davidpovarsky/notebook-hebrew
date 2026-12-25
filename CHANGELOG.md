@@ -35,10 +35,16 @@ versions follow [semantic versioning](https://semver.org).
   installed; on the Mac you choose the library's folder there. Sefaria stays a source of its own, online, and Notebook
   never turns to it by itself when the library can't be read.
 
+- On iPad, two actions in Shortcuts, Get App Window Location and Get App Window Details, tell where Notebook's window is
+  on the screen and how large it is, and which side is free for another app.
 - Notes about a Torah source, in the source's panel: Add Note makes an ordinary note that starts with a link to the
   source, which opens it again when it is in the library on the device, and the panel lists the notes about it and,
   under In Documents, every note that links to it or quotes it.
   Unlinking takes out the link and leaves the note and its words; ⌘Z puts it back.
+- Boards in notes: a page to draw, write and put shapes and pictures on freely. Board is in the Attach menu on iPhone and
+  iPad, in Format on the Mac and in ⌘K. It shows in the note as a picture, which other apps show too; tap it
+  (double-click it on the Mac) to go on working on it. Boards are kept next to the note and save by themselves. They
+  aren't shared with the other iTorah apps yet.
 
 ### Changed
 

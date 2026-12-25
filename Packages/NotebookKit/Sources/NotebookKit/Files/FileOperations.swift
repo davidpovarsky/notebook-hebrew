@@ -42,13 +42,13 @@ enum FileOperations {
         return candidate
     }
 
-    /// A name in `.assets` that no file there has, nor a drawing's strokes: "Photo.jpg", "Photo 2.jpg", …
+    /// A name in `.assets` that no file there has, nor a drawing's strokes or a board: "Photo.jpg", "Photo 2.jpg", …
     static func uniqueAssetURL(named name: String, in assets: URL) -> URL {
         let base = (name as NSString).deletingPathExtension
         let ext = (name as NSString).pathExtension
         var candidate = assets.appendingPathComponent(name)
         var counter = 2
-        while FileManager.default.fileExists(atPath: candidate.path) || FileManager.default.fileExists(atPath: DrawingFile.strokesURL(for: candidate).path) {
+        while FileManager.default.fileExists(atPath: candidate.path) || companionNames(of: candidate.lastPathComponent).contains(where: { FileManager.default.fileExists(atPath: assets.appendingPathComponent($0).path) }) {
             candidate = assets.appendingPathComponent(ext.isEmpty ? "\(base) \(counter)" : "\(base) \(counter).\(ext)")
             counter += 1
         }
@@ -515,7 +515,7 @@ enum FileOperations {
                 renamed[name] = newName
             }
             copy(name, as: newName)
-            if let strokes = strokesName(of: name), let newStrokes = strokesName(of: newName) { copy(strokes, as: newStrokes) }
+            for (companion, newCompanion) in zip(companionNames(of: name), companionNames(of: newName)) { copy(companion, as: newCompanion) }
         }
         guard !renamed.isEmpty, let expression = assetLinks else { return (assets, false) }
         let leaving = assets.subtracting(renamed.keys)
@@ -530,22 +530,23 @@ enum FileOperations {
         return (leaving, changed != nil)
     }
 
-    /// A name for a picture or file in an `.assets` folder that neither it nor, for a drawing, its strokes have there.
+    /// A name for a picture or file in an `.assets` folder that neither it nor, for a drawing or a board, the file next to it has there.
     static func freeAssetName(for name: String, in folder: URL) -> String {
         let base = (name as NSString).deletingPathExtension
         let ext = (name as NSString).pathExtension
         var counter = 2
         while true {
             let candidate = ext.isEmpty ? "\(base) \(counter)" : "\(base) \(counter).\(ext)"
-            let taken = [candidate, strokesName(of: candidate)].compactMap { $0 }.contains { FileManager.default.fileExists(atPath: folder.appendingPathComponent($0).path) }
+            let taken = ([candidate] + companionNames(of: candidate)).contains { FileManager.default.fileExists(atPath: folder.appendingPathComponent($0).path) }
             if !taken { return candidate }
             counter += 1
         }
     }
 
-    /// The strokes file next to a drawing's picture.
-    private static func strokesName(of name: String) -> String? {
-        (name as NSString).pathExtension.lowercased() == "png" ? (name as NSString).deletingPathExtension + "." + DrawingFile.fileExtension : nil
+    /// The files that may be next to a picture and go wherever it goes: a drawing's strokes, and a board.
+    static func companionNames(of name: String) -> [String] {
+        guard (name as NSString).pathExtension.lowercased() == "png" else { return [] }
+        return [DrawingFile.fileExtension, BoardFile.fileExtension].map { (name as NSString).deletingPathExtension + "." + $0 }
     }
 
     /// Pictures and files in a folder's `.assets` that no note in the folder uses any more, among `candidates`,
@@ -568,8 +569,8 @@ enum FileOperations {
             used.formUnion(assetNames(in: text))
         }
         // A name in another case is the same file: a picture whose link was made upper case is still used.
-        let usedNames = Set(withDrawingStrokes(used).map { $0.lowercased() })
-        for name in withDrawingStrokes(candidates) where !usedNames.contains(name.lowercased()) {
+        let usedNames = Set(used.union(used.flatMap(companionNames)).map { $0.lowercased() })
+        for name in candidates.union(candidates.flatMap(companionNames)) where !usedNames.contains(name.lowercased()) {
             let url = folder.appendingPathComponent(".assets").appendingPathComponent(name)
             if FileManager.default.fileExists(atPath: url.path) { _ = trash(url) }
         }
