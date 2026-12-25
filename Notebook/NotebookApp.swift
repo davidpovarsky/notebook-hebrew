@@ -28,6 +28,8 @@ struct NotebookApp: App {
     @State private var hanlin = NotebookHanlinApplication.shared
     #if os(macOS)
     @NSApplicationDelegateAdaptor(NotebookAppDelegate.self) private var appDelegate
+    #else
+    @UIApplicationDelegateAdaptor(AppOpeningDelegate.self) private var openingDelegate
     #endif
 
     init() {
@@ -55,6 +57,7 @@ struct NotebookApp: App {
         NotebookSettings.importFolioSettings()
         QuickCapture.start()
         #if os(iOS)
+        AppOpening.shared.install(.notebook)
         NotesSyncHostIntegration.install()
         #endif
         NotebookShortcuts.updateAppShortcutParameters()

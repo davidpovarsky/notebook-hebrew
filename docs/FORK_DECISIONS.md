@@ -82,3 +82,21 @@ Major product and architecture choices, and what was ruled out. Append only: add
   ordinary note. The identifier was measured to stay through atomic, coordinated and `replaceItemAt` saves and a move.
 - **Ruled out:** the path as the identity (a new note at an old path would get the old note's chat); an identifier
   written into the note (it would change what the owner wrote).
+
+## 2026-12-25: The opening: the pencil writes on the icon's page
+
+- **What:** On a full launch on iPhone and iPad the page lands, four rings lock onto it, and the pencil writes three
+  lines from right to left. One second. The Mac has none. A tap skips it. With Reduce Motion the finished picture only
+  fades in.
+- **Why:** Owner request: an opening that suits each app, as in Nook (2026-12-25).
+- **Not played:** on return from the background; in a second window; when a link, a widget, a notification or a shortcut
+  opened the app (then only the launch colour stays until it is ready); when tests launch the app with arguments, unless
+  `-AppOpening` is one of them.
+- **Why this way:** a window of its own leaves the app's screens untouched, and Core Animation keeps moving while the
+  app's own preparation holds the main thread, where a SwiftUI animation would stand still. The movement starts at
+  `willEnterForeground`, because some apps begin that work before `didActivate`.
+- **Launch screen:** it is written in `Config/Info.plist` and no longer generated, because a generated one cannot have a
+  colour.
+- **If undone:** also return the launch screen to the system background, or it keeps the opening's colour.
+- **Where:** `AppOpening.swift` (the same file in every iTorah app), `AppOpeningArt+Notebook.swift`, two places in
+  `NotebookApp`.
