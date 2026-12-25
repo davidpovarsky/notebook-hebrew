@@ -19,7 +19,7 @@ def project(text):
         if inside:
             inside = line.strip() != "};"
             continue
-        if re.match(r"\s*F2000000000000000000000[123] ", line):
+        if re.match(r"\s*(F2000000000000000000000[123]|F9000000000000000000000[12]) ", line):
             inside = line.rstrip().endswith("= {")
             continue
         kept.append(line)
@@ -44,4 +44,5 @@ change("Notebook.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.reso
 change("Notebook/AppleNotesSyncIntent.swift", intent)
 change("Notebook/HostBindings.swift", lambda _: "")
 change("Notebook/NotesSyncHostIntegration.swift", lambda _: "#if os(iOS)\n@MainActor enum NotesSyncHostIntegration { static func install() {} }\n#endif\n")
+change("Notebook/WindowActions.swift", lambda _: "#if os(iOS)\n@MainActor final class AppWindowMonitor { static let shared = AppWindowMonitor(); func start() {} }\n#endif\n")
 print("without iTorahShortcutsKit: the iOS app has no Apple Notes transport in this build")
