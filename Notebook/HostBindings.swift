@@ -1,4 +1,4 @@
-// GENERATED from iTorahShortcutsKit revision 927141c25475f99a0f2a5e1b4e2318005bc99fa1.
+// GENERATED from iTorahShortcutsKit revision 13d3e49e40267b704dbe3cfadd279c0649ef8c3c.
 // iOS-only host wrapper; body is generated unchanged by HostIntegration/install.py.
 #if os(iOS)
 // GENERATED from iTorahShortcutsKit/HostIntegration/HostBindings.swift.template.
@@ -400,6 +400,4 @@ public struct iTorahBridgeIntent:AppIntent {
         return .result(value:TriggerRequestEntity(row))
     }
 }
-
-
 #endif
