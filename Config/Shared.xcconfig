@@ -49,10 +49,11 @@ NOTEBOOK_MAC_ENTITLEMENTS =
 NOTEBOOK_MAC_ENTITLEMENTS[config=AppStore] = Config/Notebook-macOS.entitlements
 CODE_SIGN_ENTITLEMENTS[sdk=macosx*] = $(NOTEBOOK_MAC_ENTITLEMENTS)
 
-// On iPhone and iPad too, only the App Store build has iCloud's key-value store, Notebook's iCloud folder and Time
-// Sensitive notifications. Debug and Release keep the folders you hide, your reminders and the versions of your notes
-// on the device, so they run in the Simulator without a team, and on your own iPhone or iPad with a free one, which
-// can't have iCloud. In the Simulator they have the App Group.
+// On iPhone and iPad too, only the App Store build has iCloud's key-value store, Notebook's iCloud folder, Time
+// Sensitive notifications and the larger address space the mini apps' JavaScript engine needs to start. Debug and
+// Release keep the folders you hide, your reminders and the versions of your notes on the device, so they run in the
+// Simulator without a team, and on your own iPhone or iPad with a free one, which can't have iCloud. In the Simulator
+// they have the App Group.
 //
 // The app, but none of its extensions, also reads the Torah library Maayanot keeps in group.com.davidpovarsky.itorah.
 // The Simulator needs no profile for that group. The App Store build gets it from Notebook-iOS-TorahLibrary.entitlements,
