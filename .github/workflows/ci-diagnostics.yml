@@ -18,6 +18,13 @@ jobs:
           PRIVATE_PACKAGES_TOKEN: ${{ secrets.PRIVATE_PACKAGES_TOKEN }}
         run: |
           if [ -z "$PRIVATE_PACKAGES_TOKEN" ]; then echo "::error::The secret PRIVATE_PACKAGES_TOKEN is missing."; exit 1; fi
+          ask() { curl -s -o "$RUNNER_TEMP/answer" -w '%{http_code}' -H "Authorization: Bearer $PRIVATE_PACKAGES_TOKEN" "https://api.github.com/$1"; }
+          case $PRIVATE_PACKAGES_TOKEN in github_pat_*) kind=fine-grained;; ghp_*) kind=classic;; *) kind="not a GitHub token";; esac
+          case $PRIVATE_PACKAGES_TOKEN in *[[:space:]]*) kind="$kind, with a space or line break in it";; esac
+          echo "::notice::kind: $kind; user $(ask user)"
+          for kit in iTorahDiagnosticsKit iTorahShortcutsKit; do
+            echo "::notice::$kit: repository $(ask repos/davidpovarsky/$kit), contents $(ask repos/davidpovarsky/$kit/contents/Package.swift)"
+          done
           code=0
           while read -r kit revision; do
             git init -q "$RUNNER_TEMP/$kit"
