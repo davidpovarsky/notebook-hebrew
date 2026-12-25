@@ -10,6 +10,7 @@ import os
 from pathlib import Path, PurePosixPath
 import platform
 import re
+import stat
 import subprocess
 import sys
 import tempfile
@@ -18,6 +19,10 @@ REPOSITORY_URL = "https://github.com/davidpovarsky/hanlin-ai.git"
 GENERATED = ("Package.swift", "docs/agent-sdk/unified-package-manifest.json")
 RECEIPT = ".hanlin-sdk/installation.json"
 APP_INTENTS_HOST_RESOURCES = "Packages/HanlinWidgetSDK/HostResources"
+APP_INTENTS_PROJECTION_INPUTS = (
+    "AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift",
+    "AI_HLY/AI_HLY.swift",
+)
 # Read canonical manifests and graph metadata before materializing product sources.
 # Non-cone patterns deliberately exclude unrelated app resources and native blobs.
 BOOTSTRAP_PATTERNS = (
@@ -57,6 +62,17 @@ def run(arguments: list[str], *, cwd: Path | None = None, input_text: str | None
 
 def git(root: Path, *arguments: str) -> str:
     return run(["git", "-C", str(root), *arguments])
+
+
+def git_nul(root: Path, *arguments: str, input_paths: list[str] | None = None) -> str:
+    """Keep NUL-delimited filesystem names byte-exact, including CR and non-UTF8."""
+    data = None if input_paths is None else b"".join(os.fsencode(name) + b"\0" for name in input_paths)
+    result = subprocess.run(["git", "-C", str(root), *arguments], input=data,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+    if result.returncode:
+        raise RuntimeError(os.fsdecode(result.stderr).strip() or os.fsdecode(result.stdout).strip() or
+                           f"git failed with exit {result.returncode}")
+    return os.fsdecode(result.stdout)
 
 
 def read_lock(path: Path) -> dict:
@@ -103,9 +119,85 @@ def native_artifact_tools():
     return module
 
 
+def reject_external_filters(root: Path) -> None:
+    """Do not execute a consumer's clean/process driver while checking source ownership."""
+    materialized = []
+    for name in git_nul(root, "ls-files", "-z").split("\0"):
+        if not name:
+            continue
+        try:
+            info = (root / name).lstat()
+        except FileNotFoundError:
+            continue
+        if stat.S_ISREG(info.st_mode):
+            materialized.append(name)
+    if not materialized:
+        return
+    records = git_nul(root, "check-attr", "--all", "-z", "--stdin",
+                      input_paths=materialized).split("\0")
+    if records.pop() != "" or len(records) % 3:
+        raise ValueError("Cannot verify SDK Git attributes; preserve the checkout before installing")
+    for name, attribute, _ in zip(records[::3], records[1::3], records[2::3]):
+        # --all separates an absent attribute from a driver literally named
+        # 'unspecified'. Conservatively refuse every reported filter value.
+        if attribute == "filter":
+            raise ValueError(f"SDK checkout declares an external Git filter; preserve it before installing: {name}")
+
+
+def flagged_source_changes(root: Path) -> list[str]:
+    """Inspect materialized index entries that Git status deliberately omits.
+
+    Do not clear index flags: absent skip-worktree entries are the installer's
+    normal sparse checkout, and the host owns any assume-unchanged settings.
+    After rejecting external filters, use Git's built-in EOL normalization.
+    Symbolic links are compared by their target, never followed.
+    """
+    changes = []
+    filemode = git(root, "config", "--bool", "--default", "true", "--get", "core.filemode") == "true"
+    symlinks = git(root, "config", "--bool", "--default", "true", "--get", "core.symlinks") == "true"
+    for record in git_nul(root, "ls-files", "--stage", "-v", "-z").split("\0"):
+        if not record:
+            continue
+        metadata, name = record.split("\t", 1)
+        flag, mode, expected, stage = metadata.split()
+        if flag != "S" and not flag.islower():
+            continue
+        path = root / name
+        try:
+            info = path.lstat()
+        except FileNotFoundError:
+            if flag.upper() != "S":
+                changes.append(name)
+            continue
+        actual = None
+        actual_mode = None
+        if stat.S_ISLNK(info.st_mode):
+            actual_mode = "120000"
+            actual = run(["git", "-C", str(root), "hash-object", "--stdin"],
+                         input_text=os.readlink(path))
+        elif stat.S_ISREG(info.st_mode):
+            actual_mode = "100755" if info.st_mode & stat.S_IXUSR else "100644"
+            if not filemode and mode in {"100644", "100755"}:
+                actual_mode = mode
+            if mode == "120000" and not symlinks:
+                # Git represents a symlink as its raw target text on hosts
+                # configured without filesystem symlink support.
+                actual_mode = mode
+                actual = git(root, "hash-object", "--no-filters", "--", name)
+            else:
+                actual = git(root, "hash-object", "--path=" + name, "--", name)
+        if stage != "0" or actual_mode != mode or actual != expected:
+            changes.append(name)
+    return changes
+
+
 def verify_owned_changes(root: Path, receipt: dict | None) -> None:
     """Only unchanged installer-generated output may be reset during an upgrade."""
-    records = git(root, "status", "--porcelain=v1", "-z", "--untracked-files=normal").split("\0")
+    # Even status may execute an external clean/process filter. Refuse first,
+    # without altering attributes, configuration, file contents or index flags.
+    reject_external_filters(root)
+    records = git_nul(root, "status", "--porcelain=v1", "-z", "--untracked-files=normal").split("\0")
+    records += [" M " + path for path in flagged_source_changes(root)]
     native_owned = None
     for record in records:
         if not record:
@@ -120,7 +212,8 @@ def verify_owned_changes(root: Path, receipt: dict | None) -> None:
                 continue
             raise ValueError(f"SDK checkout has an actual source edit; preserve it before installing: {path}")
         expected = (receipt or {}).get("generatedSHA256", {}).get(path)
-        if not expected or not (root / path).is_file() or sha256(root / path) != expected:
+        if (not expected or (root / path).is_symlink() or not (root / path).is_file()
+                or sha256(root / path) != expected):
             raise ValueError(f"Generated SDK file was edited outside the installer: {path}")
 
 
@@ -131,8 +224,8 @@ def reset_generated(root: Path) -> None:
         tracked = subprocess.run(["git", "-C", str(root), "ls-files", "--error-unmatch", "--", name],
                                  stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
         if tracked:
-            extra = ["--ignore-skip-worktree-bits"] if name in owned else []
-            git(root, "restore", "--source=HEAD", "--staged", "--worktree", *extra, "--", name)
+            git(root, "restore", "--source=HEAD", "--staged", "--worktree",
+                "--ignore-skip-worktree-bits", "--", name)
         elif (root / name).is_file():
             (root / name).unlink()
     if owned:
@@ -330,6 +423,7 @@ def selected_package_graph(root: Path, description: dict) -> dict:
     if "HanlinScriptingWidgets" in owners:
         # AppIntents indexes this canonical table in the host main bundle.
         paths.add(APP_INTENTS_HOST_RESOURCES)
+        paths.update(APP_INTENTS_PROJECTION_INPUTS)
     records = [{**item, "products": sorted(item["products"]), "targets": sorted(item["targets"])}
                for _, item in sorted(packages.items())]
     return {"sourcePaths": sorted(paths), "filesystemPackages": records,
@@ -358,7 +452,7 @@ def source_patterns(paths: list[str]) -> list[str]:
     patterns = list(BOOTSTRAP_PATTERNS)
     for path in paths:
         escaped = "".join(chr(92) + character if character in "\\*?[]" else character for character in path)
-        patterns.append("/" + escaped + ("" if path.endswith((".py", "/Package.swift")) else "/"))
+        patterns.append("/" + escaped + ("" if path in APP_INTENTS_PROJECTION_INPUTS or path.endswith((".py", "/Package.swift")) else "/"))
     return list(dict.fromkeys(patterns))
 
 
@@ -378,11 +472,15 @@ def prepare_checkout(host: Path, lock: dict, relative: str, repository: str = RE
         receipt_path = destination / RECEIPT
         receipt = json.loads(receipt_path.read_text()) if receipt_path.exists() else None
         verify_owned_changes(destination, receipt)
+        current_revision = git(destination, "rev-parse", "HEAD")
+        # Fetch the requested revision before resetting the installed profile or
+        # removing its selected sources. An unavailable revision must leave the
+        # existing installation usable, including its receipt and sparse paths.
+        if current_revision != lock["revision"] and not has_commit(destination, lock["revision"]):
+            git(destination, "fetch", "--no-tags", "--depth=1", "origin", lock["revision"])
         reset_generated(destination)
         sparse_checkout(destination, BOOTSTRAP_PATTERNS, materialize=True)
-        if git(destination, "rev-parse", "HEAD") != lock["revision"]:
-            if not has_commit(destination, lock["revision"]):
-                git(destination, "fetch", "--no-tags", "--depth=1", "origin", lock["revision"])
+        if current_revision != lock["revision"]:
             git(destination, "checkout", "--detach", lock["revision"])
     else:
         destination.parent.mkdir(parents=True, exist_ok=True)
@@ -447,6 +545,10 @@ def install(host: Path, lock_path: Path, destination: str, cache: Path,
         # The full application manifest inventories its original Swift/resource
         # files. Regenerate only after this selected source tree is materialized.
         description = generate_profile(root, lock["products"])
+        # This second generation can change the owned manifest after sources
+        # arrive. Preserve its hashes before validation can interrupt install.
+        receipt["generatedSHA256"] = generated_hashes(root)
+        write_json(root / RECEIPT, receipt)
         regenerated_graph = selected_package_graph(root, description)
         if regenerated_graph != graph:
             raise ValueError("Selected package closure changed after source materialization")

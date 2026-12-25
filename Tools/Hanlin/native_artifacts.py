@@ -729,72 +729,12 @@ def selected_records(catalog: dict, targets: list[str] | None, support: bool) ->
     return records
 
 
-def check_cached_libffi(root: Path, revision: str, item: dict, *, repair_cache: Path | None = None) -> None:
-    """Sparse checkout can remove tracked metadata while leaving both ignored archives.
-
-    A directory receipt does not prove the files survived. Restore only absent
-    Git-tracked members, after matching both Git and the exact published ZIP.
-    Never replace a binary, a modified file or a symlink.
-    """
-    name = TARGETS["Libffi"]
-    destination = root / name
-    _, originals = pinned_files(root, (name,), revision)
-    if not originals or name + "/Info.plist" not in originals:
-        raise ValueError("Missing pinned Libffi metadata")
-    expected = {destination / str(relative(row["binary"])): row["binarySHA256"]
-                for row in item["libraries"]}
-    if not expected:
-        raise ValueError("Missing published Libffi slices")
-    for path in [*expected, *(root / key for key in originals)]:
-        for current in (path, *path.parents):
-            if current == root:
-                break
-            if current.is_symlink():
-                raise ValueError(f"Unexpected Libffi symlink: {current}")
-    missing = []
-    for key, content in originals.items():
-        path = root / key
-        if not path.exists():
-            missing.append(key)
-        elif not path.is_file() or path.read_bytes() != content:
-            raise ValueError(f"Modified installed Libffi metadata: {key}")
-    if not missing:
-        # Both callers still verify the complete framework identity.
-        return
-    for path, checksum in expected.items():
-        if not path.is_file() or digest(path) != checksum:
-            raise ValueError(f"Missing or modified installed Libffi slice: {path}")
-    if repair_cache is None:
-        raise ValueError("Incomplete cached Libffi metadata; run the installer again")
-    archive_path = download(item, repair_cache)
-    if digest(archive_path) != item["checksum"] or archive_path.stat().st_size != item["bytes"]:
-        raise ValueError("Libffi archive identity changed")
-    with zipfile.ZipFile(archive_path) as archive:
-        archive_members(archive, item["root"])
-        for key, content in originals.items():
-            member = archive.getinfo(item["root"] + "/" + PurePosixPath(key).relative_to(name).as_posix())
-            if (member.is_dir() or stat.S_ISLNK(member.external_attr >> 16)
-                    or archive.read(member) != content):
-                raise ValueError(f"Published Libffi metadata differs from pinned source: {key}")
-    if source_commit(root) != revision:
-        raise ValueError("Libffi source revision changed")
-    for key in missing:
-        path = root / key
-        inside(root, path)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("xb") as output:
-            output.write(originals[key])
-    check_cached_libffi(root, revision, item)
-
-
 def verify_installed_source(catalog: dict, root: Path, targets: list[str] | None, support: bool) -> dict:
     if catalog["state"] != "published":
         raise ValueError("Only a published, readback-verified catalog can be checked")
     revision = verify_source_inputs(catalog, root)
     records = selected_records(catalog, targets, support)
     for item in records:
-        if item["target"] == "Libffi":
-            check_cached_libffi(root, revision, item)
         if item["kind"] == "xcframework":
             framework = root / item["installPath"]
             inside(root, framework)
@@ -861,6 +801,58 @@ def verify_pristine_tracked_libffi(root: Path, staged: Path, revision: str) -> N
         raise ValueError("Tracked Libffi source inventory is incomplete")
 
 
+
+def cached_xcframework_complete(root: Path, revision: str, item: dict, cache: Path) -> bool:
+    """Check cached trees that Git sparse materialization can prune.
+
+    Git-ignored native payloads survive sparse checkout, but tracked metadata
+    and headers in the same tree can disappear while its root and receipt stay.
+    Reuse the immutable published archive to distinguish missing original nodes
+    from edits. Only an exact remaining subset may enter the original repair
+    path; never replace edited members or discard additional local inputs.
+    """
+    tracked = subprocess.check_output(["git", "-C", str(root), "ls-tree", "-r", "-z",
+                                       revision, "--", item["installPath"]])
+    if not tracked:
+        return True  # Sparse checkout cannot prune a wholly untracked artifact.
+    destination = root / item["installPath"]
+    inside(root, destination)
+    archive_path = download(item, cache)
+    missing, expected = [], set()
+    with zipfile.ZipFile(archive_path) as archive:
+        for member in archive_members(archive, item["root"]):
+            name = PurePosixPath(*PurePosixPath(member.filename.rstrip("/")).parts[1:])
+            expected.add(str(name))
+            path = destination / name
+            inside(destination, path)
+            try:
+                actual = path.lstat()
+            except FileNotFoundError:
+                missing.append(str(name))
+                continue
+            mode = member.external_attr >> 16
+            if member.is_dir():
+                matches = stat.S_ISDIR(actual.st_mode)
+                if stat.S_IFMT(mode):
+                    matches = matches and stat.S_IMODE(actual.st_mode) == stat.S_IMODE(mode)
+            elif stat.S_ISLNK(mode):
+                matches = stat.S_ISLNK(actual.st_mode) and os.readlink(path).encode() == archive.read(member)
+            else:
+                matches = (stat.S_ISREG(actual.st_mode) and actual.st_size == member.file_size
+                           and stat.S_IMODE(actual.st_mode) == ((mode & 0o777) or 0o644))
+                if matches:
+                    with archive.open(member) as source:
+                        matches = digest(path) == hashlib.file_digest(source, "sha256").hexdigest()
+            if not matches:
+                raise ValueError(f"Cached native artifact member differs from published archive: {path}")
+    if not missing:
+        return True
+    present = {".", *(str(path.relative_to(destination)) for path in destination.rglob("*"))}
+    if present - expected:
+        raise ValueError("Refusing to replace incomplete cached native artifact with additional inputs")
+    return False
+
+
 def install(catalog: dict, root: Path, cache: Path, targets: list[str] | None, support: bool) -> None:
     if catalog["state"] != "published":
         raise ValueError("Only a published, readback-verified catalog can be installed")
@@ -871,6 +863,8 @@ def install(catalog: dict, root: Path, cache: Path, targets: list[str] | None, s
     for item in records:
         names = [item["installPath"]] if item["kind"] == "xcframework" else item["installPaths"]
         cached = all(receipt["paths"].get(name) == item["checksum"] and (root / name).exists() for name in names)
+        if cached and item["kind"] == "xcframework":
+            cached = cached_xcframework_complete(root, revision, item, cache)
         widget = item["target"] == "HanlinExpoWidgetRuntimeSupport"
         legacy_widget = cached and widget and not receipt.get("preparedSourceSHA256")
         if cached and widget:
@@ -881,8 +875,6 @@ def install(catalog: dict, root: Path, cache: Path, targets: list[str] | None, s
             # archive before recording it, rather than blessing arbitrary bytes.
             cached = bool(owned)
         if cached:
-            if item["target"] == "Libffi":
-                check_cached_libffi(root, revision, item, repair_cache=cache)
             if item["kind"] == "xcframework":
                 framework = root / item["installPath"]
                 inside(root, framework)
