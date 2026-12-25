@@ -267,19 +267,19 @@ extension NotesSyncWave3UITests {
         let captureToggle = app.switches["notebook.actions.capture"].firstMatch
         XCTAssertTrue(captureToggle.waitForExistence(timeout: 10))
         XCTAssertEqual(captureToggle.value as? String, "0")
-        captureToggle.tap()
+        flip(captureToggle)
         XCTAssertEqual(captureToggle.value as? String, "1")
-        captureToggle.tap()
+        flip(captureToggle)
         XCTAssertEqual(captureToggle.value as? String, "0")
         let diagnostics = app.switches["אבחון אוטומטי"].firstMatch
         XCTAssertEqual(diagnostics.value as? String, "0")
-        diagnostics.tap()
+        flip(diagnostics)
         let allow = app.alerts.buttons["אישור"].firstMatch
         XCTAssertTrue(allow.waitForExistence(timeout: 5))
         allow.tap()
         XCTAssertTrue(app.alerts.firstMatch.waitForNonExistence(timeout: 5))
         XCTAssertEqual(diagnostics.value as? String, "1")
-        diagnostics.tap()
+        flip(diagnostics)
         XCTAssertEqual(diagnostics.value as? String, "0")
         app.buttons["notebook.support.report"].tap()
         let report = app.staticTexts["host_diagnostics_json"]
@@ -290,5 +290,11 @@ extension NotesSyncWave3UITests {
         capture("notebook-support-he")
         app.buttons["host_diagnostics_cancel"].tap()
         XCTAssertTrue(report.waitForNonExistence(timeout: 5))
+    }
+
+    /// A row's switch is at its end, the left in Hebrew, and a tap in the middle of the row does nothing.
+    private func flip(_ row: XCUIElement) {
+        let control = row.switches.firstMatch
+        (control.exists ? control : row).tap()
     }
 }
