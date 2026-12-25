@@ -32,6 +32,7 @@ public struct NotebookScene: Scene {
                 #if ITORAH_BOARD
                 .notebookBoardSheet()
                 #endif
+                .notebookBoards()
                 .onAppear {
                     workspace.start()
                     AppIconStore.shared.start()
@@ -255,6 +256,12 @@ public struct NotebookScene: Scene {
                 }
                 // The main window's: a note's own window has no pens to draw with. A PDF is drawn on too.
                 .disabled(!workspace.isMainWindowInFront || (workspace.note == nil && workspace.currentPDF == nil))
+                if NotebookBoards.isAvailable {
+                    Button { workspace.editor.insertBoard() } label: {
+                        Label(String(localized: "Board", bundle: .module), systemImage: "rectangle.on.rectangle.angled")
+                    }
+                    .disabled(!workspace.isMainWindowInFront || workspace.note == nil)
+                }
                 Divider()
                 formatButton(.indent, #selector(MarkdownTextView.indentLines(_:)), "]", [.command, .option], name: String(localized: "Increase Indent", bundle: .module))
                 formatButton(.outdent, #selector(MarkdownTextView.outdentLines(_:)), "[", [.command, .option], name: String(localized: "Decrease Indent", bundle: .module))

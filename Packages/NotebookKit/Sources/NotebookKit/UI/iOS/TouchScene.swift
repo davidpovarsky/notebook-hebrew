@@ -35,6 +35,7 @@ public struct NotebookScene: Scene {
                 #if ITORAH_BOARD
                 .notebookBoardSheet()
                 #endif
+                .notebookBoards()
                 .onAppear {
                     #if DEBUG
                     DebugRemote.startIfRequested(workspace: workspace)

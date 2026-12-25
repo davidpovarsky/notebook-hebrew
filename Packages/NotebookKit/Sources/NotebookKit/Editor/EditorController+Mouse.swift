@@ -128,11 +128,11 @@ extension EditorController {
             if event.clickCount == 1, selected.length > range.length, NSIntersectionRange(selected, range) == range { return false }
             textView.window?.makeFirstResponder(textView)
             setSelection(range)
-            // A double-click opens a drawing for drawing, and any other picture in Quick Look.
+            // A double-click opens a drawing for drawing, a board to work on, and any other picture in Quick Look.
             if event.clickCount >= 2, let drawing = drawing(at: range) {
                 beginDrawing(in: drawing)
             } else if event.clickCount >= 2, let url {
-                delegate?.editor(self, quickLook: url)
+                openPicture(url)
             } else {
                 dragObjectIfMoved(range, from: event)
             }
@@ -271,6 +271,9 @@ extension EditorController {
             if let drawing = drawing(at: range) {
                 add(String(localized: "Edit Drawing", bundle: .module), #selector(MarkdownTextView.editDrawing(_:)), "pencil.tip.crop.circle", drawing)
             }
+            if let url, opensBoard(url) {
+                add(String(localized: "Edit Board", bundle: .module), #selector(MarkdownTextView.editBoard(_:)), "rectangle.on.rectangle.angled", url)
+            }
             if let url {
                 add(String(localized: "Quick Look", bundle: .module), #selector(MarkdownTextView.quickLookSelection(_:)), "eye", url)
                 add(String(localized: "Show in Finder", bundle: .module), #selector(MarkdownTextView.revealSelection(_:)), "folder", url)
@@ -367,6 +370,11 @@ extension MarkdownTextView {
     @objc func editDrawing(_ sender: NSMenuItem) {
         guard let picture = sender.representedObject as? URL else { return }
         controller?.beginDrawing(in: picture)
+    }
+
+    @objc func editBoard(_ sender: NSMenuItem) {
+        guard let picture = sender.representedObject as? URL else { return }
+        controller?.openPicture(picture)
     }
 
     @objc func revealSelection(_ sender: NSMenuItem) {

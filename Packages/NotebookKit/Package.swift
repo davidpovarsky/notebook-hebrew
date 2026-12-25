@@ -56,9 +56,14 @@ let package = Package(
     ]
 )
 
-// Development opt-in while the shared SDK lives in a monorepo subdirectory.
-if let path = ProcessInfo.processInfo.environment["ITORAH_BOARD_PACKAGE"], path.hasPrefix("/") {
-    package.dependencies.append(.package(name: "iTorahBoardKit", path: path))
+// Boards, with the board editor the iTorah apps share: from the pinned Vendor/UnifiedDocuments (or the checkout given
+// for it), or the package given by itself. Without any of them NotebookKit builds without boards.
+let environment = ProcessInfo.processInfo.environment
+let unifiedDocuments = environment["NOTEBOOK_UNIFIED_DOCUMENTS_ROOT"]
+    ?? URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../Vendor/UnifiedDocuments").standardizedFileURL.path
+let boards = environment["ITORAH_BOARD_PACKAGE"] ?? unifiedDocuments + "/Modules/iTorahBoardKit"
+if boards.hasPrefix("/"), FileManager.default.fileExists(atPath: boards + "/Package.swift") {
+    package.dependencies.append(.package(name: "iTorahBoardKit", path: boards))
     for target in package.targets where target.name == "NotebookKit" || target.name == "NotebookKitTests" {
         target.dependencies += [
             .product(name: "iTorahBoardKit", package: "iTorahBoardKit"),
@@ -66,7 +71,7 @@ if let path = ProcessInfo.processInfo.environment["ITORAH_BOARD_PACKAGE"], path.
         ]
         target.swiftSettings = (target.swiftSettings ?? []) + [.define("ITORAH_BOARD")]
     }
-    if let unified = ProcessInfo.processInfo.environment["ITORAH_UNIFIED_BOARD_PACKAGE"], unified.hasPrefix("/") {
+    if let unified = environment["ITORAH_UNIFIED_BOARD_PACKAGE"], unified.hasPrefix("/") {
         package.dependencies.append(.package(name: "UnifiedBoardDocuments", path: unified))
         for target in package.targets where target.name == "NotebookKit" || target.name == "NotebookKitTests" {
             target.dependencies.append(.product(name: "UnifiedBoardDocuments", package: "UnifiedBoardDocuments"))
