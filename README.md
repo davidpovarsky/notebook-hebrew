@@ -596,6 +596,9 @@ screens.
   Home Screen, the Lock Screen and the Mac's desktop, and a control for Control Center, the Lock Screen and the iPhone's
   Action button: Notebook opens with a new note in the default folder, the caret in its title. In a shortcut of your
   own it takes text for the note to start with.
+- **A report when something goes wrong.** On iPhone and iPad, Settings › Shortcuts and Diagnostics prepares a report with
+  the versions of the app and the system, which you read before you share it. Automatic diagnostics are off until you
+  allow them, and never hold the text, name or place of a note.
 - **Widgets for the day.** Today shows the to-dos for today and the overdue ones, as Reminders does, and ticks them
   off from the Home Screen, writing the tick into the note the next time Notebook opens; Note shows a note of your
   choice, styled as in the note, on the Home Screen, the Lock Screen or the Mac's desktop. Notebook keeps what they

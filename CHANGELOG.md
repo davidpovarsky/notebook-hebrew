@@ -37,6 +37,10 @@ versions follow [semantic versioning](https://semver.org).
 
 - On iPad, two actions in Shortcuts, Get App Window Location and Get App Window Details, tell where Notebook's window is
   on the screen and how large it is, and which side is free for another app.
+- On iPhone and iPad, Settings › Shortcuts and Diagnostics. You can prepare a support report, read it and then share it,
+  and allow automatic diagnostics, which are off until you do and never hold the text, name or place of a note. With
+  Create Notes from Menu Items on, an action in Shortcuts, Create Note from Menu Item, makes a note of an item in a menu
+  once you confirm it.
 - Notes about a Torah source, in the source's panel: Add Note makes an ordinary note that starts with a link to the
   source, which opens it again when it is in the library on the device, and the panel lists the notes about it and,
   under In Documents, every note that links to it or quotes it.

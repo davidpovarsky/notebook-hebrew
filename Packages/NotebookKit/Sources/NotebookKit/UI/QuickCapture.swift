@@ -15,8 +15,10 @@ public enum QuickCapture {
     public static func start() {
         NewNoteIntent.makeNote = { text in
             let workspace = Workspace.shared
-            guard await workspace.newNoteFromOutside(text: text) != nil else {
-                throw workspace.locations.isEmpty ? NewNoteIntentError.noLocation : .notMade
+            try await NotebookOperation.measure(.capture) {
+                guard await workspace.newNoteFromOutside(text: text) != nil else {
+                    throw workspace.locations.isEmpty ? NewNoteIntentError.noLocation : .notMade
+                }
             }
         }
         takeFromExtensions()
