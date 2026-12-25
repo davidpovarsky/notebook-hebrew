@@ -10,12 +10,15 @@ import os
 from pathlib import Path, PurePosixPath
 import platform
 import re
+import shlex
+import shutil
 import stat
 import subprocess
 import sys
 import tempfile
 
-REPOSITORY_URL = "https://github.com/davidpovarsky/hanlin-ai.git"
+DEFAULT_REPOSITORY = "davidpovarsky/hanlin-ai"
+REPOSITORY_URL = f"https://github.com/{DEFAULT_REPOSITORY}.git"
 GENERATED = ("Package.swift", "docs/agent-sdk/unified-package-manifest.json")
 RECEIPT = ".hanlin-sdk/installation.json"
 APP_INTENTS_HOST_RESOURCES = "Packages/HanlinWidgetSDK/HostResources"
@@ -30,6 +33,9 @@ BOOTSTRAP_PATTERNS = (
     "/Scripts/SDK/", "/Scripts/CI/IntegrationValidation/project_graph.py",
     "/Scripts/ProductSplit/extension_inventory.py",
     "/Packages/*/Package.swift", "/AI_HLY.xcodeproj/project.pbxproj",
+    # Packages may depend on a retained original nested in their own Vendor folder;
+    # the generator reads that manifest before any product source is materialized.
+    "/Packages/*/Vendor/*/Package.swift",
     "/Packages/HanlinExpoNativeAPI/Sources/Package.swift",
     "/Packages/HanlinExpoNativeAPI/Artifacts/Package.swift",
     "/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
@@ -89,7 +95,34 @@ def read_lock(path: Path) -> dict:
         raise ValueError("SDK products must be exact public product names")
     if len(set(products)) != len(products):
         raise ValueError("SDK product selection contains duplicate names")
-    return {"revision": revision, "products": products}
+    repository = value.get("repository", DEFAULT_REPOSITORY)
+    if not isinstance(repository, str) or not re.fullmatch(
+            r"[A-Za-z0-9_][A-Za-z0-9_.-]*/[A-Za-z0-9_][A-Za-z0-9_.-]*", repository):
+        raise ValueError("The optional SDK repository must be a GitHub owner/name")
+    result = {"revision": revision, "products": products}
+    if repository != DEFAULT_REPOSITORY:
+        result["repository"] = repository
+    return result
+
+
+def use_locked_repository(lock: dict) -> str:
+    """Make the source and its native archives come from the one locked repository."""
+    # native_artifacts.py runs both as a child process and as a freshly loaded
+    # module, including from later checks; the environment reaches all of them.
+    repository = lock.get("repository", DEFAULT_REPOSITORY)
+    os.environ["HANLIN_SDK_REPOSITORY"] = repository
+    return f"https://github.com/{repository}.git"
+
+
+def clone_login_options(repository: str) -> list[str]:
+    """Let a non-public SDK checkout use the machine's existing gh login."""
+    executable = shutil.which("gh")
+    if repository == REPOSITORY_URL or not repository.startswith("https://github.com/") or not executable:
+        return []
+    # Stored in the checkout because a blob-filtered clone keeps fetching later.
+    # It names the helper only; the token stays in gh. Git's own helpers go first.
+    helper = "!" + shlex.quote(Path(executable).as_posix()) + " auth git-credential"
+    return ["-c", "credential.https://github.com.helper=" + helper]
 
 
 def destination_path(host: Path, relative: str) -> Path:
@@ -487,10 +520,10 @@ def prepare_checkout(host: Path, lock: dict, relative: str, repository: str = RE
         with tempfile.TemporaryDirectory(prefix=".hanlin-sdk-clone-", dir=destination.parent) as temporary:
             checkout = Path(temporary) / "checkout"
             if source_cache:
-                run(["git", "clone", "--shared", "--no-checkout", str(source_cache), str(checkout)])
+                run(["git", "clone", *clone_login_options(repository), "--shared", "--no-checkout", str(source_cache), str(checkout)])
                 git(checkout, "remote", "set-url", "origin", repository)
             else:
-                run(["git", "clone", "--filter=blob:none", "--no-checkout", repository, str(checkout)])
+                run(["git", "clone", *clone_login_options(repository), "--filter=blob:none", "--no-checkout", repository, str(checkout)])
             if not has_commit(checkout, lock["revision"]):
                 git(checkout, "fetch", "--no-tags", "--depth=1", "origin", lock["revision"])
             sparse_checkout(checkout, BOOTSTRAP_PATTERNS, materialize=False)
@@ -522,9 +555,10 @@ def generate_profile(root: Path, products: list[str]) -> dict:
 
 
 def install(host: Path, lock_path: Path, destination: str, cache: Path,
-            *, repository: str = REPOSITORY_URL, source_cache: Path | None = None) -> dict:
+            *, repository: str | None = None, source_cache: Path | None = None) -> dict:
     host = host.resolve(strict=True)
     lock = read_lock(lock_path)
+    repository = repository or use_locked_repository(lock)
     root, _ = prepare_checkout(host, lock, destination, repository, source_cache)
     receipt = {"schemaVersion": 1, "repository": repository, "revision": lock["revision"],
                "products": lock["products"], "state": "source-ready",
@@ -587,6 +621,7 @@ def install(host: Path, lock_path: Path, destination: str, cache: Path,
 
 def check(host: Path, lock_path: Path, relative: str) -> dict:
     lock = read_lock(lock_path)
+    use_locked_repository(lock)
     root = destination_path(host.resolve(strict=True), relative)
     receipt = json.loads((root / RECEIPT).read_text())
     verify_owned_changes(root, receipt)

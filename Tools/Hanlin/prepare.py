@@ -10,9 +10,9 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ORIGINAL = HERE / "install-original.py"
-ORIGINAL_SHA256 = "67a1dd0ffc0e9d288f199d5c2567d86648993d702db78b1cf8a016f8a20df847"
+ORIGINAL_SHA256 = "e01a73186ddb3352f4ed563d8fa6840c006fff3cad4136b1a4b01f32b172539c"
 NATIVE_HELPER = HERE / "native_artifacts.py"
-NATIVE_HELPER_SHA256 = "585a5fec78f31e0040166a30c92d46c44e851eb48c17050770ef865afb384bb8"
+NATIVE_HELPER_SHA256 = "2f0bf03ee6a158c4cc281060c6a0a469a16f7aacb12a2d65fbb18e17725bc8db"
 
 
 def main():

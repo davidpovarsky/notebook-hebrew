@@ -20,7 +20,12 @@ import tempfile
 import urllib.request
 import zipfile
 
-REPOSITORY = "davidpovarsky/hanlin-ai"
+DEFAULT_REPOSITORY = "davidpovarsky/hanlin-ai"
+# The installer sets this from the host lock, so a host can use a private copy of
+# the SDK. A catalog naming any other repository is still refused.
+REPOSITORY = os.environ.get("HANLIN_SDK_REPOSITORY") or DEFAULT_REPOSITORY
+if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*/[A-Za-z0-9_][A-Za-z0-9_.-]*", REPOSITORY):
+    raise SystemExit("HANLIN_SDK_REPOSITORY must be a GitHub owner/name")
 ROOT = Path(__file__).resolve().parents[2]
 TARGETS = {
     **{name: f"Packages/HanlinExpoRuntime/Artifacts/{name}.xcframework" for name in (
@@ -692,6 +697,25 @@ def verify(catalog: dict, assets: Path) -> None:
     print("Verified every ZIP checksum, archive path and native slice hash.", flush=True)
 
 
+def fetch_asset(url: str, target: Path) -> None:
+    """Fetch one release asset; callers verify its bytes."""
+    if REPOSITORY == DEFAULT_REPOSITORY:
+        request = urllib.request.Request(url, headers={"User-Agent": "HanlinSDK-native-artifacts/1"})
+        with urllib.request.urlopen(request, timeout=60) as source, target.open("wb") as stream:
+            shutil.copyfileobj(source, stream, length=1024 * 1024)
+        return
+    # GitHub answers 404 for a private repository's plain asset URL. Let gh use
+    # the login already on this machine, so no token passes through this code.
+    if not shutil.which("gh"):
+        raise ValueError(f"Downloading from {REPOSITORY} requires the GitHub CLI (gh) with an existing login")
+    tag, name = url.rsplit("/", 2)[-2:]
+    result = subprocess.run(["gh", "release", "download", tag, "--repo", REPOSITORY, "--pattern", name,
+                             "--output", str(target), "--clobber"],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    if result.returncode:
+        raise ValueError(f"Cannot download {name} from {REPOSITORY}: {result.stderr.strip()}")
+
+
 def download(item: dict, cache: Path) -> Path:
     cache.mkdir(parents=True, exist_ok=True)
     path = cache / f"{item['checksum']}-{item['archive']}"
@@ -699,9 +723,7 @@ def download(item: dict, cache: Path) -> Path:
         return path
     temporary = path.with_suffix(".partial")
     try:
-        request = urllib.request.Request(item["url"], headers={"User-Agent": "HanlinSDK-native-artifacts/1"})
-        with urllib.request.urlopen(request, timeout=60) as source, temporary.open("wb") as target:
-            shutil.copyfileobj(source, target, length=1024 * 1024)
+        fetch_asset(item["url"], temporary)
         if digest(temporary) != item["checksum"] or temporary.stat().st_size != item["bytes"]:
             raise ValueError(f"Downloaded artifact checksum/size mismatch: {item['archive']}")
         temporary.replace(path)
@@ -980,9 +1002,10 @@ def publish(catalog_path: Path, assets: Path, allow_selected: bool) -> dict:
     remote = json.loads(gh("api", f"repos/{REPOSITORY}/releases/tags/{tag}"))
     catalog_assets = [item for item in remote["assets"] if item["name"] == "native-artifacts.json"]
     if catalog_assets:
-        request = urllib.request.Request(catalog_assets[0]["browser_download_url"])
-        with urllib.request.urlopen(request, timeout=30) as response:
-            existing_catalog = json.loads(response.read())
+        with tempfile.TemporaryDirectory(prefix="hanlin-sdk-catalog-") as temporary:
+            existing_path = Path(temporary) / "native-artifacts.json"
+            fetch_asset(catalog_assets[0]["browser_download_url"], existing_path)
+            existing_catalog = json.loads(existing_path.read_text())
         if (existing_catalog.get("inputSHA256") != catalog["inputSHA256"] or
             existing_catalog.get("artifacts") != catalog["artifacts"] or
             existing_catalog.get("supportArtifacts") != catalog["supportArtifacts"]):
