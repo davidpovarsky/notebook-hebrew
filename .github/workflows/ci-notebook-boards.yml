@@ -10,17 +10,11 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {job: app-ios, xcode: '27.2'}
-          - {job: tests-kit, xcode: '27.0'}
-    name: ${{ matrix.job }}
+    name: boards
     runs-on: xcode-27
     timeout-minutes: 120
     env:
-      DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
     steps:
       - uses: actions/checkout@v7.0.1
         with: {persist-credentials: false}
@@ -37,8 +31,12 @@ jobs:
           python3 -u Tools/Hanlin/prepare-app.py
           python3 Tools/Torah/prepare-corpus.py --without-search > corpus.env
           cat corpus.env
-      - name: ${{ matrix.job }}
-        run: bash .github/ci-merge.sh ${{ matrix.job }}
+      - name: tests-kit
+        run: bash .github/ci-merge.sh tests-kit
+      - name: app-ios
+        if: ${{ !cancelled() }}
+        env: {DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer}
+        run: bash .github/ci-merge.sh app-ios
       - uses: actions/upload-artifact@v7.0.2
         if: ${{ !cancelled() }}
-        with: {name: "${{ matrix.job }}", path: out, retention-days: 3}
+        with: {name: boards, path: out, retention-days: 3}
