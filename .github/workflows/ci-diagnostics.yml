@@ -1,0 +1,54 @@
+# Temporary, on ci/diagnostics-20261225 only: compiles and tests the diagnostics branch. Never merge it.
+name: CI diagnostics
+on:
+  push:
+    branches: [ci/diagnostics-20261225]
+permissions:
+  contents: read
+concurrency:
+  group: ci-diagnostics
+  cancel-in-progress: true
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {job: tests-save, xcode: '27.0'}
+          - {job: app-ios, xcode: '27.2'}
+    name: ${{ matrix.job }}
+    runs-on: xcode-27
+    timeout-minutes: 120
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7.1.0
+        with: {python-version: '3.12'}
+      - name: Give the build read access to the private packages
+        if: matrix.job == 'app-ios'
+        env:
+          PRIVATE_PACKAGES_TOKEN: ${{ secrets.PRIVATE_PACKAGES_TOKEN }}
+        run: |
+          if [ -z "$PRIVATE_PACKAGES_TOKEN" ]; then echo "::error::The secret PRIVATE_PACKAGES_TOKEN is missing."; exit 1; fi
+          for kit in iTorahDiagnosticsKit iTorahShortcutsKit; do
+            git config --global "url.https://x-access-token:$PRIVATE_PACKAGES_TOKEN@github.com/davidpovarsky/$kit.insteadOf" "https://github.com/davidpovarsky/$kit"
+            git ls-remote -q "https://github.com/davidpovarsky/$kit" HEAD
+          done
+      - name: Prepare the dependencies
+        run: |
+          git submodule update --init --depth 1 -- Vendor/UnifiedDocuments
+          hanlin=$(python3 -c 'import json; print(json.load(open("Tools/Hanlin/HanlinSDK.lock.json"))["revision"])')
+          git init -q Vendor/HanlinSDK
+          git -C Vendor/HanlinSDK remote add origin https://github.com/davidpovarsky/hanlin-ai.git
+          git -C Vendor/HanlinSDK fetch -q --no-tags --depth=1 origin "$hanlin"
+          git -C Vendor/HanlinSDK checkout -q --detach "$hanlin"
+          python3 -u Tools/Hanlin/prepare-app.py
+          python3 Tools/Torah/prepare-corpus.py --without-search > corpus.env
+          cat corpus.env
+      - name: ${{ matrix.job }}
+        run: bash .github/ci-diagnostics.sh ${{ matrix.job }}
+      - uses: actions/upload-artifact@v7.0.2
+        if: ${{ !cancelled() }}
+        with: {name: "${{ matrix.job }}", path: out, retention-days: 3}
