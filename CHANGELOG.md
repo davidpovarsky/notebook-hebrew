@@ -68,6 +68,7 @@ versions follow [semantic versioning](https://semver.org).
   ticked before are kept.
 - On the Mac, in a table cell that mixes Hebrew and English, the caret before an English word is at its start rather
   than at its far end, and the arrow keys and clicks go to the same place.
+- In Hebrew, the welcome screen reads in the right order where English words come in.
 - A PDF export you cancel on iPhone or iPad leaves nothing behind, and the next one starts afresh.
 - On iPhone and iPad, a save asked for while another one was failing is tried again instead of being dropped.
 - Widgets no longer offer notes that are gone, and choosing a note for one searches all of your notes.
