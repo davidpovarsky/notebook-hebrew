@@ -194,6 +194,147 @@ final class NotebookWorkspaceTorahOwnershipTests: XCTestCase {
         return .init(textFetcher: { _, _ in document }, linksFetcher: { _, _ in [] }, topicsFetcher: { _, _ in [] })
     }
 
+    // MARK: - Notes about a source
+
+    private func runtime(library: NotebookTorahLibrary?) -> NotebookWorkspaceTorahRuntime {
+        .init(repository: repository(), resolveSource: { _ in Self.resolved }, validateHost: {}, library: library)
+    }
+
+    func testNoteActionsComeOnlyWithTheirLibraryAndNoTabIsOffered() async throws {
+        let (workspace, _, _) = try await fixture()
+        let host = host()
+        let without = runtime(library: nil)
+        host.install(without)
+        try await presentInspector(host, in: workspace)
+        XCTAssertNil(host.actions.onAddNote)
+        XCTAssertNil(host.actions.onOpenRelatedDocument)
+        XCTAssertFalse(host.configuration(of: without).availableTools.contains(.relatedDocuments))
+
+        let with = runtime(library: NotebookTorahLibrary())
+        host.install(with)
+        try await presentInspector(host, in: workspace)
+        let actions = host.actions
+        XCTAssertNotNil(actions.onAddNote)
+        XCTAssertNotNil(actions.onOpenNote)
+        XCTAssertNotNil(actions.onDeleteNote)
+        XCTAssertTrue(actions.noteActionUnlinksSource)
+        XCTAssertNotNil(actions.onOpenRelatedDocument)
+        XCTAssertNotNil(actions.onUnlinkRelatedDocument)
+        XCTAssertNil(actions.onOpenInNewTab)
+        XCTAssertTrue(host.configuration(of: with).availableTools.contains(.relatedDocuments))
+    }
+
+    func testAddingANoteMakesAFileWithTheLinkAndLeavesTheOpenNoteAlone() async throws {
+        let (workspace, first, _) = try await fixture()
+        let host = host()
+        host.install(runtime(library: NotebookTorahLibrary()))
+        try await presentInspector(host, in: workspace)
+        // Without a folder of its own the note would go to this machine's default library.
+        workspace.selectedFolder = first.deletingLastPathComponent()
+        let folder = try XCTUnwrap(workspace.folderForNewNote)
+        guard folder.path == first.deletingLastPathComponent().path else { return XCTFail("Not the fixture's folder") }
+        try XCTUnwrap(host.actions.onAddNote)(Self.resolved, { XCTFail("The panel is closed before the note is made") })
+        try await until { workspace.currentURL != first && workspace.note?.isLoaded == true }
+        XCTAssertNil(host.selection)
+        let made = try XCTUnwrap(workspace.currentURL)
+        XCTAssertEqual(made.lastPathComponent, "בראשית א א.md")
+        XCTAssertEqual(try String(contentsOf: made, encoding: .utf8),
+                       "[בראשית א א](torah-source://fixture/Genesis%201%3A1)\n\n")
+        XCTAssertEqual(try String(contentsOf: first, encoding: .utf8), "Private selected note text\n")
+    }
+
+    /// The panel can be on a source whose text the repository doesn't keep; its name is only in that text.
+    func testRelatedDocumentsIncludeAQuotationOfASourceNotReadYet() async throws {
+        let (workspace, _, _) = try await fixture()
+        workspace.editor.insert("בראשית\n(בראשית א א)\n")
+        let library = NotebookTorahLibrary()
+        let original = repository()
+        let unread = TorahInspectorRepository(textFetcher: { reference, provider in
+            try await original.document(for: reference, providerID: provider)
+        }, notesFetcher: library.notesFetcher, relatedDocumentsFetcher: library.relatedDocumentsFetcher)
+        library.connect(unread)
+        library.attach(workspace)
+        XCTAssertNil(unread.cachedDocument(for: "Genesis 1:1", providerID: "fixture"))
+        let found = try await unread.relatedDocuments(for: Self.resolved)
+        XCTAssertEqual(found.documents.map(\.sourceReference), ["בראשית א א"])
+        XCTAssertEqual(found.documents.map(\.canUnlink), [false])
+    }
+
+    // MARK: - Links in a note
+
+    private func follow(_ address: String, with host: NotebookWorkspaceTorahHost, in workspace: Workspace) throws {
+        let scope = try XCTUnwrap(presentationScopes[ObjectIdentifier(workspace)])
+        workspace.linkOpeners = [ObjectIdentifier(scope): [host.workspaceExtension.scoped(to: scope)]]
+        workspace.editor(workspace.editor, open: .url(address))
+    }
+
+    private final class Asked { var references: [String] = [] }
+
+    private func linkedRuntime(_ asked: Asked) -> NotebookWorkspaceTorahRuntime {
+        let source = TorahInspectorSelection(source: .init(providerID: "fixture", stableBookID: "genesis.txt",
+            editionID: "fixture", canonicalRef: "Genesis 1:1"))
+        let resolve: NotebookWorkspaceTorahRuntime.ResolveSource = { asked.references.append($0); return source }
+        return .init(repository: repository(), resolveSource: resolve, validateHost: {}, sourceOptions: [
+            .init(id: "fixture", title: "On device", isOnline: false, resolve: resolve),
+            .init(id: "online", title: "Online", isOnline: true, resolve: resolve)
+        ])
+    }
+
+    func testALinkToALocalSourceOpensItInThePanel() async throws {
+        let (workspace, first, _) = try await fixture()
+        let host = host()
+        let asked = Asked()
+        host.install(linkedRuntime(asked))
+        try follow("torah-source://fixture/Genesis%201%3A1?book=genesis.txt", with: host, in: workspace)
+        try await until { host.selection != nil }
+        XCTAssertEqual(asked.references, ["Genesis 1:1"])
+        XCTAssertEqual(host.selection?.canonicalRef, "Genesis 1:1")
+        XCTAssertFalse(host.lookupPresented)
+        XCTAssertNil(host.notice)
+        XCTAssertEqual(workspace.currentURL, first)
+
+        // The number leads to another book in the library installed now.
+        try follow("torah-source://fixture/Genesis%201%3A1?book=exodus.txt", with: host, in: workspace)
+        try await until { host.notice != nil }
+        XCTAssertNil(host.selection)
+        XCTAssertEqual(host.notice, NotebookTorahCorpusError.anotherBook.localizedDescription)
+    }
+
+    func testMalformedAndOnlineLinksAreRefusedWithoutAsking() async throws {
+        let (workspace, first, _) = try await fixture()
+        let host = host()
+        let asked = Asked()
+        host.install(linkedRuntime(asked))
+        for address in ["torah-source://", "torah-source://fixture/a/b", "torah-source://fixture/a%00b",
+                        "torah-source://online/Genesis%201", "torah-source://unknown/Genesis%201"] {
+            host.notice = nil
+            try follow(address, with: host, in: workspace)
+            XCTAssertEqual(host.notice, NotebookTorahCorpusError.badLink.localizedDescription, address)
+            XCTAssertNil(host.selection, address)
+            XCTAssertFalse(host.isResolving, address)
+        }
+        XCTAssertEqual(asked.references, [])
+        XCTAssertEqual(workspace.currentURL, first)
+        XCTAssertFalse(workspace.openInExtension("https://www.sefaria.org/Genesis.1.1"))
+    }
+
+    func testNoteActionsOfARetiredPanelDoNothing() async throws {
+        let (workspace, first, second) = try await fixture()
+        let host = host()
+        host.install(runtime(library: NotebookTorahLibrary()))
+        try await presentInspector(host, in: workspace)
+        let retired = host.actions
+        host.dismiss()
+        retired.onAddNote?(Self.resolved, {})
+        retired.onOpenNote?(.init(id: second.path, selectedText: "", note: ""), Self.resolved, {})
+        retired.onDeleteNote?(.init(id: first.path, selectedText: "", note: ""), Self.resolved, {})
+        try await Task.sleep(for: .milliseconds(100))
+        XCTAssertEqual(workspace.currentURL, first)
+        XCTAssertNil(host.notice)
+        let folder = first.deletingLastPathComponent()
+        XCTAssertEqual(Set(try FileManager.default.contentsOfDirectory(atPath: folder.path)), ["First.md", "Second.md"])
+    }
+
     func testCurrentOriginalWorkspaceResolvesTypedReferenceAndKeepsNativeDraft() async throws {
         let (workspace, first, _) = try await fixture()
         let host = host(), repository = repository()

@@ -104,6 +104,12 @@ extension Workspace {
         WidgetCenter.shared.reloadTimelines(ofKind: WidgetData.todosKind)
     }
 
+    /// The calendar dates are shown in was changed: the open note's line, and the widgets, which keep what they drew.
+    func datesChanged() {
+        if let note { editor.setMeta(meta(for: note)) }
+        WidgetCenter.shared.reloadTimelines(ofKind: WidgetData.todosKind)
+    }
+
     /// Ticks a to-do from a widget as To-dos does, and says what became of it, and the to-do it ticked. A to-do that
     /// repeats and was ticked somewhere else meanwhile (the note changed since the widget's to-dos were written, and
     /// next to its line is that to-do ticked) isn't ticked again: when the next one says what it said, it would be

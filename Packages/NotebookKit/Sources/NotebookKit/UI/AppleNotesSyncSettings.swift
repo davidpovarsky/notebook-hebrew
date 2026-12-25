@@ -163,7 +163,7 @@ public struct AppleNotesSyncSettings: View {
                 .accessibilityIdentifier("notesSync.enabled")
                 LabeledContent(text("Last sync update")) {
                     if let last = service.lastSync {
-                        Text(last, format: .dateTime.day().month().hour().minute())
+                        Text(NotebookDates.text(last, .day(month: .abbreviated), time: true, locale: NotebookLocalization.locale))
                             .foregroundStyle(.secondary)
                     } else {
                         Text(text("Not yet synced")).foregroundStyle(.secondary)

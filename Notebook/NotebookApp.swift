@@ -24,6 +24,7 @@ struct NotebookApp: App {
         #endif
     }()
     @State private var torah: NotebookWorkspaceTorahHost
+    @State private var torahSources: NotebookTorahSources?
     @State private var hanlin = NotebookHanlinApplication.shared
     #if os(macOS)
     @NSApplicationDelegateAdaptor(NotebookAppDelegate.self) private var appDelegate
@@ -31,8 +32,9 @@ struct NotebookApp: App {
 
     init() {
         let torah = NotebookWorkspaceTorahHost()
+        var torahSources: NotebookTorahSources?
         do {
-            try torah.installSefariaIfNeeded(authorizeInsertion: { requested, _ in
+            torahSources = try NotebookTorahSources(host: torah, authorizeInsertion: { requested, _ in
                 // The original Inspector's Insert gesture authorizes only the
                 // same current native note/selection. A URL is not a shared ID.
                 let current = try Workspace.shared.captureNativeSelection()
@@ -45,10 +47,11 @@ struct NotebookApp: App {
             }, makeAI: NotebookHanlinWorkspace.makeAI)
         } catch {
             // Preserve the original host's visible error surface if its
-            // registered public-source owner cannot be constructed.
+            // registered source owner cannot be constructed.
             torah.notice = error.localizedDescription
         }
         _torah = State(initialValue: torah)
+        _torahSources = State(initialValue: torahSources)
         NotebookSettings.importFolioSettings()
         QuickCapture.start()
         #if os(iOS)
@@ -69,6 +72,7 @@ struct NotebookApp: App {
 
     var body: some Scene {
         NotebookScene(workspaceExtensions: editorExtensions,
-                      settingsContributions: hanlin.settingsContributions)
+                      settingsContributions: hanlin.settingsContributions
+                          + (torahSources.map { [$0.settingsContribution] } ?? []))
     }
 }

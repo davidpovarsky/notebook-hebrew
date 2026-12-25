@@ -3,6 +3,7 @@ import AppKit
 #else
 import UIKit
 #endif
+import NotebookCapture
 import SwiftUI
 
 /// Design tokens, the same as in Issues. Every colour has a light and a dark value.
@@ -148,4 +149,96 @@ extension Font {
     static let small = Font.system(size: 12)
     static let smallMedium = Font.system(size: 12, weight: .medium)
     static let tiny = Font.system(size: 11)
+}
+
+/// Notebook's look for a panel that another package draws inside the app, such as the Torah sources. It only names what
+/// the app already uses, so that such a panel follows the app and never brings colours or sizes of its own.
+public enum NotebookPanelStyle {
+    /// A day as Notebook writes it, in the calendar chosen in Settings.
+    public static func date(_ date: Date) -> String { NotebookDates.text(date, .long, locale: NotebookLocalization.locale) }
+
+    public static let text = Color.theme(Theme.text)
+    public static let textSecondary = Color.theme(Theme.textSecondary)
+    /// The text of a note, a shade quieter than titles.
+    public static let textBody = Color.theme(Theme.textBody)
+    public static let accent = Color.theme(Theme.accent)
+    public static let separator = Color.theme(Theme.separator)
+    public static let cardFill = HomeStyle.cardFill
+    /// Between two cards.
+    public static let cardSpacing = HomeStyle.spacing
+
+    #if os(macOS)
+    public static let background = Color.theme(Theme.panel)
+    /// The search field of the Mac's menus.
+    public static let searchFill = Color.theme(Theme.menuField)
+    /// The title over a panel, as Remind Me has it.
+    public static let panelTitle = Font.headline
+    /// A title in the toolbar.
+    public static let barTitle = Font.uiSemibold
+    /// A card's name in semibold, and the smaller text beside a title.
+    public static let detail = Font.callout
+    #else
+    /// The grey the home screen's cards are on: on the page's white a card would not show.
+    public static let background = Color(.systemGroupedBackground)
+    /// The search field on top of a sheet (`TodoSchedulePickers`).
+    public static let searchFill = Color(.tertiarySystemFill)
+    /// The title over a panel, as the Format panel has it.
+    public static let panelTitle = Font.title2.weight(.bold)
+    public static let barTitle = Font.headline
+    /// A card's name in semibold, and the smaller text beside a title.
+    public static let detail = Font.subheadline
+    #endif
+}
+
+/// Text to read, set as a note is: the typeface, size and line spacing chosen in Settings › Text, in the text's own
+/// direction, and larger or smaller with the system's text size.
+public struct NotebookPageText: View {
+    private let text: String
+    private let color: Color
+    @Environment(\.layoutDirection) private var layoutDirection
+    /// `EditorStyle.textScale` in hundredths. Read here because the editor hears of a new text size on its own, perhaps
+    /// after this view is drawn; a hundred, because a scaled 1 would be rounded to a pixel.
+    @ScaledMetric(relativeTo: .body) private var hundred: CGFloat = 100
+
+    public init(_ text: String, color: Color = NotebookPanelStyle.textBody) {
+        self.text = text
+        self.color = color
+    }
+
+    public var body: some View {
+        let typography = NotebookSettings.shared.typography
+        let metrics = Self.metrics(typography, scale: hundred / 100)
+        Text(text)
+            .font(Font(typography.face.font(metrics.size)))
+            .lineSpacing(metrics.lineSpacing)
+            .foregroundStyle(color)
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .environment(\.layoutDirection, OutlineTextDirection.direction(of: text, fallback: layoutDirection))
+    }
+
+    /// As `EditorStyle` works them out, and the preview in Settings › Text shows them.
+    static func metrics(_ typography: Typography, scale: CGFloat) -> (size: CGFloat, lineSpacing: CGFloat) {
+        let size = (typography.size * scale).rounded()
+        return (size, (size * typography.spacing.factor).rounded() - size * 1.2)
+    }
+}
+
+public extension View {
+    /// A card of the home screen, with text in it: its padding is a code block's, the original's one block of text on a
+    /// fill, because the home cards' own is made for pictures.
+    func notebookCard() -> some View {
+        let shape = RoundedRectangle(cornerRadius: HomeStyle.cardRadius, style: .continuous)
+        return frame(maxWidth: .infinity, alignment: .leading)
+            .padding(EditorStyle.codePadding)
+            .background(HomeStyle.cardFill, in: shape)
+            .contentShape(shape)
+    }
+
+    /// The capsule of `TodosFolderChip`.
+    func notebookChip() -> some View {
+        padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(Color.primary.opacity(0.06), in: .capsule)
+    }
 }

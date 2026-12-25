@@ -6,7 +6,7 @@ import TorahInspectorUI
 @MainActor
 public extension View {
     func notebookTorahInspector(session: NotebookTorahSession,
-                                configuration: TorahInspectorConfiguration = .init(),
+                                configuration: TorahInspectorConfiguration = .notebook,
                                 ai: TorahInspectorAICapability? = nil) -> some View {
         modifier(NotebookTorahInspectorModifier(session: session, configuration: configuration, ai: ai))
     }

@@ -1,3 +1,4 @@
+import NotebookCapture
 import SwiftUI
 #if os(iOS)
 import UIKit
@@ -85,6 +86,45 @@ struct TextSettings: View {
         #else
         true
         #endif
+    }
+}
+
+/// The calendar dates are shown in.
+struct DatesSetting: View {
+    @Bindable private var settings = NotebookSettings.shared
+
+    private func name(_ dates: DatesShown) -> String {
+        switch dates {
+        case .hebrew: String(localized: "Hebrew", bundle: .module)
+        case .gregorian: String(localized: "Gregorian", bundle: .module)
+        case .both: String(localized: "Hebrew and Gregorian", bundle: .module)
+        }
+    }
+
+    var body: some View {
+        Section {
+            Picker(selection: $settings.datesShown) {
+                Label(name(.hebrew), systemImage: "character.he").tag(DatesShown.hebrew)
+                Label(name(.gregorian), systemImage: "globe").tag(DatesShown.gregorian)
+                // Two side by side. `translate` has a Chinese character in it, in Hebrew too.
+                Label(name(.both), systemImage: "square.split.2x1").tag(DatesShown.both)
+            } label: {
+                #if os(macOS)
+                Text(String(localized: "Dates", bundle: .module))
+                #else
+                Label(String(localized: "Dates", bundle: .module), systemImage: "calendar")
+                #endif
+            } currentValueLabel: {
+                // Without its symbol, which the closed row sets against the word, and which breaks the longest in two.
+                Text(name(settings.datesShown))
+            }
+            .accessibilityIdentifier("dates-shown")
+        } footer: {
+            Text(String(localized: "For example: \(NotebookDates.text(.now, .long, locale: NotebookLocalization.locale)). Only how Notebook shows dates; what is written in your notes stays as it is.", bundle: .module))
+                #if os(macOS)
+                .foregroundStyle(.secondary)
+                #endif
+        }
     }
 }
 

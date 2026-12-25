@@ -1,4 +1,5 @@
 import Foundation
+import NotebookCapture
 
 /// When a to-do is due: a day, or a day and a time. It is written after the to-do's text the way Obsidian's Tasks plugin
 /// writes a due date (`📅 2026-10-24`) and its Reminder plugin a time (`⏰ 2026-10-24 14:00`): words any app shows, and
@@ -1025,8 +1026,7 @@ public enum ReminderText {
         case -1: return String(localized: "Yesterday", bundle: .module)
         case 2..<7: return date.formatted(.dateTime.weekday(.wide).locale(NotebookLocalization.locale))
         default:
-            if calendar.isDate(date, equalTo: now, toGranularity: .year) { return date.formatted(.dateTime.day().month(.abbreviated).locale(NotebookLocalization.locale)) }
-            return date.formatted(Date.FormatStyle(date: .abbreviated, time: .omitted).locale(NotebookLocalization.locale))
+            return NotebookDates.text(date, .day(month: .abbreviated, year: .unlessIn(now)), locale: NotebookLocalization.locale)
         }
     }
 }

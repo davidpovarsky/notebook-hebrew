@@ -32,6 +32,8 @@ public final class NotebookHanlinApplication {
 
     private init() {
         #if canImport(AI_Hanlin)
+        // Before the first of its screens: its sentences take the names from here.
+        HanlinHostNames.current = .init(assistant: NotebookNames.assistant, application: NotebookNames.app)
         do {
             let policy = try NotebookHanlinApplicationPolicy(bundleIdentifier: Bundle.main.bundleIdentifier)
             let scopes = NotebookHanlinServiceScopes(policy: policy,
@@ -51,12 +53,19 @@ public final class NotebookHanlinApplication {
         #endif
     }
 
+    #if canImport(AI_Hanlin)
+    /// The assistant's own settings, for a screen of ours that has to send someone there.
+    @ViewBuilder var settingsPage: some View {
+        if let context { NotebookHanlinSettingsPage(context: context) }
+    }
+    #endif
+
     /// Settings remain available without an open note. Model/provider editors,
     /// credentials and persistence are the original SDK's existing surfaces.
     public var settingsContributions: [NotebookSettingsContribution] {
         #if canImport(AI_Hanlin)
         return [.init(id: "notebook.hanlin.settings",
-            title: String(localized: "Hanlin AI", bundle: .module), systemImage: "sparkles") {
+            title: NotebookNames.assistant, systemImage: "sparkles") {
                 [self] dismiss in
                 if let context, phase != .unavailable, phase != .failed,
                    phase != .retiring, phase != .retired {
@@ -64,8 +73,8 @@ public final class NotebookHanlinApplication {
                         .task { await self.activate() }
                 } else {
                     ContentUnavailableView(
-                        String(localized: "Hanlin AI", bundle: .module), systemImage: "bubble.left",
-                        description: Text(String(localized: "Hanlin AI could not be opened.", bundle: .module)))
+                        NotebookNames.assistant, systemImage: "bubble.left",
+                        description: Text(String(localized: "\(NotebookNames.assistant) could not be opened.", bundle: .module)))
                 }
             }]
         #else
@@ -263,6 +272,16 @@ public final class NotebookHanlinApplication {
     }
     #endif
 }
+
+#if canImport(AI_Hanlin)
+@MainActor
+private struct NotebookHanlinSettingsPage: View {
+    let context: HanlinApplicationContext
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View { HanlinSettingsView(context: context, onDone: { dismiss() }) }
+}
+#endif
 
 #if canImport(AI_Hanlin) && canImport(UIKit)
 @MainActor

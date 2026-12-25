@@ -15,3 +15,70 @@ Major product and architecture choices, and what was ruled out. Append only: add
 - **Decision:** the preview of a note on a long press, the iCloud download button in file rows, and the chip for a file
   linked within a line stay. They are deliberate: don't take them out as deviations from the original.
 - **Why:** approved by the owner after the comparison with the original. No further reason recorded.
+
+## 2026-12-24: A note is tied to a Torah source by a link in its text
+
+- **Decision:** the only tie is an ordinary Markdown link: `[name](https://www.sefaria.org/Genesis.1.1)` for a source from
+  Sefaria, `torah-source://provider/reference?book=…` for one with no page of its own. A note whose text starts with that
+  link, alone on its line, is a note about the source; a note with the link anywhere cites it, as does the `(name)` that
+  Insert writes. Notes are found through search's index each time. The panel unlinks and never deletes.
+- **Why:** the link goes with the note through sync, moves, copies and the original app, and Sefaria's opens in any of
+  them.
+- **Ruled out:** a database or a file beside the notes (a second store, which parts from them when they move or sync);
+  front matter (Notebook has no properties, and it shows as code at the top of the note); a tag (it can't hold a
+  reference, and nothing opens from it); the plain `(name)` alone (names differ between providers, and there is nothing
+  to unlink); opening a source in a new tab (Notebook's tabs and windows each hold a file, and a source is none).
+
+## 2026-12-24: The Torah panel reads the library Maayanot installed
+
+- **Decision:** Notebook reads the one copy in the App Group `group.com.davidpovarsky.itorah`, through the original
+  reader, manifest checks and leases. The library is the one Maayanot ships, `v44-20261218123905`, with its Zayit index.
+  It comes first among the sources when installed; Sefaria is a source you choose, and a local failure is shown.
+- **Why:** the owner asked for the new database, its links and its indexes in Notebook. The library takes over 8 GB on
+  the device, so it can't be there twice.
+- **Ruled out:**
+  - The library in the app or a second copy in its container: size.
+  - A download in Notebook: Maktabah's downloader and installer are inside its app and in no package product, and a copy
+    of them would be a second writer of the same files.
+  - Going on to Sefaria when the library fails: it would send what you look up online without your asking.
+  - `PinkhaSharedTorahService.appGroup`: without the search engine's binary, as on every Mac, it gives no texts either.
+  - Asking for the App Group on the Mac: there is no shared library in it, and macOS would ask about other apps' data.
+  - The signed "Catalog14" editions: their own README calls them internal, and no app has an installer for them.
+  - Raising one package's pin alone: SwiftPM refuses two revisions of one package. Until Maktabah, anytype-swift and the
+    Hanlin SDK agree, `Tools/Torah/prepare-corpus.py` builds from checkouts.
+
+## 2026-12-24: The library's search engine is a framework in the iOS app
+
+- **Decision:** `Tools/Torah/prepare-corpus.py` packages Maktabah's own static engine as a dynamic framework, which Xcode
+  puts in the app. The engine's code and its functions are unchanged.
+- **Why:** linked into the app itself it stopped the link: "Too many personality routines for compact unwind to encode".
+  One binary holds three, and Swift, Objective-C and the Hanlin SDK's C++ take them before the engine's Rust.
+- **Ruled out:** `-no_compact_unwind` (it leaves out what exceptions and crash reports of the whole app read); the app
+  without the search (the owner asked for the indexes too).
+
+## 2026-12-24: Hebrew dates come from Foundation
+
+- **Decision:** every shown date goes through `NotebookDates`, with Foundation's Hebrew calendar and the `hebr` numerals
+  of the locale. Hebrew is the default in Hebrew; Settings has Hebrew, Gregorian or both. Dates in files stay Gregorian.
+- **Why:** the owner asked for Hebrew dates with a choice in Settings.
+- **Ruled out:** a package for Hebrew dates (Foundation already has the calendar and the numerals); a day that begins at
+  sunset (it depends on a place, and the device's own calendar begins it at midnight).
+
+## 2026-12-24: names in one place
+
+- **Decision:** the assistant (Navon), the library and the app that downloads it are named in `Names.strings`, one per
+  language, and read through `NotebookNames`. Sentences take them by `%@`. The assistant's own screens get the same name
+  by the component's `HanlinHostNames`, set once in `NotebookHanlinApplication`.
+- **Why:** the owner calls the assistant Navon and wants the next rename to be one edit. Module names, storage keys, the
+  licence and the credits keep Hanlin; renaming them would lose saved data or the attribution.
+- **Ruled out:** taking the component's newest branch, which already has `HanlinHostNames`: it differs from the revision
+  Notebook uses by hundreds of commits. Its two commits were picked onto that revision instead.
+
+## 2026-12-24: a note's chat asks the file system for its document identifier
+
+- **Decision:** before a note is tied to its chat, `NotebookHanlinNativeSource` sets `UF_TRACKED` on the file, so the
+  file system gives it a document identifier. Nothing else in the file changes, its dates included.
+- **Why:** plain files have no identifier until asked for, on iOS and on the Mac, so the chat was refused in every
+  ordinary note. The identifier was measured to stay through atomic, coordinated and `replaceItemAt` saves and a move.
+- **Ruled out:** the path as the identity (a new note at an old path would get the old note's chat); an identifier
+  written into the note (it would change what the owner wrote).

@@ -24,9 +24,27 @@ versions follow [semantic versioning](https://semver.org).
   through the months, and a click on a day lists its to-dos and reminders under the month, to tick or open. Drag a
   to-do from the list onto a day and its date moves in its note, keeping the time it had; ⌘Z puts the old date back.
   With To-dos limited to a folder, the month shows only that folder's. It starts closed and stays as you leave it.
+- Hebrew dates: with Notebook in Hebrew, dates are in the Hebrew calendar and Hebrew numerals, in notes, To-dos,
+  reminders, versions, file details, widgets and the Torah panel, and months are laid out by it. Settings ›
+  Dates has Hebrew, Gregorian, or both. What is written in your notes stays as it is.
+- The assistant is called Navon (נבון) everywhere, instead of Hanlin AI.
+- Navon's chat in the Torah panel opens in ordinary notes; before, it said the conversation was not available. With no model
+  to answer with, it says so and has a button to its settings.
+- The Torah panel can read the library Maayanot downloads to the device: its books and the links between them, and on
+  iPhone and iPad its search, in builds that include the search engine. Settings › Maayanot Library shows what is
+  installed; on the Mac you choose the library's folder there. Sefaria stays a source of its own, online, and Notebook
+  never turns to it by itself when the library can't be read.
+
+- Notes about a Torah source, in the source's panel: Add Note makes an ordinary note that starts with a link to the
+  source, which opens it again when it is in the library on the device, and the panel lists the notes about it and,
+  under In Documents, every note that links to it or quotes it.
+  Unlinking takes out the link and leaves the note and its words; ⌘Z puts it back.
 
 ### Changed
 
+- The panel with Torah sources, and the sheet that asks which source to open, look like the rest of Notebook: its
+  colours, cards, buttons and search field. Sources are set as your notes are, in the typeface, size and line spacing
+  you chose in Settings › Text.
 - On the Mac, the outline on the right reaches the top of the window, as the sidebar on the left does: the toolbar ends
   at its edge and its button sits above it. With the outline hidden, the button is at the end of the toolbar, where it
   was.

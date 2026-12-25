@@ -19,14 +19,16 @@ public final class NotebookSefariaSourceOwner {
 
     /// Public source browsing is the default. No write or AI capability is
     /// advertised without the original host's separately supplied authority.
-    public func runtime(configuration: TorahInspectorConfiguration = .init(),
+    public func runtime(configuration: TorahInspectorConfiguration = .notebook,
                         additionalAuthority: NotebookWorkspaceTorahRuntime.ValidateHost? = nil,
                         authorizeInsertion: NotebookWorkspaceTorahRuntime.AuthorizeInsertion? = nil,
                         makeAI: @escaping NotebookWorkspaceTorahRuntime.MakeAI = { _ in nil },
                         onDraftInsertion: @escaping NotebookWorkspaceTorahRuntime.OnDraftInsertion = { _, _, _ in }) -> NotebookWorkspaceTorahRuntime {
         let sources = sources
         let workspace = sources.workspace
+        let library = NotebookTorahLibrary()
         let repository = TorahInspectorRepositoryFactory.make(workspace: workspace,
+            notesFetcher: library.notesFetcher, relatedDocumentsFetcher: library.relatedDocumentsFetcher,
             sourceRegistry: sources.registry, allowNetwork: true)
         return NotebookWorkspaceTorahRuntime(repository: repository, configuration: configuration,
             onlineSourceName: String(localized: "Sefaria", bundle: .module),
@@ -61,7 +63,7 @@ public final class NotebookSefariaSourceOwner {
                 let verified = try await workspace.verifySourceTransfer(transfer)
                 try NotebookSefariaSourceOwner.requireCurrent(self)
                 return verified
-            }, sourceSearchAllowsNetwork: true)
+            }, sourceSearchAllowsNetwork: true, library: library)
     }
 
     public func invalidate() {

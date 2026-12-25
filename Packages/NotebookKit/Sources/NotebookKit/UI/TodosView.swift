@@ -1,3 +1,4 @@
+import NotebookCapture
 import SwiftUI
 
 /// To-dos: every open checkbox in your notes and every note with a reminder, by when they are due, as Reminders lists
@@ -323,7 +324,7 @@ struct TodosView: View {
                 Text(String(localized: "To-dos", bundle: .module))
                     .font(.system(size: Self.headerSize, weight: .bold))
                     .foregroundStyle(Color.theme(Theme.text))
-                Text(Date.now.formatted(.dateTime.locale(NotebookLocalization.locale).weekday(.wide).day().month(.wide)))
+                Text(NotebookDates.text(.now, .day(weekday: .wide, month: .wide), locale: NotebookLocalization.locale))
                     .font(.system(size: Self.dateSize))
                     .foregroundStyle(Color.theme(Theme.textTertiary))
             }

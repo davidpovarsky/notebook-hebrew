@@ -1,4 +1,5 @@
 #if os(iOS)
+import NotebookCapture
 import SwiftUI
 import UIKit
 
@@ -116,7 +117,7 @@ struct FileRow: View {
         if calendar.isDateInToday(date) { return date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: NotebookLocalization.locale)) }
         if calendar.isDateInYesterday(date) { return String(localized: "Yesterday", bundle: .module) }
         if let days = calendar.dateComponents([.day], from: date, to: Date()).day, days < 7 { return date.formatted(.dateTime.locale(NotebookLocalization.locale).weekday(.wide)) }
-        return date.formatted(Date.FormatStyle(date: .numeric, time: .omitted, locale: NotebookLocalization.locale))
+        return NotebookDates.text(date, .numeric, locale: NotebookLocalization.locale)
     }
 
     /// The first line of a note with words in it, as you read it: without its Markdown.

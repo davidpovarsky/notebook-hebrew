@@ -3,6 +3,7 @@ import AppKit
 #else
 import UIKit
 #endif
+import NotebookCapture
 import SwiftUI
 
 /// Browse All Versions… on the Mac and Version History on iPhone and iPad: a note's earlier versions, listed from their
@@ -129,7 +130,7 @@ final class VersionBrowser: Identifiable {
         if calendar.isDate(date, inSameDayAs: now) { return String(localized: "Today", bundle: .module) }
         if let yesterday = calendar.date(byAdding: .day, value: -1, to: now), calendar.isDate(date, inSameDayAs: yesterday) { return String(localized: "Yesterday", bundle: .module) }
         let sameYear = calendar.component(.year, from: date) == calendar.component(.year, from: now)
-        return date.formatted(sameYear ? .dateTime.locale(NotebookLocalization.locale).weekday(.wide).day().month(.wide) : .dateTime.locale(NotebookLocalization.locale).day().month(.wide).year())
+        return NotebookDates.text(date, .day(weekday: sameYear ? .wide : nil, month: .wide, year: .unlessIn(now)), locale: NotebookLocalization.locale)
     }
 
     /// "15:32 · iPhone"
@@ -139,6 +140,6 @@ final class VersionBrowser: Identifiable {
 
     /// "Saturday, 24 October 2026 at 15:32 · iPhone", under the version's title.
     static func longTitle(_ version: NoteHistory.Version) -> String {
-        version.date.formatted(Date.FormatStyle(date: .complete, time: .shortened, locale: NotebookLocalization.locale)) + " · " + version.device
+        NotebookDates.text(version.date, .complete, time: true, locale: NotebookLocalization.locale) + " · " + version.device
     }
 }

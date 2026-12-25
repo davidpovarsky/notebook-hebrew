@@ -1,3 +1,4 @@
+import NotebookCapture
 import SwiftUI
 
 /// Remind Me for a note: changes or removes the reminder it has. A popover on the Mac, a sheet on iPhone and iPad.
@@ -291,6 +292,7 @@ struct ReminderForm: View {
             }
             if hasDate {
                 DatePicker(String(localized: "Day", bundle: .module), selection: $date, displayedComponents: .date)
+                    .environment(\.calendar, NotebookDates.grid())
             }
             if subject == .todo {
                 Toggle(isOn: Binding(get: { hasTime }, set: { on in
