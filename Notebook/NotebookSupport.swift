@@ -7,6 +7,10 @@ import UIKit
 
 /// Settings › Shortcuts and Diagnostics. Nothing is recorded before you allow it there, and then only what kind of thing
 /// was done and how it ended: no text, name or path of a note.
+///
+/// Fork only: the original has no diagnostics screen. It is made of what the original's `TouchSettings` and
+/// `TextSettings` are made of, a system form with toggles and a confirm button, and `TouchSettings` lists it after its own
+/// sections. Neither of those takes a section from outside the package, so it is a sheet of its own.
 @MainActor
 final class NotebookSupport: HostDiagnosticsAdapter {
     static let shared = NotebookSupport()
