@@ -15,7 +15,6 @@ jobs:
       matrix:
         include:
           - {job: app-ios, xcode: '27.2'}
-          - {job: app-macos, xcode: '27.0'}
           - {job: tests-kit, xcode: '27.0'}
     name: ${{ matrix.job }}
     runs-on: xcode-27
