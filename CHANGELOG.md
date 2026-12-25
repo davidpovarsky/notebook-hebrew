@@ -42,6 +42,9 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Changed
 
+- Notebook Hebrew has an icon of its own: a spiral notebook and a pencil on orange.
+- The settings for Apple Notes sync and Nextcloud say less and are in Hebrew throughout, as are the choices of line
+  spacing and text width.
 - The panel with Torah sources, and the sheet that asks which source to open, look like the rest of Notebook: its
   colours, cards, buttons and search field. Sources are set as your notes are, in the typeface, size and line spacing
   you chose in Settings › Text.
@@ -51,6 +54,11 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- A to-do ticked in a widget is only shown as done once that is saved. If it can't be, the widget says so, and to-dos
+  ticked before are kept.
+- A PDF export you cancel on iPhone or iPad leaves nothing behind, and the next one starts afresh.
+- On iPhone and iPad, a save asked for while another one was failing is tried again instead of being dropped.
+- Widgets no longer offer notes that are gone, and choosing a note for one searches all of your notes.
 - On iPad and iPhone, Notebook should no longer quit by itself seconds after it opens: the engine that runs mini apps
   now has the address space it needs to start.
 - The screens this version adds, such as Apple Notes sync, Nextcloud and mini apps in a note, look and behave like the

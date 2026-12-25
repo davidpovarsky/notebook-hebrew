@@ -531,9 +531,9 @@ a heading scrolls there. On the Mac it reaches the top of the window as the side
 beside To-dos it holds [the month](#a-month-beside-to-dos). In Settings › Text you pick the typeface (San Francisco,
 New York, Rounded or Monospaced,
 each shown in itself), the size, the line spacing and the line width; on iPhone and iPad the system's text size makes
-notes larger or smaller on top of that, as it does the text of other apps (not in a PDF or printout). The icon is the cover of a leather notebook, filling the icon with its elastic band and
-a ribbon hanging from the top, and Settings › App Icon makes it yours: pick the leather, the band and the ribbon, and
-the Dock shows your notebook while the app is open. Links, the caret, folders and the icons of files are in ink blue to go with it, or in the accent colour you chose
+notes larger or smaller on top of that, as it does the text of other apps (not in a PDF or printout). The icon is a spiral notebook and a
+pencil on orange. On the Mac, Settings › App Icon puts a leather notebook of your own in the Dock while the app is
+open: pick the leather, the band and the ribbon. Links, the caret, folders and the icons of files are in ink blue to go with it, or in the accent colour you chose
 in System Settings. Press Space on a note in the Finder, or tap one in the Files app on an iPhone or iPad, and Quick
 Look shows it in the same look, with its title on top. The icons of notes in the Finder and the Files app show the top
 of each note that way too.
