@@ -1194,6 +1194,8 @@ bundle IDs, shared App Group and iCloud container. The [Hebrew localization repo
 records the exact tested source, successful unsigned device archive, and remaining signing and App Store Connect setup.
 It is not yet available as a signed IPA or through TestFlight. A valid distribution certificate, profiles containing
 all required entitlements, and the fork's own App Store Connect app record are needed before upload.
+The iPhone and iPad app asks for Extended Virtual Addressing, which the JavaScript engine of its mini apps needs to
+start: turn it on for the app's identifier on the developer website, and make its profile again.
 
 The inherited `fastlane` files, store metadata and `Design/app-store.md` still describe the upstream app and its
 identifiers. They are retained as upstream reference and are not the configured release pipeline for this fork.
