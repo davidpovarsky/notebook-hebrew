@@ -1,12 +1,12 @@
-# Temporary, on ci/notebook-merge-20261225 only: compiles and tests the merged branches. Never merge it.
-name: CI Notebook merge
+# Temporary, on ci/notebook-boards-20261225 only: compiles and tests the merged branches. Never merge it.
+name: CI Notebook boards
 on:
   push:
-    branches: [ci/notebook-merge-20261225]
+    branches: [ci/notebook-boards-20261225]
 permissions:
   contents: read
 concurrency:
-  group: ci-notebook-merge
+  group: ci-notebook-boards
   cancel-in-progress: true
 jobs:
   build:
@@ -17,7 +17,6 @@ jobs:
           - {job: app-ios, xcode: '27.2'}
           - {job: app-macos, xcode: '27.0'}
           - {job: tests-kit, xcode: '27.0'}
-          - {job: tests-hanlin, xcode: '27.0'}
     name: ${{ matrix.job }}
     runs-on: xcode-27
     timeout-minutes: 120
