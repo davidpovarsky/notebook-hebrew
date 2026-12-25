@@ -68,6 +68,11 @@ final class PictureInteractions: NSObject, UIDragInteractionDelegate, @preconcur
                 editor?.beginDrawing(in: drawing)
             })
         }
+        if let url = picture.url, editor.opensBoard(url) {
+            open.append(UIAction(title: String(localized: "Edit Board", bundle: .module), image: UIImage(systemName: "rectangle.on.rectangle.angled")) { [weak editor] _ in
+                editor?.openPicture(url)
+            })
+        }
         if let url = picture.url {
             open.append(UIAction(title: String(localized: "Quick Look", bundle: .module), image: UIImage(systemName: "eye")) { [weak editor] _ in
                 guard let editor else { return }

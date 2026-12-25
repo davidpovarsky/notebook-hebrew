@@ -408,11 +408,10 @@ extension EditorController {
         NSFileCoordinator().coordinate(readingItemAt: url, options: [], writingItemAt: destination, options: .forReplacing, error: nil) { from, to in
             copied = (try? FileManager.default.copyItem(at: from, to: to)) != nil
         }
-        // A drawing's strokes come along, so it can be drawn in where it goes.
-        let strokes = DrawingFile.strokesURL(for: url)
-        if copied, MarkdownStyler.isImageFile(url), FileManager.default.fileExists(atPath: strokes.path) {
-            let copy = DrawingFile.strokesURL(for: destination)
-            NSFileCoordinator().coordinate(readingItemAt: strokes, options: [], writingItemAt: copy, options: .forReplacing, error: nil) { from, to in
+        // A drawing's strokes and a board come along, so they can be worked on where they go.
+        for (companion, copy) in [(DrawingFile.strokesURL(for: url), DrawingFile.strokesURL(for: destination)), (BoardFile.url(for: url), BoardFile.url(for: destination))]
+        where copied && MarkdownStyler.isImageFile(url) && FileManager.default.fileExists(atPath: companion.path) {
+            NSFileCoordinator().coordinate(readingItemAt: companion, options: [], writingItemAt: copy, options: .forReplacing, error: nil) { from, to in
                 try? FileManager.default.removeItem(at: to)
                 try? FileManager.default.copyItem(at: from, to: to)
             }
