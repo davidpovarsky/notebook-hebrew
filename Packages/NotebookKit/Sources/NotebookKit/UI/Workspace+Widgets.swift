@@ -81,7 +81,13 @@ extension Workspace {
             let row = tick.row
             // Unticked in the widget meanwhile.
             guard await Task.detached(priority: .userInitiated, operation: { WidgetData.ticks.contains { $0.row.id == row.id } }).value else { continue }
+            let report = row.kind == .todo ? NotebookOperation.begin?(.widget) : nil
             let written = row.kind == .todo ? await writeWidgetTick(row) : (.unchanged, nil)
+            switch written.outcome {
+            case .written: report?(.success)
+            case .unchanged: report?(.cancelled)
+            case .failed, .notThere: report?(.failure)
+            }
             guard written.outcome != .failed else { continue }
             let wasThere = await Task.detached(priority: .userInitiated) { WidgetData.removeTick(row.id) }.value
             switch written.outcome {

@@ -56,6 +56,9 @@ struct NotebookApp: App {
         _torah = State(initialValue: torah)
         _torahSources = State(initialValue: torahSources)
         NotebookSettings.importFolioSettings()
+        #if os(iOS)
+        NotebookSupport.shared.install()
+        #endif
         QuickCapture.start()
         #if os(iOS)
         NotesSyncHostIntegration.install()
@@ -78,7 +81,15 @@ struct NotebookApp: App {
 
     var body: some Scene {
         NotebookScene(workspaceExtensions: editorExtensions,
-                      settingsContributions: hanlin.settingsContributions
-                          + (torahSources.map { [$0.settingsContribution] } ?? []))
+                      settingsContributions: settingsContributions)
+    }
+
+    private var settingsContributions: [NotebookSettingsContribution] {
+        var result = hanlin.settingsContributions
+        if let torahSources { result.append(torahSources.settingsContribution) }
+        #if os(iOS)
+        result.append(NotebookSupport.shared.settings)
+        #endif
+        return result
     }
 }
