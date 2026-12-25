@@ -33,8 +33,33 @@ jobs:
           done <<< "iTorahDiagnosticsKit a4dbd03c618154c7cdbca90af11fd71bf4aa30a7
           iTorahShortcutsKit 13d3e49e40267b704dbe3cfadd279c0649ef8c3c"
           exit $code
-  # One job for both, as GitHub has few Xcode 27 runners to give.
-  build:
+  save:
+    runs-on: xcode-27
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7.1.0
+        with: {python-version: '3.12'}
+      - name: Prepare the dependencies
+        run: |
+          git submodule update --init --depth 1 -- Vendor/UnifiedDocuments
+          hanlin=$(python3 -c 'import json; print(json.load(open("Tools/Hanlin/HanlinSDK.lock.json"))["revision"])')
+          git init -q Vendor/HanlinSDK
+          git -C Vendor/HanlinSDK remote add origin https://github.com/davidpovarsky/hanlin-ai.git
+          git -C Vendor/HanlinSDK fetch -q --no-tags --depth=1 origin "$hanlin"
+          git -C Vendor/HanlinSDK checkout -q --detach "$hanlin"
+          python3 -u Tools/Hanlin/prepare-app.py
+          python3 Tools/Torah/prepare-corpus.py --without-search > corpus.env
+          cat corpus.env
+      - name: tests-save
+        id: save
+        env: {DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer}
+        run: bash .github/ci-diagnostics.sh tests-save
+      - uses: actions/upload-artifact@v7.0.2
+        if: ${{ !cancelled() }}
+        with: {name: save, path: out, retention-days: 3}
+  app:
     needs: access
     runs-on: xcode-27
     timeout-minutes: 180
@@ -63,14 +88,9 @@ jobs:
           python3 -u Tools/Hanlin/prepare-app.py
           python3 Tools/Torah/prepare-corpus.py --without-search > corpus.env
           cat corpus.env
-      - name: tests-save
-        id: save
-        env: {DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer}
-        run: bash .github/ci-diagnostics.sh tests-save
       - name: app-ios
-        if: ${{ !cancelled() && steps.save.outcome != 'skipped' }}
         env: {DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer}
         run: bash .github/ci-diagnostics.sh app-ios
       - uses: actions/upload-artifact@v7.0.2
         if: ${{ !cancelled() }}
-        with: {name: logs, path: out, retention-days: 3}
+        with: {name: app, path: out, retention-days: 3}
