@@ -10,6 +10,7 @@ xcb() { # name, folder, arguments
   grep -aE "error:|Fatal error|\*\* |Executed .* tests|Test run with|✘|failed \(" "$out/$name.log" | sort -u | head -150
   echo "== $name exit $code; passed $(grep -acE "^Test Case .* passed" "$out/$name.log"), failed $(grep -acE "^Test Case .* failed" "$out/$name.log")"
   [ $code = 0 ] || tail -25 "$out/$name.log"
+  grep -aE "BoardFileTests.*(passed|failed)|Boards/.*warning:|define ITORAH|error:.*Board" "$out/$name.log" | cut -c1-300 | sort -u | head -60; echo "ITORAH_BOARD in the log: $(grep -ac "DITORAH_BOARD" "$out/$name.log")"
   return $code
 }
 case $1 in
