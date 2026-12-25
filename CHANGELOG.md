@@ -73,7 +73,8 @@ versions follow [semantic versioning](https://semver.org).
 - On iPhone and iPad, a save asked for while another one was failing is tried again instead of being dropped.
 - Widgets no longer offer notes that are gone, and choosing a note for one searches all of your notes.
 - On iPad and iPhone, Notebook should no longer quit by itself seconds after it opens: the engine that runs mini apps
-  now has the address space it needs to start.
+  now has the address space it needs to start. Should it still get too little, only what needs that engine stops
+  working, and Notebook stays open.
 - The screens this version adds, such as Apple Notes sync, Nextcloud and mini apps in a note, look and behave like the
   rest of Notebook: the same rows, cards, alerts and messages.
 - Paste puts in text without the fonts and colours of the page it was copied from. To keep them, choose Paste with
