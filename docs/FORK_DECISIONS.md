@@ -92,3 +92,17 @@ Major product and architecture choices, and what was ruled out. Append only: add
 - **Why:** the owner wants the assistant's new screens. The picked commits fell further behind with every change there.
 - **Ruled out:** pinning a commit whose native catalog was made from other inputs, or relaxing the installer's check:
   the app would link libraries that do not match the source beside them.
+
+## 2026-12-25: the assistant comes from its private repository
+
+- **Decision:** the lock names `davidpovarsky/hanlin-ai-private` beside the revision, and the source and its native
+  archives both come from there. The installer pair in `Tools/Hanlin` is byte for byte that revision's. The full app is
+  built only on the owner's own Macs, where a GitHub login that may read the repository already exists.
+- **Why:** the assistant's current line is developed in the private repository, and its native catalog is published
+  there for its own inputs. The code here stays public; whoever has no access to that repository can't build the app
+  with the assistant.
+- **Consequence:** a GitHub-hosted job can't prepare the assistant, so the TestFlight and full app build workflows
+  stop at that step. They were left as they are.
+- **Ruled out:** publishing the current line in the public repository; keeping an access token to the private one in
+  this public repository's workflows; committing the assistant's source or archives here; an explicit SDK folder that
+  skips the lock.
