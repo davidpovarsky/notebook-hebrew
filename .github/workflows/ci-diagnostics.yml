@@ -9,25 +9,34 @@ concurrency:
   group: ci-diagnostics
   cancel-in-progress: true
 jobs:
+  # On Linux, where runners are plenty: says at once whether the secret reads both packages.
+  access:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          PRIVATE_PACKAGES_TOKEN: ${{ secrets.PRIVATE_PACKAGES_TOKEN }}
+        run: |
+          if [ -z "$PRIVATE_PACKAGES_TOKEN" ]; then echo "::error::The secret PRIVATE_PACKAGES_TOKEN is missing."; exit 1; fi
+          code=0
+          while read -r kit revision; do
+            git init -q "$RUNNER_TEMP/$kit"
+            if git -C "$RUNNER_TEMP/$kit" fetch -q --depth=1 "https://x-access-token:$PRIVATE_PACKAGES_TOKEN@github.com/davidpovarsky/$kit" "$revision" 2>/dev/null
+            then echo "$kit can be read"; else echo "::error::$kit can't be read at $revision"; code=1; fi
+          done <<< "iTorahDiagnosticsKit a4dbd03c618154c7cdbca90af11fd71bf4aa30a7
+          iTorahShortcutsKit 13d3e49e40267b704dbe3cfadd279c0649ef8c3c"
+          exit $code
+  # One job for both, as GitHub has few Xcode 27 runners to give.
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {job: tests-save, xcode: '27.0'}
-          - {job: app-ios, xcode: '27.2'}
-    name: ${{ matrix.job }}
+    needs: access
     runs-on: xcode-27
-    timeout-minutes: 120
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_${{ matrix.xcode }}.app/Contents/Developer
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v7.0.1
         with: {persist-credentials: false}
       - uses: actions/setup-python@v7.1.0
         with: {python-version: '3.12'}
       - name: Give the build read access to the private packages
-        if: matrix.job == 'app-ios'
         env:
           PRIVATE_PACKAGES_TOKEN: ${{ secrets.PRIVATE_PACKAGES_TOKEN }}
         run: |
@@ -47,8 +56,14 @@ jobs:
           python3 -u Tools/Hanlin/prepare-app.py
           python3 Tools/Torah/prepare-corpus.py --without-search > corpus.env
           cat corpus.env
-      - name: ${{ matrix.job }}
-        run: bash .github/ci-diagnostics.sh ${{ matrix.job }}
+      - name: tests-save
+        id: save
+        env: {DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer}
+        run: bash .github/ci-diagnostics.sh tests-save
+      - name: app-ios
+        if: ${{ !cancelled() && steps.save.outcome != 'skipped' }}
+        env: {DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer}
+        run: bash .github/ci-diagnostics.sh app-ios
       - uses: actions/upload-artifact@v7.0.2
         if: ${{ !cancelled() }}
-        with: {name: "${{ matrix.job }}", path: out, retention-days: 3}
+        with: {name: logs, path: out, retention-days: 3}

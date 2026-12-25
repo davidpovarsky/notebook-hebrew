@@ -2,7 +2,7 @@
 # Temporary, for ci-diagnostics.yml. Never merge it.
 set -uo pipefail
 eval "$(cat corpus.env)"
-mkdir -p out; out=$PWD/out dd=$RUNNER_TEMP/dd
+mkdir -p out; out=$PWD/out dd=$RUNNER_TEMP/dd-$1
 xcb() { # name, folder, arguments
   local name=$1 folder=$2; shift 2
   (cd "$folder" && xcodebuild "$@" -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO) > "$out/$name.log" 2>&1
