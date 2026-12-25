@@ -1,12 +1,12 @@
 # Temporary, on ci/diagnostics-20261225 only: compiles and tests the diagnostics branch. Never merge it.
-name: CI diagnostics
+name: CI diagnostics access
 on:
   push:
-    branches: [ci/diagnostics-20261225]
+    branches: [ci/diagnostics-access-20261225]
 permissions:
   contents: read
 concurrency:
-  group: ci-diagnostics
+  group: ci-diagnostics-access
   cancel-in-progress: true
 jobs:
   # On Linux, where runners are plenty: says at once whether the secret reads both packages.
@@ -21,6 +21,7 @@ jobs:
           ask() { curl -s -o "$RUNNER_TEMP/answer" -w '%{http_code}' -H "Authorization: Bearer $PRIVATE_PACKAGES_TOKEN" "https://api.github.com/$1"; }
           case $PRIVATE_PACKAGES_TOKEN in github_pat_*) kind=fine-grained;; ghp_*) kind=classic;; *) kind="not a GitHub token";; esac
           case $PRIVATE_PACKAGES_TOKEN in *[[:space:]]*) kind="$kind, with a space or line break in it";; esac
+          echo "::notice::repositories it reaches: $(curl -s -H "Authorization: Bearer $PRIVATE_PACKAGES_TOKEN" 'https://api.github.com/user/repos?per_page=100&visibility=private' | python3 -c 'import json,sys; d=json.load(sys.stdin); print(len(d) if isinstance(d,list) else d.get("message"))') private"
           echo "::notice::kind: $kind; user $(ask user)"
           for kit in iTorahDiagnosticsKit iTorahShortcutsKit; do
             echo "::notice::$kit: repository $(ask repos/davidpovarsky/$kit), contents $(ask repos/davidpovarsky/$kit/contents/Package.swift)"
@@ -33,64 +34,3 @@ jobs:
           done <<< "iTorahDiagnosticsKit a4dbd03c618154c7cdbca90af11fd71bf4aa30a7
           iTorahShortcutsKit 13d3e49e40267b704dbe3cfadd279c0649ef8c3c"
           exit $code
-  save:
-    runs-on: xcode-27
-    timeout-minutes: 180
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with: {persist-credentials: false}
-      - uses: actions/setup-python@v7.1.0
-        with: {python-version: '3.12'}
-      - name: Prepare the dependencies
-        run: |
-          git submodule update --init --depth 1 -- Vendor/UnifiedDocuments
-          hanlin=$(python3 -c 'import json; print(json.load(open("Tools/Hanlin/HanlinSDK.lock.json"))["revision"])')
-          git init -q Vendor/HanlinSDK
-          git -C Vendor/HanlinSDK remote add origin https://github.com/davidpovarsky/hanlin-ai.git
-          git -C Vendor/HanlinSDK fetch -q --no-tags --depth=1 origin "$hanlin"
-          git -C Vendor/HanlinSDK checkout -q --detach "$hanlin"
-          python3 -u Tools/Hanlin/prepare-app.py
-          python3 Tools/Torah/prepare-corpus.py --without-search > corpus.env
-          cat corpus.env
-      - name: tests-save
-        id: save
-        env: {DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer}
-        run: bash .github/ci-diagnostics.sh tests-save
-      - uses: actions/upload-artifact@v7.0.2
-        if: ${{ !cancelled() }}
-        with: {name: save, path: out, retention-days: 3}
-  app:
-    needs: access
-    runs-on: xcode-27
-    timeout-minutes: 180
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with: {persist-credentials: false}
-      - uses: actions/setup-python@v7.1.0
-        with: {python-version: '3.12'}
-      - name: Give the build read access to the private packages
-        env:
-          PRIVATE_PACKAGES_TOKEN: ${{ secrets.PRIVATE_PACKAGES_TOKEN }}
-        run: |
-          if [ -z "$PRIVATE_PACKAGES_TOKEN" ]; then echo "::error::The secret PRIVATE_PACKAGES_TOKEN is missing."; exit 1; fi
-          for kit in iTorahDiagnosticsKit iTorahShortcutsKit; do
-            git config --global "url.https://x-access-token:$PRIVATE_PACKAGES_TOKEN@github.com/davidpovarsky/$kit.insteadOf" "https://github.com/davidpovarsky/$kit"
-            git ls-remote -q "https://github.com/davidpovarsky/$kit" HEAD
-          done
-      - name: Prepare the dependencies
-        run: |
-          git submodule update --init --depth 1 -- Vendor/UnifiedDocuments
-          hanlin=$(python3 -c 'import json; print(json.load(open("Tools/Hanlin/HanlinSDK.lock.json"))["revision"])')
-          git init -q Vendor/HanlinSDK
-          git -C Vendor/HanlinSDK remote add origin https://github.com/davidpovarsky/hanlin-ai.git
-          git -C Vendor/HanlinSDK fetch -q --no-tags --depth=1 origin "$hanlin"
-          git -C Vendor/HanlinSDK checkout -q --detach "$hanlin"
-          python3 -u Tools/Hanlin/prepare-app.py
-          python3 Tools/Torah/prepare-corpus.py --without-search > corpus.env
-          cat corpus.env
-      - name: app-ios
-        env: {DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer}
-        run: bash .github/ci-diagnostics.sh app-ios
-      - uses: actions/upload-artifact@v7.0.2
-        if: ${{ !cancelled() }}
-        with: {name: app, path: out, retention-days: 3}
