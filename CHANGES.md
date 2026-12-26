@@ -22,3 +22,24 @@ An entry looks like this:
 ```
 
 Changes made before 2026-12-26 are in the Git history, the changelog and the fork decisions.
+
+## Apple Notes import and sync
+
+### 2026-12-26: Restore twelve preserved regression tests
+
+- **Before:** The package tests covered parts of cancellation, replay and rich import, leaving gaps at the app
+  boundary, across process exits and after reopening stored notes.
+- **Now:** NotebookKitTests adds six Apple Notes service and writer cases, a macOS XCTest child-process helper,
+  two rich archive suites and two cases in RichNotesImportTests. NotesSyncRestartRecoveryTests adds two
+  fresh-engine cases in NotesSyncKit. The previously opt-in concurrent writer and interrupted cancellation
+  cases now start their own child XCTest processes automatically on macOS.
+  AppleNotesTestHost starts and stops only its own children, gives each five seconds to exit, and keeps their folder
+  and settings if an exit isn't confirmed. Product code is unchanged.
+- **Why:** Exercise the real commit lock, permission loss, cancellation and restart while checking file bytes,
+  receipts, outgoing claims, formatting and conflict copies together.
+- **Don't break:** Only the current writer can commit. Preserve prior ACKs, uncertain sends, local edits, links
+  and original assets.
+- **Pending David's decision:** RichNotesMissingResourceTests preserves the expectation that a note with
+  a missing embedded image is excluded from the batch receipt. Today's successful write path includes
+  both notes in the receipt and records the missing image as an import limitation. The assertion stays
+  visible while the intended behavior is undecided.
