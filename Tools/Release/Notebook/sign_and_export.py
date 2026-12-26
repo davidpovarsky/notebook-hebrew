@@ -1,7 +1,7 @@
 import sys, os, json, shutil, subprocess, plistlib, zipfile, hashlib, datetime
 from pathlib import Path
 
-from release_config import release_context
+from release_config import release_context, check_app_entitlements, profile_name
 sha = sys.argv[1]
 root, VERSION, BUILD = release_context(sha)
 assert len(sha) == 40 and all(c in "0123456789abcdef" for c in sha)
@@ -31,6 +31,7 @@ assert identity.lower() in default_identities.lower(), (
     "The installed distribution identity is not visible to this export session. "
     "Run this tool through the existing signed-in user's GUI execution context."
 )
+check_app_entitlements(plistlib.loads((ent_dir / "com.davidpovarsky.NotebookHebrew.plist").read_bytes()))
 shutil.copytree(unsigned_archive, signed_archive, symlinks=True)
 
 # 1. Sign frameworks and bundles inside Notebook.app
@@ -99,12 +100,9 @@ export_opts = {
     "signingStyle": "manual",
     "stripSwiftSymbols": True,
     "teamID": team_id,
+    # By name, as Xcode looks them up; a renewed profile may have another.
     "provisioningProfiles": {
-        "com.davidpovarsky.NotebookHebrew": "NotebookHebrew AppStore 20261129 Notebook",
-        "com.davidpovarsky.NotebookHebrew.Widgets": "NotebookHebrew AppStore 20261129 Widgets",
-        "com.davidpovarsky.NotebookHebrew.Share": "NotebookHebrew AppStore 20261129 Share",
-        "com.davidpovarsky.NotebookHebrew.QuickLook": "NotebookHebrew AppStore 20261129 QuickLook",
-        "com.davidpovarsky.NotebookHebrew.Thumbnail": "NotebookHebrew AppStore 20261129 Thumbnail",
+        bid: profile_name(prof_dir / f"{bid}.mobileprovision") for bid in [main_bid, *ext_map.values()]
     }
 }
 export_opts_path = archives_dir / "ExportOptions-AppStore-Manual.plist"

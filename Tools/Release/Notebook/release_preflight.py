@@ -1,5 +1,5 @@
 import os,sys,json,pathlib,datetime,subprocess,plistlib,hashlib,fnmatch
-from release_config import release_context
+from release_config import release_context, check_app_entitlements
 sha=sys.argv[1]
 r, VERSION, BUILD = release_context(sha)
 team=os.environ["APPLE_TEAM_ID"];identity=os.environ["APPLE_CODESIGN_SHA1"]
@@ -16,6 +16,7 @@ for p in sorted((r/"provisioning-appstore").glob("com.davidpovarsky.NotebookHebr
  assert profile["ExpirationDate"].replace(tzinfo=datetime.timezone.utc)>datetime.datetime.now(datetime.timezone.utc)
  assert identity.lower() in [hashlib.sha1(c).hexdigest() for c in profile["DeveloperCertificates"]]
  ent=profile["Entitlements"]; required=plistlib.loads((r/"required-entitlements"/(bid+".plist")).read_bytes())
+ if bid=="com.davidpovarsky.NotebookHebrew":check_app_entitlements(required)
  assert fnmatch.fnmatchcase(team+"."+bid,ent["application-identifier"])
  def allowed(needed,provided):
   if isinstance(needed,list):return all(any(allowed(n,p) for p in provided) for n in needed)
