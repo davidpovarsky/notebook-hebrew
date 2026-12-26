@@ -1,0 +1,42 @@
+# Temporary, on ci/collect-old-pr-fixes-20261226 only: compiles and tests the merged branches. Never merge it.
+name: CI collect old PR fixes
+on:
+  push:
+    branches: [ci/collect-old-pr-fixes-20261226]
+permissions:
+  contents: read
+concurrency:
+  group: ci-collect-old-pr-fixes
+  cancel-in-progress: true
+jobs:
+  build:
+    name: kit
+    runs-on: xcode-27
+    timeout-minutes: 75
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7.1.0
+        with: {python-version: '3.12'}
+      - name: Prepare the dependencies
+        run: |
+          git submodule update --init --depth 1 -- Vendor/UnifiedDocuments
+          hanlin=$(python3 -c 'import json; print(json.load(open("Tools/Hanlin/HanlinSDK.lock.json"))["revision"])')
+          git init -q Vendor/HanlinSDK
+          git -C Vendor/HanlinSDK remote add origin https://github.com/davidpovarsky/hanlin-ai.git
+          git -C Vendor/HanlinSDK fetch -q --no-tags --depth=1 origin "$hanlin"
+          git -C Vendor/HanlinSDK checkout -q --detach "$hanlin"
+          python3 -u Tools/Hanlin/prepare-app.py
+          python3 Tools/Torah/prepare-corpus.py --without-search > corpus.env
+          cat corpus.env
+      - name: tests-kit
+        run: bash .github/ci-kit.sh tests
+      - name: kit-ios
+        if: ${{ !cancelled() }}
+        env: {DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer}
+        run: bash .github/ci-kit.sh ios
+      - uses: actions/upload-artifact@v7.0.2
+        if: ${{ !cancelled() }}
+        with: {name: kit, path: out, retention-days: 3}
