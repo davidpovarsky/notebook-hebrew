@@ -30,7 +30,7 @@ versions follow [semantic versioning](https://semver.org).
 - Notebook now explains why it asks for the microphone and for Face ID, which Navon uses for speech and for its lock.
 - The assistant is called Navon (נבון) everywhere, instead of Hanlin AI.
 - Navon is updated to its current version. Its settings are in four pages, Models, Plugins & Tools, Personalization and
-  About, with one search over all of them. The chats you already have stay with their notes.
+  About, with one search over all of them.
 - Navon's chat in the Torah panel opens in ordinary notes; before, it said the conversation was not available. With no model
   to answer with, it says so and has a button to its settings.
 - The Torah panel can read the library Maayanot downloads to the device: its books and the links between them, and on
@@ -76,7 +76,8 @@ versions follow [semantic versioning](https://semver.org).
 - On iPhone and iPad, a save asked for while another one was failing is tried again instead of being dropped.
 - Widgets no longer offer notes that are gone, and choosing a note for one searches all of your notes.
 - On iPad and iPhone, Notebook should no longer quit by itself seconds after it opens: the engine that runs mini apps
-  now has the address space it needs to start.
+  now has the address space it needs to start. Should it still get too little, only what needs that engine stops
+  working, and Notebook stays open.
 - The screens this version adds, such as Apple Notes sync, Nextcloud and mini apps in a note, look and behave like the
   rest of Notebook: the same rows, cards, alerts and messages.
 - Paste puts in text without the fonts and colours of the page it was copied from. To keep them, choose Paste with

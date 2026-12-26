@@ -18,6 +18,10 @@ and historical 1.5.0 scripts remain untouched.
 3. Archive all shipping targets for generic iOS with the source version/build.
    The expected unsigned product is
    `RELEASE_ROOT/archives/SHA_PREFIX/NotebookUnsigned.xcarchive`.
+   The Torah library's sources come from `Tools/Torah/prepare-corpus.py`. With its variables set, Xcode rewrites
+   `Package.resolved`: Maktabah and TorahInspectorKit leave it, being local then, and zstd goes from 1.5.7 to 1.6.0,
+   which the locked Maktabah asks for exactly. Keep that file with the release's receipts and restore the checked-in
+   one before the next steps, which refuse a modified source.
 4. Run `audit_registered_actions.py SOURCE_SHA APP_PATH PHASE` against the
    archived app. It verifies App Intent embedding, discoverability and phrases.
 5. Run `sign_and_export.py SOURCE_SHA`. It preserves the unsigned archive,
@@ -35,6 +39,13 @@ Shortcuts, archive receipts and release artifacts under the development
 archive policy. A TestFlight receipt does not satisfy physical-iPad, File
 Provider, background, notification or lock-screen acceptance.
 
+
+## Entitlements and profiles
+
+The app is signed with `RELEASE_ROOT/required-entitlements/BUNDLE_ID.plist` and the profiles in
+`RELEASE_ROOT/provisioning-appstore`, not with the files in `Config`. When an entitlement is added there, add it to
+`required-entitlements` too and replace the profile, also where Xcode looks for installed ones. Preflight and
+`sign_and_export.py` stop when `required-entitlements` lacks something the app's own file asks for.
 
 ## Export execution context
 
