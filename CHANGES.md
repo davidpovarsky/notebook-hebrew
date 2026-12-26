@@ -43,3 +43,17 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 - **Why:** the Maktabah revision in `Tools/Torah/TorahCorpus.lock.json`, which a build with the Torah library uses, asks
   for exactly 1.6.0.
 - **Don't break:** don't force 1.5.7 on a build that uses `prepare-corpus.py`; the packages wouldn't resolve.
+
+## Apple Notes sync
+
+### 2026-12-26: A failed read no longer empties the list of changes waiting to be sent
+
+- **Before:** the sync settings cleared the waiting changes, their undo and an interrupted send before every read. If
+  the read then failed, it looked as if nothing were waiting.
+- **Now:** `AppleNotesSyncOutboxPresentation` in `AppleNotesSyncSettings.swift` keeps the last known state of a
+  destination until a new read succeeds. When a read fails, the settings offer Reload Queued Changes. Carried over from
+  PR 11.
+- **Why:** a failed read is no evidence that a send has ended, and starting another one could send a change twice.
+- **Don't break:** syncing, turning sync on or off, changing its direction, undoing and resuming wait until the queue is
+  known. The outgoing read finishes before the incoming one starts, because both take the same lock. A late answer for
+  another destination or an older read is ignored. Tests: `AppleNotesSyncCheckpointBridgeTests`.
