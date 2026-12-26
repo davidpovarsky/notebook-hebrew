@@ -39,7 +39,9 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   receipts, outgoing claims, formatting and conflict copies together.
 - **Don't break:** Only the current writer can commit. Preserve prior ACKs, uncertain sends, local edits, links
   and original assets.
-- **Pending David's decision:** RichNotesMissingResourceTests preserves the expectation that a note with
-  a missing embedded image is excluded from the batch receipt. Today's successful write path includes
-  both notes in the receipt and records the missing image as an import limitation. The assertion stays
-  visible while the intended behavior is undecided.
+- **Missing pictures:** On 2026-12-26 the project coordinator chose to keep the existing behavior. David
+  has not yet reviewed this choice. RichNotesMissingResourceTests now checks that both notes enter the
+  completed batch receipt, the affected note keeps its text and original archive, and its companion file
+  records `missingEmbeddedResource`. Preparing the same manifest again must leave the files unchanged
+  and request no new export. The alternative was to leave the affected note unacknowledged so sync
+  would retry it. That could repeat on every sync if the picture never arrives.
