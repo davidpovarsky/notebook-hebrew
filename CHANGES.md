@@ -22,3 +22,24 @@ An entry looks like this:
 ```
 
 Changes made before 2026-12-26 are in the Git history, the changelog and the fork decisions.
+
+## Release
+
+### 2026-12-26: Signing stops when an entitlement the app asks for is missing
+
+- **Before:** the release scripts signed the app with the release root's `required-entitlements` alone. An entitlement
+  added in `Config` and not there went missing from the build without a word, as the address space the mini apps' engine
+  needs to start would have. The names of the profiles were written into the script.
+- **Now:** `check_app_entitlements` in `Tools/Release/Notebook/release_config.py` compares that file with the app's own;
+  `release_preflight.py` and `sign_and_export.py` call it. The names are read from the profiles.
+- **Why:** without `com.apple.developer.kernel.extended-virtual-addressing` Notebook quits seconds after it opens on an
+  iPad.
+- **Don't break:** the check runs before anything is signed. It has no automatic test.
+
+### 2026-12-26: A release build uses zstd 1.6.0
+
+- **Before:** `Package.resolved` names 1.5.7, for the Maktabah revision the manifests name.
+- **Now:** nothing in the code changed; `Tools/Release/Notebook/README.md` says why a build moves it.
+- **Why:** the Maktabah revision in `Tools/Torah/TorahCorpus.lock.json`, which a build with the Torah library uses, asks
+  for exactly 1.6.0.
+- **Don't break:** don't force 1.5.7 on a build that uses `prepare-corpus.py`; the packages wouldn't resolve.
