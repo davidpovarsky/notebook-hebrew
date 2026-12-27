@@ -126,6 +126,23 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 - **Don't break:** Keep exactly one notification, one copy with the exact text and no outstanding writer in
   `testANoteTriedAgainInFrontIsKeptAsNotebookGoesOutOfSight`.
 
+## Folder scans
+
+### 2026-12-27: Keep a late scan from replacing a newer folder listing
+
+- **Before:** A completed refresh cleared its ID. An older scan could put back deleted entries, including
+  children of a folder removed by a parent scan.
+- **Now:** SearchIndex.swift retains the newest request per folder while scans overlap, including folders
+  visited in a deep scan or recursively removed from the index. A rebuild starts a fresh generation.
+  It also tracks completed listings so a stale parent removal preserves a recreated child and its ancestors.
+  A request for a missing folder must still allow removal.
+- **Why:** Independent walks can return out of order. Only a newer listing of the same folder or its removal
+  supersedes a scan. A shallow parent listing does not read a child's files.
+- **Don't break:** Keep unrelated edits and both orders of deep and direct scans. SearchIndexTests covers
+  `testAnOlderFolderScanCannotBringBackADeletedNote`, `testShallowParentScanLeavesExternalChildEditIntact`,
+  `testLateDeepParentScanRespectsNewerChild`, `testLateChildScanRespectsNewerDeepParent`,
+  `testLateChildScanCannotRepopulateDeletedParent` and `testLateParentRemovalKeepsRecreatedChild`.
+
 ## Links and file moves
 
 ### 2026-12-26: Restore a missing link target on quick Undo and Redo of a single note move
@@ -140,5 +157,5 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   `testLinklessSourceDoesNotNominateAReplacementForLinkEdits`. LinkUpdateTests.swift checks candidate URLs in
   `testSettlingCannotReplaceAnIndexedSourceWithOlderLinkText` and
   `testUnknownArrivalCannotInheritThePreviousOccupantsLinks`.
-- **Pre-existing cases left alone:** folder moves, a second same-named note also missing from the index,
-  late older scans in `newestRefresh` and AsciiDoc `link:link[...]`.
+- **Pre-existing cases left alone:** folder moves, a second same-named note also missing from the index
+  and AsciiDoc `link:link[...]`.

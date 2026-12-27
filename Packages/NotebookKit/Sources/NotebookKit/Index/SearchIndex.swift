@@ -118,7 +118,10 @@ public final class SearchIndex {
     nonisolated private static let filesRoot = "notebook:files"
     /// The newest reading of each folder, so an older one finishing later doesn't undo it.
     @ObservationIgnored private var newestRefresh: [String: Int] = [:]
+    /// Only a completed listing proves a folder was there. A request for a missing path lists nothing.
+    @ObservationIgnored private var newestListing: [String: Int] = [:]
     @ObservationIgnored private var refreshes = 0
+    @ObservationIgnored private var pendingRefreshes = 0
     /// A folder went while folders were merged in (one replacing it keeps their number the same).
     @ObservationIgnored private var foldersChanged = false
     /// Whether the files have been read since launch: until then, the index kept from the last run stands in.
@@ -228,6 +231,9 @@ public final class SearchIndex {
     /// from the last run is shown at once and only what changed since is read.
     func rebuild(_ locations: [Location], files: [URL]? = nil) {
         generation += 1
+        newestRefresh.removeAll()
+        newestListing.removeAll()
+        pendingRefreshes = 0
         let generation = generation
         self.locations = locations
         if let files { self.files = files.map(\.standardizedFileURL) }
@@ -605,6 +611,7 @@ public final class SearchIndex {
         if refreshGate != nil && gate == nil { return }
         #endif
         refreshes += 1
+        pendingRefreshes += 1
         let id = refreshes
         for job in jobs { newestRefresh[job.folder.path] = id }
         let generation = generation
@@ -631,13 +638,21 @@ public final class SearchIndex {
                 var changed: [String: Entry] = [:]
                 var removed = false
                 let folders = self.folderPaths.count
-                // Folders found in a deep one were asked for by nobody else, unless since.
-                for (folder, found) in scanned where self.newestRefresh[folder] ?? id == id {
-                    self.newestRefresh[folder] = nil
-                    let merged = self.merge(found, into: folder)
+                // Keep the newest request until older scans finish, including folders discovered by a deep scan.
+                self.pendingRefreshes -= 1
+                for (folder, found) in scanned where (self.newestRefresh[folder] ?? 0) <= id {
+                    if self.pendingRefreshes > 0 {
+                        self.newestRefresh[folder] = id
+                        self.newestListing[folder] = id
+                    }
+                    let merged = self.merge(found, into: folder, refresh: id)
                     pdfs += merged.pdfs
                     removed = removed || merged.removed
                     for entry in merged.changed { changed[entry.path] = entry }
+                }
+                if self.pendingRefreshes == 0 {
+                    self.newestRefresh.removeAll()
+                    self.newestListing.removeAll()
                 }
                 if !changed.isEmpty { self.onIndexed?(changed) }
                 // Folders read again as they were, as when the app comes back to the front, change nothing.
@@ -658,11 +673,15 @@ public final class SearchIndex {
 
     /// Puts what is in a folder now in place of what was, and says which PDFs need their text read, which files are new
     /// or changed, and whether any went.
-    private func merge(_ found: [Entry], into folder: String) -> (pdfs: [PDFJob], changed: [Entry], removed: Bool) {
-        let paths = Set(found.map(\.path))
+    private func merge(_ found: [Entry], into folder: String, refresh: Int) -> (pdfs: [PDFJob], changed: [Entry], removed: Bool) {
+        var paths = Set(found.map(\.path))
         // What was in the folder and is gone, with everything inside a folder that is gone.
         let gone = (byFolder[folder] ?? []).subtracting(paths)
-        for path in gone { remove(path) }
+        let before = byPath.count
+        for path in gone {
+            if !remove(path, refresh: refresh) { paths.insert(path) }
+        }
+        let removed = byPath.count < before
         var pdfs: [PDFJob] = []
         var changed: [Entry] = []
         for entry in found {
@@ -679,12 +698,25 @@ public final class SearchIndex {
             }
         }
         byFolder[folder] = paths.isEmpty ? nil : paths
-        return (pdfs, changed, !gone.isEmpty)
+        return (pdfs, changed, removed)
     }
 
-    private func remove(_ path: String) {
-        if let entry = byPath.removeValue(forKey: path) { forget(entry) }
-        for inside in byFolder.removeValue(forKey: path) ?? [] { remove(inside) }
+    /// Keep a recreated folder and its path through the parent listings, even on a recursive removal.
+    private func remove(_ path: String, refresh: Int) -> Bool {
+        guard (newestListing[path] ?? 0) <= refresh else { return false }
+        if let children = byFolder[path] {
+            let kept = children.filter { !remove($0, refresh: refresh) }
+            byFolder[path] = kept.isEmpty ? nil : kept
+            if !kept.isEmpty { return false }
+        }
+        if let entry = byPath.removeValue(forKey: path) {
+            // A late reading of a removed folder must not put its children back.
+            if pendingRefreshes > 0, entry.kind == .folder {
+                newestRefresh[path] = max(newestRefresh[path] ?? 0, refresh)
+            }
+            forget(entry)
+        }
+        return true
     }
 
     /// Takes a file that is gone, or is something else now, out of the lookups by name and of the folders.
