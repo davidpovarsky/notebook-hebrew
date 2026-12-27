@@ -50,6 +50,19 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   `Scripts/SDK/native_artifacts.py`, and the sources listed in `HanlinNodeHostSupport`. `prepare-app.py` refuses it
   otherwise, so don't get around that check.
 
+## Opening
+
+### 2026-12-27: The pencil writes on the icon's page when Notebook opens
+
+- **Before:** a full launch on iPhone and iPad showed a white screen, from a generated launch screen.
+- **Now:** `AppOpening.swift` draws the opening in a window of its own above the app and `AppOpeningArt+Notebook.swift` is
+  Notebook's drawing. `AppOpeningDelegate` there hears what opened the app. The launch screen is in
+  `Config/Info.plist` with the `LaunchBackground` colour.
+- **Why:** the owner asked for an opening that suits each app. See `docs/FORK_DECISIONS.md`.
+- **Don't break:** `UILaunchScreen` has to stay in `Config/Info.plist`: without it iOS runs the app in a small frame. The
+  opening never plays when the app is launched with arguments, as tests do, and leaves after six seconds whatever
+  happens. `AppOpening.swift` is the same file in every iTorah app. It has no automatic test.
+
 ## Release
 
 ### 2026-12-27: The release scripts ask which folder to use

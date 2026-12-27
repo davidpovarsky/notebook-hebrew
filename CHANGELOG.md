@@ -38,6 +38,9 @@ versions follow [semantic versioning](https://semver.org).
   installed; on the Mac you choose the library's folder there. Sefaria stays a source of its own, online, and Notebook
   never turns to it by itself when the library can't be read.
 
+- On iPhone and iPad, Notebook opens with its icon coming together: the page lands, the rings close and the pencil writes
+  three lines. It takes a second, a tap skips it, and it doesn't play when a link, a widget or a notification opens
+  Notebook.
 - On iPad, two actions in Shortcuts, Get App Window Location and Get App Window Details, tell where Notebook's window is
   on the screen and how large it is, and which side is free for another app.
 - On iPhone and iPad, Settings › Shortcuts and Diagnostics. You can prepare a support report, read it and then share it,
