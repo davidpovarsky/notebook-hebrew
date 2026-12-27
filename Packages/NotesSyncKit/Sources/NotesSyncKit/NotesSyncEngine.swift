@@ -193,8 +193,11 @@ public actor NotesSyncEngine {
     private var entryJournalURL: URL { stateFolder.appendingPathComponent("entry-window.json") }
 
     private func load() throws -> State {
-        guard fm.fileExists(atPath: stateURL.path) else { return State() }
-        var state = try JSONDecoder().decode(State.self, from: Data(contentsOf: stateURL))
+        guard let data = try NotesSyncDurableFile.readCheckpoint(at: stateURL) else {
+            guard !fm.fileExists(atPath: journalURL.path) else { throw NotesSyncBatchError.invalidCheckpoint }
+            return State()
+        }
+        var state = try JSONDecoder().decode(State.self, from: data)
         // Legacy claims may lack a generation. A generation without its operations is a lost fence.
         let pending = Set(state.outbox.map(\.id))
         let leased = state.outboxLeaseIDs ?? []
@@ -249,7 +252,7 @@ public actor NotesSyncEngine {
 
     private func store(_ state: State) throws {
         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
-        try NotesSyncDurableFile.write(encoder.encode(state), to: stateURL)
+        try NotesSyncDurableFile.writeCheckpoint(encoder.encode(state), to: stateURL)
     }
 
     private func url(_ relative: String) throws -> URL {

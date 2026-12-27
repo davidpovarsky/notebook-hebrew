@@ -45,9 +45,8 @@ extension NotesSyncEngine {
     private var sessionURL: URL { stateFolder.appendingPathComponent("session-v2.json") }
 
     private func loadSession() throws -> SessionLedger? {
-        guard FileManager.default.fileExists(atPath: sessionURL.path) else { return nil }
         do {
-            let data = try Data(contentsOf: sessionURL)
+            guard let data = try NotesSyncDurableFile.readCheckpoint(at: sessionURL) else { return nil }
             guard data.count <= 32 * 1024 * 1024 else { throw NotesSyncBatchError.invalidCheckpoint }
             let ledger = try JSONDecoder().decode(SessionLedger.self, from: data)
             guard ledger.schemaVersion == 2, ledger.manifest.count <= 25_000,
@@ -61,7 +60,7 @@ extension NotesSyncEngine {
 
     private func storeSession(_ ledger: SessionLedger) throws {
         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
-        try NotesSyncDurableFile.write(encoder.encode(ledger), to: sessionURL)
+        try NotesSyncDurableFile.writeCheckpoint(encoder.encode(ledger), to: sessionURL)
     }
 
     private func archiveSession(_ ledger: SessionLedger) throws {

@@ -142,6 +142,17 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Apple Notes sync
 
+### 2026-12-27: Distinguish a missing Notes checkpoint from first use
+
+- **Before:** Losing state.json after file commit could hide an uncertain send and create a duplicate note on retry.
+  Losing session-v2.json could silently issue a new lease while another writer still held the original.
+- **Now:** NotesSyncStorage.swift records a durable initialization marker per checkpoint on first write or reading an
+  older file. NotesSyncEngine.swift and NotesSyncBatches.swift reject missing marked files. A pending note journal
+  also precludes empty state.
+- **Why:** Outgoing and inbound state can start independently. Each needs its own evidence of prior use.
+- **Don't break:** Keep legacy files readable and preserve the original receipt and send after restoring the file.
+  See testMissingInitializedStateOrSessionCannotStartOver. Losing the entire state directory also loses its markers.
+
 ### 2026-12-27: Verify the pending note before recovery writes it
 
 - **Before:** A still-decodable pending.json with altered data could overwrite a good note and be removed as complete.

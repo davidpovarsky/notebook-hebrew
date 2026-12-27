@@ -91,6 +91,39 @@ final class NotesSyncBatchTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: journal), damaged)
     }
 
+    func testMissingInitializedStateOrSessionCannotStartOver() async throws {
+        let (destination, state, engine) = try fixture()
+        let request = NotesSyncPrepareRequest(manifest: manifest(1))
+        let batch = try await engine.prepareBatch(request)
+        let content = try await notes(engine, batch)
+        let id = UUID().uuidString
+        _ = try await engine.enqueue(kind: .create, sourceNoteID: nil, title: "Send", markdown: "A", requestID: id)
+        _ = try await engine.claimPendingChanges()
+        _ = try await engine.apply(.init(runID: try XCTUnwrap(batch.batchID), notes: content))
+        let stateURL = state.appendingPathComponent("state.json")
+        let sessionURL = state.appendingPathComponent("session-v2.json")
+        let saved = try Data(contentsOf: stateURL), session = try Data(contentsOf: sessionURL)
+        let reopened = NotesSyncEngine(destination: destination, stateFolder: state) { text, _, _ in text }
+        try FileManager.default.removeItem(at: stateURL)
+        do { _ = try await reopened.pendingChangeSnapshot(); XCTFail("Reported an empty queue") }
+        catch NotesSyncBatchError.invalidCheckpoint {}
+        do { _ = try await reopened.commitBatch(batch, notes: content); XCTFail("Duplicated an import") }
+        catch NotesSyncBatchError.invalidCheckpoint {}
+        XCTAssertFalse(FileManager.default.fileExists(atPath: stateURL.path))
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: destination.appendingPathComponent("QA").path).count, 1)
+        try saved.write(to: stateURL)
+        try FileManager.default.removeItem(at: sessionURL)
+        do { _ = try await reopened.prepareBatch(request); XCTFail("Replaced a live claim") }
+        catch NotesSyncBatchError.invalidCheckpoint {}
+        XCTAssertFalse(FileManager.default.fileExists(atPath: sessionURL.path))
+        try session.write(to: sessionURL)
+        let replay = try await reopened.commitBatch(batch, notes: content)
+        XCTAssertEqual(replay.receipt?.replayed, true)
+        let queue = try await reopened.pendingChangeSnapshot()
+        XCTAssertEqual(queue.changes.map(\.id), [id])
+        XCTAssertNotNil(queue.claim)
+    }
+
     func testAllBatchBoundariesAndReorderedInventory() async throws {
         for count in [0, 1, 99, 100, 101, 200, 201] {
             let (_, _, engine) = try fixture()
