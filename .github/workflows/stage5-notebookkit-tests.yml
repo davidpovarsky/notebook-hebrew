@@ -16,13 +16,13 @@ env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
-  plain-mac:
-    name: Copy Code and Spotlight batch tests, before and after
+  answers-mac:
+    name: Conflict answers with the fix on the Mac
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "f3b232abf8dd00224dbdc00a7468cb89d6ddddde", persist-credentials: false }
+        with: { ref: "748c070dc97dcc0369140f2cc63bb102ba62a364", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
@@ -31,12 +31,26 @@ jobs:
             build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40)
           P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
           export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
-          run() { perl -e 'alarm 900; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$2" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1
-            echo "$1 $2 exit $? $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -aE "^Test Case .* failed" "$RUNNER_TEMP/o.log" | sed 's/^/  /'; grep -a "error: -" "$RUNNER_TEMP/o.log" | sed 's/^.*Tests\//  /' | cut -c1-330 | head -30; }
-          for n in $(seq 15); do run BEFORE SpotlightTests; done
-          for n in 1 2 3; do run BEFORE CodeBlockTests; done
-          git fetch -q --depth 1 origin e5fa8bbb452a402e81b570aa260f0a358608d1d2 && git checkout -q -f e5fa8bbb452a402e81b570aa260f0a358608d1d2 && git log --oneline -1
-          (cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- \
-            build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40)
-          for n in $(seq 15); do run AFTER SpotlightTests; done
-          for n in 1 2 3; do run AFTER CodeBlockTests; done
+          D=Packages/NotebookKit/Tests/NotebookKitTests; C=NotebookKitTests.NotebookEmbeddedContentLifecycleTests
+          for t in $(grep -oE "func testKB2[A-Za-z0-9]+" $D/NotebookEmbeddedContentLifecycleTests.swift | cut -c6-); do
+            perl -e 'alarm 120; exec @ARGV' xcrun xctest -XCTest "$C/$t" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/$t.log" 2>&1; r=$?
+            echo "CASE $t exit $r"; [ $r = 0 ] || grep -aE "Tests\.swift:[0-9]+: error" "$RUNNER_TEMP/$t.log" | sed 's/.*Tests\.swift:/T:/' | cut -c1-900 | head -6; done
+          for c in $(grep -lE "NoteDocument|Conflict|UnsavedNotes|FileOperations|Workspace" -r $D --include='*Tests.swift' | sed 's/.*\///; s/\.swift//' | grep -v LongNotePerformance | sort -u); do
+            perl -e 'alarm 900; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$c" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1; r=$?
+            echo "SUITE $c exit $r $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -a "error: -" "$RUNNER_TEMP/o.log" | sed 's/.*Tests\.swift:/  T:/' | cut -c1-330 | head -8; done
+          T=testExternalReplacementRetainsRealConflictUntilOriginalInputIsDrained; n=0
+          for i in $(seq 1 120); do perl -e 'alarm 120; exec @ARGV' xcrun xctest -XCTest "$C/$T" "$P/NotebookKitTests.xctest" > /dev/null 2>&1 || n=$((n+1)); done
+          echo "NATURAL $n of 120 failed; $(uptime)"
+  answers-ios:
+    name: Conflict answers with the fix build for iOS
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "748c070dc97dcc0369140f2cc63bb102ba62a364", persist-credentials: false }
+      - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
+      - name: Run
+        run: |
+          set +e
+          cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO \
+            build -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40
