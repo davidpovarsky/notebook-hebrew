@@ -317,12 +317,17 @@ enum FileOperations {
 
     /// Moves to the Trash, and says where it went there, for Undo to put it back from.
     static func moveToTrash(_ url: URL) -> (done: Bool, place: URL?) {
+        (try? tryMovingToTrash(url)) ?? (false, nil)
+    }
+
+    // Fork: automatic cleanup needs the final error, including after the system retry.
+    static func tryMovingToTrash(_ url: URL) throws -> (done: Bool, place: URL?) {
         debugWait("trashed", url)
         var result: (done: Bool, place: URL?) = (false, nil)
         #if os(iOS)
         #if DEBUG
         // `-NotebookNoRecentlyDeleted YES`, or `notrash on` in the debug remote: as a place without one.
-        if UserDefaults.standard.bool(forKey: "NotebookNoRecentlyDeleted") { return result }
+        if UserDefaults.standard.bool(forKey: "NotebookNoRecentlyDeleted") { throw CocoaError(.featureUnsupported) } // Fork: emulate unsupported Trash.
         #endif
         // On iPhone and iPad the move to Recently Deleted is coordinated by the system, on a thread of its own: inside a
         // coordinated write of ours it would wait for that write to end, which waits for it, for good.
@@ -337,7 +342,7 @@ enum FileOperations {
                 // folder ready yet, and says there is none: once more, a moment later.
                 Thread.sleep(forTimeInterval: 0.3)
             } catch {
-                break
+                throw error // Fork: a transient failure must leave the note in place.
             }
         }
         #else
@@ -362,7 +367,7 @@ enum FileOperations {
         let ours = (try? FileManager.default.temporaryDirectory.resourceValues(forKeys: [.volumeIdentifierKey]))?.volumeIdentifier as? NSObject
         if let volume, let ours, volume.isEqual(ours) {
             // Fork: only explicit deletion uses the temporary branch of the Undo store.
-            if let place = undoPlace(for: url, automatic: false), let moved = move(url, to: place) { return (true, moved) }
+            if let place = undoPlace(for: url, in: deletedFolder), let moved = move(url, to: place) { return (true, moved) }
         }
         var deleted = false
         NSFileCoordinator().coordinate(writingItemAt: url, options: .forDeleting, error: nil) { url in

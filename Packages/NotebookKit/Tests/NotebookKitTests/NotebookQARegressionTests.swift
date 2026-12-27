@@ -114,7 +114,7 @@ final class NotebookQARegressionTests: XCTestCase {
         try Data().write(to: note)
         let writer = try FileHandle(forWritingTo: note)
         defer { try? writer.close() }
-        let result = EmptyNoteRemoval.trash(note, sendToTrash: { _ in (false, nil) })
+        let result = EmptyNoteRemoval.trash(note, sendToTrash: { _ in throw CocoaError(.featureUnsupported) })
         XCTAssertTrue(result.done)
         let place = try XCTUnwrap(result.place)
         defer { try? FileManager.default.removeItem(at: place.deletingLastPathComponent()) }
@@ -125,7 +125,139 @@ final class NotebookQARegressionTests: XCTestCase {
         FileOperations.emptyDeleted()
         XCTAssertEqual(try String(contentsOf: place, encoding: .utf8), "late")
     }
+
+    func testOnlyUnsupportedTrashUsesAutomaticUndo() async throws {
+        let note = library.appendingPathComponent("draft.md")
+        try Data().write(to: note)
+        for code in [CocoaError.fileWriteNoPermission, .fileWriteOutOfSpace, .userCancelled] {
+            let result = EmptyNoteRemoval.trash(note, sendToTrash: { _ in throw CocoaError(code) })
+            XCTAssertFalse(result.done)
+            XCTAssertEqual(try Data(contentsOf: note), Data())
+        }
+        XCTAssertFalse(EmptyNoteRemoval.trash(note, sendToTrash: { _ in (false, nil) }).done)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: note.path))
+        let taken = EmptyNoteRemoval.trash(note, sendToTrash: { _ in throw CocoaError(.featureUnsupported) })
+        let place = try XCTUnwrap(taken.place)
+        defer { try? FileManager.default.removeItem(at: place.deletingLastPathComponent()) }
+        XCTAssertTrue(taken.done)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: note.path))
+        XCTAssertEqual(try Data(contentsOf: place), Data())
+    }
+
+    private var storeRoot: URL { library.appendingPathComponent("Deleted.noindex", isDirectory: true) }
+
+    private func launch(in folder: URL?, inbox: URL? = nil) async {
+        let root = storeRoot
+        await Task.detached {
+            AutomaticNoteStore(root: root).recover(defaultFolder: folder, inbox: inbox)
+        }.value
+    }
+
+    func testLaunchRestoresLateWritesExclusivelyAndPreservesCurrentUndo() async throws {
+        let drafts = library.appendingPathComponent("Drafts", isDirectory: true)
+        try FileManager.default.createDirectory(at: drafts, withIntermediateDirectories: true)
+        let note = drafts.appendingPathComponent("draft.md")
+        let store = AutomaticNoteStore(root: storeRoot)
+        try Data().write(to: note)
+        let writer = try FileHandle(forWritingTo: note)
+        let place = try XCTUnwrap(store.take(note, expecting: .text))
+        store.recover(defaultFolder: library, inbox: nil)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: place.path))
+        try writer.write(contentsOf: Data("late".utf8))
+        try writer.close()
+        try Data("replacement".utf8).write(to: note)
+        try Data("also taken".utf8).write(to: drafts.appendingPathComponent("draft 2.md"))
+        await launch(in: library)
+        XCTAssertEqual(try Data(contentsOf: note), Data("replacement".utf8))
+        XCTAssertEqual(try Data(contentsOf: drafts.appendingPathComponent("draft 2.md")), Data("also taken".utf8))
+        XCTAssertEqual(try Data(contentsOf: drafts.appendingPathComponent("draft 3.md")), Data("late".utf8))
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: storeRoot.path), [])
+    }
+
+    func testLaunchErasesOnlyWhitespaceAndExactGeneratedPaper() async throws {
+        let store = AutomaticNoteStore(root: storeRoot)
+        let note = library.appendingPathComponent("draft.md")
+        try Data("  \n".utf8).write(to: note)
+        _ = try XCTUnwrap(store.take(note, expecting: .text))
+        let blank = try XCTUnwrap(NotebookPaper.document(.lined, size: PaperSize.a4.size))
+        let changed = try XCTUnwrap(NotebookPaper.document(.cornell, size: PaperSize.letter.size))
+        for name in ["plain.pdf", "changed.pdf"] {
+            let pdf = library.appendingPathComponent(name)
+            try blank.write(to: pdf)
+            let place = try XCTUnwrap(store.take(pdf, expecting: .paper(blank)))
+            if name == "changed.pdf" { try changed.write(to: place, options: .atomic) }
+        }
+        await launch(in: nil)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: note.path))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: library.appendingPathComponent("plain.pdf").path))
+        XCTAssertEqual(try Data(contentsOf: library.appendingPathComponent("changed.pdf")), changed)
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: storeRoot.path), [])
+    }
+
+    func testMissingFolderUsesNewNoteFolderAndFailedReturnRetries() async throws {
+        let drafts = library.appendingPathComponent("Drafts", isDirectory: true)
+        try FileManager.default.createDirectory(at: drafts, withIntermediateDirectories: true)
+        let note = drafts.appendingPathComponent("draft.md")
+        try Data().write(to: note)
+        let place = try XCTUnwrap(AutomaticNoteStore(root: storeRoot).take(note, expecting: .text))
+        try Data("late".utf8).write(to: place)
+        try FileManager.default.removeItem(at: drafts)
+        let chosen = library.appendingPathComponent("Chosen", isDirectory: true)
+        try Data().write(to: chosen)
+        await launch(in: chosen)
+        XCTAssertEqual(try Data(contentsOf: place), Data("late".utf8))
+        try FileManager.default.removeItem(at: chosen)
+        try FileManager.default.createDirectory(at: chosen, withIntermediateDirectories: false)
+        await launch(in: chosen)
+        XCTAssertEqual(try Data(contentsOf: chosen.appendingPathComponent("draft.md")), Data("late".utf8))
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: storeRoot.path), [])
+    }
+
+    func testLaunchFindsLegacyContentAndClearsAbandonedFolders() async throws {
+        let inbox = library.appendingPathComponent("Inbox", isDirectory: true)
+        for name in ["draft.md", "unknown.pdf", ""] {
+            let folder = storeRoot.appendingPathComponent(UUID().uuidString, isDirectory: true)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            if !name.isEmpty { try Data(name == "draft.md" ? "text".utf8 : " ".utf8).write(to: folder.appendingPathComponent(name)) }
+        }
+        await launch(in: inbox, inbox: inbox)
+        XCTAssertEqual(try Data(contentsOf: inbox.appendingPathComponent("draft.md")), Data("text".utf8))
+        XCTAssertEqual(try Data(contentsOf: inbox.appendingPathComponent("unknown.pdf")), Data(" ".utf8))
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: storeRoot.path), [])
+    }
+
+    func testGoneDefaultAndOriginalFoldersUseExistingInbox() async throws {
+        let inbox = library.appendingPathComponent("Inbox", isDirectory: true)
+        let missing = library.appendingPathComponent("Gone", isDirectory: true)
+        for folder in [inbox, missing] { try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true) }
+        let note = missing.appendingPathComponent("draft.md")
+        try Data().write(to: note)
+        let place = try XCTUnwrap(AutomaticNoteStore(root: storeRoot).take(note, expecting: .text))
+        try Data("late".utf8).write(to: place)
+        try FileManager.default.removeItem(at: missing)
+        await launch(in: missing, inbox: inbox)
+        XCTAssertEqual(try Data(contentsOf: inbox.appendingPathComponent("draft.md")), Data("late".utf8))
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: storeRoot.path), [])
+    }
+
+    func testFailedAutomaticMoveLeavesNoUUIDFolder() async throws {
+        let store = AutomaticNoteStore(root: storeRoot)
+        XCTAssertNil(store.take(library.appendingPathComponent("vanished.md"), expecting: .text))
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: storeRoot.path), [])
+    }
     #endif
+
+    func testCurrentCloudBlankWithUnavailableConflictFlagCanGoToTrash() async throws {
+        let note = library.appendingPathComponent("cloud.md")
+        let trash = try trashURL(for: note)
+        try Data().write(to: note)
+        let result = EmptyNoteRemoval.trash(note, sendToTrash: { url in
+            try FileManager.default.moveItem(at: url, to: trash)
+            return (true, trash)
+        }, provider: { _ in .init(ubiquitous: true, status: .current, conflicts: nil) })
+        XCTAssertTrue(result.done)
+        XCTAssertEqual(try Data(contentsOf: trash), Data())
+    }
 
     func testHardLinkAndUncertainCloudVersionsNeverReachTrash() async throws {
         let note = library.appendingPathComponent("draft.md")
@@ -141,7 +273,7 @@ final class NotebookQARegressionTests: XCTestCase {
                        State(ubiquitous: true, status: .downloaded, conflicts: false),
                        State(ubiquitous: true, status: .notDownloaded, conflicts: false),
                        State(ubiquitous: true, status: nil, conflicts: false),
-                       State(ubiquitous: true, status: .current, conflicts: nil)] {
+                       State(ubiquitous: true, status: nil, conflicts: nil)] {
             var reads = 0
             let result = EmptyNoteRemoval.trash(note, sendToTrash: forbidden) { _ in
                 reads += 1

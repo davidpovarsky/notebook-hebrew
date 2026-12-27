@@ -408,8 +408,6 @@ public final class Workspace: NSObject {
         isStarted = true
         #if os(macOS)
         MoveToSubmenu.fillSwiftUIMenus(for: self)
-        #else
-        Task.detached(priority: .utility) { FileOperations.emptyDeleted() }
         #endif
         #if DEBUG
         // The welcome screen, for screenshots, without touching the locations you added.
@@ -498,6 +496,9 @@ public final class Workspace: NSObject {
         tellAboutUnsavedNotes()
         let last = temporaryLocations ? nil : UserDefaults.standard.string(forKey: "lastOpened").map(Self.rerooted)
         locationsChanged(resolving: true, reading: last.map { [$0] } ?? [])
+        #if os(iOS)
+        recoverAutomaticNotesAtLaunch() // Fork: resolve access and the new-note folder before cleaning Undo.
+        #endif
         // A kept file opens once its bookmark has given access to it again (`resolveKeptFiles`).
         let keptLast = last.map { URL(fileURLWithPath: $0) }.flatMap { isKept($0) ? $0 : nil }
         resolveKeptFiles(thenOpen: keptLast)

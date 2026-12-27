@@ -31,12 +31,12 @@ enum EmptyNoteRemoval {
         }
 
         var safe: Bool {
-            if ubiquitous { return status == .current && conflicts == false }
+            if ubiquitous { return status == .current && conflicts != true }
             return status == nil && conflicts != true
         }
     }
 
-    private struct Version {
+    struct Version {
         let info: stat
         let bytes: Data
 
@@ -53,8 +53,8 @@ enum EmptyNoteRemoval {
         return lstat(url.path, &info) != 0 && errno == ENOENT
     }
 
-    typealias Move = @Sendable (URL) -> (done: Bool, place: URL?)
-    @TaskLocal static var move: Move = { FileOperations.moveToTrash($0) }
+    typealias Move = @Sendable (URL) throws -> (done: Bool, place: URL?)
+    @TaskLocal static var move: Move = { try FileOperations.tryMovingToTrash($0) }
 
     static func trash(_ url: URL, expecting expected: Expected = .text,
                       sendToTrash: Move = move, provider: (URL) -> ProviderState? = ProviderState.localValues) -> (done: Bool, place: URL?) {
@@ -72,41 +72,35 @@ enum EmptyNoteRemoval {
         guard provider(url)?.safe == true, version.matches(url) else { return kept }
 
         // Recently Deleted coordinates its own move on iOS. Never nest it inside a coordinated write.
-        var result = sendToTrash(url)
-        #if os(iOS)
-        if !result.done {
-            guard provider(url)?.safe == true, version.matches(url),
-                  let place = FileOperations.undoPlace(for: url, automatic: true),
-                  moveExclusively(url, to: place) else { return kept }
+        let result: (done: Bool, place: URL?)
+        do {
+            result = try sendToTrash(url)
+        } catch {
+            #if os(iOS)
+            guard (error as? CocoaError)?.code == .featureUnsupported,
+                  provider(url)?.safe == true, version.matches(url),
+                  let place = AutomaticNoteStore.shared.take(url, expecting: expected) else { return kept }
             result = (true, place)
+            #else
+            return kept
+            #endif
         }
-        #endif
         guard result.done, let place = result.place else { return kept }
         guard version.matches(place) else {
             // If someone has already taken the name, leave the other version recoverable where it is.
-            _ = moveExclusively(place, to: url)
+            let restored = moveExclusively(place, to: url)
+            #if os(iOS)
+            if restored { AutomaticNoteStore.shared.removeEmptyEntry(for: place) }
+            #endif
             return kept
         }
         return vacant(url) ? result : kept
     }
 
-    private static func moveExclusively(_ from: URL, to: URL) -> Bool {
+    static func moveExclusively(_ from: URL, to: URL) -> Bool {
         renamex_np(from.path, to.path, UInt32(RENAME_EXCL)) == 0
     }
 }
-
-#if os(iOS)
-extension FileOperations {
-    // A still-open descriptor can write even after verification. Only explicitly deleted files
-    // belong in the temporary branch which emptyDeleted clears at launch.
-    static func undoPlace(for url: URL, automatic: Bool) -> URL? {
-        let root = automatic ? URL.applicationSupportDirectory.appending(path: "Deleted.noindex") : deletedFolder
-        let folder = root.appendingPathComponent(UUID().uuidString, isDirectory: true)
-        guard (try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)) != nil else { return nil }
-        return folder.appendingPathComponent(url.lastPathComponent)
-    }
-}
-#endif
 
 extension Workspace {
     func trashIfStillEmpty(_ url: URL, expecting expected: EmptyNoteRemoval.Expected = .text) async -> (done: Bool, place: URL?) {

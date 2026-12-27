@@ -463,6 +463,24 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Saving notes
 
+### 2026-12-27: Return content from automatic Undo at the next iOS launch
+
+- **Before** any Trash error could hide a note in private storage indefinitely, including text
+  written after a move. Even failed moves could leave empty directories. A current iCloud blank
+  stayed when the provider omitted its conflict flag.
+- **Now** the original `FileOperations.swift` exposes the final Trash error after its retry.
+  `EmptyNoteRemoval.swift` allows automatic fallback only for unsupported Trash. Keep a current
+  iCloud item if it reports conflicts. A missing conflict flag alone no longer blocks cleanup.
+- **Recovery** `AutomaticNoteStore.swift` records the path and, for generated paper, a digest before
+  the exclusive move. The original `Workspace.swift` starts recovery after the location survey so
+  access and the default folder are available. Off the main thread, handle earlier entries before
+  clearing temporary Undo. Recheck blanks, restore content without overwriting anyone and try again
+  next launch on failure. An older PDF without a digest is content.
+- **After an upstream merge** keep the error boundary, the startup order, the current session's
+  Undo and explicit deletion behavior. Never erase a changed file or overwrite a reused name.
+  `NotebookQARegressionTests` covers failures, late writes, collisions, PDF identity, unavailable
+  conflict metadata, missing folders, old entries and retries.
+
 ### 2026-12-27: Verify the note taken for automatic cleanup
 
 - **Before** a write or replacement could slip between the empty read and Trash, including on Mac quit
@@ -476,8 +494,8 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   paper and refreshes a name that came back. `FileOperations.swift` supplies that paper at creation,
   checks folder to-do cleanup and selects the temporary Undo location only for explicit deletion.
   Without Recently Deleted on iOS, automatic cleanup uses an exclusive move into the durable Undo
-  branch under Application Support. Even a blank there can receive late writes, so launch leaves it
-  intact. `Workspace+Undo.swift` marks automatic changes for rechecking on Redo. `NoteHistory.swift`
+  branch under Application Support. Launch rechecks these files as described above.
+  `Workspace+Undo.swift` marks automatic changes for rechecking on Redo. `NoteHistory.swift`
   checks the path again on its own queue before moving versions.
 - **After an upstream merge** keep save and open-document guards, immediate hiding on Back, Recent and
   history for replacements, explicit deletion behavior and the one-second quit limit. Never permanently

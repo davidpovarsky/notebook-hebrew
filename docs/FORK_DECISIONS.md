@@ -140,3 +140,18 @@ Major product and architecture choices, and what was ruled out. Append only: add
   Interruption or the Mac quit deadline could strand a replacement there under an unfamiliar name.
   A second read alone cannot exclude a replacement. Coordinating around the iOS Trash call can deadlock
   with the system's own coordinator. Permanent deletion would lose late writes.
+
+## 2026-12-27: Limit automatic Undo to unsupported Trash and recover it at launch
+
+- **Supersedes** indefinite retention in the preceding iOS decision. A final unsupported-feature
+  error permits an exclusive move into automatic Undo. Other failures leave the original alone.
+  A current iCloud download may go to Recently Deleted if its conflict value is unavailable.
+  A positive conflict flag or unconfirmed download still keeps it.
+- **Choice** Before moving, save the path and an optional digest of the generated blank PDF in
+  the private UUID folder. Process only earlier folders, once locations are available. Recheck
+  text and paper before erasing blanks. Return content exclusively under its own name or a free
+  numbered name. Use the new-note folder for missing origins and retry failed returns next launch.
+  Keep unknown PDFs as content. Remove empty entries, including after failed moves.
+- **Rejected** Keeping all entries forever can hide late writes and consume storage. Clearing
+  them wholesale can lose text. A general journal and public staging are unnecessary. The accepted
+  interruption window after a system Trash move leaves the original name in Recently Deleted.
