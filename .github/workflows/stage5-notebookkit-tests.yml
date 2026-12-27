@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "b52181c5940129a8a3edd0c18860700758bde142", persist-credentials: false }
+        with: { ref: "bd09f33c9aba66512c4d397754ed1358f7fe5762", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
@@ -32,7 +32,7 @@ jobs:
           P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
           export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
           D=Packages/NotebookKit/Tests/NotebookKitTests; C=NotebookKitTests.NotebookEmbeddedContentLifecycleTests
-          for t in testPlainNoteRenameKeepsTypingDuringTheFirstSave testPlainMoveKeepsTypingWhenNavigationIsQueuedDuringSave testPlainRenameWithNewerLocalWrite testFolderMoveKeepsTypingInFileWindow testMoveSavesHeldTypingAfterBackgroundAndQuitRefuse testPlainNoteDuplicateDuringSave testTrashRefusesTypingDuringSave testOwnPlaceholder testRenameAfterUndoOfFailedSave testRenameAfterCleanExternalChange testPendingRendererPreventsRenameOnDrainFailure testStagedReceiptWithoutActiveInputStillDrains testRenameRefusesConflictDuringMovePreparation testMoveRefusesFailedWriteDuringMovePreparation testRenameAcceptsFullySavedPaste testRenameRefusesBlockPastedDuringPlainSave testRenameRefusesAnInFlightFlush testInactiveBlockActivatedDuringRenameSaveKeepsItsInput testMountedRendererGetsInputDuringRenameSave; do for i in 1 2 3 4 5; do
+          for t in testRenameRefusesUnwrittenConflictAnswer testPlainNoteRenameKeepsTypingDuringTheFirstSave testPlainMoveKeepsTypingWhenNavigationIsQueuedDuringSave testPlainRenameWithNewerLocalWrite testFolderMoveKeepsTypingInFileWindow testMoveSavesHeldTypingAfterBackgroundAndQuitRefuse testPlainNoteDuplicateDuringSave testTrashRefusesTypingDuringSave testOwnPlaceholder testRenameAfterUndoOfFailedSave testRenameAfterCleanExternalChange testPendingRendererPreventsRenameOnDrainFailure testStagedReceiptWithoutActiveInputStillDrains testRenameRefusesConflictDuringMovePreparation testMoveRefusesFailedWriteDuringMovePreparation testRenameAcceptsFullySavedPaste testRenameRefusesBlockPastedDuringPlainSave testRenameRefusesAnInFlightFlush testInactiveBlockActivatedDuringRenameSaveKeepsItsInput testMountedRendererGetsInputDuringRenameSave; do for i in 1 2 3 4 5; do
             perl -e 'alarm 200; exec @ARGV' xcrun xctest -XCTest "$C/$t" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1; r=$?
             echo "SCREENCASE $t $i exit $r$(grep -aq "skipped" "$RUNNER_TEMP/o.log" && echo " SKIPPED")"; [ $r = 0 ] || grep -aE "error: -" "$RUNNER_TEMP/o.log" | sed 's/.*Tests\.swift:/T:/' | cut -c1-300 | head -3; done; done
           for c in $(grep -lE "NoteDocument|Conflict|UnsavedNotes|FileOperations|Workspace" -r $D --include='*Tests.swift' | sed 's/.*\///; s/\.swift//' | grep -v LongNotePerformance | sort -u); do
