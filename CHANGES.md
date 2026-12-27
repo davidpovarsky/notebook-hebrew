@@ -22,3 +22,18 @@ An entry looks like this:
 ```
 
 Changes made before 2026-12-26 are in the Git history, the changelog and the fork decisions.
+
+## Editor performance
+
+### 2026-12-26: Measure long-note typing and scrolling in Hebrew and English
+
+- **Before:** EditorSmoothnessTests checked a typing budget in the middle of a note. There was no comparable
+  distribution for three positions, scrolling, note sizes and languages.
+- **Now:** LongNotePerformanceTests.swift drives the editor on macOS and in the native iOS test target
+  (NotebookEditorSDKNativeHost.xcodeproj). Set NOTEBOOK_BENCH_EDITOR to 1, en or he. NOTEBOOK_BENCH_LINES selects
+  one fixture and NOTEBOOK_BENCH_PASSES defaults to three. PERF records separate letters, spaces, scroll jumps
+  and the main-thread CPU cost of the outline callback body.
+- **Why:** Fixed sleeps could miss focus changes and a single mixed burst hid variation between keys and passes.
+- **Don't break:** Keep testTypingAndScrolling opt-in, with matching fixtures, real text input, viewport layout and
+  no timing threshold. Verify readiness, caret visibility and the scroll extent outside timing. Rotate positions,
+  restore the source and pool only matching samples. Keep the existing smoothness checks independent.
