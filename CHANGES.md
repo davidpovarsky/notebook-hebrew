@@ -315,3 +315,23 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   Reusing the single-note approach was rejected because it could send a link to the wrong note.
   A safe fix would remember only the links the last Undo changed and verify that the file is still
   the same one before writing.
+
+## Tests
+
+### 2026-12-27: Read the handwriting in Lecture 4 before testing Undo
+
+- **Before:** `PDFSavingUITests.swift` looked only for `/NotebookDrawing` and reported no writing on page three.
+- **Now:** The reader counts each annotation marked with `/NotebookInk` or `/NotebookDrawing` once. The simulated
+  external edit also reads `/NotebookInk` and `/AAPL:AKExtras` before PDFKit rewrites the file.
+- **Why:** Notebook now writes its strokes in Apple's Markup format. A marker alone can't tell us whether they decode.
+- **Don't break:** `testLectureHasNotebookInkOnEveryPage` checks all five pages. In `HandwrittenNoteTests.swift`,
+  `testLectureQuestionsHaveDecodedStrokes` decodes page three. Undo must still restore the page and keep the other
+  device's square. These tests have not been compiled or run yet.
+
+### 2026-12-27: Give Moodboard text in the default folder test
+
+- **Before:** `PhoneDefaultFolderTests.swift` gave the new note only a title before leaving it.
+- **Now:** `testNewNoteGoesToTheDefaultFolder` types “Design ideas” in the body and still looks for Moodboard in Design.
+- **Why:** With the default settings, a note left without body text goes away even if it has a name.
+- **Don't break:** Keep the check in Projects → Design and the existing empty-note behavior. This test has not been
+  compiled or run yet.

@@ -556,6 +556,19 @@ final class HandwrittenNoteTests: XCTestCase {
 
     // MARK: - Strokes and pictures
 
+    func testLectureQuestionsHaveDecodedStrokes() throws {
+        let url = folder.appendingPathComponent("Lecture 4.pdf")
+        DemoHandwriting.writeLecture(to: url)
+        let data = try Data(contentsOf: url)
+        let document = try XCTUnwrap(PDFDocument(data: data))
+        MarkupDrawings.readInk(from: data, into: document)
+        XCTAssertEqual(document.pageCount, 5)
+        let page = try XCTUnwrap(document.page(at: 2))
+        let ink = try XCTUnwrap(page.annotations.first(where: MarkupDrawings.isNotebookInk))
+        let decoded = try XCTUnwrap(MarkupDrawings.strokes(in: ink, on: page))
+        XCTAssertGreaterThan(decoded.drawing.strokes.count, 0)
+    }
+
     func testStrokesAndAPictureAreInTheFileAndReadBack() throws {
         let jpeg = photo()
         let image = try XCTUnwrap(PictureImage.make(from: jpeg))

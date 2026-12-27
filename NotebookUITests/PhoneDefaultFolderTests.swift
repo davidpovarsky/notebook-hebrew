@@ -39,8 +39,8 @@ final class PhoneDefaultFolderTests: XCTestCase {
         tap("Done")
 
         tap("New Note")
-        // Named, so it stays when it is left.
-        app.typeText("Moodboard")
+        // A note with only a title goes away when left empty.
+        app.typeText("Moodboard\nDesign ideas")
         let back = app.navigationBars.buttons.element(boundBy: 0)
         XCTAssertTrue(back.waitForExistence(timeout: 5), app.debugDescription)
         back.tap()

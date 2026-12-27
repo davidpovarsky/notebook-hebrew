@@ -87,6 +87,13 @@ final class PDFSavingUITests: XCTestCase {
         XCTAssertFalse(FileManager.default.fileExists(atPath: old.path), "written again where it was")
     }
 
+    func testLectureHasNotebookInkOnEveryPage() throws {
+        launch()
+        let ink = notebookStrokes(folder.appendingPathComponent("Lecture 4.pdf"))
+        XCTAssertEqual(ink.count, 5)
+        XCTAssertTrue(ink.allSatisfy { $0 > 0 }, "Notebook ink annotations per page: \(ink)")
+    }
+
     func testUndoOfDeletePageAfterAChangeElsewhereBringsThePageBack() throws {
         launch()
         let pdf = folder.appendingPathComponent("Lecture 4.pdf")
@@ -133,7 +140,9 @@ final class PDFSavingUITests: XCTestCase {
         let document = try XCTUnwrap(PDFDocument(url: url))
         for index in 0..<document.pageCount {
             for annotation in document.page(at: index)!.annotations {
-                for key in ["/NotebookDrawing", "/NotebookPicture", "/NotebookPaper"] { _ = annotation.value(forAnnotationKey: PDFAnnotationKey(rawValue: key)) }
+                for key in ["/NotebookInk", "/AAPL:AKExtras", "/NotebookDrawing", "/NotebookPicture", "/NotebookPaper"] {
+                    _ = annotation.value(forAnnotationKey: PDFAnnotationKey(rawValue: key))
+                }
             }
         }
         let square = PDFAnnotation(bounds: CGRect(x: 40, y: 40, width: 80, height: 40), forType: .square, withProperties: nil)
@@ -148,7 +157,10 @@ final class PDFSavingUITests: XCTestCase {
     }
 
     private func notebookStrokes(_ url: URL) -> [Int] {
-        annotations(url) { $0.value(forAnnotationKey: PDFAnnotationKey(rawValue: "/NotebookDrawing")) != nil }
+        annotations(url) { annotation in
+            annotation.value(forAnnotationKey: PDFAnnotationKey(rawValue: "/NotebookInk")) != nil ||
+                annotation.value(forAnnotationKey: PDFAnnotationKey(rawValue: "/NotebookDrawing")) != nil
+        }
     }
 
     private func squares(_ url: URL) -> [Int] { annotations(url) { $0.type == "Square" } }
