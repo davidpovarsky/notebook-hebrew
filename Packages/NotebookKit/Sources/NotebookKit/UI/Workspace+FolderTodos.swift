@@ -34,6 +34,7 @@ extension Workspace {
     func addTodo(due day: Date?, in folder: URL) -> TodoList.Item? {
         let note = folderTodosNote(in: folder)
         let source = "- [ ]" + (day.map { " " + TodoDue($0, time: false).markdown } ?? "")
+        let shifts = todos.shifts
         let editor = editorShowing(note)
         let entry = index.entry(for: note)
         // Where it will be, as far as is known here: others just added may not have been read yet.
@@ -53,14 +54,15 @@ extension Workspace {
                 NotebookKit.beep()
                 return nil
             }
+            shifts.record(note, from: known as String, to: editor.text, at: line, inserting: true)
             addition.record(line: line, text: editor.text, madeNote: false)
             saveNote(showing: note)
         }
         todos.add(item)
         // One added before it said the same before it was typed in: what that one's line became isn't this one's.
-        todoRewrites[Self.rewriteKey(item.reference)] = nil
+        todoRewrites[rewriteKey(item.reference)] = nil
         guard editor == nil else { return item }
-        writeTodoChange(in: note, { Self.addTodoLine(source, toNote: note, addition: addition) }, failed: { [weak self] in
+        writeTodoChange(in: note, { Self.addTodoLine(source, toNote: note, addition: addition, shifts: shifts) }, failed: { [weak self] in
             self?.todos.unpatch(addition)
         }, whenWritten: { [weak self] in
             // The note may be new: it shows in its folder at once.
@@ -71,7 +73,7 @@ extension Workspace {
     }
 
     /// Writes a to-do's line into a note, making the note when there is none.
-    nonisolated private static func addTodoLine(_ source: String, toNote note: URL, addition: TodoList.Addition) -> TodoChangeOutcome {
+    nonisolated private static func addTodoLine(_ source: String, toNote note: URL, addition: TodoList.Addition, shifts: TodoShifts) -> TodoChangeOutcome {
         var outcome = TodoChangeOutcome.failed
         var error: NSError?
         NSFileCoordinator().coordinate(writingItemAt: note, options: .forMerging, error: &error) { url in
@@ -85,6 +87,7 @@ extension Workspace {
             let inserting = Todos.inserting([source], in: string, document: MarkdownParser.parse(string, syntax: NoteSyntax(url: url)))
             let changed = string.replacingCharacters(in: inserting.range, with: inserting.replacement)
             guard FileOperations.write(Data(changed.utf8), to: url) else { return }
+            shifts.record(note, from: text, to: changed, at: inserting.line, inserting: true)
             addition.record(line: inserting.line, text: changed, url: url, madeNote: !existed)
             outcome = .written
         }

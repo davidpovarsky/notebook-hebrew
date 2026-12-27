@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 
 /// To-dos in no note (`LooseTodos`): added in To-dos, changed there as any other, and moved into a note from there.
 extension Workspace {
@@ -18,6 +19,7 @@ extension Workspace {
             return nil
         }
         let source = "- [ ]" + (day.map { " " + TodoDue($0, time: false).markdown } ?? "")
+        let shifts = todos.shifts
         let snapshot = looseTodos.snapshot
         // Where it will be, as far as is known here: the file may have changed since it was read, and others just added
         // may not have been read yet.
@@ -29,8 +31,8 @@ extension Workspace {
         todos.add(item)
         let reference = item.reference
         // One added before it said the same before it was typed in: what that one's line became isn't this one's.
-        todoRewrites[Self.rewriteKey(reference)] = nil
-        writeTodoChange(in: url, { LooseTodos.append([source], to: url, addition: addition) == nil ? .failed : .written }, failed: { [weak self] in
+        todoRewrites[rewriteKey(reference)] = nil
+        writeTodoChange(in: url, { LooseTodos.append([source], to: url, addition: addition, shifts: shifts) == nil ? .failed : .written }, failed: { [weak self] in
             self?.todos.unpatch(addition)
         }, whenWritten: nil)
         return item
@@ -64,12 +66,14 @@ extension Workspace {
         }
         // Only a disk write hides the row in advance. The index can't restore an unsaved editor row.
         let editor = editorShowing(todo.url)
+        let shifts = todos.shifts
         let hiddenEarly = editor == nil
         if hiddenEarly { hide() }
         let drop: @MainActor (EditorController) -> Void = { [weak self] editor in
             guard let self else { return }
             let name = String(localized: "Delete To-do", bundle: .module)
             if editor.editTodoLines(line: 0, actionName: name, edit: { text, document, _ in remove(text, document) }) {
+                if let saved = addition.written { shifts.record(todo.url, from: saved.text, to: editor.text, at: saved.line, deleting: true) }
                 if !hiddenEarly { hide() }
                 saveNote(showing: todo.url)
             } else if hiddenEarly { todos.unpatch(addition) }
@@ -80,7 +84,7 @@ extension Workspace {
             guard let saved = addition.written else { return todos.unpatch(addition) }
             if let editor = editorShowing(todo.url) { return drop(editor) }
             if !hiddenEarly { hide() }
-            let outcome = await Task.detached(priority: .userInitiated) { Self.write(todo.url, edit: remove) }.value
+            let outcome = await Task.detached(priority: .userInitiated) { Self.write(todo.url, shifts: shifts, edit: remove) }.value
             if outcome != .written { todos.unpatch(addition) }
             if outcome == .failed { NotebookKit.beep() }
             if isLoose(todo.url) { return looseTodos.read() }
@@ -114,6 +118,7 @@ extension Workspace {
         let estimate = Todos.inserting(lines, in: known as NSString, document: MarkdownParser.parse(known as NSString))
         var moved = item
         moved.url = note
+        moved.version = TodoRevision(note, (known as NSString).replacingCharacters(in: estimate.range, with: estimate.replacement))
         moved.note = SearchSection.displayName(note)
         moved.modified = index.entry(for: note)?.modified
         moved.isLoose = false
@@ -121,6 +126,7 @@ extension Workspace {
         todos.patch(todo, to: nil, under: nil)
         todos.add(moved)
 
+        let shifts = todos.shifts
         let move = TodoMove(from: todo)
         let undo = keepTodoChangeForUndo(String(localized: "Move to Note", bundle: .module)) { [weak self] in self?.moveBack(move, from: note) }
         func failed() {
@@ -132,13 +138,14 @@ extension Workspace {
         return chainTodoWrite { [weak self] in
             guard let self else { return }
             // Its lines as they are in the file now.
-            guard let lines = await Task.detached(priority: .userInitiated, operation: { Self.lines(of: todo) }).value else {
+            guard let lines = await Task.detached(priority: .userInitiated, operation: { Self.lines(of: todo, shifts: shifts) }).value else {
                 looseTodos.read()
                 return failed()
             }
             let inserted = await Task.detached(priority: .userInitiated) {
-                Self.write(note) { text, document in
+                Self.write(note, shifts: shifts) { text, document in
                     let inserting = Todos.inserting(lines, in: text, document: document)
+                    move.destination.withLock { $0 = TodoRevision(note, text.replacingCharacters(in: inserting.range, with: inserting.replacement)) }
                     move.placed(line: inserting.line, lines: [inserting.source] + lines.dropFirst())
                     return (inserting.range, inserting.replacement)
                 }
@@ -150,7 +157,7 @@ extension Workspace {
             await betweenMoveSteps?()
             #endif
             let removed = await Task.detached(priority: .userInitiated) {
-                Self.write(todo) { text, document, index in
+                Self.write(todo, shifts: shifts) { text, document, index in
                     // Changed meanwhile, on another device say: it stays as it is now, in both, rather than lose that.
                     guard Self.lines(at: index, in: document, string: text) == lines,
                           let deleting = Todos.deleting(in: text, document: document, line: index) else { return nil }
@@ -167,20 +174,20 @@ extension Workspace {
         }
     }
 
-    /// The to-do in no note To-dos lists for a reference: the nearest one with its words.
+    /// The loose row in the layout currently displayed.
     private func looseItem(_ todo: TodoReference) -> TodoList.Item? {
-        todos.items.filter { $0.isLoose && $0.todo.source == todo.source }.min { abs($0.todo.line - todo.line) < abs($1.todo.line - todo.line) }
+        todos.index(of: todo).map { todos.items[$0] }
     }
 
     /// A to-do's line and the lines under it as its file has them now, found by what it said; nil when it is gone.
-    nonisolated private static func lines(of todo: TodoReference) -> [String]? {
+    nonisolated private static func lines(of todo: TodoReference, shifts: TodoShifts) -> [String]? {
         var lines: [String]?
         var error: NSError?
         NSFileCoordinator().coordinate(readingItemAt: todo.url, options: [], error: &error) { url in
             guard let data = try? Data(contentsOf: url), let text = NoteDocument.decode(data) else { return }
             let string = text as NSString
             let document = MarkdownParser.parse(string)
-            guard let index = Todos.find(todo.source, near: todo.line, in: document, string: string) else { return }
+            guard let index = shifts.find(todo, in: document, text: string) else { return }
             lines = Self.lines(at: index, in: document, string: string)
         }
         return lines
@@ -203,6 +210,7 @@ extension Workspace {
     /// Undo of moving a to-do into a note, once the move is written, which this waits for: it goes back among those in
     /// no note where it was, and then out of the note, with the lines under it. Redo moves it again.
     private func moveBack(_ move: TodoMove, from note: URL) {
+        let shifts = todos.shifts
         let loose = move.todo.url
         // Registered now, as Undo runs: what it moves is known by the time Redo can be chosen.
         let redo = keepTodoChangeForUndo(String(localized: "Move to Note", bundle: .module)) { [weak self] in
@@ -215,7 +223,7 @@ extension Workspace {
                 redo.forget()
                 return beep()
             }
-            let inNote = TodoReference(url: note, line: place.line, source: place.lines.first ?? "")
+            let inNote = TodoReference(url: note, line: place.line, source: place.lines.first ?? "", version: move.destination.withLock { $0 })
             if let removal = move.removal {
                 let lines = Self.lines(of: removal)
                 if let todo = TodoList.todo(lines, line: removal.line) {
@@ -223,7 +231,7 @@ extension Workspace {
                 }
                 todos.patch(inNote, to: nil, under: nil)
                 let restored = await Task.detached(priority: .userInitiated) {
-                    Self.write(loose) { text, document in Todos.restoring(removal, in: text, document: document) }
+                    Self.write(loose, shifts: shifts) { text, document in Todos.restoring(removal, in: text, document: document) }
                 }.value
                 looseTodos.read()
                 // It can't go back now: it stays in the note.
@@ -237,7 +245,7 @@ extension Workspace {
                 todos.patch(inNote, to: nil, under: nil)
             }
             let taken = await Task.detached(priority: .userInitiated) {
-                Self.write(inNote) { text, document, index in
+                Self.write(inNote, shifts: shifts) { text, document, index in
                     // Only as it went in: with lines typed under it since, it stays, and so do they.
                     guard Self.lines(at: index, in: document, string: text) == place.lines else { return nil }
                     return Todos.deleting(in: text, document: document, line: index).map { ($0.range, "") }
@@ -254,6 +262,7 @@ extension Workspace {
 /// and what taking it out of those in no note took. Written off the main thread.
 final class TodoMove: @unchecked Sendable {
     let todo: TodoReference
+    let destination = Mutex<TodoRevision?>(nil)
     private let lock = NSLock()
     private var place: (line: Int, lines: [String])?
     private var taken: TodoRemoval?

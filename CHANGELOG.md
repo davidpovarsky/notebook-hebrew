@@ -76,6 +76,7 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- Fixed a case where deleting a to-do or checking off a repeating one could make a quick second action affect the wrong to-do.
 - Deleting a repeating to-do just after checking it off now keeps the next one.
 - Fixed a case where changing one to-do could make a later action on an identical one change the wrong to-do.
 - Fixed a crash when deleting the last to-do in a note without a final line break.

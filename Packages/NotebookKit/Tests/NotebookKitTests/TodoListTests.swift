@@ -293,6 +293,233 @@ final class TodoListTests: XCTestCase {
         editing.end()
     }
 
+    // MARK: - Actions through rows offered before another block moved
+
+    private enum ShiftAction { case delete, tick, rename, repeatThenDelete }
+
+    private func checkShift(_ action: ShiftAction, first: String, last: String, open: Bool) async throws {
+        let repeatLine = "- [ ] Read 🔁 every day\n"
+        let prefix = action == .repeatThenDelete ? repeatLine : "- [ ] \(first)\n    Remove\n"
+        let middle = "- [ ] Call\n" + (action == .repeatThenDelete ? "" : "    Home\n")
+        let tail = "- [ ] \(last)\n    Work\n"
+        let original = prefix + middle + tail
+        let workspace = try await listedWorkspace(original)
+        let rows = workspace.todos.items.filter { FileNode.samePath($0.url, trip) }
+        guard rows.count == 3 else { return XCTFail("Expected three rows") }
+        if open {
+            workspace.open(trip)
+            let note = try XCTUnwrap(workspace.note)
+            if !note.isLoaded {
+                let loaded = expectation(description: "Loaded shift fixture")
+                let show = note.onLoad
+                note.onLoad = { text in show?(text); loaded.fulfill() }
+                await fulfillment(of: [loaded], timeout: TestRun.patience)
+            }
+            XCTAssertTrue(workspace.editorShowing(trip) === workspace.editor)
+        }
+        // Submit both in a single turn. listedWorkspace holds back the index read.
+        let expected: String
+        if action == .repeatThenDelete {
+            workspace.setTodoDone(rows[0].reference, true)
+            workspace.deleteTodo(rows[2].reference)
+            expected = repeatLine + "- [x] Read 🔁 every day ✅ \(TodoDay.today)\n" + middle
+        } else {
+            workspace.deleteTodo(rows[0].reference)
+            switch action {
+            case .delete:
+                workspace.deleteTodo(rows[1].reference)
+                expected = tail
+            case .tick:
+                workspace.setTodoDone(rows[1].reference, true)
+                expected = "- [x] Call\n    Home\n" + tail
+            case .rename:
+                rename(rows[1], in: workspace)
+                expected = "- [ ] Call Lee\n    Home\n" + tail
+            case .repeatThenDelete: return XCTFail()
+            }
+        }
+        await workspace.todosWritten()
+        if open {
+            XCTAssertEqual(workspace.editor.text, expected)
+            await workspace.note?.saved()
+        }
+        XCTAssertEqual(try Data(contentsOf: trip), Data(expected.utf8), "\(action), \(first), \(last), open \(open)")
+        XCTAssertEqual(workspace.index.entry(for: trip)?.text, original)
+    }
+
+    private func checkShift(_ action: ShiftAction) async throws {
+        for open in [false, true] {
+            try await checkShift(action, first: "Start", last: "Call", open: open)
+            if action != .repeatThenDelete { try await checkShift(action, first: "Call", last: "Call", open: open) }
+            try await checkShift(action, first: "Start", last: "Walk", open: open)
+        }
+    }
+
+    func testShiftDeleteThenDelete() async throws { try await checkShift(.delete) }
+    func testShiftDeleteThenTick() async throws { try await checkShift(.tick) }
+    func testShiftDeleteThenEdit() async throws { try await checkShift(.rename) }
+    func testShiftRepeatThenDelete() async throws { try await checkShift(.repeatThenDelete) }
+
+    func testShiftDatedRepeatUndoRedo() async throws {
+        let before = "- [ ] Read 🔁 every day 📅 2099-01-02\n"
+        let after = "- [ ] Read 🔁 every day 📅 2099-01-03\n- [x] Read 🔁 every day 📅 2099-01-02 ✅ \(TodoDay.today)\n"
+        let workspace = try await listedWorkspace(before + twins)
+        let read = try XCTUnwrap(workspace.todos.items.first { $0.todo.source.hasPrefix("- [ ] Read 🔁") })
+        let work = try listedCall(workspace, line: 3)
+        await workspace.setTodoDone(read.reference, true)?.value
+        XCTAssertEqual(try Data(contentsOf: trip), Data((after + twins).utf8))
+        workspace.fileUndoManager.undo()
+        await workspace.todosWritten()
+        XCTAssertEqual(try Data(contentsOf: trip), Data((before + twins).utf8))
+        workspace.fileUndoManager.redo()
+        await workspace.todosWritten()
+        XCTAssertEqual(try Data(contentsOf: trip), Data((after + twins).utf8))
+        await workspace.deleteTodo(work.reference)?.value
+        XCTAssertEqual(try Data(contentsOf: trip), Data((after + "- [ ] Call\n    Home\n").utf8))
+    }
+
+    func testShiftCheckedDeleteAfterEarlierDeletion() async throws {
+        let repeatLine = "- [ ] Read 🔁 every day\n"
+        let details = "    Chapter two\n"
+        let workspace = try await listedWorkspace("- [ ] Start\n    Remove\n" + repeatLine + details + twins)
+        let start = try XCTUnwrap(workspace.todos.items.first { $0.todo.text == "Start" })
+        let read = try XCTUnwrap(workspace.todos.items.first { $0.todo.source.hasPrefix("- [ ] Read 🔁") })
+        let home = try listedCall(workspace, line: 4)
+        workspace.fileUndoManager.groupsByEvent = false
+        workspace.deleteTodo(start.reference)
+        let tick = try XCTUnwrap(workspace.tickTodoRow(read.reference))
+        await workspace.deleteTodo(read.reference, ticked: tick)?.value
+        let expected = repeatLine + twins
+        XCTAssertEqual(try Data(contentsOf: trip), Data(expected.utf8))
+        workspace.fileUndoManager.undo()
+        await workspace.todosWritten()
+        let checked = repeatLine + "- [x] Read 🔁 every day ✅ \(TodoDay.today)\n" + details + twins
+        XCTAssertEqual(try Data(contentsOf: trip), Data(checked.utf8))
+        workspace.fileUndoManager.redo()
+        await workspace.todosWritten()
+        XCTAssertEqual(try Data(contentsOf: trip), Data(expected.utf8))
+        await workspace.deleteTodo(home.reference)?.value
+        XCTAssertEqual(try Data(contentsOf: trip), Data((repeatLine + "- [ ] Call\n    Work\n").utf8))
+    }
+
+    func testShiftDetailsThenDateInTwoNotes() async throws {
+        let other = library.appendingPathComponent("Other.md")
+        let original = "- [ ] Start\n" + twins
+        try original.write(to: other, atomically: true, encoding: .utf8)
+        let workspace = try await listedWorkspace(original)
+        let start = try XCTUnwrap(workspace.todos.items.first { FileNode.samePath($0.url, trip) && $0.todo.text == "Start" })
+        let work = try listedCall(workspace, line: 3)
+        let otherWork = try XCTUnwrap(workspace.todos.items.first { FileNode.samePath($0.url, other) && $0.todo.line == 3 })
+        workspace.changeTodoLines(start.reference, from: ["- [ ] Start"], to: ["- [ ] Start", "    One", "    Two"], actionName: "Edit")
+        let due = TodoDue(year: 2099, month: 3, day: 4)
+        workspace.setTodo(work.reference, due: due, place: nil)
+        await workspace.setTodo(otherWork.reference, due: due, place: nil)?.value
+        let dated = "- [ ] Call\n    Home\n- [ ] Call 📅 2099-03-04\n    Work\n"
+        XCTAssertEqual(try Data(contentsOf: trip), Data(("- [ ] Start\n    One\n    Two\n" + dated).utf8))
+        XCTAssertEqual(try Data(contentsOf: other), Data(("- [ ] Start\n" + dated).utf8))
+    }
+
+    func testShiftRemovedRowCannotDeleteRemainingTwin() async throws {
+        let workspace = try await listedWorkspace(twins)
+        let home = try listedCall(workspace, line: 0)
+        workspace.deleteTodo(home.reference)
+        await workspace.deleteTodo(home.reference)?.value
+        XCTAssertEqual(try Data(contentsOf: trip), Data("- [ ] Call\n    Work\n".utf8))
+    }
+
+    func testShiftLooseMoveThenDelete() async throws {
+        let workspace = try await listedWorkspace(twins)
+        let url = await workspace.looseTodos.fileURL()
+        let prefix = "- [ ] Start\n    Move me\n"
+        let loose = prefix + twins
+        let read = expectation(description: "Loose rows before move")
+        let previous = workspace.looseTodos.onRead
+        workspace.looseTodos.onRead = { [weak workspace] snapshot in
+            previous?(snapshot)
+            guard snapshot.text == loose else { return }
+            workspace?.looseTodos.onRead = previous
+            read.fulfill()
+        }
+        try Data(loose.utf8).write(to: url)
+        workspace.looseTodos.read()
+        await fulfillment(of: [read], timeout: TestRun.patience)
+        await workspace.todos.finishReads()
+        let start = try XCTUnwrap(workspace.todos.items.first { $0.isLoose && $0.todo.line == 0 })
+        let home = try XCTUnwrap(workspace.todos.items.first { $0.isLoose && $0.todo.line == 2 })
+        workspace.moveTodo(start.reference, toNote: trip)
+        await workspace.deleteTodo(home.reference)?.value
+        XCTAssertEqual(try Data(contentsOf: url), Data("- [ ] Call\n    Work\n".utf8))
+        XCTAssertEqual(try Data(contentsOf: trip), Data((twins + prefix).utf8))
+    }
+
+    func testShiftRefusedDeleteLeavesCRLFLinesAlone() async throws {
+        let text = "- [ ] Start\r\n- [ ] Call\r\n    Home\r\n- [ ] Call\r\n    Work"
+        let workspace = try await listedWorkspace(text)
+        let start = try XCTUnwrap(workspace.todos.items.first { $0.todo.text == "Start" })
+        let home = try listedCall(workspace, line: 1)
+        await workspace.deleteTodo(start.reference)?.value
+        workspace.deleteTodo(start.reference)
+        await workspace.deleteTodo(home.reference)?.value
+        XCTAssertEqual(try Data(contentsOf: trip), Data("- [ ] Call\r\n    Work".utf8))
+    }
+
+    func testShiftCannotAssumeAnOutsideEditKeptTheChosenTwin() async throws {
+        let workspace = try await listedWorkspace(twins)
+        let home = try listedCall(workspace, line: 0)
+        let outside = "- [ ] Call\n    Work\n"
+        try Data(outside.utf8).write(to: trip)
+        await workspace.deleteTodo(home.reference)?.value
+        XCTAssertEqual(try Data(contentsOf: trip), Data(outside.utf8))
+    }
+
+    func testShiftOutsideChangeWinsUntilFreshRead() async throws {
+        let workspace = try await listedWorkspace("- [ ] Start\n    Remove\n" + twins)
+        let start = try XCTUnwrap(workspace.todos.items.first { $0.todo.text == "Start" })
+        let home = try listedCall(workspace, line: 2)
+        await workspace.deleteTodo(start.reference)?.value
+        let outside = "# Elsewhere\n\n" + twins
+        try outside.write(to: trip, atomically: true, encoding: .utf8)
+        await workspace.deleteTodo(home.reference)?.value
+        XCTAssertEqual(try String(contentsOf: trip, encoding: .utf8), outside)
+        await rereadTodos(workspace)
+        let fresh = try listedCall(workspace, line: 2)
+        await workspace.deleteTodo(fresh.reference)?.value
+        XCTAssertEqual(try String(contentsOf: trip, encoding: .utf8), "# Elsewhere\n\n- [ ] Call\n    Work\n")
+    }
+
+    func testShiftFailedDeleteLeavesLinesAlone() async throws {
+        let prefix = "- [ ] Start\n    Remove\n"
+        let workspace = try await listedWorkspace(prefix + twins)
+        let start = try XCTUnwrap(workspace.todos.items.first { $0.todo.text == "Start" })
+        let work = try listedCall(workspace, line: 4)
+        let path = HiddenFolders.withoutPrivate(trip.path)
+        FileOperations.failNextWrite.withLock { _ = $0.insert(path) }
+        workspace.deleteTodo(start.reference)
+        await workspace.deleteTodo(work.reference)?.value
+        XCTAssertNil(FileOperations.failNextWrite.withLock { $0.remove(path) })
+        XCTAssertEqual(try String(contentsOf: trip, encoding: .utf8), prefix + "- [ ] Call\n    Home\n")
+    }
+
+    func testShiftDeleteUndoRedoAndReread() async throws {
+        let prefix = "- [ ] Start\n\n"
+        let workspace = try await listedWorkspace(prefix + twins)
+        let start = try XCTUnwrap(workspace.todos.items.first { $0.todo.text == "Start" })
+        let kept = try listedCall(workspace, line: 2)
+        await workspace.deleteTodo(start.reference)?.value
+        XCTAssertEqual(try String(contentsOf: trip, encoding: .utf8), twins)
+        await rereadTodos(workspace)
+        let fresh = try listedCall(workspace, line: 0)
+        workspace.fileUndoManager.undo()
+        await workspace.todosWritten()
+        XCTAssertEqual(try String(contentsOf: trip, encoding: .utf8), prefix + twins)
+        workspace.fileUndoManager.redo()
+        await workspace.todosWritten()
+        XCTAssertEqual(try String(contentsOf: trip, encoding: .utf8), twins)
+        rename(fresh, in: workspace)
+        await workspace.deleteTodo(kept.reference)?.value
+        XCTAssertEqual(try String(contentsOf: trip, encoding: .utf8), "- [ ] Call\n    Work\n")
+    }
+
     func testTodoFaultEarlierDeleteMovesBothTwins() async throws {
         let workspace = try await listedWorkspace("- [ ] Start\n" + twins)
         let start = try XCTUnwrap(workspace.todos.items.first { $0.todo.text == "Start" })

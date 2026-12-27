@@ -267,7 +267,7 @@ final class TodoEditing {
         let after = [Todos.replacingWords(in: current.source, with: title)] + lines.filter { !$0.isNewAndEmpty }.map(\.markdown)
         guard after != before else { return }
         workspace.changeTodoLines(current, from: before, to: after, actionName: String(localized: "Edit To-do", bundle: .module), now: now, undoable: added == nil)
-        reference = TodoReference(url: current.url, line: current.line, source: after[0])
+        reference = TodoReference(url: current.url, line: current.line, source: after[0], version: current.version, hadTwin: current.hadTwin)
         written = after
     }
 

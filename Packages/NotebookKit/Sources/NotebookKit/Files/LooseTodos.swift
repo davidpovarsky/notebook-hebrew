@@ -200,7 +200,7 @@ final class LooseTodos {
 
     /// Adds lines at the end of the file, which is made, with its folder, when it isn't there yet. The number of the
     /// line the first of them is on, or nil when the file couldn't be written.
-    nonisolated static func append(_ lines: [String], to url: URL, addition: TodoList.Addition? = nil) -> Int? {
+    nonisolated static func append(_ lines: [String], to url: URL, addition: TodoList.Addition? = nil, shifts: TodoShifts? = nil) -> Int? {
         var line: Int?
         var error: NSError?
         NSFileCoordinator().coordinate(writingItemAt: url, options: .forMerging, error: &error) { url in
@@ -217,6 +217,7 @@ final class LooseTodos {
             let changed = old + adding.text
             guard FileOperations.write(Data(changed.utf8), to: url) else { return }
             line = adding.line
+            shifts?.record(url, from: old, to: changed, at: adding.line, inserting: true)
             addition?.record(line: adding.line, text: changed, url: url, madeNote: false)
         }
         return line

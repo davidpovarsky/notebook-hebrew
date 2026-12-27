@@ -217,6 +217,31 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Folder to-dos
 
+### 2026-12-27: Follow a listed to-do when an earlier edit moves its line
+
+- **Before** Two quick actions could reach the wrong checkbox before the list caught up.
+  For example, delete Start, then delete Call with Home under it. Another Call with Work
+  under it could have moved onto the old line and been deleted instead.
+- **Now** A listed row carries the note version it came from. After each successful file
+  or editor change, Notebook records where lines went in or came out, including details
+  and blank lines. At the next write it checks the words and traces both positions back
+  to the same line in the same note. A removed row cannot claim its neighbour. If the
+  row cannot be placed, the usual refusal leaves the note alone.
+- **Why** The list can still show the earlier positions for a moment. Using the version
+  each row came from lets old and freshly read rows share a remembered edit without
+  applying a shift twice. Undo can return to an earlier version. Failed writes add no shift.
+- **Don't break** A repeat can put its open successor on the old line. The checked row
+  still uses the completion verified by its tick. Record the deletion at that verified
+  line, keep the next occurrence and restore the exact deleted block on Undo. Keep the
+  separate checks for dismissing a newly added blank.
+- **Limits** The history is local to the list and resets at 512 changes. It cannot
+  distinguish histories that produced identical note bytes. Outside edits do not supply
+  shifts. A previously unique line can still be found by its words alone. A stale twin
+  cannot use that fallback even if only one match remains. Ordinary actions do not verify
+  every line underneath. References without a note version still use the earlier lookup.
+  Repeated ticks and actions through a different copy of a repeat without its saved tick
+  can still address the open occurrence. Whole-block checks for ordinary rows remain deferred.
+
 ### 2026-12-27: Delete the completed repeat while its row still shows a check
 
 - **Before** Delete on a just-checked repeat could remove the next occurrence and end the series.
@@ -244,18 +269,13 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   they stay put, both before and after the list is read again.
 - **Don't break** Keep quick changes through an old row, repeat receipts, the blank safeguards
   and exact Undo and Redo of the final blocks covered in TodoListTests.
-- **Known limit, worse than before in one case:** The key doesn't follow a row when Notebook itself adds or removes
-  lines above it. Three actions show it: one that moves lines, then two on the same to-do, one through a row from
-  before the list was read again and one through a row from after. The last one can then do nothing, or change, tick or
-  delete the wrong one of identical to-dos. In 509 of 279,995 generated sequences the earlier code was right and this
-  isn't: 455 refuse and 54 change the wrong to-do, 39 of those a deleted or replaced text. Overall wrong changes went
+- **Original limit** The key didn't follow a row when Notebook itself added or removed lines above it.
+  A change through the old row and another through the reread row could then disagree about which
+  to-do had changed. Of 279,995 generated sequences, 509 regressed at this step. There were 455
+  refusals and 54 wrong changes, 39 of them deleting or replacing text. Overall wrong changes went
   from 20,203 to 2,574 and crashes from 21,938 to none. The sequences favour identical to-dos and say nothing about how
-  often it happens in use. Those 509 are the input for stage 2, which has to give each to-do an identity.
-  Those figures describe stage 1 alone. Ordinary references still don't check the text under a to-do or
-  handle outside changes. After a deletion or a repeating tick moves lines, deleting or renaming a
-  different row before the list catches up can still hit the wrong to-do. The checked repeat itself
-  now has the separate Delete and Not Done check above. A proposal that follows
-  each to-do and compares its whole block before writing exists (stage 2); it was put off on 2026-12-27, not built.
+  often it happens in use. All 509 pass with the line tracking above. The separate stage 2 proposal
+  to compare whole blocks before writing was put off on 2026-12-27.
 
 ### 2026-12-27: Keep a failed blank addition from deleting an older to-do
 

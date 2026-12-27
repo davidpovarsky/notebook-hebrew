@@ -1,5 +1,83 @@
+import CryptoKit
 import Foundation
 import Synchronization
+
+/// Lines are relative to the note that supplied the row, including rows held across a reread.
+struct TodoRevision: Hashable, Sendable {
+    let path: String
+    let digest: SHA256.Digest
+
+    init(_ url: URL, _ text: String) {
+        path = HiddenFolders.withoutPrivate(url.standardizedFileURL.path)
+        digest = SHA256.hash(data: Data(text.utf8))
+    }
+}
+
+/// Translate both sides of a rewrite to the same earlier line. A deleted line has no successor,
+/// even if the next line has exactly the same words. Undo can return to an earlier revision.
+final class TodoShifts: Sendable {
+    private struct Step: Sendable {
+        let before: TodoRevision
+        let start, removed, inserted: Int
+    }
+    private let history = Mutex<[TodoRevision: Step]>([:])
+
+    func record(_ url: URL, from old: String, to new: String, at line: Int, deleting: Bool = false, inserting: Bool = false, replacing: Int = 0) {
+        let before = TodoRevision(url, old), after = TodoRevision(url, new)
+        guard before != after else { return }
+        func breaks(_ text: String) -> Int { text.utf8.reduce(0) { $1 == 10 ? $0 + 1 : $0 } }
+        let delta = breaks(new) - breaks(old)
+        let start = line + (deleting || inserting ? 0 : 1)
+        let removed = max(deleting ? 1 : replacing, -delta)
+        history.withLock { steps in
+            var ancestor = before
+            while let step = steps[ancestor] {
+                ancestor = step.before
+                if ancestor == after { return }
+            }
+            if steps.count >= 512 { steps.removeAll() }
+            steps[after] = Step(before: before, start: start, removed: removed, inserted: removed + delta)
+        }
+    }
+
+    private func origin(_ version: TodoRevision, _ line: Int) -> (TodoRevision, Int) {
+        history.withLock { steps in
+            var v = version, n = line
+            while let step = steps[v] {
+                if n >= step.start {
+                    if n < step.start + step.inserted { break }
+                    n += step.removed - step.inserted
+                }
+                v = step.before
+            }
+            return (v, n)
+        }
+    }
+
+    func key(_ todo: TodoReference) -> String {
+        guard let version = todo.version else { return String(todo.line) }
+        let (base, line) = origin(version, todo.line)
+        return "\(Data(base.digest).base64EncodedString()):\(line)"
+    }
+
+    func find(_ todo: TodoReference, in document: MarkdownDocument, text: NSString, checking: TodoTick.Written? = nil) -> Int? {
+        if let checking { return checking.doneLine(in: text, document: document, source: todo.source) }
+        guard let version = todo.version else { return Todos.find(todo.source, near: todo.line, in: document, string: text) }
+        let now = TodoRevision(todo.url, text as String)
+        let expected = origin(version, todo.line)
+        var unique: Int?
+        for (i, line) in document.lines.enumerated() {
+            guard case .listItem(let item) = line.kind, item.isTask,
+                  text.substring(with: line.range) == todo.source else { continue }
+            if origin(now, i) == expected { return i }
+            unique = unique == nil ? i : -1
+        }
+        // A sole survivor of two identical checkboxes is unsafe after an outside edit.
+        guard !todo.hadTwin, let unique, unique >= 0, origin(now, -1) != origin(version, -1),
+              !history.withLock({ $0.values.contains { $0.before == version && $0.removed != $0.inserted } }) else { return nil }
+        return unique
+    }
+}
 
 /// Every open to-do in the locations, for the To-dos list and their notifications. Read off the main thread from the
 /// text search already keeps of every note, after it changed; a note that didn't change since isn't read again.
@@ -7,6 +85,8 @@ import Synchronization
 @MainActor
 @Observable
 final class TodoList {
+    nonisolated let shifts = TodoShifts()
+
     /// An open to-do and the note it is in.
     struct Item: Identifiable, Hashable, Sendable {
         var url: URL
@@ -15,6 +95,8 @@ final class TodoList {
         /// When the note was last changed, to put the to-dos of the notes you work on first.
         var modified: Date?
         var todo: Todo
+        var version: TodoRevision? = nil
+        var hadTwin = false
         /// In no note: added in To-dos (`LooseTodos`).
         var isLoose = false
         /// Kept by the editing session even after a read retires the list patch.
@@ -23,7 +105,7 @@ final class TodoList {
         var id: String { url.path + "\u{0}\(todo.line)\u{0}" + todo.source }
         /// In no note and without words or lines under it: just added, or left so.
         var isNewAndEmpty: Bool { isLoose && todo.text.isEmpty && todo.lines.isEmpty }
-        var reference: TodoReference { TodoReference(url: url, line: todo.line, source: todo.source, addition: addition) }
+        var reference: TodoReference { TodoReference(url: url, line: todo.line, source: todo.source, addition: addition, version: version, hadTwin: hadTwin) }
 
         /// Where it is under a folder, for To-dos limited to that folder: the folders on the way and its note,
         /// "Challenge Roth 2027 › Logistics", or only its note when that is right in the folder.
@@ -61,6 +143,7 @@ final class TodoList {
         var modified: Date?
         var size: Int?
         var todos: [Todo]
+        var version: TodoRevision
     }
 
     /// Reads the to-dos again from what search knows now. Called whenever it changed: one reading at a time, and after
@@ -175,14 +258,14 @@ final class TodoList {
     /// Shows a change to a to-do at once, before its note is read again: what its line says now, and the lines under it
     /// when they changed too; without a line, the to-do was deleted.
     func patch(_ todo: TodoReference, to source: String?, under: [String]?) {
-        guard let index = Self.index(of: todo.source, in: todo.url, near: todo.line, among: items) else { return }
+        guard let index = index(of: todo) else { return }
         let old = items[index].todo
         let changed = source.flatMap { Self.todo([$0] + (under ?? old.lines.map(\.source)), line: old.line) }
         // One just added and not read yet stays added, as it is now: found by what its line says now too, as it was
         // added saying something else, before you typed in it. Another just added can say the same: it keeps its own.
         func isThis(_ patch: Patch) -> Bool {
             guard FileNode.samePath(patch.url, todo.url) else { return false }
-            guard patch.added != nil else { return patch.source == todo.source }
+            guard patch.added != nil else { return patch.line == old.line && patch.source == todo.source }
             return patch.line == old.line && (patch.source == todo.source || patch.todo?.source == todo.source)
         }
         let pending = patches.first(where: isThis)
@@ -304,8 +387,7 @@ final class TodoList {
         }
         for patch in patches where !patch.dropped {
             // One just added is where it was added: two added a moment apart can say the same, without words yet.
-            let found = patch.added == nil ? Self.index(of: patch.source, in: patch.url, near: patch.line, among: items)
-                : items.firstIndex { FileNode.samePath($0.url, patch.url) && $0.todo.source == patch.source && $0.todo.line == patch.line }
+            let found = items.firstIndex { FileNode.samePath($0.url, patch.url) && $0.todo.source == patch.source && $0.todo.line == patch.line }
             guard let index = found else {
                 if var added = patch.added, let todo = patch.todo {
                     added.todo = todo
@@ -318,9 +400,11 @@ final class TodoList {
         }
     }
 
-    private static func index(of source: String, in url: URL, near line: Int, among items: [Item]) -> Int? {
-        items.indices.filter { FileNode.samePath(items[$0].url, url) && items[$0].todo.source == source }
-            .min { abs(items[$0].todo.line - line) < abs(items[$1].todo.line - line) }
+    func index(of todo: TodoReference) -> Int? {
+        items.firstIndex {
+            FileNode.samePath($0.url, todo.url) && $0.todo.source == todo.source &&
+            (todo.version == nil ? $0.todo.line == todo.line : shifts.key($0.reference) == shifts.key(todo))
+        }
     }
 
     /// An open to-do made of its line and the lines under it, read on their own: nil once it is done.
@@ -349,12 +433,15 @@ final class TodoList {
         for (path, entry) in entries where entry.kind == .note && entry.locationID != SearchIndex.filesID {
             guard let text = entry.text, !SearchIndex.isHidden(path, in: hidden) else { continue }
             let todos: [Todo]
+            let version: TodoRevision
             if let kept = cache[path], kept.modified == entry.modified, kept.size == entry.size {
+                version = kept.version
                 todos = kept.todos
             } else {
+                version = TodoRevision(entry.url, text)
                 todos = Todos.open(in: text, syntax: NoteSyntax(url: entry.url))
             }
-            fresh[path] = Cached(modified: entry.modified, size: entry.size, todos: todos)
+            fresh[path] = Cached(modified: entry.modified, size: entry.size, todos: todos, version: version)
             if !todos.isEmpty { notes.append((entry, todos)) }
         }
         notes.sort { a, b in
@@ -362,19 +449,24 @@ final class TodoList {
             return aDate != bDate ? aDate > bDate : a.entry.path < b.entry.path
         }
         var items = notes.flatMap { note in
-            note.todos.map { Item(url: note.entry.url, note: note.entry.name, modified: note.entry.modified, todo: $0) }
+            let version = fresh[note.entry.path]?.version ?? TodoRevision(note.entry.url, note.entry.text ?? "")
+            let counts = Dictionary(grouping: note.todos, by: \.source)
+            return note.todos.map { Item(url: note.entry.url, note: note.entry.name, modified: note.entry.modified, todo: $0,
+                                         version: version, hadTwin: counts[$0.source]?.count != 1) }
         }
         // Those in no note after them, in the order they were added.
         if let loose {
             let key = "\u{0}loose\u{0}" + loose.url.path
             let todos: [Todo]
-            if let kept = cache[key], kept.modified == loose.modified, kept.size == loose.text.utf8.count {
+            let version = TodoRevision(loose.url, loose.text)
+            if let kept = cache[key], kept.version == version {
                 todos = kept.todos
             } else {
                 todos = Todos.open(in: loose.text)
             }
-            fresh[key] = Cached(modified: loose.modified, size: loose.text.utf8.count, todos: todos)
-            items += todos.map { Item(url: loose.url, note: "", modified: loose.modified, todo: $0, isLoose: true) }
+            fresh[key] = Cached(modified: loose.modified, size: loose.text.utf8.count, todos: todos, version: version)
+            let counts = Dictionary(grouping: todos, by: \.source)
+            items += todos.map { Item(url: loose.url, note: "", modified: loose.modified, todo: $0, version: version, hadTwin: counts[$0.source]?.count != 1, isLoose: true) }
         }
         return (items, fresh)
     }
@@ -386,6 +478,8 @@ struct TodoReference: Hashable, Identifiable, Sendable {
     var line: Int
     var source: String
     var addition: TodoList.Addition? = nil
+    var version: TodoRevision? = nil
+    var hadTwin = false
 
     // A read from disk has no editing session but still refers to the same row.
     static func == (lhs: Self, rhs: Self) -> Bool {
