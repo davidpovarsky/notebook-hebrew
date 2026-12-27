@@ -360,7 +360,10 @@ extension Workspace {
                                         editor target: EditorController, approvedConflict: NoteDocument.Conflict,
                                         isCurrent: @escaping @MainActor () -> Bool) {
         let expectedLoad = target.loadCount
+        let isMain = target === editor
+        if isMain { conflictAnswersUnderway += 1 }
         let task = embeddedContentLifecycle.enqueue { [self] in
+            defer { if isMain { conflictAnswersUnderway -= 1 } }
             guard try await target.applyConflictAnswer(resolution, to: document, checking: {
                 guard isCurrent(), target.loadCount == expectedLoad else {
                     if target === editor, note !== document { note?.republishConflict() }

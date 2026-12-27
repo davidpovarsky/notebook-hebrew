@@ -272,7 +272,7 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   Use Other. After three unsettled drains or a stale answer, show the pending question again.
 - `ConflictAlert` waits until no alert is on the screen before the next comes, and checks that it did come. Shown
   again in the same update, SwiftUI showed none, and the note stayed unsaved without a word. It goes by the screen,
-  not by a set time, so a slow device only asks later.
+  not by a set time, so a slow device only asks later. An answer still waiting for embedded content isn't asked again.
 - **Why:** A read or another edit can arrive between an answer and its write. A write failure alone
   supplies no new version to choose between.
 - **Don't break:** Preserve the three existing answers and alert text, automatic merges outside a choice,
