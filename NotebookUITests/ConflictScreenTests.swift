@@ -106,6 +106,30 @@ final class ConflictScreenTests: XCTestCase {
         finish(expecting: words)
     }
 
+    /// Trial only: how often no question comes, over many rounds.
+    func testStress() throws {
+        continueAfterFailure = true
+        launch()
+        typeWhileTheFileChanges(to: "SECOND VERSION from outside\n\nLast line\n")
+        XCTAssertTrue(question.waitForExistence(timeout: 15))
+        var came = 0, missing = 0, noticed = 0
+        for number in 3..<103 {
+            let answer = ["Keep Both", "Keep This Version", "Use the Other Version"][number % 3]
+            try Data("VERSION \(number) from outside\n\nLast line\n".utf8).write(to: note)
+            question.buttons[answer].tap()
+            pause(1.5)
+            if question.waitForExistence(timeout: 12) { came += 1; continue }
+            let shown = (app.textViews["Note"].firstMatch.value as? String ?? "").trimmingCharacters(in: .newlines)
+            let file = try String(contentsOf: note, encoding: .utf8).trimmingCharacters(in: .newlines)
+            if shown == file { noticed += 1 } else { missing += 1; shot("missing \(number)") }
+            print("SCREEN stress \(number) \(answer): no question, \(shown == file ? "answered" : "MISSING"), shown \(shown.prefix(30)), file \(file.prefix(30))")
+            typeWhileTheFileChanges(to: "BETWEEN \(number) from outside\n\nLast line\n")
+            guard question.exists else { print("SCREEN stress stopped at \(number)"); break }
+        }
+        print("SCREEN STRESS came \(came) missing \(missing) noticed before \(noticed)")
+        XCTAssertEqual(missing, 0)
+    }
+
     /// Another note is opened while the next question is on its way: it isn't asked over that one.
     func testAnotherNoteIsOpenedBeforeTheNextQuestion() throws {
         try Data("Other note\n".utf8).write(to: library.appendingPathComponent("Other.md"))
