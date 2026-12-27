@@ -91,6 +91,21 @@ public struct Location: Identifiable, Codable, Equatable, Sendable {
         locations.contains { $0.onDeviceFolders?.isEmpty == true } ? "Notebook" : device
     }
 
+    /// The locations with each folder once, where it was first. A folder in the app's own Documents could be added again
+    /// after an update moved it, before its location was known to have moved. The one that stays keeps its ID, by which
+    /// its section is open or closed, and takes the other's bookmark if it has none. Only the list changes, no file.
+    static func merged(_ locations: [Location]) -> [Location] {
+        var kept: [Location] = []
+        for location in locations {
+            if let index = kept.firstIndex(where: { isFolder($0.url, location.url) }) {
+                if kept[index].bookmark == nil { kept[index].bookmark = location.bookmark }
+            } else {
+                kept.append(location)
+            }
+        }
+        return kept
+    }
+
     /// Whether two folders are the same, by their paths alone ("/private/var" is "/var").
     static func isFolder(_ url: URL, _ other: URL) -> Bool {
         HiddenFolders.withoutPrivate(url.standardizedFileURL.path) == HiddenFolders.withoutPrivate(other.standardizedFileURL.path)

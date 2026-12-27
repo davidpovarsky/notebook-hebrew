@@ -17,7 +17,7 @@ public final class Workspace: NSObject {
 
     public private(set) var locations: [Location] = []
     private(set) var roots: [UUID: FileNode] = [:]
-    /// Locations whose folder is there but can't be read: Notebook has no access to it. They say so, with a way to
+    /// Locations whose folder can't be read: Notebook has no access to it, or it isn't there. They say so, with a way to
     /// choose the folder again, rather than "Empty" (`LocationSurvey.isUnreadable`).
     private(set) var unreadableLocations: Set<UUID> = []
     /// The file shown on the right.
@@ -462,6 +462,7 @@ public final class Workspace: NSObject {
             if !ProcessInfo.isTesting { AppReview.shared.start() }
             #if os(iOS)
             followMovedFolder()
+            followMovedLocations()
             #endif
             // Versions a year old go, also those of notes not written in since, and those of notes gone from the
             // locations go to the History's Trash; not while the app is starting.
@@ -533,6 +534,9 @@ public final class Workspace: NSObject {
         surveys += 1
         let count = surveys
         if resolving { bookmarkSurvey = count }
+        // A location's bookmark also gives Notebook access to its folder. Until the lookup that follows them is done, one
+        // for a location added meanwhile follows them too: it would read the others without access, as empty.
+        let followsBookmarks = bookmarkSurvey != nil
         var folders = UserDefaults.standard.stringArray(forKey: "expandedFolders") ?? []
         for file in files {
             var folder = URL(fileURLWithPath: file).deletingLastPathComponent()
@@ -542,7 +546,7 @@ public final class Workspace: NSObject {
             }
         }
         let jobs = locations.map { location in
-            LocationSurvey.Job(id: location.id, url: location.url, bookmark: resolving ? location.bookmark : nil, isNew: location.id == new,
+            LocationSurvey.Job(id: location.id, url: location.url, bookmark: followsBookmarks && location.id != new ? location.bookmark : nil, isNew: location.id == new,
                                hasBookmark: location.bookmark != nil, linked: location.linked, isRead: roots[location.id]?.hasLoadedChildren ?? false, folders: folders)
         }
         #if DEBUG
@@ -603,6 +607,17 @@ public final class Workspace: NSObject {
                     changed.append(node)
                 }
             }
+        }
+        // Two bookmarks can turn out to lead to one folder.
+        let merged = Location.merged(locations)
+        if merged.count != locations.count {
+            locations = merged
+            let ids = Set(merged.map(\.id))
+            roots = roots.filter { ids.contains($0.key) }
+            quickLookFolders = quickLookFolders.filter { ids.contains($0.key) }
+            unreadableLocations.formIntersection(ids)
+            saves = true
+            reloadsAll = true
         }
         // On My iPhone itself, known only now, renames Notebook's own folder, another location.
         if nameLocations() {
@@ -719,7 +734,7 @@ public final class Workspace: NSObject {
         locationsChanged()
     }
 
-    /// Whether a location's folder is there but can't be read, for lists that say so instead of "Empty".
+    /// Whether a location's folder can't be read, for lists that say so instead of "Empty".
     func isUnreadable(_ location: Location) -> Bool {
         unreadableLocations.contains(location.id)
     }
@@ -1415,6 +1430,18 @@ public final class Workspace: NSObject {
         }
         follow(movedDocuments: last)
         UserDefaults.standard.set(Self.documentsPath, forKey: "documentsFolder")
+    }
+
+    /// The locations in Notebook's own folder, such as the one Apple Notes are imported into, are where an update moved
+    /// them from the start. Until their bookmarks were followed they were still at their old address, so showing the
+    /// Apple Notes folder at launch added it once more with every update; those are one location again.
+    private func followMovedLocations() {
+        var moved = locations
+        for index in moved.indices { moved[index].path = Self.rerooted(moved[index].path) }
+        moved = Location.merged(moved)
+        guard moved != locations else { return }
+        locations = moved
+        LocationStore.save(locations)
     }
 
     /// What is kept by path in `former`, an earlier Documents folder of this device, follows it to the one now: the

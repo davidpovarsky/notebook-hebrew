@@ -97,6 +97,25 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   and request no new export. The alternative was to leave the affected note unacknowledged so sync
   would retry it. That could repeat on every sync if the picture never arrives.
 
+## Locations in the sidebar
+
+### 2026-12-27: One location per folder after an update, and none blank without a reason
+
+- **Before:** an update of the app moves its Documents folder. At launch the Apple Notes folder in it was looked for at
+  its new address while its location still had the old one, so it was added again, once per update. Adding it also
+  started a second lookup that read the other locations without following their bookmarks, which on iOS give the access:
+  iCloud Drive could be read as empty. The iPad's sidebar showed nothing under a location that was still being read, was
+  empty, or couldn't be found.
+- **Now:** `followMovedLocations` in `Workspace.swift` moves the locations' addresses at launch, before anything is
+  added, and `Location.merged` leaves each folder once, there and after every lookup. A lookup started before the
+  bookmarks have been followed follows them too. `LocationSurvey` counts a folder that isn't there as one Notebook can't
+  read. `PadBrowser.swift` shows the spinner, Empty or Choose Again.
+- **Why:** David's iPad had six "Apple Notes" and a blank iCloud Drive (TestFlight, 2026-12-27).
+- **Don't break:** merging changes the list only, never a file, and keeps the first location's ID and a bookmark. Tests in
+  `LocationTests`: `testAFolderIsKeptAsOneLocation`, `testALocationAddedAtLaunchFollowsTheOthersBookmarks` and
+  `testALocationNotebookCantReadIsMarkedUntilItIsChosenAgain`. The new address at launch runs on iOS only and has no test
+  of its own beyond `MovedFolderTests`.
+
 ## Saving notes
 
 ### 2026-12-26: Wait for the save queued behind the recovery copy

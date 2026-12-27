@@ -250,9 +250,19 @@ struct PadSidebar: View {
                     ForEach(workspace.locations) { location in
                         Section(isExpanded: sectionBinding(location.id.uuidString)) {
                             FolderTree(workspace: workspace, folder: location.url, expanded: $expanded, newFolderIn: $newFolderIn)
-                            if workspace.isUnreadable(location), workspace.visibleChildren(of: location.url).isEmpty {
-                                UnreadableLocationRows(workspace: workspace, location: location)
-                                    .selectionDisabled()
+                            // Never a section with nothing under it: what the iPhone's list says, and its folders' spinner
+                            // while iCloud Drive is still being read.
+                            if workspace.visibleChildren(of: location.url).isEmpty {
+                                if workspace.isUnreadable(location) {
+                                    UnreadableLocationRows(workspace: workspace, location: location)
+                                        .selectionDisabled()
+                                } else if workspace.isRead(location.url) {
+                                    Text(String(localized: "Empty", bundle: .module)).foregroundStyle(.secondary)
+                                        .selectionDisabled()
+                                } else {
+                                    FolderLoadingIndicator()
+                                        .selectionDisabled()
+                                }
                             }
                         } header: {
                             LocationHeader(workspace: workspace, location: location) { newFolderIn = $0 }

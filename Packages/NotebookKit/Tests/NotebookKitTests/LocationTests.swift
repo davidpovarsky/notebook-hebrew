@@ -192,6 +192,47 @@ final class LocationTests: XCTestCase {
         XCTAssertEqual(workspace.locations.map(\.name), ["Library", "iCloud Drive", "Elsewhere"])
     }
 
+    /// The Apple Notes folder is in Notebook's own, which every update of the app moves: the same folder was added again
+    /// with each one (TestFlight, 2026-12-27: six "Apple Notes" in the iPad's sidebar).
+    func testAFolderIsKeptAsOneLocation() {
+        let first = Location(id: UUID(), name: "Apple Notes", path: "/private/var/mobile/New/Documents/Apple Notes", bookmark: nil)
+        let again = Location(id: UUID(), name: "Apple Notes", path: "/var/mobile/New/Documents/Apple Notes", bookmark: Data([1]))
+        let second = Location(id: UUID(), name: "Apple Notes", path: "/var/mobile/New/Documents/Apple Notes (2)", bookmark: Data([2]))
+        let merged = Location.merged([first, again, second, again])
+        XCTAssertEqual(merged.map(\.id), [first.id, second.id], "the first stays; another folder of that name is no duplicate")
+        XCTAssertEqual(merged.map(\.bookmark), [Data([1]), Data([2])], "no bookmark is lost")
+    }
+
+    /// A location added while the bookmarks are still being followed, as the Apple Notes folder is at launch, looks the
+    /// others up by their bookmarks too: without them iCloud Drive was read with no access and could stay empty. Seen here
+    /// by a folder that moved. Added at its new place as well, it is one location, with its files and its bookmark.
+    func testALocationAddedAtLaunchFollowsTheOthersBookmarks() async throws {
+        Workspace.bookmarkLookupDelay = 3
+        defer { Workspace.bookmarkLookupDelay = 0 }
+        let workspace = try await makeWorkspace(settled: false)
+        let vault = base.appendingPathComponent("VKVault"), moved = base.appendingPathComponent("Moved")
+        try make(vault)
+        try "# Idea\n".write(to: vault.appendingPathComponent("Idea.md"), atomically: true, encoding: .utf8)
+        let added = await choose(vault, in: workspace)
+        XCTAssertTrue(added)
+        let location = try XCTUnwrap(workspace.locations.first { $0.name == "VKVault" })
+        XCTAssertNotNil(location.bookmark)
+        try FileManager.default.moveItem(at: vault, to: moved)
+
+        workspace.addLocation(moved)
+        let end = Date().addingTimeInterval(2)
+        while Date() < end, workspace.locations.first(where: { $0.id == location.id })?.path != moved.path {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        XCTAssertTrue(workspace.isSurveying, "the lookup at launch isn't done yet")
+        XCTAssertEqual(workspace.locations.filter { $0.path == moved.path }.map(\.id), [location.id])
+        try await settle(workspace)
+        XCTAssertEqual(workspace.locations.filter { $0.path == moved.path }.map(\.id), [location.id])
+        XCTAssertNotNil(workspace.locations.first { $0.id == location.id }?.bookmark)
+        XCTAssertEqual(shown(moved, in: workspace), ["Idea"])
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: moved.path), ["Idea.md"], "no file is touched")
+    }
+
     func testOpeningAFolderAddsItOnlyWhenNoLocationHasIt() async throws {
         let workspace = try await makeWorkspace()
         XCTAssertEqual(workspace.locations.map(\.name), ["Library", "iCloud Drive"])
@@ -325,6 +366,8 @@ final class LocationTests: XCTestCase {
         XCTAssertEqual(LocationSurvey.run(job).isUnreadable, true)
         XCTAssertNil(LocationSurvey.run(LocationSurvey.Job(id: UUID(), url: vault, linked: [], isRead: true, folders: [])).isUnreadable,
                      "not known when its top wasn't read")
+        XCTAssertEqual(LocationSurvey.run(LocationSurvey.Job(id: UUID(), url: base.appendingPathComponent("Gone"), linked: [], isRead: false, folders: [])).isUnreadable,
+                       true, "without access iOS says a folder isn't there: not shown as empty either")
         let file = base.appendingPathComponent("MyData")
         try Data().write(to: file)
         XCTAssertEqual(LocationSurvey.run(LocationSurvey.Job(id: UUID(), url: file, linked: [], isRead: false, folders: [])).isUnreadable, false,
