@@ -3398,11 +3398,6 @@ struct ConflictAlert: ViewModifier {
         var revision = 0
     }
 
-    private struct Turn: Equatable {
-        var current: Asked?
-        var isShown: Bool
-    }
-
     /// The question there is now, if any.
     private var current: Asked? {
         guard workspace.conflictAnswersUnderway == 0 else { return nil }
@@ -3417,24 +3412,25 @@ struct ConflictAlert: ViewModifier {
         } message: { question in
             Text(String(localized: "It changed on \(question.conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.", bundle: .module))
         }
-        .task(id: Turn(current: current, isShown: isShown)) { [drawn = current] in
-            Self.trace("start drawn \(drawn.map { String($0.revision) } ?? "none") now \(current.map { String($0.revision) } ?? "none") version \(workspace.conflictQuestion?.conflict.otherText.prefix(10) ?? "none") shown \(isShown)")
-            defer { Self.trace("end now \(current.map { String($0.revision) } ?? "none") shown \(isShown) cancelled \(Task.isCancelled)") }
-            if isShown {
-                // Answered, or changed again meanwhile: this one goes first.
-                guard current == asked else { return isShown = false }
-                while true {
-                    do { try await Task.sleep(for: .seconds(1)) } catch { return }
-                    if !Self.isAnyOnScreen { return isShown = false }
-                }
-            }
+        .task(id: current) {
+            Self.trace("start now \(current.map { String($0.revision) } ?? "none") version \(workspace.conflictQuestion?.conflict.otherText.prefix(10) ?? "none") shown \(isShown)")
+            // Answered, or changed again meanwhile: this one goes first.
+            if isShown, asked != current { isShown = false }
             guard let current else { return }
-            // At least once, or SwiftUI takes going and coming as one update.
-            repeat {
-                do { try await Task.sleep(for: .milliseconds(100)) } catch { return }
-            } while Self.isAnyOnScreen
-            asked = current
-            isShown = true
+            // Until it is answered, which ends this task. Not left to a change of isShown: the last alert, still going,
+            // can turn it off in the same update that turned it on, and nothing would look again.
+            do {
+                while true {
+                    // At least once, or SwiftUI takes going and coming as one update.
+                    repeat { try await Task.sleep(for: .milliseconds(100)) } while Self.isAnyOnScreen
+                    asked = current
+                    isShown = true
+                    Self.trace("show \(current.revision)")
+                    repeat { try await Task.sleep(for: .seconds(1)) } while Self.isAnyOnScreen
+                    Self.trace("not on screen \(current.revision) shown \(isShown)")
+                    isShown = false
+                }
+            } catch {}
         }
     }
 
