@@ -273,6 +273,8 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 - `ConflictAlert` waits until no alert is on the screen before the next comes, and checks that it did come. Shown
   again in the same update, SwiftUI showed none, and the note stayed unsaved without a word. It goes by the screen,
   not by a set time, so a slow device only asks later. An answer still waiting for embedded content isn't asked again.
+  Every new version gets its own `conflictRevision`: with the same one, a version that came before the screen caught
+  up looked like the question just answered, and nothing asked. Test: `testKB2EveryVersionIsAQuestionOfItsOwn`.
 - **Why:** A read or another edit can arrive between an answer and its write. A write failure alone
   supplies no new version to choose between.
 - **Don't break:** Preserve the three existing answers and alert text, automatic merges outside a choice,

@@ -56,7 +56,12 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     public private(set) var pending: Pending?
     /// The file changed elsewhere while there were unsaved edits here (or iCloud has another version).
     var conflict: Conflict? {
-        didSet { if Self.mayBeEnded, conflict != nil { keepIfNotWritten() } }
+        didSet {
+            guard conflict != nil else { return }
+            // Every version is a question of its own: one that comes before the screen catches up mustn't look like the last.
+            conflictRevision &+= 1
+            if Self.mayBeEnded { keepIfNotWritten() }
+        }
     }
     // A read can finish between the answer and its write. Keep both inputs until the write wins.
     private typealias Decision = (other: Conflict, local: Data, answer: Resolution)
