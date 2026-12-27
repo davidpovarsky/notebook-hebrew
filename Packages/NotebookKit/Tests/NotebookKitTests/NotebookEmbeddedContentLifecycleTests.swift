@@ -854,6 +854,95 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         }
     }
 
+    func testKB2TapDuringDeliveryOfPartialRecheck() async throws {
+        for partial in [Data(), Data("VERSION 1".utf8)] {
+            let c = try await kbPlain(.overlap)
+            let displayed = try XCTUnwrap(c.workspace.conflictQuestion)
+            let revision = c.note.conflictRevision
+            let latest = "VERSION 10 from outside\n\nLast line\n"
+            // A single notice during an in-place write. Both reads see the unfinished file.
+            try partial.write(to: c.first)
+            c.note.gates.rechecked = { disk in
+                XCTAssertEqual(disk, partial)
+                XCTAssertNil(c.workspace.conflictQuestion)
+                // The writer finishes before the old button fires, without another notice.
+                do { try Data(latest.utf8).write(to: c.first) }
+                catch { return XCTFail("Finishing the write failed: \(error)") }
+                c.workspace.resolveConflict(.takeOther, for: displayed)
+            }
+            defer { c.note.gates.rechecked = nil }
+            c.note.presentedItemDidChange()
+            await c.note.saved()
+            XCTAssertNil(c.note.gates.rechecked)
+            c.state(c.draft, saved: c.base, conflict: latest)
+            XCTAssertEqual(c.note.conflictRevision, revision + 1)
+            try c.files(Data(latest.utf8), [Data(c.remote.utf8), Data(c.draft.utf8), partial])
+        }
+    }
+
+    private func kbTypeAfterUnannouncedChange(_ workspace: Workspace, old: String) async throws {
+        let note = try XCTUnwrap(workspace.note)
+        let date = try XCTUnwrap(NoteDocument.modificationDate(note.url))
+        let newer = "Newest" + old.dropFirst(6)
+        XCTAssertEqual(newer.utf8.count, old.utf8.count)
+        try Data(newer.utf8).write(to: note.url)
+        try FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: note.url.path)
+        // No presenter callback or suspension between the outside write and the next save.
+        XCTAssertFalse(note.hasChoice)
+        XCTAssertFalse(note.hasUnsavedChanges)
+        XCTAssertEqual(workspace.editor.text, old)
+        XCTAssertEqual(note.savedText, old)
+        workspace.editor.textView.insertText("Typed ", replacementRange: NSRange(location: 0, length: 0))
+        note.saveNow()
+        await note.saved()
+        XCTAssertEqual(workspace.editor.text, "Typed " + old)
+        XCTAssertEqual(note.text, "Typed " + old)
+        XCTAssertEqual(note.savedText, old)
+        XCTAssertEqual(workspace.conflictQuestion?.conflict.bytes, Data(newer.utf8))
+        XCTAssertEqual(try Data(contentsOf: note.url), Data(newer.utf8))
+    }
+
+    func testKB2NextSaveAfterUnannouncedChange() async throws {
+        let first = try folder().appendingPathComponent("First.md")
+        let old = "Before\n\nEnd"
+        try Data(old.utf8).write(to: first)
+        let workspace = Workspace()
+        workspaces.append(workspace)
+        workspace.open(first)
+        try await kbTypeAfterUnannouncedChange(workspace, old: old)
+    }
+
+    func testKB2NextSaveAfterKeepThisOrUseOther() async throws {
+        for answer in [NoteDocument.Resolution.keepThis, .takeOther] {
+            let c = try await kbPlain(.overlap)
+            c.workspace.resolveConflict(answer)
+            try await c.idle()
+            let old = answer == .takeOther ? c.remote : c.draft
+            try c.files(Data(old.utf8))
+            try await kbTypeAfterUnannouncedChange(c.workspace, old: old)
+        }
+    }
+
+    func testKB2NoticeBetweenRecheckAndPublication() async throws {
+        let c = try await kbPlain(.overlap)
+        let revision = c.note.conflictRevision
+        let first = Data("VERSION 10".utf8), last = Data("VERSION 11".utf8)
+        try first.write(to: c.first)
+        c.note.gates.rechecked = { disk in
+            XCTAssertEqual(disk, first)
+            do { try last.write(to: c.first) }
+            catch { return XCTFail("Second change failed: \(error)") }
+            c.note.presentedItemDidChange()
+        }
+        defer { c.note.gates.rechecked = nil }
+        c.note.presentedItemDidChange()
+        await c.note.saved()
+        XCTAssertNil(c.note.gates.rechecked)
+        c.state(c.draft, saved: c.base, conflict: "VERSION 11")
+        XCTAssertEqual(c.note.conflictRevision, revision + 1)
+        try c.files(last, [Data(c.remote.utf8), Data(c.draft.utf8), first])
+    }
+
     func testKB2CloseDuringMoveWithCleanDecision() async throws {
         for answer in [NoteDocument.Resolution.keepThis, .keepBoth] {
             let c = try await kbPlain(.clean)
@@ -1729,6 +1818,27 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
             XCTAssertNotEqual(c.note.conflictRevision, revision)
             XCTAssertNil(c.workspace.conflictQuestion(at: revision))
         }
+    }
+
+    // Model a presenter replacing the pending version before any button callback, as on iPad.
+    func testKB2ScreenAsksAfterBrieflyClearingConflict() async throws {
+        let c = try await kbPlain(.overlap)
+        let window = try kbQuestionWindow(c.workspace)
+        try await until { window.attachedSheet != nil }
+        let old = try XCTUnwrap(window.attachedSheet)
+        var next = try XCTUnwrap(c.note.conflict)
+        next.otherText = "Version 5\n\nOut"
+        next.bytes = Data(next.otherText.utf8)
+        try next.bytes.write(to: c.first)
+        c.note.conflict = nil
+        try await Task.sleep(for: .milliseconds(8))
+        c.note.conflict = next
+        try await until { window.attachedSheet.map { $0 !== old } ?? false }
+        try kbPress("Use the Other Version", in: XCTUnwrap(window.attachedSheet))
+        try await until { window.attachedSheet == nil && !c.note.hasChoice }
+        await c.note.saved()
+        c.state(next.otherText, saved: next.otherText)
+        try c.files(next.bytes)
     }
 
     /// Embedded content takes its time before the answer is done: the same question doesn't come back meanwhile.
