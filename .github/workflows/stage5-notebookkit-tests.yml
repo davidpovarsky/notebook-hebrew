@@ -16,24 +16,31 @@ env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
-  plain-ios:
-    name: Small typing fix in the iOS Simulator
+  plain-mac:
+    name: Trace four tests, then the test fixes
     runs-on: xcode-27
-    timeout-minutes: 60
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "b65e84b7d58db23a24ad6df7c0bc051b157b6b55", persist-credentials: false }
+        with: { ref: "6aa0c6029b795424a5e91fa640ec7f0f6e2eb65c", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
           set +e
-          rt=$(xcrun simctl list runtimes | grep -oE 'com.apple.CoreSimulator.SimRuntime.iOS-27-[0-9]+' | sort | tail -1)
-          ty=$(xcrun simctl list devicetypes | grep -oE 'com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11[^)]*' | tail -1)
-          id=$(xcrun simctl create plain-ipad "$ty" "$rt"); echo "device $ty $rt $id"
-          t() { xcodebuild test -project Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj -scheme NotebookEditorSDKNativeHost -configuration Debug \
-              -skipPackagePluginValidation -skipMacroValidation CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -destination "platform=iOS Simulator,id=$id" -derivedDataPath "$RUNNER_TEMP/dd" \
-              -parallel-testing-enabled NO $2 > "$RUNNER_TEMP/$1.log" 2>&1; echo "$1 exit $?"; grep -aE "error: |Executed|\*\* |^Test Case .* (failed|passed)" "$RUNNER_TEMP/$1.log" | grep -vE "hapticpattern|CUICatalog|UAFAssetProvider|IIOImageSource|UIKBRendering" | sort -u | cut -c1-330 | head -60; }
-          t FIX -only-testing:NotebookEditorSDKNativeTests/PlainParagraphGlyphTests
-          for n in 1 2 3 4 5 6; do t FIXPICK$n -only-testing:NotebookEditorSDKNativeTests/AttachmentPickerTests; done
-          git fetch -q --depth 1 origin 7b8d212384e845d3468ef48a5f552b68b63d50bb && git checkout -q 7b8d212384e845d3468ef48a5f552b68b63d50bb && git log --oneline -1
-          for n in 1 2 3 4 5 6; do t BASEPICK$n -only-testing:NotebookEditorSDKNativeTests/AttachmentPickerTests; done
+          (cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- \
+            build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40)
+          P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
+          export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
+          run() { perl -e 'alarm 900; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$2" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1
+            echo "$1 $2 exit $? $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -aE "^Test Case .* failed" "$RUNNER_TEMP/o.log" | sed 's/^/  /'; grep -a "error: -" "$RUNNER_TEMP/o.log" | sed 's/^.*Tests\//  /' | cut -c1-330 | head -30; }
+          mt() { grep -a "^MT " "$RUNNER_TEMP/o.log" | cut -c1-900 | head -${1:-60}; }
+          for n in 1 2; do run TRACE TypingRulesTests/testBoldThickensAndAlwaysGetsThere; mt; done
+          run TRACE SpotlightTests/testANotePickedInSpotlightOpens; mt
+          run TRACE CodeBlockTests/testContextMenuOfACodeBlockCopiesTheCode; mt 80
+          run TRACE CodeBlockTests/testGeneralAndNamedPasteboards; mt
+          run TRACE HandwrittenNoteTests/testSearchReadsTheHandwriting; mt 120
+          git fetch -q --depth 1 origin b63d1c2901e5db6e513f7532e965f3c064bcd7ea && git checkout -q -f b63d1c2901e5db6e513f7532e965f3c064bcd7ea && git log --oneline -1
+          (cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- \
+            build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40)
+          for n in 1 2 3 4 5; do run FIXED SpotlightTests; done
+          for c in $(cd Packages/NotebookKit/Tests/NotebookKitTests; grep -l "setLibrary" *Tests.swift | sed 's/\.swift//') TypingRulesTests; do run FIXED $c; done
