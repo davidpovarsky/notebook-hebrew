@@ -1,6 +1,7 @@
 #if os(macOS)
 import AppKit
 #endif
+import PDFKit
 import Synchronization
 import XCTest
 @testable import NotebookKit
@@ -292,6 +293,94 @@ final class SearchTests: XCTestCase {
             SearchIndex.Heading(level: 2, title: "Costs"),
             SearchIndex.Heading(level: 3, title: "Booking code"),
         ])
+    }
+
+    private func entry(_ url: URL, _ kind: FileKind) -> SearchIndex.Entry {
+        SearchIndex.Entry(url: url, name: url.lastPathComponent, kind: kind, place: "Notes", locationID: UUID(),
+                          modified: nil, isInCloud: false, text: nil, folded: nil, foldedName: "", foldedFileName: "",
+                          path: url.path, folder: library.path)
+    }
+
+    // Note assets and scans precede loose pictures. A fresh, undecodable picture marks the end of this pass.
+    private func consider(_ file: SearchIndex.Entry, with reader: TextRecognizer, in index: SearchIndex) async throws {
+        let marker = entry(try write("\(UUID()).png"), .image)
+        reader.consider([file.path: file, marker.path: marker])
+        try await waitUntil { index.recognized[marker.path] != nil }
+    }
+
+    func testUnreadableScanIsNotMarkedAsRead() async throws {
+        var scan = entry(try write("scan.pdf", "broken PDF"), .pdf)
+        let values = try scan.url.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey])
+        scan.modified = values.contentModificationDate
+        scan.size = values.fileSize
+        scan.pagesWithoutText = [0]
+        let index = SearchIndex()
+        let reader = TextRecognizer(index: index, storeURL: nil)
+        reader.start()
+        try await consider(scan, with: reader, in: index)
+        XCTAssertNil(index.recognized[scan.path])
+        XCTAssertEqual(reader.readCount, 1, "only the marker was read")
+    }
+
+    private func pdf(_ count: Int, locked: Bool = false) throws -> SearchIndex.Entry {
+        let data = try XCTUnwrap(NotebookPaper.document(.lined, size: PaperSize.a4.size))
+        let document = try XCTUnwrap(PDFDocument(data: data))
+        for page in 1..<count { document.insert(try XCTUnwrap(PDFDocument(data: data)?.page(at: 0)), at: page) }
+        let options: [AnyHashable: Any] = locked ? [PDFDocumentWriteOption.userPasswordOption: UUID().uuidString,
+                                                   PDFDocumentWriteOption.ownerPasswordOption: UUID().uuidString] : [:]
+        let url = library.appendingPathComponent("scan.pdf")
+        try XCTUnwrap(document.dataRepresentation(options: options)).write(to: url, options: .atomic)
+        let date = Date(timeIntervalSince1970: 1_700_000_000)
+        try FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: url.path)
+        var scan = entry(url, .pdf)
+        scan.modified = date
+        scan.size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize
+        scan.pagesWithoutText = Array(0..<count)
+        return scan
+    }
+
+    func testLockedScanIsDeferred() async throws {
+        let scan = try pdf(1, locked: true)
+        XCTAssertTrue(try XCTUnwrap(PDFDocument(url: scan.url)).isLocked)
+        let index = SearchIndex()
+        let reader = TextRecognizer(index: index, storeURL: nil)
+        reader.start()
+        try await consider(scan, with: reader, in: index)
+        XCTAssertNil(index.recognized[scan.path])
+        XCTAssertEqual(reader.readCount, 1)
+    }
+
+    func testPDFPageListChangesWithSizeAlone() async throws {
+        for count in [2, 1] {
+            let scan = try pdf(count)
+            let index = try await makeIndex()
+            try await waitUntil { !index.isReadingPDFs }
+            XCTAssertEqual(index.byPathSnapshot[scan.path]?.pagesWithoutText, scan.pagesWithoutText)
+        }
+    }
+
+    private func cache(_ rows: [String: [Any]]) throws -> URL {
+        let url = library.appendingPathComponent("cache.plist")
+        try PropertyListSerialization.data(fromPropertyList: rows, format: .binary, options: 0).write(to: url)
+        return url
+    }
+
+    func testOldEmptyAndNonemptyReadingsAreReused() async throws {
+        var note = entry(try write("Trip.md"), .note)
+        note.assets = ["blank.png", "ticket.png"]
+        var rows: [String: [Any]] = [:]
+        for (asset, text) in zip(note.assets, ["", "Kyoto"]) {
+            let url = try write(".assets/" + asset, "image")
+            let values = try url.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey])
+            rows[url.path] = [try XCTUnwrap(values.contentModificationDate).timeIntervalSinceReferenceDate,
+                              try XCTUnwrap(values.fileSize), text, false]
+        }
+        let index = SearchIndex()
+        let reader = TextRecognizer(index: index, storeURL: try cache(rows))
+        reader.start()
+        try await consider(note, with: reader, in: index)
+        for (key, row) in rows { XCTAssertEqual(index.recognized[key]?.text, row[2] as? String) }
+        XCTAssertEqual(reader.readCount, 1, "only the marker was read")
     }
 
     func testTextReadInPicturesIsFoundAsTheNotesThatShowThem() async throws {
