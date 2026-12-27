@@ -227,9 +227,14 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   they stay put, both before and after the list is read again.
 - **Don't break** Keep quick changes through an old row, repeat receipts, the blank safeguards
   and exact Undo and Redo of the final blocks covered in TodoListTests.
-- **Stage 2** The key does not follow a row when Notebook itself adds or removes lines above it.
-  Mixing old and fresh references can still miss an edit or change the wrong twin. This change
-  does not check text underneath a to-do or handle changes from outside Notebook.
+- **Known limit, worse than before in one case:** The key doesn't follow a row when Notebook itself adds or removes
+  lines above it. Three actions show it: one that moves lines, then two on the same to-do, one through a row from
+  before the list was read again and one through a row from after. The last one can then do nothing, or change, tick or
+  delete the wrong one of identical to-dos. In 509 of 279,995 generated sequences the earlier code was right and this
+  isn't: 455 refuse and 54 change the wrong to-do, 39 of those a deleted or replaced text. Overall wrong changes went
+  from 20,203 to 2,574 and crashes from 21,938 to none. The sequences favour identical to-dos and say nothing about how
+  often it happens in use. Those 509 are the input for stage 2, which has to give each to-do an identity.
+  This change doesn't check the text under a to-do or handle changes from outside Notebook.
 
 ### 2026-12-27: Keep a failed blank addition from deleting an older to-do
 
