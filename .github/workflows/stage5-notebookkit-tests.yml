@@ -16,83 +16,23 @@ env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
-  mac:
-    name: Mac tests, ${{ matrix.name }}
+  probe-mac:
+    name: Typing probe on the Mac
     runs-on: xcode-27
-    timeout-minutes: 100
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { name: job J merged, ref: c1bda0cda45ba7e2facbaa5bfb752da3731f1514 }
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "${{ matrix.ref }}", persist-credentials: false }
-      - name: Prepare
-        run: |
-          git log -1 --format='%H %s'
-          sw_vers; xcodebuild -version; sysctl -n hw.ncpu hw.memsize; df -h / | tail -1
-          echo "session: $(launchctl managername)"
-          git submodule update --init --depth 1 Vendor/UnifiedDocuments
-      - name: NotesSyncKit tests
-        if: always()
-        run: swift test --package-path Packages/NotesSyncKit 2>&1 | grep -E "error:|failed|Executed|Test run with|Compiling|Build complete" | grep -v "Compiling" | tail -40; exit ${PIPESTATUS[0]}
-      - name: Build NotebookKit for testing
-        id: build
-        if: always()
+        with: { ref: 2706f46ceae82086adbac7a4aa41157b8e85a8c4, persist-credentials: false }
+      - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
+      - name: Count glyph work per key
         working-directory: Packages/NotebookKit
         run: |
-          set -o pipefail
+          set +e
           xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- \
-            build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40
-      - name: Every NotebookKit test class in a process of its own
-        if: steps.build.outcome == 'success'
-        # One crash would otherwise end the whole run.
-        run: |
-          set +e
-          export P="$RUNNER_TEMP/dd/Build/Products/Debug" L="$RUNNER_TEMP/classes"; mkdir -p "$L"
-          export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
-          nm -gU "$P/NotebookKitTests.xctest/Contents/MacOS/NotebookKitTests" | grep -oE '_OBJC_CLASS_\$_.*' | xcrun swift-demangle | grep -oE "NotebookKitTests\.[A-Za-z0-9]+" | sort -u | sed 's/.*\.//' | grep -E 'Tests$' > "$L/list.txt"
-          cat > "$L/one.sh" <<'EOS'
-          perl -e "alarm 900; exec @ARGV" xcrun xctest -XCTest "NotebookKitTests.$1" "$P/NotebookKitTests.xctest" > "$L/$1.log" 2>&1; echo "$1 $?" >> "$L/exits.txt"
-          EOS
-          xargs -P 2 -n 1 bash "$L/one.sh" < "$L/list.txt"
-          echo "CLASSES $(wc -l < "$L/exits.txt") of $(wc -l < "$L/list.txt"), not clean: $(grep -vc ' 0$' "$L/exits.txt")"
-          for c in $(grep -v ' 0$' "$L/exits.txt" | sort | cut -d' ' -f1); do
-            echo "CLASS $c exit $(grep "^$c " "$L/exits.txt" | cut -d' ' -f2) $(grep -a Executed "$L/$c.log" | tail -1 | sed 's/.*Executed/Executed/')"
-            grep -aE "^Test Case .* failed" "$L/$c.log" | sed 's/^/  /' | head -30
-            grep -a "error: -\[" "$L/$c.log" | sed 's/^.*Tests\//  /' | cut -c1-300 | head -12
-            grep -a "started\.$" "$L/$c.log" | tail -1 | sed 's/^/  last started: /'
+            build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -30
+          P="$RUNNER_TEMP/dd/Build/Products/Debug"; export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
+          for m in testH4Performance testH4Correctness; do
+            xcrun xctest -XCTest "NotebookKitTests.LongNotePerformanceTests/$m" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/$m.log" 2>&1; echo "METHOD $m exit $?"
+            grep -aE "error:|Fatal|Executed" "$RUNNER_TEMP/$m.log" | sort -u | cut -c1-300 | head -12
+            grep -aE "^H4 .*calls=|^H4PATH|^H4TOTAL|^H4CHECK .*mismatch=[1-9]" "$RUNNER_TEMP/$m.log" | cut -c1-420
           done
-          for t in FileUndoTests/testANameAlreadyTakenLeavesNothingToUndo WidgetDataTests/testATickOfATodoThatChangedSinceIsDropped WidgetDataTests/testATickOfATodoWhoseNoteIsGoneIsDropped; do
-            perl -e 'alarm 120; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$t" "$P/NotebookKitTests.xctest" > "$L/one.log" 2>&1; x=$?
-            echo "ALERT $t exit $x $(grep -a Executed "$L/one.log" | tail -1 | sed 's/.*Executed/Executed/')"
-          done
-          ! grep -qv ' 0$' "$L/exits.txt"
-
-  todo:
-    name: Job J without and with the fix
-    runs-on: xcode-27
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: a48215f533498c963c723e74e05a9cb3221e81fd, persist-credentials: false }
-      - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments; git fetch -q --depth 1 origin 5479258f0a024a0ee9937bcf2e2a7283fdfc31ff
-      - name: Run
-        run: |
-          set +e
-          S=Packages/NotebookKit/Sources/NotebookKit
-          build() { (cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- \
-            build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -30); }
-          P="$RUNNER_TEMP/dd/Build/Products/Debug"
-          run() { DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P" perl -e 'alarm 900; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$2" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1
-            echo "$1 $2 exit $? $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -aE "^Test Case .* failed" "$RUNNER_TEMP/o.log" | sed 's/^/  /'; grep -a "error: -" "$RUNNER_TEMP/o.log" | sed 's/^.*Tests\//  /' | cut -c1-260 | head -40; }
-          sed -i '' 's/XCTAssertEqual(try Data(contentsOf: note)/XCTAssertEqual(try? Data(contentsOf: note)/' Packages/NotebookKit/Tests/NotebookKitTests/FolderTodosTests.swift
-          build; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
-          for i in 1 2 3 4 5; do run "GREEN$i" FolderTodosTests; done
-          for c in $(grep -lE "[Tt]odo" -r Packages/NotebookKit/Tests/NotebookKitTests --include='*Tests.swift' | sed 's/.*\///; s/\.swift//' | sort -u); do run GREEN $c; done
-          git checkout -q 5479258f0a024a0ee9937bcf2e2a7283fdfc31ff -- $S; git checkout -q HEAD -- $S/Files/FileOperations.swift
-          perl -0pi -e 's/(final class TodoList \{\n)/$1    \@ObservationIgnored var holdDropExpiry = false\n    func finishReads() async { while let task { await task.value } }\n/' $S/Index/TodoList.swift
-          sed -i '' '/\.addition)/d' Packages/NotebookKit/Tests/NotebookKitTests/FolderTodosTests.swift
-          git status --short; rm -rf "$P/NotebookKitTests.xctest"; build; [ -d "$P/NotebookKitTests.xctest" ] || exit 1; tests=$(git show HEAD:Packages/NotebookKit/Tests/NotebookKitTests/FolderTodosTests.swift | grep -oE "func test[A-Za-z0-9]+" | sed 's/func //'); old=$(git show 5479258f0a024a0ee9937bcf2e2a7283fdfc31ff:Packages/NotebookKit/Tests/NotebookKitTests/FolderTodosTests.swift 2>/dev/null)
-          for t in $tests; do echo "$old" | grep -q "func $t(" || run RED "FolderTodosTests/$t"; done
