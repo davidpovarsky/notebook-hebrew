@@ -174,6 +174,10 @@ private struct ICloudDownloadAccessory: View {
         if let next { workspace.iCloudDownloads.observe(next) }
     }
 
+    private func progressText(_ fraction: Double?) -> Text {
+        fraction.map { Text($0, format: .percent.precision(.fractionLength(0))) } ?? Text(verbatim: "")
+    }
+
     @ViewBuilder private var downloadIndicator: some View {
         switch downloadStatus {
         case .local:
@@ -192,26 +196,20 @@ private struct ICloudDownloadAccessory: View {
                     .accessibilityLabel(Text(String(localized: "In iCloud, not downloaded", bundle: .module)))
             }
         case .downloading(let fraction):
-            if let fraction {
-                HStack(spacing: 4) {
-                    ZStack {
-                        Circle().strokeBorder(.secondary.opacity(0.2), lineWidth: 2)
-                        Circle().trim(from: 0, to: CGFloat(fraction))
-                            .stroke(.tint, style: StrokeStyle(lineWidth: 2, lineCap: .round))
-                            .rotationEffect(.degrees(-90))
-                    }
-                    .frame(width: 16, height: 16)
-                    Text(fraction, format: .percent.precision(.fractionLength(0)))
-                        .monospacedDigit()
-                        .font(.caption2)
+            if allowsDownloadButton {
+                Button {
+                    workspace.iCloudDownloads.stop(url)
+                } label: {
+                    DownloadProgressRing(fraction: fraction)
                 }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(Text(String(localized: "Downloading from iCloud…", bundle: .module)))
-                .accessibilityValue(Text(fraction, format: .percent.precision(.fractionLength(0))))
+                .buttonStyle(.borderless)
+                .accessibilityLabel(Text(String(localized: "Stop Download", bundle: .module)))
+                .accessibilityValue(progressText(fraction))
             } else {
-                ProgressView()
-                    .controlSize(.small)
+                DownloadProgressRing(fraction: fraction)
+                    .accessibilityElement()
                     .accessibilityLabel(Text(String(localized: "Downloading from iCloud…", bundle: .module)))
+                    .accessibilityValue(progressText(fraction))
             }
         case .failed:
             VStack(alignment: .trailing, spacing: 2) {
@@ -232,6 +230,42 @@ private struct ICloudDownloadAccessory: View {
                 }
             }
         }
+    }
+}
+
+/// A download as the Files app shows it: a circle that fills clockwise from the top, around the square that stops it.
+/// Until iCloud says how far it is, a short arc goes round instead. Fork-only: of the original's, `WaitingIndicator`
+/// is for a whole page and `TodoCircle` for to-dos, and the system's circular `ProgressView` is a plain spinner on iOS.
+struct DownloadProgressRing: View {
+    let fraction: Double?
+    @ScaledMetric(relativeTo: .body) private var size: CGFloat = 20
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        ZStack {
+            Circle().stroke(Color.secondary.opacity(0.3), lineWidth: line)
+            if let fraction {
+                arc(fraction)
+                    .rotationEffect(.degrees(-90))
+                    .animation(reduceMotion ? nil : .linear(duration: 0.8), value: fraction)
+            } else {
+                TimelineView(.animation(paused: reduceMotion)) { context in
+                    arc(0.2).rotationEffect(.degrees(context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1) * 360 - 90))
+                }
+            }
+            RoundedRectangle(cornerRadius: size * 0.06).fill(.tint).frame(width: size * 0.32, height: size * 0.32)
+        }
+        .padding(line / 2)
+        .frame(width: size, height: size)
+        .contentShape(Rectangle())
+        // SwiftUI mirrors a turn right to left, which would start the circle at the bottom.
+        .environment(\.layoutDirection, .leftToRight)
+    }
+
+    private var line: CGFloat { size * 0.12 }
+
+    private func arc(_ share: Double) -> some View {
+        Circle().trim(from: 0, to: share).stroke(.tint, style: StrokeStyle(lineWidth: line, lineCap: .round))
     }
 }
 

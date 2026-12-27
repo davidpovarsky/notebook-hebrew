@@ -16,6 +16,21 @@ final class ICloudDownloadTests: XCTestCase {
         XCTAssertEqual(ready.status(percent: 100, awaitingStart: false), .local)
     }
 
+    func testTheFilesOwnTransferSaysHowFarItIsWhereICloudsSearchDoesNot() {
+        let transfer = ICloudDownloadReading(local: false, downloading: true, downloadRequested: true, failed: false)
+        XCTAssertEqual(transfer.status(transferred: 0.4, percent: nil, awaitingStart: false), .downloading(0.4))
+        XCTAssertEqual(transfer.status(transferred: 0.4, percent: 10, awaitingStart: false), .downloading(0.4))
+        XCTAssertEqual(transfer.status(transferred: .nan, percent: 10, awaitingStart: false), .downloading(0.1))
+    }
+
+    func testAStoppedDownloadShowsTheCloudWhileICloudStillCallsItRequested() {
+        let lingering = ICloudDownloadReading(local: false, downloading: true, downloadRequested: true, failed: false)
+        XCTAssertEqual(lingering.status(percent: 50, awaitingStart: false, stopping: true), .remote)
+
+        let finished = ICloudDownloadReading(local: true, downloading: false, downloadRequested: false, failed: false)
+        XCTAssertEqual(finished.status(percent: nil, awaitingStart: false, stopping: true), .local)
+    }
+
     func testProviderErrorWinsOverStaleDownloadRequestAndRetryShowsProgress() {
         let failed = ICloudDownloadReading(local: false, downloading: false, downloadRequested: true, failed: true)
         XCTAssertEqual(failed.status(percent: 27, awaitingStart: false), .failed)
