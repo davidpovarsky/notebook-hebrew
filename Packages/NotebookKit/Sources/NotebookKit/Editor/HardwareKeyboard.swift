@@ -19,4 +19,10 @@ struct KeyboardFrame: Equatable {
         isTouchKeyboardShown = isOnScreen && frame.height - bar > 120
         isShortcutsAlone = isOnScreen && !isTouchKeyboardShown
     }
+
+    /// The room to keep under the line being written: what the text view makes for the keyboard, or more where the bar
+    /// reaches higher than that. The bar's top and the note's bottom are in the same coordinates.
+    static func writingInset(adjusted: CGFloat, viewBottom: CGFloat, barTop: CGFloat, fade: CGFloat) -> CGFloat {
+        max(adjusted, viewBottom - barTop + fade)
+    }
 }

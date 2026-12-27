@@ -25,6 +25,20 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Editor
 
+### 2026-12-27: Measure the writing bar when scrolling to the caret
+
+- **Before:** on an iPhone simulator with iOS 27.2 the line being written ended partly under the writing bar, in lists and
+  wrapped lines too. The room under it came only from the keyboard's notification, and ended 28 pt below the bar's top.
+- **Now:** `EditorController.bottomInset` on iOS also measures where the bar is, and asks for the larger room
+  (`KeyboardFrame.writingInset`), as far as the note can scroll. In debug builds `scrollinfo` measures the bar in the
+  note's window, and tells what the last keyboard notification said and the room made from it, without any of the
+  note's text.
+- **Why:** the caret has to show while you write. Which of the notification's values is wrong is not known yet.
+- **Not checked yet:** neither built nor tried in a simulator when this was written.
+- **Don't break:** the bar's look, the 24 pt fade and the 8 pt margin stay. A tucked bar, a floating keyboard, drawing and a
+  note that isn't being written in keep the text view's own inset. Tests:
+  `KeyboardFrameTests.testTheLineBeingWrittenStaysAboveTheBarWhereTheInsetFallsShort`, `TypingScrollTests`.
+
 ### 2026-12-27: Keep typing in a plain Hebrew paragraph local
 
 - **Before:** after TextKit handled an edit, the editor asked it to regenerate glyphs, lay out and redraw the

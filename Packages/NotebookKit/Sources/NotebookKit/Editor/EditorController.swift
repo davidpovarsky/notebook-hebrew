@@ -292,6 +292,10 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     var formatInput: UIView?
     /// The bar above the keyboard.
     var writingBar: UIView?
+    #if DEBUG
+    /// What the last keyboard notification said and the room made from it, for `scrollinfo`. Only measures, no text.
+    var lastKeyboard = "none"
+    #endif
     /// Touching and holding pictures, and dragging them.
     var pictureInteractions: PictureInteractions?
     var pencilWriting: PencilWriting?

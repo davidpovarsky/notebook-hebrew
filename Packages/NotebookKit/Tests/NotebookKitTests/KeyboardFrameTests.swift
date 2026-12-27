@@ -52,4 +52,16 @@ final class KeyboardFrameTests: XCTestCase {
         XCTAssertFalse(reading.isTouchKeyboardShown)
         XCTAssertFalse(reading.isShortcutsAlone)
     }
+
+    /// Measured on iOS 27.2: 332 pt of room in a note that ends at 840, under a bar whose top is at 480. The line being
+    /// written has to end 8 pt above the bar.
+    func testTheLineBeingWrittenStaysAboveTheBarWhereTheInsetFallsShort() {
+        let inset = KeyboardFrame.writingInset(adjusted: 332, viewBottom: 840, barTop: 480, fade: 24)
+        XCTAssertEqual(inset, 384)
+        XCTAssertLessThanOrEqual(840 - inset - 8, 480 - 8)
+    }
+
+    func testAnInsetThatReachesAboveTheBarStays() {
+        XCTAssertEqual(KeyboardFrame.writingInset(adjusted: 400, viewBottom: 840, barTop: 480, fade: 24), 400)
+    }
 }

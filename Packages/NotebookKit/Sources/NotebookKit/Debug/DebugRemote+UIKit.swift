@@ -864,12 +864,17 @@ enum DebugRemote {
         guard let range = view.selectedTextRange else { return log("scrollinfo: no selection") }
         let caret = view.convert(view.caretRect(for: range.end), to: nil)
         let shown = view.convert(view.bounds, to: nil)
-        let bar = view.inputAccessoryView.flatMap { $0.window == nil ? nil : $0.convert($0.bounds, to: nil) }
+        // The bar is in the keyboard's window: in the note's, as the caret is, to compare them.
+        let bar = view.inputAccessoryView.flatMap { accessory -> CGRect? in
+            guard let source = accessory.window, let window = view.window else { return nil }
+            return window.convert(accessory.convert(accessory.bounds, to: source), from: source)
+        }
         let inset = view.contentInset, adjusted = view.adjustedContentInset, safe = view.safeAreaInsets
-        log(String(format: "scrollinfo: offset %.1f of max %.1f, view y %.1f–%.1f, caret y %.1f–%.1f, bar y %@, room under caret %.1f, inset top %.1f bottom %.1f, adjusted top %.1f bottom %.1f, safe top %.1f bottom %.1f, content height %.1f",
+        log(String(format: "scrollinfo: offset %.1f of max %.1f, view y %.1f–%.1f, caret y %.1f–%.1f, bar y %@, room under caret %.1f, inset top %.1f bottom %.1f, adjusted top %.1f bottom %.1f, safe top %.1f bottom %.1f, content height %.1f, room kept for writing %.1f, last keyboard: %@",
                    view.contentOffset.y, editor.maxScrollTop, shown.minY, shown.maxY, caret.minY, caret.maxY,
                    bar.map { String(format: "%.1f–%.1f", $0.minY, $0.maxY) } ?? "none",
-                   shown.maxY - adjusted.bottom - caret.maxY, inset.top, inset.bottom, adjusted.top, adjusted.bottom, safe.top, safe.bottom, view.contentSize.height))
+                   shown.maxY - adjusted.bottom - caret.maxY, inset.top, inset.bottom, adjusted.top, adjusted.bottom, safe.top, safe.bottom, view.contentSize.height,
+                   editor.bottomInset, editor.lastKeyboard))
     }
 
     private static func describe(_ view: UIView, depth: Int, limit: Int) -> String {

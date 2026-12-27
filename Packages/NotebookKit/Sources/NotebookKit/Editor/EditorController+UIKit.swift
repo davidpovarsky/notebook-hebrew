@@ -93,7 +93,19 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
     /// The room the navigation bar takes at the top.
     var topInset: CGFloat { textView.adjustedContentInset.top }
     /// The room the keyboard and the bar over it take at the bottom, with where the note fades out under the bar.
-    var bottomInset: CGFloat { textView.adjustedContentInset.bottom }
+    var bottomInset: CGFloat {
+        let adjusted = textView.adjustedContentInset.bottom
+        // Only over a keyboard that takes room from the note: a floating one on an iPad has none made for it.
+        guard isFocused, !isDrawing, textView.contentInset.bottom > 0, let window = textView.window,
+              let bar = textView.inputAccessoryView as? WritingBar, !bar.isTucked, let barWindow = bar.window else { return adjusted }
+        // From where the bar is, too: on iOS 27.2 the inset made from the keyboard's notification ended 28 pt below its
+        // top. The bar is in the keyboard's window, so its frame goes through both.
+        let frame = textView.convert(textView.bounds, to: window)
+        let covered = window.convert(bar.convert(bar.bounds, to: barWindow), from: barWindow)
+        // Nor does a bar that is narrower than the note, over a part of it, take what is below it.
+        guard covered.intersects(frame), covered.minX <= frame.minX + 1, covered.maxX >= frame.maxX - 1 else { return adjusted }
+        return KeyboardFrame.writingInset(adjusted: adjusted, viewBottom: frame.maxY, barTop: covered.minY, fade: WritingBar.fadeReach)
+    }
     var visibleRect: CGRect { textView.bounds }
     /// From the layout rather than the content size, which UIKit updates only when it next lays the view out:
     /// right after a note is loaded it is still the last note's.
@@ -590,6 +602,11 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
         let overlap = reading.isOnScreen ? max(0, frame.maxY - keyboard.minY - textView.safeAreaInsets.bottom) : 0
         // The line being written stays above where the note fades out under the bar.
         let fade = overlap > 0 && isWriting && (textView.inputAccessoryView as? WritingBar)?.isTucked == false ? WritingBar.fadeReach : 0
+        #if DEBUG
+        lastKeyboard = String(format: "%@ screen %@ window %@, safe bottom %.1f, accessory %.1f, overlap %.1f, fade %.1f",
+                              hiding ? "hide" : "change", NSCoder.string(for: end), NSCoder.string(for: keyboard),
+                              textView.safeAreaInsets.bottom, bar, overlap, fade)
+        #endif
         guard textView.contentInset.bottom != overlap + fade else { return }
         textView.contentInset.bottom = overlap + fade
         textView.verticalScrollIndicatorInsets.bottom = overlap
