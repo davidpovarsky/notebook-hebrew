@@ -231,7 +231,7 @@ extension EditorController {
         }
         if !blocks.isEmpty { insertOnOwnLines(blocks.joined(separator: "\n"), at: inline.isEmpty ? target : selection) }
         if !packages.isEmpty { storeLater(packages, at: inline.isEmpty && blocks.isEmpty ? target.location : selection.location) }
-        if refused { beep() }
+        if refused { NotebookKit.beep() }
         return !inline.isEmpty || !blocks.isEmpty || !packages.isEmpty || refused
     }
 
@@ -252,7 +252,7 @@ extension EditorController {
                 Task.detached { FileOperations.removeStoredAssets(stored) }
                 return
             }
-            if stored.count < packages.count { beep() }
+            if stored.count < packages.count { NotebookKit.beep() }
             guard !stored.isEmpty else { return }
             let markdown = stored.map { NoteMarkup.file(Self.markdownPath($0.lastPathComponent), name: $0.lastPathComponent, syntax: self.syntax) }.joined(separator: "\n")
             self.insertOnOwnLines(markdown, at: NSRange(location: min(location, self.storage.length), length: 0))

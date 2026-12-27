@@ -68,12 +68,19 @@ versions follow [semantic versioning](https://semver.org).
 - The panel with Torah sources, and the sheet that asks which source to open, look like the rest of Notebook: its
   colours, cards, buttons and search field. Sources are set as your notes are, in the typeface, size and line spacing
   you chose in Settings › Text.
+- On iPhone and iPad, a file coming down from iCloud shows how far it is, as in the Files app: a circle that fills
+  around a square. Tap it to stop the download.
 - On the Mac, the outline on the right reaches the top of the window, as the sidebar on the left does: the toolbar ends
   at its edge and its button sits above it. With the outline hidden, the button is at the end of the toolbar, where it
   was.
 
 ### Fixed
 
+- On iPad and iPhone, the Apple Notes folder is in the sidebar once, instead of once more after every update of the app.
+  Extra ones from before go by themselves; no note or folder is deleted.
+- On iPad, a location in the sidebar with nothing to show says why: a spinner while it is read, Empty, or that Notebook
+  can't read the folder, with a button to choose it again. iCloud Drive could stay blank after an update.
+- Fixed a case where a new to-do left blank in a folder could reappear after you dismissed it.
 - Fixed a case where links kept pointing to the old folder after you moved a single note and quickly undid and redid the move.
 - A to-do ticked in a widget is only shown as done once that is saved. If it can't be, the widget says so, and to-dos
   ticked before are kept.

@@ -47,17 +47,18 @@ extension Workspace {
                 let inserting = Todos.inserting([source], in: text, document: document)
                 return (inserting.range, inserting.replacement)
             }) else {
-                beep()
+                NotebookKit.beep()
                 return nil
             }
             saveNote(showing: note)
         }
-        todos.add(item)
+        let addition = TodoList.FolderAddition()
+        todos.add(item, addition: addition)
         // One added before it said the same before it was typed in: what that one's line became isn't this one's.
         todoRewrites[Self.rewriteKey(item.reference)] = nil
         guard editor == nil else { return item }
         let reference = item.reference
-        writeTodoChange(in: note, { Self.addTodoLine(source, toNote: note) }, failed: { [weak self] in
+        writeTodoChange(in: note, { Self.addTodoLine(source, toNote: note, addition: addition) }, failed: { [weak self] in
             self?.todos.unpatch(reference)
         }, whenWritten: { [weak self] in
             // The note may be new: it shows in its folder at once.
@@ -68,7 +69,7 @@ extension Workspace {
     }
 
     /// Writes a to-do's line into a note, making the note when there is none.
-    nonisolated private static func addTodoLine(_ source: String, toNote note: URL) -> TodoChangeOutcome {
+    nonisolated private static func addTodoLine(_ source: String, toNote note: URL, addition: TodoList.FolderAddition) -> TodoChangeOutcome {
         var outcome = TodoChangeOutcome.failed
         var error: NSError?
         NSFileCoordinator().coordinate(writingItemAt: note, options: .forMerging, error: &error) { url in
@@ -80,7 +81,11 @@ extension Workspace {
             let string = text as NSString
             let inserting = Todos.inserting([source], in: string, document: MarkdownParser.parse(string, syntax: NoteSyntax(url: url)))
             let changed = string.replacingCharacters(in: inserting.range, with: inserting.replacement)
-            if FileOperations.write(Data(changed.utf8), to: url) { outcome = .written }
+            guard FileOperations.write(Data(changed.utf8), to: url) else { return }
+            // Read the new file's date before releasing coordination, with no cached URL properties.
+            let modified = NoteDocument.modificationDate(URL(fileURLWithPath: url.path))
+            addition.record(line: inserting.line, modified: modified)
+            outcome = .written
         }
         return outcome
     }

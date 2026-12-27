@@ -36,7 +36,7 @@ extension Workspace {
 
     /// Opens a note, at these words if it has them.
     public func openNote(_ url: URL, showing words: String? = nil) {
-        guard hasNote(at: url) else { beep(); return }
+        guard hasNote(at: url) else { NotebookKit.beep(); return }
         if let words, !words.isEmpty { open(url, at: .words(words)) } else { open(url) }
     }
 
@@ -44,7 +44,7 @@ extension Workspace {
     func openInExtension(_ address: String) -> Bool {
         let openers = linkOpeners.values.joined().filter { $0.opensLink(address) }
         guard !openers.isEmpty else { return false }
-        if !openers.contains(where: { $0.openLink(address, in: self) }) { beep() }
+        if !openers.contains(where: { $0.openLink(address, in: self) }) { NotebookKit.beep() }
         return true
     }
 

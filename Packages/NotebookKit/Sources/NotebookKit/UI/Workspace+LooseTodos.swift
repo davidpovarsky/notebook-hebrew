@@ -14,7 +14,7 @@ extension Workspace {
     /// are still being looked up.
     func addTodo(due day: Date?) -> TodoList.Item? {
         guard let url = looseTodos.url else {
-            beep()
+            NotebookKit.beep()
             return nil
         }
         let source = "- [ ]" + (day.map { " " + TodoDue($0, time: false).markdown } ?? "")
@@ -58,7 +58,7 @@ extension Workspace {
     func moveTodo(_ todo: TodoReference, toNote note: URL) -> Task<Void, Never>? {
         let todo = current(todo)
         guard isLoose(todo.url), !isLoose(note), let item = looseItem(todo) else {
-            beep()
+            NotebookKit.beep()
             return nil
         }
         let note = note.standardizedFileURL
@@ -81,7 +81,7 @@ extension Workspace {
             undo.forget()
             todos.unpatch(todo)
             todos.unpatch(moved.reference)
-            beep()
+            NotebookKit.beep()
         }
         return chainTodoWrite { [weak self] in
             guard let self else { return }
