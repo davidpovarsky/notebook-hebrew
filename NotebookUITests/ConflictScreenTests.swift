@@ -123,6 +123,7 @@ final class ConflictScreenTests: XCTestCase {
             let file = try String(contentsOf: note, encoding: .utf8).trimmingCharacters(in: .newlines)
             if shown == file { noticed += 1 } else { missing += 1; shot("missing \(number)") }
             print("SCREEN stress \(number) \(answer): no question, \(shown == file ? "answered" : "MISSING"), shown \(shown.prefix(30)), file \(file.prefix(30))")
+            for line in ((try? String(contentsOfFile: "/tmp/stage5-question-trace.txt", encoding: .utf8)) ?? "").split(separator: "\n").suffix(14) { print("SCREEN trace \(line)") }
             typeWhileTheFileChanges(to: "BETWEEN \(number) from outside\n\nLast line\n")
             guard question.exists else { print("SCREEN stress stopped at \(number)"); break }
         }

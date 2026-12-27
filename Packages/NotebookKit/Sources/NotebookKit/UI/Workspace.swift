@@ -3417,7 +3417,9 @@ struct ConflictAlert: ViewModifier {
         } message: { question in
             Text(String(localized: "It changed on \(question.conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.", bundle: .module))
         }
-        .task(id: Turn(current: current, isShown: isShown)) {
+        .task(id: Turn(current: current, isShown: isShown)) { [drawn = current] in
+            Self.trace("start drawn \(drawn.map { String($0.revision) } ?? "none") now \(current.map { String($0.revision) } ?? "none") version \(workspace.conflictQuestion?.conflict.otherText.prefix(10) ?? "none") shown \(isShown)")
+            defer { Self.trace("end now \(current.map { String($0.revision) } ?? "none") shown \(isShown) cancelled \(Task.isCancelled)") }
             if isShown {
                 // Answered, or changed again meanwhile: this one goes first.
                 guard current == asked else { return isShown = false }
@@ -3434,6 +3436,15 @@ struct ConflictAlert: ViewModifier {
             asked = current
             isShown = true
         }
+    }
+
+    private static func trace(_ line: String) {
+        let url = URL(fileURLWithPath: "/tmp/stage5-question-trace.txt")
+        if !FileManager.default.fileExists(atPath: url.path) { try? Data().write(to: url) }
+        guard let file = try? FileHandle(forWritingTo: url) else { return }
+        _ = try? file.seekToEnd()
+        try? file.write(contentsOf: Data("\(Date().timeIntervalSince1970) \(line)\n".utf8))
+        try? file.close()
     }
 
     /// Whether an alert is up, this one or another: what SwiftUI was told to show isn't always there.
