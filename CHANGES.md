@@ -23,6 +23,46 @@ An entry looks like this:
 
 Changes made before 2026-12-26 are in the Git history, the changelog and the fork decisions.
 
+## Assistant (Navon)
+
+### 2026-12-26: Navon's fixes for the first message, for saving a provider and for too little address space
+
+- **Before:** the first message after an install could freeze the app for good and be lost: 6 of 8 fresh installs
+  froze. Saving a provider or a home server showed an error, changing a chat's look jumped to its first message, and a
+  message failed when many tools were installed. The private Navon also lacked the public one's guard for too little
+  address space.
+- **Now:** the lock names Navon `71f75dfbb`, which has all of these. After the first fix, 13 of 13 fresh installs sent
+  their first message.
+- **Why:** two threads of the assistant waited for each other while it saved a setting.
+- **Don't break:** don't move the lock to a Navon without these fixes, `integrate-1222` of 2026-12-26 among them: it
+  lacks the address space guard. The tests are in Navon: `AgentDiagnosticsConfigurationLockTests` and
+  `HanlinHostCatalogEffectRevisionTests`. The guard has none.
+
+### 2026-12-25: Navon comes from its private repository, with prepared parts of its own
+
+- **Before:** the lock named a public Hanlin revision with the old interface.
+- **Now:** `Tools/Hanlin/HanlinSDK.lock.json` names `davidpovarsky/hanlin-ai-private` and
+  `Tools/Hanlin/ORIGINAL-INSTALLER.json` the same revision. `install-original.py` and `native_artifacts.py` are that
+  revision's own.
+- **Why:** the new interface is only there. See `docs/FORK_DECISIONS.md`.
+- **Don't break:** both files always name the same revision. Nothing of Navon's source goes into this public repository.
+  A Navon commit can be locked only when its prepared parts match it: the 16 inputs in Navon's
+  `Scripts/SDK/native_artifacts.py`, and the sources listed in `HanlinNodeHostSupport`. `prepare-app.py` refuses it
+  otherwise, so don't get around that check.
+
+## Opening
+
+### 2026-12-27: The pencil writes on the icon's page when Notebook opens
+
+- **Before:** a full launch on iPhone and iPad showed a white screen, from a generated launch screen.
+- **Now:** `AppOpening.swift` draws the opening in a window of its own above the app and `AppOpeningArt+Notebook.swift` is
+  Notebook's drawing. `AppOpeningDelegate` there hears what opened the app. The launch screen is in
+  `Config/Info.plist` with the `LaunchBackground` colour.
+- **Why:** the owner asked for an opening that suits each app. See `docs/FORK_DECISIONS.md`.
+- **Don't break:** `UILaunchScreen` has to stay in `Config/Info.plist`: without it iOS runs the app in a small frame. The
+  opening never plays when the app is launched with arguments, as tests do, and leaves after six seconds whatever
+  happens. `AppOpening.swift` is the same file in every iTorah app. It has no automatic test.
+
 ## Release
 
 ### 2026-12-27: The release scripts ask which folder to use
@@ -97,6 +137,25 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   and request no new export. The alternative was to leave the affected note unacknowledged so sync
   would retry it. That could repeat on every sync if the picture never arrives.
 
+## Locations in the sidebar
+
+### 2026-12-27: One location per folder after an update, and none blank without a reason
+
+- **Before:** an update of the app moves its Documents folder. At launch the Apple Notes folder in it was looked for at
+  its new address while its location still had the old one, so it was added again, once per update. Adding it also
+  started a second lookup that read the other locations without following their bookmarks, which on iOS give the access:
+  iCloud Drive could be read as empty. The iPad's sidebar showed nothing under a location that was still being read, was
+  empty, or couldn't be found.
+- **Now:** `followMovedLocations` in `Workspace.swift` moves the locations' addresses at launch, before anything is
+  added, and `Location.merged` leaves each folder once, there and after every lookup. A lookup started before the
+  bookmarks have been followed follows them too. `LocationSurvey` counts a folder that isn't there as one Notebook can't
+  read. `PadBrowser.swift` shows the spinner, Empty or Choose Again.
+- **Why:** David's iPad had six "Apple Notes" and a blank iCloud Drive (TestFlight, 2026-12-27).
+- **Don't break:** merging changes the list only, never a file, and keeps the first location's ID and a bookmark. Tests in
+  `LocationTests`: `testAFolderIsKeptAsOneLocation`, `testALocationAddedAtLaunchFollowsTheOthersBookmarks` and
+  `testALocationNotebookCantReadIsMarkedUntilItIsChosenAgain`. The new address at launch runs on iOS only and has no test
+  of its own beyond `MovedFolderTests`.
+
 ## Building
 
 ### 2026-12-27: Say which `beep()` is meant
@@ -155,6 +214,21 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 - **Why:** The callback reports that the copy is safe. The queued save can finish later.
 - **Don't break:** Keep exactly one notification, one copy with the exact text and no outstanding writer in
   `testANoteTriedAgainInFrontIsKeptAsNotebookGoesOutOfSight`.
+
+## Files in iCloud
+
+### 2026-12-27: A download shows how far it is around a square that stops it, as in Files
+
+- **Before:** on iPhone and iPad a row showed a plain spinner. The percentage came from `NSMetadataQuery` alone, which
+  often finds nothing for files outside the app's own iCloud container, so the circle meant for it hardly ever showed.
+- **Now:** `DownloadProgressRing` in `UI/iOS/FileRows.swift` draws a circle that fills, with a square in it; a tap stops
+  the download. `ICloudDownloads` asks a `UIDocument` open on the file for its progress first and the query second.
+  Until either knows, a short arc goes round.
+- **Why:** David asked for what the Files app shows. `Progress.addSubscriber(forFileURL:)` would be more direct, but
+  Apple has it on the Mac only.
+- **Don't break:** `DownloadingDocument` never writes and never puts up an alert. A stop drops only a file that hasn't
+  come down, and shows the cloud again, not a failure. The ring stays left to right, or it would start at the bottom in
+  Hebrew. Tests: `ICloudDownloadTests`. Real iCloud progress and stopping can only be tried on a device.
 
 ## Folder scans
 

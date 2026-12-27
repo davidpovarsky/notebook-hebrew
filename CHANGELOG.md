@@ -27,7 +27,10 @@ versions follow [semantic versioning](https://semver.org).
 - Hebrew dates: with Notebook in Hebrew, dates are in the Hebrew calendar and Hebrew numerals, in notes, To-dos,
   reminders, versions, file details, widgets and the Torah panel, and months are laid out by it. Settings ›
   Dates has Hebrew, Gregorian, or both. What is written in your notes stays as it is.
+- Notebook now explains why it asks for the microphone and for Face ID, which Navon uses for speech and for its lock.
 - The assistant is called Navon (נבון) everywhere, instead of Hanlin AI.
+- Navon is updated to its current version. Its settings are in four pages, Models, Plugins & Tools, Personalization and
+  About, with one search over all of them.
 - Navon's chat in the Torah panel opens in ordinary notes; before, it said the conversation was not available. With no model
   to answer with, it says so and has a button to its settings.
 - The Torah panel can read the library Maayanot downloads to the device: its books and the links between them, and on
@@ -35,6 +38,9 @@ versions follow [semantic versioning](https://semver.org).
   installed; on the Mac you choose the library's folder there. Sefaria stays a source of its own, online, and Notebook
   never turns to it by itself when the library can't be read.
 
+- On iPhone and iPad, Notebook opens with its icon coming together: the page lands, the rings close and the pencil writes
+  three lines. It takes a second, a tap skips it, and it doesn't play when a link, a widget or a notification opens
+  Notebook.
 - On iPad, two actions in Shortcuts, Get App Window Location and Get App Window Details, tell where Notebook's window is
   on the screen and how large it is, and which side is free for another app.
 - On iPhone and iPad, Settings › Shortcuts and Diagnostics. You can prepare a support report, read it and then share it,
@@ -58,6 +64,8 @@ versions follow [semantic versioning](https://semver.org).
 - The panel with Torah sources, and the sheet that asks which source to open, look like the rest of Notebook: its
   colours, cards, buttons and search field. Sources are set as your notes are, in the typeface, size and line spacing
   you chose in Settings › Text.
+- On iPhone and iPad, a file coming down from iCloud shows how far it is, as in the Files app: a circle that fills
+  around a square. Tap it to stop the download.
 - On the Mac, the outline on the right reaches the top of the window, as the sidebar on the left does: the toolbar ends
   at its edge and its button sits above it. With the outline hidden, the button is at the end of the toolbar, where it
   was.
@@ -65,6 +73,10 @@ versions follow [semantic versioning](https://semver.org).
 ### Fixed
 
 - Fixed a case where dismissing a blank to-do that failed to save could delete another to-do and the text under it.
+- On iPad and iPhone, the Apple Notes folder is in the sidebar once, instead of once more after every update of the app.
+  Extra ones from before go by themselves; no note or folder is deleted.
+- On iPad, a location in the sidebar with nothing to show says why: a spinner while it is read, Empty, or that Notebook
+  can't read the folder, with a button to choose it again. iCloud Drive could stay blank after an update.
 - Fixed a case where a new to-do left blank in a folder could reappear after you dismissed it.
 - Fixed a case where links kept pointing to the old folder after you moved a single note and quickly undid and redid the move.
 - A to-do ticked in a widget is only shown as done once that is saved. If it can't be, the widget says so, and to-dos

@@ -82,3 +82,45 @@ Major product and architecture choices, and what was ruled out. Append only: add
   ordinary note. The identifier was measured to stay through atomic, coordinated and `replaceItemAt` saves and a move.
 - **Ruled out:** the path as the identity (a new note at an old path would get the old note's chat); an identifier
   written into the note (it would change what the owner wrote).
+
+## 2026-12-25: moving to the assistant's current line
+
+- **Decision:** Notebook moves from the older revision with picked commits to the assistant's current line. Its name
+  still comes from `NotebookNames`, now by `HanlinAssistantName.host`. `Tools/Hanlin` takes the installer pair of that
+  line, already public in hanlin-ai at 93352c3d. The lock changes last, to the commit that holds a native catalog
+  published for its own inputs.
+- **Why:** the owner wants the assistant's new screens. The picked commits fell further behind with every change there.
+- **Ruled out:** pinning a commit whose native catalog was made from other inputs, or relaxing the installer's check:
+  the app would link libraries that do not match the source beside them.
+
+## 2026-12-25: the assistant comes from its private repository
+
+- **Decision:** the lock names `davidpovarsky/hanlin-ai-private` beside the revision, and the source and its native
+  archives both come from there. The installer pair in `Tools/Hanlin` is byte for byte that revision's. The full app is
+  built only on the owner's own Macs, where a GitHub login that may read the repository already exists.
+- **Why:** the assistant's current line is developed in the private repository, and its native catalog is published
+  there for its own inputs. The code here stays public; whoever has no access to that repository can't build the app
+  with the assistant.
+- **Consequence:** a GitHub-hosted job can't prepare the assistant, so the TestFlight and full app build workflows
+  stop at that step. They were left as they are.
+- **Ruled out:** publishing the current line in the public repository; keeping an access token to the private one in
+  this public repository's workflows; committing the assistant's source or archives here; an explicit SDK folder that
+  skips the lock.
+
+## 2026-12-25: The opening: the pencil writes on the icon's page
+
+- **What:** On a full launch on iPhone and iPad the page lands, four rings lock onto it, and the pencil writes three
+  lines from right to left. One second. The Mac has none. A tap skips it. With Reduce Motion the finished picture only
+  fades in.
+- **Why:** Owner request: an opening that suits each app, as in Nook (2026-12-25).
+- **Not played:** on return from the background; in a second window; when a link, a widget, a notification or a shortcut
+  opened the app (then only the launch colour stays until it is ready); when tests launch the app with arguments, unless
+  `-AppOpening` is one of them.
+- **Why this way:** a window of its own leaves the app's screens untouched, and Core Animation keeps moving while the
+  app's own preparation holds the main thread, where a SwiftUI animation would stand still. The movement starts at
+  `willEnterForeground`, because some apps begin that work before `didActivate`.
+- **Launch screen:** it is written in `Config/Info.plist` and no longer generated, because a generated one cannot have a
+  colour.
+- **If undone:** also return the launch screen to the system background, or it keeps the opening's colour.
+- **Where:** `AppOpening.swift` (the same file in every iTorah app), `AppOpeningArt+Notebook.swift`, two places in
+  `NotebookApp`.
