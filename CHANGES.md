@@ -32,8 +32,11 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 - **Now:** LongNotePerformanceTests.swift drives the editor on macOS and in the native iOS test target
   (NotebookEditorSDKNativeHost.xcodeproj). Set NOTEBOOK_BENCH_EDITOR to 1, en or he. NOTEBOOK_BENCH_LINES selects
   one fixture and NOTEBOOK_BENCH_PASSES defaults to three. PERF records separate letters, spaces, scroll jumps
-  and the main-thread CPU cost of the outline callback body.
+  and the main-thread CPU cost of the outline callback body. Space p95 requires at least 20 pooled samples.
+  Before each run, clear fixture undo, anchor the viewport and wait for 200 ms of stable focus, geometry and
+  insets while queued layout settles. Cancel pending outline work before timing.
 - **Why:** Fixed sleeps could miss focus changes and a single mixed burst hid variation between keys and passes.
 - **Don't break:** Keep testTypingAndScrolling opt-in, with matching fixtures, real text input, viewport layout and
-  no timing threshold. Verify readiness, caret visibility and the scroll extent outside timing. Rotate positions,
-  restore the source and pool only matching samples. Keep the existing smoothness checks independent.
+  no timing threshold. Check the entire caret (including at EOF) and scroll extent outside timing. Stop reporting
+  on any failed check. Rotate positions, restore the source and pool only matching samples. Keep the existing
+  smoothness checks independent.
