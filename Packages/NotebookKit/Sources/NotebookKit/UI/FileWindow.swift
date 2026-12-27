@@ -289,9 +289,12 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
 
     // MARK: - Conflicts
 
+    private var showingConflict = false
+
     private func watchConflicts() {
         withObservationTracking {
             _ = note.conflict
+            _ = note.conflictRevision
         } onChange: { [weak self] in
             DispatchQueue.main.async {
                 self?.showConflict()
@@ -301,7 +304,8 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
     }
 
     private func showConflict() {
-        guard let conflict = note.conflict, let window else { return }
+        guard !showingConflict, let conflict = note.conflict, let window else { return }
+        showingConflict = true
         let alert = NSAlert()
         alert.messageText = String(localized: "“\(window.title)” was changed somewhere else.", bundle: .module)
         alert.informativeText = String(localized: "It changed on \(conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.", bundle: .module)
@@ -310,6 +314,8 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
         alert.addButton(withTitle: String(localized: "Use the Other Version", bundle: .module))
         alert.beginSheetModal(for: window) { [weak self] response in
             guard let self else { return }
+            self.showingConflict = false
+            guard self.note.accepts(conflict) else { return self.note.republishConflict() }
             let resolution: NoteDocument.Resolution = switch response {
             case .alertSecondButtonReturn: .keepThis
             case .alertThirdButtonReturn: .takeOther
@@ -503,7 +509,10 @@ public final class NotebookAppDelegate: NSObject, NSApplicationDelegate {
 
     /// Notes are written as you switch to another app, whichever of Notebook's windows are open.
     public func applicationWillResignActive(_ notification: Notification) {
-        MainActor.assumeIsolated { Workspace.shared.saveAll() }
+        MainActor.assumeIsolated {
+            NoteDocument.keepConflictedDrafts()
+            Workspace.shared.saveAll()
+        }
     }
 
     public func applicationWillTerminate(_ notification: Notification) {

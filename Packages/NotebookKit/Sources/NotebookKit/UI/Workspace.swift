@@ -4,6 +4,7 @@ import AppKit
 import UIKit
 #endif
 import NotebookCapture
+import Observation
 import SwiftUI
 
 /// The app's state: the locations, the file that is open, where you have been, and everything you can do with files.
@@ -35,6 +36,8 @@ public final class Workspace: NSObject {
     }
     @ObservationIgnored public let editor = EditorController()
     @ObservationIgnored let embeddedContentLifecycle = NotebookEmbeddedContentLifecycle()
+    /// Answers to conflicts still waiting for embedded content: not asked again meanwhile.
+    var conflictAnswersUnderway = 0
     let index = SearchIndex()
 
     private(set) var history: [URL] = []
@@ -1548,7 +1551,7 @@ public final class Workspace: NSObject {
         #else
         let goes = NotebookSettings.shared.deletesEmptyNotes
         #endif
-        guard goes, note.isLoaded, note.conflict == nil, note.isEmpty else { return false }
+        guard goes, note.isLoaded, !note.hasChoice, note.isEmpty else { return false }
         if reminder(for: note.url) != nil || isFavorite(note.url) || isKept(note.url) { return false }
         return !NoteDocument.documents(atOrInside: note.url).contains { $0 !== note && !$0.isClosed }
     }
@@ -3039,10 +3042,20 @@ public final class Workspace: NSObject {
         if quitting { note.close() } else { note.saveNow() }
     }
 
-    func resolveConflict(_ resolution: NoteDocument.Resolution) {
-        guard let note else { return }
+    var conflictQuestion: (document: NoteDocument, conflict: NoteDocument.Conflict)? {
+        note.flatMap { document in document.conflict.map { (document, $0) } }
+    }
+
+    func conflictQuestion(at revision: Int) -> (document: NoteDocument, conflict: NoteDocument.Conflict)? {
+        note?.conflictRevision == revision ? conflictQuestion : nil
+    }
+
+    func resolveConflict(_ resolution: NoteDocument.Resolution, for question: (NoteDocument, NoteDocument.Conflict)? = nil) {
+        guard let (note, conflict) = question ?? conflictQuestion, self.note === note, note.accepts(conflict) else {
+            self.note?.republishConflict()
+            return
+        }
         if editor.embeddedContentBinding != nil {
-            guard let conflict = note.conflict else { return }
             resolveEmbeddedContentConflict(resolution, document: note, editor: editor, approvedConflict: conflict) { [weak self, weak note] in
                 note != nil && self?.note === note
             }
@@ -3370,5 +3383,83 @@ extension Workspace: EditorControllerDelegate {
     public func editor(_ editor: EditorController, tickedRepeatingTodo source: String, line: Int, next: String) {
         guard let currentURL, note != nil else { return }
         repeatingTodoTicked(in: currentURL, line: line, source: source, next: next)
+    }
+}
+
+/// Keep watching while the old alert leaves, even if there is briefly no question.
+struct ConflictAlert: ViewModifier {
+    let workspace: Workspace
+    @State private var isShown = false
+    @State private var asked = Asked()
+
+    private struct Asked: Equatable, Sendable {
+        var note: ObjectIdentifier?
+        var revision = 0
+    }
+
+    /// The question there is now, if any.
+    private var current: Asked? {
+        guard workspace.conflictAnswersUnderway == 0 else { return nil }
+        return workspace.conflictQuestion.map { Asked(note: ObjectIdentifier($0.document), revision: $0.document.conflictRevision) }
+    }
+
+    func body(content: Content) -> some View {
+        let question = current == asked ? workspace.conflictQuestion(at: asked.revision) : nil
+        return content.alert(conflictTitle, isPresented: $isShown, presenting: question) { question in
+            Button(String(localized: "Keep Both", bundle: .module)) { workspace.resolveConflict(.keepBoth, for: question) }
+            Button(String(localized: "Keep This Version", bundle: .module)) { workspace.resolveConflict(.keepThis, for: question) }
+            Button(String(localized: "Use the Other Version", bundle: .module)) { workspace.resolveConflict(.takeOther, for: question) }
+        } message: { question in
+            Text(String(localized: "It changed on \(question.conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.", bundle: .module))
+        }
+        .task(id: ObjectIdentifier(workspace)) {
+            // Keep receiving changes while the previous request waits for a clear screen.
+            var presenter: Task<Void, Never>?
+            defer { presenter?.cancel() }
+            for await request in Observations({ current }) {
+                guard !Task.isCancelled else { return }
+                presenter?.cancel()
+                if request != asked { isShown = false }
+                guard let request else { continue }
+                presenter = Task { @MainActor in await present(request) }
+            }
+        }
+    }
+
+    private func present(_ request: Asked) async {
+        while !Task.isCancelled, current == request {
+            if !isShown {
+                // Give SwiftUI a separate update for dismissal, even when the screen is already clear.
+                do { try await Task.sleep(for: .milliseconds(100)) } catch { return }
+                guard !Task.isCancelled, current == request else { return }
+                if Self.isAnyOnScreen { continue }
+                asked = request
+                isShown = true
+            }
+            // A presentation can fail repeatedly or disappear later while the question is pending.
+            do { try await Task.sleep(for: .seconds(1)) } catch { return }
+            guard !Task.isCancelled, current == request else { return }
+            if !Self.isAnyOnScreen { isShown = false }
+        }
+    }
+
+    /// Whether an alert is up, this one or another: what SwiftUI was told to show isn't always there.
+    private static var isAnyOnScreen: Bool {
+        #if os(macOS)
+        NSApp.windows.contains { $0.attachedSheet != nil }
+        #else
+        UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows).contains { window in
+            var top = window.rootViewController
+            while let controller = top {
+                if controller is UIAlertController { return true }
+                top = controller.presentedViewController
+            }
+            return false
+        }
+        #endif
+    }
+
+    private var conflictTitle: String {
+        String(localized: "“\(workspace.currentTitle)” was changed somewhere else.", bundle: .module)
     }
 }

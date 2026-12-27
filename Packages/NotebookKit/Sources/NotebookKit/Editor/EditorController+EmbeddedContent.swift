@@ -821,6 +821,22 @@ extension EditorController {
         return closedGeneration
     }
 
+    // Input can return to the first renderer while a later one is draining. Never revoke it on a moving target.
+    func applyConflictAnswer(_ answer: NoteDocument.Resolution, to document: NoteDocument,
+                             checking check: () throws -> Void) async throws -> Bool {
+        defer { document.republishConflict() }
+        try check()
+        for _ in 0..<3 {
+            try await drainEmbeddedContentInput()
+            try check()
+            if answer == .takeOther && hasPendingEmbeddedContentInput { continue }
+            document.update(text: text)
+            reload(text: document.resolve(answer))
+            return true
+        }
+        return false
+    }
+
     public func closeEmbeddedContent() async throws {
         try await flushEmbeddedContent()
         retireEmbeddedContent()

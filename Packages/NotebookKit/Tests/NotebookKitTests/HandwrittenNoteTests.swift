@@ -765,7 +765,7 @@ final class HandwrittenNoteTests: XCTestCase {
         context.fill(CGRect(x: 0, y: 0, width: context.width, height: context.height))
         context.scaleBy(x: scale, y: scale)
         page.draw(with: .mediaBox, to: context)
-        let text = TextRecognizer.recognize(try XCTUnwrap(context.makeImage())).lowercased()
+        let text = try TextRecognizer.recognize(XCTUnwrap(context.makeImage())).lowercased()
         for word in ["lecture", "eigenvalues", "summary", "direction"] {
             XCTAssertTrue(text.contains(word), "\(word) not read in: \(text)")
         }

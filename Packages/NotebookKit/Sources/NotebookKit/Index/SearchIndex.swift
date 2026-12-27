@@ -282,7 +282,7 @@ public final class SearchIndex {
                 found.add(entry)
                 if !(known[entry.path]?.isSame(as: entry) ?? false) { changes += 1 }
             }
-            let pdfs = found.byPath.values.filter { $0.kind == .pdf && !$0.isInCloud && $0.text == nil }.map { PDFJob(url: $0.url, path: $0.path, modified: $0.modified) }
+            let pdfs = found.byPath.values.filter { $0.kind == .pdf && !$0.isInCloud && $0.text == nil }.map { PDFJob(url: $0.url, path: $0.path, modified: $0.modified, size: $0.size) }
             // Every file as the index had it, as after most launches: what it has stays, with what changed meanwhile.
             let isUnchanged = !known.isEmpty && changes == 0 && found.byPath.count == known.count
             let built = found
@@ -687,7 +687,7 @@ public final class SearchIndex {
         for entry in found {
             // A PDF as it was has its text already (`walk`).
             if entry.kind == .pdf, entry.text == nil, !entry.isInCloud {
-                pdfs.append(PDFJob(url: entry.url, path: entry.path, modified: entry.modified))
+                pdfs.append(PDFJob(url: entry.url, path: entry.path, modified: entry.modified, size: entry.size))
             }
             let old = byPath.updateValue(entry, forKey: entry.path)
             if old.map({ !$0.isSame(as: entry) }) ?? true { changed.append(entry) }
@@ -776,7 +776,7 @@ public final class SearchIndex {
                         continue
                     }
                     if entry.kind == .pdf, entry.text == nil, !entry.isInCloud {
-                        pdfs.append(PDFJob(url: entry.url, path: entry.path, modified: entry.modified))
+                        pdfs.append(PDFJob(url: entry.url, path: entry.path, modified: entry.modified, size: entry.size))
                     }
                     let old = self.byPath.updateValue(entry, forKey: entry.path)
                     if old.map({ !$0.isSame(as: entry) }) ?? true { changed[entry.path] = entry }
@@ -845,6 +845,7 @@ public final class SearchIndex {
         var url: URL
         var path: String
         var modified: Date?
+        var size: Int?
     }
 
     @ObservationIgnored private var pdfQueue: [PDFJob] = []
@@ -859,7 +860,7 @@ public final class SearchIndex {
             while let job = self?.nextPDF() {
                 let read = await Task.detached(priority: .background) { Self.text(of: job) }.value
                 guard let self else { return }
-                guard let read, var entry = byPath[job.path], entry.modified == job.modified else { continue }
+                guard let read, var entry = byPath[job.path], entry.modified == job.modified, entry.size == job.size else { continue }
                 entry.text = read.text
                 entry.folded = read.folded
                 entry.pagesWithoutText = read.pagesWithoutText
@@ -882,8 +883,8 @@ public final class SearchIndex {
     }
 
     nonisolated private static func text(of job: PDFJob) -> PDFText? {
-        if let cached = pdfCache.text(for: job.path, modified: job.modified) { return cached }
-        guard let document = PDFDocument(url: job.url) else { return nil }
+        if let cached = pdfCache.text(for: job.path, modified: job.modified, size: job.size) { return cached }
+        guard let document = PDFDocument(url: job.url), !document.isLocked else { return nil }
         var pages: [String] = []
         var empty: [Int] = []
         for index in 0..<min(document.pageCount, 300) {
@@ -894,7 +895,7 @@ public final class SearchIndex {
         // Pages are separated by form feeds so a hit can say which page it is on.
         let text = pages.joined(separator: "\u{0C}")
         let read = PDFText(text: text, folded: fold(text), pagesWithoutText: empty)
-        pdfCache.keep(read, for: job.path, modified: job.modified)
+        pdfCache.keep(read, for: job.path, modified: job.modified, size: job.size)
         return read
     }
 
@@ -1256,16 +1257,16 @@ struct PDFText: Sendable {
 
 /// The text of PDFs read before, kept for as long as the app runs, for any thread.
 private final class PDFTextCache: Sendable {
-    private let texts = Mutex<[String: (modified: Date?, read: PDFText)]>([:])
+    private let texts = Mutex<[String: (modified: Date?, size: Int?, read: PDFText)]>([:])
 
-    func text(for path: String, modified: Date?) -> PDFText? {
+    func text(for path: String, modified: Date?, size: Int?) -> PDFText? {
         texts.withLock { texts in
-            guard let cached = texts[path], cached.modified == modified else { return nil }
+            guard let cached = texts[path], cached.modified == modified, cached.size == size else { return nil }
             return cached.read
         }
     }
 
-    func keep(_ read: PDFText, for path: String, modified: Date?) {
-        texts.withLock { $0[path] = (modified, read) }
+    func keep(_ read: PDFText, for path: String, modified: Date?, size: Int?) {
+        texts.withLock { $0[path] = (modified, size, read) }
     }
 }
