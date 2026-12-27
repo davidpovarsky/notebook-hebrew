@@ -893,14 +893,8 @@ public final class Workspace: NSObject {
     func folderName(_ url: URL) -> String {
         if let location = locations.first(where: { FileNode.samePath($0.url, url.standardizedFileURL) }) { return location.name }
         if let linked = locations.lazy.flatMap(\.linked).first(where: { FileNode.samePath($0.url, url.standardizedFileURL) }) { return linked.name }
-        if let inbox = inboxFolder, FileNode.samePath(inbox, url.standardizedFileURL) { return Self.inboxName(inbox) }
+        if let name = shownInboxName(url) { return name } // Fork: Workspace+FirstScreen.
         return url.lastPathComponent
-    }
-
-    /// The folder Notebook makes by itself for new notes, in the app's language. Only what is shown: on disk it stays
-    /// "Inbox" (or "Notes", `inboxFolder`), by which this and every other device finds it.
-    private static func inboxName(_ inbox: URL) -> String {
-        inbox.lastPathComponent == "Notes" ? String(localized: "Notes", bundle: .module) : String(localized: "Inbox", bundle: .module)
     }
 
     /// The nodes from a location's top down to a file, as far as they go: reading folders on the way, or with
@@ -1516,7 +1510,7 @@ public final class Workspace: NSObject {
     /// `goingBack`: the iPhone's Back, to the screen under the note.
     private func leaveCurrentNote(goingBack: Bool = false) {
         #if os(iOS)
-        leaveNewHandwrittenNote(goingBack: goingBack)
+        leaveNewHandwrittenNote()
         #endif
         guard let note else { return }
         editor.retireEmbeddedContent()
@@ -1574,19 +1568,18 @@ public final class Workspace: NSObject {
         } else {
             change = keepForUndo(FileChange(.trash, String(localized: "Delete Empty Note", bundle: .module), from: url))
         }
-        // One made a moment ago was never on the screen under it: it isn't shown there first, only to go.
-        let goesInView = goingBack && change != nil
+        // Fork: only an older note goes in view. One made a moment ago is gone before the screen comes (Workspace+FirstScreen).
+        let goingBack = goingBack && change != nil
         // Out of Recent, the folder's count and search; on iPhone and iPad out of the lists too. At once, or back on the
         // iPhone once the screen under the note is in view: what changes while it is out of sight just is so when it
         // comes, and you wouldn't see the note go. The changes to files after it wait that moment.
-        func leaveLists(_ url: URL, animated: Bool = true) {
-            takeOutOfRecent(url, animated: animated)
-            beginLeaving(url, animated: animated)
+        func leaveLists(_ url: URL) {
+            takeOutOfRecent(url)
+            beginLeaving(url)
         }
-        // Not animated behind the note you go back from: the screen would come in still closing up.
-        if !goesInView { leaveLists(url, animated: !goingBack) }
+        if !goingBack { leaveLists(url) }
         changeFiles { [self] follow in
-            if goesInView {
+            if goingBack {
                 try? await Task.sleep(for: Self.backTransition)
                 leaveLists(follow(url))
             }
@@ -1623,7 +1616,7 @@ public final class Workspace: NSObject {
     #if os(iOS)
     /// A new handwritten note left before anything was written in it goes, as a new note left empty does, and its New
     /// Handwritten Note with it.
-    private func leaveNewHandwrittenNote(goingBack: Bool) {
+    private func leaveNewHandwrittenNote() {
         guard let url = currentURL, FileKind(url: url, isDirectory: false) == .pdf,
               freshNote.map({ FileNode.samePath($0, url) }) == true else { return }
         freshNote = nil
@@ -1632,9 +1625,9 @@ public final class Workspace: NSObject {
         // Written in a moment ago, and not told yet: it stays.
         if let session = pdfEditing.session, FileNode.samePath(session.url, url), session.isTouched { return }
         if let change = newNoteChange, change.after.map({ FileNode.samePath($0, url) }) == true { dropFromUndo(change) }
-        // Out of the lists before the screen under it comes, not once the disk is done.
-        takeOutOfRecent(url, animated: !goingBack)
-        beginLeaving(url, animated: !goingBack)
+        // Fork: out of the lists at once, as a typed note, and back in them if it can't go (Workspace+FirstScreen).
+        takeOutOfRecent(url)
+        beginLeaving(url)
         changeFiles { [self] follow in
             let url = follow(url)
             let thrownAway = await Task.detached(priority: .userInitiated) {
@@ -1642,11 +1635,10 @@ public final class Workspace: NSObject {
                 FileOperations.trash(url) || FileOperations.delete(url).done
             }.value
             endLeaving(url, animated: !thrownAway)
+            if !thrownAway { putBackInRecent(url) }
             if thrownAway {
                 forgetRecent(url)
                 showChanges(in: [url.deletingLastPathComponent()], removing: [url])
-            } else {
-                putBackInRecent(url)
             }
         }
     }
@@ -1921,11 +1913,7 @@ public final class Workspace: NSObject {
     var recentCardURLs: [URL] {
         recentCards.compactMap { path in
             let url = URL(fileURLWithPath: path)
-            #if os(iOS)
-            // A new note nothing was written in yet goes when you leave it. On the iPhone its card would come in with the
-            // screen under it, pushing the folders down, and go again.
-            if UIDevice.current.userInterfaceIdiom == .phone, let freshNote, FileNode.samePath(freshNote, url) { return nil }
-            #endif
+            if isBlankNewNoteOnPhone(url) { return nil } // Fork: Workspace+FirstScreen.
             return fadedCards.contains(path) || isListable(url) ? url : nil
         }
     }
@@ -1961,12 +1949,12 @@ public final class Workspace: NSObject {
 
     /// A note left empty leaves Recent as it goes: its card fades and the others close up. While the pointer is on the
     /// cards it only fades, and they close up once the pointer has left, so the card you clicked stays under it.
-    private func takeOutOfRecent(_ url: URL, animated: Bool = true) {
+    private func takeOutOfRecent(_ url: URL) {
         guard let card = recentCards.first(where: { FileNode.samePath(URL(fileURLWithPath: $0), url) }) else { return }
         if recentCardsHeld {
             withAnimation(.easeOut(duration: 0.25)) { _ = fadedCards.insert(card) }
         } else {
-            withAnimation(animated ? HomeStyle.reordering : nil) { recentCards.removeAll { $0 == card } }
+            withAnimation(HomeStyle.reordering) { recentCards.removeAll { $0 == card } }
             recentCardsChanged()
         }
     }
@@ -1986,8 +1974,8 @@ public final class Workspace: NSObject {
         #endif
     }
 
-    /// How long the iPhone takes to go back from a note to the screen under it, for an older note left empty to go from
-    /// there in view (`throwAwayLeftEmpty`). A new one is gone before that screen comes.
+    /// How long the iPhone takes to go back from a note to the screen under it, for a note left empty to go from there
+    /// in view (`throwAwayLeftEmpty`).
     static var backTransition = Duration.milliseconds(500)
 
     /// How long a file you opened waits to move to the front of Recent's cards, after you opened it or the pointer left
@@ -2621,11 +2609,9 @@ public final class Workspace: NSObject {
     /// Where a file can be moved: every folder of every location, in order, with how deep it is.
     func moveTargets(for url: URL) -> [(location: Location, folders: [(url: URL, name: String, depth: Int)])] {
         let source = url.standardizedFileURL.path
-        let inbox = inboxFolder
         return currentMoveFolders().targets.map { target in
             (target.location, target.folders.compactMap { folder in
-                folder.depth >= 0 && (folder.path == source || folder.path.hasPrefix(source + "/")) ? nil
-                    : (folder.url, inbox.map { FileNode.samePath($0, folder.url) } == true ? folderName(folder.url) : folder.name, folder.depth)
+                folder.depth >= 0 && (folder.path == source || folder.path.hasPrefix(source + "/")) ? nil : (folder.url, shownFolderName(folder.name, of: folder.url), folder.depth)
             })
         }
     }
@@ -2635,12 +2621,10 @@ public final class Workspace: NSObject {
     var defaultFolderChoices: [(location: Location, folders: [(url: URL, name: String, depth: Int)])] {
         let inbox = inboxFolder
         return currentMoveFolders().targets.enumerated().map { number, target in
-            var folders = target.folders.map { folder in
-                (url: folder.url, name: inbox.map { FileNode.samePath($0, folder.url) } == true ? folderName(folder.url) : folder.name, depth: folder.depth)
-            }
+            var folders = target.folders.map { (url: $0.url, name: shownFolderName($0.name, of: $0.url), depth: $0.depth) }
             if number == 0, let inbox, !folders.contains(where: { FileNode.samePath($0.url, inbox) }) {
                 // Inbox, or Notes on this iPhone or iPad (`inboxFolder`).
-                let name = Self.inboxName(inbox)
+                let name = inbox.lastPathComponent == "Notes" ? String(localized: "Notes", bundle: .module) : String(localized: "Inbox", bundle: .module)
                 let place = folders.firstIndex { $0.depth == 0 && $0.name.localizedStandardCompare(name) == .orderedDescending } ?? folders.endIndex
                 folders.insert((inbox, name, 0), at: place)
             }
@@ -2840,9 +2824,9 @@ public final class Workspace: NSObject {
     #endif
 
     /// Takes a file out of the lists, with the animation of the swipe or menu that asked, until `endLeaving`.
-    func beginLeaving(_ url: URL, animated: Bool = true) {
+    func beginLeaving(_ url: URL) {
         let key = HiddenFolders.withoutPrivate(url.standardizedFileURL.path)
-        withAnimation(animated ? .default : nil) { leaving[key, default: 0] += 1 }
+        withAnimation { leaving[key, default: 0] += 1 }
     }
 
     /// The file has gone from where it was, or is to show again, `animated` sliding back in, as it couldn't go.
