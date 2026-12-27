@@ -1624,6 +1624,114 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
     func testKB2CloseRecheckKeepsFirstRead() async throws { try await kbCloseRecheck(replacing: true) }
     func testKB2CloseRecheckStableOriginal() async throws { try await kbCloseRecheck(replacing: false) }
 
+    // MARK: The question in a real window
+
+    private func kbQuestionWindow(_ workspace: Workspace) -> NSWindow {
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 800, height: 600),
+                              styleMask: [.titled, .closable], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.contentView = NSHostingView(rootView: Color.clear.modifier(ConflictAlert(workspace: workspace)))
+        nativeWindows.append(window)
+        window.orderFront(nil)
+        return window
+    }
+
+    private func kbPress(_ title: String, in sheet: NSWindow) throws {
+        func buttons(_ view: NSView) -> [NSButton] { [view as? NSButton].compactMap { $0 } + view.subviews.flatMap(buttons) }
+        let button = try XCTUnwrap(sheet.contentView.map(buttons)?.first { $0.title == title }, "no \(title) in the question")
+        button.performClick(nil)
+    }
+
+    /// The file changes three times, each time just as the question about the change before is answered.
+    private func kbAnswerWhileChanging(_ title: String, in window: NSWindow, note: NoteDocument, first: URL, typed: String, remote: String) async throws {
+        try await until { window.attachedSheet != nil }
+        var sheet = try XCTUnwrap(window.attachedSheet)
+        var texts = [typed, remote]
+        for number in 1...3 {
+            let new = "Version \(number)\n\nOut"
+            texts.append(new)
+            try FileOperations.replace(first, with: Data(new.utf8))
+            try kbPress(title, in: sheet)
+            try await until { note.conflict?.bytes == Data(new.utf8) }
+            try await until { window.attachedSheet.map { $0 !== sheet } ?? false }
+            sheet = try XCTUnwrap(window.attachedSheet)
+        }
+        try kbPress(title, in: sheet)
+        try await until { note.conflict == nil && window.attachedSheet == nil }
+        await note.saved()
+        // Once only.
+        try await Task.sleep(for: .milliseconds(1500))
+        XCTAssertNil(window.attachedSheet)
+        XCTAssertNil(note.conflict)
+        try kbInFiles(texts, beside: first)
+    }
+
+    private func kbInFiles(_ texts: [String], beside first: URL) throws {
+        let files = try FileManager.default.contentsOfDirectory(at: first.deletingLastPathComponent(), includingPropertiesForKeys: nil)
+            .map { try Data(contentsOf: $0) }
+        for text in texts { XCTAssertTrue(files.contains(Data(text.utf8)), "in no file: \(text)") }
+    }
+
+    private func kbMainWindow(_ title: String) async throws {
+        let c = try await kbPlain(.overlap)
+        try await kbAnswerWhileChanging(title, in: kbQuestionWindow(c.workspace), note: c.note, first: c.first, typed: c.draft, remote: c.remote)
+    }
+
+    func testKB2ScreenAsksAgainAfterKeepBoth() async throws { try await kbMainWindow("Keep Both") }
+    func testKB2ScreenAsksAgainAfterKeepThis() async throws { try await kbMainWindow("Keep This Version") }
+    func testKB2ScreenAsksAgainAfterUseOther() async throws { try await kbMainWindow("Use the Other Version") }
+
+    private func kbFileWindow(_ title: String) async throws {
+        let first = try folder().appendingPathComponent("First.md")
+        try Data("Before\n\nEnd".utf8).write(to: first)
+        FileWindows.shared.open(first)
+        let controller = try XCTUnwrap(FileWindows.shared.windows.compactMap { $0.windowController as? FileWindowController }
+            .first { FileNode.samePath($0.url, first) })
+        windows.append(controller)
+        let note = controller.noteDocument, editor = controller.editor
+        editor.textView.insertText(" my words", replacementRange: NSRange(location: 6, length: 0))
+        try FileOperations.replace(first, with: Data("Remote\n\nOut".utf8))
+        note.presentedItemDidChange()
+        await note.saved()
+        try await kbAnswerWhileChanging(title, in: XCTUnwrap(controller.window), note: note, first: first,
+                                        typed: "Before my words\n\nEnd", remote: "Remote\n\nOut")
+    }
+
+    func testKB2ScreenAsksAgainInAFileWindowAfterKeepBoth() async throws { try await kbFileWindow("Keep Both") }
+    func testKB2ScreenAsksAgainInAFileWindowAfterKeepThis() async throws { try await kbFileWindow("Keep This Version") }
+    func testKB2ScreenAsksAgainInAFileWindowAfterUseOther() async throws { try await kbFileWindow("Use the Other Version") }
+
+    /// Another note is opened before the next question is up: it isn't asked over that note, whose own comes once.
+    func testKB2ScreenAsksForTheNoteThatIsOpen() async throws {
+        let c = try await kbPlain(.overlap)
+        let window = kbQuestionWindow(c.workspace)
+        try await until { window.attachedSheet != nil }
+        let new = "Version 1\n\nOut"
+        try FileOperations.replace(c.first, with: Data(new.utf8))
+        try kbPress("Keep Both", in: XCTUnwrap(window.attachedSheet))
+        let second = c.first.deletingLastPathComponent().appendingPathComponent("Second.md")
+        c.workspace.open(second)
+        let note = try XCTUnwrap(c.workspace.note)
+        XCTAssertTrue(FileNode.samePath(note.url, second))
+        try await until { window.attachedSheet == nil }
+        try await Task.sleep(for: .milliseconds(1500))
+        XCTAssertNil(window.attachedSheet)
+        await NoteDocument.allWritten()
+        try kbInFiles([c.draft, c.remote, new], beside: c.first)
+        let editor = c.workspace.editor
+        editor.textView.insertText("Mine ", replacementRange: NSRange(location: 0, length: 0))
+        let mine = editor.text
+        try FileOperations.replace(second, with: Data("Theirs".utf8))
+        note.presentedItemDidChange()
+        await note.saved()
+        try await until { window.attachedSheet != nil }
+        try kbPress("Keep Both", in: XCTUnwrap(window.attachedSheet))
+        try await until { note.conflict == nil && window.attachedSheet == nil }
+        await note.saved()
+        XCTAssertEqual(try String(contentsOf: second, encoding: .utf8), mine)
+        try kbInFiles([c.draft, c.remote, new, "Theirs"], beside: c.first)
+    }
+
     // Observe the same value as the alert. The dismissed presentation must go away before its replacement.
     private func kbWatchPublication(_ c: KBCase) -> Int {
         let revision = c.note.conflictRevision

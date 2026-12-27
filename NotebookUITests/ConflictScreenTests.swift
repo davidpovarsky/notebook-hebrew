@@ -1,6 +1,6 @@
 import XCTest
 
-/// Trial only, never merged. The conflict question on a real iPad screen: another process changes the note while you type.
+/// The conflict question on a real iPad screen: another process changes the note while you type.
 final class ConflictScreenTests: XCTestCase {
     private var app: XCUIApplication!
     private var library: URL!
@@ -57,20 +57,56 @@ final class ConflictScreenTests: XCTestCase {
         finish(expecting: ["SECOND VERSION from outside", "THIRD VERSION from outside", "TYPED"])
     }
 
-    /// The file changes right as the question is answered: a new question has to come up on the screen.
-    func testChangedAsTheQuestionIsAnswered() throws {
+    /// The file changes right as the question is answered, three times over: a new question has to come up each time.
+    func testChangedAsKeepBothIsPressed() throws { try changedAsAnswered("Keep Both") }
+    func testChangedAsKeepThisIsPressed() throws { try changedAsAnswered("Keep This Version") }
+    func testChangedAsUseOtherIsPressed() throws { try changedAsAnswered("Use the Other Version") }
+
+    private func changedAsAnswered(_ answer: String) throws {
         launch()
         typeWhileTheFileChanges(to: "SECOND VERSION from outside\n\nLast line\n")
         XCTAssertTrue(question.waitForExistence(timeout: 15), app.debugDescription)
         shot("1 question")
-        // Not announced to the app, so that only the check inside the answer's own write can see it.
+        var words = ["SECOND VERSION from outside", "TYPED"]
+        for number in 3...5 {
+            // Not announced to the app, so that only the check inside the answer's own write can see it.
+            try Data("VERSION \(number) from outside\n\nLast line\n".utf8).write(to: note)
+            words.append("VERSION \(number) from outside")
+            question.buttons[answer].tap()
+            XCTAssertTrue(question.waitForNonExistence(timeout: 5), "the answered question stayed")
+            let came = question.waitForExistence(timeout: 10)
+            shot("\(number) a new question after the answer")
+            print("SCREEN \(answer): question \(number) came \(came)")
+            XCTAssertTrue(came, "version \(number) didn't ask")
+        }
+        question.buttons[answer].tap()
+        pause(6)
+        XCTAssertFalse(question.exists, "asked once more than needed")
+        finish(expecting: words)
+    }
+
+    /// Another note is opened while the next question is on its way: it isn't asked over that one.
+    func testAnotherNoteIsOpenedBeforeTheNextQuestion() throws {
+        try Data("Other note\n".utf8).write(to: library.appendingPathComponent("Other.md"))
+        launch()
+        typeWhileTheFileChanges(to: "SECOND VERSION from outside\n\nLast line\n")
+        XCTAssertTrue(question.waitForExistence(timeout: 15), app.debugDescription)
+        let other = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Other'")).firstMatch
+        let place = other.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         try Data("THIRD VERSION from outside\n\nLast line\n".utf8).write(to: note)
         question.buttons["Keep Both"].tap()
-        let came = question.waitForExistence(timeout: 10)
-        shot("2 a new question after the answer")
-        XCTAssertTrue(came, "the new version didn't ask")
-        answerWhateverIsLeft()
-        finish(expecting: ["SECOND VERSION from outside", "THIRD VERSION from outside", "TYPED"])
+        place.tap()
+        pause(1)
+        shot("1 the other note")
+        print("SCREEN other note: question \(question.exists), text \(app.textViews["Note"].firstMatch.value ?? "")")
+        if question.exists {
+            // The question was up before the tap: it is about the first note, and still has to end.
+            answerWhateverIsLeft()
+        } else {
+            pause(5)
+            XCTAssertFalse(question.exists, "asked over the other note")
+        }
+        finish(expecting: ["SECOND VERSION from outside", "THIRD VERSION from outside", "TYPED", "Other note"])
     }
 
     /// The note can't be written: the question must not come back on its own.
@@ -174,7 +210,7 @@ final class ConflictScreenTests: XCTestCase {
 
     private func shot(_ name: String) {
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-        attachment.name = "\(self.name.contains("ReadOnly") ? "readonly" : self.name.contains("Answered") ? "answered" : "again") - \(name)"
+        attachment.name = "\(self.name.components(separatedBy: " ").last?.dropLast() ?? "") - \(name)"
         attachment.lifetime = .keepAlways
         add(attachment)
     }
