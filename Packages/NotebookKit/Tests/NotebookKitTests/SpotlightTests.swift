@@ -163,13 +163,14 @@ final class SpotlightTests: XCTestCase {
         let index = try XCTUnwrap(workspace.spotlight)
         let id = try XCTUnwrap(workspace.locations.first).id.uuidString
         spotlight.lateAnswers = 1
-        let updates = index.updates
+        spotlight.pauseAfterError = true
         try "Boxes for the move\n".write(to: library.appendingPathComponent("Archive/Boxes.md"), atomically: true, encoding: .utf8)
         workspace.readAgain([library.appendingPathComponent("Archive")])
-        try await updated(workspace, since: updates)
+        try await until("Spotlight took the batch without answering") { self.spotlight.lateAnswers == 0 && !index.isUpdating }
         XCTAssertTrue(index.lastUpdate.failed)
         XCTAssertNotNil(spotlight.items[id + "/Archive/Boxes.md"], "Spotlight has it, the app doesn't know")
 
+        spotlight.pauseAfterError = false
         workspace.setHidden(library.appendingPathComponent("Archive"), true)
         try await until("the hidden folder's notes left Spotlight") {
             self.spotlight.items[id + "/Archive/Boxes.md"] == nil && self.spotlight.items[id + "/Archive/Old flat.md"] == nil
@@ -199,12 +200,25 @@ final class SpotlightTests: XCTestCase {
         XCTAssertEqual(spotlight.batches.last?.items.map(\.title), ["Old flat"])
     }
 
+    /// No edit or refresh to prompt a second attempt.
+    func testARefusedBatchIsRetriedWithoutAnotherChange() async throws {
+        spotlight.failures = 1
+        let workspace = try await makeWorkspace()
+        XCTAssertEqual(spotlight.refusals, 1)
+        try await until("Spotlight retried the refused batch") {
+            workspace.spotlight?.isUpdating == false && self.titles == ["Kyoto trip", "Doctor", "Old flat"]
+        }
+    }
+
     /// A batch Spotlight doesn't take is given again.
     func testABatchThatFailedIsGivenAgain() async throws {
         spotlight.failures = 1
+        spotlight.pauseAfterError = true
         let workspace = try await makeWorkspace()
+        XCTAssertEqual(spotlight.refusals, 1)
         XCTAssertTrue(spotlight.items.isEmpty)
         XCTAssertTrue(try XCTUnwrap(workspace.spotlight).lastUpdate.failed)
+        spotlight.pauseAfterError = false
         try "Questions for Dr. Weber, again\n".write(to: doctor, atomically: true, encoding: .utf8)
         workspace.readAgain([doctor.deletingLastPathComponent()])
         try await until("every note is in Spotlight") { self.titles == ["Kyoto trip", "Doctor", "Old flat"] }
@@ -352,6 +366,7 @@ final class StandInSpotlight: SpotlightStore {
         var failures = 0
         var lateAnswers = 0
         var refusals = 0
+        var pauseAfterError = false
     }
 
     private struct Refused: Error {}
@@ -372,7 +387,15 @@ final class StandInSpotlight: SpotlightStore {
     }
     var refusals: Int { contents.withLock { $0.refusals } }
 
-    var isAvailable: Bool { true }
+    // Keep the first result observable until the test triggers recovery by hiding or editing a note.
+    var pauseAfterError: Bool {
+        get { contents.withLock { $0.pauseAfterError } }
+        set { contents.withLock { $0.pauseAfterError = newValue } }
+    }
+
+    var isAvailable: Bool {
+        contents.withLock { !$0.pauseAfterError || $0.failures > 0 || $0.lateAnswers > 0 }
+    }
 
     func apply(_ batch: SpotlightIndex.Batch, expected: Int?, state: Int) async throws {
         try contents.withLock { contents in

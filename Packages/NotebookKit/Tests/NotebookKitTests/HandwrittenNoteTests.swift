@@ -6,6 +6,7 @@ import UIKit
 import CoreText
 import PDFKit
 import PencilKit
+import Vision
 import XCTest
 @testable import NotebookKit
 
@@ -721,7 +722,36 @@ final class HandwrittenNoteTests: XCTestCase {
 
     // MARK: - Search
 
+    /// Only a Vision error on independent printed text can excuse the handwriting check.
+    private func checkVision() throws {
+        let context = try XCTUnwrap(CGContext(data: nil, width: 1200, height: 320, bitsPerComponent: 8, bytesPerRow: 0,
+                                              space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue))
+        context.setFillColor(gray: 1, alpha: 1)
+        context.fill(CGRect(x: 0, y: 0, width: context.width, height: context.height))
+        let font = try XCTUnwrap(CTFontCreateUIFontForLanguage(.system, 120, nil))
+        let words = NSAttributedString(string: "Library Search", attributes: [
+            .init(kCTFontAttributeName as String): font,
+            .init(kCTForegroundColorAttributeName as String): CGColor(gray: 0, alpha: 1)
+        ])
+        context.textPosition = CGPoint(x: 100, y: 120)
+        CTLineDraw(CTLineCreateWithAttributedString(words), context)
+
+        let image = try XCTUnwrap(context.makeImage())
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        request.usesLanguageCorrection = true
+        request.automaticallyDetectsLanguage = true
+        do {
+            try VNImageRequestHandler(cgImage: image).perform([request])
+        } catch {
+            throw XCTSkip("Vision failed on printed text: \(error)")
+        }
+        let text = (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined()
+        XCTAssertFalse(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, "Vision returned no printed text")
+    }
+
     func testSearchReadsTheHandwriting() throws {
+        try checkVision()
         // The sample's lecture notes, read as search reads a page without text of its own: drawn, then Live Text.
         let url = folder.appendingPathComponent("Lecture 4.pdf")
         DemoHandwriting.writeLecture(to: url)
