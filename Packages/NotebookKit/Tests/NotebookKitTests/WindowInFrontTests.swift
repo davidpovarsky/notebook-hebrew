@@ -17,7 +17,7 @@ final class WindowInFrontTests: XCTestCase {
         try FileManager.default.createDirectory(at: papers, withIntermediateDirectories: true)
         try "# Draft\n\nText.\n".write(to: draft, atomically: true, encoding: .utf8)
         try "# Other\n\nMore.\n".write(to: other, atomically: true, encoding: .utf8)
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         UserDefaults.standard.set("Notes", forKey: "NotebookLibraryName")
     }
 

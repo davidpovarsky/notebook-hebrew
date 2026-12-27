@@ -19,7 +19,7 @@ final class VersionHistoryTests: XCTestCase {
         try FileManager.default.createDirectory(at: papers, withIntermediateDirectories: true)
         try FileManager.default.createDirectory(at: archive, withIntermediateDirectories: true)
         try "# Draft\n\nFirst words.\n".write(to: draft, atomically: true, encoding: .utf8)
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         UserDefaults.standard.set("Notes", forKey: "NotebookLibraryName")
         UserDefaults.standard.removeObject(forKey: "expandedFolders")
         UserDefaults.standard.removeObject(forKey: "collapsedSections")

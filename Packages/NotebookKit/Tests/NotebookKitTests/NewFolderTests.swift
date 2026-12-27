@@ -29,7 +29,7 @@ final class NewFolderTests: XCTestCase {
         try FileManager.default.createSymbolicLink(at: link, withDestinationURL: desktop)
         XCTAssertEqual(lchflags(link.path, UInt32(UF_HIDDEN)), 0)
         UserDefaults.standard.set(drive.path, forKey: "NotebookICloudDrive")
-        UserDefaults.standard.set(drive.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(drive.path)
         UserDefaults.standard.set("iCloud Drive", forKey: "NotebookLibraryName")
         UserDefaults.standard.removeObject(forKey: "expandedFolders")
         UserDefaults.standard.removeObject(forKey: "collapsedSections")

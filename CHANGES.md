@@ -156,6 +156,19 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   `testALocationNotebookCantReadIsMarkedUntilItIsChosenAgain`. The new address at launch runs on iOS only and has no test
   of its own beyond `MovedFolderTests`.
 
+## Test settings
+
+### 2026-12-27: Catch a stale test library before starting the workspace
+
+- **Before:** FolderTodosTests waited 30 seconds for notes in a new folder while the run's settings still
+  pointed to the previous test's deleted folder. The first recorded read was 26 ms after the write.
+- **Now:** `TestRun.setLibrary` reads the path back and throws on a mismatch. FolderTodosTests and LooseTodosTests
+  check again after preparing the loose file, immediately before `start()`.
+- **Why:** The cause is unknown. Replacing the suite could split a test between a retained store such as
+  `AppReview.shared` and the new standard settings.
+- **Don't break:** Only a settings mismatch should fail setup. Never retry startup or hide an app failure.
+  TestRunTests covers `testRefusedLibraryWriteFailsAtOnce` and `testLibraryCheckCatchesALaterMismatchWithoutRewriting`.
+
 ## Building
 
 ### 2026-12-27: Say which `beep()` is meant

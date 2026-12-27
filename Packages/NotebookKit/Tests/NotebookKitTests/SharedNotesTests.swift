@@ -27,7 +27,7 @@ final class SharedNotesTests: XCTestCase {
         try Data("%PDF-1.4".utf8).write(to: given.appendingPathComponent("Tickets.pdf"))
         SharedNotes.folder = outbox
         SharedNotes.defaults = TestRun.settings()
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         UserDefaults.standard.set("Notes", forKey: "NotebookLibraryName")
         UserDefaults.standard.removeObject(forKey: "expandedFolders")
     }

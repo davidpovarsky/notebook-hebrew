@@ -57,7 +57,7 @@ final class FileAttributeTests: XCTestCase {
         XCTAssertTrue(try String(contentsOf: note, encoding: .utf8).hasSuffix("More.\n"))
         assertKept("saving")
 
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         let workspace = Workspace()
         workspace.start()
         try await until { !workspace.index.isBuilding && workspace.todos.isReady }

@@ -183,7 +183,7 @@ final class AppleNotesAutomaticDestinationTests: XCTestCase {
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         }
         let priorLibrary = UserDefaults.standard.object(forKey: "NotebookLibrary")
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         defer { UserDefaults.standard.set(priorLibrary, forKey: "NotebookLibrary") }
 
         let notes = (1...338).map {

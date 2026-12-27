@@ -4,6 +4,29 @@ import XCTest
 /// What a test sets reaches no other test run on the Mac, and the tests stay out of the app's own stores, also when
 /// they run with `swift test` (#136, #198).
 final class TestRunTests: XCTestCase {
+    func testRefusedLibraryWriteFailsAtOnce() throws {
+        final class RefusingSettings: UserDefaults {
+            var attempts = 0
+            override func set(_ value: Any?, forKey defaultName: String) { attempts += 1 }
+        }
+        let settings = try XCTUnwrap(RefusingSettings(suiteName: TestRun.folder.appendingPathComponent("Refused").path))
+        let start = ContinuousClock.now
+        XCTAssertThrowsError(try TestRun.setLibrary("/new", in: settings)) { error in
+            XCTAssertTrue(error.localizedDescription.contains("NotebookLibrary"))
+            XCTAssertTrue(error.localizedDescription.contains("test run's own settings (not the app)"))
+        }
+        XCTAssertLessThan(start.duration(to: .now), .seconds(2))
+        XCTAssertEqual(settings.attempts, 1)
+    }
+
+    func testLibraryCheckCatchesALaterMismatchWithoutRewriting() throws {
+        let settings = TestRun.settings()
+        let check = try TestRun.setLibrary("/new", in: settings)
+        settings.removeObject(forKey: "NotebookLibrary")
+        XCTAssertThrowsError(try check())
+        XCTAssertNil(settings.string(forKey: "NotebookLibrary"))
+    }
+
     func testSettingsAreTheRunsOwn() throws {
         let key = "NotebookTestRunProbe"
         UserDefaults.standard.set("here", forKey: key)

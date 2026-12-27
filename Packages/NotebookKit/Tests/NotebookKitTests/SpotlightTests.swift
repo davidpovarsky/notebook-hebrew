@@ -24,7 +24,7 @@ final class SpotlightTests: XCTestCase {
         try "Questions for Dr. Weber\n".write(to: doctor, atomically: true, encoding: .utf8)
         try "The old flat\n".write(to: old, atomically: true, encoding: .utf8)
         try Data([0x25, 0x50, 0x44, 0x46]).write(to: library.appendingPathComponent("Travel/Tickets.pdf"))
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
     }
 
     override func tearDown() async throws {

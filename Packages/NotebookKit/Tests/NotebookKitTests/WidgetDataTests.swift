@@ -45,7 +45,7 @@ final class WidgetDataTests: XCTestCase {
         WidgetData.folder = root.appendingPathComponent("Widgets")
         // No widgets run here to say which notes they show.
         WidgetKeeping.askWidgets = { $0(nil) }
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         UserDefaults.standard.set("Notes", forKey: "NotebookLibraryName")
         UserDefaults.standard.removeObject(forKey: "expandedFolders")
     }

@@ -114,9 +114,9 @@ final class NoteLoadingTests: XCTestCase {
 
     #if os(macOS)
     /// A workspace on the folder (for this run only), its editor in a window as on screen.
-    private func makeWorkspace() -> (Workspace, NSWindow) {
+    private func makeWorkspace() throws -> (Workspace, NSWindow) {
         _ = NSApplication.shared
-        UserDefaults.standard.set(folder.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(folder.path)
         let workspace = Workspace()
         workspace.start()
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 800, height: 600), styleMask: [.titled], backing: .buffered, defer: false)
@@ -128,7 +128,7 @@ final class NoteLoadingTests: XCTestCase {
 
     func testTheTitleShowsAtOnceAndNothingCanBeTypedUntilTheTextComes() throws {
         let url = try write("# Kyoto\nFlights booked\n", to: "Trip.md")
-        let (workspace, window) = makeWorkspace()
+        let (workspace, window) = try makeWorkspace()
         defer { window.orderOut(nil) }
         FileLoading.debugDelay = 0.5
         workspace.open(url)
@@ -159,7 +159,7 @@ final class NoteLoadingTests: XCTestCase {
     func testLeavingANoteBeforeItsTextCameWritesNothing() throws {
         let url = try write("kept\n", to: "Slow.md")
         let other = try write("other\n", to: "Other.md")
-        let (workspace, window) = makeWorkspace()
+        let (workspace, window) = try makeWorkspace()
         defer { window.orderOut(nil) }
         FileLoading.debugDelay = 0.3
         workspace.open(url)
@@ -176,7 +176,7 @@ final class NoteLoadingTests: XCTestCase {
         let long = (1...200).map { "Line \($0) of a long note" }.joined(separator: "\n")
         let first = try write(long, to: "Long.md")
         let second = try write("short\n", to: "Short.md")
-        let (workspace, window) = makeWorkspace()
+        let (workspace, window) = try makeWorkspace()
         defer { window.orderOut(nil) }
         let editor = workspace.editor
         workspace.open(first)
