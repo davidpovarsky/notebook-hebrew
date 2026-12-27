@@ -94,6 +94,21 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Add-ons
 
+### 2026-12-27: List only add-ons that declare Notebook and keep opening the ones saved in notes
+
+- **Before:** the grid listed add-ons for other apps too. Opening a saved add-on looked for it in that same list.
+- **Now:** `NotebookHanlinApplication.swift` passes `.notebook` to the grid and both services. In
+  `NotebookMiniAppsHost.swift`, saved add-ons resolve through `catalogItem(appID:)`, never `catalog()`.
+- **Why:** David's decision of 2026-12-27. A host declaration only controls listing. An add-on saved in a note must
+  still open if it never declared Notebook or later drops the declaration.
+- **Don't break:** package management is never filtered. The insertion sheet still offers only Text Studio and
+  checks the listed catalog before inserting. This code needs a Navon with `MiniAppCatalogHost` (`cd637eac7` or later)
+  and doesn't compile with the one in the lock, `69299602c`. The lock can't name `cd637eac7` itself: its sources no
+  longer match its prepared `HanlinNodeHostSupport`, so `prepare-app.py` refuses it. Move `HanlinSDK.lock.json` and
+  `ORIGINAL-INSTALLER.json` together to the Navon commit that publishes that part again. Tests:
+  `testNotebookListsOnlyDeclaredAddOnsAndResolvesUnlistedIDs`, `testTheAppsOfferedForSelectedTextOpenWithIt` and
+  `testSavedTextStudioResolvesWithoutAHostDeclaration`.
+
 ### 2026-12-27: The add-ons open in a sheet, with only Close and Search on top
 
 - **Before:** a full screen with Hanlin's own toolbar: add, a menu of actions, order and windows, and the close button

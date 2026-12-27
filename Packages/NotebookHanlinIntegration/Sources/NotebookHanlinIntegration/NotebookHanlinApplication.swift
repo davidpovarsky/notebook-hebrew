@@ -171,7 +171,7 @@ public final class NotebookHanlinApplication {
     /// SDK's registered-context checks; it is not rewritten to expire merely
     /// because Notebook later retains a terminal context for recovery.
     public func nativeMiniAppsServices() throws -> HanlinMiniAppsServices {
-        try requireNativeMiniAppsContext().miniAppsServices()
+        try requireNativeMiniAppsContext().miniAppsServices(host: .notebook)
     }
 
     /// Uses the original library, transfer screen and live transfer lock. The
@@ -183,7 +183,7 @@ public final class NotebookHanlinApplication {
         onSelect: @escaping @MainActor (HanlinMiniAppCatalogItem) async throws -> Void
     ) throws -> AnyView {
         let original = try requireNativeMiniAppsContext()
-        let services = try original.miniAppsServices()
+        let services = try original.miniAppsServices(host: .notebook)
         // Presentation support only: this projects the same original catalog
         // and forwards every operation to its unchanged original service.
         let supported = HanlinMiniAppsServices(catalog: {
@@ -327,8 +327,8 @@ private struct NotebookMiniAppsGrid: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        HanlinMiniAppsCatalogView(navigationControl: .close(action: { dismiss() }), inputText: text,
-                                  showsManagement: false)
+        HanlinMiniAppsCatalogView(navigationControl: .close(action: { dismiss() }), host: .notebook,
+                                  inputText: text, showsManagement: false)
     }
 }
 

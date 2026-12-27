@@ -1,4 +1,38 @@
-#if os(macOS)
+#if canImport(UIKit)
+import Foundation
+import HanlinMiniAppCore
+import HanlinPlatformContracts
+import HanlinTextStudioMiniApp
+import XCTest
+@testable import NotebookMiniAppsHost
+
+@MainActor
+final class NotebookSavedMiniAppTests: XCTestCase {
+    func testSavedTextStudioResolvesWithoutAHostDeclaration() async throws {
+        let data = try TextStudioCanonicalRegistration().descriptor.canonicalJSONData()
+        var fields = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        fields.removeValue(forKey: "hosts")
+        let descriptor = try HanlinAppDescriptor.decodeAndValidate(JSONSerialization.data(withJSONObject: fields))
+        let saved = HanlinMiniAppCatalogItem(descriptor: descriptor, engine: .swift)
+        XCTAssertNil(saved.hosts)
+        let makeServices: NotebookMiniAppsHost.NativeServicesFactory = {
+            .init(catalog: { [saved].filter { $0.hosts?.contains("notebook") == true } },
+                  launch: { _ in throw CancellationError() },
+                  packageManagement: { throw CancellationError() },
+                  unfilteredCatalog: { [saved] },
+                  openInstance: { _, _ in throw CancellationError() })
+        }
+        let services = try makeServices()
+        let listed = try await services.catalog()
+        XCTAssertTrue(listed.isEmpty)
+        let resolved = try await NotebookMiniAppsHost.savedCatalogItem(appID: saved.id, services: services)
+        XCTAssertEqual(resolved, saved)
+        let unknown = try HanlinAppID(validating: "nativeapp.unknown")
+        let missing = try await NotebookMiniAppsHost.savedCatalogItem(appID: unknown, services: services)
+        XCTAssertNil(missing)
+    }
+}
+#elseif os(macOS)
 import AppKit
 import Foundation
 import HanlinMiniAppCore

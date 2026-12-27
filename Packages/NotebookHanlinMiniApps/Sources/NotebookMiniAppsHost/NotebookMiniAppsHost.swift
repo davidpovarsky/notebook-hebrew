@@ -80,6 +80,12 @@ public final class NotebookMiniAppsHost {
         item.engine == .swift && item.id.rawValue.utf8.elementsEqual("nativeapp.textstudio".utf8)
     }
 
+    /// A saved instance can predate its add-on's declaration of Notebook as a host.
+    static func savedCatalogItem(appID: HanlinMiniAppCatalogItem.ID,
+                                 services: HanlinMiniAppsServices) async throws -> HanlinMiniAppCatalogItem? {
+        try await services.catalogItem(appID: appID)
+    }
+
     fileprivate var hasNativeLibrary: Bool {
         nativeServicesFactory != nil && (hasLibraryNavigation || nativeLibraryFactory != nil)
     }
@@ -154,12 +160,9 @@ public final class NotebookMiniAppsHost {
                 content: content, native: access
             ) { instanceAccess in
                 try instanceAccess.requireCurrent()
-                let matches = try await services.catalog().filter {
-                    $0.id == instanceAccess.identity.appID
-                }
+                let item = try await Self.savedCatalogItem(appID: instanceAccess.identity.appID, services: services)
                 try instanceAccess.requireCurrent()
-                guard matches.count == 1, let item = matches.first,
-                      Self.supportsNativeDocumentItem(item) else {
+                guard let item, Self.supportsNativeDocumentItem(item) else {
                     throw NotebookEmbeddedContentError.rendererUnavailable
                 }
                 return try await services.openInstance(item, instanceAccess)

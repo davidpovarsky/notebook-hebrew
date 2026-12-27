@@ -52,10 +52,28 @@ final class NotebookHanlinNativeMiniAppsTests: XCTestCase {
         XCTAssertFalse(original.modelContainer.mainContext.hasChanges)
     }
 
+    func testNotebookListsOnlyDeclaredAddOnsAndResolvesUnlistedIDs() async throws {
+        let original = try originalApplication()
+        let all = try await original.miniAppsServices().catalog()
+        let services = try NotebookHanlinApplication.shared.nativeMiniAppsServices()
+        let listed = try await services.catalog()
+        XCTAssertEqual(listed, all.filter { $0.hosts?.contains("notebook") == true })
+        let ids = listed.map(\.id.rawValue)
+        XCTAssertTrue(ids.contains("nativeapp.sefaria"))
+        XCTAssertTrue(ids.contains("nativeapp.textstudio"))
+        XCTAssertFalse(ids.contains("hanlin.apple.alarms"))
+        #if !targetEnvironment(macCatalyst) && canImport(AlarmKit)
+        let alarms = try XCTUnwrap(all.first { $0.id.rawValue == "hanlin.apple.alarms" })
+        let resolved = try await services.catalogItem(appID: alarms.id)
+        XCTAssertEqual(resolved, alarms)
+        #endif
+        XCTAssertFalse(original.modelContainer.mainContext.hasChanges)
+    }
+
     func testTheAppsOfferedForSelectedTextOpenWithIt() async throws {
         let original = try originalApplication()
         _ = try await NotebookHanlinApplication.shared.launchableMiniAppsLibrary(text: "שלום")
-        let offered = try await original.miniAppsServices().catalog()
+        let offered = try await NotebookHanlinApplication.shared.nativeMiniAppsServices().catalog()
             .filter { HanlinMiniAppHost.shared.acceptsTextInput($0) }.map(\.id.rawValue)
         XCTAssertTrue(Set(offered).isSuperset(of: ["nativeapp.sefaria", "nativeapp.textstudio", "nativeapp.wikipedia"]),
                       "\(offered)")
