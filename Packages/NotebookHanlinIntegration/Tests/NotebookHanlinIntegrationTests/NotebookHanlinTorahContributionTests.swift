@@ -307,7 +307,12 @@ final class NotebookHanlinTorahContributionTests: XCTestCase {
         XCTAssertTrue(try services.originalDisplayedLifetime(for: identity) === f.installation?.lifetime)
         let catalog = try await host.catalog(for: identity.context)
         let original = try XCTUnwrap(f.originalCatalog)
-        XCTAssertEqual(catalog.tools.count, original.tools.count + 3)
+        XCTAssertEqual(catalog.tools.count, original.tools.count + 5)
+        for tool in try NotebookAction.declarations() {
+            let live = try XCTUnwrap(catalog.tools.first { $0.route.alias == tool.route.alias })
+            XCTAssertEqual(live.route, tool.route)
+            XCTAssertEqual(live.writeGuarantee, tool.writeGuarantee)
+        }
         for (before, after) in zip(original.tools, catalog.tools) {
             XCTAssertEqual(before.route.alias, after.route.alias)
             XCTAssertEqual(before.route.logicalToolID, after.route.logicalToolID)

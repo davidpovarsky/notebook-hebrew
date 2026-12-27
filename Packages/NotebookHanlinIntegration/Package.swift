@@ -92,6 +92,8 @@ let package = Package(
         .package(path: "../NotebookTorahIntegration"),
         .package(name: "HanlinSDK", path: hanlinRoot),
         .package(name: "PinkhaKit", path: originalDocumentsRoot + "/Modules/PinkhaKit"),
+        .package(url: "https://github.com/davidpovarsky/iTorahAccountKit.git",
+            revision: "f25c8406a9972933a48d7e978956da40006258bd"),
         inspector,
     ],
     targets: [.target(name: "NotebookHanlinIntegration", dependencies: [
@@ -99,6 +101,9 @@ let package = Package(
         .product(name: "NotebookTorahIntegration", package: "NotebookTorahIntegration"),
         .product(name: "TorahInspectorCore", package: "TorahInspectorKit"),
         .product(name: "TorahInspectorUI", package: "TorahInspectorKit"),
+        .product(name: "HanlinAgentCore", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
+        .product(name: "HanlinPlatformContracts", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
+        .product(name: "iTorahAccountKit", package: "iTorahAccountKit", condition: .when(platforms: [.iOS])),
         .product(name: "HanlinHostContracts", package: "HanlinSDK"),
         .product(name: "HanlinExternalBridge", package: "HanlinSDK"),
         .product(name: "HanlinExternalBridgeUI", package: "HanlinSDK"),

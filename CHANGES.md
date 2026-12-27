@@ -42,6 +42,13 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Assistant (Navon)
 
+### 2026-12-27 Shared native note actions
+
+- **Before** Quick Capture served the New Note intent directly. The bridge had a replacement gate and no Account transport for the two note actions. The installer provenance still named an earlier revision.
+- **Now** `NotebookActionHost` gives the existing native capture routine and the loaded note to the iOS intent adapters, displayed Navon contributor and original SDK bridge. `NotebookExternalConnection` binds only a foreground, enrolled subject and device. The original installer metadata names the current private lock, whose installer and helper bytes are unchanged.
+- **Why** An agent must operate on the same live notes with the same capture behavior as Shortcuts, and lose access on lock, account change or retirement.
+- **Don't break** Preserve the private SDK, displayed-source checks, account and gateway consent, single bridge mount, Quick Capture errors and final creation guard. No new sign-in surface or entitlement. Exercise `NotebookActionHostTests`, `NotebookHanlinToolPreparationTests`, `NotebookHanlinTorahContributionTests` and `Tools/Hanlin/test_installer_metadata.py`.
+
 ### 2026-12-26: Navon's fixes for the first message, for saving a provider and for too little address space
 
 - **Before:** the first message after an install could freeze the app for good and be lost: 6 of 8 fresh installs

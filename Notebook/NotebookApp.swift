@@ -1,4 +1,5 @@
 import AppIntents
+import NotebookCapture
 import NotebookHanlinIntegration
 import NotebookKit
 import NotebookMiniAppsHost
@@ -63,6 +64,7 @@ struct NotebookApp: App {
         #endif
         QuickCapture.start()
         #if os(iOS)
+        NewNoteIntent.makeNote = { try await NotebookActionHost.shared.createNote($0) }
         AppOpening.shared.install(.notebook)
         NotesSyncHostIntegration.install()
         #endif

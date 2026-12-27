@@ -42,8 +42,9 @@ final class NotebookHanlinToolPreparationTests: XCTestCase {
         let declarations = try [HanlinTorahOperation.read, .search, .cite].map {
             try HanlinTorahToolSchema.declaration(for: $0)
         }
+        let notes = try NotebookAction.declarations()
         XCTAssertEqual(preparation, try HanlinApplicationToolPreparation(
-            declarations: declarations, replacingNativeToolIDs: replaced))
+            declarations: declarations + notes, replacingNativeToolIDs: replaced))
         let selected = try HanlinCanonicalToolAuthority.build(
             nativeSources: nativeSources, mcpTools: [], toolPreparation: preparation)
         for declaration in declarations {
@@ -58,9 +59,14 @@ final class NotebookHanlinToolPreparationTests: XCTestCase {
                            declaration.originalInputSchemaJSON)
             XCTAssertEqual(declaration.writeGuarantee, .readOnly)
         }
+        for note in notes {
+            let resolved = try XCTUnwrap(selected.resolution(alias: note.route.alias))
+            XCTAssertEqual(resolved.route, note.route)
+            XCTAssertEqual(selected.originalInputSchemasByAlias[note.route.alias], note.originalInputSchemaJSON)
+        }
         XCTAssertEqual(selected.resolution(alias: links.name)?.route, originalLinks.route)
         XCTAssertEqual(selected.resolution(alias: links.name)?.backend, originalLinks.backend)
-        XCTAssertEqual(selected.routingTable.routes.count, original.routingTable.routes.count + 1)
+        XCTAssertEqual(selected.routingTable.routes.count, original.routingTable.routes.count + 3)
         XCTAssertFalse(selected.routingTable.routes.contains {
             replaced.contains($0.logicalToolID)
         })

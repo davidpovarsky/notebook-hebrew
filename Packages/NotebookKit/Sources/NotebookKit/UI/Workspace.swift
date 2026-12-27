@@ -2181,6 +2181,13 @@ public final class Workspace: NSObject {
     @discardableResult
     public func newNote(in folder: URL? = nil, title: String? = nil, text: String = "", assetsFrom source: URL? = nil,
                         actionName: String? = nil) -> Task<URL?, Never> {
+        newNote(in: folder, title: title, text: text, assetsFrom: source, actionName: actionName,
+                authorizeCreation: { true })
+    }
+
+    private func newNote(in folder: URL?, title: String? = nil, text: String, assetsFrom source: URL? = nil,
+                         actionName: String? = nil,
+                         authorizeCreation: @escaping @MainActor () -> Bool) -> Task<URL?, Never> {
         let request = embeddedContentLifecycle.nextNavigation()
         let actionName = actionName ?? String(localized: "New Note", bundle: .module)
         let folder = folder ?? folderForNewNote
@@ -2199,6 +2206,8 @@ public final class Workspace: NSObject {
                 text = try sourceForEmbeddedContentDuplicate(inputText, syntax: .markdown)
             } catch { dropFromUndo(change); bindOpenEmbeddedContent(); reportEmbeddedContentFailure(error); return nil }
             defer { bindOpenEmbeddedContent() }
+            // Survey, file coordination and editor preparation may have outlived the caller's authority.
+            guard authorizeCreation() else { dropFromUndo(change); return nil }
             let inbox = inbox.map(follow)
             let result = await Task.detached(priority: .userInitiated) { () -> Result<(url: URL, folder: URL, listing: FileNode.Listing?, folderListing: FileNode.Listing?, snapshot: FileSnapshot?), Error> in
                 Result {
@@ -2298,13 +2307,19 @@ public final class Workspace: NSObject {
     /// Spotlight or the Action button. When that started the app, the note waits for the locations to be looked up:
     /// in the App Store build their bookmarks are what lets Notebook write in them. Nil when there is nowhere to make it.
     public func newNoteFromOutside(text: String = "") async -> URL? {
+        await newNoteFromOutside(text: text, authorizeCreation: { true })
+    }
+
+    func newNoteFromOutside(text: String,
+                            authorizeCreation: @escaping @MainActor () -> Bool) async -> URL? {
         start()
         await withCheckedContinuation { continuation in whenSurveyed { continuation.resume() } }
+        guard authorizeCreation() else { return nil }
         showWindow?()
         #if os(macOS)
         NSApp.activate()
         #endif
-        return await newNote(in: defaultFolder, text: text).value
+        return await newNote(in: defaultFolder, text: text, authorizeCreation: authorizeCreation).value
     }
 
     /// A new folder, named "New Folder" to be renamed at once in the sidebar, as in the Finder, or with the name

@@ -35,6 +35,19 @@ struct NotebookIntents: AppIntentsPackage {
 #if os(iOS)
 import Foundation
 import iTorahShortcutsActions
+import NotebookHanlinIntegration
+
+struct ReadCurrentNoteIntent: AppIntent {
+    static let title: LocalizedStringResource = "Read Current Note"
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresLocalDeviceAuthentication
+    static let supportedModes: IntentModes = .foreground(.immediate)
+
+    @MainActor
+    func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        let text = try await NotebookActionHost.shared.readCurrentNote()
+        return .result(value: text)
+    }
+}
 
 /// Caller supplies a local menu. No remote catalog, note reads or inferred app grants.
 struct NotebookMenuCaptureIntent: AppIntent {

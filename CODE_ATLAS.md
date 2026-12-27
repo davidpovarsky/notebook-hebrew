@@ -1,5 +1,9 @@
 # Notebook · מחברות בעברית
 
+## חיבור לסוכנים ב־iOS
+
+ב־`Packages/NotebookHanlinIntegration`, הקובץ `NotebookActionHost.swift` מחבר את פעולות הפתקים ל־`QuickCapture` ולפתק הפתוח. `NotebookExternalConnection.swift` מנהל את החיבור לשער באמצעות החשבון הפעיל. הבדיקות ב־`NotebookActionHostTests.swift` וב־`Tools/Hanlin/test_installer_metadata.py`.
+
 <!-- code-atlas-live-sync-20261221 -->
 ## קטלוג חי לענף הנוכחי (`fix/it03-notebook-original-navigation-20261217`)
 

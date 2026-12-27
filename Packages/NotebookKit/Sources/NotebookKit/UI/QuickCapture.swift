@@ -13,15 +13,18 @@ import NotebookCapture
 public enum QuickCapture {
     /// Called as the app starts, before the system hands it an intent that started it.
     public static func start() {
-        NewNoteIntent.makeNote = { text in
-            let workspace = Workspace.shared
-            try await NotebookOperation.measure(.capture) {
-                guard await workspace.newNoteFromOutside(text: text) != nil else {
-                    throw workspace.locations.isEmpty ? NewNoteIntentError.noLocation : .notMade
-                }
+        NewNoteIntent.makeNote = { try await createNote($0) }
+        takeFromExtensions()
+    }
+
+    public static func createNote(_ text: String,
+                                  authorizeCreation: @escaping @MainActor () -> Bool = { true }) async throws {
+        let workspace = Workspace.shared
+        try await NotebookOperation.measure(.capture) {
+            guard await workspace.newNoteFromOutside(text: text, authorizeCreation: authorizeCreation) != nil else {
+                throw workspace.locations.isEmpty ? NewNoteIntentError.noLocation : .notMade
             }
         }
-        takeFromExtensions()
     }
 
     /// What was shared, and the to-dos ticked in a widget, are written as the app starts, when it comes to the front,

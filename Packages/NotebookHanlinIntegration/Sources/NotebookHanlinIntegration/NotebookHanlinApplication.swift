@@ -20,6 +20,9 @@ public final class NotebookHanlinApplication {
     public static let shared = NotebookHanlinApplication()
 
     #if canImport(AI_Hanlin)
+    #if os(iOS)
+    @ObservationIgnored private let noteConnection = NotebookExternalConnection()
+    #endif
     private enum Phase { case unavailable, ready, starting, active, failed, retiring, retired }
     private var phase = Phase.unavailable
     private var startupErrorDescription: String?
@@ -104,6 +107,11 @@ public final class NotebookHanlinApplication {
             bundleIdentifier: Bundle.main.bundleIdentifier, active: active)
         bridgeRegistrationRevision = UUID()
         externalBridge = next
+        #if os(iOS) && canImport(AI_Hanlin)
+        // A supplied bridge configuration owns the mount exclusively.
+        if next != nil { noteConnection.stop() }
+        else if active { noteConnection.start() }
+        #endif
     }
 
     public func workspaceExtension(torahHost: NotebookWorkspaceTorahHost) -> NotebookWorkspaceExtension {
@@ -249,6 +257,9 @@ public final class NotebookHanlinApplication {
                 try Task.checkCancellation()
                 guard phase == .starting else { throw NotebookHanlinProductionError.retiredApplication }
                 phase = .active
+                #if os(iOS)
+                if externalBridge == nil { noteConnection.start() }
+                #endif
             } catch {
                 if phase != .retiring, phase != .retired {
                     startupErrorDescription = error.localizedDescription
@@ -286,6 +297,9 @@ public final class NotebookHanlinApplication {
     func retireAndDrain() async throws {
         if let retirement { try await retirement.value; return }
         phase = .retiring
+        #if os(iOS)
+        noteConnection.stop()
+        #endif
         bridgeRegistrationRevision = UUID()
         externalBridge = nil
         scopes?.closeAdmission()

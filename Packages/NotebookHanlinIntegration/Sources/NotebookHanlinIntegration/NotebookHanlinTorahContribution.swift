@@ -1,21 +1,26 @@
 #if canImport(AI_Hanlin)
 import AI_Hanlin
+import Foundation
 import HanlinHostContracts
 import HanlinTorahTools
+import NotebookKit
 import NotebookTorahIntegration
 import TorahInspectorCore
 
 /// Adapts the original Torah contribution to the SAME Application Host. The
 /// Inspector's actual repository owns the registry and provider preparation.
-/// This value neither grants a native write nor creates a tool dispatcher.
+/// Note actions enter the same native dispatcher as App Intents, after the SDK validates the displayed scope.
 @MainActor
 final class NotebookHanlinTorahContribution: HanlinApplicationToolContributor {
     /// Select the original source-scoped contribution before the SDK freezes
     /// its request/catalog. These declarations grant no tool or write access.
     static func applicationToolPreparation() throws -> HanlinApplicationToolPreparation {
-        let declarations = try [HanlinTorahOperation.read, .search, .cite].map {
+        var declarations = try [HanlinTorahOperation.read, .search, .cite].map {
             try HanlinTorahToolSchema.declaration(for: $0)
         }
+        #if os(iOS)
+        declarations += try NotebookAction.declarations()
+        #endif
         // Original TorahStudyNativeTools register these two aliases without an
         // app owner; NativeToolCanonicalShadowAdapter identifies native.system.
         // Other native tools and the contributor's duplicate checks stay intact.
@@ -30,6 +35,9 @@ final class NotebookHanlinTorahContribution: HanlinApplicationToolContributor {
     private typealias SourceAccess = @MainActor @Sendable (HanlinHostContext) throws -> HanlinTorahAccess
 
     private let session: HanlinHostSession
+    #if os(iOS)
+    private let noteURL: URL
+    #endif
     private let registry: TorahProviderRegistry
     private let sourceAccess: SourceAccess
     private let catalog: HanlinTorahToolContributor
@@ -78,6 +86,9 @@ final class NotebookHanlinTorahContribution: HanlinApplicationToolContributor {
         }
         _ = try access(session.context)
         self.session = session
+        #if os(iOS)
+        noteURL = source.binding.selection.fileURL
+        #endif
         self.registry = registry
         sourceAccess = access
         catalog = try HanlinTorahToolContributor(registry: registry,
@@ -89,11 +100,23 @@ final class NotebookHanlinTorahContribution: HanlinApplicationToolContributor {
                alongside original: [HanlinHostTool]) async throws -> [HanlinHostTool] {
         // The original contribution refuses duplicate aliases/identities.
         // Do not rename or suppress a legacy route to make installation pass.
-        try await catalog.tools(for: context, alongside: original)
+        var offered = try await catalog.tools(for: context, alongside: original)
+        #if os(iOS)
+        let notes = try NotebookAction.declarations()
+        let existing = original + offered
+        for tool in notes where existing.contains(where: {
+            $0.route.alias == tool.route.alias || $0.route.logicalToolID == tool.route.logicalToolID
+        }) { throw HanlinHostError.duplicateAlias }
+        offered += notes
+        #endif
+        return offered
     }
 
     func recognizes(_ invocation: HanlinHostInvocation) -> Bool {
-        catalog.recognizes(invocation)
+        #if os(iOS)
+        if NotebookAction.matching(invocation) != nil { return true }
+        #endif
+        return catalog.recognizes(invocation)
     }
 
     func execute(_ invocation: HanlinHostInvocation,
@@ -102,6 +125,25 @@ final class NotebookHanlinTorahContribution: HanlinApplicationToolContributor {
         async throws -> HanlinHostExecutionResult {
         let access = sourceAccess
         let session = self.session
+        #if os(iOS)
+        if let action = NotebookAction.matching(invocation) {
+            guard invocation.session == session, let bytes = invocation.originalArgumentsJSON,
+                  let json = String(bytes: bytes, encoding: .utf8) else { throw HanlinHostError.staleContext }
+            try await validateCurrent()
+            let original = try access(session.context)
+            let expectedNote = noteURL
+            let completed = try await NotebookActionHost.shared.dispatch(action, json: json) {
+                guard Workspace.shared.note?.url == expectedNote else { return false }
+                guard invocation.request.deadline.map({ $0 > .now }) ?? true else { return false }
+                return (try? access(session.context)) == original
+            }
+            if action == .read { try await validateCurrent() }
+            return .init(result: .init(invocationID: invocation.request.id,
+                logicalToolID: invocation.request.logicalToolID, outcome: completed.result.outcome,
+                completedAt: .now), effectState: completed.effectState, context: session.context,
+                reconciliationReference: completed.reconciliationReference)
+        }
+        #endif
         let contribution = try HanlinTorahToolContributor(registry: registry,
             authority: .init(
                 // The issued execution validator recomputes this catalog.

@@ -10,6 +10,10 @@ Localization source lives in `Tools/Localization/*-he.json`; run `python3 Tools/
 
 **Validation and delivery:** build **1.5.0 (2026112904)** has a verified signed IPA, upload state **COMPLETE**, App Store Connect state **VALID**, and internal TestFlight state **IN_BETA_TESTING** in the existing test group (29 November 2026). See the [1.5.0 delivery and acceptance report](Documentation/Notes-Sync-1.5.0-Release.md) for exact source, evidence and open device gates. Earlier [storage/sync](Documentation/Storage-Sync-1.4.0.md) and [localization](Documentation/Hebrew-Localization.md) reports remain available.
 
+## iOS note actions
+
+The foreground app handles `read_current_note` and `create_note` through the same native dispatcher for App Intents, Navon and the external bridge. The gateway routes are `/machberet` and `/mcp` with the combined prefix `machberet__`. External access requires an active iTorah Account session, device enrollment and agent consent. This integration adds no account screen or shared Keychain entitlement. With no active account the local actions remain available independently.
+
 ## Sync and storage improvements
 
 The 1.5.0 candidate adds resumable batches of at most 100 notes, a saved checkpoint, real Live Activity progress and safe continuation through the shared iTorahShortcutsKit. The reusable NotesSyncKit package keeps engine logic out of the Shortcut. See the [wave-3 architecture and release record](Documentation/Notes-Sync-Wave3.md) and [updated Shortcut installation](Documentation/Notebook-Sync-Shortcuts-v2.md). The signed TestFlight candidate is available; physical-device acceptance remains separate and open.

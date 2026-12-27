@@ -124,3 +124,9 @@ Major product and architecture choices, and what was ruled out. Append only: add
 - **If undone:** also return the launch screen to the system background, or it keeps the opening's colour.
 - **Where:** `AppOpening.swift` (the same file in every iTorah app), `AppOpeningArt+Notebook.swift`, two places in
   `NotebookApp`.
+
+## 2026-12-27 One native route for note actions
+
+The original Hanlin dispatcher accepts the declared note IDs for iOS. A displayed Navon conversation keeps the original source validation. Remote sessions additionally require an active device and Account credentials scoped to the enrolled local library. New Note rechecks authority immediately before handing off to the native writer. A second file writer would bypass the existing folder, undo and embedded-content handling.
+
+Keep the pinned private SDK and supply its credential provider from the app. Switching to the public SDK would drop the private Navon changes. A supplied bridge installation still takes exclusive ownership through the existing replacement gate. The foreground connection adds no controls, entitlement or signing changes.
