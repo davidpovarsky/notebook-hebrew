@@ -91,6 +91,10 @@ final class PlainParagraphGlyphTests: XCTestCase {
 
     private func warm(_ e: EditorController, _ index: Int) {
         e.setSelection(at(index))
+        #if os(macOS)
+        // AppKit gives an empty rectangle for a caret outside the visible part of the window.
+        e.textView.scrollRangeToVisible(at(index))
+        #endif
         e.updateReveal()
         settle(e)
         e.layoutManager.ensureLayout(for: e.container)
