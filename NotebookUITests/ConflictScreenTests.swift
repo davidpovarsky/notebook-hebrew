@@ -114,18 +114,20 @@ final class ConflictScreenTests: XCTestCase {
         XCTAssertTrue(question.waitForExistence(timeout: 15), app.debugDescription)
         let other = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Other'")).firstMatch
         let place = other.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        var otherIsOpen: Bool { (app.textViews["Note"].firstMatch.value as? String ?? "").contains("Other note") }
         try Data("THIRD VERSION from outside\n\nLast line\n".utf8).write(to: note)
         question.buttons["Keep Both"].tap()
-        place.tap()
-        pause(1)
+        // A tap does nothing while the answered question is still going, or once the next is up.
+        for _ in 0..<8 where !otherIsOpen && !question.exists { place.tap() }
         shot("1 the other note")
-        print("SCREEN other note: question \(question.exists), text \(app.textViews["Note"].firstMatch.value ?? "")")
-        if question.exists {
-            // The question was up before the tap: it is about the first note, and still has to end.
-            answerWhateverIsLeft()
-        } else {
-            pause(5)
+        print("SCREEN other note: open \(otherIsOpen), question \(question.exists)")
+        if otherIsOpen {
+            pause(6)
             XCTAssertFalse(question.exists, "asked over the other note")
+        } else {
+            // The next question was quicker: it is about the note that is still open.
+            XCTAssertTrue(question.waitForExistence(timeout: 10))
+            answerWhateverIsLeft()
         }
         finish(expecting: ["SECOND VERSION from outside", "THIRD VERSION from outside", "TYPED", "Other note"])
     }

@@ -1669,6 +1669,8 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         try await Task.sleep(for: .milliseconds(1500))
         XCTAssertNil(window.attachedSheet)
         XCTAssertNil(note.conflict)
+        // The last one was given up on purpose: the note's history has it, not a file of its own.
+        if title == "Keep This Version" { texts.removeLast() }
         try kbInFiles(texts, beside: first)
     }
 
