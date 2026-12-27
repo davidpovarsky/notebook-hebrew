@@ -235,6 +235,9 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   from 20,203 to 2,574 and crashes from 21,938 to none. The sequences favour identical to-dos and say nothing about how
   often it happens in use. Those 509 are the input for stage 2, which has to give each to-do an identity.
   This change doesn't check the text under a to-do or handle changes from outside Notebook.
+  Two quick actions can also still hit the wrong to-do, as before this change: deleting or renaming through a row
+  from before the list was read again, after a deletion or a repeating tick moved the lines. A proposal that follows
+  each to-do and compares its whole block before writing exists (stage 2); it was put off on 2026-12-27, not built.
 
 ### 2026-12-27: Keep a failed blank addition from deleting an older to-do
 
