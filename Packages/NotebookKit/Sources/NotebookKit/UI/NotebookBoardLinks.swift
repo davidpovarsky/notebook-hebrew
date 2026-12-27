@@ -24,7 +24,7 @@ public final class NotebookBoardLinks: ObservableObject {
         guard url.scheme?.lowercased() == "itorah", url.host?.lowercased() == "board" else { return false }
         guard url.query == nil, url.fragment == nil, url.user == nil, url.password == nil, url.port == nil,
               url.pathComponents.count == 2, let id = UUID(uuidString: url.lastPathComponent),
-              shared.routeID == nil else { beep(); return true }
+              shared.routeID == nil else { NotebookKit.beep(); return true }
         shared.routeID = id
         return true
     }

@@ -2352,7 +2352,7 @@ public final class Workspace: NSObject {
     /// getting its first name, which nothing links to yet. The task gives the new address, or nil when the name is taken.
     @discardableResult
     func rename(_ url: URL, to name: String, updatingLinks: Bool = true) -> Task<URL?, Never> {
-        guard !isLinkedFolder(url) else { beep(); return Task { nil } }
+        guard !isLinkedFolder(url) else { NotebookKit.beep(); return Task { nil } }
         let key = HiddenFolders.withoutPrivate(url.path)
         let shown = existingNode(for: url).flatMap { node in
             FileOperations.destination(renaming: url, to: name, isDirectory: node.isFolder).map {
@@ -2423,7 +2423,7 @@ public final class Workspace: NSObject {
     /// follow (`followLinks`).
     @discardableResult
     func move(_ url: URL, into folder: URL) -> Task<URL?, Never> {
-        guard !isLinkedFolder(url) else { beep(); return Task { nil } }
+        guard !isLinkedFolder(url) else { NotebookKit.beep(); return Task { nil } }
         let change = keepForUndo(FileChange(.move, String(localized: "Move", bundle: .module), from: url))
         return changeFiles { [self] follow in
             let url = follow(url)
@@ -2465,7 +2465,7 @@ public final class Workspace: NSObject {
         guard let result else {
             NoteDocument.endMoving(documents, from: url, to: nil)
             PDFDrawingSession.endMoving(drawings, from: url, to: nil)
-            beep()
+            NotebookKit.beep()
             return nil
         }
         let moved = result.url
@@ -2591,7 +2591,7 @@ public final class Workspace: NSObject {
                 change.made = copy?.snapshot
                 changeDone(change, to: copy?.url)
             }
-            if made.contains(where: { $0 == nil }) { beep() }
+            if made.contains(where: { $0 == nil }) { NotebookKit.beep() }
             showChanges(in: [folder], adding: made.compactMap { $0?.listing })
         }
     }
@@ -2669,7 +2669,7 @@ public final class Workspace: NSObject {
     @discardableResult
     /// `next`: the file to show if the one open goes, as the sidebar asks for the next row; else the last one before it.
     func trash(_ url: URL, next: URL? = nil) -> Task<Bool, Never> {
-        guard !isLinkedFolder(url) else { beep(); return Task { false } }
+        guard !isLinkedFolder(url) else { NotebookKit.beep(); return Task { false } }
         #if os(macOS)
         // Trashed from its own window, which closes: Undo is the main window's, and opens the window again.
         let closing = keyFileWindow.map { FileNode.isSameOrInside($0.url, url) } == true
@@ -2700,7 +2700,7 @@ public final class Workspace: NSObject {
             if trashed.done { NoteHistory.shared.trash(url, as: remembered.history) }
             // Moved to the Trash with nowhere to say it went, it can't be put back.
             changeDone(change, from: url, to: trashed.place)
-            if !trashed.done { beep() }
+            if !trashed.done { NotebookKit.beep() }
             #if os(iOS)
             if !trashed.done, FileManager.default.fileExists(atPath: url.path) {
                 // Deleted for good next, once you say so: Undo brings it back from there as it was now, open.
@@ -2774,7 +2774,7 @@ public final class Workspace: NSObject {
             let deleted = await deleteNow(url)
             if deleted.done { NoteHistory.shared.trash(url, as: remembered.history) }
             changeDone(change, from: url, to: deleted.place)
-            if !deleted.done { beep() }
+            if !deleted.done { NotebookKit.beep() }
             endLeaving(url, animated: !deleted.done)
         }
     }
@@ -2861,7 +2861,7 @@ public final class Workspace: NSObject {
 
     @discardableResult
     func duplicate(_ url: URL) -> Task<URL?, Never> {
-        guard !isLinkedFolder(url) else { beep(); return Task { nil } }
+        guard !isLinkedFolder(url) else { NotebookKit.beep(); return Task { nil } }
         let change = keepForUndo(FileChange(.make, String(localized: "Duplicate", bundle: .module)))
         return changeFiles { [self] follow in
             let url = follow(url)
@@ -2881,7 +2881,7 @@ public final class Workspace: NSObject {
             change.made = result?.snapshot
             changeDone(change, to: result?.url)
             guard let copy = result?.url else {
-                beep()
+                NotebookKit.beep()
                 return nil
             }
             showChanges(in: [url.deletingLastPathComponent()], adding: result?.listing.map { [$0] } ?? [])
@@ -3258,7 +3258,7 @@ extension Workspace: EditorControllerDelegate {
             if openInExtension(string) { return }
             if let url = URL(string: string), url.scheme != nil { openExternally(url) }
         case .file(let url):
-            if FileManager.default.fileExists(atPath: url.path) { open(url) } else { beep() }
+            if FileManager.default.fileExists(atPath: url.path) { open(url) } else { NotebookKit.beep() }
         case .note(let target):
             if let url = index.resolve(target, from: currentURL) {
                 open(url)

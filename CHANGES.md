@@ -156,6 +156,36 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   `testALocationNotebookCantReadIsMarkedUntilItIsChosenAgain`. The new address at launch runs on iOS only and has no test
   of its own beyond `MovedFolderTests`.
 
+## Building
+
+### 2026-12-27: Say which `beep()` is meant
+
+- **Before:** A partial Mac build could stop at CalendarPanel.swift with "ambiguous use of 'beep()'". The SDK's
+  curses.h has a `beep()` too, and it is only in sight when certain files are compiled together.
+- **Now:** Calls that don't return the result say `NotebookKit.beep()`. The sound and when it plays are the same.
+- **Why:** Ours returns nothing and the C one a number, so both fit a call on its own. `return beep()` in a function
+  that returns nothing fits only ours and is left as it was.
+- **Don't break:** Write `NotebookKit.beep()` in new calls. No test: only the compiler can meet this.
+
+## Folder to-dos
+
+### 2026-12-27: Recognize a late reading of a discarded blank to-do
+
+- **Before:** The first read of a new checkbox could put it back after dismissal. Its date differed from the
+  one shown before the write. Reapplying a deletion could also hide an identical row on another line.
+- **Now:** Workspace+FolderTodos.swift records the inserted line and file date under coordination. TodoList.swift
+  filters that exact blank row on a read and rechecks a matching version after ten seconds and any active read.
+  The recheck accepts both `/var` and `/private/var`, just as the filter does. An exact key lookup could leave
+  the replacement hidden. Both expiry tests check that the initial read actually hid the row.
+- **Why:** Guessing from the first read could hide a real replacement. With no known date a ghost can briefly
+  show. An identical replacement with the same date must not stay hidden indefinitely.
+- **Don't break:** Preserve words, lines underneath, other checkboxes, quick reuse and editor Undo.
+  FolderTodosTests covers `testReadingTheAdditionAfterDroppingANewTodoDoesNotShowItAgain`,
+  `testExternalReplacementAfterDrop`, `testIdenticalReplacementIsRecheckedWithoutAnotherRead`,
+  `testIdenticalReplacementExpiresAcrossPrivatePathAlias`,
+  `testDroppingOneBlankKeepsItsTwin`, `testOlderCheckboxCannotConfirmNewAddition`,
+  `testQuickReuseKeepsTheNewEdit` and `testEditorUndoRestoresDroppedRow`.
+
 ## Saving notes
 
 ### 2026-12-26: Wait for the save queued behind the recovery copy
@@ -181,6 +211,23 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   come down, and shows the cloud again, not a failure. The ring stays left to right, or it would start at the bottom in
   Hebrew. Tests: `ICloudDownloadTests`. Real iCloud progress and stopping can only be tried on a device.
 
+## Folder scans
+
+### 2026-12-27: Keep a late scan from replacing a newer folder listing
+
+- **Before:** A completed refresh cleared its ID. An older scan could put back deleted entries, including
+  children of a folder removed by a parent scan.
+- **Now:** SearchIndex.swift retains the newest request per folder while scans overlap, including folders
+  visited in a deep scan or recursively removed from the index. A rebuild starts a fresh generation.
+  It also tracks completed listings so a stale parent removal preserves a recreated child and its ancestors.
+  A request for a missing folder must still allow removal.
+- **Why:** Independent walks can return out of order. Only a newer listing of the same folder or its removal
+  supersedes a scan. A shallow parent listing does not read a child's files.
+- **Don't break:** Keep unrelated edits and both orders of deep and direct scans. SearchIndexTests covers
+  `testAnOlderFolderScanCannotBringBackADeletedNote`, `testShallowParentScanLeavesExternalChildEditIntact`,
+  `testLateDeepParentScanRespectsNewerChild`, `testLateChildScanRespectsNewerDeepParent`,
+  `testLateChildScanCannotRepopulateDeletedParent` and `testLateParentRemovalKeepsRecreatedChild`.
+
 ## Links and file moves
 
 ### 2026-12-26: Restore a missing link target on quick Undo and Redo of a single note move
@@ -195,5 +242,5 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   `testLinklessSourceDoesNotNominateAReplacementForLinkEdits`. LinkUpdateTests.swift checks candidate URLs in
   `testSettlingCannotReplaceAnIndexedSourceWithOlderLinkText` and
   `testUnknownArrivalCannotInheritThePreviousOccupantsLinks`.
-- **Pre-existing cases left alone:** folder moves, a second same-named note also missing from the index,
-  late older scans in `newestRefresh` and AsciiDoc `link:link[...]`.
+- **Pre-existing cases left alone:** folder moves, a second same-named note also missing from the index
+  and AsciiDoc `link:link[...]`.

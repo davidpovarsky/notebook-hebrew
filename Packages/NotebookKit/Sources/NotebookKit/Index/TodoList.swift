@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 
 /// Every open to-do in the locations, for the To-dos list and their notifications. Read off the main thread from the
 /// text search already keeps of every note, after it changed; a note that didn't change since isn't read again.
@@ -121,6 +122,13 @@ final class TodoList {
 
     // MARK: - Changes not yet read
 
+    /// Shared with the coordinated writer. The row can be dropped before the write finishes.
+    final class FolderAddition: Sendable {
+        private let saved = Mutex<(line: Int, modified: Date?)?>(nil)
+        var written: (line: Int, modified: Date?)? { saved.withLock { $0 } }
+        func record(line: Int, modified: Date?) { saved.withLock { $0 = (line, modified) } }
+    }
+
     /// A change Notebook just made to a to-do, shown until its note has been read again.
     private struct Patch {
         var url: URL
@@ -132,8 +140,10 @@ final class TodoList {
         /// The to-do after the change; nil once it is done or deleted.
         var todo: Todo?
         var until: Date
-        /// A to-do Notebook just added: shown until its note is read again, also when the list doesn't have it yet.
+        /// A to-do just added, kept until a reading has it, even if it was already dropped.
         var added: Item?
+        var addition: FolderAddition? = nil
+        var dropped: Bool { added != nil && todo == nil }
     }
 
     @ObservationIgnored private var patches: [Patch] = []
@@ -151,23 +161,56 @@ final class TodoList {
             guard patch.added != nil else { return patch.source == todo.source }
             return patch.line == old.line && (patch.source == todo.source || patch.todo?.source == todo.source)
         }
-        var added = patches.first(where: isThis)?.added
+        let pending = patches.first(where: isThis)
+        var added = pending?.added
         added?.todo = changed ?? old
         patches.removeAll(where: isThis)
+        if source == nil, !items[index].isLoose, todo.url.lastPathComponent == LooseTodos.fileName,
+           old.text.isEmpty, old.lines.isEmpty {
+            // Remove the selected row once. Reapplying this to the displayed list could take a neighbour.
+            let drop = Patch(url: todo.url, source: todo.source, line: old.line,
+                             modified: added == nil ? items[index].modified : nil, todo: nil,
+                             until: .now.addingTimeInterval(10), added: items[index], addition: pending?.addition)
+            patches.append(drop)
+            expireDrop(drop)
+            items.remove(at: index)
+            onChange?()
+            return
+        }
         patches.append(Patch(url: todo.url, source: todo.source, line: old.line, modified: items[index].modified,
-                             todo: changed, until: .now.addingTimeInterval(10), added: changed == nil ? nil : added))
+                             todo: changed, until: .now.addingTimeInterval(10), added: changed == nil ? nil : added,
+                             addition: pending?.addition))
         show()
     }
 
     /// Shows a to-do Notebook just added at once, before its note is read again: after the others of its note. It goes
     /// once a reading of the note after the one shown now has it.
-    func add(_ item: Item) {
+    func add(_ item: Item, addition: FolderAddition? = nil) {
         var item = item
         item.modified = item.isLoose ? shownLoose?.modified : items.first { FileNode.samePath($0.url, item.url) }?.modified ?? item.modified
         patches.removeAll { FileNode.samePath($0.url, item.url) && $0.source == item.todo.source && $0.line == item.todo.line }
         patches.append(Patch(url: item.url, source: item.todo.source, line: item.todo.line, modified: item.modified, todo: item.todo,
-                             until: .now.addingTimeInterval(10), added: item))
+                             until: .now.addingTimeInterval(10), added: item, addition: addition))
         show()
+    }
+
+    // Let an in-flight read finish with the patch. If the same version is still current, check it
+    // again without the patch so even a replacement with an identical date cannot stay hidden.
+    private func expireDrop(_ drop: Patch) {
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(max(0, drop.until.timeIntervalSinceNow)))
+            await self?.task?.value
+            guard let self, let i = self.patches.firstIndex(where: {
+                $0.dropped && $0.until == drop.until && $0.added?.id == drop.added?.id
+            }) else { return }
+            patches.remove(at: i)
+            // Check both spellings accepted by FileNode.samePath without walking the whole index.
+            let path = HiddenFolders.withoutPrivate(drop.url.path)
+            guard let date = drop.addition?.written?.modified ?? drop.modified,
+                  entries[path]?.modified == date || entries["/private" + path]?.modified == date else { return }
+            isWanted = true
+            if task == nil { readNext() }
+        }
     }
 
     private func show() {
@@ -186,20 +229,37 @@ final class TodoList {
     /// The changes in `items` that a reading may not have caught up with yet.
     /// `read`: `items` is what a reading of the notes found, not what shows.
     private func applyPatches(to items: inout [Item], read: Bool = false) {
+        // Discard the old version before it can acknowledge a second addition at the same place.
+        if read {
+            for patch in patches where patch.dropped {
+                let written = patch.addition?.written
+                guard let date = written?.modified ?? patch.modified else { continue }
+                items.removeAll {
+                    $0.modified == date && $0.todo.line == (written?.line ?? patch.line) &&
+                    $0.todo.source == patch.source && $0.todo.text.isEmpty && $0.todo.lines.isEmpty &&
+                    FileNode.samePath($0.url, patch.url)
+                }
+            }
+        }
         let loose = shownLoose
         patches.removeAll { patch in
+            if patch.dropped { return false } // expireDrop also handles a slow reading.
             if patch.until < .now { return true }
             // One just added goes once a reading has it as it is now: a reading begun before its line was written is
             // of a note changed since, without it.
             if let added = patch.added {
                 guard read, let todo = patch.todo else { return false }
-                return items.contains { FileNode.samePath($0.url, added.url) && $0.todo.source == todo.source }
+                // A previous identical checkbox must not acknowledge a new addition.
+                let line = patch.addition?.written?.line ?? patch.line
+                return items.contains {
+                    FileNode.samePath($0.url, added.url) && $0.todo.source == todo.source && (patch.addition == nil || $0.todo.line == line)
+                }
             }
             // Read again since the change: the note says what it says now.
             return items.contains { FileNode.samePath($0.url, patch.url) && $0.modified != patch.modified }
                 || loose.map { FileNode.samePath($0.url, patch.url) && $0.modified != patch.modified } == true
         }
-        for patch in patches {
+        for patch in patches where !patch.dropped {
             // One just added is where it was added: two added a moment apart can say the same, without words yet.
             let found = patch.added == nil ? Self.index(of: patch.source, in: patch.url, near: patch.line, among: items)
                 : items.firstIndex { FileNode.samePath($0.url, patch.url) && $0.todo.source == patch.source && $0.todo.line == patch.line }

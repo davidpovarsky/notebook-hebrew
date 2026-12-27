@@ -316,7 +316,7 @@ extension Workspace {
     private func throwAwayNow(_ url: URL, asking: FileChange.Remembered? = nil, unlessAsMade made: FileSnapshot? = nil) async -> URL? {
         let trashed = await trashNow(url)
         if trashed.done {
-            if trashed.place == nil { beep() }
+            if trashed.place == nil { NotebookKit.beep() }
             return trashed.place
         }
         #if os(iOS)
@@ -326,12 +326,12 @@ extension Workspace {
             rememberedForDeleting[url.path] = asking
             beginLeaving(url)
             deleteQuestions.ask(url)
-            beep()
+            NotebookKit.beep()
             return nil
         }
         if let place = await deleteNow(url).place { return place }
         #endif
-        beep()
+        NotebookKit.beep()
         return nil
     }
 
@@ -355,7 +355,7 @@ extension Workspace {
             return (back, FileNode.listing(of: back))
         }.value
         guard let result else {
-            beep()
+            NotebookKit.beep()
             return nil
         }
         showChanges(in: [folder], adding: result.listing.map { [$0] } ?? [])

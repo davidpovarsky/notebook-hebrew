@@ -65,6 +65,114 @@ final class SearchIndexTests: XCTestCase {
         XCTAssertTrue(index.allFolders().contains { $0.path == picture.path })
     }
 
+    #if DEBUG
+    /// Wait for the first walk, change the disk, then merge the second scan before the first.
+    private func overlap(_ index: SearchIndex, _ location: Location, first: URL, second: URL,
+                         deep: URL? = nil, change: () throws -> Void) async throws {
+        let release = AsyncStream<Void>.makeStream()
+        var scanned = false, finished = 0
+        let markScanned: @MainActor @Sendable () -> Void = { scanned = true }
+        index.onRefreshed = { finished += 1 }
+        index.refreshGate = { _ in
+            // The gate is requested before the walk. Its first next() proves the snapshot is complete.
+            AsyncStream(unfolding: {
+                await markScanned()
+                for await _ in release.stream {}
+                return nil
+            })
+        }
+        defer {
+            release.continuation.finish()
+            index.onRefreshed = nil
+        }
+        let recursive = deep.map { [$0] } ?? []
+        index.refresh(folders: [first], deep: recursive, locations: [location])
+        index.refreshGate = nil
+        try await waitUntil { scanned }
+        try change()
+        index.refresh(folders: [second], deep: recursive, locations: [location])
+        try await waitUntil { finished == 1 }
+        release.continuation.finish()
+        try await waitUntil { finished == 2 }
+    }
+
+    func testAnOlderFolderScanCannotBringBackADeletedNote() async throws {
+        let note = try write("2027/To-dos.md", "- [ ]\n")
+        let folder = note.deletingLastPathComponent()
+        let (index, location) = try await makeIndex()
+        XCTAssertNotNil(index.entry(for: note))
+        try await overlap(index, location, first: folder, second: folder) {
+            try FileManager.default.removeItem(at: note)
+        }
+        XCTAssertNil(index.entry(for: note))
+    }
+
+    func testShallowParentScanLeavesExternalChildEditIntact() async throws {
+        let note = try write("2027/Plan.md", "Old")
+        let (index, location) = try await makeIndex()
+        try write("2027/Plan.md", "Written outside Notebook")
+        try await overlap(index, location, first: note.deletingLastPathComponent(), second: library) {
+            try write("Other.md", "Another note")
+        }
+        XCTAssertEqual(index.entry(for: note)?.text, "Written outside Notebook")
+        XCTAssertEqual(index.entry(for: library.appendingPathComponent("Other.md"))?.text, "Another note")
+    }
+
+    func testLateDeepParentScanRespectsNewerChild() async throws {
+        let note = try write("2027/Plan.md", "Old")
+        let (index, location) = try await makeIndex()
+        let sibling = try write("2028/Other.md", "Independent")
+        try await overlap(index, location, first: library, second: note.deletingLastPathComponent(), deep: library) {
+            try write("2027/Plan.md", "New child")
+        }
+        XCTAssertEqual(index.entry(for: note)?.text, "New child")
+        XCTAssertEqual(index.entry(for: sibling)?.text, "Independent")
+    }
+
+    func testLateChildScanRespectsNewerDeepParent() async throws {
+        let note = try write("2027/Plan.md", "Old")
+        let (index, location) = try await makeIndex()
+        try await overlap(index, location, first: note.deletingLastPathComponent(), second: library, deep: library) {
+            try write("2027/Plan.md", "New parent")
+        }
+        XCTAssertEqual(index.entry(for: note)?.text, "New parent")
+    }
+
+    func testLateChildScanCannotRepopulateDeletedParent() async throws {
+        let note = try write("2027/Races/Plan.md", "Old")
+        let (index, location) = try await makeIndex()
+        let parent = library.appendingPathComponent("2027")
+        try await overlap(index, location, first: note.deletingLastPathComponent(), second: library) {
+            try FileManager.default.removeItem(at: parent)
+        }
+        XCTAssertNil(index.entry(for: parent))
+        XCTAssertNil(index.entry(for: note))
+    }
+
+    func testLateParentRemovalKeepsRecreatedChild() async throws {
+        let note = try write("2027/Races/Plan.md", "Old")
+        let sibling = try write("2027/Gone.md", "Gone")
+        let (index, location) = try await makeIndex()
+        let parent = library.appendingPathComponent("2027")
+        let child = note.deletingLastPathComponent()
+        try FileManager.default.removeItem(at: parent)
+        try await overlap(index, location, first: library, second: child) {
+            try write("2027/Races/Plan.md", "Recreated")
+        }
+        XCTAssertEqual(index.entry(for: note)?.text, "Recreated")
+        XCTAssertNotNil(index.entry(for: child))
+        XCTAssertNotNil(index.entry(for: parent))
+        XCTAssertNil(index.entry(for: sibling))
+
+        // A real removal must still reach the child through both parent listings.
+        try FileManager.default.removeItem(at: parent)
+        try await overlap(index, location, first: library, second: child) {}
+        XCTAssertNil(index.entry(for: parent))
+        XCTAssertNil(index.entry(for: child))
+        XCTAssertNil(index.entry(for: note))
+    }
+    #endif
+
     func testSearchListsTheBestAsSortingThemAllWould() async throws {
         let start = Date(timeIntervalSince1970: 1_700_000_000)
         let names = ["plan", "Plan B", "trip plan", "planets", "the-plan", "airplane", "p l a n", "pan", "Plum and nuts", "explain"]

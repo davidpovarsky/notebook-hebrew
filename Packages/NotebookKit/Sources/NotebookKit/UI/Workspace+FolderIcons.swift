@@ -34,7 +34,7 @@ extension Workspace {
         changeFiles { [self] follow in
             let folder = follow(url)
             let written = await Task.detached(priority: .userInitiated) { FolderIcons.write(icon, to: folder) }.value
-            if !written { beep() }
+            if !written { NotebookKit.beep() }
             readAgain([folder.deletingLastPathComponent()])
         }
     }
