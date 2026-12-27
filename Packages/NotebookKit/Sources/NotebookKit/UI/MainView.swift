@@ -55,12 +55,12 @@ struct MainView: View {
         }
         .navigationTitle(workspace.currentTitle)
         .overlay { PaletteHost(workspace: workspace, actions: paletteActions) }
-        .alert(conflictTitle, isPresented: Binding(get: { workspace.note?.conflict != nil }, set: { _ in }), presenting: workspace.note?.conflict) { _ in
-            Button(String(localized: "Keep Both", bundle: .module)) { workspace.resolveConflict(.keepBoth) }
-            Button(String(localized: "Keep This Version", bundle: .module)) { workspace.resolveConflict(.keepThis) }
-            Button(String(localized: "Use the Other Version", bundle: .module)) { workspace.resolveConflict(.takeOther) }
-        } message: { conflict in
-            Text(String(localized: "It changed on \(conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.", bundle: .module))
+        .alert(conflictTitle, isPresented: Binding(get: { workspace.note?.conflict != nil }, set: { _ in }), presenting: workspace.conflictQuestion) { question in
+            Button(String(localized: "Keep Both", bundle: .module)) { workspace.resolveConflict(.keepBoth, for: question) }
+            Button(String(localized: "Keep This Version", bundle: .module)) { workspace.resolveConflict(.keepThis, for: question) }
+            Button(String(localized: "Use the Other Version", bundle: .module)) { workspace.resolveConflict(.takeOther, for: question) }
+        } message: { question in
+            Text(String(localized: "It changed on \(question.conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.", bundle: .module))
         }
     }
 

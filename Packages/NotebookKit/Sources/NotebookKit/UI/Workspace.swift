@@ -3038,10 +3038,13 @@ public final class Workspace: NSObject {
         if quitting { note.close() } else { note.saveNow() }
     }
 
-    func resolveConflict(_ resolution: NoteDocument.Resolution) {
-        guard let note else { return }
+    var conflictQuestion: (document: NoteDocument, conflict: NoteDocument.Conflict)? {
+        note.flatMap { document in document.conflict.map { (document, $0) } }
+    }
+
+    func resolveConflict(_ resolution: NoteDocument.Resolution, for question: (NoteDocument, NoteDocument.Conflict)? = nil) {
+        guard let (note, conflict) = question ?? conflictQuestion, self.note === note, note.accepts(conflict) else { return }
         if editor.embeddedContentBinding != nil {
-            guard let conflict = note.conflict else { return }
             resolveEmbeddedContentConflict(resolution, document: note, editor: editor, approvedConflict: conflict) { [weak self, weak note] in
                 note != nil && self?.note === note
             }

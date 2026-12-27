@@ -37,7 +37,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     @ObservationIgnored private var taken: String
     @ObservationIgnored private(set) var savedText: String
     // A separate iCloud version can coexist with the unchanged file, including a Latin-1 base.
-    @ObservationIgnored private var savedBytes: Data?
+    @ObservationIgnored private(set) var savedBytes: Data?
     /// The editor this note was last typed in, and which of the notes it showed was this one (its `loadCount`): what
     /// is typed there is taken from it only when the note needs its text, not with every key (`typed(in:)`).
     @ObservationIgnored private weak var typingEditor: EditorController?
@@ -60,10 +60,13 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     // A read can finish between the answer and its write. Keep both inputs until the write wins.
     private typealias Decision = (other: Conflict, local: String, answer: Resolution)
     @ObservationIgnored private var decision: Decision?
+    @ObservationIgnored private var protection: (local: String, incoming: Conflict)?
+    private var hasChoice: Bool { conflict != nil || decision != nil || protection != nil }
     @ObservationIgnored private var versionQuery = 0
     @ObservationIgnored private let copies = Mutex<[Data: URL]>([:])
     #if DEBUG
     @ObservationIgnored let kbFailCopy = Mutex<Data?>(nil)
+    @ObservationIgnored var kbProtectionReady: (((Conflict) -> Void) -> Void)?
     @ObservationIgnored var kbReadReady: ((Data, @escaping (Bool) -> Void) -> Void)?
     #endif
     /// Called when the file changed on disk and the new text was taken in.
@@ -155,7 +158,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     }
 
     static func keepConflictedDrafts() {
-        for note in all.allObjects where !note.isClosed && (note.conflict != nil || note.decision != nil) { note.keepIfNotWritten() }
+        for note in all.allObjects where !note.isClosed && note.hasChoice { note.keepIfNotWritten() }
     }
 
     /// Where notes are read and written. The coordinated reads and writes wait for iCloud without holding a thread.
@@ -233,8 +236,8 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         saveTimer = nil
         if conflict != nil {
             conflict = nil
-            // With nothing typed here, the other version stays in iCloud and is asked about next time.
-            if hasUnsavedChanges { keepBoth() }
+            // Even a clean draft may have disappeared from disk. The copy worker checks first.
+            keepBoth()
         }
         wantsSave = true
         next()
@@ -384,7 +387,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
 
     private func saveSoon() {
         // The renderer may drain after the background copy has started.
-        if conflict != nil, Self.mayBeEnded || keptCopy != nil { keepIfNotWritten() }
+        if hasChoice, Self.mayBeEnded || keptCopy != nil { keepIfNotWritten() }
         saveTimer?.invalidate()
         saveTimer = Timer.scheduledTimer(withTimeInterval: Self.saveDelay, repeats: false) { [weak self] _ in
             MainActor.assumeIsolated { self?.saveNow() }
@@ -441,7 +444,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
             for copy in heldCopies { history?.keep(copy.text, of: url, at: copy.date) }
             heldCopies = []
         }
-        if moves == 0, hasUnsavedChanges { saveNow() }
+        if moves == 0, decision != nil || hasUnsavedChanges { saveNow() }
         updateWriting()
     }
 
@@ -514,7 +517,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         case settled
         case ask(Conflict)
         /// What was typed here went into a copy next to the note, which says this.
-        case keptBoth(String)
+        case keptBoth(String, Data?)
         /// It couldn't be written, for this reason when the system gave one; `copying`: the copy that keeps both next to
         /// it couldn't (`keepBoth`).
         case notWritten(String?, copying: Bool)
@@ -543,7 +546,8 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         if let settling {
             self.settling = nil
             cancelRetry()
-            return settle(settling)
+            if case .resolved(nil) = settling { wantsSave = true }
+            else { return settle(settling) }
         }
         // Respect an announced deletion. Keep the chosen draft next to the former original.
         if decision != nil, deletedFrom != nil, isDeleted.withLock({ $0 }) {
@@ -569,7 +573,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         }
         wantsRead = false
         // The note says what was typed after all: the copy kept meanwhile isn't needed.
-        if let kept = keptCopy, isLoaded, conflict == nil, decision == nil, !hasUnsavedChanges {
+        if let kept = keptCopy, isLoaded, !hasChoice, !hasUnsavedChanges {
             keptCopy = nil
             return throwAway(kept)
         }
@@ -635,9 +639,12 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         case .settled:
             wantsSave = true
         case .ask(let other):
+            if protection?.incoming.bytes == other.bytes { protection = nil }
             decision = nil
             if isClosed { keepBoth() } else { conflict = other }
-        case .keptBoth(let disk):
+        case .keptBoth(let disk, let bytes):
+            protection = nil
+            savedBytes = bytes
             copies.withLock { $0.removeAll() }
             wantsToKeepUnsaved = false
             decision = nil
@@ -646,6 +653,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
             failedWrites = 0
             noteWhetherChangedSinceOpening()
         case .notWritten(let why, let copying):
+            if let choice = decision, settling == nil, !isClosed, choice.answer != .takeOther {
+                return finish(.ask(choice.other))
+            }
             whyNotWritten = why
             failedCopying = copying
             failedWrites += 1
@@ -672,7 +682,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
                 // is still on screen, or tried again.
                 guard let copy else { break }
                 keptCopy = UnsavedNotes.Copy(url: copy, text: mine)
-                if conflict != nil, mine != text { wantsToKeepUnsaved = true }
+                if hasChoice, mine != text { wantsToKeepUnsaved = true }
                 Self.onUnsaved?(unsaved)
             } else {
                 wantsSave = false
@@ -735,7 +745,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// Notebook went out of sight: a note that couldn't be written as it went, still open or still to be tried again,
     /// keeps what was typed now. A conflict also holds a save, even before any write has failed.
     private func keepIfNotWritten() {
-        guard conflict != nil || decision != nil || (failedWrites > 0 && hasUnsavedChanges),
+        guard hasChoice || (failedWrites > 0 && hasUnsavedChanges),
               !isEmpty, !isAskingAboutUnsaved, keptCopy?.text != text else { return }
         wantsToKeepUnsaved = true
         next()
@@ -807,17 +817,18 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         guard !isDeleted.withLock({ $0 }) else { return .failed }
         // Never written over a change made elsewhere, nor over what can't be read to see. (Gone without a word, it is
         // written again.)
-        let output: Data
-        if let choice, choice.answer == .takeOther, mine.utf8.elementsEqual(choice.other.otherText.utf8) {
-            output = choice.other.bytes
-        } else {
-            output = Data(mine.utf8)
+        var output = Data(mine.utf8)
+        if let choice {
+            let other = choice.answer == .takeOther
+            let original = other ? choice.other.bytes : baseBytes
+            if let original, output.elementsEqual((other ? choice.other.otherText : base).utf8) { output = original }
         }
         let current = try? Data(contentsOf: url)
         if let bytes = current, let disk = Self.decode(bytes) {
             if let choice {
                 guard choice.other.matches(bytes, base: baseBytes) else { return .changed(bytes, modified: Self.modificationDate(url)) }
                 if bytes == output { return .written(mine, output, modified: Self.modificationDate(url)) }
+                guard FileManager.default.isWritableFile(atPath: url.path) else { return .notWritten(nil, copying: false) }
             } else if disk != base { return .changed(bytes, modified: Self.modificationDate(url)) }
         } else if current != nil || FileManager.default.fileExists(atPath: url.path) {
             return choice == nil ? .unreadable : .notWritten(nil, copying: false)
@@ -866,40 +877,22 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// merged when the two touched different lines (and the merge saved), else asked about, or, with no one left to ask,
     /// both kept (`keepBoth`).
     private func takeIn(_ bytes: Data, modified: Date?) {
-        guard let disk = Self.decode(bytes) else { return }
-        let incoming = Conflict(otherText: disk, bytes: bytes,
-                                source: String(localized: "another device", bundle: .module), date: modified ?? self.modified)
+        guard protection == nil, let disk = Self.decode(bytes) else { return }
+        var incoming: Conflict {
+            Conflict(otherText: disk, bytes: bytes, source: String(localized: "another device", bundle: .module), date: modified ?? self.modified)
+        }
         if let previous = decision?.other ?? conflict {
             guard !previous.matches(bytes, base: savedBytes) else { return }
-            // A different version must not inherit the previous answer, even on disjoint lines.
-            let prior = decision.flatMap { $0.answer == .takeOther ? $0.local : nil }
-            // Typing after Use Other belongs to a third draft. Keep it too before restoring the local one.
-            let edits = prior != nil && !text.utf8.elementsEqual(previous.otherText.utf8) ? Data(text.utf8) : nil
-            if edits != nil { keepCopy(text) } // A failed sibling must not erase typing after Use Other.
-            let local = prior ?? text
+            // Use Other already installed a live draft. Protect the earlier local text without touching the editor.
+            let local = decision.flatMap { $0.answer == .takeOther ? $0.local : nil } ?? text
             versionQuery += 1
-            settling = nil
+            protection = (local, incoming)
             decision = nil
             if conflict != nil { conflict = nil }
-            if !text.utf8.elementsEqual(local.utf8) {
-                text = local
-                noteWhetherChangedSinceOpening()
-                if !isClosed { onExternalChange?(local) }
-            }
-            let url = url, device = Self.deviceName
-            work { finish in
-                Self.fileQueue.addOperation {
-                    let remoteSafe = self.writeCopy(of: url, from: previous.source, bytes: previous.bytes)
-                    let localSafe = self.writeCopy(of: url, from: device, bytes: Data(local.utf8))
-                    let editsSafe = edits.map { self.writeCopy(of: url, from: device, bytes: $0) } ?? true
-                    guard remoteSafe && localSafe && editsSafe else { return finish(.ask(previous)) }
-                    if previous.separateVersion { Self.resolveVersions(at: url, matching: previous.bytes) }
-                    finish(.ask(incoming))
-                }
-            }
+            settling = .resolved(copying: previous)
             return
         }
-        guard disk != savedText else { return }
+        guard disk != savedText else { savedBytes = bytes; return }
         if let modified { self.modified = modified }
         // Native source can still equal its saved version while an original renderer owns uncommitted fields.
         // Keep the incoming source in the original conflict instead of replacing the editor beneath that input.
@@ -951,23 +944,31 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         let origin = deletedFrom ?? noticedAt
         let intent = NSFileAccessIntent.readingIntent(with: url, options: .withoutChanges)
         work { finish in
-            if case .resolved(let copying) = settling {
+            if case .resolved(let other?) = settling {
+                let pending = protection, device = Self.deviceName
+                #if DEBUG
+                if pending != nil { kbProtectionReady?(offerVersion) }
+                #endif
                 Self.fileQueue.addOperation {
-                    if let copying, !self.writeCopy(of: url, from: copying.source, bytes: copying.bytes) {
-                        return finish(.ask(copying))
-                    }
-                    finish(.settled)
+                    let remote = self.writeCopy(of: url, from: other.source, bytes: other.bytes)
+                    let local = pending.map { self.writeCopy(of: url, from: device, bytes: Data($0.local.utf8)) } ?? true
+                    guard remote && local else { return finish(.ask(other)) }
+                    guard let pending else { return finish(.settled) }
+                    if other.separateVersion { Self.resolveVersions(at: url, matching: other.bytes) }
+                    finish(.ask(pending.incoming))
                 }
             } else if case .keepingBoth(let mine, let device) = settling {
+                let earlier = protection?.local
                 NSFileCoordinator(filePresenter: self).coordinate(with: [intent], queue: Self.fileQueue) { error in
-                    let disk = error == nil ? (try? Data(contentsOf: intent.url)).flatMap(Self.decode) : nil
+                    let bytes = error == nil ? try? Data(contentsOf: intent.url) : nil
+                    let disk = bytes.flatMap(Self.decode)
                     // Next to where the note is now, or, said to be deleted (and maybe moved into the Trash), where it was.
                     let note = origin ?? (self.isDeleted.withLock { $0 } ? url : intent.url)
                     // Written once the note is let go of.
                     Self.fileQueue.addOperation {
-                        guard disk != mine else { return finish(.keptBoth(mine)) }
-                        let kept = self.writeCopy(of: note, from: device, bytes: Data(mine.utf8))
-                        finish(kept ? .keptBoth(disk ?? mine) : .notWritten(nil, copying: true))
+                        let safe = earlier.map { self.writeCopy(of: note, from: device, bytes: Data($0.utf8)) } ?? true
+                        let kept = disk?.utf8.elementsEqual(mine.utf8) == true || self.writeCopy(of: note, from: device, bytes: Data(mine.utf8))
+                        finish(safe && kept ? .keptBoth(disk ?? mine, bytes) : .notWritten(nil, copying: true))
                     }
                 }
             }
@@ -989,7 +990,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         guard let copy = FileOperations.createNoteWithoutOverwriting(in: url.deletingLastPathComponent(), title: name,
                                                                     data: bytes, syntax: NoteSyntax(url: url)) else { return false }
         copies.withLock { $0[bytes] = copy }
-        return true
+        return (try? Data(contentsOf: copy)) == bytes
     }
 
     /// This Mac's or device's name, as the Finder and the Files app say it.
@@ -1011,40 +1012,53 @@ public final class NoteDocument: NSObject, NSFilePresenter {
 
     /// An unreadable version stays unresolved for a later notice. Neither it nor a duplicate can hide the next one.
     private func checkForConflictVersions() {
-        guard decision == nil, conflict == nil else { return }
-        let url = url, query = versionQuery, local = text
+        guard !hasChoice else { return }
+        let url = url, query = versionQuery, local = localBytes
         Self.fileQueue.addOperation {
             for other in NSFileVersion.unresolvedConflictVersionsOfItem(at: url) ?? [] {
-                guard let bytes = Self.readBytes(other.url), !bytes.elementsEqual(local.utf8),
+                guard let bytes = Self.readBytes(other.url), bytes != local,
                       let otherText = Self.decode(bytes) else { continue }
                 let source = other.localizedNameOfSavingComputer ?? String(localized: "another device", bundle: .module)
                 let found = Conflict(otherText: otherText, bytes: bytes, separateVersion: true, source: source, date: other.modificationDate)
                 DispatchQueue.main.async {
-                    guard !self.isClosed, self.url == url, self.versionQuery == query, self.conflict == nil else { return }
-                    if bytes.elementsEqual(self.text.utf8) { return self.checkForConflictVersions() }
-                    self.conflict = found
+                    if self.url == url, self.versionQuery == query { self.offerVersion(found) }
                 }
                 return
             }
         }
     }
 
+    private var localBytes: Data {
+        if let savedBytes, text.utf8.elementsEqual(savedText.utf8) { return savedBytes }
+        return Data(text.utf8)
+    }
+
+    private func offerVersion(_ found: Conflict) {
+        guard !isClosed, !hasChoice else { return }
+        if found.bytes == localBytes { return checkForConflictVersions() }
+        conflict = found
+    }
+
+    func accepts(_ displayed: Conflict) -> Bool { !isClosed && conflict?.bytes == displayed.bytes }
+
     enum Resolution { case keepThis, takeOther, keepBoth }
 
     /// Settles a conflict; returns the text to show. The rest is done off the main thread (`settle`), and then this
     /// note's text is saved over what is on disk.
     func resolve(_ resolution: Resolution) -> String {
-        guard let conflict else { return text }
-        // Use the Other, or Keep This, can be taken back from the versions, even after a relaunch.
-        versionQuery += 1
-        decision = (conflict, text, resolution)
-        keepVersions(theirs: conflict.otherText)
-        if resolution == .takeOther {
-            text = conflict.otherText
-            noteWhetherChangedSinceOpening()
+        guard let conflict, !isClosed else { return text }
+        // A failed protection owns both earlier versions. Retry it before accepting any answer.
+        if protection == nil {
+            versionQuery += 1
+            decision = (conflict, text, resolution)
+            keepVersions(theirs: conflict.otherText)
+            if resolution == .takeOther {
+                text = conflict.otherText
+                noteWhetherChangedSinceOpening()
+            }
         }
         self.conflict = nil
-        settling = .resolved(copying: resolution == .keepBoth ? conflict : nil)
+        settling = .resolved(copying: protection != nil || resolution == .keepBoth ? conflict : nil)
         next()
         return text
     }
@@ -1118,7 +1132,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// Keeps the note among those quitting waits for while it is writing, or holds what was typed during a move. A note
     /// left stops hearing about its file once it is done.
     private func updateWriting() {
-        if isWorking || retryTimer != nil || isAskingAboutUnsaved || (moves > 0 && hasUnsavedChanges) {
+        if isWorking || retryTimer != nil || isAskingAboutUnsaved || (moves > 0 && (decision != nil || hasUnsavedChanges)) {
             guard !Self.writing.contains(self) else { return }
             Self.writing.append(self)
             #if os(iOS)

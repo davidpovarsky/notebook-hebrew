@@ -73,6 +73,7 @@ versions follow [semantic versioning](https://semver.org).
 ### Fixed
 
 - Fixed a case where choosing Keep Both or Keep This Version could replace some of your words with the other version’s text.
+- If another change arrives while you answer, copies of the earlier versions stay next to the note.
 - Fixed a case where dismissing a blank to-do that failed to save could delete another to-do and the text under it.
 - On iPad and iPhone, the Apple Notes folder is in the sidebar once, instead of once more after every update of the app.
   Extra ones from before go by themselves; no note or folder is deleted.

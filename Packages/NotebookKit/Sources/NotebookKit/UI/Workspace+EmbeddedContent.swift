@@ -364,7 +364,7 @@ extension Workspace {
             guard isCurrent(), target.loadCount == expectedLoad else {
                 throw NotebookEmbeddedContentLifecycleError.changedDocument
             }
-            guard sameEmbeddedContentConflict(document.conflict, approvedConflict) else {
+            guard document.accepts(approvedConflict) else {
                 throw NotebookEmbeddedContentLifecycleError.changedConflict
             }
             try await target.drainEmbeddedContentInput()
@@ -373,7 +373,7 @@ extension Workspace {
             }
             // A newer remote version can arrive while its original fields are being drained. A decision approved
             // for the previous version never authorizes accepting or overwriting that new conflict.
-            guard sameEmbeddedContentConflict(document.conflict, approvedConflict) else {
+            guard document.accepts(approvedConflict) else {
                 throw NotebookEmbeddedContentLifecycleError.changedConflict
             }
             document.update(text: target.text)
@@ -383,11 +383,6 @@ extension Workspace {
             try await target.flushEmbeddedContent()
         }
         reportEmbeddedContentResult(task)
-    }
-
-    private func sameEmbeddedContentConflict(_ current: NoteDocument.Conflict?, _ approved: NoteDocument.Conflict) -> Bool {
-        guard let current else { return false }
-        return current.bytes == approved.bytes
     }
 
     /// Validates that a host remapper did not leave any active identity shared with the original note.

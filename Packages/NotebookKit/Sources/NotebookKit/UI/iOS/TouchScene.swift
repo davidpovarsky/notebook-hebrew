@@ -79,12 +79,12 @@ struct TouchRootView: View {
         .copiedCapsule(workspace)
         .onChange(of: sizeClass, initial: true) { _, size in workspace.showsPhoneScreens = size == .compact }
         .quickLookPreview($workspace.quickLookURL)
-        .alert(conflictTitle, isPresented: Binding(get: { workspace.note?.conflict != nil }, set: { _ in }), presenting: workspace.note?.conflict) { _ in
-            Button(String(localized: "Keep Both", bundle: .module)) { workspace.resolveConflict(.keepBoth) }
-            Button(String(localized: "Keep This Version", bundle: .module)) { workspace.resolveConflict(.keepThis) }
-            Button(String(localized: "Use the Other Version", bundle: .module)) { workspace.resolveConflict(.takeOther) }
-        } message: { conflict in
-            Text(String(localized: "It changed on \(conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.", bundle: .module))
+        .alert(conflictTitle, isPresented: Binding(get: { workspace.note?.conflict != nil }, set: { _ in }), presenting: workspace.conflictQuestion) { question in
+            Button(String(localized: "Keep Both", bundle: .module)) { workspace.resolveConflict(.keepBoth, for: question) }
+            Button(String(localized: "Keep This Version", bundle: .module)) { workspace.resolveConflict(.keepThis, for: question) }
+            Button(String(localized: "Use the Other Version", bundle: .module)) { workspace.resolveConflict(.takeOther, for: question) }
+        } message: { question in
+            Text(String(localized: "It changed on \(question.conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.", bundle: .module))
         }
         .onChange(of: scenePhase) { _, phase in
             // Out of sight, iOS may end Notebook once it is suspended, or you may swipe it away: a note that can't be

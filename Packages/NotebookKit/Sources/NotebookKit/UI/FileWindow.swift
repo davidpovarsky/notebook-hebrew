@@ -309,7 +309,7 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
         alert.addButton(withTitle: String(localized: "Keep This Version", bundle: .module))
         alert.addButton(withTitle: String(localized: "Use the Other Version", bundle: .module))
         alert.beginSheetModal(for: window) { [weak self] response in
-            guard let self else { return }
+            guard let self, self.note.accepts(conflict) else { return }
             let resolution: NoteDocument.Resolution = switch response {
             case .alertSecondButtonReturn: .keepThis
             case .alertThirdButtonReturn: .takeOther

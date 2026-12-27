@@ -211,20 +211,29 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 - **Before:** A second read of the other version could replace or merge the draft under the question or
   after the answer. Keep Both could save the other device's words in both files. A newer change could
-  also become the base for an overwrite without anyone choosing it.
+  also become the base for an overwrite without anyone choosing it. An old alert could answer a new
+  question, and rolling back Use Other could discard typing or revoke a renderer with pending input.
 - **Now:** NoteDocument compares the original bytes while the question or answer is active and checks the
   disk again inside the coordinated save. Keep Both writes the other bytes to a sibling first. If a new
   version intervenes, the existing copy writer keeps the previous version and the available local draft
   before the same question returns. Those safety copies stay after the next answer. Retries reuse
   a copy only after verifying its bytes. A missing original is recreated exclusively. An explicit
-  deletion keeps the chosen draft beside the former original.
+  deletion keeps the chosen draft beside the former original. An unanswered close checks the file
+  even when the draft still equals the saved text.
+- After Use Other, the new question compares the live draft, including subsequent edits, with the new
+  version. Protection never reloads the editor. If a copy fails, the earlier draft stays owned and the
+  next answer retries protection. A refused Keep This or Keep Both write reopens the question while
+  the note is open. Copies follow the existing “Title (device)” naming and numbering rules.
+- Alert actions check the displayed document and bytes. No iCloud question or answer can intervene
+  during protection. A move retains a pending decision even when the draft equals the saved base.
 - A separate iCloud version can leave the saved file unchanged. Only in that case do the exact base
-  bytes also count as a repeat. Distinct readable versions are offered in turn. Unreadable versions
+  bytes also count as a repeat. Learn the representation on equal-text reads and preserve an
+  unchanged Latin-1 original. Distinct readable versions are offered in turn. Unreadable versions
   stay unresolved for a later check. Resolving matching versions never purges the version store.
 - On Mac resign or iOS suspension, an open conflict or queued decision can now use the existing
-  temporary Unsaved Notes copy even before a write fails. Refresh it as renderer input reaches the
-  draft and let it go after saving. The ordinary history request alone is asynchronous and a held
-  embedded flush can stop before that request.
+  temporary Unsaved Notes copy even before a write fails. Refresh it for edits during either the
+  question or the pending decision and let it go after saving. The ordinary history request is
+  asynchronous and a held embedded flush can stop before that request.
 - **Why:** The editor can finish an embedded edit while a read is in flight. Once the renderer has drained,
   the normal line merge can succeed even though the user chose to keep two separate versions.
 - **Don't break:** Keep all three answers, typed words and embedded edits, unanswered close, background
