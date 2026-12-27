@@ -961,6 +961,10 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
     private enum Refusal { case folder, note, full }
     private func kbRefusal(_ refusal: Refusal, _ answer: NoteDocument.Resolution, newer: Bool) async throws {
         let c = try await kbPlain(.overlap)
+        // The retry schedule is exercised separately. Here stop after the first refusal.
+        let delays = NoteDocument.retryDelays
+        NoteDocument.retryDelays = []
+        defer { NoteDocument.retryDelays = delays }
         let manager = FileManager.default, folder = c.first.deletingLastPathComponent()
         let before = Data((newer ? "Newer" : c.remote).utf8)
         if newer { try FileOperations.replace(c.first, with: before) }
@@ -998,7 +1002,10 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         }
         let siblings = refusal == .folder ? [] : (newer ? [remote, local] : []) + (answer == .keepBoth ? [before] : [])
         try c.files(before, siblings)
-        c.state(c.draft, saved: c.base, conflict: newer && refusal != .folder ? "Newer" : c.remote)
+        let protectionFailed = refusal == .folder && (newer || answer == .keepBoth)
+        c.state(c.draft, saved: c.base, conflict: protectionFailed ? c.remote : nil)
+        XCTAssertTrue(c.note.hasChoice)
+        if !protectionFailed { XCTAssertGreaterThan(c.note.failedWrites, 0) }
         if refusal == .full { XCTAssertFalse(FileOperations.failNextWrite.withLock { $0.contains(path) }) }
     }
 
@@ -1010,6 +1017,196 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         for answer in [NoteDocument.Resolution.keepBoth, .keepThis] {
             for newer in [false, true] { try await kbRefusal(refusal, answer, newer: newer) }
         }
+    }
+
+    private enum AfterRefusal: CaseIterable { case retry, close, backgroundClose, save, notice, newer }
+
+    // On 68b545cc the first failure republishes the question instead of scheduling a retry.
+    func testKB2ReadOnlyPrimaryAfterAnswer() async throws { try await kbPrimaryFailures(.note) }
+    func testKB2FullPrimaryAfterAnswer() async throws { try await kbPrimaryFailures(.full) }
+
+    private func kbPrimaryFailures(_ refusal: Refusal) async throws {
+        for answer in [NoteDocument.Resolution.keepThis, .keepBoth] {
+            for end in AfterRefusal.allCases {
+                try await kbPrimary(refusal, answer, end)
+            }
+        }
+    }
+
+    func testKB2SeparateVersionPrimaryAfterAnswer() async throws {
+        for answer in [NoteDocument.Resolution.keepThis, .keepBoth, .takeOther] {
+            try await kbPrimary(.full, answer, .retry, separate: true)
+        }
+        try await kbPrimary(.full, .takeOther, .close, separate: true)
+    }
+
+    private func kbReadOnly(_ file: URL) throws -> () -> Void {
+        let manager = FileManager.default
+        let mode = try XCTUnwrap(try manager.attributesOfItem(atPath: file.path)[.posixPermissions] as? NSNumber)
+        try manager.setAttributes([.posixPermissions: 0o444], ofItemAtPath: file.path)
+        XCTAssertThrowsError(try FileHandle(forWritingTo: file))
+        return {
+            do { try manager.setAttributes([.posixPermissions: mode], ofItemAtPath: file.path) }
+            catch { XCTFail("Could not restore note permissions: \(error)") }
+        }
+    }
+
+    private func kbPrimary(_ refusal: Refusal, _ answer: NoteDocument.Resolution,
+                           _ end: AfterRefusal, separate: Bool = false) async throws {
+        let c = try await kbPlain(separate ? .separateAtBase : .overlap)
+        let recovery = try folder(), previous = UnsavedNotes.folder
+        let background = NoteDocument.mayBeEnded
+        let path = HiddenFolders.withoutPrivate(c.first.path)
+        let restore = refusal == .note ? try kbReadOnly(c.first) : nil
+        UnsavedNotes.keep(in: recovery)
+        var independent: [Data] = []
+        var retry: (() -> Void)?
+        defer {
+            restore?()
+            _ = FileOperations.failNextWrite.withLock { $0.remove(path) }
+            c.note.gates.retry = nil
+            retry?()
+            NoteDocument.mayBeEnded = background
+            UnsavedNotes.keep(in: previous)
+        }
+        let other = Data(c.remote.utf8), disk = separate ? Data(c.base.utf8) : other
+        let siblings = answer == .keepBoth ? [other] : []
+        let editor = c.workspace.editor
+        func type(_ suffix: String) {
+            editor.textView.insertText(suffix, replacementRange: NSRange(location: editor.storage.length, length: 0))
+            c.draft += suffix
+        }
+        func armFailure() {
+            if refusal == .full { _ = FileOperations.failNextWrite.withLock { $0.insert(path) } }
+            c.note.gates.retry = { retry = $0 }
+        }
+        func checkFailure(_ count: Int) throws {
+            XCTAssertEqual(c.note.failedWrites, count)
+            XCTAssertTrue(c.note.hasChoice)
+            c.state(c.draft, saved: c.base)
+            try c.files(disk, siblings)
+            XCTAssertFalse(FileOperations.failNextWrite.withLock { $0.contains(path) })
+        }
+
+        c.note.saveNow() // Cancel the fixture's typing timer while the question still holds saves.
+        armFailure()
+        c.workspace.resolveConflict(answer)
+        if answer == .takeOther { c.draft = c.remote }
+        await c.note.saved()
+        try checkFailure(1)
+        guard let first = retry else { return XCTFail("No retry for the answered version") }
+        retry = nil
+        try await kbHold(c, bytes: disk) {}
+        await c.note.saved()
+        try checkFailure(1)
+
+        func exhaustRetries() async throws {
+            armFailure()
+            first()
+            await c.note.saved()
+            try checkFailure(2)
+            guard let last = retry else { return XCTFail("Missing second retry") }
+            retry = nil
+            armFailure()
+            last()
+            await c.note.saved()
+            try checkFailure(3)
+            XCTAssertNil(retry)
+            c.note.gates.retry = nil
+        }
+
+        if end == .notice || end == .newer {
+            let new = Data("Next version".utf8)
+            if end == .notice {
+                try new.write(to: c.first, options: .atomic)
+                try await kbHold(c, bytes: new) {
+                    type(" before retry")
+                    first()
+                }
+            } else {
+                try await exhaustRetries()
+                try new.write(to: c.first, options: .atomic)
+                type(" after retries")
+                c.note.saveNow()
+            }
+            await c.note.saved()
+            c.state(c.draft, saved: c.base, conflict: "Next version")
+            try c.files(new, [other, Data(c.draft.utf8)])
+            try kbRecovery(recovery, [])
+            c.note.close()
+            await c.note.saved()
+            return
+        }
+        if end == .retry {
+            restore?()
+            if answer != .takeOther { type(" more") }
+            first()
+        } else {
+            try await exhaustRetries()
+            if end != .close {
+                if refusal == .note { NoteDocument.keepConflictedDrafts() }
+                else { NoteDocument.mayBeEnded = true }
+                await c.note.saved()
+                try kbRecovery(recovery, [Data(c.draft.utf8)])
+                if end == .save && answer == .keepBoth {
+                    let files = try FileManager.default.contentsOfDirectory(at: recovery, includingPropertiesForKeys: nil)
+                    let edited = Data("Edited in Files".utf8)
+                    try edited.write(to: XCTUnwrap(files.first))
+                    independent = [edited]
+                }
+            }
+            type(" after retries")
+            if end == .close || end == .backgroundClose {
+                if refusal == .full { _ = FileOperations.failNextWrite.withLock { $0.insert(path) } }
+                if end == .close {
+                    c.workspace.open(c.first.deletingLastPathComponent().appendingPathComponent("Second.md"))
+                    XCTAssertEqual(editor.text, "Second note")
+                } else { c.workspace.saveAll(quitting: true) }
+                await NoteDocument.allWritten()
+                XCTAssertTrue(c.note.isClosed)
+                XCTAssertEqual(c.note.failedWrites, 4)
+                XCTAssertNil(c.note.conflict)
+                try c.files(disk, siblings)
+                try kbRecovery(recovery, [Data(c.draft.utf8)])
+                return
+            }
+            restore?()
+            c.note.saveNow()
+        }
+        try await c.idle()
+        XCTAssertFalse(c.note.hasChoice)
+        c.state(c.draft, saved: c.draft)
+        try c.files(Data(c.draft.utf8), siblings)
+        try kbRecovery(recovery, independent)
+    }
+
+    func testKB2EmbeddedPrimaryRefusalKeepsBindingUntilSaved() async throws {
+        let c = try await kbEmbedded()
+        let restore = try kbReadOnly(c.first), delays = NoteDocument.retryDelays
+        NoteDocument.retryDelays = []
+        defer { restore(); NoteDocument.retryDelays = delays }
+        c.workspace.resolveConflict(.keepBoth)
+        try await c.idle()
+        let local = try c.local, other = Data(c.remote.utf8)
+        c.state(local, saved: c.base)
+        guard c.note.conflict == nil else { return XCTFail("The conflict was answered") }
+        let next = c.first.deletingLastPathComponent().appendingPathComponent("Second.md")
+        c.workspace.open(next)
+        try await c.idle()
+        do {
+            try await c.workspace.saveAllWithEmbeddedContent(quitting: true)
+            XCTFail("A refused save cannot acknowledge embedded input")
+        } catch NotebookEmbeddedContentError.notDurable {}
+        XCTAssertTrue(c.workspace.note === c.note)
+        XCTAssertNotNil(c.workspace.editor.embeddedContentBinding)
+        XCTAssertFalse(c.note.isClosed)
+        c.state(local, saved: c.base)
+        try c.files(other, [other])
+        restore()
+        try await c.workspace.saveAllWithEmbeddedContent(quitting: true)
+        await NoteDocument.allWritten()
+        XCTAssertTrue(c.note.isClosed)
+        try c.files(Data(local.utf8), [other])
     }
 
     // Expected on the earlier trees with equivalent gates: 2a, 2b and 2c lose a captured version
@@ -1104,6 +1301,9 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
     // Permanent sibling refusal traps ff269c72 on R. Base has no protection loop, but lacks
     // these durable versions. All three answers must reach the actual decision about N.
     func testKB2RefusedFolderAllAnswersAndClose() async throws {
+        let delays = NoteDocument.retryDelays
+        NoteDocument.retryDelays = []
+        defer { NoteDocument.retryDelays = delays }
         for answer in [NoteDocument.Resolution.keepThis, .keepBoth, .takeOther] {
             let c = try await kbPlain(.overlap)
             let previous = UnsavedNotes.folder, recovery = try folder()
@@ -1120,9 +1320,9 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
             try kbRecovery(recovery, [other, local])
             c.workspace.resolveConflict(answer)
             try await c.idle()
-            // The primary itself cannot be replaced here. Keep answers reopen the current question.
+            // The primary itself cannot be replaced here. Keep answers stay pending.
             if answer == .takeOther { c.state("Next", saved: "Next") }
-            else { c.state(c.draft, saved: c.base, conflict: "Next") }
+            else { c.state(c.draft, saved: c.base) }
             c.note.close()
             await NoteDocument.allWritten()
             try c.files(new)

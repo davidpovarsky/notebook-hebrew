@@ -209,45 +209,24 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ### 2026-12-27: Keep the whole draft when a conflict is answered
 
-- **Before:** A repeat read could merge the other version into the draft under an open question or
-  after an answer. Keep Both could leave the other device’s words in both files. A stale alert could
-  answer a different question. A field entered while another renderer drained could escape history.
-  The rollback introduced in `23fc07eb` could also revoke a renderer. In `ff269c72` a refused safety
-  copy could make every answer retry it, preventing navigation or quit. Close could forget a displaced
-  version or remove the only recovery of the saved base. In `748c070d` a recheck could forget the
-  previous disk read, a cancelled departure could retire a live renderer, and a dismissed question
-  could leave saving blocked with no way to answer.
-- **Now:** Alert actions check the displayed document and bytes. While a question or decision is active,
-  only those exact bytes count as a repeat. For a separate iCloud version the unchanged base bytes
-  count too. Learn the representation on equal-text reads and keep an untouched Latin-1 original.
-  Check again inside the coordinated save. Respect read-only notes even where atomic replacement
-  would succeed. A missing original is recreated exclusively. An announced deletion keeps the chosen
-  draft beside the former original. A move retains a decision even when the draft equals the base.
-- Keep Both protects the other version before writing. A newer change holds the answer and protects
-  the earlier version and local draft. After Use Other the live draft includes any further edits.
-  Never roll it back. Hold ordinary saves, preserve scheduled retries and recheck the disk before
-  asking again. No iCloud offer or answer intervenes during copying. Offer distinct readable versions
-  in turn, leave unreadable ones unresolved and never purge the version store.
-- Keep exact snapshots through plain close and retry. Carry the worker’s previous read into a
-  recheck and skip bytes still in the original. Check the original even for a clean draft. Leave
-  an unchanged file with a separate iCloud question alone.
-  Reuse a verified copy for each distinct version until settlement, then release the digest index.
-  Try the existing “Title (device)” sibling first, then the existing Unsaved Notes names. Verify the
-  bytes at either destination. If both refuse, keep the question open and the original intact.
-  A failed primary write can reopen the question. Plain close retains the existing retries and
-  Copy Text fallback for the live draft, with no separate clipboard handoff for earlier versions.
-- On Mac resign or iOS suspension, refresh the temporary Unsaved Notes draft during a question or
-  queued answer. Remove a conflict recovery only after verifying the same bytes elsewhere. History
-  remains asynchronous. An outstanding choice prevents empty-note trash. With an embedded editor,
-  navigation, close and quit wait for the answer and a successful flush before retiring input.
-  Before Use Other reloads, recheck every renderer. After three unsettled drains or a stale answer,
-  present the outstanding question again in the main window, a file window or on iPhone and iPad.
-  Keep saves blocked until the user answers the current question.
-- **Why:** A read, another writer or a renderer can run between an answer and its write. Current editor
-  text alone cannot reconstruct each captured version.
+- **Before:** A repeat read could merge the other device’s text into the draft even after an answer.
+  Keep Both could leave the other device’s words in both files. A stale alert could answer a newer
+  question, and input arriving while another renderer drained could escape history.
+- **Now:** Check the displayed document and exact bytes again when answering and writing. For a
+  separate iCloud version, also recognize the unchanged base. Keep Both protects the other version
+  first. Before asking about a new change, verify earlier versions beside the note or in Unsaved
+  Notes. If neither accepts a safety copy, keep the question open and the original intact.
+- A failed write to the original keeps the answer through ordinary retries and later edits. Plain
+  close keeps an unwritten draft in Unsaved Notes. Refresh temporary recovery on resign or suspension
+  and verify matching bytes elsewhere before cleanup. Recheck plain close snapshots against disk.
+- Embedded navigation, close and quit wait for a successful flush. Recheck all renderers before
+  Use Other. After three unsettled drains or a stale answer, show the pending question again.
+- **Why:** A read or another edit can arrive between an answer and its write. A write failure alone
+  supplies no new version to choose between.
 - **Don't break:** Preserve the three existing answers and alert text, automatic merges outside a choice,
-  fresh rewrites after settlement, clean closes and embedded save receipts. The `testKB2` cases in
-  NotebookEmbeddedContentLifecycleTests compare complete files and their multiplicity.
+  fresh rewrites after settlement, clean closes and embedded save receipts. A refused primary write
+  must never reopen the same question. Keep comparing each later save against the approved bytes.
+  The `testKB2` cases in NotebookEmbeddedContentLifecycleTests compare complete files and their multiplicity.
 
 ### 2026-12-26: Wait for the save queued behind the recovery copy
 
