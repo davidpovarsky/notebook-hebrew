@@ -41,25 +41,27 @@ extension Workspace {
         let place = Todos.inserting([source], in: known, document: MarkdownParser.parse(known))
         let after = todos.items.filter { FileNode.samePath($0.url, note) }.map { $0.todo.line + $0.todo.lines.count + 1 }.max() ?? 0
         guard let todo = TodoList.todo([place.source], line: max(place.line, after)) else { return nil }
-        let item = TodoList.Item(url: note, note: SearchSection.displayName(note), modified: entry?.modified, todo: todo)
+        let addition = TodoList.Addition()
+        let item = TodoList.Item(url: note, note: SearchSection.displayName(note), modified: entry?.modified, todo: todo, addition: addition)
         if let editor {
+            var line = place.line
             guard editor.editTodoLines(line: 0, actionName: String(localized: "New To-do", bundle: .module), edit: { text, document, _ in
                 let inserting = Todos.inserting([source], in: text, document: document)
+                line = inserting.line
                 return (inserting.range, inserting.replacement)
             }) else {
                 NotebookKit.beep()
                 return nil
             }
+            addition.record(line: line, text: editor.text, madeNote: false)
             saveNote(showing: note)
         }
-        let addition = TodoList.FolderAddition()
-        todos.add(item, addition: addition)
+        todos.add(item)
         // One added before it said the same before it was typed in: what that one's line became isn't this one's.
         todoRewrites[Self.rewriteKey(item.reference)] = nil
         guard editor == nil else { return item }
-        let reference = item.reference
         writeTodoChange(in: note, { Self.addTodoLine(source, toNote: note, addition: addition) }, failed: { [weak self] in
-            self?.todos.unpatch(reference)
+            self?.todos.unpatch(addition)
         }, whenWritten: { [weak self] in
             // The note may be new: it shows in its folder at once.
             let listing = await Task.detached(priority: .userInitiated) { FileNode.listing(of: note) }.value
@@ -69,12 +71,13 @@ extension Workspace {
     }
 
     /// Writes a to-do's line into a note, making the note when there is none.
-    nonisolated private static func addTodoLine(_ source: String, toNote note: URL, addition: TodoList.FolderAddition) -> TodoChangeOutcome {
+    nonisolated private static func addTodoLine(_ source: String, toNote note: URL, addition: TodoList.Addition) -> TodoChangeOutcome {
         var outcome = TodoChangeOutcome.failed
         var error: NSError?
         NSFileCoordinator().coordinate(writingItemAt: note, options: .forMerging, error: &error) { url in
             var text = ""
-            if FileManager.default.fileExists(atPath: url.path) {
+            let existed = FileManager.default.fileExists(atPath: url.path)
+            if existed {
                 guard let data = try? Data(contentsOf: url), let read = NoteDocument.decode(data) else { return }
                 text = read
             }
@@ -82,9 +85,7 @@ extension Workspace {
             let inserting = Todos.inserting([source], in: string, document: MarkdownParser.parse(string, syntax: NoteSyntax(url: url)))
             let changed = string.replacingCharacters(in: inserting.range, with: inserting.replacement)
             guard FileOperations.write(Data(changed.utf8), to: url) else { return }
-            // Read the new file's date before releasing coordination, with no cached URL properties.
-            let modified = NoteDocument.modificationDate(URL(fileURLWithPath: url.path))
-            addition.record(line: inserting.line, modified: modified)
+            addition.record(line: inserting.line, text: changed, url: url, madeNote: !existed)
             outcome = .written
         }
         return outcome
@@ -95,15 +96,5 @@ extension Workspace {
     func isBeingAdded(_ item: TodoList.Item) -> Bool {
         guard item.todo.text.isEmpty, item.todo.lines.isEmpty, let editing = todoEditing, editing.added != nil else { return false }
         return editing.shows(item)
-    }
-
-    /// A to-do just added to a folder's note went again without having been given words: the note goes too when that
-    /// leaves nothing in it, as it was made for the to-do. Once what is being written has been.
-    func removeFolderTodosNoteIfEmpty(_ note: URL) {
-        guard !isLoose(note), note.lastPathComponent == LooseTodos.fileName, editorShowing(note) == nil else { return }
-        chainTodoWrite { [weak self] in
-            let removed = await Task.detached(priority: .userInitiated) { FileOperations.removeEmptyNote(note) }.value
-            if removed { self?.showChanges(in: [note.deletingLastPathComponent()], removing: [note]) }
-        }
     }
 }

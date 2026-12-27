@@ -11,6 +11,8 @@ enum FileOperations {
     #if DEBUG
     /// How many changes to files were made on the main thread, for tests to see that nothing they do makes any there.
     static let mainThreadWrites = Mutex(0)
+    /// Fail just the next write at each test path, leaving queued writes able to run.
+    static let failNextWrite = Mutex(Set<String>())
     #endif
 
     /// A slow iCloud, for trying out that nothing waits for a change to files: in Debug builds, with
@@ -433,7 +435,10 @@ enum FileOperations {
     /// `Data.write(.atomic)` alone would drop with the old file. Still whole or not at all: the text is written next to
     /// it first and then put in its place.
     static func write(_ data: Data, to url: URL) -> Bool {
-        (try? replace(url, with: data)) != nil
+        #if DEBUG
+        if failNextWrite.withLock({ $0.remove(HiddenFolders.withoutPrivate(url.path)) != nil }) { return false }
+        #endif
+        return (try? replace(url, with: data)) != nil
     }
 
     /// `write`, throwing why it couldn't: a full disk, a folder that can't be written to.

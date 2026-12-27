@@ -64,6 +64,7 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- Fixed a case where dismissing a blank to-do that failed to save could delete another to-do and the text under it.
 - Fixed a case where a new to-do left blank in a folder could reappear after you dismissed it.
 - Fixed a case where links kept pointing to the old folder after you moved a single note and quickly undid and redid the move.
 - A to-do ticked in a widget is only shown as done once that is saved. If it can't be, the widget says so, and to-dos
