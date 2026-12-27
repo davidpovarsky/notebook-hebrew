@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "580c0a829a0c3fc4e219cdcce104447229934830", persist-credentials: false }
+        with: { ref: "4af02e362d9217ebfa30942e19ce740049a43a8f", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
@@ -32,9 +32,9 @@ jobs:
           P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
           export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
           D=Packages/NotebookKit/Tests/NotebookKitTests; C=NotebookKitTests.NotebookEmbeddedContentLifecycleTests
-          for t in $(grep -oE "func testKB2Screen[A-Za-z0-9]+" $D/NotebookEmbeddedContentLifecycleTests.swift | cut -c6-); do for i in 1 2 3; do
+          for t in $(grep -oE "func testKB2(Screen|Every)[A-Za-z0-9]+" $D/NotebookEmbeddedContentLifecycleTests.swift | cut -c6-); do for i in 1 2 3; do
             perl -e 'alarm 200; exec @ARGV' xcrun xctest -XCTest "$C/$t" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1; r=$?
-            echo "SCREENCASE $t $i exit $r"; [ $r = 0 ] || grep -aE "error: -" "$RUNNER_TEMP/o.log" | sed 's/.*Tests\.swift:/T:/' | cut -c1-300 | head -3; done; done
+            echo "SCREENCASE $t $i exit $r$(grep -aq "skipped" "$RUNNER_TEMP/o.log" && echo " SKIPPED")"; [ $r = 0 ] || grep -aE "error: -" "$RUNNER_TEMP/o.log" | sed 's/.*Tests\.swift:/T:/' | cut -c1-300 | head -3; done; done
           for c in $(grep -lE "NoteDocument|Conflict|UnsavedNotes|FileOperations|Workspace" -r $D --include='*Tests.swift' | sed 's/.*\///; s/\.swift//' | grep -v LongNotePerformance | sort -u); do
             perl -e 'alarm 900; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$c" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1; r=$?
             echo "SUITE $c exit $r $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -a "error: -" "$RUNNER_TEMP/o.log" | sed 's/.*Tests\.swift:/  T:/' | cut -c1-330 | head -8; done
@@ -46,7 +46,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "c7e934bc1e478d3ca06a639b36dbbbf4c7ad5f65", persist-credentials: false }
+        with: { ref: "098749d918a6eb4446505de149a4b0cccf6aa569", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
@@ -56,16 +56,16 @@ jobs:
           P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
           export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
           D=Packages/NotebookKit/Tests/NotebookKitTests; C=NotebookKitTests.NotebookEmbeddedContentLifecycleTests
-          for t in $(grep -oE "func testKB2Screen[A-Za-z0-9]+" $D/NotebookEmbeddedContentLifecycleTests.swift | cut -c6-); do for i in 1 2 3; do
+          for t in $(grep -oE "func testKB2(Screen|Every)[A-Za-z0-9]+" $D/NotebookEmbeddedContentLifecycleTests.swift | cut -c6-); do for i in 1 2 3; do
             perl -e 'alarm 200; exec @ARGV' xcrun xctest -XCTest "$C/$t" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1; r=$?
-            echo "SCREENCASE $t $i exit $r"; [ $r = 0 ] || grep -aE "error: -" "$RUNNER_TEMP/o.log" | sed 's/.*Tests\.swift:/T:/' | cut -c1-300 | head -3; done; done
+            echo "SCREENCASE $t $i exit $r$(grep -aq "skipped" "$RUNNER_TEMP/o.log" && echo " SKIPPED")"; [ $r = 0 ] || grep -aE "error: -" "$RUNNER_TEMP/o.log" | sed 's/.*Tests\.swift:/T:/' | cut -c1-300 | head -3; done; done
   screen-mac:
     name: Conflict question in the Mac app, on the screen
     runs-on: xcode-27
     timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "b95a9cd97c9d5651a38f1126c345520ec8e03819", persist-credentials: false }
+        with: { ref: "210907f6fdd686dad9ecf49c754b028033df9e0d", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
