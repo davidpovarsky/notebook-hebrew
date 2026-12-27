@@ -90,7 +90,7 @@ final class ICloudDownloads {
         starting[key] = nil
         stopping[key] = .now.advanced(by: .seconds(3))
         statuses[key] = .remote
-        endTransfer(of: key, cancelling: true)
+        transfers.removeValue(forKey: key)?.progress?.cancel()
         Task.detached(priority: .userInitiated) {
             // One that finished just before the tap is kept.
             guard !Self.read(key).local else { return }
@@ -104,16 +104,10 @@ final class ICloudDownloads {
         guard transfers[key] == nil, stopping[key] == nil, case .downloading = statuses[key] else { return }
         let document = DownloadingDocument(fileURL: key)
         transfers[key] = document
-        document.open { [weak self, weak document] opened in
-            guard let document else { return }
-            if opened { document.close() }
+        Task { [weak self] in
+            if await document.open() { _ = await document.close() }
             if let self, transfers[key] === document { transfers[key] = nil }
         }
-    }
-
-    private func endTransfer(of key: URL, cancelling: Bool = false) {
-        guard let document = transfers.removeValue(forKey: key) else { return }
-        if cancelling { document.progress?.cancel() }
     }
 
     private func startPolling() {
@@ -158,10 +152,7 @@ final class ICloudDownloads {
                                         awaitingStart: awaitingStart, stopping: stopping[url].map { $0 > now } == true)
             // Stopped on purpose, a download hasn't failed, whatever error iCloud keeps for it.
             if status == .failed, stopping[url] != nil { status = .remote }
-            if reading.local {
-                stopping[url] = nil
-                endTransfer(of: url)
-            }
+            if reading.local { stopping[url] = nil }
             if reading.local || reading.downloading || reading.downloadRequested || !awaitingStart {
                 starting[url] = nil
             }
