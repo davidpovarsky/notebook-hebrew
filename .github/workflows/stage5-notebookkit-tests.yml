@@ -16,13 +16,13 @@ env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
-  keepboth:
-    name: Trace Keep both after a conflict
+  plain-mac:
+    name: Small typing fix on the Mac
     runs-on: xcode-27
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "cae3e05fb88db4087f585e4cb1f9213dfa82bece", persist-credentials: false }
+        with: { ref: "9cd5f81e9574571eff93a18e7dc1bcaa05dfef15", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
@@ -31,11 +31,8 @@ jobs:
             build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40)
           P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
           export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
-          C=NotebookKitTests.NotebookEmbeddedContentLifecycleTests; T=testExternalReplacementRetainsRealConflictUntilOriginalInputIsDrained
-          for t in testKBEmbeddedLateRead testKBTypedOverlapLateRead testKBTypedVersionLateRead testKBTypedSavedVersionLateRead testKBTypedNewDiskLateRead; do
-            perl -e 'alarm 300; exec @ARGV' xcrun xctest -XCTest "$C/$t" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/$t.log" 2>&1; echo "FORCED $t exit $?"
-            grep -aE "^KB|Tests\.swift:" "$RUNNER_TEMP/$t.log" | cut -c1-420 | head -90; done
-          n=0; for i in $(seq 1 120); do
-            perl -e 'alarm 120; exec @ARGV' xcrun xctest -XCTest "$C/$T" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/k.log" 2>&1 && continue
-            n=$((n+1)); echo "NATURAL failure in run $i"; [ $n -le 2 ] && grep -aE "^KB|Tests\.swift:" "$RUNNER_TEMP/k.log" | cut -c1-420 | head -110; done
-          echo "NATURAL $n of 120 failed; $(uptime)"
+          run() { perl -e 'alarm 900; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$2" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1
+            echo "$1 $2 exit $? $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -aE "^Test Case .* failed" "$RUNNER_TEMP/o.log" | sed 's/^/  /'; grep -a "error: -" "$RUNNER_TEMP/o.log" | sed 's/^.*Tests\//  /' | cut -c1-330 | head -30; }
+          run FIX PlainParagraphGlyphTests
+          NOTEBOOK_SKIP_QUEUED_GLYPHS=1 run SKIPALL PlainParagraphGlyphTests
+          for c in $(grep -lE "EditorController|MarkdownTextView|EditorHarness|MarkdownParser" -r Packages/NotebookKit/Tests/NotebookKitTests --include='*Tests.swift' | sed 's/.*\///; s/\.swift//' | grep -vE "LongNotePerformance|PlainParagraph" | sort -u); do run EDITOR $c; done
