@@ -16,13 +16,13 @@ env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
-  plain-mac:
-    name: Small typing fix on the Mac
+  keepboth-before:
+    name: Every answer to a conflict, before the fix
     runs-on: xcode-27
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "9cd5f81e9574571eff93a18e7dc1bcaa05dfef15", persist-credentials: false }
+        with: { ref: "7133025a99c07266e889ed8bce7c6e519effab5c", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
@@ -31,8 +31,7 @@ jobs:
             build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40)
           P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
           export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
-          run() { perl -e 'alarm 900; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$2" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1
-            echo "$1 $2 exit $? $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -aE "^Test Case .* failed" "$RUNNER_TEMP/o.log" | sed 's/^/  /'; grep -a "error: -" "$RUNNER_TEMP/o.log" | sed 's/^.*Tests\//  /' | cut -c1-330 | head -30; }
-          run FIX PlainParagraphGlyphTests
-          NOTEBOOK_SKIP_QUEUED_GLYPHS=1 run SKIPALL PlainParagraphGlyphTests
-          for c in $(grep -lE "EditorController|MarkdownTextView|EditorHarness|MarkdownParser" -r Packages/NotebookKit/Tests/NotebookKitTests --include='*Tests.swift' | sed 's/.*\///; s/\.swift//' | grep -vE "LongNotePerformance|PlainParagraph" | sort -u); do run EDITOR $c; done
+          C=NotebookKitTests.NotebookEmbeddedContentLifecycleTests
+          for t in $(grep -oE "func testKB2[A-Za-z0-9]+" Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentLifecycleTests.swift | cut -c6-); do
+            perl -e 'alarm 120; exec @ARGV' xcrun xctest -XCTest "$C/$t" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/$t.log" 2>&1; r=$?
+            echo "CASE $t exit $r"; [ $r = 0 ] || grep -aE "Tests\.swift:[0-9]+: error" "$RUNNER_TEMP/$t.log" | sed 's/.*Tests\.swift:/T:/' | cut -c1-900 | head -6; done
