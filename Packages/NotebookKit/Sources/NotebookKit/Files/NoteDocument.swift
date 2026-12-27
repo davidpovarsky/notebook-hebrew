@@ -77,6 +77,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     public private(set) var isChangedSinceOpening = false
 
     @ObservationIgnored private var saveTimer: Timer?
+    #if DEBUG
+    func cancelAutosaveTimerForTesting() { saveTimer?.invalidate() }
+    #endif
     static let saveDelay: TimeInterval = 0.6
     /// The read in the background, to call off when the note is closed first.
     @ObservationIgnored private var reader: NSFileCoordinator?

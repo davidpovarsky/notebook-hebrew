@@ -257,16 +257,18 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ### 2026-12-27: Rename or move a plain note while typing
 
-- **Before:** Typing during the save could cancel a rename or move and leave a new note named Untitled.
-- **Now:** Only rename and move accept later typing in a note without mini apps. If the note is
-  still dirty, the requested text or a newer local write must have reached disk. The existing
-  move code saves later edits at the final path, including notes inside a folder that moves.
-- **Why:** The save can succeed while the editor already has the next keystroke.
-- **Don't break:** Keep conflicts, outstanding write failures, active flushes, staged receipts,
-  mounts and metadata on the strict path. A clean note still works after Undo or an external edit.
-  Never save a waiting editor's empty placeholder into another note.
-- **Limits:** Typing during a save can still make other actions refuse, as before. Background
-  and quit requests during a move retain their existing behavior.
+- **Before:** Typing during a save could cancel a rename or move and leave a new note named Untitled.
+- **Now:** For notes without mini apps, typing during the save no longer cancels a rename or move.
+  Later edits save normally. If an unsaved edit still has a failed write or conflicts with another
+  version when the move is about to start, Notebook refuses the move and keeps the draft at the old path.
+  After a move, a failed save follows the usual retry and recovery process at the new path.
+- **Why:** The save can succeed while the editor already has the next keystroke. Check for a later
+  failure or conflict after the last wait, before moving the file or its folder.
+- **Don't break:** Keep the snapshot or newer local write check for dirty notes. A clean external
+  update, Undo to saved text and a fully saved paste still work. Never retire pending mini app input.
+- **Limits:** Other actions can still refuse while typing. As before, opening and editing another
+  note during a move, then sending the app to the background, can leave that edit waiting for
+  autosave. If the app is terminated first, the edit can be lost even when the moving note was clean.
 
 ### 2026-12-26: Wait for the save queued behind the recovery copy
 

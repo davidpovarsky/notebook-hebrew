@@ -2394,6 +2394,7 @@ public final class Workspace: NSObject {
         // What notes there are writing is written where they are still, and what was drawn in PDFs there.
         let documents = await NoteDocument.beginMoving(url)
         let drawings = await PDFDrawingSession.beginMoving(url)
+        guard canMove(documents, from: url, drawings: drawings) else { return nil }
         let result = await Task.detached(priority: .userInitiated) { () -> (url: URL, listing: FileNode.Listing?)? in
             let renamed = fileName ? FileOperations.rename(url, toFileName: name, presenter: document) : FileOperations.rename(url, to: name, presenter: document)
             guard let renamed else { return nil }
@@ -2451,6 +2452,7 @@ public final class Workspace: NSObject {
         let document = noteMoving(with: url)
         let documents = await NoteDocument.beginMoving(url)
         let drawings = await PDFDrawingSession.beginMoving(url)
+        guard canMove(documents, from: url, drawings: drawings) else { return nil }
         let name = fileName ?? url.lastPathComponent
         let result = await Task.detached(priority: .userInitiated) { () -> (url: URL, listing: FileNode.Listing?, assets: (names: Set<String>, renamed: Bool)?)? in
             // Read before it moves only when that is quick: a note still in iCloud would have to come down first.

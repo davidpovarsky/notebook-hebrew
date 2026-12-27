@@ -742,7 +742,7 @@ extension EditorController {
         try await drainEmbeddedContentInput(binding)
         let receipts = Array(binding.staged.values)
         try await note.persistEmbeddedContent(receipts, from: self, generation: binding.generation, movingPlainNote: movingPlainNote)
-        guard !movingPlainNote || plain else { throw NotebookEmbeddedContentError.notDurable }
+        guard !movingPlainNote || !note.hasUnsavedChanges || plain else { throw NotebookEmbeddedContentError.notDurable }
         guard embeddedContentBinding === binding, loadCount == binding.generation else {
             throw NotebookEmbeddedContentError.closed
         }
@@ -835,12 +835,17 @@ extension EditorController {
 
     func closeEmbeddedContent(moving: Bool) async throws {
         try await flushEmbeddedContent(moving: moving)
+        guard let binding = embeddedContentBinding else { return }
         retireEmbeddedContent()
+        if moving, binding.mounts.isEmpty, binding.staged.isEmpty, embeddedContentScan.metadataLines.isEmpty {
+            plainBindingForMove = binding
+        }
     }
 
     /// Synchronous loading revokes old callbacks immediately. The host must await the public close
     /// boundary first; revocation is never represented as a successful flush.
     func retireEmbeddedContent() {
+        plainBindingForMove = nil
         let binding = embeddedContentBinding
         embeddedContentBinding = nil
         if let binding {

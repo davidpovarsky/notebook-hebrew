@@ -207,6 +207,12 @@ extension Workspace {
     }
 
     func bindEmbeddedContent(_ document: NoteDocument, editor target: EditorController) {
+        // A conflict found during the move prevents a fresh binding. Restore only the same plain editor.
+        if embeddedContentLifecycle.fileMutations == 0, let binding = target.plainBindingForMove {
+            target.plainBindingForMove = nil
+            if document.conflict != nil, binding.document === document, binding.generation == target.loadCount,
+               target.embeddedContentBinding == nil { target.embeddedContentBinding = binding }
+        }
         guard let configuration = embeddedContentLifecycle.configuration,
               embeddedContentLifecycle.fileMutations == 0,
               document.isEmbeddedContentWritable, !target.isReadOnly, !target.isWaitingForText else { return }
@@ -332,6 +338,15 @@ extension Workspace {
                 throw error
             }
         }.value
+    }
+
+    // Call after all note and drawing waits, immediately before dispatching the move.
+    func canMove(_ documents: [NoteDocument], from url: URL, drawings: [PDFDrawingSession] = []) -> Bool {
+        guard documents.contains(where: { ($0.conflict != nil || $0.failedWrites > 0) && $0.hasUnsavedChanges }) else { return true }
+        NoteDocument.endMoving(documents, from: url, to: nil)
+        PDFDrawingSession.endMoving(drawings, from: url, to: nil)
+        reportEmbeddedContentFailure(NotebookEmbeddedContentError.notDurable)
+        return false
     }
 
     func finishEmbeddedContentFileMutation() {

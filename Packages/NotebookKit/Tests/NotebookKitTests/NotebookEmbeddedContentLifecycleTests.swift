@@ -77,6 +77,7 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         return (workspace, renderer, first, second, third, text)
     }
 
+    #if DEBUG
     private func plainNote() throws -> (Workspace, PendingInput, NoteDocument) {
         let url = try folder().appendingPathComponent("Untitled.md")
         try "".write(to: url, atomically: true, encoding: .utf8)
@@ -93,11 +94,14 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
     }
 
     private func onFirstSave(_ note: NoteDocument, _ action: @escaping @MainActor () -> Void) {
+        // Only the action can start the first save or pick up the edit made in its callback.
+        note.cancelAutosaveTimerForTesting()
         let previous = note.onSave
         note.onSave = { [weak note] in
             note?.onSave = previous
             previous?()
             action()
+            note?.cancelAutosaveTimerForTesting()
         }
     }
 
@@ -121,7 +125,7 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         XCTAssertTrue(workspace.editor.embeddedContentBinding?.document === note)
     }
 
-    func testPlainMoveKeepsTypingEvenWhenClosedDuringMove() async throws {
+    func testPlainMoveKeepsTypingWhenNavigationIsQueuedDuringSave() async throws {
         let (workspace, renderer, note) = try plainNote()
         let original = note.url, target = try folder()
         let next = target.appendingPathComponent("Next.md")
@@ -322,6 +326,78 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         XCTAssertTrue(binding.staged.isEmpty)
     }
 
+    func testRenameRefusesConflictDuringMovePreparation() async throws {
+        let (workspace, renderer, note) = try plainNote()
+        let old = note.url
+        onFirstSave(note) {
+            XCTAssertTrue(workspace.editor.embeddedContentBinding?.isFlushing == true)
+            workspace.editor.reload(text: "Local instead")
+            do { try "External instead".write(to: old, atomically: true, encoding: .utf8) }
+            catch { XCTFail("Could not replace note: \(error)") }
+        }
+        let result = await workspace.rename(old, to: "Blocked", updatingLinks: false).value
+        XCTAssertNil(result)
+        XCTAssertNotNil(note.conflict)
+        XCTAssertEqual(note.url, old)
+        XCTAssertEqual(note.text, "Local instead")
+        XCTAssertEqual(try String(contentsOf: old, encoding: .utf8), "External instead")
+        XCTAssertEqual(renderer.failures.first as? NotebookEmbeddedContentError, .notDurable)
+        XCTAssertTrue(workspace.editor.embeddedContentBinding?.document === note)
+        let again = await workspace.rename(old, to: "Again", updatingLinks: false).value
+        XCTAssertNil(again)
+    }
+
+    func testMoveRefusesFailedWriteDuringMovePreparation() async throws {
+        let (workspace, renderer, note) = try plainNote()
+        let old = note.url, target = try folder(), directory = old.deletingLastPathComponent()
+        let permissions = try XCTUnwrap(FileManager.default.attributesOfItem(atPath: directory.path)[.posixPermissions] as? NSNumber).intValue
+        let previous = NotebookOperation.begin
+        defer {
+            NotebookOperation.begin = previous
+            try? FileManager.default.setAttributes([.posixPermissions: permissions], ofItemAtPath: directory.path)
+        }
+        onFirstSave(note) {
+            self.appendLine(workspace.editor)
+            // Fail only the next write. Restore permission before the filesystem move can run.
+            NotebookOperation.begin = { kind in
+                guard case .save = kind else { return previous?(kind) }
+                NotebookOperation.begin = previous
+                let finish = previous?(kind)
+                do { try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: directory.path) }
+                catch { XCTFail("Could not deny write: \(error)") }
+                return { status in
+                    if case .failure = status {} else { XCTFail("Expected a failed write") }
+                    do { try FileManager.default.setAttributes([.posixPermissions: permissions], ofItemAtPath: directory.path) }
+                    catch { XCTFail("Could not restore permissions: \(error)") }
+                    finish?(status)
+                }
+            }
+        }
+        let result = await workspace.move(old, into: target).value
+        XCTAssertNil(result)
+        XCTAssertEqual(note.url, old)
+        XCTAssertEqual(renderer.failures.first as? NotebookEmbeddedContentError, .notDurable)
+        XCTAssertTrue(workspace.editor.embeddedContentBinding?.document === note)
+        note.saveNow()
+        await note.saved()
+        XCTAssertEqual(try String(contentsOf: old, encoding: .utf8), "First line\nLast line")
+        XCTAssertFalse(FileManager.default.fileExists(atPath: target.appendingPathComponent(old.lastPathComponent).path))
+    }
+
+    func testRenameAcceptsFullySavedPaste() async throws {
+        let (workspace, renderer, note) = try plainNote()
+        let (_, block) = try source()
+        onFirstSave(note) {
+            let editor = workspace.editor
+            XCTAssertTrue(editor.replace(NSRange(location: editor.storage.length, length: 0), with: "\n\n" + block))
+            note.saveNow()
+        }
+        let result = await workspace.rename(note.url, to: "Saved", updatingLinks: false).value
+        XCTAssertEqual(try String(contentsOf: XCTUnwrap(result), encoding: .utf8), "First line\n\n" + block)
+        XCTAssertFalse(note.hasUnsavedChanges)
+        XCTAssertTrue(renderer.failures.isEmpty)
+    }
+
     func testRenameRefusesBlockPastedDuringPlainSave() async throws {
         let (workspace, renderer, note) = try plainNote()
         let (_, block) = try source()
@@ -379,6 +455,8 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         XCTAssertEqual(renderer.revokes, 0)
         XCTAssertEqual(renderer.failures.first as? NotebookEmbeddedContentError, .notDurable)
     }
+
+    #endif
 
     func testNavigationJoinsInputAndOnlyLatestDestinationChangesHistory() async throws {
         let (workspace, renderer, first, second, third, _) = try setup()

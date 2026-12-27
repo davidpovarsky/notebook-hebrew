@@ -82,7 +82,9 @@ versions follow [semantic versioning](https://semver.org).
   Extra ones from before go by themselves; no note or folder is deleted.
 - On iPad, a location in the sidebar with nothing to show says why: a spinner while it is read, Empty, or that Notebook
   can't read the folder, with a button to choose it again. iCloud Drive could stay blank after an update.
-- Renaming or moving a note without mini apps while typing now works and keeps everything you typed.
+- In notes without mini apps, typing during a save no longer cancels a rename or move. Later edits
+  save as usual. A pending save failure or conflict still stops the move. Afterward, failed saves
+  use the usual retry and recovery process.
 - Fixed a case where a new to-do left blank in a folder could reappear after you dismissed it.
 - Fixed a case where links kept pointing to the old folder after you moved a single note and quickly undid and redid the move.
 - A to-do ticked in a widget is only shown as done once that is saved. If it can't be, the widget says so, and to-dos
