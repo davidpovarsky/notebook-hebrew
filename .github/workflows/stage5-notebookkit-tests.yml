@@ -50,10 +50,14 @@ jobs:
         if: steps.build.outcome == 'success'
         # One crash would otherwise end the whole run.
         run: |
+          set +e
           export P="$RUNNER_TEMP/dd/Build/Products/Debug" L="$RUNNER_TEMP/classes"; mkdir -p "$L"
           export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
           nm -gU "$P/NotebookKitTests.xctest/Contents/MacOS/NotebookKitTests" | grep -oE '_OBJC_CLASS_\$_.*' | xcrun swift-demangle | grep -oE "NotebookKitTests\.[A-Za-z0-9]+" | sort -u | sed 's/.*\.//' | grep -E 'Tests$' > "$L/list.txt"
-          xargs -P 2 -I{} bash -c 'perl -e "alarm 900; exec @ARGV" xcrun xctest -XCTest NotebookKitTests.{} "$P/NotebookKitTests.xctest" > "$L/{}.log" 2>&1; echo "{} $?" >> "$L/exits.txt"' < "$L/list.txt"
+          cat > "$L/one.sh" <<'EOS'
+          perl -e "alarm 900; exec @ARGV" xcrun xctest -XCTest "NotebookKitTests.$1" "$P/NotebookKitTests.xctest" > "$L/$1.log" 2>&1; echo "$1 $?" >> "$L/exits.txt"
+          EOS
+          xargs -P 2 -n 1 bash "$L/one.sh" < "$L/list.txt"
           echo "CLASSES $(wc -l < "$L/exits.txt") of $(wc -l < "$L/list.txt"), not clean: $(grep -vc ' 0$' "$L/exits.txt")"
           for c in $(grep -v ' 0$' "$L/exits.txt" | sort | cut -d' ' -f1); do
             echo "CLASS $c exit $(grep "^$c " "$L/exits.txt" | cut -d' ' -f2) $(grep -a Executed "$L/$c.log" | tail -1 | sed 's/.*Executed/Executed/')"
@@ -81,3 +85,28 @@ jobs:
           set -o pipefail
           xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO \
             build -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40
+
+  probe:
+    name: Typing probe in the iOS Simulator
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: 8cff5ebdaa6fe320495097847a3381b3619ef067, persist-credentials: false }
+      - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
+      - name: Count glyph work per key
+        run: |
+          set +e
+          xcrun simctl list runtimes | grep iOS
+          rt=$(xcrun simctl list runtimes | grep -oE 'com.apple.CoreSimulator.SimRuntime.iOS-27-[0-9]+' | sort | tail -1)
+          ty=$(xcrun simctl list devicetypes | grep -oE 'com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11[^)]*' | tail -1)
+          id=$(xcrun simctl create probe-ipad "$ty" "$rt"); echo "device $ty $rt $id"
+          for m in testH2Performance testH2Correctness; do
+            xcodebuild test -project Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj -scheme NotebookEditorSDKNativeHost -configuration Debug \
+              -skipPackagePluginValidation -skipMacroValidation CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -destination "platform=iOS Simulator,id=$id" -derivedDataPath "$RUNNER_TEMP/dd" \
+              -parallel-testing-enabled NO -only-testing:"NotebookEditorSDKNativeTests/LongNotePerformanceTests/$m" > "$RUNNER_TEMP/$m.log" 2>&1
+            echo "METHOD $m exit $?"
+            grep -aE "error:|Executed|\*\* " "$RUNNER_TEMP/$m.log" | sort -u | cut -c1-300 | head -20
+            grep -aE "^H2 .*calls=" "$RUNNER_TEMP/$m.log" | cut -c1-330
+            grep -aE "^H2TOTAL|^H2CHECK .*mismatch=[1-9]" "$RUNNER_TEMP/$m.log" | cut -c1-420
+          done
