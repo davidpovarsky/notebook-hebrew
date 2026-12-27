@@ -25,6 +25,14 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Release
 
+### 2026-12-27: The release scripts ask which folder to use
+
+- **Before:** they fell back to `/Users/m1/builds/notebook-hebrew-release-20261127`, which is no longer on the Mac.
+- **Now:** `Tools/Release/Notebook/release_config.py` stops unless `NOTEBOOK_RELEASE_ROOT` names the build's own folder.
+  The README there says what goes in it and how the last two builds were made.
+- **Why:** an old folder can hold a profile that lacks an entitlement the app needs.
+- **Don't break:** no default folder. It has no automatic test.
+
 ### 2026-12-26: Signing stops when an entitlement the app asks for is missing
 
 - **Before:** the release scripts signed the app with the release root's `required-entitlements` alone. An entitlement
