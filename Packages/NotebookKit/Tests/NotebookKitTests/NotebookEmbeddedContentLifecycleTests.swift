@@ -287,9 +287,9 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         return c
     }
 
-    private func kbEmbedded() async throws -> KBCase {
+    private func kbEmbedded(withoutBlock: Bool = false) async throws -> KBCase {
         let (workspace, renderer, first, _, _, base) = try setup()
-        let remote = base.replacingOccurrences(of: "Before\n", with: "Before changed elsewhere\n")
+        let remote = withoutBlock ? "Remote without blocks" : base.replacingOccurrences(of: "Before\n", with: "Before changed elsewhere\n")
         let c = try KBCase(workspace, first, base: base, remote: remote, renderer: renderer)
         try FileOperations.replace(first, with: Data(remote.utf8))
         try FileManager.default.setAttributes([.modificationDate: Date(timeIntervalSince1970: 1_700_000_000)],
@@ -380,6 +380,36 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
     func testKB2EmbeddedBoth() async throws { try await kbLate(kbEmbedded(), .keepBoth) }
     func testKB2EmbeddedThis() async throws { try await kbLate(kbEmbedded(), .keepThis) }
     func testKB2EmbeddedOther() async throws { try await kbLate(kbEmbedded(), .takeOther) }
+
+    func testKB2OtherRemovedBlockBeforeLayout() async throws { try await kbBeforeLayout(.takeOther, withoutBlock: true) }
+    func testKB2OtherChangedBlockBeforeLayout() async throws { try await kbBeforeLayout(.takeOther) }
+    func testKB2ThisBeforeLayout() async throws { try await kbBeforeLayout(.keepThis) }
+    func testKB2BothBeforeLayout() async throws { try await kbBeforeLayout(.keepBoth) }
+
+    private func kbBeforeLayout(_ answer: NoteDocument.Resolution, withoutBlock: Bool = false) async throws {
+        let c = try await kbEmbedded(withoutBlock: withoutBlock)
+        let renderer = try XCTUnwrap(c.renderer), editor = c.workspace.editor
+        // Hold the queued layout pass until the answer's own flush has checked its receipts.
+        // kbLate parks a disk read until the renderer has staged its edit and the answer is queued.
+        XCTAssertFalse(editor.embeddedContentLayoutScheduled)
+        editor.embeddedContentLayoutScheduled = true
+        defer {
+            editor.embeddedContentLayoutScheduled = false
+            editor.updateEmbeddedContentViews()
+        }
+        try await kbLate(c, answer)
+        XCTAssertTrue(renderer.failures.isEmpty, "Unexpected save report: \(renderer.failures)")
+        XCTAssertFalse(c.note.hasChoice)
+        XCTAssertTrue(try XCTUnwrap(editor.embeddedContentBinding).staged.isEmpty)
+        if answer == .takeOther {
+            let local = Data(try c.local.utf8)
+            let history = try XCTUnwrap(c.note.history)
+            await history.written()
+            let versions = await history.versions(of: c.first)
+            XCTAssertTrue(versions.contains { (try? Data(contentsOf: $0.url)) == local })
+        }
+        try await editor.closeEmbeddedContent()
+    }
 
     // Review regressions. The base is a duplicate only for a separate iCloud version.
     func testKB2SeparateVersionRepeatedBaseNotices() async throws {

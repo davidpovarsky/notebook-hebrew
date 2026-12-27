@@ -255,6 +255,20 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Saving notes
 
+### 2026-12-27: Avoid a false save warning after Use the Other Version
+
+- **Before:** A mini app edit could leave “The note is still open.” on screen after the chosen
+  version was saved. A close before the next layout could fail too.
+- **Now:** Refresh the editor’s embedded blocks immediately after loading the other version.
+- **Why:** The answer flushes before queued layout can remove a discarded block’s save receipt
+  or replace it with the chosen block’s receipt. Checking the old receipt then fails.
+- **Don't break:** Drain input into history first. Keep checking every current receipt and any newer
+  disk bytes. Keep This Version and Keep Both retain the local edit. A repeat read of the same
+  file must leave the question settled.
+- **Limits:** The gated KB2 BeforeLayout tests cover removed and changed blocks and both Keep
+  answers with a fixture renderer. Linux replay uses stand-ins. Native layout, file coordination
+  and alert presentation still need Xcode 27 on a Mac.
+
 ### 2026-12-27: Keep the whole draft when a conflict is answered
 
 - **Before:** A repeat read could merge the other device’s text into the draft even after an answer.

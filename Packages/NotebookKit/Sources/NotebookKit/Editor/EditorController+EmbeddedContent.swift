@@ -832,6 +832,8 @@ extension EditorController {
             if answer == .takeOther && hasPendingEmbeddedContentInput { continue }
             document.update(text: text)
             reload(text: document.resolve(answer))
+            // The immediate flush needs the chosen version's renderers and receipts before queued layout runs.
+            if answer == .takeOther { updateEmbeddedContentViews() }
             return true
         }
         return false

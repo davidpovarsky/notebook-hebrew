@@ -76,6 +76,7 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- Fixed a false “The note is still open.” warning after choosing Use the Other Version in a note with a mini app.
 - Fixed a case where choosing Keep Both or Keep This Version could replace some of your words with the other version’s text.
 - If another change arrives while you answer, copies of the earlier versions stay next to the note.
 - Fixed a cause of slow typing in plain Hebrew paragraphs in longer notes.
