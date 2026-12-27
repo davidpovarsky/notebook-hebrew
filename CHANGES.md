@@ -270,12 +270,14 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   bytes elsewhere before cleanup. Recheck plain close snapshots against disk.
 - Embedded navigation, close and quit wait for a successful flush. Recheck all renderers before
   Use Other. After three unsettled drains or a stale answer, show the pending question again.
-- `ConflictAlert` waits for the previous alert to leave the screen and checks whether the next one appeared.
-  An answer still waiting for embedded content isn't asked again. A missing alert alone doesn't establish
-  that two presentations overlapped.
-  Each publication gets its own `conflictRevision` so a lookup for the previous revision cannot return
-  a different version (`testKB2EveryVersionIsAQuestionOfItsOwn`). The alert trace alone cannot tell
-  whether the document published a new conflict after the last alert task ended.
+- Each publication gets its own `conflictRevision`, so a lookup for the previous revision cannot return
+  a different version (`testKB2EveryVersionIsAQuestionOfItsOwn`).
+- When a new version came 5 to 33 ms after the old question cleared, SwiftUI drew the new one but never
+  started the task that `task(id:)` should start for it: 26 of 100 rounds on an iPad had no question. Now one
+  task follows the questions with `Observations`, and a single presenter shows the current one. It waits for a
+  clear screen, and once a second while a question is open, looks whether an alert is up, showing it again if not.
+  Don't go back to `task(id:)`. An answer underway isn't asked again. Tests:
+  `testKB2ScreenAsksAfterBrieflyClearingConflict` and `testKB2ScreenWaitsForAnAnswerUnderway`.
 - If an old button fires while a new question is being prepared, the worker may already have read
   an empty or short file mid-write. Recheck before publishing. Keep the draft and displaced bytes,
   reject the old answer and ask once about the completed file (`testKB2TapDuringDeliveryOfPartialRecheck`).
