@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "0097f79c2cb3d48aa9fa03ed506835ab93702cdb", persist-credentials: false }
+        with: { ref: "9cd5f81e9574571eff93a18e7dc1bcaa05dfef15", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
@@ -42,7 +42,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "0097f79c2cb3d48aa9fa03ed506835ab93702cdb", persist-credentials: false }
+        with: { ref: "9cd5f81e9574571eff93a18e7dc1bcaa05dfef15", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
@@ -52,7 +52,9 @@ jobs:
           id=$(xcrun simctl create plain-ipad "$ty" "$rt"); echo "device $ty $rt $id"
           t() { xcodebuild test -project Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj -scheme NotebookEditorSDKNativeHost -configuration Debug \
               -skipPackagePluginValidation -skipMacroValidation CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -destination "platform=iOS Simulator,id=$id" -derivedDataPath "$RUNNER_TEMP/dd" \
-              -parallel-testing-enabled NO $2 > "$RUNNER_TEMP/$1.log" 2>&1; echo "$1 exit $?"; grep -aE "error: |Executed|\*\* |^Test Case .* (failed|passed)" "$RUNNER_TEMP/$1.log" | grep -vE "hapticpattern|CUICatalog" | sort -u | cut -c1-330 | head -60; }
+              -parallel-testing-enabled NO $2 > "$RUNNER_TEMP/$1.log" 2>&1; echo "$1 exit $?"; grep -aE "error: |Executed|\*\* |^Test Case .* (failed|passed)" "$RUNNER_TEMP/$1.log" | grep -vE "hapticpattern|CUICatalog|UAFAssetProvider|IIOImageSource|UIKBRendering" | sort -u | cut -c1-330 | head -60; }
           t FIX -only-testing:NotebookEditorSDKNativeTests/PlainParagraphGlyphTests
           TEST_RUNNER_NOTEBOOK_SKIP_QUEUED_GLYPHS=1 t SKIPALL -only-testing:NotebookEditorSDKNativeTests/PlainParagraphGlyphTests
           t ALL -skip-testing:NotebookEditorSDKNativeTests/LongNotePerformanceTests
+          git fetch -q --depth 1 origin 7b8d212384e845d3468ef48a5f552b68b63d50bb && git checkout -q 7b8d212384e845d3468ef48a5f552b68b63d50bb && git log --oneline -1
+          t BASE -only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests
