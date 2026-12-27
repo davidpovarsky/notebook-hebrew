@@ -16,13 +16,13 @@ env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
-  plain-mac:
-    name: Small typing fix on the Mac
+  loading:
+    name: Trace the to-do list that does not load
     runs-on: xcode-27
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "9cd5f81e9574571eff93a18e7dc1bcaa05dfef15", persist-credentials: false }
+        with: { ref: "902aba2fc8a98330df0f66effafc9fec901a75be", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
@@ -30,31 +30,18 @@ jobs:
           (cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- \
             build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40)
           P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
-          export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
-          run() { perl -e 'alarm 900; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$2" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1
-            echo "$1 $2 exit $? $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -aE "^Test Case .* failed" "$RUNNER_TEMP/o.log" | sed 's/^/  /'; grep -a "error: -" "$RUNNER_TEMP/o.log" | sed 's/^.*Tests\//  /' | cut -c1-330 | head -30; }
-          run FIX PlainParagraphGlyphTests
-          NOTEBOOK_SKIP_QUEUED_GLYPHS=1 run SKIPALL PlainParagraphGlyphTests
-          for c in $(grep -lE "EditorController|MarkdownTextView|EditorHarness|MarkdownParser" -r Packages/NotebookKit/Tests/NotebookKitTests --include='*Tests.swift' | sed 's/.*\///; s/\.swift//' | grep -vE "LongNotePerformance|PlainParagraph" | sort -u); do run EDITOR $c; done
-  plain-ios:
-    name: Small typing fix in the iOS Simulator
-    runs-on: xcode-27
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: "9cd5f81e9574571eff93a18e7dc1bcaa05dfef15", persist-credentials: false }
-      - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
-      - name: Run
-        run: |
-          set +e
-          rt=$(xcrun simctl list runtimes | grep -oE 'com.apple.CoreSimulator.SimRuntime.iOS-27-[0-9]+' | sort | tail -1)
-          ty=$(xcrun simctl list devicetypes | grep -oE 'com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11[^)]*' | tail -1)
-          id=$(xcrun simctl create plain-ipad "$ty" "$rt"); echo "device $ty $rt $id"
-          t() { xcodebuild test -project Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj -scheme NotebookEditorSDKNativeHost -configuration Debug \
-              -skipPackagePluginValidation -skipMacroValidation CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -destination "platform=iOS Simulator,id=$id" -derivedDataPath "$RUNNER_TEMP/dd" \
-              -parallel-testing-enabled NO $2 > "$RUNNER_TEMP/$1.log" 2>&1; echo "$1 exit $?"; grep -aE "error: |Executed|\*\* |^Test Case .* (failed|passed)" "$RUNNER_TEMP/$1.log" | grep -vE "hapticpattern|CUICatalog|UAFAssetProvider|IIOImageSource|UIKBRendering" | sort -u | cut -c1-330 | head -60; }
-          t FIX -only-testing:NotebookEditorSDKNativeTests/PlainParagraphGlyphTests
-          TEST_RUNNER_NOTEBOOK_SKIP_QUEUED_GLYPHS=1 t SKIPALL -only-testing:NotebookEditorSDKNativeTests/PlainParagraphGlyphTests
-          t ALL -skip-testing:NotebookEditorSDKNativeTests/LongNotePerformanceTests
-          git fetch -q --depth 1 origin 7b8d212384e845d3468ef48a5f552b68b63d50bb && git checkout -q 7b8d212384e845d3468ef48a5f552b68b63d50bb && git log --oneline -1
-          t BASE -only-testing:NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests
+          cd Packages/NotebookKit
+          for i in 1 2 3; do
+            echo "RUN$i $(uptime)"; R="$RUNNER_TEMP/ol$i"
+            python3 -B Tests/ol-run.py "$P" "$R" > "$R.trace" 2>&1; echo "RUN$i exit $? $(grep -a Executed "$R/class.log" | tail -1 | sed 's/.*Executed/Executed/')"
+            wc -l < "$R.trace"
+            n=$(grep -anE " BEGIN | END " "$R/class.log" | cut -c1-200 | wc -l); echo "marks $n"
+            if grep -qa "timed out" "$R/class.log"; then
+              echo "STALLED in run $i"
+              L=$(grep -anE "timed out" "$R/class.log" | head -1 | cut -d: -f1); A=$((L>260?L-260:1)); sed -n "${A},$((L+120))p" "$R/class.log" | cut -c1-330
+              for d in 2 12; do echo "STACK $d"; head -170 "$R/stack-$d.txt" 2>/dev/null | cut -c1-200; done
+              break
+            fi
+            grep -aE "^OL " "$R/class.log" | head -60 | cut -c1-260
+          done
+          OL_CONTROL=missing python3 -B Tests/ol-run.py "$P" "$RUNNER_TEMP/olm" > "$RUNNER_TEMP/olm.trace" 2>&1; echo "CONTROL missing exit $?"; grep -aE "^OL |Tests\.swift:|Executed" "$RUNNER_TEMP/olm/class.log" | cut -c1-260 | head -70
