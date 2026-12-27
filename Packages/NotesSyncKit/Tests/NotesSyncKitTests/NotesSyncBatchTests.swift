@@ -21,6 +21,22 @@ final class NotesSyncBatchTests: XCTestCase {
         }
     }
 
+    func testLeaseCannotAcknowledgeAnExplicitlyUnclaimedChange() async throws {
+        let (_, state, engine) = try fixture()
+        let sent = UUID().uuidString, queued = UUID().uuidString
+        _ = try await engine.enqueue(kind: .create, sourceNoteID: nil, title: "A", markdown: "A", requestID: sent)
+        _ = try await engine.claimPendingChanges()
+        _ = try await engine.enqueue(kind: .create, sourceNoteID: nil, title: "B", markdown: "B", requestID: queued)
+        let url = state.appendingPathComponent("state.json")
+        var saved = try JSONDecoder().decode(NotesSyncEngine.State.self, from: Data(contentsOf: url))
+        saved.outboxLeaseIDs = [queued]
+        let damaged = try JSONEncoder().encode(saved)
+        try damaged.write(to: url)
+        do { try await engine.acknowledge([queued]); XCTFail("Dropped an unsent change") }
+        catch NotesSyncBatchError.invalidCheckpoint {}
+        XCTAssertEqual(try Data(contentsOf: url), damaged)
+    }
+
     func testUnclaimedAcknowledgementCannotDropQueuedChanges() async throws {
         let (_, state, engine) = try fixture()
         let first = UUID().uuidString, later = UUID().uuidString

@@ -142,6 +142,12 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Apple Notes sync
 
+### 2026-12-27: Reject contradictory outgoing claims
+
+- A damaged lease could point to a queued change marked as never sent. NotesSyncEngine.swift now rejects that
+  overlap before an ACK can drop the change. Preserve legacy queues without undo metadata and partial ACKs.
+  See testLeaseCannotAcknowledgeAnExplicitlyUnclaimedChange.
+
 ### 2026-12-27: Check the saved import cursor against the batch receipts
 
 - **Before:** A decodable ledger could count an unimported note as committed or lose a receipt and still advance.

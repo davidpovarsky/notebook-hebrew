@@ -202,6 +202,7 @@ public actor NotesSyncEngine {
         let pending = Set(state.outbox.map(\.id))
         let leased = state.outboxLeaseIDs ?? []
         guard state.outboxClaimGeneration == nil || !leased.isEmpty,
+              Set(leased).isDisjoint(with: state.unclaimedOutboxIDs ?? []),
               Set(leased).isSubset(of: pending), pending.count == state.outbox.count,
               pending.isDisjoint(with: state.acknowledged), pending.isDisjoint(with: state.withdrawnOutboxIDs ?? []) else {
             throw NotesSyncBatchError.invalidCheckpoint
