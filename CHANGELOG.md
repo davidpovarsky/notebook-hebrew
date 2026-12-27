@@ -76,6 +76,7 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- Web addresses inside angle brackets that contain @ now open as web links.
 - Search excerpts stay on the matching line in notes with Windows or Unicode line breaks.
 - Fixed crashes when opening AsciiDoc tables with invalid column counts or enormous spans.
 - Markdown tables keep the last cell when it ends in a backslash, and recognize pipes inside code with matching backticks.

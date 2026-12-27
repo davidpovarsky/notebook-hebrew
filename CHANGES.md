@@ -25,6 +25,15 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Editor
 
+### 2026-12-27: Keep the scheme of web autolinks containing @
+
+- **Before:** Markdown added `mailto:` to HTTP and HTTPS addresses containing an at sign.
+- **Now:** Upstream `InlineParser.swift` applies the same slash check when adding the email scheme
+  as when recognizing a bare email.
+- **Why:** The parser supplies the target directly to the editor and address index.
+- **Don't break:** Recheck both web schemes, bare email and explicit mail links with `MarkdownLinkAuditTests`
+  after a merge.
+
 ### 2026-12-27: Bound search excerpts at all line breaks
 
 - **Before:** Only LF and form feed bounded an excerpt. CRLF, CR and Unicode separators brought in

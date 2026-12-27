@@ -180,7 +180,8 @@ enum InlineParser {
                     let text = string(u, NSRange(location: i + 1, length: close - i - 1))
                     if text.hasPrefix("http://") || text.hasPrefix("https://") || text.hasPrefix("mailto:") || (text.contains("@") && !text.contains("/")) {
                         spans.append(InlineSpan(
-                            kind: .autolink(url: text.contains("@") && !text.hasPrefix("mailto:") ? "mailto:" + text : text),
+                            // Only a bare email needs a scheme. Web paths and queries can contain @.
+                            kind: .autolink(url: text.contains("@") && !text.contains("/") && !text.hasPrefix("mailto:") ? "mailto:" + text : text),
                             range: NSRange(location: i, length: close + 1 - i),
                             markers: [NSRange(location: i, length: 1), NSRange(location: close, length: 1)],
                             content: NSRange(location: i + 1, length: close - i - 1)
