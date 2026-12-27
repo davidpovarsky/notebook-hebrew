@@ -23,6 +23,23 @@ An entry looks like this:
 
 Changes made before 2026-12-26 are in the Git history, the changelog and the fork decisions.
 
+## Editor
+
+### 2026-12-27: Keep typing in a plain Hebrew paragraph local
+
+- **Before:** after TextKit handled an edit, the editor asked it to regenerate glyphs, lay out and redraw the
+  restyled lines. In bidirectional text that second request could lay out the rest of a long note.
+- **Now:** `EditorController` saves the character range before attribute fixing can widen it through the newline.
+  It skips the extra request only for one restyled Markdown paragraph that was plain before and remains plain.
+  It checks the edited line for stored controls, including hidden stars left by a horizontal rule. Replacing all
+  the old content leaves no characters to check, so it refreshes. A line break, missing or repeated edit capture,
+  marked input (including UIKit replacement commits), unsettled animation or pending work also keeps the refresh.
+- **Why:** `daa8fc1f2` fixed a table whose source stayed hidden when Backspace reopened it. `964500df3` uses
+  the same queue to hide marks when folding finishes. Both still need fresh glyphs.
+- **Don't break:** lists, checkboxes, headings, lines with any mark or link, table source, embeds, metadata and
+  AsciiDoc still refresh. Preserve queued ranges, Undo and Redo, composition and mixed-direction selections.
+  `PlainParagraphGlyphTests` checks the edit decision and bounds glyph and layout calls in a 200-line Hebrew note.
+
 ## Assistant (Navon)
 
 ### 2026-12-26: Navon's fixes for the first message, for saving a provider and for too little address space
@@ -117,14 +134,17 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 - **Before:** a full screen with Hanlin's own toolbar: add, a menu of actions, order and windows, and the close button
   in the middle of them.
-- **Now:** `notebookMiniAppsSheet` in `NotebookHanlinApplication.swift` presents a page-sized sheet, and the catalog gets
+- **Now:** `notebookMiniAppsSheet` in `NotebookHanlinApplication.swift` presents a sheet of a form's size, and the catalog gets
   `showsManagement: false` (new in the Hanlin SDK, pinned in `HanlinSDK.lock.json`). Close is at the leading edge and
   adding an add-on is a button below the grid. Selecting several, Photo Study, Shared Items and the order and windows
   of the MiniApps app are not offered here; each add-on's own menu still has its information and Delete.
-- **Why:** David asked for a sheet without the menus, and for Close at the side.
-- **Don't break:** `showsManagement` is true by default, so Navon's and MiniApps' own screens keep their toolbar. An
+- **Why:** David asked for a sheet without the menus, and for Close at the side. This replaces the full window of
+  4e23bdb1 (2026-12-17), which a UI test had required.
+- **Don't break:** keep the form's size; a page-sized sheet fills an iPad held upright, like the full screen it
+  replaced. `showsManagement` is true by default, so Navon's and MiniApps' own screens keep their toolbar. An
   add-on itself still opens full screen. Test:
-  `NotebookHanlinNativeMiniAppsTests.testTheAddOnsAreASheetWithOnlyCloseAndSearchOnTop`.
+  `NotebookHanlinNativeMiniAppsTests.testTheAddOnsAreASheetWithOnlyCloseAndSearchOnTop`,
+  `HebrewLocalizationUITests.testHebrewAddOnsOpenInASheetWithoutMenus`.
 
 ### 2026-12-27: Add-Ons on selected text and in the writing bar
 
@@ -216,6 +236,25 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Folder to-dos
 
+### 2026-12-27: Keep a failed blank addition from deleting an older to-do
+
+- **Before:** Dismissing a new blank queued a deletion even if its write failed. The nearest identical
+  checkbox and its indented text could go without Undo. Cleanup could remove an existing empty note.
+- **Now:** TodoEditing keeps the addition through title and date changes. A later write updates its
+  record only if it started with the recorded text and edited the recorded line. A mismatch permanently
+  disallows dismissal. Workspace+LooseTodos can drop a blank once, only on that line in unchanged text
+  with no words or indented content. The same check applies to open editors and loose to-dos. A file
+  replaced with identical text is indistinguishable. Only a newly made folder note left empty by a
+  successful deletion can go. Its removal refreshes the index once.
+- **Why:** Even a single matching blank can belong to someone else. An unrelated text change now leaves
+  the blank in place. A refused file deletion asks TodoList to rebuild from its snapshot. For an open
+  editor, hide the row only after deletion succeeds because an unsaved row can be absent from that
+  snapshot. The late-read filter also rechecks loose rows on expiry.
+- **Don't break:** Keep immediate dismissal, retries, existing empty files and editor Undo. FolderTodosTests
+  covers `testQueuedDropAfterFailedAdditionKeepsExistingBlankAndItsText`,
+  `testTwoEditsToTheOlderTwinCannotTransferTheDrop`, `testDismissTwiceLeavesTheOlderTwin` and
+  `testClosedEditorWithSaveOnHoldCannotDropABlankOnDisk`.
+
 ### 2026-12-27: Recognize a late reading of a discarded blank to-do
 
 - **Before:** The first read of a new checkbox could put it back after dismissal. Its date differed from the
@@ -290,4 +329,8 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   `testSettlingCannotReplaceAnIndexedSourceWithOlderLinkText` and
   `testUnknownArrivalCannotInheritThePreviousOccupantsLinks`.
 - **Pre-existing cases left alone:** folder moves, a second same-named note also missing from the index
-  and AsciiDoc `link:link[...]`.
+  and AsciiDoc `link:link[...]`. Quick Redo of a whole folder move is reproduced on
+  `fix/stage5-folder-move-links-20261227` (`b350a2fc`). Never merge that branch as it stands.
+  Reusing the single-note approach was rejected because it could send a link to the wrong note.
+  A safe fix would remember only the links the last Undo changed and verify that the file is still
+  the same one before writing.

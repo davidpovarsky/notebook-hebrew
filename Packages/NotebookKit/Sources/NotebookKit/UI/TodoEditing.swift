@@ -49,6 +49,8 @@ final class TodoEditing {
     let rowID: String
     /// Its buttons and the line for notes show: they come in a moment after editing begins, and go before it ends.
     var isExpanded = false
+    // A title or schedule edit replaces the reference while the addition stays the same.
+    private let addition: TodoList.Addition?
     /// The to-do as it was last written, and its lines as they were then, the to-do's first.
     private(set) var reference: TodoReference
     private var written: [String]
@@ -119,6 +121,7 @@ final class TodoEditing {
     init(workspace: Workspace, item: TodoList.Item) {
         self.workspace = workspace
         rowID = item.id
+        addition = item.addition
         reference = item.reference
         written = [item.todo.source] + item.todo.lines.map(\.source)
         title = Todos.parts(of: item.todo.source)?.words ?? item.todo.text
@@ -148,7 +151,11 @@ final class TodoEditing {
     }
 
     /// The to-do's line as Notebook last changed it: a date set from the buttons changes it apart from the words.
-    var current: TodoReference { workspace.current(reference) }
+    var current: TodoReference {
+        var todo = workspace.current(reference)
+        todo.addition = isEnded && !isEmpty ? nil : addition
+        return todo
+    }
 
     /// Its date and place, as its line says now.
     var schedule: (due: TodoDue?, place: TodoPlace?) {

@@ -56,6 +56,7 @@ final class HebrewLocalizationUITests: XCTestCase {
         XCTAssertTrue(close.waitForExistence(timeout: 10))
         XCTAssertEqual(close.label, "Close")
         XCTAssertTrue(close.isHittable)
+        checkAddOnsSheet(grid, close: close, leadingIsRight: false)
         assertMiniAppCards(["Text Studio", "Sefaria", "Wikipedia", "Translation", "Document and Data Scanner",
                             "Photos", "Screen capture"],
                            excluding: ["Alarms and timers", "Swift Parity", "Contacts", "Mail and Messages", "Apple Music"],
@@ -100,6 +101,41 @@ final class HebrewLocalizationUITests: XCTestCase {
         close.tap()
         XCTAssertTrue(close.waitForNonExistence(timeout: 5))
         XCTAssertEqual(remote("text"), before)
+    }
+
+    func testHebrewAddOnsOpenInASheetWithoutMenus() {
+        if UIDevice.current.userInterfaceIdiom == .pad { XCUIDevice.shared.orientation = .portrait }
+        launch(language: "he", locale: "he_IL")
+        XCTAssertTrue(element(beginning: "משימות").waitForExistence(timeout: 45))
+        remote("open טיולים/טיול לירושלים.md")
+        remote("wait 1")
+        let more = app.buttons["עוד"].firstMatch
+        XCTAssertTrue(more.waitForExistence(timeout: 10))
+        more.tap()
+        let browser = element(beginning: "מיני־אפליקציות")
+        XCTAssertTrue(browser.waitForExistence(timeout: 5))
+        browser.tap()
+        let catalog = app.descendants(matching: .any)["hanlin-apps-catalog"].firstMatch
+        XCTAssertTrue(catalog.waitForExistence(timeout: 30))
+        let close = app.buttons["hanlin-miniapps-navigation-close"].firstMatch
+        XCTAssertTrue(close.waitForExistence(timeout: 10))
+        screenshot("hebrew-add-ons-sheet")
+        checkAddOnsSheet(catalog, close: close, leadingIsRight: true)
+        close.tap()
+        XCTAssertTrue(catalog.waitForNonExistence(timeout: 10))
+    }
+
+    /// The add-ons are a sheet over the note, with Close at the leading side and none of Hanlin's menus on top.
+    private func checkAddOnsSheet(_ catalog: XCUIElement, close: XCUIElement, leadingIsRight: Bool, line: UInt = #line) {
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            XCTAssertLessThan(catalog.frame.width, app.frame.width - 48, "A sheet, not the whole window.", line: line)
+        }
+        XCTAssertEqual(close.frame.midX > catalog.frame.midX, leadingIsRight, "Close at the side.", line: line)
+        for id in ["hanlin-apps-more", "miniapps-preferences"] {
+            XCTAssertFalse(app.buttons[id].exists, id, line: line)
+        }
+        let bar = app.navigationBars.containing(.button, identifier: "hanlin-miniapps-navigation-close").firstMatch
+        XCTAssertFalse(bar.buttons["hanlin-apps-add"].exists, "Adding is below the grid.", line: line)
     }
 
     private func assertMiniAppCards(_ expected: [String], excluding excluded: [String], in catalog: XCUIElement) {

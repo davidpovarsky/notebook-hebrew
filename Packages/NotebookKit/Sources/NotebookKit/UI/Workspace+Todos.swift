@@ -450,11 +450,13 @@ extension Workspace {
                 if let outcome { outcome(.notThere) } else { NotebookKit.beep() }
                 return nil
             }
+            let before = todo.addition == nil ? nil : editor.text
             guard editor.editTodoLines(line: line, actionName: actionName, edit: edit) else {
                 // The lines under it changed meanwhile.
                 if let outcome { outcome(.notThere) } else if under != nil { NotebookKit.beep() }
                 return nil
             }
+            todo.addition?.record(line: line, text: editor.text, from: before)
             if rewrites { rewrote(todo, to: changed) }
             todos.patch(shown.todo, to: shown.source, under: shown.under)
             // A note open in a window of its own on the Mac keeps the edit's Undo there: the window this was asked
@@ -645,6 +647,7 @@ extension Workspace {
                   let change = edit(string, document, index) else { return result.outcome = .notThere }
             let changed = string.replacingCharacters(in: change.range, with: change.replacement)
             guard FileOperations.write(Data(changed.utf8), to: url) else { return }
+            todo.addition?.record(line: index, text: changed, url: url, from: text)
             let line = MarkdownParser.parse(changed, syntax: syntax).lines[index].range
             result = ((index, (changed as NSString).substring(with: line)), .written)
         }

@@ -77,6 +77,8 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- Fixed a cause of slow typing in plain Hebrew paragraphs in longer notes.
+- Fixed a case where dismissing a blank to-do that failed to save could delete another to-do and the text under it.
 - On iPad and iPhone, the Apple Notes folder is in the sidebar once, instead of once more after every update of the app.
   Extra ones from before go by themselves; no note or folder is deleted.
 - On iPad, a location in the sidebar with nothing to show says why: a spinner while it is read, Empty, or that Notebook
