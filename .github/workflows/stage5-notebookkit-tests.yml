@@ -16,13 +16,56 @@ env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
+  question-fix:
+    name: The question in Mac windows with the fix, and the wider suites
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "580c0a829a0c3fc4e219cdcce104447229934830", persist-credentials: false }
+      - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
+      - name: Run
+        run: |
+          set +e
+          (cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- \
+            build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40)
+          P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
+          export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
+          D=Packages/NotebookKit/Tests/NotebookKitTests; C=NotebookKitTests.NotebookEmbeddedContentLifecycleTests
+          for t in $(grep -oE "func testKB2Screen[A-Za-z0-9]+" $D/NotebookEmbeddedContentLifecycleTests.swift | cut -c6-); do for i in 1 2 3; do
+            perl -e 'alarm 200; exec @ARGV' xcrun xctest -XCTest "$C/$t" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1; r=$?
+            echo "SCREENCASE $t $i exit $r"; [ $r = 0 ] || grep -aE "error: -" "$RUNNER_TEMP/o.log" | sed 's/.*Tests\.swift:/T:/' | cut -c1-300 | head -3; done; done
+          for c in $(grep -lE "NoteDocument|Conflict|UnsavedNotes|FileOperations|Workspace" -r $D --include='*Tests.swift' | sed 's/.*\///; s/\.swift//' | grep -v LongNotePerformance | sort -u); do
+            perl -e 'alarm 900; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$c" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1; r=$?
+            echo "SUITE $c exit $r $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -a "error: -" "$RUNNER_TEMP/o.log" | sed 's/.*Tests\.swift:/  T:/' | cut -c1-330 | head -8; done
+          (cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO \
+            build -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/dd-ios" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40)
+  question-base:
+    name: The question in Mac windows without the fix
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "c7e934bc1e478d3ca06a639b36dbbbf4c7ad5f65", persist-credentials: false }
+      - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
+      - name: Run
+        run: |
+          set +e
+          (cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- \
+            build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40)
+          P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
+          export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
+          D=Packages/NotebookKit/Tests/NotebookKitTests; C=NotebookKitTests.NotebookEmbeddedContentLifecycleTests
+          for t in $(grep -oE "func testKB2Screen[A-Za-z0-9]+" $D/NotebookEmbeddedContentLifecycleTests.swift | cut -c6-); do for i in 1 2 3; do
+            perl -e 'alarm 200; exec @ARGV' xcrun xctest -XCTest "$C/$t" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1; r=$?
+            echo "SCREENCASE $t $i exit $r"; [ $r = 0 ] || grep -aE "error: -" "$RUNNER_TEMP/o.log" | sed 's/.*Tests\.swift:/T:/' | cut -c1-300 | head -3; done; done
   screen-mac:
     name: Conflict question in the Mac app, on the screen
     runs-on: xcode-27
     timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "7f625e0d30f100f54c043b69dd617f277635f5e0", persist-credentials: false }
+        with: { ref: "b95a9cd97c9d5651a38f1126c345520ec8e03819", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
@@ -48,7 +91,13 @@ jobs:
           rest_of() { for n in 1 2 3 4; do until_up || return; shot "again-$n"; echo "$CASE answered again $n"; keep; rest 2; done; echo "$CASE NEVER ENDS"; }
           end() { rest 3; shot end; files; ask "keystroke \"q\" using command down"; rest 3; kill -0 $PID 2>/dev/null && { echo "$CASE still running after quit"; shot after-quit; kill $PID; }; echo "$CASE after quit"; files; }
           begin again; outside 'THIRD VERSION from outside\n\nLast line\n'; rest 4; shot 2-changed-under-question; up && echo "again: question still up"; keep; rest 2; shot 3-after-answer; up && echo "again: a question after the answer"; rest_of; end
-          begin answered; outside 'THIRD VERSION from outside\n\nLast line\n'; keep; until_up && echo "answered: a new question came up"; shot 2-new-question; rest_of; end
+          press() { echo "$CASE click $1: $(ask "click button \"$1\" of sheet 1 of window 1" | cut -c1-100)"; }
+          gone() { for i in $(seq 40); do up || return 0; perl -e 'select(undef,undef,undef,0.1)'; done; return 1; }
+          several() { begin "$1"; for n in 3 4 5; do outside "VERSION $n from outside\n\nLast line\n"; press "$2"; gone && echo "$CASE $n: answered question left"; until_up && echo "$CASE $n: A NEW QUESTION CAME" || echo "$CASE $n: NO NEW QUESTION"; shot "$n-new-question"; done
+            press "$2"; rest 6; up && echo "$CASE: ONE QUESTION TOO MANY" || echo "$CASE: no question left"; end; }
+          several both "Keep Both"; several this "Keep This Version"; several other "Use the Other Version"
+          begin switch; printf 'Other note\n' > "$L/Other.md"; rest 3; outside 'THIRD VERSION from outside\n\nLast line\n'; press "Keep Both"; printf 'open Other.md\n' >> "$T/cmd-$CASE"; rest 6; shot 2-other-note
+          echo "switch window: $(ask 'get name of window 1')"; up && echo "switch: ASKED OVER THE OTHER NOTE" || echo "switch: no question over the other note"; end
           begin readonly; chmod 444 "$L/Test.md"; keep; rest 8; shot 2-eight-seconds-later; up && echo "readonly: THE QUESTION CAME BACK" || echo "readonly: no question"
           ask 'keystroke "MORE "'; rest 2; shot 3-typed-on; echo "readonly original: $(tr '\n' '~' < "$L/Test.md")"; chmod 644 "$L/Test.md"; ask 'keystroke "AGAIN "'; rest 5; up && echo "readonly: ASKED AGAIN" || echo "readonly: no second question"; end
           ls "$T/shots"
