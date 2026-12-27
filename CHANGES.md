@@ -217,6 +217,18 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Folder to-dos
 
+### 2026-12-27: Measure the to-do list window in an iPad simulator
+
+- **Before** Building the whole NotebookKit test target for iOS pulled in Mac-only tests.
+- **Now** The TodoWindow-iPad scheme runs the six WINDOW and SECOND measurements in
+  the existing UIKit host. The test bundle compiles only TodoWindowTests.swift. Each
+  sample library lives in its own temporary directory in the simulator.
+- **Why** File writes and Undo use the application and its windows on iOS. The host
+  supplies them while leaving the list, the editor and the file presenters in control.
+- **Don't break** Keep the same fixtures, pauses, ten trials and output as the Mac run.
+  The iOS file presenters register synchronously. Keep the Mac watcher wait and the
+  separate repeat regression tests in the package. This branch measures 1683b43b only.
+
 ### 2026-12-27: Distinguish identical to-dos on separate lines and handle deletion at EOF
 
 - **Before** Renaming or ticking one checkbox could redirect a later action on an identical
