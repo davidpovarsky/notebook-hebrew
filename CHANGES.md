@@ -256,6 +256,18 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Test settings
 
+### 2026-12-27: Keep the test library out of the run's preferences file
+
+- **Before:** FileChangeTests stopped in setup on an immediate library mismatch. The saved Mac output cuts
+  off before the actual path. It doesn't identify a writer or prove that an earlier value returned.
+- **Now:** The run's standard defaults put only the fixture path in the volatile argument domain, preserving
+  launch arguments and the same suite for retained stores. FileChangeTests checks again just before start
+  and verifies the location the workspace actually selected.
+- **Why:** A test path is local to the process. A late persistent value can't displace the active override.
+  TestRunTests forces that order, a later explicit write, removal and a stale first read.
+- **Don't break:** Keep Foundation's reads and the first exact mismatch fatal. Never rewrite on a failed
+  check, retry startup or replace the defaults object between tests.
+
 ### 2026-12-27: Catch a stale test library before starting the workspace
 
 - **Before:** FolderTodosTests waited 30 seconds for notes in a new folder while the run's settings still

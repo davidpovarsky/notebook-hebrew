@@ -38,6 +38,34 @@ static void removeFoldersOfEndedRuns(void) {
     }
 }
 
+// -NotebookLibrary selects a fixture for this process only. Keep it in the argument domain so a previous
+// folder can't come back from the suite's plist. Leave all reads (including Workspace.start's) to Foundation.
+@interface NotebookRunDefaults : NSUserDefaults
+@property (nonatomic) BOOL hasLibraryArgument;
+@end
+
+@implementation NotebookRunDefaults
+
+- (void)setObject:(id)value forKey:(NSString *)key {
+    if (![key isEqualToString:@"NotebookLibrary"] || self.hasLibraryArgument) {
+        [super setObject:value forKey:key];
+        return;
+    }
+    NSMutableDictionary *arguments = [[self volatileDomainForName:NSArgumentDomain] mutableCopy] ?: [NSMutableDictionary dictionary];
+    arguments[key] = value;
+    [self setVolatileDomain:arguments forName:NSArgumentDomain];
+}
+
+- (void)removeObjectForKey:(NSString *)key {
+    if ([key isEqualToString:@"NotebookLibrary"] && !self.hasLibraryArgument) {
+        [self setObject:nil forKey:key];
+    } else {
+        [super removeObjectForKey:key];
+    }
+}
+
+@end
+
 @implementation NSUserDefaults (NotebookTestRun)
 
 // As the tests are loaded, before any of them runs.
@@ -48,7 +76,9 @@ static void removeFoldersOfEndedRuns(void) {
     [NSFileManager.defaultManager createDirectoryAtURL:runFolder withIntermediateDirectories:YES attributes:nil error:nil];
     // A suite named by a path keeps its settings in that file (plus .plist), not in ~/Library/Preferences.
     settingsPath = [runFolder URLByAppendingPathComponent:@"Settings"].path;
-    settings = [[NSUserDefaults alloc] initWithSuiteName:settingsPath];
+    NotebookRunDefaults *defaults = [[NotebookRunDefaults alloc] initWithSuiteName:settingsPath];
+    defaults.hasLibraryArgument = [defaults volatileDomainForName:NSArgumentDomain][@"NotebookLibrary"] != nil;
+    settings = defaults;
     NSAssert(settings != nil, @"no settings of the test run's own");
     Method standard = class_getClassMethod(self, @selector(standardUserDefaults));
     method_setImplementation(standard, imp_implementationWithBlock(^NSUserDefaults *(id _) { return settings; }));
