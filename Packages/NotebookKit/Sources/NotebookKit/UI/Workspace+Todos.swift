@@ -4,7 +4,6 @@ import AppKit
 import UIKit
 #endif
 import SwiftUI
-import Synchronization
 
 /// A to-do whose date or place to change, from its pill.
 struct TodoPickRequest: Identifiable {
@@ -348,16 +347,16 @@ extension Workspace {
     /// still showing the line from before (ticked and unticked again at once, or moved twice) finds it as it is now.
     func current(_ todo: TodoReference) -> TodoReference {
         var todo = todo
-        var seen: Set<String> = [Self.rewriteKey(todo)]
-        while let newer = todoRewrites[Self.rewriteKey(todo)], seen.insert(Self.rewriteKey(newer)).inserted { todo = newer }
+        var seen: Set<String> = [todo.source]
+        while let newer = todoRewrites[Self.rewriteKey(todo)], seen.insert(newer.source).inserted { todo = newer }
         return todo
     }
 
-    nonisolated static func rewriteKey(_ todo: TodoReference) -> String {
-        Self.tickKey(todo) + "\u{0}\(todo.line)"
+    static func rewriteKey(_ todo: TodoReference) -> String {
+        tickKey(todo) + "\u{0}\(todo.line)"
     }
 
-    nonisolated private static func tickKey(_ todo: TodoReference) -> String {
+    private static func tickKey(_ todo: TodoReference) -> String {
         HiddenFolders.withoutPrivate(todo.url.standardizedFileURL.path) + "\n" + todo.source
     }
 
@@ -368,45 +367,6 @@ extension Workspace {
         // Back to what it was (Undo): no way round in a circle.
         todoRewrites[Self.rewriteKey(changed)] = nil
         todoRewrites[Self.rewriteKey(todo)] = changed
-    }
-
-    /// A stale row and a newly read twin can have exactly the same key after lines move.
-    /// Check the old keys inside the write, after earlier queued changes have landed.
-    private func previousKeys(of todo: TodoReference) -> Set<String> {
-        guard !todoRewrites.isEmpty else { return [] }
-        var previous: [String: [String]] = [:]
-        var pending: [String] = []
-        for (key, value) in todoRewrites where FileNode.samePath(value.url, todo.url) {
-            let destination = Self.rewriteKey(value)
-            previous[destination, default: []].append(key)
-            // An earlier queued insertion may still move a twin onto this line. Other lines
-            // with this destination can veto a write, never select the row to change.
-            if value.source == todo.source { pending.append(destination) }
-        }
-        var keys = Set<String>()
-        while let key = pending.popLast() {
-            for old in previous[key] ?? [] where keys.insert(old).inserted { pending.append(old) }
-        }
-        return keys
-    }
-
-    private func shiftRewrites(in url: URL, by shift: TodoLineShift?, excluding edited: String? = nil, only keys: Set<String>? = nil) {
-        guard let shift else { return }
-        let before = todoRewrites
-        for (key, value) in before where FileNode.samePath(value.url, url) {
-            // Leave links between successive edits intact. Only the final destination moves.
-            guard key != edited, keys?.contains(key) != false, before[Self.rewriteKey(value)] == nil,
-                  value.line >= shift.first else { continue }
-            todoRewrites[key]?.line += shift.delta
-        }
-    }
-
-    private func refreshTodos(in url: URL) {
-        if isLoose(url) {
-            looseTodos.read()
-        } else {
-            index.refresh(folders: [url.deletingLastPathComponent()], locations: locations)
-        }
     }
 
     /// Whether what is asked for comes from To-dos: it shows in this window, and on the Mac no other window is in front.
@@ -484,27 +444,6 @@ extension Workspace {
                             undo: @escaping (TodoReference) -> Void) -> Task<Void, Never>? {
         let changed = TodoReference(url: todo.url, line: line ?? todo.line, source: source)
         let shown = shows ?? (todo, source, under)
-        let previous = previousKeys(of: todo)
-        let edited = rewrites && source != todo.source ? Self.rewriteKey(todo) : nil
-        let applied = Mutex<(shift: TodoLineShift?, line: Int)?>(nil)
-        let checked: TodoLinesEdit = { text, document, index in
-            guard TodoLineShift.matches(todo, at: index, previous: previous, in: document, text: text),
-                  let change = edit(text, document, index) else { return nil }
-            let shift = TodoLineShift(change, in: document, keeping: index)
-            // Only a repeating tick or its inverse moves the row being edited.
-            let actual = line == nil ? index : index + (shift?.delta ?? 0)
-            applied.withLock { $0 = (shift, actual) }
-            return change
-        }
-        let committed = { [weak self] in
-            guard let self, let result = applied.withLock({ $0 }) else { return }
-            shiftRewrites(in: todo.url, by: result.shift, excluding: edited)
-            // A queued successor still needs the intermediate key it was given.
-            if let edited, let value = todoRewrites[edited], value.source == source,
-               todoRewrites[Self.rewriteKey(value)] == nil {
-                todoRewrites[edited]?.line = result.line
-            }
-        }
         if let editor = editorShowing(todo.url) {
             // The note isn't in the editor yet: another time.
             if let outcome, editor.isWaitingForText {
@@ -512,19 +451,17 @@ extension Workspace {
                 return nil
             }
             guard let line = editor.todoLine(todo.source, near: todo.line) else {
-                refreshTodos(in: todo.url)
                 if let outcome { outcome(.notThere) } else { NotebookKit.beep() }
                 return nil
             }
             let before = todo.addition == nil ? nil : editor.text
-            guard editor.editTodoLines(line: line, actionName: actionName, edit: checked) else {
-                refreshTodos(in: todo.url)
-                if let outcome { outcome(.notThere) } else { NotebookKit.beep() }
+            guard editor.editTodoLines(line: line, actionName: actionName, edit: edit) else {
+                // The lines under it changed meanwhile.
+                if let outcome { outcome(.notThere) } else if under != nil { NotebookKit.beep() }
                 return nil
             }
             todo.addition?.record(line: line, text: editor.text, from: before)
             if rewrites { rewrote(todo, to: changed) }
-            committed()
             todos.patch(shown.todo, to: shown.source, under: shown.under)
             // A note open in a window of its own on the Mac keeps the edit's Undo there: the window this was asked
             // from undoes it too, as one step.
@@ -537,28 +474,20 @@ extension Workspace {
         if rewrites { rewrote(todo, to: changed) }
         todos.patch(shown.todo, to: shown.source, under: shown.under)
         let kept = undoable ? keepTodoChangeForUndo(actionName) { undo(changed) } : nil
-        let failed = { [weak self] in
-            kept?.forget()
-            guard let self else { return }
-            if let edited, todoRewrites[edited] == changed { todoRewrites[edited] = nil }
-            todos.unpatch(shown.todo)
-        }
         guard !now else {
-            let written = Self.write(todo, edit: checked)
-            if written.outcome == .written {
-                committed()
-            } else {
-                failed()
-                refreshTodos(in: todo.url)
-                if outcome == nil { NotebookKit.beep() }
-            }
+            let written = Self.write(todo, edit: edit)
+            if written.outcome != .written { todos.unpatch(shown.todo) }
             outcome?(written.outcome)
             return nil
         }
-        return writeTodoChange(in: todo.url, { Self.write(todo, edit: checked).outcome }, adding: false, failed: failed, outcome: outcome, whenWritten: {
-            committed()
-            await whenWritten?()
-        })
+        return writeTodoChange(in: todo.url, { Self.write(todo, edit: edit).outcome }, failed: { [weak self] in
+            // Changed or gone meanwhile, here or on another device: the list shows it as it is now, and there is
+            // nothing to undo.
+            kept?.forget()
+            guard let self else { return }
+            if todoRewrites[Self.rewriteKey(todo)] == changed { todoRewrites[Self.rewriteKey(todo)] = nil }
+            todos.unpatch(shown.todo)
+        }, outcome: outcome, whenWritten: whenWritten)
     }
 
     /// Keeps a change to a note's file for Undo as it is asked for, before it is written: Undo pressed at once waits
@@ -588,29 +517,24 @@ extension Workspace {
     /// read the note again, or To-dos the to-dos in no note. `failed` when it couldn't be made; `outcome` is told what
     /// became of it, and then there is no beep.
     @discardableResult
-    func writeTodoChange(in url: URL, _ write: @escaping @Sendable () -> TodoChangeOutcome, adding: Bool = true, failed: @escaping () -> Void,
+    func writeTodoChange(in url: URL, _ write: @escaping @Sendable () -> TodoChangeOutcome, failed: @escaping () -> Void,
                          outcome: (@MainActor (TodoChangeOutcome) -> Void)? = nil,
                          whenWritten: (@MainActor () async -> Void)?) -> Task<Void, Never> {
-        // New To-do publishes its row before the write. Only the actual insertion can
-        // move an earlier rewrite, never an estimate or a later edit of the new blank.
-        let earlier = adding && !isLoose(url) ? Set(todoRewrites.keys) : []
-        let additions = earlier.isEmpty ? [] : todos.items.compactMap { $0.addition != nil && FileNode.samePath($0.url, url) ? $0.addition : nil }
-        return chainTodoWrite { [weak self] in
-            let pending = additions.filter { $0.written == nil }
+        chainTodoWrite { [weak self] in
             let written = await Task.detached(priority: .userInitiated) { write() }.value
             guard let self else {
                 outcome?(written)
                 return
             }
-            refreshTodos(in: url)
+            if isLoose(url) {
+                looseTodos.read()
+            } else {
+                index.refresh(folders: [url.deletingLastPathComponent()], locations: locations)
+            }
             guard written == .written else {
                 failed()
                 if let outcome { return outcome(written) }
                 return beep()
-            }
-            let inserted = pending.compactMap { $0.written?.line }
-            if inserted.count == 1 {
-                shiftRewrites(in: url, by: TodoLineShift(insertionAt: inserted[0]), only: earlier)
             }
             outcome?(.written)
             await whenWritten?()
@@ -668,12 +592,8 @@ extension Workspace {
     /// deletion is written, which this waits for.
     @discardableResult
     private func restoreTodo(_ todo: TodoReference, removed: TodoRemoval.Kept) -> Task<Void, Never>? {
-        let shift = Mutex<TodoLineShift?>(nil)
         let edit: @Sendable (NSString, MarkdownDocument) -> (range: NSRange, replacement: String)? = { text, document in
-            guard let removal = removed.value else { return nil }
-            let change = Todos.restoring(removal, in: text, document: document)
-            shift.withLock { $0 = TodoLineShift(change, in: document) }
-            return change
+            removed.value.map { Todos.restoring($0, in: text, document: document) }
         }
         todos.unpatch(todo)
         if let editor = editorShowing(todo.url) {
@@ -682,7 +602,6 @@ extension Workspace {
                 NotebookKit.beep()
                 return nil
             }
-            shiftRewrites(in: todo.url, by: shift.withLock { $0 })
             saveNote(showing: todo.url)
             // Redo deletes it again. The editor keeps its edit with its own Undo (on iPhone and iPad, or a note in a
             // window of its own), not the one this Undo came from, unless they are one (the main window's note).
@@ -693,9 +612,7 @@ extension Workspace {
         }
         let kept = keepTodoChangeForUndo(String(localized: "Delete To-do", bundle: .module)) { [weak self] in self?.deleteTodo(todo) }
         let url = todo.url
-        return writeTodoChange(in: url, { Self.write(url, edit: edit) }, adding: false, failed: { kept.forget() }, whenWritten: { [weak self] in
-            self?.shiftRewrites(in: url, by: shift.withLock { $0 })
-        })
+        return writeTodoChange(in: url, { Self.write(url, edit: edit) }, failed: { kept.forget() }, whenWritten: nil)
     }
 
     /// Writes the note an editor shows, now.
@@ -716,8 +633,7 @@ extension Workspace {
         await withCheckedContinuation { continuation in whenSurveyed { continuation.resume() } }
     }
 
-    /// The outcome records whether the write succeeded. Deleting the last to-do can leave
-    /// no line at its former index, even though the change was written.
+    /// A successful deletion can leave no line at the old index. The outcome tells whether the file was written.
     nonisolated static func write(_ todo: TodoReference, edit: TodoLinesEdit) -> (change: (line: Int, source: String)?, outcome: TodoChangeOutcome) {
         var result: (change: (line: Int, source: String)?, outcome: TodoChangeOutcome) = (nil, .failed)
         var error: NSError?
@@ -840,40 +756,6 @@ extension Workspace {
         var hash: UInt64 = 0xcbf29ce484222325
         for byte in string.utf8 { hash = (hash ^ UInt64(byte)) &* 0x100000001b3 }
         return String(hash, radix: 16)
-    }
-}
-
-/// Count actual line breaks in the replacement, including blank-line cleanup and either line ending.
-private struct TodoLineShift: Sendable {
-    let first: Int
-    let delta: Int
-
-    init(insertionAt line: Int) {
-        first = line
-        delta = 1
-    }
-
-    init?(_ change: (range: NSRange, replacement: String), in document: MarkdownDocument, keeping index: Int? = nil) {
-        let start = document.lineIndex(containing: change.range.location)
-        let end = document.lineIndex(containing: change.range.upperBound)
-        delta = change.replacement.utf8.count(where: { $0 == 10 }) - (end - start)
-        guard delta != 0 else { return nil }
-        // A restore inserts before the line at the insertion point, unless it appends at the end.
-        if let index {
-            first = max(index + 1, end)
-        } else {
-            first = start + (change.range.location == document.lines[start].range.location ? 0 : 1)
-        }
-    }
-
-    static func matches(_ todo: TodoReference, at index: Int, previous: Set<String>, in document: MarkdownDocument, text: NSString) -> Bool {
-        guard !previous.isEmpty || index != todo.line else { return true }
-        for (line, candidate) in document.lines.enumerated() where line != index {
-            guard case .listItem(let item) = candidate.kind, item.isTask else { continue }
-            let source = text.substring(with: candidate.range)
-            if source == todo.source || previous.contains(Workspace.rewriteKey(TodoReference(url: todo.url, line: line, source: source))) { return false }
-        }
-        return true
     }
 }
 

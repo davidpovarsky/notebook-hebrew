@@ -217,19 +217,19 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Folder to-dos
 
-### 2026-12-27: Keep identical to-dos separate and allow deletion at the end of a note
+### 2026-12-27: Distinguish identical to-dos on separate lines and handle deletion at EOF
 
-- **Before** A change to one checkbox redirected actions on any identical line in the note.
-  Deleting the last block without a final line break could write the file, then crash reading the old line.
-- **Now** Workspace+Todos keys edits by normalized path, line and raw checkbox. Successful edits,
-  deletions, restorations and folder insertions move remembered destinations. A queued action checks
-  the live task headers before writing. If another task occupies an old key or the rewritten header
-  has multiple matches, the action stops and refreshes. A successful write can return no line.
-- **Why** The list can still show an earlier version. A line number can also belong to a different
-  checkbox after a repeat, a change to indented lines or removal of a blank separator.
-- **Don't break** Keep quick edits from the old row, unique shifted rows, repeat receipts, both blank
-  dismissal safeguards and byte-exact Undo and Redo. TodoListTests covers both read timings, loose
-  and open notes, queued shifts, and final blocks with LF and CRLF.
+- **Before** Renaming or ticking one checkbox could redirect a later action on an identical
+  checkbox. Deleting the final block without a line break could crash after writing the file.
+- **Now** Workspace+Todos looks up edits by normalized path, original line and raw checkbox text.
+  A successful file write still counts when the old line no longer exists.
+- **Why** Rows on different lines can have identical words. The line distinguishes them while
+  they stay put, both before and after the list is read again.
+- **Don't break** Keep quick changes through an old row, repeat receipts, the blank safeguards
+  and exact Undo and Redo of the final blocks covered in TodoListTests.
+- **Stage 2** The key does not follow a row when Notebook itself adds or removes lines above it.
+  Mixing old and fresh references can still miss an edit or change the wrong twin. This change
+  does not check text underneath a to-do or handle changes from outside Notebook.
 
 ### 2026-12-27: Keep a failed blank addition from deleting an older to-do
 

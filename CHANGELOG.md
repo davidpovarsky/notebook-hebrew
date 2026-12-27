@@ -76,7 +76,7 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
-- Fixed a bug that could check or delete the wrong to-do when two had identical text.
+- Fixed a case where changing one to-do could make a later action on an identical one change the wrong to-do.
 - Fixed a crash when deleting the last to-do in a note without a final line break.
 - Fixed a cause of slow typing in plain Hebrew paragraphs in longer notes.
 - Fixed a case where dismissing a blank to-do that failed to save could delete another to-do and the text under it.
