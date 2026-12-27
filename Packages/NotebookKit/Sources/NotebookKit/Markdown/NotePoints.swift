@@ -74,6 +74,11 @@ enum NotePoints {
     /// The text you read on a line: its Markdown marks, pictures, embeds and a to-do's date and place left out, a
     /// link's words kept.
     static func plain(_ line: MarkdownLine, in string: NSString) -> String {
+        plain(line, in: string, within: line.content)
+    }
+
+    /// The same of the part of a line in `range`, as for a selection that starts or ends inside it.
+    static func plain(_ line: MarkdownLine, in string: NSString, within range: NSRange) -> String {
         var dropped = IndexSet()
         for span in line.spans {
             switch span.kind {
@@ -89,6 +94,7 @@ enum NotePoints {
         if case .definition(_, let marker) = line.kind { dropped.insert(integersIn: marker.location..<marker.upperBound) }
         var kept = IndexSet(integersIn: line.content.location..<line.content.upperBound)
         kept.subtract(dropped)
+        kept.formIntersection(IndexSet(integersIn: range.location..<range.upperBound))
         var text = kept.rangeView.map { string.substring(with: NSRange(location: $0.lowerBound, length: $0.count)) }.joined()
         // A callout's type: "[!tip] Good to know" reads "Good to know".
         if case .quote = line.kind, text.hasPrefix("[!"), let close = text.firstIndex(of: "]") {
