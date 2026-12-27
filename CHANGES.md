@@ -270,11 +270,19 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   bytes elsewhere before cleanup. Recheck plain close snapshots against disk.
 - Embedded navigation, close and quit wait for a successful flush. Recheck all renderers before
   Use Other. After three unsettled drains or a stale answer, show the pending question again.
-- `ConflictAlert` waits until no alert is on the screen before the next comes, and checks that it did come. Shown
-  again in the same update, SwiftUI showed none, and the note stayed unsaved without a word. It goes by the screen,
-  not by a set time, so a slow device only asks later. An answer still waiting for embedded content isn't asked again.
-  Every new version gets its own `conflictRevision`: with the same one, a version that came before the screen caught
-  up looked like the question just answered, and nothing asked. Test: `testKB2EveryVersionIsAQuestionOfItsOwn`.
+- `ConflictAlert` waits for the previous alert to leave the screen and checks whether the next one appeared.
+  An answer still waiting for embedded content isn't asked again. A missing alert alone doesn't establish
+  that two presentations overlapped.
+  Each publication gets its own `conflictRevision` so a lookup for the previous revision cannot return
+  a different version (`testKB2EveryVersionIsAQuestionOfItsOwn`). The alert trace alone cannot tell
+  whether the document published a new conflict after the last alert task ended.
+- If an old button fires while a new question is being prepared, the worker may already have read
+  an empty or short file mid-write. Recheck before publishing. Keep the draft and displaced bytes,
+  reject the old answer and ask once about the completed file (`testKB2TapDuringDeliveryOfPartialRecheck`).
+- A notice after that reread must also trigger another check before publication. With no notice, the
+  next overlapping edit must still meet the changed file at save, including after Keep This or Use Other
+  (`testKB2NoticeBetweenRecheckAndPublication` and `testKB2NextSaveAfter…`). An uncoordinated writer
+  can change the file between comparison and replacement. A later read cannot recover displaced bytes.
 - **Why:** A read or another edit can arrive between an answer and its write. A write failure alone
   supplies no new version to choose between.
 - **Don't break:** Preserve the three existing answers and alert text, automatic merges outside a choice,

@@ -74,6 +74,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         var read: ((Data, @escaping (Bool) -> Void) -> Void)?
         var retry: ((@escaping () -> Void) -> Void)?
         var protect: (((Conflict) -> Void) -> Void)?
+        var rechecked: ((Data?) -> Void)?
         nonisolated let copy = Mutex<(@Sendable (Data) -> Bool)?>(nil)
     }
     @ObservationIgnored let gates = ConflictGates()
@@ -621,6 +622,10 @@ public final class NoteDocument: NSObject, NSFilePresenter {
 
     private func finish(_ outcome: Outcome) {
         #if DEBUG
+        if case .preserved(let plan, let disk, _) = outcome, plan.incoming != nil, let hook = gates.rechecked {
+            gates.rechecked = nil
+            hook(disk)
+        }
         if case .read(let data, _) = outcome, let hold = gates.read {
             gates.read = nil
             hold(data) { [weak self] failed in self?.finish(failed ? .failed : outcome) }
@@ -1130,7 +1135,11 @@ public final class NoteDocument: NSObject, NSFilePresenter {
 
     // A dismissed button can leave the same conflict pending. Republish without ever enabling a write over it.
     private(set) var conflictRevision = 0
-    func republishConflict() { if conflict != nil { conflictRevision &+= 1 } }
+    func republishConflict() {
+        if conflict != nil { conflictRevision &+= 1 }
+        // The old button can arrive after the worker sampled an unfinished write. Recheck before publishing.
+        else if preservation.incoming != nil { wantsRead = true }
+    }
 
     enum Resolution { case keepThis, takeOther, keepBoth }
 
