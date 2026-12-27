@@ -217,6 +217,21 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Folder to-dos
 
+### 2026-12-27: Refresh the list when an open note saves a to-do
+
+- **Before** A list edit saved the open note immediately, but other rows kept their old line
+  numbers until the folder watcher reported the change and both batches ran.
+- **Now** The main editor and separate Mac windows request the same folder scan as a closed
+  note after writing the requested text. Only the latest pending edit per document counts.
+  The watcher still runs. Matching date and size reuse the entry, though overlapping scans
+  can both read the file before either finishes.
+- **Why** Deleting a row or ticking a repeat can move every row below it.
+- **Don't break** Keep typing and autosave on their existing path. A failed or refused write,
+  pending conflict or answer, close or move in progress must not trigger this refresh.
+  TodoListTests checks two quick deletions without a watcher, ordinary typing and a failed save.
+- **Limits** Positions can still be stale until the save and scan finish. Identical rows still
+  have no lasting identity, so an action through an old row can still affect its twin.
+
 ### 2026-12-27: Delete the completed repeat while its row still shows a check
 
 - **Before** Delete on a just-checked repeat could remove the next occurrence and end the series.

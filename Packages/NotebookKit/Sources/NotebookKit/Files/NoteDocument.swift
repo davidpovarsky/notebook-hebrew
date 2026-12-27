@@ -120,6 +120,8 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// waits for the note to be written (`whenIdle`).
     @ObservationIgnored private var isWorking = false
     @ObservationIgnored private var wantsSave = false
+    // Like wantsSave, only the latest request matters while the previous write finishes.
+    @ObservationIgnored private var todoSave: (text: String, refresh: (URL) -> Void)?
     @ObservationIgnored private var wantsRead = false
     @ObservationIgnored private var wantsDeletionCheck = false
     @ObservationIgnored private var whenIdle: [() -> Void] = []
@@ -402,6 +404,11 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         }
     }
 
+    func refreshAfterSavingTodo(_ refresh: @escaping (URL) -> Void) {
+        guard !hasChoice, moves == 0, isWorking || canSave else { return }
+        todoSave = (text, refresh)
+    }
+
     /// Saves what was typed, off the main thread, after whatever is under way there.
     func saveNow() {
         saveTimer?.invalidate()
@@ -604,6 +611,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
             return throwAway(kept)
         }
         if !hasChoice { preservation = Preservation() }
+        todoSave = nil
         let waiting = whenIdle
         whenIdle = []
         updateWriting()
@@ -643,6 +651,11 @@ public final class NoteDocument: NSObject, NSFilePresenter {
             }
             failedWrites = 0
             if let modified { self.modified = modified }
+            if let todoSave, !isClosed, !hasChoice, moves == 0, !isDeleted.withLock({ $0 }),
+               written.utf8.elementsEqual(todoSave.text.utf8) {
+                self.todoSave = nil
+                todoSave.refresh(url)
+            }
             onSave?()
             // While you write, now and then: the text as it was written.
             if changedSinceCopy, let lastCopy, Date().timeIntervalSince(lastCopy) >= copyInterval { keepCopy(written) }

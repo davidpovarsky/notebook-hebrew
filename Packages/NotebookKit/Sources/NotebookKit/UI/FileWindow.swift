@@ -125,8 +125,10 @@ public final class FileWindows {
     }
 
     /// Writes the note a window shows, now.
-    func save(showing url: URL) {
-        controllers.values.first { FileNode.samePath($0.url, url) }?.save(quitting: false)
+    func save(showing url: URL, afterTodoSave: ((URL) -> Void)?) {
+        guard let controller = controllers.values.first(where: { FileNode.samePath($0.url, url) }) else { return }
+        if let afterTodoSave { controller.noteDocument.refreshAfterSavingTodo(afterTodoSave) }
+        controller.save(quitting: false)
     }
 
     /// The pills of to-dos in every window: their times turn red when they pass.

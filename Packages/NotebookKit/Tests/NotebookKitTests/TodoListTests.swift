@@ -188,6 +188,83 @@ final class TodoListTests: XCTestCase {
         await workspace.todos.finishReads()
     }
 
+    private func openListedNote() async throws -> (Workspace, NoteDocument) {
+        let workspace = try await listedWorkspace("- [ ] Call\n- [ ] Pack\n- [ ] Print\n- [ ] Go\n")
+        workspace.stopWatchingForTests()
+        workspace.open(trip)
+        let note = try XCTUnwrap(workspace.note)
+        if !note.isLoaded {
+            let loaded = expectation(description: "Loaded the listed note")
+            let show = note.onLoad
+            note.onLoad = { text in show?(text); loaded.fulfill() }
+            await fulfillment(of: [loaded], timeout: TestRun.patience)
+        }
+        XCTAssertTrue(workspace.editorShowing(trip) === workspace.editor)
+        return (workspace, note)
+    }
+
+    func testOpenTodoDeletesRefreshOnlyTheLastSaveWithoutAWatcherNotice() async throws {
+        let (workspace, note) = try await openListedNote()
+        let first = try listedCall(workspace, line: 0)
+        let second = try XCTUnwrap(workspace.todos.items.first { $0.todo.text == "Pack" })
+        let expected = "- [ ] Print\n- [ ] Go\n"
+        let refreshed = expectation(description: "Indexed the editor's save")
+        let previous = workspace.index.onRefreshed
+        workspace.index.onRefreshed = { previous?(); refreshed.fulfill() }
+        var requests: [String] = []
+        workspace.index.refreshGate = { paths in
+            XCTAssertEqual(paths, [note.url.deletingLastPathComponent().standardizedFileURL.path])
+            requests.append(note.savedText)
+            return AsyncStream { $0.finish() }
+        }
+        workspace.deleteTodo(first.reference)
+        workspace.deleteTodo(second.reference)
+        await note.saved()
+        XCTAssertEqual(requests, [expected])
+        await fulfillment(of: [refreshed], timeout: TestRun.patience)
+        await workspace.todos.finishReads()
+        XCTAssertEqual(workspace.index.entry(for: trip)?.text, expected)
+        let rows = workspace.todos.items.filter { FileNode.samePath($0.url, trip) }
+        XCTAssertEqual(rows.map(\.todo.text), ["Print", "Go"])
+        XCTAssertEqual(rows.map(\.todo.line), [0, 1])
+    }
+
+    func testTypingAutosavesWithoutRequestingATodoRefresh() async throws {
+        let (workspace, note) = try await openListedNote()
+        let saved = expectation(description: "Autosaved the typed paragraph")
+        let previous = note.onSave
+        var requests = 0
+        workspace.index.refreshGate = { _ in requests += 1; return nil }
+        note.onSave = { previous?(); saved.fulfill() }
+        XCTAssertTrue(workspace.editor.replace(NSRange(location: 0, length: 0), with: "Typed\n"))
+        await fulfillment(of: [saved], timeout: TestRun.patience)
+        note.onSave = previous
+        XCTAssertTrue(note.savedText.hasPrefix("Typed\n"))
+        XCTAssertEqual(requests, 0)
+    }
+
+    func testFailedOpenTodoSaveDoesNotRequestARefresh() async throws {
+        let (workspace, note) = try await openListedNote()
+        let first = try listedCall(workspace, line: 0)
+        let path = HiddenFolders.withoutPrivate(trip.path)
+        FileOperations.failNextWrite.withLock { _ = $0.insert(path) }
+        defer { FileOperations.failNextWrite.withLock { _ = $0.remove(path) } }
+        var retry: (() -> Void)?
+        note.gates.retry = { retry = $0 }
+        var requests = 0
+        workspace.index.refreshGate = { _ in requests += 1; return nil }
+        workspace.deleteTodo(first.reference)
+        await note.saved()
+        XCTAssertEqual(note.failedWrites, 1)
+        XCTAssertTrue(note.hasUnsavedChanges)
+        XCTAssertEqual(requests, 0)
+        // A later retry must not inherit the failed request.
+        try XCTUnwrap(retry)()
+        await note.saved()
+        XCTAssertFalse(note.hasUnsavedChanges)
+        XCTAssertEqual(requests, 0)
+    }
+
     private func secondTwin(renameFirst: Bool, reread: Bool) async throws -> (Workspace, TodoReference) {
         let workspace = try await listedWorkspace(twins)
         let first = try listedCall(workspace, line: 0)

@@ -71,7 +71,7 @@ extension Workspace {
             let name = String(localized: "Delete To-do", bundle: .module)
             if editor.editTodoLines(line: 0, actionName: name, edit: { text, document, _ in remove(text, document) }) {
                 if !hiddenEarly { hide() }
-                saveNote(showing: todo.url)
+                saveTodoNote(showing: todo.url)
             } else if hiddenEarly { todos.unpatch(addition) }
         }
         if let editor, addition.written != nil { return drop(editor) }

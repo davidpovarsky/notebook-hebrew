@@ -499,7 +499,7 @@ extension Workspace {
             // from undoes it too, as one step.
             if undoable, editor !== self.editor, isInTodos { keepTodoChangeForUndo(actionName) { undo(changed) } }
             // From a notification the app may only have a moment: the note is written now, not after a pause.
-            saveNote(showing: todo.url)
+            saveTodoNote(showing: todo.url)
             outcome?(.written)
             return whenWritten.map { then in Task { await then() } }
         }
@@ -645,7 +645,7 @@ extension Workspace {
                 NotebookKit.beep()
                 return nil
             }
-            saveNote(showing: todo.url)
+            saveTodoNote(showing: todo.url)
             // Redo deletes it again. The editor keeps its edit with its own Undo (on iPhone and iPad, or a note in a
             // window of its own), not the one this Undo came from, unless they are one (the main window's note).
             if editor.textView.undoManager !== fileUndoManager {
@@ -658,15 +658,23 @@ extension Workspace {
         return writeTodoChange(in: url, { Self.write(url, edit: edit) }, failed: { kept.forget() }, whenWritten: nil)
     }
 
+    func saveTodoNote(showing url: URL) {
+        saveNote(showing: url) { [weak self] saved in
+            guard let self else { return }
+            index.refresh(folders: [saved.deletingLastPathComponent()], locations: locations)
+        }
+    }
+
     /// Writes the note an editor shows, now.
-    func saveNote(showing url: URL) {
+    func saveNote(showing url: URL, afterTodoSave: ((URL) -> Void)? = nil) {
         if let note, note.isLoaded, FileNode.samePath(note.url, url) {
             note.update(text: editor.text)
+            if let afterTodoSave { note.refreshAfterSavingTodo(afterTodoSave) }
             note.saveNow()
             return
         }
         #if os(macOS)
-        FileWindows.shared.save(showing: url)
+        FileWindows.shared.save(showing: url, afterTodoSave: afterTodoSave)
         #endif
     }
 

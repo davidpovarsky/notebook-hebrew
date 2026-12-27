@@ -303,6 +303,7 @@ public final class Workspace: NSObject {
     #if DEBUG
     /// Tests: the lookup with the bookmarks takes this much longer, as it can with many locations.
     nonisolated(unsafe) static var bookmarkLookupDelay: TimeInterval = 0
+    func stopWatchingForTests() { watcher = nil }
     #endif
     #if os(iOS)
     /// The first launch of a version that keeps where the app's Documents folder is: a location the survey finds moved

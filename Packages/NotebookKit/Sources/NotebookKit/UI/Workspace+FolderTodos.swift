@@ -54,7 +54,7 @@ extension Workspace {
                 return nil
             }
             addition.record(line: line, text: editor.text, madeNote: false)
-            saveNote(showing: note)
+            saveTodoNote(showing: note)
         }
         todos.add(item)
         // One added before it said the same before it was typed in: what that one's line became isn't this one's.
