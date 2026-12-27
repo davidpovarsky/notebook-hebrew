@@ -95,15 +95,30 @@ final class ConflictScreenTests: XCTestCase {
         row.tap()
         let text = app.textViews["Note"].firstMatch
         XCTAssertTrue(text.waitForExistence(timeout: 15), app.debugDescription)
-        // The first line, so that both sides change the same one.
-        text.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0)).withOffset(CGVector(dx: 120, dy: 20)).tap()
-        pause(1)
+        for _ in 0..<4 {
+            text.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            pause(1.5)
+            if focused { return }
+        }
+        shot("0 no caret")
+        XCTFail("no caret in the note")
     }
 
-    /// Every key puts off the save, so a change halfway through meets words that aren't in the file yet.
+    private var focused: Bool { app.textViews.matching(NSPredicate(format: "hasKeyboardFocus == 1")).firstMatch.exists }
+
+    /// Every key puts off the save, so a change halfway through meets words that aren't in the file yet. How long the
+    /// first key takes varies, so another moment is tried when the change came before or after the typing.
     private func typeWhileTheFileChanges(to text: String) {
-        DispatchQueue.global().asyncAfter(deadline: .now() + 1.5) { self.write(text) }
-        app.textViews["Note"].firstMatch.typeText(" TYPED" + String(repeating: " words here", count: 8))
+        for (number, delay) in [3.0, 2.0, 4.0, 5.0, 1.5, 3.5].enumerated() {
+            app.typeKey(.upArrow, modifierFlags: .command)
+            DispatchQueue.global().asyncAfter(deadline: .now() + delay) { self.write(text) }
+            app.textViews["Note"].firstMatch.typeText("TYPED " + String(repeating: "words here ", count: 40))
+            if question.waitForExistence(timeout: 6) { return print("SCREEN question at attempt \(number + 1)") }
+            shot("0 no question, attempt \(number + 1)")
+            write(base)
+            pause(4)
+            if question.exists { return print("SCREEN question after putting the text back") }
+        }
     }
 
     /// As another app does it: coordinated, so the note is told.
