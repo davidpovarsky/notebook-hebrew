@@ -60,6 +60,8 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Changed
 
+- The add-ons open in a sheet over the note, with only Close, at the side, and Search on top. Adding an add-on is a button
+  below them.
 - Notebook Hebrew has an icon of its own: a spiral notebook and a pencil on orange.
 - The settings for Apple Notes sync and Nextcloud say less and are in Hebrew throughout, as are the choices of line
   spacing and text width.

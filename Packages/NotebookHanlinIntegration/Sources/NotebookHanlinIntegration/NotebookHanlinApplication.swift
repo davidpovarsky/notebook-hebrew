@@ -327,17 +327,25 @@ private struct NotebookMiniAppsGrid: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        HanlinMiniAppsCatalogView(navigationControl: .close(action: { dismiss() }), inputText: text)
+        HanlinMiniAppsCatalogView(navigationControl: .close(action: { dismiss() }), inputText: text,
+                                  showsManagement: false)
+    }
+}
+
+/// The add-ons over the note, in a sheet like Notebook's own (`DocumentScreen`, `FileRows`), never a full screen.
+struct NotebookMiniAppsLibrary: Identifiable {
+    let id = UUID()
+    let view: AnyView
+}
+
+extension View {
+    func notebookMiniAppsSheet(_ library: Binding<NotebookMiniAppsLibrary?>) -> some View {
+        sheet(item: library) { $0.view.presentationSizing(.page) }
     }
 }
 
 @MainActor
 private struct NotebookMiniAppsBrowserRoot: View {
-    struct Library: Identifiable {
-        let id = UUID()
-        let view: AnyView
-    }
-
     let content: AnyView
     let scope: NotebookWorkspacePresentationScope
     let workspace: Workspace
@@ -345,7 +353,7 @@ private struct NotebookMiniAppsBrowserRoot: View {
     let makeLibrary: @MainActor (String?) async throws -> AnyView
     @State private var request: UUID?
     @State private var text: String?
-    @State private var library: Library?
+    @State private var library: NotebookMiniAppsLibrary?
     @State private var showsError = false
 
     var body: some View {
@@ -362,16 +370,14 @@ private struct NotebookMiniAppsBrowserRoot: View {
                     let view = try await makeLibrary(text)
                     try Task.checkCancellation()
                     guard request == current, scope.containsEditor(in: workspace) else { return }
-                    library = Library(view: view)
+                    library = NotebookMiniAppsLibrary(view: view)
                 } catch is CancellationError {
                     return
                 } catch {
                     if !Task.isCancelled && request == current { showsError = true }
                 }
             }
-            .fullScreenCover(item: $library) { presented in
-                presented.view
-            }
+            .notebookMiniAppsSheet($library)
             .alert(String(localized: "Mini Apps Unavailable", bundle: .module), isPresented: $showsError) {
                 Button(String(localized: "OK", bundle: .module), role: .cancel) {}
             }
