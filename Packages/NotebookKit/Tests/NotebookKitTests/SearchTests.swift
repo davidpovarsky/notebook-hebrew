@@ -490,11 +490,76 @@ final class SearchTests: XCTestCase {
         XCTAssertEqual(index.recognized[first.path]?.text, "page 3")
     }
 
+    func testPictureReplacedDuringRecognitionDoesNotSpendATry() async throws {
+        let (note, url) = try noteWithScan()
+        let index = SearchIndex(), calls = RecognitionCalls()
+        let date = Date(timeIntervalSince1970: 1_700_000_000)
+        try FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: url.path)
+        let reader = TextRecognizer(index: index, storeURL: nil, now: { calls.now }, readImage: { _ in
+            switch calls.next() {
+            case 1:
+                try FileManager.default.setAttributes([.modificationDate: date.addingTimeInterval(1)], ofItemAtPath: url.path)
+                return "stale"
+            case 2: throw CancellationError()
+            default: return "current"
+            }
+        })
+        reader.start()
+        try await consider(note, with: reader, in: index)
+        XCTAssertNil(index.recognized[url.path])
+        try FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: url.path)
+        try await consider(note, with: reader, in: index)
+        calls.advance(60)
+        try await consider(note, with: reader, in: index)
+        XCTAssertEqual(index.recognized[url.path]?.text, "current")
+    }
+
+    func testStoppingTwoStartedScansExhaustsTheVersion() async throws {
+        let scan = try pdf(2)
+        let index = SearchIndex(), calls = RecognitionCalls()
+        let gate = DispatchSemaphore(value: 0)
+        let reader = TextRecognizer(index: index, storeURL: nil, now: { calls.now }, readImage: { _ in
+            if calls.next() <= 2 { _ = gate.wait(timeout: .now() + TestRun.patience) }
+            return "interrupted"
+        })
+        reader.start()
+        for attempt in 1...2 {
+            reader.consider([scan.path: scan])
+            try await waitUntil { calls.total == attempt }
+            reader.stop()
+            reader.start()
+            gate.signal()
+            let marker = entry(try write("pass-\(attempt).png"), .image)
+            reader.consider([marker.path: marker])
+            try await waitUntil { index.recognized[marker.path] != nil }
+            calls.advance(60)
+        }
+        try await consider(scan, with: reader, in: index)
+        XCTAssertEqual(calls.total, 2)
+        XCTAssertNil(index.recognized[scan.path])
+    }
+
+    func testRestoringAnExhaustedVersionDoesNotShowItsReplacement() async throws {
+        let (note, url) = try noteWithScan()
+        let index = SearchIndex(), calls = RecognitionCalls()
+        let reader = TextRecognizer(index: index, storeURL: nil, readImage: { _ in
+            calls.next().isMultiple(of: 2) ? "replacement" : "original"
+        })
+        reader.start()
+        for seconds in [1000, 2000, 1000, 2000, 1000] {
+            let date = Date(timeIntervalSince1970: Double(seconds))
+            try FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: url.path)
+            try await consider(note, with: reader, in: index)
+        }
+        XCTAssertEqual(calls.total, 4)
+        XCTAssertNotEqual(index.recognized[url.path]?.text, "replacement")
+    }
+
     func testStopBetweenPagesDiscardsTheCancelledRead() async throws {
         let scan = try pdf(2)
         let index = SearchIndex(), calls = RecognitionCalls()
         let gate = DispatchSemaphore(value: 0)
-        let reader = TextRecognizer(index: index, storeURL: nil, readImage: { _ in
+        let reader = TextRecognizer(index: index, storeURL: nil, now: { calls.now }, readImage: { _ in
             let call = calls.next()
             if call == 1 { _ = gate.wait(timeout: .now() + TestRun.patience) }
             return "page \(call)"
@@ -505,6 +570,10 @@ final class SearchTests: XCTestCase {
         reader.stop()
         reader.start()
         gate.signal()
+        try await consider(scan, with: reader, in: index)
+        XCTAssertEqual(calls.total, 1)
+        XCTAssertNil(index.recognized[scan.path])
+        calls.advance(60)
         try await consider(scan, with: reader, in: index)
         XCTAssertEqual(index.recognized[scan.path]?.text, "page 2\u{0C}page 3")
         XCTAssertEqual(calls.total, 3)
