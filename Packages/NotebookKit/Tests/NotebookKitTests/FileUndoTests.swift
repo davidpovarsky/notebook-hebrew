@@ -22,7 +22,7 @@ final class FileUndoTests: XCTestCase {
         try "# Draft\n\n![Chart](.assets/chart.png)\n".write(to: draft, atomically: true, encoding: .utf8)
         try "# Other\n\nSee [[Draft]].\n".write(to: other, atomically: true, encoding: .utf8)
         try Data([0x89, 0x50, 0x4E, 0x47]).write(to: chart)
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         UserDefaults.standard.set("Notes", forKey: "NotebookLibraryName")
         UserDefaults.standard.removeObject(forKey: "expandedFolders")
         UserDefaults.standard.removeObject(forKey: "collapsedSections")

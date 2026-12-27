@@ -442,7 +442,7 @@ final class AppleNotesImportTests: XCTestCase {
 
     /// The library read, with the sidebar in a window, whose undo manager keeps the changes to files, as in the app.
     private func makeWindow() async throws -> (Workspace, UndoManager) {
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         UserDefaults.standard.set("Notes", forKey: "NotebookLibraryName")
         UserDefaults.standard.removeObject(forKey: "expandedFolders")
         UserDefaults.standard.removeObject(forKey: "collapsedSections")

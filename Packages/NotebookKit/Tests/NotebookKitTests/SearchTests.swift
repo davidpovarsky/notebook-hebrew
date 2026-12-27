@@ -721,7 +721,7 @@ final class SearchTests: XCTestCase {
     /// A search for what was typed before never shows over a newer one, however long it takes.
     func testOnlyTheLastSearchShows() async throws {
         for number in 0..<300 { try write("Notes/Note \(number).md", "about the moon and the sea, number n\(number)z\n") }
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         let workspace = Workspace()
         workspace.start()
         try await waitUntil { !workspace.index.isBuilding && workspace.index.corpus.items.count > 300 }
@@ -739,7 +739,7 @@ final class SearchTests: XCTestCase {
     func testANoteOpensAtTheWordsAndHeadingsSearchFound() async throws {
         let lines = (1...80).map { "Line \($0) of the note." }.joined(separator: "\n")
         let url = try write("Long.md", "\(lines)\n## Return flight\nSeat 32A, window.\n\(lines)\n")
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         let workspace = Workspace()
         workspace.start()
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 800, height: 600), styleMask: [.titled], backing: .buffered, defer: false)

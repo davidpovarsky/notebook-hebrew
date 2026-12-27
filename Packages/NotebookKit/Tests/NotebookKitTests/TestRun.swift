@@ -15,6 +15,23 @@ enum TestRun {
         UserDefaults(suiteName: folder.appendingPathComponent("Settings \(UUID().uuidString)").path)!
     }
 
+    /// After asynchronous preparation, run the returned check again just before Workspace.start().
+    /// Switching suites would leave AppReview.shared and other existing stores reading the old one.
+    @discardableResult
+    static func setLibrary(_ path: String, in settings: UserDefaults = .standard) throws -> () throws -> Void {
+        let key = "NotebookLibrary"
+        func check() throws {
+            let actual = settings.string(forKey: key)
+            guard actual == path else {
+                let message = "NotebookLibrary mismatch in the test run's own settings (not the app). Expected \(path), read \(actual ?? "<nil>")."
+                throw NSError(domain: "NotebookTestRun", code: 1, userInfo: [NSLocalizedDescriptionKey: message])
+            }
+        }
+        settings.set(path, forKey: key)
+        try check()
+        return check
+    }
+
     /// How long a test waits for what it waits for before it fails: a wait ends as soon as that has happened, so this
     /// only has to be long enough for a Mac busy with other test runs and builds.
     static let patience: TimeInterval = 30

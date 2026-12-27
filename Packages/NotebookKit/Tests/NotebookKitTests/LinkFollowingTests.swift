@@ -33,7 +33,7 @@ final class LinkFollowingTests: XCTestCase {
         try "# Old plan\n".write(to: archive.appendingPathComponent("Plan.md"), atomically: true, encoding: .utf8)
         try indexText.write(to: index, atomically: true, encoding: .utf8)
         try Data([0x89, 0x50, 0x4E, 0x47]).write(to: papers.appendingPathComponent(".assets/chart.png"))
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         UserDefaults.standard.set("Notes", forKey: "NotebookLibraryName")
         UserDefaults.standard.removeObject(forKey: "expandedFolders")
         UserDefaults.standard.removeObject(forKey: "collapsedSections")

@@ -15,7 +15,7 @@ final class RecentFilesTests: XCTestCase {
         try FileManager.default.createDirectory(at: library, withIntermediateDirectories: true)
         try "Milk, eggs.\n".write(to: groceries, atomically: true, encoding: .utf8)
         try "Five days in October.\n".write(to: trip, atomically: true, encoding: .utf8)
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         UserDefaults.standard.set("Notes", forKey: "NotebookLibraryName")
     }
 
