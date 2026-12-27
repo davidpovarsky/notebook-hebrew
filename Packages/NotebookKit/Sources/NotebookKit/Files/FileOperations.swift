@@ -88,10 +88,11 @@ enum FileOperations {
         let matches = expression.matches(in: markdown, range: NSRange(location: 0, length: (markdown as NSString).length)).reversed()
         for match in matches {
             let path = (markdown as NSString).substring(with: match.range(at: 1))
-            let decoded = path.removingPercentEncoding ?? path
-            // Pasted links can name paths outside the source assets.
-            guard AssetProtection.allows(String(decoded.unicodeScalars.dropFirst(".assets/".count)), in: source.appendingPathComponent(".assets")) else { continue }
-            let file = source.appendingPathComponent(decoded)
+            // Check the same relative path that the move and cleanup scans use.
+            let assets = source.appendingPathComponent(".assets")
+            guard let name = AssetProtection.linkedName(String(path.unicodeScalars.dropFirst(".assets/".count))),
+                  AssetProtection.allows(name, in: assets) else { continue }
+            let file = assets.appendingPathComponent(name)
             guard FileManager.default.fileExists(atPath: file.path), let stored = store(file) else { continue }
             result = (result as NSString).replacingCharacters(in: match.range(at: 1), with: stored)
         }
@@ -519,7 +520,8 @@ enum FileOperations {
             let string = NSMutableString(string: text)
             for match in expression.matches(in: text, range: NSRange(location: 0, length: string.length)).reversed() {
                 let raw = string.substring(with: match.range(at: 1))
-                if let new = renamed[raw.removingPercentEncoding ?? raw] { string.replaceCharacters(in: match.range(at: 1), with: LinkUpdate.encoded(new)) }
+                // Match the normalized name used when copying the file.
+                if let name = AssetProtection.linkedName(raw), let new = renamed[name] { string.replaceCharacters(in: match.range(at: 1), with: LinkUpdate.encoded(new)) }
             }
             return string as String == text ? nil : string as String
         }
@@ -594,8 +596,7 @@ enum FileOperations {
         for match in expression.matches(in: text, range: NSRange(location: 0, length: (text as NSString).length)) {
             let raw = (text as NSString).substring(with: match.range(at: 1))
             // Decoding can introduce separators or parent components.
-            let name = raw.removingPercentEncoding ?? raw
-            if AssetProtection.isRelativeName(name) { names.insert(name) }
+            if let name = AssetProtection.linkedName(raw) { names.insert(name) }
         }
         return names
     }

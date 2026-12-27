@@ -25,6 +25,15 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Attachments
 
+### 2026-12-27: Keep attachments shared through equivalent relative paths
+
+- **Before:** a link with an encoded ./ was ignored and cleanup could discard a file still used by another note.
+- **Now:** `AssetProtection.linkedName` removes dot components and repeated interior separators. Upstream
+  `FileOperations.swift` uses it where paste, move rewriting and link scanning each receive the raw link.
+- **Why:** the same file needs the same lookup key during cleanup and after a move to a folder with a name clash.
+- **Don't break:** after merges keep parent paths, absolute paths and symbolic links blocked. See
+  `AssetProtectionTests.testEquivalentPathsKeepSharedFilesAndFollowRenames`.
+
 ### 2026-12-27: Keep the original until a moved attachment and its companions arrive
 
 - **Before:** a failed copy still nominated the source for cleanup. A missing nested folder blocked Apple Notes

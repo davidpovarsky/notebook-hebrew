@@ -7,6 +7,15 @@ enum AssetProtection {
             .allSatisfy { !$0.isEmpty && String($0) != "." && String($0) != ".." }
     }
 
+    /// Compare links by file name even when a relative path includes ./ or repeated separators.
+    static func linkedName(_ raw: String) -> String? {
+        let path = raw.removingPercentEncoding ?? raw
+        let parts = path.unicodeScalars.split(separator: "/", omittingEmptySubsequences: false).map(String.init)
+        guard let first = parts.first, !first.isEmpty, let last = parts.last, !last.isEmpty, last != "." else { return nil }
+        let name = parts.filter { !$0.isEmpty && $0 != "." }.joined(separator: "/")
+        return isRelativeName(name) ? name : nil
+    }
+
     /// Apple Notes uses subfolders. Check each existing component, including .assets itself.
     static func allows(_ name: String, in assets: URL, forCleanup: Bool = false) -> Bool {
         guard isRelativeName(name) else { return false }

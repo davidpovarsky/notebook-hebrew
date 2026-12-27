@@ -91,6 +91,7 @@ versions follow [semantic versioning](https://semver.org).
 - If moving a backup to the history Trash fails, the backup stays in its original folder.
 - A note named like a dated backup keeps its own version history.
 - Moving a note keeps the original if an attachment cannot be copied, and keeps drawings with identical previews separate.
+- An attachment linked through `./` stays with its note when other links are removed or the note moves.
 - Attachments stay in place when Notebook cannot list a folder or read one of its notes.
 - Removing an attachment link no longer sends a whole folder or a file outside the attachments folder to the Trash.
 - In notes without mini apps, typing during a save no longer cancels a rename or move. Later edits

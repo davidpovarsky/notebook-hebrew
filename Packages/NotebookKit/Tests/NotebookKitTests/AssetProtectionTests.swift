@@ -53,6 +53,29 @@ final class AssetProtectionTests: XCTestCase {
         }, "[a](copy)")
     }
 
+    func testEquivalentPathsKeepSharedFilesAndFollowRenames() throws {
+        let source = try folder()
+        let target = try folder()
+        let image = source.appendingPathComponent(".assets/map.png")
+        try Data([1]).write(to: image)
+        let link = "![](.assets/%2E/map.png)"
+        XCTAssertEqual(FileOperations.assetNames(in: "[a](.assets/x//./map.png) [b](.assets/./../other.md)"), ["x/map.png"])
+        XCTAssertEqual(FileOperations.copyingAssets(in: link, from: source) { url in
+            XCTAssertEqual(url.path, image.path)
+            return "copy"
+        }, "![](copy)")
+        try Data(link.utf8).write(to: source.appendingPathComponent("Shared.md"))
+        FileOperations.cleanUpAssets(in: source, candidates: ["map.png"])
+        XCTAssertEqual(try Data(contentsOf: image), Data([1]))
+
+        let note = target.appendingPathComponent("Moved.md")
+        try Data(link.utf8).write(to: note)
+        try Data([2]).write(to: target.appendingPathComponent(".assets/map.png"))
+        XCTAssertTrue(FileOperations.copyAssets(of: note, from: source).renamed)
+        XCTAssertEqual(try String(contentsOf: note, encoding: .utf8), "![](.assets/map%202.png)")
+        XCTAssertEqual(try Data(contentsOf: target.appendingPathComponent(".assets/map 2.png")), Data([1]))
+    }
+
     func testUnreadableNoteKeepsAttachments() throws {
         let root = try folder()
         let image = root.appendingPathComponent(".assets/diagram.png")
