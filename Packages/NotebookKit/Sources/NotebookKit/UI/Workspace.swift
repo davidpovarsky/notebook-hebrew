@@ -3042,8 +3042,15 @@ public final class Workspace: NSObject {
         note.flatMap { document in document.conflict.map { (document, $0) } }
     }
 
+    func conflictQuestion(at revision: Int) -> (document: NoteDocument, conflict: NoteDocument.Conflict)? {
+        note?.conflictRevision == revision ? conflictQuestion : nil
+    }
+
     func resolveConflict(_ resolution: NoteDocument.Resolution, for question: (NoteDocument, NoteDocument.Conflict)? = nil) {
-        guard let (note, conflict) = question ?? conflictQuestion, self.note === note, note.accepts(conflict) else { return }
+        guard let (note, conflict) = question ?? conflictQuestion, self.note === note, note.accepts(conflict) else {
+            self.note?.republishConflict()
+            return
+        }
         if editor.embeddedContentBinding != nil {
             resolveEmbeddedContentConflict(resolution, document: note, editor: editor, approvedConflict: conflict) { [weak self, weak note] in
                 note != nil && self?.note === note
@@ -3361,5 +3368,28 @@ extension Workspace: EditorControllerDelegate {
     public func editor(_ editor: EditorController, tickedRepeatingTodo source: String, line: Int, next: String) {
         guard let currentURL, note != nil else { return }
         repeatingTodoTicked(in: currentURL, line: line, source: source, next: next)
+    }
+}
+
+/// Render a dismissal before presenting the same question again, even when the answer finished in one turn.
+struct ConflictAlert: ViewModifier {
+    let workspace: Workspace
+    @State private var revision = 0
+
+    func body(content: Content) -> some View {
+        let current = workspace.note?.conflictRevision ?? 0
+        let question = workspace.conflictQuestion(at: revision)
+        content.alert(conflictTitle, isPresented: Binding(get: { question != nil }, set: { _ in }), presenting: question) { question in
+            Button(String(localized: "Keep Both", bundle: .module)) { workspace.resolveConflict(.keepBoth, for: question) }
+            Button(String(localized: "Keep This Version", bundle: .module)) { workspace.resolveConflict(.keepThis, for: question) }
+            Button(String(localized: "Use the Other Version", bundle: .module)) { workspace.resolveConflict(.takeOther, for: question) }
+        } message: { question in
+            Text(String(localized: "It changed on \(question.conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.", bundle: .module))
+        }
+        .onChange(of: current, initial: true) { _, value in revision = value }
+    }
+
+    private var conflictTitle: String {
+        String(localized: "“\(workspace.currentTitle)” was changed somewhere else.", bundle: .module)
     }
 }

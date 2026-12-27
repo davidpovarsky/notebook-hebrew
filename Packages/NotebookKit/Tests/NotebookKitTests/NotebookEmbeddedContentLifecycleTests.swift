@@ -192,6 +192,7 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         let renderer: PendingInput?
         var draft: String
         var staged: String?
+        var published = false
 
         init(_ workspace: Workspace, _ first: URL, base: String, remote: String, renderer: PendingInput? = nil) throws {
             self.workspace = workspace
@@ -300,19 +301,30 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         return c
     }
 
+    private func kbRefuse(_ c: KBCase, _ bytes: Data, once: Bool = false) {
+        let gates = c.note.gates
+        gates.copy.withLock { action in
+            action = { [weak gates] item in
+                guard item == bytes else { return false }
+                if once { gates?.copy.withLock { $0 = nil } }
+                return true
+            }
+        }
+    }
+
     // Suspend only delivery of this document's read, leaving isWorking set. No thread or
     // file coordination lock waits for the test. On a throw, always release for teardown.
     private func kbHold(_ c: KBCase, bytes: Data? = nil, fail: Bool = false,
                         whileHeld: @MainActor () async throws -> Void) async throws {
         let ready = expectation(description: "read completion parked")
         var release: (() -> Void)?
-        c.note.kbReadReady = { disk, resume in
+        c.note.gates.read = { disk, resume in
             release = { resume(fail) }
             XCTAssertEqual(disk, bytes ?? Data(c.remote.utf8))
             ready.fulfill()
         }
         defer {
-            c.note.kbReadReady = nil
+            c.note.gates.read = nil
             release?()
         }
         c.note.presentedItemDidChange()
@@ -439,8 +451,8 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
             UnsavedNotes.keep(in: c.first.appendingPathComponent("unavailable"))
             defer { UnsavedNotes.keep(in: previous) }
             let local = Data(c.draft.utf8), remote = Data(c.remote.utf8), new = Data("Newer".utf8)
-            c.note.kbFailCopy.withLock { $0 = failLocal ? local : remote }
-            defer { c.note.kbFailCopy.withLock { $0 = nil } }
+            kbRefuse(c, failLocal ? local : remote)
+            defer { c.note.gates.copy.withLock { $0 = nil } }
             try FileOperations.replace(c.first, with: new)
             let answer: NoteDocument.Resolution = failLocal ? .keepBoth : .keepThis
             try await kbHold(c, bytes: new) { await kbChoose(c, answer) }
@@ -450,7 +462,7 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
                 try c.files(new, [failLocal ? remote : local])
                 c.state(c.draft, saved: c.base, conflict: c.remote)
             }
-            c.note.kbFailCopy.withLock { $0 = nil }
+            c.note.gates.copy.withLock { $0 = nil }
             c.workspace.resolveConflict(.keepBoth)
             try await c.idle()
             try c.files(new, [remote, local])
@@ -543,12 +555,14 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         }
         try await c.idle()
         if c.renderer != nil && !decided {
-            XCTAssertTrue(c.note.isClosed)
-            XCTAssertEqual(c.workspace.editor.text, "Second note")
-            let siblings = try FileManager.default.contentsOfDirectory(at: c.first.deletingLastPathComponent(), includingPropertiesForKeys: nil)
-            let copy = try XCTUnwrap(siblings.first { !["First.md", "Second.md", "Third.md"].contains($0.lastPathComponent) })
-            c.staged = try String(contentsOf: copy, encoding: .utf8)
-            try c.files(Data(c.remote.utf8), [Data(try c.local.utf8)])
+            // Navigation cannot retire the active draft while persistence is refused.
+            XCTAssertFalse(c.note.isClosed)
+            XCTAssertTrue(c.workspace.note === c.note)
+            XCTAssertEqual(c.renderer?.revokes, 0)
+            c.state(try c.local, saved: c.base, conflict: c.remote)
+            try c.files(Data(c.remote.utf8))
+            c.workspace.resolveConflict(.keepBoth)
+            try await kbResult(c, .keepBoth)
         } else {
             XCTAssertTrue(c.note.isClosed)
             XCTAssertEqual(c.workspace.editor.text, "Second note")
@@ -760,8 +774,8 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         defer { UnsavedNotes.keep(in: previous) }
         let local = Data(c.draft.utf8), remote = Data(c.remote.utf8), new = Data("Newer".utf8)
         try FileOperations.replace(c.first, with: new)
-        c.note.kbFailCopy.withLock { $0 = local }
-        defer { c.note.kbFailCopy.withLock { $0 = nil } }
+        kbRefuse(c, local)
+        defer { c.note.gates.copy.withLock { $0 = nil } }
         try await kbHold(c, bytes: new) {
             await kbChoose(c, .takeOther)
             let editor = c.workspace.editor
@@ -774,7 +788,7 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
             c.state(live, saved: c.base, conflict: c.remote)
             try c.files(new, [remote])
         }
-        c.note.kbFailCopy.withLock { $0 = nil }
+        c.note.gates.copy.withLock { $0 = nil }
         c.workspace.resolveConflict(.keepThis)
         try await c.idle()
         c.state(live, saved: c.base, conflict: "Newer")
@@ -792,12 +806,12 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         defer { UnsavedNotes.keep(in: previous) }
         let local = Data(c.draft.utf8), remote = Data(c.remote.utf8), new = Data("Newer".utf8)
         try FileOperations.replace(c.first, with: new)
-        c.note.kbFailCopy.withLock { $0 = local }
-        defer { c.note.kbFailCopy.withLock { $0 = nil } }
+        kbRefuse(c, local)
+        defer { c.note.gates.copy.withLock { $0 = nil } }
         try await kbHold(c, bytes: new) { await kbChoose(c, .takeOther) }
         try await c.idle()
         try c.files(new, [remote])
-        c.note.kbFailCopy.withLock { $0 = nil }
+        c.note.gates.copy.withLock { $0 = nil }
         c.note.close()
         await c.note.saved()
         try c.files(new, [remote, local])
@@ -810,7 +824,7 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         let new = Data("Newer".utf8)
         let old = Data(c.remote.utf8)
         let rejected = expectation(description: "version callback during protection")
-        c.note.kbProtectionReady = { offer in
+        c.note.gates.protect = { offer in
             var cloud = displayed.conflict
             cloud.otherText = "Cloud"
             cloud.bytes = Data("Cloud".utf8)
@@ -821,7 +835,7 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
             c.state(c.draft, saved: c.base)
             rejected.fulfill()
         }
-        defer { c.note.kbProtectionReady = nil }
+        defer { c.note.gates.protect = nil }
         try FileOperations.replace(c.first, with: new)
         try await kbHold(c, bytes: new) {
             another.workspace.resolveConflict(.keepThis, for: displayed)
@@ -1048,10 +1062,10 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         NoteDocument.keepConflictedDrafts()
         await c.note.saved()
         try kbRecovery(recovery, [base])
-        c.note.kbFailFirst.withLock { $0 = base }
+        kbRefuse(c, base, once: true)
         try await kbHold(c) { c.note.close() }
         await NoteDocument.allWritten()
-        XCTAssertNil(c.note.kbFailFirst.withLock { $0 })
+        XCTAssertTrue(c.note.gates.copy.withLock { $0 == nil })
         try c.files(other)
         try kbRecovery(recovery, [base])
     }
@@ -1063,10 +1077,10 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         let c = try await kbPlain(.overlap)
         let new = Data("Next".utf8), remote = Data(c.remote.utf8)
         try FileOperations.replace(c.first, with: new)
-        c.note.kbFailFirst.withLock { $0 = remote }
+        kbRefuse(c, remote, once: true)
         try await kbHold(c, bytes: new) {}
         await c.note.saved()
-        XCTAssertNil(c.note.kbFailFirst.withLock { $0 })
+        XCTAssertTrue(c.note.gates.copy.withLock { $0 == nil })
         c.note.close()
         await NoteDocument.allWritten()
         try c.files(new, [Data(c.draft.utf8)])
@@ -1077,7 +1091,7 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         let c = try await kbPlain(.overlap)
         let new = Data("Next".utf8), latest = Data("Latest".utf8)
         try FileOperations.replace(c.first, with: new)
-        c.note.kbProtectionReady = { _ in
+        c.note.gates.protect = { _ in
             do { try FileOperations.replace(c.first, with: latest) } catch { XCTFail("\(error)") }
             c.note.close()
         }
@@ -1131,9 +1145,35 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
             try await c.idle()
             let local = Data(try c.local.utf8)
             XCTAssertEqual(c.note.conflict?.bytes, new)
-            if quitting { try await c.workspace.saveAllWithEmbeddedContent(quitting: true) }
-            else {
-                c.workspace.open(dir.appendingPathComponent("Second.md"))
+            let renderer = try XCTUnwrap(c.renderer)
+            let revokes = renderer.revokes
+            let second = dir.appendingPathComponent("Second.md")
+            if quitting {
+                do {
+                    try await c.workspace.saveAllWithEmbeddedContent(quitting: true)
+                    XCTFail("Quit retired a conflicted editor")
+                } catch NotebookEmbeddedContentError.closed {}
+                catch { XCTFail("Unexpected quit failure while choosing: \(error)") }
+            } else {
+                c.workspace.open(second)
+                try await c.idle()
+            }
+            XCTAssertTrue(c.workspace.note === c.note)
+            XCTAssertFalse(c.note.isClosed)
+            XCTAssertEqual(renderer.revokes, revokes)
+            renderer.pending = true
+            XCTAssertTrue(c.workspace.editor.hasPendingEmbeddedContentInput)
+            try c.files(new)
+            try kbRecovery(recovery, [local, Data(c.remote.utf8)])
+            c.workspace.resolveConflict(.takeOther)
+            try await c.idle()
+            XCTAssertFalse(renderer.pending)
+            XCTAssertNil(c.note.conflict)
+            if quitting {
+                do { try await c.workspace.saveAllWithEmbeddedContent(quitting: true) }
+                catch { XCTFail("Quit failed after answering: \(error)") }
+            } else {
+                c.workspace.open(second)
                 try await c.idle()
                 XCTAssertEqual(c.workspace.editor.text, "Second note")
             }
@@ -1153,8 +1193,8 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         defer { UnsavedNotes.keep(in: previous) }
         let remote = Data(c.remote.utf8), new = Data("Next".utf8), latest = Data("Latest".utf8)
         try FileOperations.replace(c.first, with: new)
-        c.note.kbFailCopy.withLock { $0 = remote }
-        defer { c.note.kbFailCopy.withLock { $0 = nil } }
+        kbRefuse(c, remote)
+        defer { c.note.gates.copy.withLock { $0 = nil } }
         let restore = try kbDeny(recovery)
         defer { restore() }
         try await kbHold(c, bytes: new) {}
@@ -1165,9 +1205,9 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         c.note.saveNow()
         await c.note.saved()
         try c.files(latest, [Data(c.draft.utf8)])
-        c.note.kbFailCopy.withLock { $0 = nil }
+        c.note.gates.copy.withLock { $0 = nil }
         let offered = expectation(description: "only offer Latest")
-        c.note.kbProtectionReady = { _ in
+        c.note.gates.protect = { _ in
             withObservationTracking { _ = c.note.conflict } onChange: {
                 offered.fulfill()
             }
@@ -1190,17 +1230,17 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         defer { restore() }
         let retry = expectation(description: "closed copy retry retained")
         var resume: (() -> Void)?
-        c.note.kbRetryReady = { action in resume = action; retry.fulfill() }
+        c.note.gates.retry = { action in resume = action; retry.fulfill() }
         defer { resume?() }
         let draft = Data(c.draft.utf8), remote = Data(c.remote.utf8), new = Data("Next".utf8)
         try FileOperations.replace(c.first, with: new)
-        c.note.kbFailCopy.withLock { $0 = draft }
+        kbRefuse(c, draft)
         try await kbHold(c, bytes: new) {}
         await c.note.saved()
         c.state(c.draft, saved: c.base, conflict: c.remote)
         c.note.close()
         await fulfillment(of: [retry], timeout: TestRun.patience)
-        c.note.kbFailCopy.withLock { $0 = nil }
+        c.note.gates.copy.withLock { $0 = nil }
         let latest = Data("Latest".utf8)
         try FileOperations.replace(c.first, with: latest)
         c.note.accommodatePresentedItemDeletion { error in XCTAssertNil(error) }
@@ -1226,7 +1266,7 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         XCTAssertTrue(c.note.isEmpty)
         let new = Data("Next".utf8)
         try FileOperations.replace(c.first, with: new)
-        c.note.kbProtectionReady = { _ in
+        c.note.gates.protect = { _ in
             XCTAssertNil(c.note.conflict)
             XCTAssertTrue(c.note.hasChoice)
             c.workspace.saveAll(quitting: true)
@@ -1244,7 +1284,7 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         UnsavedNotes.keep(in: recovery)
         defer { UnsavedNotes.keep(in: previous) }
         let remote = Data(c.remote.utf8)
-        c.note.kbFailCopy.withLock { $0 = remote }
+        kbRefuse(c, remote)
         try await kbHold(c) { await kbChoose(c, .keepBoth) }
         try await c.idle()
         c.state(c.draft, saved: c.draft)
@@ -1280,43 +1320,6 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         try c.files(latest, [Data(c.draft.utf8), Data(c.remote.utf8), next])
     }
 
-
-    // Both older trees lack the exact set of snapshots for the existing Copy Text / Try Again route.
-    func testKB2QuitBothDestinationsRefuseHandsOffEverySnapshot() async throws {
-        let c = try await kbPlain(.overlap)
-        let recovery = try folder(), previous = UnsavedNotes.folder
-        let delays = NoteDocument.retryDelays, tell = NoteDocument.onUnsaved
-        let new = Data("Next".utf8)
-        try FileOperations.replace(c.first, with: new)
-        let restoreNotes = try kbDeny(c.first.deletingLastPathComponent())
-        defer { restoreNotes() }
-        let restoreRecovery = try kbDeny(recovery)
-        defer { restoreRecovery() }
-        UnsavedNotes.keep(in: recovery)
-        NoteDocument.retryDelays = []
-        defer {
-            UnsavedNotes.keep(in: previous)
-            NoteDocument.retryDelays = delays
-            NoteDocument.onUnsaved = tell
-        }
-        var offered: [Data] = []
-        NoteDocument.onUnsaved = { report in
-            XCTAssertNil(report.copy)
-            offered.append(Data(report.text.utf8))
-            report.document?.letGoOfUnsaved()
-        }
-        try await kbHold(c, bytes: new) {}
-        await c.note.saved()
-        c.state(c.draft, saved: c.base, conflict: c.remote)
-        c.workspace.saveAll(quitting: true)
-        await NoteDocument.allWritten()
-        XCTAssertEqual(offered, [Data(c.remote.utf8), Data(c.draft.utf8)])
-        try c.files(new)
-        try kbRecovery(recovery, [])
-    }
-
-    // ff269c72 may add a provisional recovery for the protected draft. Neither older tree
-    // keeps exactly one independent copy of each version across this full sequence.
     func testKB2RepeatDistinctVersionsAndResignReuseVerifiedCopies() async throws {
         let c = try await kbPlain(.overlap)
         let recovery = try folder(), previous = UnsavedNotes.folder
@@ -1330,12 +1333,76 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
             XCTAssertEqual(c.note.conflict?.bytes, bytes)
             NoteDocument.keepConflictedDrafts()
             await c.note.saved()
-            try kbRecovery(recovery, [])
+            try kbRecovery(recovery, [draft])
         }
         c.workspace.resolveConflict(.keepBoth)
         try await c.idle()
         try c.files(draft, [r, next, draft])
         try kbRecovery(recovery, [])
+    }
+
+    // Pause the first sibling after the coordinated read has released the original.
+    private func kbCloseRecheck(replacing: Bool) async throws {
+        let c = try await kbPlain(.overlap)
+        let r = Data(c.remote.utf8), draft = Data(c.draft.utf8)
+        let n = Data("Next".utf8), m = Data("Latest".utf8)
+        if replacing { try FileOperations.replace(c.first, with: n) }
+        let copying = expectation(description: "close read completed")
+        let release = DispatchSemaphore(value: 0), gates = c.note.gates
+        gates.copy.withLock { action in
+            action = { [weak gates] _ in
+                gates?.copy.withLock { $0 = nil }
+                copying.fulfill()
+                if release.wait(timeout: .now() + TestRun.patience) == .timedOut { XCTFail("Copy gate timed out") }
+                return false
+            }
+        }
+        c.note.close()
+        await fulfillment(of: [copying], timeout: TestRun.patience)
+        do {
+            defer { release.signal() }
+            if replacing { try FileOperations.replace(c.first, with: m) }
+            c.note.presentedItemDidChange()
+        }
+        await NoteDocument.allWritten()
+        try c.files(replacing ? m : r, replacing ? [draft, r, n] : [draft])
+    }
+
+    func testKB2CloseRecheckKeepsFirstRead() async throws { try await kbCloseRecheck(replacing: true) }
+    func testKB2CloseRecheckStableOriginal() async throws { try await kbCloseRecheck(replacing: false) }
+
+    // Observe the same value as the alert. The dismissed presentation must go away before its replacement.
+    private func kbWatchPublication(_ c: KBCase) -> Int {
+        let revision = c.note.conflictRevision
+        c.published = false
+        withObservationTracking {
+            XCTAssertNotNil(c.workspace.conflictQuestion(at: revision))
+        } onChange: { MainActor.assumeIsolated { c.published = true } }
+        return revision
+    }
+
+    private func kbCheckPublication(_ c: KBCase, after revision: Int) {
+        XCTAssertTrue(c.published)
+        XCTAssertNil(c.workspace.conflictQuestion(at: revision))
+        XCTAssertEqual(c.workspace.conflictQuestion(at: c.note.conflictRevision)?.conflict.bytes, Data(c.remote.utf8))
+    }
+
+    func testKB2StaleAnswersRepublishCurrentQuestion() async throws {
+        let c = try await kbPlain(.overlap), another = try await kbPlain(.overlap)
+        let current = try XCTUnwrap(c.workspace.conflictQuestion)
+        var stale = current.conflict
+        stale.bytes.append(0)
+        for question in [(c.note, stale), (another.note, current.conflict)] {
+            let revision = kbWatchPublication(c)
+            c.workspace.resolveConflict(.takeOther, for: question)
+            kbCheckPublication(c, after: revision)
+            c.state(c.draft, saved: c.base, conflict: c.remote)
+            try c.files(Data(c.remote.utf8))
+        }
+        c.workspace.resolveConflict(.keepThis, for: try XCTUnwrap(c.workspace.conflictQuestion))
+        try await c.idle()
+        c.state(c.draft, saved: c.draft)
+        try c.files(Data(c.draft.utf8))
     }
 
     #if os(macOS)
@@ -1358,6 +1425,8 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         let w = Workspace(), a = PendingInput(), b = PendingInput()
         workspaces.append(w)
         renderers.append(contentsOf: [a, b])
+        // Older hosts can flush a removed block. Never open a modal error in the test process.
+        w.embeddedContentLifecycle.onFailure = { a.failures.append($0) }
         w.installEmbeddedContent(allowedAppIDs: ["notebook"], factory: { content, changed in
             try (content.reference.title == "A" ? a : b).make(content, changed: changed)
         })
@@ -1392,6 +1461,7 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         }
         w.resolveConflict(.takeOther)
         await fulfillment(of: [paused], timeout: TestRun.patience)
+        let revision = continuous ? kbWatchPublication(c) : nil
         let late = try XCTUnwrap(drained)
         late.pending = true
         blocked?.release()
@@ -1403,6 +1473,18 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
             XCTAssertEqual(a.revokes + b.revokes, 0)
             XCTAssertEqual(c.note.conflict?.bytes, remote)
             XCTAssertNil(c.staged)
+            guard let revision, c.note.conflict != nil else { return XCTFail("Dismissed the pending question") }
+            kbCheckPublication(c, after: revision)
+            a.onDrain = nil
+            b.onDrain = nil
+            let question = try XCTUnwrap(w.conflictQuestion)
+            w.resolveConflict(.keepThis, for: question)
+            try await c.idle()
+            XCTAssertFalse(editor.hasPendingEmbeddedContentInput)
+            XCTAssertNil(c.note.conflict)
+            XCTAssertNotEqual(editor.text, base)
+            try c.files(Data(editor.text.utf8))
+            c.state(editor.text, saved: editor.text)
         } else {
             XCTAssertEqual(starts, 4)
             XCTAssertFalse(late.pending)

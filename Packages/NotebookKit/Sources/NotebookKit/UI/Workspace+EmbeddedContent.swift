@@ -168,7 +168,7 @@ extension Workspace {
         try await embeddedContentLifecycle.enqueue { [self] in
             guard embeddedContentLifecycle.fileMutations == 0 else { throw NotebookEmbeddedContentError.notDurable }
             if quitting {
-                do { try await closeAllEmbeddedContent(quitting: true) }
+                do { try await closeAllEmbeddedContent() }
                 catch { bindOpenEmbeddedContent(); throw error }
             } else {
                 try await editor.flushEmbeddedContent()
@@ -225,11 +225,10 @@ extension Workspace {
         #endif
     }
 
-    private func closeAllEmbeddedContent(quitting: Bool = false) async throws {
-        if quitting { try await editor.closeForDeparture() }
-        else { try await editor.closeEmbeddedContent() }
+    private func closeAllEmbeddedContent() async throws {
+        try await editor.closeEmbeddedContent()
         #if os(macOS)
-        try await FileWindows.shared.closeEmbeddedContent(quitting: quitting)
+        try await FileWindows.shared.closeEmbeddedContent()
         #endif
     }
 
@@ -273,7 +272,7 @@ extension Workspace {
                 throw NotebookEmbeddedContentLifecycleError.changedDocument
             }
             do {
-                try await editor.closeForDeparture()
+                try await editor.closeEmbeddedContent()
                 guard note === expectedNote, editor.loadCount == expectedLoad else {
                     throw NotebookEmbeddedContentLifecycleError.changedDocument
                 }
@@ -349,7 +348,7 @@ extension Workspace {
         try await embeddedContentLifecycle.enqueue { [self] in
             guard request == embeddedContentLifecycle.navigation else { throw NotebookEmbeddedContentLifecycleError.supersededNavigation }
             guard note === expectedNote, editor.loadCount == expectedLoad else { throw NotebookEmbeddedContentLifecycleError.changedDocument }
-            try await editor.closeForDeparture()
+            try await editor.closeEmbeddedContent()
             guard request == embeddedContentLifecycle.navigation else { throw NotebookEmbeddedContentLifecycleError.supersededNavigation }
             guard note === expectedNote, editor.loadCount == expectedLoad else { throw NotebookEmbeddedContentLifecycleError.changedDocument }
         }.value
@@ -363,7 +362,10 @@ extension Workspace {
         let expectedLoad = target.loadCount
         let task = embeddedContentLifecycle.enqueue { [self] in
             guard try await target.applyConflictAnswer(resolution, to: document, checking: {
-                guard isCurrent(), target.loadCount == expectedLoad else { throw NotebookEmbeddedContentLifecycleError.changedDocument }
+                guard isCurrent(), target.loadCount == expectedLoad else {
+                    if target === editor, note !== document { note?.republishConflict() }
+                    throw NotebookEmbeddedContentLifecycleError.changedDocument
+                }
                 guard document.accepts(approvedConflict) else { throw NotebookEmbeddedContentLifecycleError.changedConflict }
             }) else { return }
             bindEmbeddedContent(document, editor: target)

@@ -824,6 +824,7 @@ extension EditorController {
     // Input can return to the first renderer while a later one is draining. Never revoke it on a moving target.
     func applyConflictAnswer(_ answer: NoteDocument.Resolution, to document: NoteDocument,
                              checking check: () throws -> Void) async throws -> Bool {
+        defer { document.republishConflict() }
         try check()
         for _ in 0..<3 {
             try await drainEmbeddedContentInput()
@@ -834,20 +835,6 @@ extension EditorController {
             return true
         }
         return false
-    }
-
-    /// Navigation and quit may keep a conflicted draft separately. Commands requiring a saved original still flush.
-    func closeForDeparture() async throws {
-        guard let binding = embeddedContentBinding, let note = binding.document else { return try await closeEmbeddedContent() }
-        if note.hasChoice { await note.saved() }
-        guard note.conflict != nil else { return try await closeEmbeddedContent() }
-        try await drainEmbeddedContentInput()
-        guard embeddedContentBinding === binding, !hasPendingEmbeddedContentInput else { throw NotebookEmbeddedContentError.notDurable }
-        let draft = text
-        try await note.preserveForDeparture(draft)
-        guard embeddedContentBinding === binding, binding.generation == loadCount, !hasPendingEmbeddedContentInput,
-              draft.utf8.elementsEqual(text.utf8) else { throw NotebookEmbeddedContentError.notDurable }
-        retireEmbeddedContent()
     }
 
     public func closeEmbeddedContent() async throws {

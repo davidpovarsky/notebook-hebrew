@@ -102,10 +102,9 @@ public final class FileWindows {
         for controller in Array(controllers.values) { try await controller.editor.flushEmbeddedContent() }
     }
 
-    func closeEmbeddedContent(atOrInside url: URL? = nil, quitting: Bool = false) async throws {
+    func closeEmbeddedContent(atOrInside url: URL? = nil) async throws {
         for controller in Array(controllers.values) where url.map({ FileNode.isSameOrInside(controller.url, $0) }) ?? true {
-            if quitting { try await controller.editor.closeForDeparture() }
-            else { try await controller.editor.closeEmbeddedContent() }
+            try await controller.editor.closeEmbeddedContent()
         }
     }
 
@@ -216,7 +215,7 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
             guard !note.isClosed, editor.loadCount == expectedLoad else {
                 throw NotebookEmbeddedContentLifecycleError.changedDocument
             }
-            try await editor.closeForDeparture()
+            try await editor.closeEmbeddedContent()
             guard !note.isClosed, editor.loadCount == expectedLoad else {
                 throw NotebookEmbeddedContentLifecycleError.changedDocument
             }
@@ -261,7 +260,7 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
             let expectedLoad = editor.loadCount
             let task = workspace.embeddedContentLifecycle.enqueue { [self] in
                 guard !note.isClosed, editor.loadCount == expectedLoad else { throw NotebookEmbeddedContentLifecycleError.changedDocument }
-                if quitting { try await editor.closeForDeparture() } else { try await editor.flushEmbeddedContent() }
+                if quitting { try await editor.closeEmbeddedContent() } else { try await editor.flushEmbeddedContent() }
                 guard !note.isClosed, editor.loadCount == expectedLoad else { throw NotebookEmbeddedContentLifecycleError.changedDocument }
                 workspace.embeddedContentLifecycle.apply { save(quitting: quitting) }
             }
@@ -290,9 +289,12 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
 
     // MARK: - Conflicts
 
+    private var showingConflict = false
+
     private func watchConflicts() {
         withObservationTracking {
             _ = note.conflict
+            _ = note.conflictRevision
         } onChange: { [weak self] in
             DispatchQueue.main.async {
                 self?.showConflict()
@@ -302,7 +304,8 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
     }
 
     private func showConflict() {
-        guard let conflict = note.conflict, let window else { return }
+        guard !showingConflict, let conflict = note.conflict, let window else { return }
+        showingConflict = true
         let alert = NSAlert()
         alert.messageText = String(localized: "“\(window.title)” was changed somewhere else.", bundle: .module)
         alert.informativeText = String(localized: "It changed on \(conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.", bundle: .module)
@@ -310,7 +313,9 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
         alert.addButton(withTitle: String(localized: "Keep This Version", bundle: .module))
         alert.addButton(withTitle: String(localized: "Use the Other Version", bundle: .module))
         alert.beginSheetModal(for: window) { [weak self] response in
-            guard let self, self.note.accepts(conflict) else { return }
+            guard let self else { return }
+            self.showingConflict = false
+            guard self.note.accepts(conflict) else { return self.note.republishConflict() }
             let resolution: NoteDocument.Resolution = switch response {
             case .alertSecondButtonReturn: .keepThis
             case .alertThirdButtonReturn: .takeOther
