@@ -70,7 +70,10 @@ public final class NoteDocument: NSObject, NSFilePresenter {
                 }
             }
             #endif
-            if Self.mayBeEnded, conflict != nil { keepIfNotWritten() }
+            guard conflict != nil else { return }
+            // Every version is a question of its own: one that comes before the screen catches up mustn't look like the last.
+            conflictRevision &+= 1
+            if Self.mayBeEnded { keepIfNotWritten() }
         }
     }
     // A read can finish between the answer and its write. Keep both inputs until the write wins.
@@ -1400,7 +1403,13 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     func accepts(_ displayed: Conflict) -> Bool { !isClosed && conflict?.bytes == displayed.bytes }
 
     // A dismissed button can leave the same conflict pending. Republish without ever enabling a write over it.
-    private(set) var conflictRevision = 0
+    private(set) var conflictRevision = 0 {
+        didSet {
+            #if DEBUG
+            traceQuestion("revision \(oldValue) -> \(conflictRevision)")
+            #endif
+        }
+    }
     func republishConflict() {
         #if DEBUG
         traceState("republish")

@@ -3042,11 +3042,20 @@ public final class Workspace: NSObject {
     }
 
     var conflictQuestion: (document: NoteDocument, conflict: NoteDocument.Conflict)? {
-        note.flatMap { document in document.conflict.map { (document, $0) } }
+        let document = note
+        let value = document?.conflict
+        #if DEBUG
+        NoteDocument.appendQuestionTrace("read conflictQuestion note=\(String(describing: document.map(ObjectIdentifier.init))) conflict=\(NoteDocument.sample(value?.bytes))")
+        #endif
+        return document.flatMap { document in value.map { (document, $0) } }
     }
 
     func conflictQuestion(at revision: Int) -> (document: NoteDocument, conflict: NoteDocument.Conflict)? {
-        note?.conflictRevision == revision ? conflictQuestion : nil
+        let actual = note?.conflictRevision
+        #if DEBUG
+        NoteDocument.appendQuestionTrace("read conflictQuestion(at:) asked=\(revision) actual=\(String(describing: actual)) matched=\(actual == revision)")
+        #endif
+        return actual == revision ? conflictQuestion : nil
     }
 
     func resolveConflict(_ resolution: NoteDocument.Resolution, for question: (NoteDocument, NoteDocument.Conflict)? = nil) {
@@ -3404,24 +3413,53 @@ struct ConflictAlert: ViewModifier {
     private struct Turn: Equatable {
         var current: Asked?
         var isShown: Bool
+
+        #if DEBUG
+        static func == (lhs: Self, rhs: Self) -> Bool {
+            let same = lhs.current == rhs.current && lhs.isShown == rhs.isShown
+            NoteDocument.appendQuestionTrace("compare Turn \(lhs) with \(rhs) equal=\(same)")
+            return same
+        }
+        #endif
     }
 
     /// The question there is now, if any.
     private var current: Asked? {
-        guard workspace.conflictAnswersUnderway == 0 else { return nil }
-        return workspace.conflictQuestion.map { Asked(note: ObjectIdentifier($0.document), revision: $0.document.conflictRevision) }
+        let underway = workspace.conflictAnswersUnderway
+        guard underway == 0 else {
+            #if DEBUG
+            Self.trace("read current suppressed underway=\(underway)")
+            #endif
+            return nil
+        }
+        let value = workspace.conflictQuestion.map { Asked(note: ObjectIdentifier($0.document), revision: $0.document.conflictRevision) }
+        #if DEBUG
+        Self.trace("read current underway=0 value=\(String(describing: value))")
+        #endif
+        return value
     }
 
     func body(content: Content) -> some View {
-        content.alert(conflictTitle, isPresented: $isShown, presenting: workspace.conflictQuestion(at: asked.revision)) { question in
+        // Log only values already used by the modifier. A probe of a skipped property could change observation.
+        let evaluation = Date().timeIntervalSince1970
+        #if DEBUG
+        Self.trace("body begin \(evaluation)")
+        defer { Self.trace("body end \(evaluation)") }
+        #endif
+        let request = asked
+        let alert = content.alert(conflictTitle, isPresented: $isShown, presenting: workspace.conflictQuestion(at: request.revision)) { question in
             Button(String(localized: "Keep Both", bundle: .module)) { workspace.resolveConflict(.keepBoth, for: question) }
             Button(String(localized: "Keep This Version", bundle: .module)) { workspace.resolveConflict(.keepThis, for: question) }
             Button(String(localized: "Use the Other Version", bundle: .module)) { workspace.resolveConflict(.takeOther, for: question) }
         } message: { question in
             Text(String(localized: "It changed on \(question.conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.", bundle: .module))
         }
-        .task(id: Turn(current: current, isShown: isShown)) { [drawn = current] in
-            Self.trace("start drawn \(drawn.map { String($0.revision) } ?? "none") now \(current.map { String($0.revision) } ?? "none") version \(workspace.conflictQuestion?.conflict.otherText.prefix(10) ?? "none") shown \(isShown)")
+        let turn = Turn(current: current, isShown: isShown)
+        #if DEBUG
+        Self.trace("body \(evaluation) current=\(String(describing: turn.current)) asked=\(request) isShown=\(turn.isShown)")
+        #endif
+        return alert.task(id: turn) { [drawn = current] in
+            Self.trace("start drawn \(drawn.map { String($0.revision) } ?? "none") now \(current.map { String($0.revision) } ?? "none") version \(workspace.conflictQuestion?.conflict.otherText.prefix(10) ?? "none") shown \(isShown) body=\(evaluation) cancelled=\(Task.isCancelled)")
             defer { Self.trace("end now \(current.map { String($0.revision) } ?? "none") shown \(isShown) cancelled \(Task.isCancelled)") }
             if isShown {
                 // Answered, or changed again meanwhile: this one goes first.
