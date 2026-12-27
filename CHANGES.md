@@ -102,10 +102,12 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   `showsManagement: false` (new in the Hanlin SDK, pinned in `HanlinSDK.lock.json`). Close is at the leading edge and
   adding an add-on is a button below the grid. Selecting several, Photo Study, Shared Items and the order and windows
   of the MiniApps app are not offered here; each add-on's own menu still has its information and Delete.
-- **Why:** David asked for a sheet without the menus, and for Close at the side.
+- **Why:** David asked for a sheet without the menus, and for Close at the side. This replaces the full window of
+  4e23bdb1 (2026-12-17), which a UI test had required.
 - **Don't break:** `showsManagement` is true by default, so Navon's and MiniApps' own screens keep their toolbar. An
   add-on itself still opens full screen. Test:
-  `NotebookHanlinNativeMiniAppsTests.testTheAddOnsAreASheetWithOnlyCloseAndSearchOnTop`.
+  `NotebookHanlinNativeMiniAppsTests.testTheAddOnsAreASheetWithOnlyCloseAndSearchOnTop`,
+  `HebrewLocalizationUITests.testHebrewAddOnsOpenInASheetWithoutMenus`.
 
 ### 2026-12-27: Add-Ons on selected text and in the writing bar
 
