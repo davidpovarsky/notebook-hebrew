@@ -1669,6 +1669,14 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         try await Task.sleep(for: .milliseconds(1500))
         XCTAssertNil(window.attachedSheet)
         XCTAssertNil(note.conflict)
+        // The last one was given up on purpose: the note's history has it, not a file of its own.
+        if title == "Keep This Version" {
+            let last = texts.removeLast(), history = try XCTUnwrap(note.history)
+            await history.written()
+            var kept: [String] = []
+            for version in await history.versions(of: first) { kept.append(await history.text(of: version) ?? "") }
+            XCTAssertTrue(kept.contains(last), "not in the history: \(last)")
+        }
         try kbInFiles(texts, beside: first)
     }
 
@@ -1736,7 +1744,7 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         try await Task.sleep(for: .milliseconds(1500))
         XCTAssertNil(window.attachedSheet, "asked again during the answer")
         renderer.release()
-        try await until { c.note.conflict == nil }
+        try await until { c.note.conflict == nil && c.workspace.conflictAnswersUnderway == 0 }
         try await Task.sleep(for: .milliseconds(1500))
         XCTAssertNil(window.attachedSheet)
         await NoteDocument.allWritten()
@@ -1751,7 +1759,7 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         let renderer = try XCTUnwrap(c.renderer), sheet = try XCTUnwrap(window.attachedSheet)
         renderer.fail = true
         try kbPress("Keep Both", in: sheet)
-        try await until { !renderer.failures.isEmpty }
+        try await until { !renderer.failures.isEmpty || c.workspace.conflictAnswersUnderway == 0 }
         XCTAssertNotNil(c.note.conflict)
         try await until { window.attachedSheet.map { $0 !== sheet } ?? false }
         renderer.fail = false
