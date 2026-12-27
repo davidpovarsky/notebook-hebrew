@@ -16,13 +16,13 @@ env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
-  todo-stage1:
-    name: To-dos stage 1, tests that need a screen and a clipboard, three times
+  still-open:
+    name: The false still-open warning, three times
     runs-on: xcode-27
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "3a87485d21be2465e2beeb67331b330ab905d9a2", persist-credentials: false }
+        with: { ref: "92532f5ce60218b8452df1f0711df7aef506c766", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
@@ -32,6 +32,6 @@ jobs:
           P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
           export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
           D=Packages/NotebookKit/Tests/NotebookKitTests; C=NotebookKitTests.NotebookEmbeddedContentLifecycleTests
-          for n in 1 2 3; do for c in EditorFeatureTests WidgetDataTests TodoListTests FolderTodosTests; do
+          for n in 1 2 3; do for c in NotebookEmbeddedContentLifecycleTests; do
             perl -e 'alarm 600; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$c" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1; r=$?
             echo "SUITE $n $c exit $r $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -aE "error: -|Test Case.*started" "$RUNNER_TEMP/o.log" | grep -a -B1 "error: -" | sed 's/^/  L:/'; done; done
