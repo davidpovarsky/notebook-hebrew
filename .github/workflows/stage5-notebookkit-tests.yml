@@ -17,66 +17,25 @@ env:
 
 jobs:
   repeat:
-    name: Keep both 40 times, ${{ matrix.name }}
+    name: Keep both 40 times, with and without J
     runs-on: xcode-27
     timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { name: before J, ref: 7b8d212384e845d3468ef48a5f552b68b63d50bb }
-          - { name: J, ref: c1bda0cda45ba7e2facbaa5bfb752da3731f1514 }
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "${{ matrix.ref }}", persist-credentials: false }
-      - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
+        with: { ref: "7b8d212384e845d3468ef48a5f552b68b63d50bb", persist-credentials: false }
+      - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments; git fetch -q --depth 1 origin c1bda0cda45ba7e2facbaa5bfb752da3731f1514
       - name: Run
         run: |
           set +e
+          both() {
           (cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- \
             build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40)
-          P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
+          P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || return 1
           export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
           run() { perl -e 'alarm 900; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$2" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1
             echo "$1 $2 exit $? $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -aE "^Test Case .* failed" "$RUNNER_TEMP/o.log" | sed 's/^/  /'; grep -a "error: -" "$RUNNER_TEMP/o.log" | sed 's/^.*Tests\//  /' | cut -c1-330 | head -30; }
-          for i in $(seq 1 40); do run "R$i" NotebookEmbeddedContentLifecycleTests/testExternalReplacementRetainsRealConflictUntilOriginalInputIsDrained; done
-  plain-mac:
-    name: Small typing fix on the Mac
-    runs-on: xcode-27
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: "00a118c564b062fbfc0781ff183a8fbee39e1c87", persist-credentials: false }
-      - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
-      - name: Run
-        run: |
-          set +e
-          (cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- \
-            build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40)
-          P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
-          export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
-          run() { perl -e 'alarm 900; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$2" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1
-            echo "$1 $2 exit $? $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -aE "^Test Case .* failed" "$RUNNER_TEMP/o.log" | sed 's/^/  /'; grep -a "error: -" "$RUNNER_TEMP/o.log" | sed 's/^.*Tests\//  /' | cut -c1-330 | head -30; }
-          run FIX PlainParagraphGlyphTests
-          NOTEBOOK_SKIP_QUEUED_GLYPHS=1 run SKIPALL PlainParagraphGlyphTests
-          for c in $(grep -lE "EditorController|MarkdownTextView|EditorHarness|MarkdownParser" -r Packages/NotebookKit/Tests/NotebookKitTests --include='*Tests.swift' | sed 's/.*\///; s/\.swift//' | grep -vE "LongNotePerformance|PlainParagraph" | sort -u); do run EDITOR $c; done
-  plain-ios:
-    name: Small typing fix in the iOS Simulator
-    runs-on: xcode-27
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: "00a118c564b062fbfc0781ff183a8fbee39e1c87", persist-credentials: false }
-      - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
-      - name: Run
-        run: |
-          set +e
-          rt=$(xcrun simctl list runtimes | grep -oE 'com.apple.CoreSimulator.SimRuntime.iOS-27-[0-9]+' | sort | tail -1)
-          ty=$(xcrun simctl list devicetypes | grep -oE 'com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11[^)]*' | tail -1)
-          id=$(xcrun simctl create plain-ipad "$ty" "$rt"); echo "device $ty $rt $id"
-          t() { xcodebuild test -project Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj -scheme NotebookEditorSDKNativeHost -configuration Debug \
-              -skipPackagePluginValidation -skipMacroValidation CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -destination "platform=iOS Simulator,id=$id" -derivedDataPath "$RUNNER_TEMP/dd" \
-              -parallel-testing-enabled NO $2 > "$RUNNER_TEMP/$1.log" 2>&1; echo "$1 exit $?"; grep -aE "error: |Executed|\*\* |^Test Case .* (failed|passed)" "$RUNNER_TEMP/$1.log" | grep -vE "hapticpattern|CUICatalog" | sort -u | cut -c1-330 | head -60; }
-          t FIX -only-testing:NotebookEditorSDKNativeTests/PlainParagraphGlyphTests
-          TEST_RUNNER_NOTEBOOK_SKIP_QUEUED_GLYPHS=1 t SKIPALL -only-testing:NotebookEditorSDKNativeTests/PlainParagraphGlyphTests
-          t ALL -skip-testing:NotebookEditorSDKNativeTests/LongNotePerformanceTests
+          for i in $(seq 1 40); do run "$1$i" NotebookEmbeddedContentLifecycleTests/testExternalReplacementRetainsRealConflictUntilOriginalInputIsDrained; done
+          uptime; }
+          both BEFORE
+          git checkout -q c1bda0cda45ba7e2facbaa5bfb752da3731f1514 && rm -rf "$RUNNER_TEMP/dd/Build/Products/Debug/NotebookKitTests.xctest"
+          git log --oneline -1; both J
