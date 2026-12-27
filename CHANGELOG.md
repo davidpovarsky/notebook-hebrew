@@ -27,7 +27,10 @@ versions follow [semantic versioning](https://semver.org).
 - Hebrew dates: with Notebook in Hebrew, dates are in the Hebrew calendar and Hebrew numerals, in notes, To-dos,
   reminders, versions, file details, widgets and the Torah panel, and months are laid out by it. Settings ›
   Dates has Hebrew, Gregorian, or both. What is written in your notes stays as it is.
+- Notebook now explains why it asks for the microphone and for Face ID, which Navon uses for speech and for its lock.
 - The assistant is called Navon (נבון) everywhere, instead of Hanlin AI.
+- Navon is updated to its current version. Its settings are in four pages, Models, Plugins & Tools, Personalization and
+  About, with one search over all of them.
 - Navon's chat in the Torah panel opens in ordinary notes; before, it said the conversation was not available. With no model
   to answer with, it says so and has a button to its settings.
 - The Torah panel can read the library Maayanot downloads to the device: its books and the links between them, and on

@@ -23,6 +23,33 @@ An entry looks like this:
 
 Changes made before 2026-12-26 are in the Git history, the changelog and the fork decisions.
 
+## Assistant (Navon)
+
+### 2026-12-26: Navon's fixes for the first message, for saving a provider and for too little address space
+
+- **Before:** the first message after an install could freeze the app for good and be lost: 6 of 8 fresh installs
+  froze. Saving a provider or a home server showed an error, changing a chat's look jumped to its first message, and a
+  message failed when many tools were installed. The private Navon also lacked the public one's guard for too little
+  address space.
+- **Now:** the lock names Navon `71f75dfbb`, which has all of these. After the first fix, 13 of 13 fresh installs sent
+  their first message.
+- **Why:** two threads of the assistant waited for each other while it saved a setting.
+- **Don't break:** don't move the lock to a Navon without these fixes, `integrate-1222` of 2026-12-26 among them: it
+  lacks the address space guard. The tests are in Navon: `AgentDiagnosticsConfigurationLockTests` and
+  `HanlinHostCatalogEffectRevisionTests`. The guard has none.
+
+### 2026-12-25: Navon comes from its private repository, with prepared parts of its own
+
+- **Before:** the lock named a public Hanlin revision with the old interface.
+- **Now:** `Tools/Hanlin/HanlinSDK.lock.json` names `davidpovarsky/hanlin-ai-private` and
+  `Tools/Hanlin/ORIGINAL-INSTALLER.json` the same revision. `install-original.py` and `native_artifacts.py` are that
+  revision's own.
+- **Why:** the new interface is only there. See `docs/FORK_DECISIONS.md`.
+- **Don't break:** both files always name the same revision. Nothing of Navon's source goes into this public repository.
+  A Navon commit can be locked only when its prepared parts match it: the 16 inputs in Navon's
+  `Scripts/SDK/native_artifacts.py`, and the sources listed in `HanlinNodeHostSupport`. `prepare-app.py` refuses it
+  otherwise, so don't get around that check.
+
 ## Release
 
 ### 2026-12-27: The release scripts ask which folder to use

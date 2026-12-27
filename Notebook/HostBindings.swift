@@ -395,6 +395,4 @@ public struct iTorahBridgeIntent:AppIntent {
         return .result(value:TriggerRequestEntity(row))
     }
 }
-
-
 #endif

@@ -20,7 +20,12 @@ import tempfile
 import urllib.request
 import zipfile
 
-REPOSITORY = "davidpovarsky/hanlin-ai"
+DEFAULT_REPOSITORY = "davidpovarsky/hanlin-ai"
+# The installer sets this from the host lock, so a host can use a private copy of
+# the SDK. A catalog naming any other repository is still refused.
+REPOSITORY = os.environ.get("HANLIN_SDK_REPOSITORY") or DEFAULT_REPOSITORY
+if not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*/[A-Za-z0-9_][A-Za-z0-9_.-]*", REPOSITORY):
+    raise SystemExit("HANLIN_SDK_REPOSITORY must be a GitHub owner/name")
 ROOT = Path(__file__).resolve().parents[2]
 TARGETS = {
     **{name: f"Packages/HanlinExpoRuntime/Artifacts/{name}.xcframework" for name in (
@@ -692,6 +697,25 @@ def verify(catalog: dict, assets: Path) -> None:
     print("Verified every ZIP checksum, archive path and native slice hash.", flush=True)
 
 
+def fetch_asset(url: str, target: Path) -> None:
+    """Fetch one release asset; callers verify its bytes."""
+    if REPOSITORY == DEFAULT_REPOSITORY:
+        request = urllib.request.Request(url, headers={"User-Agent": "HanlinSDK-native-artifacts/1"})
+        with urllib.request.urlopen(request, timeout=60) as source, target.open("wb") as stream:
+            shutil.copyfileobj(source, stream, length=1024 * 1024)
+        return
+    # GitHub answers 404 for a private repository's plain asset URL. Let gh use
+    # the login already on this machine, so no token passes through this code.
+    if not shutil.which("gh"):
+        raise ValueError(f"Downloading from {REPOSITORY} requires the GitHub CLI (gh) with an existing login")
+    tag, name = url.rsplit("/", 2)[-2:]
+    result = subprocess.run(["gh", "release", "download", tag, "--repo", REPOSITORY, "--pattern", name,
+                             "--output", str(target), "--clobber"],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    if result.returncode:
+        raise ValueError(f"Cannot download {name} from {REPOSITORY}: {result.stderr.strip()}")
+
+
 def download(item: dict, cache: Path) -> Path:
     cache.mkdir(parents=True, exist_ok=True)
     path = cache / f"{item['checksum']}-{item['archive']}"
@@ -699,9 +723,7 @@ def download(item: dict, cache: Path) -> Path:
         return path
     temporary = path.with_suffix(".partial")
     try:
-        request = urllib.request.Request(item["url"], headers={"User-Agent": "HanlinSDK-native-artifacts/1"})
-        with urllib.request.urlopen(request, timeout=60) as source, temporary.open("wb") as target:
-            shutil.copyfileobj(source, target, length=1024 * 1024)
+        fetch_asset(item["url"], temporary)
         if digest(temporary) != item["checksum"] or temporary.stat().st_size != item["bytes"]:
             raise ValueError(f"Downloaded artifact checksum/size mismatch: {item['archive']}")
         temporary.replace(path)
@@ -729,72 +751,12 @@ def selected_records(catalog: dict, targets: list[str] | None, support: bool) ->
     return records
 
 
-def check_cached_libffi(root: Path, revision: str, item: dict, *, repair_cache: Path | None = None) -> None:
-    """Sparse checkout can remove tracked metadata while leaving both ignored archives.
-
-    A directory receipt does not prove the files survived. Restore only absent
-    Git-tracked members, after matching both Git and the exact published ZIP.
-    Never replace a binary, a modified file or a symlink.
-    """
-    name = TARGETS["Libffi"]
-    destination = root / name
-    _, originals = pinned_files(root, (name,), revision)
-    if not originals or name + "/Info.plist" not in originals:
-        raise ValueError("Missing pinned Libffi metadata")
-    expected = {destination / str(relative(row["binary"])): row["binarySHA256"]
-                for row in item["libraries"]}
-    if not expected:
-        raise ValueError("Missing published Libffi slices")
-    for path in [*expected, *(root / key for key in originals)]:
-        for current in (path, *path.parents):
-            if current == root:
-                break
-            if current.is_symlink():
-                raise ValueError(f"Unexpected Libffi symlink: {current}")
-    missing = []
-    for key, content in originals.items():
-        path = root / key
-        if not path.exists():
-            missing.append(key)
-        elif not path.is_file() or path.read_bytes() != content:
-            raise ValueError(f"Modified installed Libffi metadata: {key}")
-    if not missing:
-        # Both callers still verify the complete framework identity.
-        return
-    for path, checksum in expected.items():
-        if not path.is_file() or digest(path) != checksum:
-            raise ValueError(f"Missing or modified installed Libffi slice: {path}")
-    if repair_cache is None:
-        raise ValueError("Incomplete cached Libffi metadata; run the installer again")
-    archive_path = download(item, repair_cache)
-    if digest(archive_path) != item["checksum"] or archive_path.stat().st_size != item["bytes"]:
-        raise ValueError("Libffi archive identity changed")
-    with zipfile.ZipFile(archive_path) as archive:
-        archive_members(archive, item["root"])
-        for key, content in originals.items():
-            member = archive.getinfo(item["root"] + "/" + PurePosixPath(key).relative_to(name).as_posix())
-            if (member.is_dir() or stat.S_ISLNK(member.external_attr >> 16)
-                    or archive.read(member) != content):
-                raise ValueError(f"Published Libffi metadata differs from pinned source: {key}")
-    if source_commit(root) != revision:
-        raise ValueError("Libffi source revision changed")
-    for key in missing:
-        path = root / key
-        inside(root, path)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("xb") as output:
-            output.write(originals[key])
-    check_cached_libffi(root, revision, item)
-
-
 def verify_installed_source(catalog: dict, root: Path, targets: list[str] | None, support: bool) -> dict:
     if catalog["state"] != "published":
         raise ValueError("Only a published, readback-verified catalog can be checked")
     revision = verify_source_inputs(catalog, root)
     records = selected_records(catalog, targets, support)
     for item in records:
-        if item["target"] == "Libffi":
-            check_cached_libffi(root, revision, item)
         if item["kind"] == "xcframework":
             framework = root / item["installPath"]
             inside(root, framework)
@@ -861,6 +823,58 @@ def verify_pristine_tracked_libffi(root: Path, staged: Path, revision: str) -> N
         raise ValueError("Tracked Libffi source inventory is incomplete")
 
 
+
+def cached_xcframework_complete(root: Path, revision: str, item: dict, cache: Path) -> bool:
+    """Check cached trees that Git sparse materialization can prune.
+
+    Git-ignored native payloads survive sparse checkout, but tracked metadata
+    and headers in the same tree can disappear while its root and receipt stay.
+    Reuse the immutable published archive to distinguish missing original nodes
+    from edits. Only an exact remaining subset may enter the original repair
+    path; never replace edited members or discard additional local inputs.
+    """
+    tracked = subprocess.check_output(["git", "-C", str(root), "ls-tree", "-r", "-z",
+                                       revision, "--", item["installPath"]])
+    if not tracked:
+        return True  # Sparse checkout cannot prune a wholly untracked artifact.
+    destination = root / item["installPath"]
+    inside(root, destination)
+    archive_path = download(item, cache)
+    missing, expected = [], set()
+    with zipfile.ZipFile(archive_path) as archive:
+        for member in archive_members(archive, item["root"]):
+            name = PurePosixPath(*PurePosixPath(member.filename.rstrip("/")).parts[1:])
+            expected.add(str(name))
+            path = destination / name
+            inside(destination, path)
+            try:
+                actual = path.lstat()
+            except FileNotFoundError:
+                missing.append(str(name))
+                continue
+            mode = member.external_attr >> 16
+            if member.is_dir():
+                matches = stat.S_ISDIR(actual.st_mode)
+                if stat.S_IFMT(mode):
+                    matches = matches and stat.S_IMODE(actual.st_mode) == stat.S_IMODE(mode)
+            elif stat.S_ISLNK(mode):
+                matches = stat.S_ISLNK(actual.st_mode) and os.readlink(path).encode() == archive.read(member)
+            else:
+                matches = (stat.S_ISREG(actual.st_mode) and actual.st_size == member.file_size
+                           and stat.S_IMODE(actual.st_mode) == ((mode & 0o777) or 0o644))
+                if matches:
+                    with archive.open(member) as source:
+                        matches = digest(path) == hashlib.file_digest(source, "sha256").hexdigest()
+            if not matches:
+                raise ValueError(f"Cached native artifact member differs from published archive: {path}")
+    if not missing:
+        return True
+    present = {".", *(str(path.relative_to(destination)) for path in destination.rglob("*"))}
+    if present - expected:
+        raise ValueError("Refusing to replace incomplete cached native artifact with additional inputs")
+    return False
+
+
 def install(catalog: dict, root: Path, cache: Path, targets: list[str] | None, support: bool) -> None:
     if catalog["state"] != "published":
         raise ValueError("Only a published, readback-verified catalog can be installed")
@@ -871,6 +885,8 @@ def install(catalog: dict, root: Path, cache: Path, targets: list[str] | None, s
     for item in records:
         names = [item["installPath"]] if item["kind"] == "xcframework" else item["installPaths"]
         cached = all(receipt["paths"].get(name) == item["checksum"] and (root / name).exists() for name in names)
+        if cached and item["kind"] == "xcframework":
+            cached = cached_xcframework_complete(root, revision, item, cache)
         widget = item["target"] == "HanlinExpoWidgetRuntimeSupport"
         legacy_widget = cached and widget and not receipt.get("preparedSourceSHA256")
         if cached and widget:
@@ -881,8 +897,6 @@ def install(catalog: dict, root: Path, cache: Path, targets: list[str] | None, s
             # archive before recording it, rather than blessing arbitrary bytes.
             cached = bool(owned)
         if cached:
-            if item["target"] == "Libffi":
-                check_cached_libffi(root, revision, item, repair_cache=cache)
             if item["kind"] == "xcframework":
                 framework = root / item["installPath"]
                 inside(root, framework)
@@ -988,9 +1002,10 @@ def publish(catalog_path: Path, assets: Path, allow_selected: bool) -> dict:
     remote = json.loads(gh("api", f"repos/{REPOSITORY}/releases/tags/{tag}"))
     catalog_assets = [item for item in remote["assets"] if item["name"] == "native-artifacts.json"]
     if catalog_assets:
-        request = urllib.request.Request(catalog_assets[0]["browser_download_url"])
-        with urllib.request.urlopen(request, timeout=30) as response:
-            existing_catalog = json.loads(response.read())
+        with tempfile.TemporaryDirectory(prefix="hanlin-sdk-catalog-") as temporary:
+            existing_path = Path(temporary) / "native-artifacts.json"
+            fetch_asset(catalog_assets[0]["browser_download_url"], existing_path)
+            existing_catalog = json.loads(existing_path.read_text())
         if (existing_catalog.get("inputSHA256") != catalog["inputSHA256"] or
             existing_catalog.get("artifacts") != catalog["artifacts"] or
             existing_catalog.get("supportArtifacts") != catalog["supportArtifacts"]):
