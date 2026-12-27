@@ -1,0 +1,149 @@
+import XCTest
+
+/// Trial only, never merged. The conflict question on a real iPad screen: another process changes the note while you type.
+final class ConflictScreenTests: XCTestCase {
+    private var app: XCUIApplication!
+    private var library: URL!
+    private var note: URL { library.appendingPathComponent("Test.md") }
+    private let base = "First line of the note\n\nLast line\n"
+
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = .landscapeLeft
+        library = FileManager.default.temporaryDirectory.appendingPathComponent("ConflictScreen-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: library, withIntermediateDirectories: true)
+        try Data(base.utf8).write(to: note)
+    }
+
+    override func tearDown() {
+        app?.terminate()
+        try? FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: note.path)
+        try? FileManager.default.removeItem(at: library)
+        super.tearDown()
+    }
+
+    /// The file changes again while the question is up; then it is answered.
+    func testChangedAgainWhileTheQuestionIsUp() throws {
+        launch()
+        typeWhileTheFileChanges(to: "SECOND VERSION from outside\n\nLast line\n")
+        XCTAssertTrue(question.waitForExistence(timeout: 15), app.debugDescription)
+        shot("1 question")
+        write("THIRD VERSION from outside\n\nLast line\n")
+        pause(4)
+        shot("2 changed again under the question")
+        XCTAssertTrue(question.exists, "no question after the second change")
+        question.buttons["Keep Both"].tap()
+        pause(2)
+        shot("3 after the first Keep Both")
+        print("SCREEN after first answer: question on screen \(question.exists)")
+        answerWhateverIsLeft()
+        finish(expecting: ["SECOND VERSION from outside", "THIRD VERSION from outside", "TYPED"])
+    }
+
+    /// The file changes right as the question is answered: a new question has to come up on the screen.
+    func testChangedAsTheQuestionIsAnswered() throws {
+        launch()
+        typeWhileTheFileChanges(to: "SECOND VERSION from outside\n\nLast line\n")
+        XCTAssertTrue(question.waitForExistence(timeout: 15), app.debugDescription)
+        shot("1 question")
+        // Not announced to the app, so that only the check inside the answer's own write can see it.
+        try Data("THIRD VERSION from outside\n\nLast line\n".utf8).write(to: note)
+        question.buttons["Keep Both"].tap()
+        let came = question.waitForExistence(timeout: 10)
+        shot("2 a new question after the answer")
+        XCTAssertTrue(came, "the new version didn't ask")
+        answerWhateverIsLeft()
+        finish(expecting: ["SECOND VERSION from outside", "THIRD VERSION from outside", "TYPED"])
+    }
+
+    /// The note can't be written: the question must not come back on its own.
+    func testReadOnlyNoteAsksOnce() throws {
+        launch()
+        typeWhileTheFileChanges(to: "SECOND VERSION from outside\n\nLast line\n")
+        XCTAssertTrue(question.waitForExistence(timeout: 15), app.debugDescription)
+        try FileManager.default.setAttributes([.posixPermissions: 0o444], ofItemAtPath: note.path)
+        shot("1 question, the note is read-only")
+        question.buttons["Keep Both"].tap()
+        pause(8)
+        shot("2 eight seconds after Keep Both")
+        XCTAssertFalse(question.exists, "the question came back on its own")
+        app.textViews["Note"].firstMatch.typeText(" MORE")
+        pause(2)
+        shot("3 typed on")
+        XCTAssertEqual(try String(contentsOf: note, encoding: .utf8), "SECOND VERSION from outside\n\nLast line\n")
+        try FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: note.path)
+        app.textViews["Note"].firstMatch.typeText(" AGAIN")
+        pause(6)
+        shot("4 writable again")
+        XCTAssertFalse(question.exists, "asked again")
+        finish(expecting: ["SECOND VERSION from outside", "TYPED", "MORE", "AGAIN"])
+    }
+
+    // MARK: -
+
+    private var question: XCUIElement {
+        app.alerts.containing(NSPredicate(format: "label CONTAINS 'was changed somewhere else'")).firstMatch
+    }
+
+    private func launch() {
+        app = XCUIApplication()
+        app.launchArguments = ["-NotebookLibrary", library.path, "-NotebookLibraryName", "Library", "-NotebookTips", "hide",
+                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let row = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Test'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 20), app.debugDescription)
+        row.tap()
+        let text = app.textViews["Note"].firstMatch
+        XCTAssertTrue(text.waitForExistence(timeout: 15), app.debugDescription)
+        // The first line, so that both sides change the same one.
+        text.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0)).withOffset(CGVector(dx: 120, dy: 20)).tap()
+        pause(1)
+    }
+
+    /// Every key puts off the save, so a change halfway through meets words that aren't in the file yet.
+    private func typeWhileTheFileChanges(to text: String) {
+        DispatchQueue.global().asyncAfter(deadline: .now() + 1.5) { self.write(text) }
+        app.textViews["Note"].firstMatch.typeText(" TYPED" + String(repeating: " words here", count: 8))
+    }
+
+    /// As another app does it: coordinated, so the note is told.
+    private func write(_ text: String) {
+        var failure: NSError?
+        NSFileCoordinator(filePresenter: nil).coordinate(writingItemAt: note, options: .forReplacing, error: &failure) { url in
+            do { try Data(text.utf8).write(to: url, options: .atomic) } catch { print("SCREEN write failed \(error)") }
+        }
+        if let failure { print("SCREEN write not coordinated \(failure)") }
+    }
+
+    private func answerWhateverIsLeft() {
+        for number in 1...4 {
+            guard question.waitForExistence(timeout: 4) else { return }
+            shot("again \(number)")
+            print("SCREEN answered again \(number)")
+            question.buttons["Keep Both"].tap()
+            pause(2)
+        }
+        XCTFail("the question never ends")
+    }
+
+    private func finish(expecting words: [String]) {
+        pause(4)
+        shot("end")
+        var all = ""
+        for case let url as URL in FileManager.default.enumerator(at: library, includingPropertiesForKeys: nil)! where url.pathExtension == "md" {
+            let text = (try? String(contentsOf: url, encoding: .utf8)) ?? "unreadable"
+            print("SCREEN FILE \(url.lastPathComponent): \(text.replacingOccurrences(of: "\n", with: "⏎"))")
+            all += text + "\u{0}"
+        }
+        for word in words { XCTAssertTrue(all.contains(word), "\(word) is in no file") }
+    }
+
+    private func pause(_ seconds: TimeInterval) { RunLoop.current.run(until: Date(timeIntervalSinceNow: seconds)) }
+
+    private func shot(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = "\(self.name.contains("ReadOnly") ? "readonly" : self.name.contains("Answered") ? "answered" : "again") - \(name)"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+}
