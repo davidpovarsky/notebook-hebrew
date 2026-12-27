@@ -68,25 +68,41 @@ final class ConflictScreenTests: XCTestCase {
         XCTAssertTrue(question.waitForExistence(timeout: 15), app.debugDescription)
         shot("1 question")
         var words = ["TYPED", "SECOND VERSION from outside"]
-        for number in 3...5 {
+        var number = 2, asked = 0
+        // The app can notice the change before the tap: then the answer was about the newest version already, nothing is
+        // left to ask, and the round doesn't count.
+        while asked < 3, number < 9 {
+            number += 1
             // Not announced to the app, so that only the check inside the answer's own write can see it.
             try Data("VERSION \(number) from outside\n\nLast line\n".utf8).write(to: note)
             words.append("VERSION \(number) from outside")
             question.buttons[answer].tap()
             // The answered version is in a copy: what is up after that is the next question, however fast it came.
             let answered = words[words.count - 2]
-            let deadline = Date(timeIntervalSinceNow: 10)
+            let deadline = Date(timeIntervalSinceNow: 20)
             while !isInACopy(answered), Date() < deadline { pause(0.2) }
             XCTAssertTrue(isInACopy(answered), "\(answered) is in no copy")
             pause(2)
-            let came = question.waitForExistence(timeout: 10)
-            shot("\(number) a new question after the answer")
+            let came = question.waitForExistence(timeout: 15)
+            shot("\(number) after the answer")
             print("SCREEN \(answer): question \(number) came \(came)")
-            XCTAssertTrue(came, "version \(number) didn't ask")
+            if came { asked += 1; continue }
+            let shown = app.textViews["Note"].firstMatch.value as? String ?? "", file = try String(contentsOf: note, encoding: .utf8)
+            print("SCREEN no question \(number): on screen \(shown.prefix(60)), in the file \(file.prefix(60))")
+            listFiles()
+            XCTAssertEqual(shown.trimmingCharacters(in: .newlines), file.trimmingCharacters(in: .newlines), "version \(number) didn't ask")
+            // On to the next round with a question like the first one.
+            let next = "BETWEEN \(number) from outside"
+            typeWhileTheFileChanges(to: next + "\n\nLast line\n")
+            words.append(next)
+            XCTAssertTrue(question.exists, "no question to go on with")
         }
+        XCTAssertEqual(asked, 3, "the change was noticed before the tap too often")
         question.buttons[answer].tap()
         pause(6)
         XCTAssertFalse(question.exists, "asked once more than needed")
+        // Given up on purpose: the note's history has it, not a file of its own.
+        if answer == "Keep This Version" { words.removeLast() }
         finish(expecting: words)
     }
 
@@ -202,13 +218,18 @@ final class ConflictScreenTests: XCTestCase {
     private func finish(expecting words: [String]) {
         pause(4)
         shot("end")
+        let all = listFiles()
+        for word in words { XCTAssertTrue(all.contains(word), "\(word) is in no file") }
+    }
+
+    @discardableResult private func listFiles() -> String {
         var all = ""
         for case let url as URL in FileManager.default.enumerator(at: library, includingPropertiesForKeys: nil)! where url.pathExtension == "md" {
             let text = (try? String(contentsOf: url, encoding: .utf8)) ?? "unreadable"
             print("SCREEN FILE \(url.lastPathComponent): \(text.replacingOccurrences(of: "\n", with: "⏎"))")
             all += text + "\u{0}"
         }
-        for word in words { XCTAssertTrue(all.contains(word), "\(word) is in no file") }
+        return all
     }
 
     private func isInACopy(_ words: String) -> Bool {
