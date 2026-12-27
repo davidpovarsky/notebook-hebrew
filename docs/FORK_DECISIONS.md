@@ -155,3 +155,16 @@ Major product and architecture choices, and what was ruled out. Append only: add
 - **Rejected** Keeping all entries forever can hide late writes and consume storage. Clearing
   them wholesale can lose text. A general journal and public staging are unnecessary. The accepted
   interruption window after a system Trash move leaves the original name in Recently Deleted.
+
+## 2026-12-27: Keep automatic recovery separate from temporary Undo and shared defaults
+
+- **Supersedes** the new-note destination in the preceding decision. Return content to the
+  original folder first. Retry collisions there with numbered names. For a missing folder or
+  failed move, only the app's own Documents folder listed as a location is eligible. Defer when
+  the original location is temporarily unreachable or no eligible fallback can receive the note.
+- **Why** the default folder, the first location and its Inbox can be shared or cloud-backed.
+  A display name cannot establish local ownership. An existing directory can reject a move.
+- **Launch** keep the original temporary Undo purge at startup. Waiting for automatic recovery
+  risks clearing deletions made during this launch. After the location survey, recover off the
+  main thread and refresh the receiving folders on the main actor. Relying on watcher timing
+  alone can leave both the file list and search stale.

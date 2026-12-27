@@ -53,7 +53,8 @@ struct AutomaticNoteStore: Sendable {
         rmdir(folder.path)
     }
 
-    func recover(defaultFolder: URL?, inbox: URL?) {
+    func recover(localFolder: URL?, unavailable: [URL] = []) -> Set<URL> {
+        var restored = Set<URL>()
         for folder in previous where UUID(uuidString: folder.lastPathComponent) != nil {
             var info = stat()
             guard lstat(folder.path, &info) == 0, info.st_mode & S_IFMT == S_IFDIR,
@@ -77,40 +78,59 @@ struct AutomaticNoteStore: Sendable {
                 guard EmptyNoteRemoval.Version(info: info, bytes: bytes).matches(file), unlink(file.path) == 0 else { continue }
             } else {
                 let original = origin.map { URL(fileURLWithPath: Workspace.rerooted($0.path)).deletingLastPathComponent() }
-                guard let target = destination(original: original, defaultFolder: defaultFolder, inbox: inbox) else { continue }
-                let name = FileOperations.uniqueURL(in: target, name: file.deletingPathExtension().lastPathComponent,
-                                                    extension: file.pathExtension)
-                guard EmptyNoteRemoval.moveExclusively(file, to: name) else { continue }
+                guard let target = restore(file, original: original, localFolder: localFolder, unavailable: unavailable) else { continue }
+                restored.insert(target)
             }
             removeEmptyEntry(for: file)
         }
+        return restored
     }
 
-    private func destination(original: URL?, defaultFolder: URL?, inbox: URL?) -> URL? {
-        // An inaccessible folder may come back next launch. Only a missing one needs a new destination.
-        for folder in [original, defaultFolder, inbox].compactMap({ $0 }) {
-            var directory: ObjCBool = false
-            if FileManager.default.fileExists(atPath: folder.path, isDirectory: &directory) {
-                if directory.boolValue { return folder }
-            } else if !EmptyNoteRemoval.vacant(folder) {
+    private func restore(_ file: URL, original: URL?, localFolder: URL?, unavailable: [URL]) -> URL? {
+        if let original {
+            // A provider can report a missing child while the whole location is offline.
+            guard !unavailable.contains(where: { FileNode.isSameOrInside(original, $0) }) else { return nil }
+            var info = stat()
+            if lstat(original.path, &info) == 0 {
+                if info.st_mode & S_IFMT == S_IFDIR, putBack(file, in: original) { return original }
+            } else if errno != ENOENT && errno != ENOTDIR {
                 return nil
             }
         }
-        guard let inbox, (try? FileManager.default.createDirectory(at: inbox, withIntermediateDirectories: false)) != nil else { return nil }
-        return inbox
+        guard let localFolder, putBack(file, in: localFolder) else { return nil }
+        return localFolder
+    }
+
+    private func putBack(_ file: URL, in folder: URL) -> Bool {
+        let base = file.deletingPathExtension().lastPathComponent
+        var number = 1
+        while true {
+            let name = number == 1 ? file.lastPathComponent : "\(base) \(number).\(file.pathExtension)"
+            let target = folder.appendingPathComponent(name)
+            if !FileOperations.exists(target) {
+                if EmptyNoteRemoval.moveExclusively(file, to: target) { return true }
+                if errno != EEXIST { return false }
+            }
+            number += 1
+        }
     }
 }
 
 extension Workspace {
     func recoverAutomaticNotesAtLaunch() {
         whenSurveyed { [weak self] in
-            guard let self else { return }
-            let folder = defaultFolder, inbox = inboxFolder
-            Task.detached(priority: .utility) {
-                AutomaticNoteStore.shared.recover(defaultFolder: folder, inbox: inbox)
-                FileOperations.emptyDeleted()
-            }
+            Task { await self?.recoverAutomaticNotes() }
         }
+    }
+
+    func recoverAutomaticNotes(from store: AutomaticNoteStore? = nil) async {
+        // The first location, the Inbox and the user's default can all be shared.
+        let local = locations.contains { Location.isFolder($0.url, Self.onDeviceFolder) } ? Self.onDeviceFolder : nil
+        let unavailable = locations.filter { isUnreadable($0) }.flatMap { $0.folders.map(\.url) }
+        let restored = await Task.detached(priority: .utility) {
+            (store ?? .shared).recover(localFolder: local, unavailable: unavailable)
+        }.value
+        if !restored.isEmpty { readAgain(Array(restored)) }
     }
 }
 #endif

@@ -463,6 +463,22 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Saving notes
 
+### 2026-12-27: Keep recovered notes private and refresh their folders
+
+- **Before** a late purge of temporary Undo could erase a new explicit deletion. Automatic
+  recovery could put private text in a shared default folder, retry a read-only destination
+  forever or leave a returned note out of the listing and search.
+- **Now** the original `Workspace.swift` clears temporary Undo at its original startup point.
+  Its one fork call after the location survey supplies access and availability for recovery.
+  `AutomaticNoteStore.swift` tries the original folder with exclusive, numbered names. A missing
+  folder or a failed return uses only Notebook's own on-device Documents folder when listed.
+  An unavailable original location, an unlisted fallback or a failed local return leaves the
+  item for another launch. Report successful destinations to `readAgain` on the main actor.
+- **After an upstream merge** keep the two stores independent. Never select a fallback by label,
+  location order, Inbox or the new-note setting. Keep a current explicit Undo intact and refresh
+  all successful destinations together. See the automatic recovery, unavailable location,
+  read-only folder and search tests in `NotebookQARegressionTests`.
+
 ### 2026-12-27: Return content from automatic Undo at the next iOS launch
 
 - **Before** any Trash error could hide a note in private storage indefinitely, including text
@@ -473,8 +489,8 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   iCloud item if it reports conflicts. A missing conflict flag alone no longer blocks cleanup.
 - **Recovery** `AutomaticNoteStore.swift` records the path and, for generated paper, a digest before
   the exclusive move. The original `Workspace.swift` starts recovery after the location survey so
-  access and the default folder are available. Off the main thread, handle earlier entries before
-  clearing temporary Undo. Recheck blanks, restore content without overwriting anyone and try again
+  access and availability are known. Handle earlier entries off the main thread, separately from
+  temporary Undo. Recheck blanks, restore content without overwriting anyone and try again
   next launch on failure. An older PDF without a digest is content.
 - **After an upstream merge** keep the error boundary, the startup order, the current session's
   Undo and explicit deletion behavior. Never erase a changed file or overwrite a reused name.
