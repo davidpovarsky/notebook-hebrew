@@ -53,6 +53,13 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     public private(set) var pending: Pending?
     /// The file changed elsewhere while there were unsaved edits here (or iCloud has another version).
     var conflict: Conflict?
+    #if DEBUG
+    @ObservationIgnored var kbReadReady: ((String, @escaping () -> Void) -> Void)?
+    @ObservationIgnored var kbRetryReady: ((@escaping () -> Void) -> Void)?
+    // This tree has a static copy writer. Scope each fault to one fixture.
+    nonisolated static let kbFailCopy = Mutex<[String: Data]>([:])
+    nonisolated static let kbFailFirst = Mutex<[String: Data]>([:])
+    #endif
     /// Called when the file changed on disk and the new text was taken in.
     @ObservationIgnored var onExternalChange: ((String) -> Void)?
     /// Pending original renderer fields keep an external source in the existing conflict until the user resolves it.
@@ -552,6 +559,13 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     }
 
     private func finish(_ outcome: Outcome) {
+        #if DEBUG
+        if case .read(let disk, _) = outcome, let hold = kbReadReady {
+            kbReadReady = nil
+            hold(disk) { [weak self] in self?.finish(outcome) }
+            return
+        }
+        #endif
         isWorking = false
         switch outcome {
         case .written(let written, let modified):
@@ -641,6 +655,17 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         let timer = Timer(timeInterval: delay, repeats: false) { [weak self] _ in
             MainActor.assumeIsolated { self?.retry() }
         }
+        #if DEBUG
+        if let hold = kbRetryReady {
+            kbRetryReady = nil
+            retryTimer = timer
+            hold { [weak self, weak timer] in
+                guard let self, let timer, self.retryTimer === timer else { return }
+                self.retry()
+            }
+            return
+        }
+        #endif
         RunLoop.main.add(timer, forMode: .common)
         retryTimer = timer
     }
@@ -874,6 +899,14 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// once (the note open in two windows, left as the app quits) take a name each. Not written when the folder is gone.
     @discardableResult
     nonisolated private static func writeCopy(of url: URL, from source: String, text: String) -> Bool {
+        #if DEBUG
+        let path = HiddenFolders.withoutPrivate(url.path)
+        if kbFailFirst.withLock({ targets in
+            guard let bytes = targets[path], bytes.elementsEqual(text.utf8) else { return false }
+            targets[path] = nil
+            return true
+        }) || kbFailCopy.withLock({ $0[path]?.elementsEqual(text.utf8) == true }) { return false }
+        #endif
         let name = "\(url.deletingPathExtension().lastPathComponent) (\(source))"
         return FileOperations.createNoteWithoutOverwriting(in: url.deletingLastPathComponent(), title: name, text: text, syntax: NoteSyntax(url: url)) != nil
     }
