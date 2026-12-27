@@ -16,41 +16,24 @@ env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
-  answers-mac:
-    name: Conflict answers with the fix on the Mac
+  plain-ios:
+    name: Small typing fix in the iOS Simulator
     runs-on: xcode-27
-    timeout-minutes: 90
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "23fc07eb7e4faf27d749ccf8a5bbb775d2624cb5", persist-credentials: false }
+        with: { ref: "b65e84b7d58db23a24ad6df7c0bc051b157b6b55", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
           set +e
-          (cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- \
-            build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40)
-          P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
-          export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
-          D=Packages/NotebookKit/Tests/NotebookKitTests; C=NotebookKitTests.NotebookEmbeddedContentLifecycleTests
-          for t in $(grep -oE "func testKB2[A-Za-z0-9]+" $D/NotebookEmbeddedContentLifecycleTests.swift | cut -c6-); do
-            perl -e 'alarm 120; exec @ARGV' xcrun xctest -XCTest "$C/$t" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/$t.log" 2>&1; r=$?
-            echo "CASE $t exit $r"; [ $r = 0 ] || grep -aE "Tests\.swift:[0-9]+: error" "$RUNNER_TEMP/$t.log" | sed 's/.*Tests\.swift:/T:/' | cut -c1-900 | head -6; done
-          for c in $(grep -lE "NoteDocument|Conflict|UnsavedNotes|FileOperations|Workspace" -r $D --include='*Tests.swift' | sed 's/.*\///; s/\.swift//' | grep -v LongNotePerformance | sort -u); do
-            perl -e 'alarm 900; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$c" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1; r=$?
-            echo "SUITE $c exit $r $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -a "error: -" "$RUNNER_TEMP/o.log" | sed 's/.*Tests\.swift:/  T:/' | cut -c1-330 | head -8; done
-          T=testExternalReplacementRetainsRealConflictUntilOriginalInputIsDrained; n=0
-          for i in $(seq 1 120); do perl -e 'alarm 120; exec @ARGV' xcrun xctest -XCTest "$C/$T" "$P/NotebookKitTests.xctest" > /dev/null 2>&1 || n=$((n+1)); done
-          echo "NATURAL $n of 120 failed; $(uptime)"
-  answers-ios:
-    name: Conflict answers with the fix build for iOS
-    runs-on: xcode-27
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: "23fc07eb7e4faf27d749ccf8a5bbb775d2624cb5", persist-credentials: false }
-      - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
-      - name: Run
-        run: |
-          set +e
-          cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO \
-            build -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40
+          rt=$(xcrun simctl list runtimes | grep -oE 'com.apple.CoreSimulator.SimRuntime.iOS-27-[0-9]+' | sort | tail -1)
+          ty=$(xcrun simctl list devicetypes | grep -oE 'com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11[^)]*' | tail -1)
+          id=$(xcrun simctl create plain-ipad "$ty" "$rt"); echo "device $ty $rt $id"
+          t() { xcodebuild test -project Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj -scheme NotebookEditorSDKNativeHost -configuration Debug \
+              -skipPackagePluginValidation -skipMacroValidation CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -destination "platform=iOS Simulator,id=$id" -derivedDataPath "$RUNNER_TEMP/dd" \
+              -parallel-testing-enabled NO $2 > "$RUNNER_TEMP/$1.log" 2>&1; echo "$1 exit $?"; grep -aE "error: |Executed|\*\* |^Test Case .* (failed|passed)" "$RUNNER_TEMP/$1.log" | grep -vE "hapticpattern|CUICatalog|UAFAssetProvider|IIOImageSource|UIKBRendering" | sort -u | cut -c1-330 | head -60; }
+          t FIX -only-testing:NotebookEditorSDKNativeTests/PlainParagraphGlyphTests
+          for n in 1 2 3 4 5 6; do t FIXPICK$n -only-testing:NotebookEditorSDKNativeTests/AttachmentPickerTests; done
+          git fetch -q --depth 1 origin 7b8d212384e845d3468ef48a5f552b68b63d50bb && git checkout -q 7b8d212384e845d3468ef48a5f552b68b63d50bb && git log --oneline -1
+          for n in 1 2 3 4 5 6; do t BASEPICK$n -only-testing:NotebookEditorSDKNativeTests/AttachmentPickerTests; done
