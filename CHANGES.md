@@ -269,6 +269,8 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 - **Limits:** Other actions can still refuse while typing. As before, opening and editing another
   note during a move, then sending the app to the background, can leave that edit waiting for
   autosave. If the app is terminated first, the edit can be lost even when the moving note was clean.
+  After a failed save that Undo took back, typing just as a folder with that note moves can refuse the move once.
+  The text is kept and trying again works.
 
 ### 2026-12-26: Wait for the save queued behind the recovery copy
 
