@@ -278,6 +278,23 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   come down, and shows the cloud again, not a failure. The ring stays left to right, or it would start at the bottom in
   Hebrew. Tests: `ICloudDownloadTests`. Real iCloud progress and stopping can only be tried on a device.
 
+## Text recognition
+
+### 2026-12-27: Retry a failed reading without losing earlier search hits
+
+- **Before:** Search kept a Vision failure as an empty reading, treated a partial PDF as finished and could
+  mistake cancelled PencilKit indexing for empty handwriting.
+- **Now:** `TextRecognizer.swift` keeps earlier words on failure. The next normal indexing pass can try again,
+  at most twice in all per path, modification date and size per launch. Partial PDFs keep searchable pages in
+  the same four-field plist with size −1 until a full reading replaces them.
+- **Why:** A temporary failure could hide words from search until the file changed.
+- **Don't break:** Keep page numbers, the drawing picture fallback after a successful empty reading, the power
+  and heat waits, and one file at a time. Tiny or undecodable pictures are finished. See `SearchTests`,
+  especially `testUnreadableScanIsNotMarkedAsRead`, `testTwoAttemptsPerVersionKeepEarlierText` and
+  `testPartialScanKeepsPageNumbersAndIsStillUnfinished`.
+- **Known limit:** Older empty records look exactly like successful readings with no words. They stay cached
+  until the file changes to avoid rereading the whole library. Hebrew remains outside Vision’s supported list.
+
 ## Folder scans
 
 ### 2026-12-27: Keep a late scan from replacing a newer folder listing
