@@ -25,6 +25,16 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Editor
 
+### 2026-12-27: Check AsciiDoc table dimensions before expanding them
+
+- **Before:** Negative column counts crashed array construction. A very large span could overflow the
+  row width or cause excessive allocation.
+- **Now:** `NotebookTableDimensions.swift` limits explicit widths, cumulative repeats and spans to 1…4096.
+  Upstream `AsciiDocParser.swift` checks before allocating or accepting a span, where the counts are read.
+- **Why:** A short declaration could otherwise prevent a note from opening. The original source stays intact.
+- **Don't break:** After a merge check inferred columns on invalid declarations, single-cell fallback for
+  invalid spans, and normal weighted columns with `AsciiDocDimensionsAuditTests` and `AsciiDocParserTests`.
+
 ### 2026-12-27: Keep all table cells when reading escapes and code
 
 - **Before:** A lone trailing backslash skipped the last cell. Return could therefore treat a nonempty

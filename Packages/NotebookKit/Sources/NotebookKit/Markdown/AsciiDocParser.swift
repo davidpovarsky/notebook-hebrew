@@ -896,6 +896,8 @@ enum AsciiDocTable {
             let trimmed = value.trimmingCharacters(in: .whitespaces)
             // `cols=3` or `cols="3"`: three columns alike.
             if let count = Int(trimmed) {
+                // Validate before allocating columns from untrusted note text.
+                guard AsciiDocTable.fitsColumns(count) else { return }
                 columns = count
                 alignments = Array(repeating: .leading, count: count)
                 weights = Array(repeating: 1, count: count)
@@ -910,6 +912,8 @@ enum AsciiDocTable {
                     repeats = count
                     spec = String(spec[spec.index(after: star)...])
                 }
+                // Bound the combined expansion of repeated column specs.
+                guard AsciiDocTable.fitsColumns(repeats, after: alignments.count) else { return }
                 var alignment = TableAlignment.leading
                 if spec.hasPrefix("^") { alignment = .center } else if spec.hasPrefix(">") { alignment = .trailing }
                 let digits = spec.drop { !$0.isNumber }.prefix { $0.isNumber }
@@ -1059,7 +1063,8 @@ enum AsciiDocTable {
         if rest.first == "+" {
             rest = rest.dropFirst()
             // `.3+` spans rows, not columns.
-            if let columns, !beforeSpan.hasPrefix(".") { span = columns }
+            // Spans are summed into row widths and expanded when rendering.
+            if let columns, !beforeSpan.hasPrefix("."), fitsColumns(columns) { span = columns }
         } else {
             rest = beforeSpan
         }
