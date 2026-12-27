@@ -332,7 +332,8 @@ private struct NotebookMiniAppsGrid: View {
     }
 }
 
-/// The add-ons over the note, in a sheet like Notebook's own (`DocumentScreen`, `FileRows`), never a full screen.
+/// The add-ons over the note, never a full screen. A form's size, not the page's of `DocumentScreen` and `FileRows`:
+/// on an iPad held upright a page fills the window's width.
 struct NotebookMiniAppsLibrary: Identifiable {
     let id = UUID()
     let view: AnyView
@@ -340,7 +341,7 @@ struct NotebookMiniAppsLibrary: Identifiable {
 
 extension View {
     func notebookMiniAppsSheet(_ library: Binding<NotebookMiniAppsLibrary?>) -> some View {
-        sheet(item: library) { $0.view.presentationSizing(.page) }
+        sheet(item: library) { $0.view.presentationSizing(.form) }
     }
 }
 

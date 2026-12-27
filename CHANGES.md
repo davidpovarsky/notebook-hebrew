@@ -98,13 +98,14 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 - **Before:** a full screen with Hanlin's own toolbar: add, a menu of actions, order and windows, and the close button
   in the middle of them.
-- **Now:** `notebookMiniAppsSheet` in `NotebookHanlinApplication.swift` presents a page-sized sheet, and the catalog gets
+- **Now:** `notebookMiniAppsSheet` in `NotebookHanlinApplication.swift` presents a sheet of a form's size, and the catalog gets
   `showsManagement: false` (new in the Hanlin SDK, pinned in `HanlinSDK.lock.json`). Close is at the leading edge and
   adding an add-on is a button below the grid. Selecting several, Photo Study, Shared Items and the order and windows
   of the MiniApps app are not offered here; each add-on's own menu still has its information and Delete.
 - **Why:** David asked for a sheet without the menus, and for Close at the side. This replaces the full window of
   4e23bdb1 (2026-12-17), which a UI test had required.
-- **Don't break:** `showsManagement` is true by default, so Navon's and MiniApps' own screens keep their toolbar. An
+- **Don't break:** keep the form's size; a page-sized sheet fills an iPad held upright, like the full screen it
+  replaced. `showsManagement` is true by default, so Navon's and MiniApps' own screens keep their toolbar. An
   add-on itself still opens full screen. Test:
   `NotebookHanlinNativeMiniAppsTests.testTheAddOnsAreASheetWithOnlyCloseAndSearchOnTop`,
   `HebrewLocalizationUITests.testHebrewAddOnsOpenInASheetWithoutMenus`.
