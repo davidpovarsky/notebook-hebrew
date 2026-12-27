@@ -270,14 +270,16 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   bytes elsewhere before cleanup. Recheck plain close snapshots against disk.
 - Embedded navigation, close and quit wait for a successful flush. Recheck all renderers before
   Use Other. After three unsettled drains or a stale answer, show the pending question again.
-- `ConflictAlert` lets one alert leave the screen before the next comes. Shown again in the same update, SwiftUI
-  showed none, and the note stayed unsaved without a word. Only a real screen shows it: ConflictScreenTests.
+- `ConflictAlert` waits until no alert is on the screen before the next comes, and checks that it did come. Shown
+  again in the same update, SwiftUI showed none, and the note stayed unsaved without a word. It goes by the screen,
+  not by a set time, so a slow device only asks later.
 - **Why:** A read or another edit can arrive between an answer and its write. A write failure alone
   supplies no new version to choose between.
 - **Don't break:** Preserve the three existing answers and alert text, automatic merges outside a choice,
   fresh rewrites after settlement, clean closes and embedded save receipts. A refused primary write
   must never reopen the same question. Keep comparing each later save against the approved bytes.
-  The `testKB2` cases in NotebookEmbeddedContentLifecycleTests compare complete files and their multiplicity.
+  ConflictScreenTests answers on a real iPad screen, `testKB2Screen` in Mac windows. The `testKB2` cases in
+  NotebookEmbeddedContentLifecycleTests compare complete files and their multiplicity.
 
 ### 2026-12-26: Wait for the save queued behind the recovery copy
 

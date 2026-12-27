@@ -3384,12 +3384,12 @@ extension Workspace: EditorControllerDelegate {
 }
 
 /// Asks about each conflict. Two alerts can't follow each other in one update: SwiftUI then sees one that never went
-/// away and shows nothing, and the note stays unsaved without a word. So the next one waits until the last is gone.
+/// away and shows nothing, and the note stays unsaved without a word. So the next one waits until no alert is on the
+/// screen, however long that takes, and one that didn't come up is shown again.
 struct ConflictAlert: ViewModifier {
     let workspace: Workspace
     @State private var isShown = false
     @State private var asked = Asked()
-    @State private var isLeaving = false
 
     private struct Asked: Equatable {
         var note: ObjectIdentifier?
@@ -3414,21 +3414,38 @@ struct ConflictAlert: ViewModifier {
         } message: { question in
             Text(String(localized: "It changed on \(question.conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.", bundle: .module))
         }
-        .onChange(of: isShown) { _, shown in if !shown { isLeaving = true } }
         .task(id: Turn(current: current, isShown: isShown)) {
             if isShown {
                 // Answered, or changed again meanwhile: this one goes first.
-                if current != asked { isShown = false }
-                return
-            }
-            if isLeaving {
-                do { try await Task.sleep(for: .milliseconds(600)) } catch { return }
-                isLeaving = false
+                guard current == asked else { return isShown = false }
+                while true {
+                    do { try await Task.sleep(for: .seconds(1)) } catch { return }
+                    if !Self.isAnyOnScreen { return isShown = false }
+                }
             }
             guard let current else { return }
+            while Self.isAnyOnScreen {
+                do { try await Task.sleep(for: .milliseconds(50)) } catch { return }
+            }
             asked = current
             isShown = true
         }
+    }
+
+    /// Whether an alert is up, this one or another: what SwiftUI was told to show isn't always there.
+    private static var isAnyOnScreen: Bool {
+        #if os(macOS)
+        NSApp.windows.contains { $0.attachedSheet != nil }
+        #else
+        UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows).contains { window in
+            var top = window.rootViewController
+            while let controller = top {
+                if controller is UIAlertController { return true }
+                top = controller.presentedViewController
+            }
+            return false
+        }
+        #endif
     }
 
     private var conflictTitle: String {
