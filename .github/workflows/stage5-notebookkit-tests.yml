@@ -17,12 +17,12 @@ env:
 
 jobs:
   integration:
-    name: The newest integration commit, every class in the bundle
+    name: The newest integration commit with the table test fix, every class
     runs-on: xcode-27
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "30eb23d31269cba3b0e7e1ed559091a9d9b76e2b", persist-credentials: false }
+        with: { ref: "47d26053340c47892db8131d1b75d3d995e4bac6", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
