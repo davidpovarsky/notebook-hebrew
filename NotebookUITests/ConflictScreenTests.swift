@@ -7,8 +7,25 @@ final class ConflictScreenTests: XCTestCase {
     private var note: URL { library.appendingPathComponent("Test.md") }
     private let base = "First line of the note\n\nLast line\n"
 
+    /// The blinking caret keeps XCTest waiting a minute before every step, so the change from outside would never meet the typing.
+    private static let dontWaitForIdle: Void = {
+        guard let process: AnyClass = NSClassFromString("XCUIApplicationProcess") else { return print("SCREEN no process class") }
+        var count: UInt32 = 0
+        let methods = class_copyMethodList(process, &count)
+        defer { free(methods) }
+        for index in 0..<Int(count) {
+            guard let method = methods?[index] else { continue }
+            let name = NSStringFromSelector(method_getName(method))
+            guard name.hasPrefix("waitForQuiescenceIncludingAnimationsIdle:") else { continue }
+            let nothing: @convention(block) (AnyObject, Bool, Bool) -> Void = { _, _, _ in }
+            method_setImplementation(method, imp_implementationWithBlock(nothing))
+            print("SCREEN no wait in \(name)")
+        }
+    }()
+
     override func setUpWithError() throws {
         continueAfterFailure = false
+        Self.dontWaitForIdle
         XCUIDevice.shared.orientation = .landscapeLeft
         library = FileManager.default.temporaryDirectory.appendingPathComponent("ConflictScreen-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: library, withIntermediateDirectories: true)
