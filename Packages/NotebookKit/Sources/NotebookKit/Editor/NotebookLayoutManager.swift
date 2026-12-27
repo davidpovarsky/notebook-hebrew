@@ -25,6 +25,7 @@ final class H2Probe {
     }
 
     let variant: String
+    var h4Insertion: Int?
     // Count consecutive delegate batches between actual fragment writes, including the final tail.
     var cuts = [String]()
     var low = Int.max, high = -1, previousTotal = 0, previousDisplay = 0

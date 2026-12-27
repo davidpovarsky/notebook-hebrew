@@ -544,10 +544,108 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         )
     }
 
+    #if DEBUG
+    // H4. Keep the splice before fixing widens the storage delegate range. The string has
+    // already changed. Only an untouched closing bracket can supply its old pencil size.
+    private struct GlyphEdit {
+        let range: NSRange
+        let delta: Int
+        var pencils = [Int: CGFloat]()
+    }
+    private var glyphEdit: GlyphEdit?
+    private var unchangedMarks = false
+
+    public func textStorage(_ textStorage: NSTextStorage, willProcessEditing mask: NSTextStorageEditActions,
+                            range r: NSRange, changeInLength delta: Int) {
+        guard mask.contains(.editedCharacters) else { return }
+        glyphEdit = nil
+        guard let p = layoutManager.h2, p.active else { return }
+        p.add("splice", r)
+        guard p.variant == "same", !isLoading, !isApplyingStyle, !revealAnimator.isRunning,
+              !document.lines.isEmpty,
+              r.length >= delta, document.length + delta == textStorage.length,
+              r.upperBound <= textStorage.length else { return }
+        var edit = GlyphEdit(range: r, delta: delta)
+        let line = document.lines[document.lineIndex(containing: r.location)]
+        for span in line.spans {
+            guard case .link = span.kind, let close = span.markers.last else { continue }
+            let i = close.location
+            guard i < r.location || i >= r.upperBound - delta else { continue }
+            let j = i < r.location ? i : i + delta
+            guard j < textStorage.length, let font = textStorage.attribute(.font, at: j, effectiveRange: nil) as? NSFont,
+                  let object = textStorage.attribute(.notebookObject, at: j, effectiveRange: nil) as? EditorObject,
+                  case .linkEdit = object.kind else { continue }
+            edit.pencils[j] = font.pointSize
+        }
+        glyphEdit = edit
+    }
+
+    // Prove equality only for Markdown whose complete control runs follow from its parse.
+    // Unknown objects (including every block) keep the normal, deferred refresh.
+    private func sameGlyphInputs(_ edit: GlyphEdit, old: MarkdownDocument, line i: Int,
+                                 before: [NSRange]) -> Bool {
+        let a = old.lines[i], b = document.lines[i], r = edit.range, d = edit.delta
+        let end = r.upperBound - d
+        guard old.syntax == .markdown, document.syntax == .markdown, !revealAnimator.isRunning,
+              a.block == nil, b.block == nil, a.kind == b.kind, a.breakLength == b.breakLength,
+              a.range.location == b.range.location, a.range.length + d == b.range.length,
+              r.location >= a.range.location, end <= a.range.upperBound, r.upperBound <= b.range.upperBound,
+              a.spans.count == b.spans.count else { return false }
+
+        // A control run must survive intact. A content range may also contain the splice.
+        func matches(_ x: NSRange, _ y: NSRange, content: Bool = false) -> Bool {
+            if x.upperBound <= r.location && x == y { return true }
+            if x.location >= end && x.shifted(by: d) == y { return true }
+            return content && x.location <= r.location && end <= x.upperBound &&
+                y.location == x.location && y.length == x.length + d
+        }
+        func shownAlike(_ x: NSRange, _ y: NSRange) -> Bool {
+            for k in 0..<x.length where Self.contains(before, x.location + k) != isRevealed(y.location + k) {
+                return false
+            }
+            return true
+        }
+        switch a.kind {
+        case .paragraph: break
+        case .heading(_, let marker):
+            guard marker.upperBound <= r.location, shownAlike(marker, marker) else { return false }
+        case .listItem(let item):
+            guard case .bullet = item.marker, item.prefix.upperBound <= r.location else { return false }
+        default: return false
+        }
+        for (x, y) in zip(a.spans, b.spans) {
+            guard x.kind == y.kind, matches(x.range, y.range, content: true),
+                  matches(x.content, y.content, content: true), x.markers.count == y.markers.count else { return false }
+            let revealable: Bool
+            switch x.kind {
+            case .strong, .emphasis, .strikethrough, .highlight, .code:
+                revealable = true
+            case .link:
+                guard !layoutManager.hidesEditingControls, y.markers.count == 2, let close = y.markers.last,
+                      close.length > 0, let size = edit.pencils[close.location],
+                      let font = storage.attribute(.font, at: close.location, effectiveRange: nil) as? NSFont,
+                      font.pointSize == size, let object = layoutManager.object(at: close.location),
+                      case .linkEdit = object.kind, object.range(at: close.location) == y.range else { return false }
+                revealable = false
+            default: return false
+            }
+            for (u, v) in zip(x.markers, y.markers) {
+                guard matches(u, v), !revealable || shownAlike(u, v) else { return false }
+            }
+        }
+        return true
+    }
+    #endif
+
     public func textStorage(_ textStorage: NSTextStorage, didProcessEditing editedMask: NSTextStorageEditActions, range editedRange: NSRange, changeInLength delta: Int) {
         guard editedMask.contains(.editedCharacters), !isApplyingStyle else { return }
         #if DEBUG
         layoutManager.h2?.add("edited", editedRange)
+        let splice = glyphEdit
+        glyphEdit = nil
+        let hadUnsettledMarks = editedMarks != nil
+        var stableSizes = true
+        unchangedMarks = false
         #endif
         inspectionGeneration &+= 1
         #if os(iOS)
@@ -632,6 +730,15 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
                 layoutManager.h2?.add("fix", scope)
                 #endif
                 storage.fixAttributes(in: scope)
+                #if DEBUG
+                // Check the target size before restyle applies its first animation frame.
+                if let splice {
+                    for (j, size) in splice.pencils {
+                        let font = storage.attribute(.font, at: j, effectiveRange: nil) as? NSFont
+                        if font?.pointSize != size { stableSizes = false }
+                    }
+                }
+                #endif
             }
             revealAnimator.reapply(to: storage)
         }
@@ -651,6 +758,24 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
                 layoutManager.invalidateLayout(forCharacterRange: safe, actualCharacterRange: nil)
             }
             p.origin = previous
+        } else if !isLoading, let p = layoutManager.h2, p.active, p.variant == "one",
+                  let j = p.h4Insertion, delta == 1, j < storage.length,
+                  NSLocationInRange(j, editedRange), pendingGlyphs.isEmpty {
+            p.add("oneUnit", NSRange(location: j, length: 1))
+            pendingGlyphs.insert(j)
+            flushGlyphs()
+        } else if !isLoading, let p = layoutManager.h2, p.active, p.variant == "same" {
+            if let splice, stableSizes, splice.delta == delta, editedRange.location <= splice.range.location,
+               splice.range.upperBound <= editedRange.upperBound, lineDelta == 0, lines.count == 1,
+               let i = lines.first, !embeddedLines.contains(i), oldActiveBlock == nil, activeBlock == nil,
+               tableFocus == nil, pendingGlyphs.isEmpty, !hadUnsettledMarks,
+               sameGlyphInputs(splice, old: oldDocument, line: i, before: oldRevealed) {
+                unchangedMarks = editedMarks != nil
+                p.add("skipSame", document.lines[i].fullRange)
+            } else {
+                p.add("keepSame", editedRange)
+                invalidateGlyphs(of: lines)
+            }
         } else if !isLoading, let p = layoutManager.h2, p.active, p.variant == "prose" {
             let plain = document.syntax == .markdown && oldDocument.syntax == .markdown &&
                 lineDelta == 0 && lines.count == 1 && lines.allSatisfy { i in
@@ -1026,6 +1151,10 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     func updateReveal(anchor: Int? = nil) {
         guard !isLoading, !isTracking else { return }
         let target = revealTarget()
+        #if DEBUG
+        let stableEdit = unchangedMarks && editedMarks != nil
+        unchangedMarks = false
+        #endif
         let edited = editedMarks
         editedMarks = nil
         let focus = tableFocusTarget(block: target.block)
@@ -1049,6 +1178,15 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
             }
             let folding = foldingMarks(from: old, to: revealed, edited: edited)
             revealAnimator.animate(appearing: folding.appearing, disappearing: folding.disappearing, in: storage)
+            #if DEBUG
+            // A stable revealed span otherwise refreshes the entire line a second time.
+            // Keep the normal transition whenever focus, the target or a fold changed.
+            if stableEdit, old == target.ranges, target.block == nil, !focusChanged,
+               folding.appearing.isEmpty, folding.disappearing.isEmpty, !revealAnimator.isRunning {
+                if let edited { layoutManager.h2?.add("stableReveal", edited.scope) }
+                return
+            }
+            #endif
             for range in old + target.ranges + folding.appearing + folding.disappearing where range.upperBound <= storage.length {
                 let lineRange = nsText.lineRange(for: range)
                 #if DEBUG
