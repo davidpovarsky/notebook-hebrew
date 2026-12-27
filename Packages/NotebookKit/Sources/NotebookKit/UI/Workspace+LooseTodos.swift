@@ -29,9 +29,6 @@ extension Workspace {
         let addition = TodoList.Addition()
         let item = TodoList.Item(url: url, note: "", modified: snapshot?.modified, todo: todo, isLoose: true, addition: addition)
         todos.add(item)
-        let reference = item.reference
-        // One added before it said the same before it was typed in: what that one's line became isn't this one's.
-        todoRewrites[rewriteKey(reference)] = nil
         writeTodoChange(in: url, { LooseTodos.append([source], to: url, addition: addition, shifts: shifts) == nil ? .failed : .written }, failed: { [weak self] in
             self?.todos.unpatch(addition)
         }, whenWritten: nil)
@@ -118,7 +115,10 @@ extension Workspace {
         let estimate = Todos.inserting(lines, in: known as NSString, document: MarkdownParser.parse(known as NSString))
         var moved = item
         moved.url = note
-        moved.version = TodoRevision(note, (known as NSString).replacingCharacters(in: estimate.range, with: estimate.replacement))
+        // A predicted placement is never a write receipt. Wait for a real read of the destination.
+        moved.version = nil
+        moved.addition = nil
+        moved.unplaced = true
         moved.note = SearchSection.displayName(note)
         moved.modified = index.entry(for: note)?.modified
         moved.isLoose = false
@@ -145,14 +145,17 @@ extension Workspace {
             let inserted = await Task.detached(priority: .userInitiated) {
                 Self.write(note, shifts: shifts) { text, document in
                     let inserting = Todos.inserting(lines, in: text, document: document)
-                    move.destination.withLock { $0 = TodoRevision(note, text.replacingCharacters(in: inserting.range, with: inserting.replacement)) }
+                    move.destination.withLock { $0 = TodoRevision(note, text.replacingCharacters(in: inserting.range, with: inserting.replacement), generation: shifts.generation) }
                     move.placed(line: inserting.line, lines: [inserting.source] + lines.dropFirst())
                     return (inserting.range, inserting.replacement)
                 }
             }.value
             index.refresh(folders: [note.deletingLastPathComponent()], locations: locations)
             // The note is gone, or can't be written: the to-do stays where it was.
-            guard inserted == .written else { return failed() }
+            guard inserted == .written else {
+                move.destination.withLock { $0 = nil }
+                return failed()
+            }
             #if DEBUG
             await betweenMoveSteps?()
             #endif
@@ -214,16 +217,17 @@ extension Workspace {
         let loose = move.todo.url
         // Registered now, as Undo runs: what it moves is known by the time Redo can be chosen.
         let redo = keepTodoChangeForUndo(String(localized: "Move to Note", bundle: .module)) { [weak self] in
+            guard move.undone else { NotebookKit.beep(); return }
             let back = move.removal.map { TodoReference(url: loose, line: $0.line, source: Self.lines(of: $0).first ?? "") } ?? move.todo
             self?.moveTodo(back, toNote: note)
         }
         chainTodoWrite { [weak self] in
             guard let self else { return }
-            guard let place = move.placement else {
+            guard let place = move.placement, let version = move.destination.withLock({ $0 }) else {
                 redo.forget()
                 return beep()
             }
-            let inNote = TodoReference(url: note, line: place.line, source: place.lines.first ?? "", version: move.destination.withLock { $0 })
+            let inNote = TodoReference(url: note, line: place.line, source: place.lines.first ?? "", version: version)
             if let removal = move.removal {
                 let lines = Self.lines(of: removal)
                 if let todo = TodoList.todo(lines, line: removal.line) {
@@ -253,7 +257,12 @@ extension Workspace {
             }.value
             index.refresh(folders: [note.deletingLastPathComponent()], locations: locations)
             // Changed in the note meanwhile: it stays there as it is now, and is among those in no note again too.
-            if taken != .written { todos.unpatch(inNote) }
+            move.undone = taken == .written
+            if !move.undone {
+                redo.forget()
+                todos.unpatch(inNote)
+                NotebookKit.beep()
+            }
         }
     }
 }
@@ -263,6 +272,7 @@ extension Workspace {
 final class TodoMove: @unchecked Sendable {
     let todo: TodoReference
     let destination = Mutex<TodoRevision?>(nil)
+    @MainActor var undone = false
     private let lock = NSLock()
     private var place: (line: Int, lines: [String])?
     private var taken: TodoRemoval?

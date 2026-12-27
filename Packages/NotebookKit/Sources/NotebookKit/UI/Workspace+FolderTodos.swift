@@ -55,12 +55,10 @@ extension Workspace {
                 return nil
             }
             shifts.record(note, from: known as String, to: editor.text, at: line, inserting: true)
-            addition.record(line: line, text: editor.text, madeNote: false)
+            addition.record(line: line, text: editor.text, madeNote: false, version: TodoRevision(note, editor.text, generation: shifts.generation))
             saveNote(showing: note)
         }
         todos.add(item)
-        // One added before it said the same before it was typed in: what that one's line became isn't this one's.
-        todoRewrites[rewriteKey(item.reference)] = nil
         guard editor == nil else { return item }
         writeTodoChange(in: note, { Self.addTodoLine(source, toNote: note, addition: addition, shifts: shifts) }, failed: { [weak self] in
             self?.todos.unpatch(addition)
@@ -88,7 +86,7 @@ extension Workspace {
             let changed = string.replacingCharacters(in: inserting.range, with: inserting.replacement)
             guard FileOperations.write(Data(changed.utf8), to: url) else { return }
             shifts.record(note, from: text, to: changed, at: inserting.line, inserting: true)
-            addition.record(line: inserting.line, text: changed, url: url, madeNote: !existed)
+            addition.record(line: inserting.line, text: changed, url: url, madeNote: !existed, version: TodoRevision(note, changed, generation: shifts.generation))
             outcome = .written
         }
         return outcome

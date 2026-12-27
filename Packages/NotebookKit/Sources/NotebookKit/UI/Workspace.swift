@@ -95,7 +95,6 @@ public final class Workspace: NSObject {
     @ObservationIgnored var todoWritesPending = 0
     /// The to-do being edited in To-dos, whose words are written with the notes when the app goes away.
     @ObservationIgnored weak var todoEditing: TodoEditing?
-    @ObservationIgnored var todoRewrites: [String: TodoReference] = [:]
     /// To-dos that repeat, ticked in To-dos or from a notification, by the line they were ticked to (`takeBackTick`).
     @ObservationIgnored var todoTicks: [String: TodoTick] = [:]
     #if DEBUG

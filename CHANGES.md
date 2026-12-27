@@ -217,6 +217,30 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Folder to-dos
 
+### 2026-12-27: Keep row actions with the to-do that supplied them
+
+- **Before** A different checkbox could inherit the check, Mac selection or title editor
+  of one that moved. A second action could reach an older blank, a failed move's neighbour
+  or an older completion. A partial Undo of Move to Note could offer a duplicating Redo.
+- **Now** The list matches held rows by reference. A retained check and a live neighbour
+  can occupy separate slots even when their original row IDs coincide. A new blank's
+  dismissal ends Delete or Tick. An ordinary action needs a successful addition and its
+  actual position. A predicted move destination refuses actions until read back. A partial
+  Undo can leave a copy in each file, but cannot repeat the move. Reading a note with
+  no open to-dos skips its digest.
+- **Why** The position shown while a write is pending, and the words on a line after
+  a refresh, can both belong to someone else's checkbox.
+- **Don't break** Keep the existing new-title commits and the separate one-use check for
+  dropping an empty addition. Never pass an ordinary Delete or Tick through after that
+  drop. Follow the selected occurrence across a refresh or clear the selection. Only
+  enable Redo of a move after both files are in the required state. Keep the full-file
+  checks for both the source and destination.
+- **Limits** If the folder index was already stale when a blank was added, the existing
+  title session can still write an older blank at the estimated line. Keep the safeguard in
+  `testTwoEditsToTheOlderTwinCannotTransferTheDrop`. A later shift must never transfer
+  the title session. Hashing during editor writes and repeated scans of large notes
+  still need measurement on a Mac.
+
 ### 2026-12-27: Check Undo and Redo for a repeat beside an older completion
 
 - **Before** The test ticked and deleted in the same event but expected Undo to restore
@@ -241,20 +265,26 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 - **Now** A listed row carries the note version it came from. After each successful file
   or editor change, Notebook records where lines went in or came out, including details
   and blank lines. At the next write it checks the words and traces both positions back
-  to the same line in the same note. A removed row cannot claim its neighbour. If the
-  row cannot be placed, the usual refusal leaves the note alone.
+  to the same line in the same note. Undo in the editor and in the file both use the
+  insertion point actually chosen, even if an anchor moved. If a listed row cannot
+  be placed, the usual refusal leaves the note alone.
 - **Why** The list can still show the earlier positions for a moment. Using the version
   each row came from lets old and freshly read rows share a remembered edit without
   applying a shift twice. Undo can return to an earlier version. Failed writes add no shift.
 - **Don't break** A repeat can put its open successor on the old line. The checked row
   still uses the completion verified by its tick. Record the deletion at that verified
   line, keep the next occurrence and restore the exact deleted block on Undo. Keep the
-  separate checks for dismissing a newly added blank.
-- **Limits** The history is local to the list and resets at 512 changes. It cannot
-  distinguish histories that produced identical note bytes. Outside edits do not supply
-  shifts. A previously unique line can still be found by its words alone. A stale twin
-  cannot use that fallback even if only one match remains. Ordinary actions do not verify
-  every line underneath. References without a note version still use the earlier lookup.
+  separate checks for dismissing a newly added blank. A failed write must leave no
+  history even for the bytes it tried to write. Remember removals even when they return
+  the note to an earlier version. Clear remembered edits with the history.
+- **Limits** At the next new step after 512, history resets across all notes. Older
+  versioned references refuse until replaced by fresh rows. Outside edits supply no
+  shifts. A disconnected row can follow a unique line only if it had no known twin
+  and the history contains no removal in that note. This can also refuse a valid action
+  after an unrelated removal. Remember ambiguity when a rename makes a twin. Identical
+  byte histories and outside replacements that look like a surviving unique line cannot
+  be distinguished. Ordinary actions do not verify every line underneath. Legacy
+  references without a version or an addition still use the earlier lookup.
   Repeated ticks and actions through a different copy of a repeat without its saved tick
   can still address the open occurrence. Whole-block checks for ordinary rows remain deferred.
 
@@ -264,16 +294,20 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 - **Now** For the three seconds the row stays checked, Delete and Not Done use the same saved tick.
   Delete takes only the completed occurrence and its indented lines. Undo restores them and Redo
   removes them again. A queued action waits for the tick. If the tick failed, there is no new
-  completion to remove. If the note has changed, the completed line must appear exactly once
-  and the lines under it must still match. A missing or replaced tick, an ambiguous or missing
-  completion, or changed details mean a beep and no edit.
+  completion to remove. Follow the actual completed line through recorded changes and
+  check its details. Without a connected history the line must have been unique when
+  ticked and still be unique, with the same details and no recorded removal in that note.
+  A missing or replaced tick, an ambiguous or missing completion, or changed details
+  mean a beep and no edit.
 - **Why** The next occurrence can reuse the row's line and words, even after a reread. If the
   note still matches the digest saved after the tick, its recorded line identifies the completion
   even beside a twin. Otherwise, check the line and its details inside the edit so that ticking
   another to-do or typing elsewhere can move the first completion without blocking the action.
 - **Don't break** An unchecked row with those same words still acts on the open occurrence.
-  Keep the menu, accessibility and Mac Delete paths together. This covers neither other rows
-  shifted by the tick nor actions such as editing and rescheduling that use ordinary references.
+  Keep the menu, accessibility and Mac Delete paths together. Consume the displayed tick
+  once. Deleting its parent, undoing the tick in the editor or replacing the block must
+  never let it borrow an older matching completion. Undo and Redo use their own saved
+  reference. Editing and rescheduling still use ordinary references.
 
 ### 2026-12-27: Distinguish identical to-dos on separate lines and handle deletion at EOF
 

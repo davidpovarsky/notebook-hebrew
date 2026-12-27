@@ -145,7 +145,7 @@ final class TodoEditing {
     /// Whether a row of To-dos is this to-do, edited or closing: its line as last written here, what Notebook made of
     /// it since (a date set from the buttons), or a row still showing the line from before the words were written.
     func shows(_ item: TodoList.Item) -> Bool {
-        guard FileNode.samePath(item.url, reference.url) else { return false }
+        guard workspace.todos.shifts.samePosition(item.reference, reference) else { return false }
         return item.todo.source == reference.source || item.todo.source == current.source
             || workspace.current(item.reference).source == reference.source
     }
@@ -153,7 +153,7 @@ final class TodoEditing {
     /// The to-do's line as Notebook last changed it: a date set from the buttons changes it apart from the words.
     var current: TodoReference {
         var todo = workspace.current(reference)
-        todo.addition = isEnded && !isEmpty ? nil : addition
+        todo.addition = addition
         return todo
     }
 
@@ -267,7 +267,9 @@ final class TodoEditing {
         let after = [Todos.replacingWords(in: current.source, with: title)] + lines.filter { !$0.isNewAndEmpty }.map(\.markdown)
         guard after != before else { return }
         workspace.changeTodoLines(current, from: before, to: after, actionName: String(localized: "Edit To-do", bundle: .module), now: now, undoable: added == nil)
-        reference = TodoReference(url: current.url, line: current.line, source: after[0], version: current.version, hadTwin: current.hadTwin)
+        reference = current
+        if reference.source != after[0] { reference.hadTwin = true }
+        reference.source = after[0]
         written = after
     }
 

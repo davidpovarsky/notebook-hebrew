@@ -218,7 +218,7 @@ final class LooseTodos {
             guard FileOperations.write(Data(changed.utf8), to: url) else { return }
             line = adding.line
             shifts?.record(url, from: old, to: changed, at: adding.line, inserting: true)
-            addition?.record(line: adding.line, text: changed, url: url, madeNote: false)
+            addition?.record(line: adding.line, text: changed, url: url, madeNote: false, version: TodoRevision(url, changed, generation: shifts?.generation ?? 0))
         }
         return line
     }

@@ -204,6 +204,10 @@ extension Workspace {
     func setTodoMark(_ todo: TodoReference, _ mark: TaskMark, keeping: ((TodoTick) -> Void)? = nil, fromNotification: Bool = false,
                      unless refused: TodoLinesCheck? = nil, outcome: (@MainActor (TodoChangeOutcome) -> Void)? = nil) -> Task<Void, Never>? {
         let todo = current(todo)
+        guard !todo.unplaced else {
+            if let outcome { outcome(.notThere) } else { NotebookKit.beep() }
+            return nil
+        }
         let before = Todos.mark(of: todo.source) ?? .open
         let name = switch mark {
         case .done: String(localized: "Check", bundle: .module)
@@ -371,27 +375,15 @@ extension Workspace {
     /// A to-do as Notebook last changed it. The list catches up with a change a moment after it is written, so a row
     /// still showing the line from before (ticked and unticked again at once, or moved twice) finds it as it is now.
     func current(_ todo: TodoReference) -> TodoReference {
-        var todo = todo
-        var seen: Set<String> = [todo.source]
-        while let newer = todoRewrites[rewriteKey(todo)], seen.insert(newer.source).inserted { todo = newer }
-        return todo
+        todos.shifts.current(todo)
     }
 
-    func rewriteKey(_ todo: TodoReference) -> String {
-        Self.tickKey(todo) + "\u{0}" + todos.shifts.key(todo)
-    }
+    #if DEBUG
+    var todoRewrites: [String: TodoReference] { todos.shifts.rewrites }
+    #endif
 
     private static func tickKey(_ todo: TodoReference) -> String {
         HiddenFolders.withoutPrivate(todo.url.standardizedFileURL.path) + "\n" + todo.source
-    }
-
-    /// Remembers what a to-do's line became.
-    private func rewrote(_ todo: TodoReference, to changed: TodoReference) {
-        guard changed.source != todo.source else { return }
-        if todoRewrites.count > 200 { todoRewrites.removeAll() }
-        // Back to what it was (Undo): no way round in a circle.
-        todoRewrites[rewriteKey(changed)] = nil
-        todoRewrites[rewriteKey(todo)] = changed
     }
 
     /// Whether what is asked for comes from To-dos: it shows in this window, and on the Mac no other window is in front.
@@ -440,6 +432,7 @@ extension Workspace {
         guard let first = after.first, before.first != nil, before != after else { return nil }
         var todo = current(todo)
         todo.source = before[0]
+        todo.editingAddition = !undoable && todo.addition != nil
         return changeTodo(todo, to: first, actionName: actionName, edit: { text, document, index in
             guard index + before.count <= document.lines.count else { return nil }
             for (offset, line) in before.enumerated() where text.substring(with: document.lines[index + offset].range) != line { return nil }
@@ -468,7 +461,15 @@ extension Workspace {
                             now: Bool = false, undoable: Bool = true, outcome: (@MainActor (TodoChangeOutcome) -> Void)? = nil,
                             whenWritten: (@MainActor () async -> Void)? = nil,
                             undo: @escaping (TodoReference) -> Void) -> Task<Void, Never>? {
-        let changed = destination ?? TodoReference(url: todo.url, line: todo.line, source: source, version: todo.version, hadTwin: todo.hadTwin)
+        guard !todo.unplaced else {
+            if let outcome { outcome(.notThere) } else { NotebookKit.beep() }
+            return nil
+        }
+        var next = destination ?? todo
+        next.source = source
+        next.editingAddition = false
+        if source != todo.source { next.hadTwin = true }
+        let changed = next
         let shifts = todos.shifts
         let shown = shows ?? (todo, source, under)
         if let editor = editorShowing(todo.url) {
@@ -488,9 +489,9 @@ extension Workspace {
                 return nil
             }
             shifts.record(todo.url, from: before, to: editor.text, at: line, deleting: shown.source == nil, inserting: checking != nil, replacing: replacing)
-            recording?.record(line: line, text: editor.text, document: editor.document)
+            recording?.record(line: line, text: editor.text, document: editor.document, url: todo.url, generation: shifts.generation)
             todo.addition?.record(line: line, text: editor.text, from: before)
-            if rewrites { rewrote(todo, to: changed) }
+            if rewrites { shifts.rewrote(todo, to: changed) }
             todos.patch(shown.todo, to: shown.source, under: shown.under)
             // A note open in a window of its own on the Mac keeps the edit's Undo there: the window this was asked
             // from undoes it too, as one step.
@@ -500,7 +501,7 @@ extension Workspace {
             outcome?(.written)
             return whenWritten.map { then in Task { await then() } }
         }
-        if rewrites { rewrote(todo, to: changed) }
+        if rewrites { shifts.rewrote(todo, to: changed) }
         todos.patch(shown.todo, to: shown.source, under: shown.under)
         let kept = undoable ? keepTodoChangeForUndo(actionName) { undo(changed) } : nil
         guard !now else {
@@ -514,7 +515,7 @@ extension Workspace {
             // nothing to undo.
             kept?.forget()
             guard let self else { return }
-            if todoRewrites[rewriteKey(todo)] == changed { todoRewrites[rewriteKey(todo)] = nil }
+            shifts.forget(todo, ifChangedTo: changed)
             todos.unpatch(shown.todo)
         }, outcome: outcome, whenWritten: whenWritten)
     }
@@ -608,6 +609,7 @@ extension Workspace {
     func deleteTodo(_ todo: TodoReference, ticked: TodoTick? = nil, undoable: Bool = true) -> Task<Void, Never>? {
         if let ticked {
             guard let tick = displayedTick(ticked) else { return nil }
+            todoTicks[Self.tickKey(tick.done)] = nil
             return deleteTodo(tick.done, checking: tick.written, undoable: undoable)
         }
         return deleteTodo(current(todo), checking: nil, undoable: undoable)
@@ -639,13 +641,13 @@ extension Workspace {
         let shifts = todos.shifts
         if let editor = editorShowing(todo.url) {
             let before = editor.text
-            // Any line will do: what goes back finds its own place.
-            guard editor.editTodoLines(line: 0, actionName: String(localized: "Delete To-do", bundle: .module), edit: { text, document, _ in edit(text, document) }) else {
+            guard let change = edit(before as NSString, editor.document),
+                  editor.editTodoLines(line: 0, actionName: String(localized: "Delete To-do", bundle: .module), edit: { _, _, _ in change }) else {
                 NotebookKit.beep()
                 return nil
             }
             saveNote(showing: todo.url)
-            if let line = removed.value?.line { shifts.record(todo.url, from: before, to: editor.text, at: line, inserting: true) }
+            shifts.record(todo.url, from: before, to: editor.text, at: Self.insertionLine(in: before as NSString, at: change.range.location), inserting: true)
             // Redo deletes it again. The editor keeps its edit with its own Undo (on iPhone and iPad, or a note in a
             // window of its own), not the one this Undo came from, unless they are one (the main window's note).
             if editor.textView.undoManager !== fileUndoManager {
@@ -696,7 +698,7 @@ extension Workspace {
             shifts.record(todo.url, from: text, to: changed, at: index, deleting: change.replacement.isEmpty && change.range.length >= document.lines[index].range.length,
                           inserting: checking != nil, replacing: replacing)
             let updated = MarkdownParser.parse(changed, syntax: syntax)
-            recording?.record(line: index, text: changed, document: updated)
+            recording?.record(line: index, text: changed, document: updated, url: todo.url, generation: shifts.generation)
             todo.addition?.record(line: index, text: changed, url: url, from: text)
             result.outcome = .written
             if let line = updated.lines[safe: index] {
@@ -704,6 +706,11 @@ extension Workspace {
             }
         }
         return result
+    }
+
+    private nonisolated static func insertionLine(in text: NSString, at offset: Int) -> Int {
+        let prefix = text.substring(to: offset)
+        return prefix.utf8.filter { $0 == 10 }.count + (prefix.isEmpty || prefix.utf8.last == 10 ? 0 : 1)
     }
 
     /// Makes a change to a note's file that isn't found by a to-do's line, such as a deleted to-do put back.
@@ -717,8 +724,7 @@ extension Workspace {
             guard let change = edit(string, MarkdownParser.parse(string, syntax: NoteSyntax(url: url))) else { return outcome = .notThere }
             let changed = string.replacingCharacters(in: change.range, with: change.replacement)
             guard FileOperations.write(Data(changed.utf8), to: url) else { return }
-            let prefix = string.substring(to: change.range.location)
-            let line = prefix.utf8.filter { $0 == 10 }.count + (prefix.isEmpty || prefix.utf8.last == 10 ? 0 : 1)
+            let line = insertionLine(in: string, at: change.range.location)
             shifts.record(url, from: text, to: changed, at: line, deleting: change.replacement.isEmpty, inserting: true)
             outcome = .written
         }
@@ -859,35 +865,26 @@ struct TodoTick {
     final class Written: @unchecked Sendable {
         private let lock = NSLock()
         private var wrote: Bool?
-        private var completed: (line: Int, digest: SHA256.Digest, details: SHA256.Digest)?
+        private var completed: (reference: TodoReference, details: SHA256.Digest)?
 
-        // Only a successful write identifies the occurrence. An existing next line means no line was inserted.
-        func record(line: Int, text: String, document: MarkdownDocument) {
+        func record(line: Int, text: String, document: MarkdownDocument, url: URL, generation: UInt64) {
             let done = line + (value == true ? 1 : 0)
-            guard document.lines.indices.contains(done) else { return }
-            let digest = SHA256.hash(data: Data(text.utf8))
-            let details = detailsDigest(under: done, in: document, text: text as NSString)
-            lock.withLock { completed = (done, digest, details) }
+            guard let written = document.lines[safe: done] else { return }
+            let string = text as NSString
+            let source = string.substring(with: written.range)
+            let twin = document.lines.indices.contains { $0 != done && string.substring(with: document.lines[$0].range) == source }
+            let reference = TodoReference(url: url, line: done, source: source, version: TodoRevision(url, text, generation: generation), hadTwin: twin)
+            let details = detailsDigest(under: done, in: document, text: string)
+            lock.withLock { completed = (reference, details) }
         }
 
-        func doneLine(in text: NSString, document: MarkdownDocument, source: String) -> Int? {
-            guard let saved = lock.withLock({ completed }) else { return nil }
-            func matches(_ line: MarkdownLine) -> Bool {
-                guard case .listItem(let item) = line.kind, item.isTask else { return false }
-                return text.substring(with: line.range).utf8.elementsEqual(source.utf8)
-            }
-            if SHA256.hash(data: Data((text as String).utf8)) == saved.digest {
-                guard let line = document.lines[safe: saved.line], matches(line) else { return nil }
-                return saved.line
-            }
-            // After another edit even an exact hit at the old position could be a twin.
-            var found: Int?
-            for (index, line) in document.lines.enumerated() where matches(line) {
-                guard found == nil else { return nil }
-                found = index
-            }
-            guard let found, detailsDigest(under: found, in: document, text: text) == saved.details else { return nil }
-            return found
+        func doneLine(in text: NSString, document: MarkdownDocument, todo: TodoReference, shifts: TodoShifts) -> Int? {
+            guard let saved = lock.withLock({ completed }),
+                  saved.reference.source.utf8.elementsEqual(todo.source.utf8),
+                  let line = shifts.find(saved.reference, in: document, text: text),
+                  text.substring(with: document.lines[line].range).utf8.elementsEqual(todo.source.utf8),
+                  detailsDigest(under: line, in: document, text: text) == saved.details else { return nil }
+            return line
         }
 
         private func detailsDigest(under line: Int, in document: MarkdownDocument, text: NSString) -> SHA256.Digest {

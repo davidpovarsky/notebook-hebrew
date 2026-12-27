@@ -37,7 +37,7 @@ struct TodosView: View {
     @State private var clickWatcher: Any?
     /// The row selected, as in Reminders: by a click beside a to-do's words, or left so by Return or Escape. Delete
     /// deletes it, Return edits it, ↑ and ↓ select the next.
-    @State private var selected: String?
+    @State private var selected: TodoRow?
     @FocusState private var isListFocused: Bool
     #endif
 
@@ -284,8 +284,15 @@ struct TodosView: View {
         var byKind = Dictionary(uniqueKeysWithValues: sections.map { ($0.kind, $0) })
         let folder = workspace.todosFolder
         for (id, kept) in ticked.sorted(by: { $0.key < $1.key })
-        where byKind.values.allSatisfy({ !$0.rows.contains { $0.id == id } }) && folder.map(kept.row.isInside) ?? true {
-            TodoGroups.keep(kept.row, in: &byKind[kept.section, default: TodoSection(kind: kept.section, rows: [])].rows, order: kept.order)
+        where kept.row.matches(kept.row, shifts: workspace.todos.shifts) && (folder.map(kept.row.isInside) ?? true) {
+            if byKind.values.contains(where: { $0.rows.contains { kept.row.matches($0, shifts: workspace.todos.shifts) } }) { continue }
+            var row = kept.row
+            if case .todo(var item) = row, byKind.values.contains(where: { $0.rows.contains { $0.id == row.id } }) {
+                item.retainedID = id
+                row = .todo(item)
+            }
+            let order = kept.order.map { $0 == kept.row.id ? row.id : $0 }
+            TodoGroups.keep(row, in: &byKind[kept.section, default: TodoSection(kind: kept.section, rows: [])].rows, order: order)
         }
         if isDragging {
             for kind in TodoSection.Kind.allCases where kind != .overdue && byKind[kind] == nil {
@@ -313,6 +320,16 @@ struct TodosView: View {
                     rows.insert(edited, at: above.map { $0 + 1 } ?? 0)
                 }
                 byKind[home.kind] = TodoSection(kind: home.kind, rows: rows)
+            }
+        }
+        // The editor keeps its initial slot ID. A different row can now occupy that line.
+        for session in [editing, closing].compactMap({ $0 }) {
+            for kind in Array(byKind.keys) {
+                guard var section = byKind[kind], let i = section.rows.firstIndex(where: { $0.id == session.rowID }),
+                      case .todo(var item) = section.rows[i], !session.shows(item) else { continue }
+                item.retainedID = session.rowID + "\u{0}" + session.id.uuidString
+                section.rows[i] = .todo(item)
+                byKind[kind] = section
             }
         }
         return TodoSection.Kind.allCases.compactMap { byKind[$0] }
@@ -395,13 +412,13 @@ struct TodosView: View {
     }
     #endif
 
-    /// The row of a to-do being edited or closing, the nearest to its line when its words are in a note twice.
+    /// The row of a to-do being edited or closing, only when its reference identifies one row.
     private func rowID(of session: TodoEditing?, in sections: [TodoSection]) -> String? {
         guard let session else { return nil }
         let items = sections.flatMap(\.rows).compactMap { row -> TodoList.Item? in
             if case .todo(let item) = row, session.shows(item) { item } else { nil }
         }
-        return items.min { abs($0.todo.line - session.reference.line) < abs($1.todo.line - session.reference.line) }.map { TodoRow.todo($0).id }
+        return items.count == 1 ? TodoRow.todo(items[0]).id : nil
     }
 
     /// Edits a to-do, the caret this many UTF-16 units into its words, or at their end. Its line for notes and its
@@ -410,6 +427,7 @@ struct TodosView: View {
         #if os(macOS)
         selected = nil
         #endif
+        guard !item.unplaced else { return NotebookKit.beep() }
         if let editing, editing.isEditing(item) { return }
         endEditing(animated: false)
         closing = nil
@@ -507,7 +525,9 @@ struct TodosView: View {
         #if os(macOS)
         if selecting {
             DispatchQueue.main.async {
-                selected = rowID(of: session, in: shownSections)
+                let sections = shownSections
+                let id = rowID(of: session, in: sections)
+                selected = sections.flatMap(\.rows).first { $0.id == id }
                 if selected != nil { isListFocused = true }
             }
         }
@@ -589,7 +609,7 @@ struct TodosView: View {
     }
 
     private func rowView(_ slot: TodoSlot, in section: TodoSection, proxy: ScrollViewProxy) -> some View {
-        let kept = ticked[slot.row.id]
+        let kept = ticked.values.first { $0.row.matches(slot.row, shifts: workspace.todos.shifts) }
         return VStack(alignment: .leading, spacing: 0) {
             TodoRowView(workspace: workspace, row: slot.row, section: section.kind, isTicked: kept != nil,
                         editing: slot.editing, focus: $focus) {
@@ -605,14 +625,14 @@ struct TodosView: View {
                 delete(slot.row, displayed: kept?.repeatTick)
             }
             #if os(iOS)
-            .modifier(TodoSwipe(id: slot.row.id, swiped: $swiped, isEnabled: slot.editing == nil && slot.row.isTodo && ticked[slot.row.id] == nil) {
+            .modifier(TodoSwipe(id: slot.row.id, swiped: $swiped, isEnabled: slot.editing == nil && slot.row.isTodo && kept == nil) {
                 delete(slot.row, displayed: kept?.repeatTick)
             })
             #endif
             .modifier(TodoDragging(id: Self.dragPrefix + slot.row.id, title: title(of: slot.row), isEnabled: slot.editing == nil))
             #if os(macOS)
             .background {
-                if selected == slot.row.id, slot.editing == nil {
+                if slot.row.matches(selected, shifts: workspace.todos.shifts), slot.editing == nil {
                     RoundedRectangle(cornerRadius: 8)
                         .fill(isListFocused ? Color.accentColor.opacity(0.16) : Color.primary.opacity(0.07))
                         .padding(.horizontal, -8)
@@ -669,9 +689,10 @@ struct TodosView: View {
 
     /// Ticks a row: it shows ticked for a moment, then goes. Ticked again meanwhile, it stays.
     private func tick(_ row: TodoRow, in section: TodoSection.Kind, displayed: TodoTick?) {
-        let repeatTick = displayed ?? ticked[row.id]?.repeatTick
-        if repeatTick != nil || ticked[row.id] != nil {
-            ticked[row.id] = nil
+        let kept = ticked.first { $0.value.row.matches(row, shifts: workspace.todos.shifts) }
+        let repeatTick = displayed ?? kept?.value.repeatTick
+        if repeatTick != nil || kept != nil {
+            if let kept { ticked[kept.key] = nil }
             // Back to the mark it had: in progress stays in progress.
             if case .todo(let item) = row { workspace.untickTodo(item.reference, to: item.todo.mark, ticked: repeatTick) }
             return
@@ -680,18 +701,24 @@ struct TodosView: View {
         let started: TodoTick?
         switch row {
         case .todo(let item):
+            guard !item.unplaced else { return NotebookKit.beep() }
             // What was typed is written first.
-            if let editing, editing.isEditing(item) { endEditing() }
+            if let editing, editing.isEditing(item) {
+                let dropping = editing.added != nil && editing.isEmpty
+                endEditing()
+                if dropping { return }
+            }
             started = workspace.tickTodoRow(item.reference)
         case .note:
             started = nil
         }
-        withAnimation(Theme.quick) { ticked[row.id] = (row, section, order, started) }
+        let key = row.id + "\u{0}" + UUID().uuidString
+        withAnimation(Theme.quick) { ticked[key] = (row, section, order, started) }
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(Self.tickedFor))
-            guard let kept = ticked[row.id], kept.repeatTick?.written === started?.written else { return }
+            guard ticked[key] != nil else { return }
             if case .note(let note) = row { workspace.finishReminder(note.reminder.id) }
-            withAnimation(Theme.spring) { ticked[row.id] = nil }
+            withAnimation(Theme.spring) { ticked[key] = nil }
             // Done with the to-dos you ticked, the last one gone: a moment to ask for a rating, unless you went on to
             // write in one.
             if row.isTodo, ticked.isEmpty, editing == nil {
@@ -709,12 +736,17 @@ struct TodosView: View {
     /// first, so the line deleted is the line as it is now.
     private func delete(_ row: TodoRow, displayed: TodoTick? = nil) {
         guard case .todo(let item) = row else { return }
-        if let editing, editing.isEditing(item) { endEditing(animated: false) }
+        if let editing, editing.isEditing(item) {
+            let dropping = editing.added != nil && editing.isEmpty
+            endEditing(animated: false)
+            if dropping { return }
+        }
         #if os(iOS)
         if swiped == row.id { swiped = nil }
         #endif
-        let repeatTick = displayed ?? ticked[row.id]?.repeatTick
-        ticked[row.id] = nil
+        let kept = ticked.first { $0.value.row.matches(row, shifts: workspace.todos.shifts) }
+        let repeatTick = displayed ?? kept?.value.repeatTick
+        if let kept { ticked[kept.key] = nil }
         withAnimation(Theme.spring) { _ = workspace.deleteTodo(item.reference, ticked: repeatTick) }
     }
 
@@ -723,25 +755,27 @@ struct TodosView: View {
 
     private func select(_ row: TodoRow?) {
         endEditing()
-        selected = row?.id
+        selected = row
         if row != nil { isListFocused = true }
     }
 
     private func deleteSelected() {
-        guard editing == nil, let selected, let row = shownSections.flatMap(\.rows).first(where: { $0.id == selected }), row.isTodo else { return beep() }
-        // The one after it is selected next, as in Reminders.
         let rows = shownSections.flatMap(\.rows).filter(\.isTodo)
-        let index = rows.firstIndex { $0.id == selected } ?? 0
+        guard editing == nil, let index = rows.firstIndex(where: { $0.matches(selected, shifts: workspace.todos.shifts) }) else {
+            selected = nil
+            return NotebookKit.beep()
+        }
+        let row = rows[index]
         let next = rows[safe: index + 1] ?? rows[safe: index - 1]
         delete(row)
-        self.selected = next?.id
+        self.selected = next
     }
 
     /// The keys of the row selected; the keys of a to-do being edited are its fields'.
     private func listKey(_ press: KeyPress, _ proxy: ScrollViewProxy) -> KeyPress.Result {
         guard editing == nil, let selected else { return .ignored }
         let rows = shownSections.flatMap(\.rows)
-        guard let index = rows.firstIndex(where: { $0.id == selected }) else {
+        guard let index = rows.firstIndex(where: { $0.matches(selected, shifts: workspace.todos.shifts) }) else {
             self.selected = nil
             return .ignored
         }
@@ -751,7 +785,7 @@ struct TodosView: View {
             deleteSelected()
         case .upArrow, .downArrow:
             guard let next = rows[safe: index + (press.key == .upArrow ? -1 : 1)] else { return .handled }
-            withAnimation(Theme.quick) { self.selected = next.id }
+            withAnimation(Theme.quick) { self.selected = next }
             proxy.scrollTo(next.id)
         case .return:
             guard case .todo(let item) = rows[index] else { return .ignored }
