@@ -145,37 +145,192 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
     }
 
     func testExternalReplacementRetainsRealConflictUntilOriginalInputIsDrained() async throws {
+        try await kbEmbedded(controlled: false)
+    }
+
+    func testKBEmbeddedLateRead() async throws {
+        try await kbEmbedded(controlled: true)
+    }
+
+    private func kbEmbedded(controlled: Bool) async throws {
         let (workspace, renderer, first, _, _, original) = try setup()
-        let note = try XCTUnwrap(workspace.note)
-        let remote = original.replacingOccurrences(of: "Before\n", with: "Before changed elsewhere\n")
-        XCTAssertEqual(note.text, note.savedText, "Pending original fields are not yet native source")
-        XCTAssertTrue(note.hasPendingEmbeddedInput?() == true)
-        try await Task.detached {
-            var failure: Error?
-            NSFileCoordinator().coordinate(writingItemAt: first, options: .forReplacing, error: nil) { url in
-                do { try FileOperations.replace(url, with: Data(remote.utf8)) } catch { failure = error }
+        try await kbObserve(workspace, first) { note, trace in
+            renderer.kbTrace = trace
+            var local: String?
+            let remote = original.replacingOccurrences(of: "Before\n", with: "Before changed elsewhere\n")
+            XCTAssertEqual(note.text, note.savedText, "Pending original fields are not yet native source")
+            XCTAssertTrue(note.hasPendingEmbeddedInput?() == true)
+            try await Task.detached {
+                trace.add("external coordination requested")
+                var failure: Error?
+                NSFileCoordinator().coordinate(writingItemAt: first, options: .forReplacing, error: nil) { url in
+                    do { try FileOperations.replace(url, with: Data(remote.utf8)) } catch { failure = error }
+                }
+                if let failure { throw failure }
+                trace.add("external coordination returned")
+            }.value
+            trace.add("explicit presenter callback")
+            note.presentedItemDidChange()
+            try await until { note.conflict != nil && note.isEmbeddedContentDraftEditable }
+            XCTAssertEqual(note.conflict?.otherText, remote)
+            XCTAssertEqual(note.text, original)
+            XCTAssertEqual(workspace.editor.text, original)
+            XCTAssertTrue(renderer.pending)
+            XCTAssertFalse(note.isEmbeddedContentWritable)
+            XCTAssertTrue(note.isEmbeddedContentDraftEditable)
+            if controlled { try await kbHoldRead(note) }
+            trace.add("choose Keep Both")
+            workspace.resolveConflict(.keepBoth)
+            if controlled {
+                try await until { note.conflict == nil }
+                local = workspace.editor.text
+                note.kbReleaseRead()
             }
-            if let failure { throw failure }
-        }.value
+            try await until { workspace.embeddedContentLifecycle.pending == 0 && note.conflict == nil }
+            await note.saved()
+            XCTAssertTrue(renderer.failures.isEmpty)
+            XCTAssertFalse(renderer.pending)
+            let saved = try String(contentsOf: first, encoding: .utf8)
+            XCTAssertEqual(NotebookEmbeddedContentFormat.scan(saved).blocks.first?.content.payload, renderer.nextPayload)
+            XCTAssertTrue(saved.hasPrefix("Before\n"))
+            if let local { XCTAssertTrue(saved == local, "The complete approved draft belongs in First.md") }
+            let copies = try FileManager.default.contentsOfDirectory(at: first.deletingLastPathComponent(), includingPropertiesForKeys: nil)
+            XCTAssertTrue(copies.filter { $0 != first }.contains { (try? String(contentsOf: $0, encoding: .utf8)) == remote },
+                          "The original native Keep Both must preserve the remote source")
+        }
+    }
+
+    // A real same-line disk conflict, then the same bytes a second time.
+    func testKBTypedOverlapLateRead() async throws {
+        try await kbTyped(.overlap)
+    }
+
+    // Model the result of the independent NSFileVersion query. No iCloud account involved.
+    func testKBTypedVersionLateRead() async throws {
+        try await kbTyped(.version)
+    }
+
+    func testKBTypedSavedVersionLateRead() async throws {
+        try await kbTyped(.savedVersion)
+    }
+
+    // The first external edit overlaps typing. The next no longer overlaps it.
+    func testKBTypedNewDiskLateRead() async throws {
+        try await kbTyped(.newDisk)
+    }
+
+    private enum KBScenario { case overlap, version, savedVersion, newDisk }
+
+    private func kbTyped(_ scenario: KBScenario) async throws {
+        let first = try folder().appendingPathComponent("First.md")
+        try "Before\n\nEnd".write(to: first, atomically: true, encoding: .utf8)
+        let workspace = Workspace()
+        workspaces.append(workspace)
+        workspace.open(first)
+        try await kbObserve(workspace, first) { note, trace in
+            let editor = workspace.editor
+            XCTAssertNil(editor.embeddedContentBinding)
+            editor.textView.insertText(" my words", replacementRange: NSRange(location: 6, length: 0))
+            XCTAssertTrue(editor.text == "Before my words\n\nEnd")
+            let remote = "Elsewhere\n\nEnd"
+            if scenario != .overlap {
+                note.saveNow()
+                await note.saved()
+                XCTAssertTrue(note.savedText == editor.text)
+                if scenario != .savedVersion {
+                    editor.textView.insertText(" new ending", replacementRange: NSRange(location: editor.storage.length, length: 0))
+                    XCTAssertTrue(editor.text == "Before my words\n\nEnd new ending")
+                }
+            }
+            let local = editor.text
+            let approved = scenario == .newDisk ? "Elsewhere\n\nTheir ending" : remote
+            if scenario == .overlap || scenario == .newDisk {
+                // External bytes without a request to flush this editor before the replacement.
+                try FileOperations.replace(first, with: Data(approved.utf8))
+                trace.add("external write \(approved.debugDescription)")
+                note.presentedItemDidChange()
+                await note.saved()
+                XCTAssertTrue(note.conflict?.otherText == approved)
+            } else {
+                trace.add("inject other version")
+                note.conflict = .init(otherText: approved, source: "Fixture", date: nil)
+            }
+            if scenario != .overlap {
+                try FileOperations.replace(first, with: Data(remote.utf8))
+                trace.add("external write \(remote.debugDescription)")
+            }
+            try await kbHoldRead(note)
+            trace.add("choose Keep Both")
+            workspace.resolveConflict(.keepBoth)
+            note.kbReleaseRead()
+            await note.saved()
+            let saved = try String(contentsOf: first, encoding: .utf8)
+            let files = try FileManager.default.contentsOfDirectory(at: first.deletingLastPathComponent(), includingPropertiesForKeys: nil)
+            // A genuinely newer version can also be protected by a fresh conflict.
+            if scenario == .newDisk, note.conflict?.otherText == remote {
+                XCTAssertTrue(editor.text == local && note.text == local)
+                return
+            }
+            XCTAssertTrue(files.contains { $0.lastPathComponent != first.lastPathComponent && (try? String(contentsOf: $0, encoding: .utf8)) == approved })
+            XCTAssertTrue(saved == local, "Keep Both should leave the local words in First.md")
+            XCTAssertTrue(editor.text == local && note.text == local && note.savedText == local)
+            XCTAssertTrue(note.conflict == nil, "The same decision should not be asked for again")
+        }
+    }
+
+    private func kbHoldRead(_ note: NoteDocument) async throws {
+        note.kbHoldNextRead = true
         note.presentedItemDidChange()
-        try await until { note.conflict != nil && note.isEmbeddedContentDraftEditable }
-        XCTAssertEqual(note.conflict?.otherText, remote)
-        XCTAssertEqual(note.text, original)
-        XCTAssertEqual(workspace.editor.text, original)
-        XCTAssertTrue(renderer.pending)
-        XCTAssertFalse(note.isEmbeddedContentWritable)
-        XCTAssertTrue(note.isEmbeddedContentDraftEditable)
-        workspace.resolveConflict(.keepBoth)
-        try await until { workspace.embeddedContentLifecycle.pending == 0 && note.conflict == nil }
-        await note.saved()
-        XCTAssertTrue(renderer.failures.isEmpty)
-        XCTAssertFalse(renderer.pending)
-        let saved = try String(contentsOf: first, encoding: .utf8)
-        XCTAssertEqual(NotebookEmbeddedContentFormat.scan(saved).blocks.first?.content.payload, renderer.nextPayload)
-        XCTAssertTrue(saved.hasPrefix("Before\n"))
-        let copies = try FileManager.default.contentsOfDirectory(at: first.deletingLastPathComponent(), includingPropertiesForKeys: nil)
-        XCTAssertTrue(copies.filter { $0 != first }.contains { (try? String(contentsOf: $0, encoding: .utf8)) == remote },
-                      "The original native Keep Both must preserve the remote source")
+        try await until { note.kbHeldRead != nil }
+    }
+
+    private func kbObserve(_ workspace: Workspace, _ first: URL,
+                           run: @MainActor (NoteDocument, KBTrace) async throws -> Void) async throws {
+        let note = try XCTUnwrap(workspace.note)
+        let trace = KBTrace()
+        note.kbTrace = trace
+        defer {
+            note.kbHoldNextRead = false
+            note.kbReleaseRead()
+            note.kbTrace = nil
+        }
+        do {
+            try await run(note, trace)
+        } catch {
+            await kbDump(workspace, note, first, trace)
+            throw error
+        }
+        if (testRun?.totalFailureCount ?? 0) > 0 {
+            await kbDump(workspace, note, first, trace)
+        }
+    }
+
+    private func kbDump(_ workspace: Workspace, _ note: NoteDocument, _ first: URL, _ trace: KBTrace) async {
+        let clock = ContinuousClock()
+        let start = clock.now
+        var index = 0
+        for seconds in [0, 1, 3, 10] {
+            if seconds > 0 { try? await clock.sleep(until: start.advanced(by: .seconds(seconds))) }
+            trace.add("snapshot +\(seconds)s")
+            trace.printNew(from: &index)
+            func show(_ file: URL) {
+                let value = (try? String(contentsOf: file, encoding: .utf8))?.debugDescription ?? "<missing or unreadable>"
+                print("KB +\(seconds)s \(file.lastPathComponent.debugDescription) \(value)")
+            }
+            show(first)
+            if let files = try? FileManager.default.contentsOfDirectory(at: first.deletingLastPathComponent(), includingPropertiesForKeys: nil) {
+                for file in files.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }) where file.lastPathComponent != first.lastPathComponent {
+                    show(file)
+                }
+            } else { print("KB directory unreadable") }
+            print("KB editor \(workspace.editor.text.debugDescription)")
+            print("KB note.text \(note.text.debugDescription)")
+            print("KB savedText \(note.savedText.debugDescription)")
+            if let other = note.conflict {
+                print("KB conflict source=\(other.source.debugDescription) date=\(String(describing: other.date)) otherText=\(other.otherText.debugDescription)")
+            } else { print("KB conflict nil") }
+            if seconds == 0 { note.kbReleaseRead() }
+        }
     }
 
     func testRestoreVersionJoinsPendingInputBeforeOriginalUndoableReplacement() async throws {
@@ -503,6 +658,7 @@ private final class SDKNativeUndoDelegate: EditorControllerDelegate {
 
 @MainActor
 private final class PendingInput {
+    var kbTrace: KBTrace?
     var pending = false
     var suspend = false
     var fail = false
@@ -521,6 +677,7 @@ private final class PendingInput {
         NotebookEmbeddedContentPresentation(view: AnyView(Text(content.reference.title)), commitPendingChanges: { [self] in
             starts += 1; concurrentDrains += 1
             maximumConcurrentDrains = max(maximumConcurrentDrains, concurrentDrains)
+            kbTrace?.add("drain start pending=\(pending)")
             events.append("start")
             defer { concurrentDrains -= 1 }
             if suspend {
@@ -529,6 +686,7 @@ private final class PendingInput {
             }
             if fail { throw FixtureError.rejected }
             if pending { try changed(nextPayload, "nine"); pending = false }
+            kbTrace?.add("drain finish pending=\(pending)")
             events.append("finish")
         }, replaceDocument: { _ in }, revoke: { [self] in revokes += 1 }, hasPendingChanges: { [self] in pending })
     }

@@ -5,6 +5,27 @@ import SystemConfiguration
 import UIKit
 #endif
 import Synchronization
+#if DEBUG
+
+// Installed only by the lifecycle tests, on a single temporary note.
+final class KBTrace: Sendable {
+    private let start = DispatchTime.now().uptimeNanoseconds
+    private let events = Mutex<[String]>([])
+
+    func add(_ message: String) {
+        events.withLock { lines in
+            let us = (DispatchTime.now().uptimeNanoseconds - start) / 1_000
+            lines.append("KB \(lines.count) +\(us)us \(message)")
+        }
+    }
+
+    func printNew(from index: inout Int) {
+        let snapshot = events.withLock { $0 }
+        for line in snapshot.dropFirst(index) { print(line) }
+        index = snapshot.count
+    }
+}
+#endif
 
 /// An open note: its text, saved shortly after you stop typing, and kept in step with the file when something else
 /// (iCloud, another app, the same note in another window) changes it. A note that is on this device in full is read at
@@ -93,6 +114,22 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// time: what is asked for meanwhile (`wantsSave`, `wantsRead`, `settling`) comes after it, and so does whatever
     /// waits for the note to be written (`whenIdle`).
     @ObservationIgnored private var isWorking = false
+    #if DEBUG
+    @ObservationIgnored var kbTrace: KBTrace?
+    @ObservationIgnored var kbHoldNextRead = false
+    @ObservationIgnored private(set) var kbHeldRead: (() -> Void)?
+
+    func kbReleaseRead() {
+        let resume = kbHeldRead
+        kbHeldRead = nil
+        resume?()
+    }
+
+    // Reading text here would consume lazy typing and change the race.
+    private func kbState(_ event: String) {
+        kbTrace?.add("\(event) busy=\(isWorking) read=\(wantsRead) save=\(wantsSave) settling=\(settling != nil) ahead=\(isTypedAhead) taken=\(taken.debugDescription) savedText=\(savedText.debugDescription) conflict=\(String(reflecting: conflict?.otherText))")
+    }
+    #endif
     @ObservationIgnored private var wantsSave = false
     @ObservationIgnored private var wantsRead = false
     @ObservationIgnored private var wantsDeletionCheck = false
@@ -298,6 +335,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// to save it a moment later, to compare it or keep a copy of it, and as the note is moved or left. Taken with every
     /// key, the whole text was copied and compared twice, which in a long note took longer than the rest of the key.
     func typed(in editor: EditorController) {
+        #if DEBUG
+        kbTrace?.add("typed editor=\(editor.text.debugDescription)")
+        #endif
         guard isLoaded, !isClosed else { return }
         if typingEditor !== editor { typingEditor = editor }
         typingLoad = editor.loadCount
@@ -359,6 +399,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
 
     /// Saves what was typed, off the main thread, after whatever is under way there.
     func saveNow() {
+        #if DEBUG
+        kbState("saveNow")
+        #endif
         saveTimer?.invalidate()
         saveTimer = nil
         // Whether there is anything to save is known once what is being written is: typed back to what was saved
@@ -381,6 +424,10 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// Waits until what the note is writing, and whatever was asked for meanwhile, is done: written, or held for now (a
     /// conflict to settle, a move under way).
     func saved() async {
+        #if DEBUG
+        kbState("saved enter")
+        defer { kbState("saved return") }
+        #endif
         guard isWorking else { return }
         await withCheckedContinuation { continuation in whenIdle.append { continuation.resume() } }
     }
@@ -502,6 +549,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
 
     /// Starts what was asked for, unless something is under way: then it comes after that.
     private func next() {
+        #if DEBUG
+        kbState("next")
+        #endif
         guard !isWorking else { return }
         if wantsDeletionCheck {
             wantsDeletionCheck = false
@@ -552,6 +602,28 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     }
 
     private func finish(_ outcome: Outcome) {
+        #if DEBUG
+        // Delay delivery only. The coordinated accessor has returned its bytes.
+        if kbHoldNextRead, case .read(let disk, _) = outcome {
+            kbHoldNextRead = false
+            kbTrace?.add("hold read \(disk.debugDescription)")
+            kbHeldRead = { [weak self] in
+                self?.kbTrace?.add("release read")
+                self?.finish(outcome)
+            }
+            return
+        }
+        if let trace = kbTrace {
+            switch outcome {
+            case .read(let disk, _): trace.add("finish read \(disk.debugDescription)")
+            case .replaced(let disk, _, _): trace.add("finish replaced \(String(reflecting: disk))")
+            case .changed(let disk, _): trace.add("finish changed \(disk.debugDescription)")
+            case .settled(let disk): trace.add("finish settled \(disk.debugDescription)")
+            case .written(let disk, _): trace.add("finish written \(disk.debugDescription)")
+            default: trace.add("finish other")
+            }
+        }
+        #endif
         isWorking = false
         switch outcome {
         case .written(let written, let modified):
@@ -721,6 +793,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     private func save() {
         let report = NotebookOperation.begin?(.save)
         let (base, mine) = (savedText, text)
+        #if DEBUG
+        kbTrace?.add("save base=\(base.debugDescription) mine=\(mine.debugDescription)")
+        #endif
         let read = NSFileAccessIntent.readingIntent(with: url, options: .withoutChanges)
         let write = NSFileAccessIntent.writingIntent(with: url, options: [])
         work { finish in
@@ -761,6 +836,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// Reads the file after it changed elsewhere, without asking another note open on it to save first: it has changed
     /// already.
     private func readChanges() {
+        #if DEBUG
+        kbState("readChanges start")
+        #endif
         let intent = NSFileAccessIntent.readingIntent(with: url, options: .withoutChanges)
         work { finish in
             NSFileCoordinator(filePresenter: self).coordinate(with: [intent], queue: Self.fileQueue) { error in
@@ -775,6 +853,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// own would be let through before it. It looks where the file was when the notice came, not where the coordinator
     /// followed it: put in the Trash, a file is moved there and found, but it went all the same.
     private func checkDeletion() {
+        #if DEBUG
+        kbState("checkDeletion start")
+        #endif
         let original = noticedAt ?? url
         noticedAt = nil
         let intent = NSFileAccessIntent.readingIntent(with: original, options: .withoutChanges)
@@ -792,6 +873,10 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// merged when the two touched different lines (and the merge saved), else asked about, or, with no one left to ask,
     /// both kept (`keepBoth`).
     private func takeIn(_ disk: String, modified: Date?) {
+        #if DEBUG
+        kbState("takeIn disk=\(disk.debugDescription)")
+        defer { kbState("takeIn return") }
+        #endif
         guard disk != savedText else { return }
         if let modified { self.modified = modified }
         // Native source can still equal its saved version while an original renderer owns uncommitted fields.
@@ -811,6 +896,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
             changedSinceCopy = false
             noteWhetherChangedSinceOpening()
             if !isClosed { onExternalChange?(disk) }
+            #if DEBUG
+            kbTrace?.add("external reload disk \(disk.debugDescription)")
+            #endif
         } else if let merged = Diff3.merge(base: savedText, mine: text, theirs: disk) {
             // Edits here and there touched different lines: keep both, and the two texts as versions first.
             keepVersions(theirs: disk)
@@ -819,6 +907,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
             changedSinceCopy = true
             noteWhetherChangedSinceOpening()
             if !isClosed { onExternalChange?(merged) }
+            #if DEBUG
+            kbTrace?.add("external reload merged \(merged.debugDescription)")
+            #endif
             if merged != disk { wantsSave = true }
         } else if isClosed {
             keepBoth()
@@ -837,6 +928,10 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// Settles a conflict off the main thread: the copy written next to the note, iCloud told, and what is on disk then
     /// read. Nothing is saved before that.
     private func settle(_ settling: Settling) {
+        #if DEBUG
+        let trace = kbTrace
+        trace?.add("settle start")
+        #endif
         let url = url
         // Where it was, when it was said to be deleted before now: a copy goes there, not after the file into the Trash.
         let origin = deletedFrom ?? noticedAt
@@ -844,7 +939,15 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         work { finish in
             if case .resolved(let copying) = settling {
                 Self.fileQueue.addOperation {
-                    if let copying { Self.writeCopy(of: url, from: copying.source, text: copying.otherText) }
+                    if let copying {
+                        #if DEBUG
+                        trace?.add("copy start \(copying.otherText.debugDescription)")
+                        let ok = Self.writeCopy(of: url, from: copying.source, text: copying.otherText)
+                        trace?.add("copy finished ok=\(ok)")
+                        #else
+                        Self.writeCopy(of: url, from: copying.source, text: copying.otherText)
+                        #endif
+                    }
                     if let versions = NSFileVersion.unresolvedConflictVersionsOfItem(at: url) {
                         for version in versions { version.isResolved = true }
                         try? NSFileVersion.removeOtherVersionsOfItem(at: url)
@@ -911,6 +1014,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// Settles a conflict; returns the text to show. The rest is done off the main thread (`settle`), and then this
     /// note's text is saved over what is on disk.
     func resolve(_ resolution: Resolution) -> String {
+        #if DEBUG
+        kbState("resolve \(resolution)")
+        #endif
         guard let conflict else { return text }
         // Use the Other, or Keep This, can be taken back from the versions, even after a relaunch.
         keepVersions(theirs: conflict.otherText)
@@ -920,6 +1026,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         }
         self.conflict = nil
         settling = .resolved(copying: resolution == .keepBoth ? conflict : nil)
+        #if DEBUG
+        kbState("decision queued")
+        #endif
         next()
         return text
     }
@@ -1056,6 +1165,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         MainActor.assumeIsolated {
             saveTimer?.invalidate()
             if noticedAt == nil { noticedAt = url }
+            #if DEBUG
+            kbState("accommodate deletion")
+            #endif
             wantsDeletionCheck = true
             next()
         }
@@ -1071,12 +1183,18 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// (The coordinator lets this note's own write through meanwhile.)
     nonisolated public func savePresentedItemChanges(completionHandler: @escaping (Error?) -> Void) {
         MainActor.assumeIsolated {
+            #if DEBUG
+            kbState("savePresentedItemChanges")
+            #endif
             saveNow()
             if isWorking { whenIdle.append { completionHandler(nil) } } else { completionHandler(nil) }
         }
     }
 
     private func fileChangedOnDisk() {
+        #if DEBUG
+        kbState("presentedItemDidChange")
+        #endif
         switch pending {
         case nil:
             break
