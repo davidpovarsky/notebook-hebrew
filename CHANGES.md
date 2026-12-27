@@ -333,3 +333,7 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 ## 2026-12-27 • Signed device enrollment
 
 The account bridge previously supplied an installation label without proof of possession. Use AccountKit 920a9883c9b71efe6d5afc109edfbb921946eb99 to sign the issuer's challenge for the exact live namespace and scene. The same device digest must reach gateway registration. Preserve the app's own active-account checks, consent, dispatcher and unrelated transports. No screen or entitlement changes.
+
+## 2026-12-27 • Check the single Notebook SDK graph on Linux
+
+The notebook installer selected a single private SDK without a check for duplicate native definitions. Check the package and app references plus the locked private Hanlin graph. Exercise duplicate module and target fixtures. Preserve all installer checks and explicit SDK selection. Keep the host revision and each package product and module unique. Run `python3 -B Tools/Hanlin/check_hanlin_graph.py` with the locked Hanlin Git objects in a sibling clone. An unsigned simulator build remains pending.
