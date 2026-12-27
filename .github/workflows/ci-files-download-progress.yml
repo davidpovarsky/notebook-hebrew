@@ -1,0 +1,31 @@
+# Temporary, on ci/files-download-progress-20261227 only. Never merge it.
+name: CI files download progress
+on:
+  push:
+    branches: [ci/files-download-progress-20261227]
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: xcode-27
+    timeout-minutes: 75
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {persist-credentials: false}
+      - name: test
+        run: |
+          mkdir -p out; out=$PWD/out
+          xcrun simctl list devices available | grep -E "iPhone|--" | head -30
+          id=$(xcrun simctl list devices available | grep -E "iPhone" | tail -1 | grep -oE "[0-9A-F-]{36}")
+          cd Packages/NotebookKit
+          set +e
+          TEST_RUNNER_RING_OUT=$out xcodebuild test -scheme NotebookKit-Package -destination "platform=iOS Simulator,id=$id" -derivedDataPath "$RUNNER_TEMP/dd" -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO ARCHS=arm64 -only-testing:NotebookKitTests > "$out/log.txt" 2>&1
+          code=$?
+          grep -aE "error:|\*\* |Executed .* tests|^Test Case .*(passed|failed)|(ICloudDownloads|FileRows)\.swift.*warning" "$out/log.txt" | sort -u | head -80
+          [ $code = 0 ] || tail -40 "$out/log.txt"
+          exit $code
+      - uses: actions/upload-artifact@v7.0.2
+        if: ${{ !cancelled() }}
+        with: {name: ring, path: out, retention-days: 3}
