@@ -484,15 +484,17 @@ public enum MarkdownParser {
         if end > start, tableHasClosingPipe(u, range) { end -= 1 }
         var cellStart = start
         var i = start
-        var inCode = false
         while i <= end {
-            if i == end || (u[i] == 124 && !inCode) {
+            if i == end || u[i] == 124 {
                 slots.append(NSRange(location: cellStart, length: i - cellStart))
                 cellStart = i + 1
-            } else if u[i] == 92 {
+            } else if u[i] == 92, i + 1 < end {
+                // A final backslash has no escape partner. Still emit the last cell.
                 i += 1
             } else if u[i] == 96 {
-                inCode.toggle()
+                // Only a closed code span can hide a cell boundary.
+                i = InlineParser.afterTableBackticks(u, at: i, end: end)
+                continue
             }
             i += 1
         }

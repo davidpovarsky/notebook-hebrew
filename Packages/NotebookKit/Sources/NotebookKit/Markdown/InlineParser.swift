@@ -310,6 +310,12 @@ enum InlineParser {
         return i - start
     }
 
+    // Table separators inside code need the same matching run as inline code.
+    static func afterTableBackticks(_ u: [UInt16], at start: Int, end: Int) -> Int {
+        let run = runLength(u, start, end, 96)
+        return (closingBackticks(u, from: start + run, end: end, length: run) ?? start) + run
+    }
+
     private static func closingBackticks(_ u: [UInt16], from: Int, end: Int, length: Int) -> Int? {
         var i = from
         while i < end {

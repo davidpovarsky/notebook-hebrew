@@ -25,6 +25,16 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Editor
 
+### 2026-12-27: Keep all table cells when reading escapes and code
+
+- **Before:** A lone trailing backslash skipped the last cell. Return could therefore treat a nonempty
+  final row as empty. Doubled and unmatched backticks could split or merge cells.
+- **Now:** Upstream `MarkdownParser.swift` only skips an escape partner inside the row. It asks
+  `InlineParser.swift` for the end of code, using that file's private backtick scanners.
+- **Why:** The slot scanner owns the final boundary and feeds both editing and rendering.
+- **Don't break:** After merging, check UTF-16 offsets, odd and even escapes and matching code runs with
+  `TableSourceAuditTests` and `MarkdownTableEscapeTests`.
+
 ### 2026-12-27: Delete whole characters at link boundaries
 
 - **Before:** Backspace checked only the first link in a line. Deleting beside a hidden address could split
