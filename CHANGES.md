@@ -217,6 +217,53 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Folder to-dos
 
+### 2026-12-27: Delete the completed repeat while its row still shows a check
+
+- **Before** Delete on a just-checked repeat could remove the next occurrence and end the series.
+- **Now** For the three seconds the row stays checked, Delete and Not Done use the same saved tick.
+  Delete takes only the completed occurrence and its indented lines. Undo restores them and Redo
+  removes them again. A queued action waits for the tick. If the tick failed, there is no new
+  completion to remove. If the note has changed, the completed line must appear exactly once
+  and the lines under it must still match. A missing or replaced tick, an ambiguous or missing
+  completion, or changed details mean a beep and no edit.
+- **Why** The next occurrence can reuse the row's line and words, even after a reread. If the
+  note still matches the digest saved after the tick, its recorded line identifies the completion
+  even beside a twin. Otherwise, check the line and its details inside the edit so that ticking
+  another to-do or typing elsewhere can move the first completion without blocking the action.
+- **Don't break** An unchecked row with those same words still acts on the open occurrence.
+  Keep the menu, accessibility and Mac Delete paths together. This covers neither other rows
+  shifted by the tick nor actions such as editing and rescheduling that use ordinary references.
+
+### 2026-12-27: Distinguish identical to-dos on separate lines and handle deletion at EOF
+
+- **Before** Renaming or ticking one checkbox could redirect a later action on an identical
+  checkbox. Deleting the final block without a line break could crash after writing the file.
+- **Now** Workspace+Todos looks up edits by normalized path, original line and raw checkbox text.
+  A successful file write still counts when the old line no longer exists.
+- **Why** Rows on different lines can have identical words. The line distinguishes them while
+  they stay put, both before and after the list is read again.
+- **Don't break** Keep quick changes through an old row, repeat receipts, the blank safeguards
+  and exact Undo and Redo of the final blocks covered in TodoListTests.
+- **Known limit, worse than before in one case:** The key doesn't follow a row when Notebook itself adds or removes
+  lines above it. Three actions show it: one that moves lines, then two on the same to-do, one through a row from
+  before the list was read again and one through a row from after. The last one can then do nothing, or change, tick or
+  delete the wrong one of identical to-dos. In 509 of 279,995 generated sequences the earlier code was right and this
+  isn't: 455 refuse and 54 change the wrong to-do, 39 of those a deleted or replaced text. Overall wrong changes went
+  from 20,203 to 2,574 and crashes from 21,938 to none. The sequences favour identical to-dos and say nothing about how
+  often it happens in use. Those 509 are the input for stage 2, which has to give each to-do an identity.
+  Those figures describe stage 1 alone. Ordinary references still don't check the text under a to-do or
+  handle outside changes. After a deletion or a repeating tick moves lines, deleting or renaming a
+  different row before the list catches up can still hit the wrong to-do. The checked repeat itself
+  now has the separate Delete and Not Done check above. A proposal that follows
+  each to-do and compares its whole block before writing exists (stage 2); it was put off on 2026-12-27, not built.
+- **Still wrong, as before this change:** A review on 2026-12-27 found these on the earlier code too. With an older
+  completion of the same repeat in the note: tick, Undo in the note's editor, then Delete removes the older one;
+  Remove Date on the row still showing its check can change the older one; tick, Undo, Redo can leave an extra open
+  to-do. Dragging a row while the list catches up can date its twin. A new blank to-do added right after ticking a
+  repeat above an older blank can give the older one its title. On the Mac, the selection can pass to a twin that
+  moves onto the row's line. A to-do ticked in To-dos and then reopened with Undo in the note's editor, or inside
+  its parent's lines, can refuse another tick until the app is opened again. fix/stage5-todo-twins-20261227 holds unfinished work on following rows as lines move.
+
 ### 2026-12-27: Keep a failed blank addition from deleting an older to-do
 
 - **Before:** Dismissing a new blank queued a deletion even if its write failed. The nearest identical
