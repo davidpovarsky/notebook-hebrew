@@ -16,33 +16,13 @@ env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
-  missed:
-    name: The missed classes on the integration branch
+  integration:
+    name: The newest integration commit, every class in the bundle
     runs-on: xcode-27
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "baac9f7a3f81ff2b27fc834681109d46630b25e3", persist-credentials: false }
-      - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
-      - name: Run
-        run: |
-          set +e
-          (cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- \
-            build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40)
-          P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
-          export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
-          xcrun nm -j "$P"/NotebookKitTests.xctest/Contents/MacOS/* | xcrun swift-demangle -simplified | grep -oE "^[A-Z][A-Za-z0-9_]*\.test[A-Za-z0-9_]*\(" | cut -d. -f1 | sort -u > "$RUNNER_TEMP/classes"
-          echo "BUNDLE $(wc -l < "$RUNNER_TEMP/classes") classes"
-          for c in EditorPasteTests VersionCopyTests NotebookOperationTests WorkspaceAddressTests EditorListLinkTests WritingBarLayoutTests AsciiDocEditorTests AsciiDocFilesTests AsciiDocReplacementTests AsciiDocSpeedTests AsciiDocTypingRulesTests; do
-            perl -e 'alarm 900; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$c" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1; r=$?
-            echo "SUITE $c exit $r $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -a "error: -" "$RUNNER_TEMP/o.log" | sed 's/.*Tests\.swift:/  T:/' | cut -c1-330 | head -8; done
-  stillopen:
-    name: The still open fix, every class in the bundle
-    runs-on: xcode-27
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: "bc817d1089fdf870c91e224595abeacc826f8514", persist-credentials: false }
+        with: { ref: "30eb23d31269cba3b0e7e1ed559091a9d9b76e2b", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
