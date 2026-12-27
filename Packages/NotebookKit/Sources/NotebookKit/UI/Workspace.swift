@@ -3050,6 +3050,9 @@ public final class Workspace: NSObject {
     }
 
     func resolveConflict(_ resolution: NoteDocument.Resolution, for question: (NoteDocument, NoteDocument.Conflict)? = nil) {
+        #if DEBUG
+        (question?.0 ?? note)?.traceState("button \(resolution) displayed=\(NoteDocument.sample(question?.1.bytes)) sameNote=\(note === question?.0) underway=\(conflictAnswersUnderway)")
+        #endif
         guard let (note, conflict) = question ?? conflictQuestion, self.note === note, note.accepts(conflict) else {
             self.note?.republishConflict()
             return
@@ -3439,12 +3442,16 @@ struct ConflictAlert: ViewModifier {
     }
 
     private static func trace(_ line: String) {
+        #if DEBUG
+        NoteDocument.appendQuestionTrace(line)
+        #else
         let url = URL(fileURLWithPath: "/tmp/stage5-question-trace.txt")
         if !FileManager.default.fileExists(atPath: url.path) { try? Data().write(to: url) }
         guard let file = try? FileHandle(forWritingTo: url) else { return }
         _ = try? file.seekToEnd()
         try? file.write(contentsOf: Data("\(Date().timeIntervalSince1970) \(line)\n".utf8))
         try? file.close()
+        #endif
     }
 
     /// Whether an alert is up, this one or another: what SwiftUI was told to show isn't always there.

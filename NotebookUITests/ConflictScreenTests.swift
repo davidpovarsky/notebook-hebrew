@@ -115,8 +115,17 @@ final class ConflictScreenTests: XCTestCase {
         var came = 0, missing = 0, noticed = 0
         for number in 3..<103 {
             let answer = ["Keep Both", "Keep This Version", "Use the Other Version"][number % 3]
+            #if DEBUG
+            let started = Date().timeIntervalSince1970
+            #endif
             try Data("VERSION \(number) from outside\n\nLast line\n".utf8).write(to: note)
+            #if DEBUG
+            let written = Date().timeIntervalSince1970
+            #endif
             question.buttons[answer].tap()
+            #if DEBUG
+            print("SCREEN clock VERSION \(number) start=\(started) written=\(written) tapReturned=\(Date().timeIntervalSince1970)")
+            #endif
             pause(1.5)
             if question.waitForExistence(timeout: 12) { came += 1; continue }
             let shown = (app.textViews["Note"].firstMatch.value as? String ?? "").trimmingCharacters(in: .newlines)
