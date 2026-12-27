@@ -255,6 +255,19 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Saving notes
 
+### 2026-12-27: Keep a plain note’s name and text while typing
+
+- **Before:** A key during a save could cancel a rename and leave Untitled on disk. The same check
+  could interrupt other file operations, queued navigation, new notes, window closes and conflict answers.
+- **Now:** Retire a plain binding synchronously. Native move and close keep later edits with their note.
+  A workspace flush checks the written snapshot and leaves newer typing for the next native save.
+  A planned duplicate reads the saved snapshot without asking for a second save before its byte check.
+- **Why:** A plain editor can have a mini app binding even though it owes no renderer a receipt.
+- **Don't break:** Keep the strict close for mounted blocks, metadata awaiting layout, staged receipts
+  and drains in progress. Preserve conflict checks, recovery and the native move barrier.
+- **Limits:** This does not change the editor’s explicit durability contract or save delays.
+  See `testPlainNoteRenameKeepsTypingDuringTheFirstSave` and the related lifecycle tests.
+
 ### 2026-12-26: Wait for the save queued behind the recovery copy
 
 - **Before:** The suspension check could run after the copy callback while the original save was still in flight.

@@ -150,7 +150,7 @@ extension Workspace {
     /// Joins original input frontiers and the native atomic persistence receipts in all open note windows.
     public func flushEmbeddedContent() async throws {
         try await embeddedContentLifecycle.enqueue { [self] in
-            try await editor.flushEmbeddedContent()
+            try await editor.flushWorkspaceContent()
             #if os(macOS)
             try await FileWindows.shared.flushEmbeddedContent()
             #endif
@@ -171,7 +171,7 @@ extension Workspace {
                 do { try await closeAllEmbeddedContent() }
                 catch { bindOpenEmbeddedContent(); throw error }
             } else {
-                try await editor.flushEmbeddedContent()
+                try await editor.flushWorkspaceContent()
                 #if os(macOS)
                 try await FileWindows.shared.flushEmbeddedContent()
                 #endif
@@ -226,7 +226,7 @@ extension Workspace {
     }
 
     private func closeAllEmbeddedContent() async throws {
-        try await editor.closeEmbeddedContent()
+        try await editor.closeEmbeddedContentForTransition()
         #if os(macOS)
         try await FileWindows.shared.closeEmbeddedContent()
         #endif
@@ -272,7 +272,7 @@ extension Workspace {
                 throw NotebookEmbeddedContentLifecycleError.changedDocument
             }
             do {
-                try await editor.closeEmbeddedContent()
+                try await editor.closeEmbeddedContentForTransition()
                 guard note === expectedNote, editor.loadCount == expectedLoad else {
                     throw NotebookEmbeddedContentLifecycleError.changedDocument
                 }
@@ -302,7 +302,7 @@ extension Workspace {
                 throw NotebookEmbeddedContentLifecycleError.changedDocument
             }
             do {
-                try await target.closeEmbeddedContent()
+                try await target.closeEmbeddedContentForTransition()
                 guard isCurrent(), target.loadCount == expectedLoad else {
                     throw NotebookEmbeddedContentLifecycleError.changedDocument
                 }
@@ -322,7 +322,7 @@ extension Workspace {
     func prepareEmbeddedContentFileMutation(atOrInside url: URL) async throws {
         try await embeddedContentLifecycle.enqueue { [self] in
             do {
-                if let note, FileNode.isSameOrInside(note.url, url) { try await editor.closeEmbeddedContent() }
+                if let note, FileNode.isSameOrInside(note.url, url) { try await editor.closeEmbeddedContentForTransition() }
                 #if os(macOS)
                 try await FileWindows.shared.closeEmbeddedContent(atOrInside: url)
                 #endif
@@ -348,7 +348,7 @@ extension Workspace {
         try await embeddedContentLifecycle.enqueue { [self] in
             guard request == embeddedContentLifecycle.navigation else { throw NotebookEmbeddedContentLifecycleError.supersededNavigation }
             guard note === expectedNote, editor.loadCount == expectedLoad else { throw NotebookEmbeddedContentLifecycleError.changedDocument }
-            try await editor.closeEmbeddedContent()
+            try await editor.closeEmbeddedContentForTransition()
             guard request == embeddedContentLifecycle.navigation else { throw NotebookEmbeddedContentLifecycleError.supersededNavigation }
             guard note === expectedNote, editor.loadCount == expectedLoad else { throw NotebookEmbeddedContentLifecycleError.changedDocument }
         }.value
@@ -380,7 +380,7 @@ extension Workspace {
             let resolved = document.resolve(resolution)
             target.reload(text: resolved)
             bindEmbeddedContent(document, editor: target)
-            try await target.flushEmbeddedContent()
+            try await target.flushWorkspaceContent()
         }
         reportEmbeddedContentResult(task)
     }
@@ -438,6 +438,38 @@ extension EditorController {
     /// An inactive readable fallback owns no uncommitted renderer fields. Staged native edits still require a receipt.
     var needsEmbeddedContentDrain: Bool {
         guard let binding = embeddedContentBinding else { return false }
-        return !binding.staged.isEmpty || binding.mounts.values.contains { $0.session.active }
+        return binding.isFlushing || !binding.staged.isEmpty || binding.mounts.values.contains { $0.session.active }
+    }
+
+    // Layout may not have mounted a new block yet. Even an inactive or malformed block keeps the strict path.
+    private var plainBinding: NotebookEmbeddedContentBinding? {
+        guard let binding = embeddedContentBinding, binding.generation == loadCount,
+              binding.document?.isEmbeddedContentWritable == true, !needsEmbeddedContentDrain,
+              binding.mounts.isEmpty, embeddedContentScan.metadataLines.isEmpty else { return nil }
+        return binding
+    }
+
+    func closeEmbeddedContentForTransition() async throws {
+        // Native close or beginMoving/endMoving owns the text, including keys typed during the write.
+        if plainBinding != nil { retireEmbeddedContent() }
+        else { try await closeEmbeddedContent() }
+    }
+
+    func flushWorkspaceContent() async throws {
+        guard let binding = plainBinding, let document = binding.document else {
+            return try await flushEmbeddedContent()
+        }
+        // A plain save owns its snapshot. Further typing belongs to the next native save.
+        binding.isFlushing = true
+        let snapshot = text
+        document.update(text: snapshot)
+        document.saveNow()
+        await document.saved()
+        binding.isFlushing = false
+        try Task.checkCancellation()
+        guard plainBinding === binding, document.failedWrites == 0,
+              document.savedText == snapshot || !document.hasUnsavedChanges else {
+            throw NotebookEmbeddedContentError.notDurable
+        }
     }
 }

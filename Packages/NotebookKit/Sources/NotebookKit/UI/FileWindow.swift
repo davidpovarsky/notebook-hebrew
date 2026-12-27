@@ -99,12 +99,12 @@ public final class FileWindows {
     }
 
     func flushEmbeddedContent() async throws {
-        for controller in Array(controllers.values) { try await controller.editor.flushEmbeddedContent() }
+        for controller in Array(controllers.values) { try await controller.editor.flushWorkspaceContent() }
     }
 
     func closeEmbeddedContent(atOrInside url: URL? = nil) async throws {
         for controller in Array(controllers.values) where url.map({ FileNode.isSameOrInside(controller.url, $0) }) ?? true {
-            try await controller.editor.closeEmbeddedContent()
+            try await controller.editor.closeEmbeddedContentForTransition()
         }
     }
 
@@ -215,7 +215,7 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
             guard !note.isClosed, editor.loadCount == expectedLoad else {
                 throw NotebookEmbeddedContentLifecycleError.changedDocument
             }
-            try await editor.closeEmbeddedContent()
+            try await editor.closeEmbeddedContentForTransition()
             guard !note.isClosed, editor.loadCount == expectedLoad else {
                 throw NotebookEmbeddedContentLifecycleError.changedDocument
             }
