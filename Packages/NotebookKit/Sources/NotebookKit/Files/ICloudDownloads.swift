@@ -10,13 +10,17 @@ struct ICloudDownloadReading: Sendable {
     let downloadRequested: Bool
     let failed: Bool
 
-    func status(percent: Double?, awaitingStart: Bool) -> ICloudDownloadStatus {
+    /// `transferred` is the share the file's own transfer reports; `percent` what iCloud's search says, which knows
+    /// nothing of most files outside the app's own container.
+    func status(transferred: Double? = nil, percent: Double?, awaitingStart: Bool, stopping: Bool = false) -> ICloudDownloadStatus {
         if local { return .local }
+        // iCloud goes on calling a download it was just told to stop requested for a moment.
+        if stopping { return .remote }
         if awaitingStart && !downloading { return .downloading(nil) }
         if failed && !downloading { return .failed }
         if downloading || downloadRequested {
-            let fraction = percent.flatMap { $0.isFinite && (0...100).contains($0) ? $0 / 100 : nil }
-            return .downloading(fraction)
+            let share = [transferred, percent.map { $0 / 100 }].compactMap { $0 }.first { $0.isFinite && (0...1).contains($0) }
+            return .downloading(share)
         }
         return .remote
     }
@@ -24,6 +28,7 @@ struct ICloudDownloadReading: Sendable {
 
 #if os(iOS)
 import Observation
+import UIKit
 
 /// Live availability for visible iCloud rows. Folder listings still provide the initial state.
 @MainActor @Observable
@@ -31,6 +36,8 @@ final class ICloudDownloads {
     private(set) var statuses: [URL: ICloudDownloadStatus] = [:]
     @ObservationIgnored private var visible: [URL: Int] = [:]
     @ObservationIgnored private var starting: [URL: ContinuousClock.Instant] = [:]
+    @ObservationIgnored private var stopping: [URL: ContinuousClock.Instant] = [:]
+    @ObservationIgnored private var transfers: [URL: DownloadingDocument] = [:]
     @ObservationIgnored private var poll: Task<Void, Never>?
     @ObservationIgnored private var query: NSMetadataQuery?
     @ObservationIgnored private var queryURLs: Set<URL> = []
@@ -55,6 +62,7 @@ final class ICloudDownloads {
         let key = url.standardizedFileURL
         guard starting[key] == nil else { return }
         if case .downloading = statuses[key] { return }
+        stopping[key] = nil
         starting[key] = .now.advanced(by: .seconds(6))
         statuses[key] = .downloading(nil)
         startPolling()
@@ -63,11 +71,42 @@ final class ICloudDownloads {
                 do { try FileManager.default.startDownloadingUbiquitousItem(at: key); return true }
                 catch { return false }
             }.value
-            guard !accepted, let self else { return }
+            guard let self else { return }
+            guard !accepted else {
+                followTransfer(of: key)
+                return
+            }
             // A coalesced provider request can already have completed by the time an error arrives.
             if statuses[key] != .local { statuses[key] = .failed }
             starting[key] = nil
             discardUnobserved()
+        }
+    }
+
+    /// Stops a download, as a tap on its square does in Files. What had come down is dropped, and the file stays in iCloud.
+    func stop(_ url: URL) {
+        let key = url.standardizedFileURL
+        guard case .downloading = statuses[key] else { return }
+        starting[key] = nil
+        stopping[key] = .now.advanced(by: .seconds(3))
+        statuses[key] = .remote
+        transfers.removeValue(forKey: key)?.progress?.cancel()
+        Task.detached(priority: .userInitiated) {
+            // One that finished just before the tap is kept.
+            guard !Self.read(key).local else { return }
+            try? FileManager.default.evictUbiquitousItem(at: key)
+        }
+        discardUnobserved()
+    }
+
+    /// iOS tells how far a file outside the app's container has come only through a document open on it.
+    private func followTransfer(of key: URL) {
+        guard transfers[key] == nil, stopping[key] == nil, case .downloading = statuses[key] else { return }
+        let document = DownloadingDocument(fileURL: key)
+        transfers[key] = document
+        Task { [weak self] in
+            if await document.open() { _ = await document.close() }
+            if let self, transfers[key] === document { transfers[key] = nil }
         }
     }
 
@@ -109,7 +148,11 @@ final class ICloudDownloads {
         var next = statuses
         for (url, reading) in readings where stillTracked.contains(url) {
             let awaitingStart = starting[url].map { $0 > now } ?? false
-            let status = reading.status(percent: percentages[url], awaitingStart: awaitingStart)
+            var status = reading.status(transferred: transfers[url]?.share, percent: percentages[url],
+                                        awaitingStart: awaitingStart, stopping: stopping[url].map { $0 > now } == true)
+            // Stopped on purpose, a download hasn't failed, whatever error iCloud keeps for it.
+            if status == .failed, stopping[url] != nil { status = .remote }
+            if reading.local { stopping[url] = nil }
             if reading.local || reading.downloading || reading.downloadRequested || !awaitingStart {
                 starting[url] = nil
             }
@@ -165,6 +208,24 @@ final class ICloudDownloads {
         return ICloudDownloadReading(local: local, downloading: values?.ubiquitousItemIsDownloading == true,
                        downloadRequested: values?.ubiquitousItemDownloadRequested == true,
                        failed: values?.ubiquitousItemDownloadingError != nil)
+    }
+}
+
+/// Follows one download: the system gives a document the progress of its file. It holds nothing and never writes.
+private final class DownloadingDocument: UIDocument {
+    /// How much has come down, 0 to 1, once the system knows.
+    var share: Double? {
+        guard documentState.contains(.progressAvailable), let progress, !progress.isIndeterminate else { return nil }
+        return progress.fractionCompleted
+    }
+
+    override var hasUnsavedChanges: Bool { false }
+
+    override func read(from url: URL) throws {}
+
+    // The row says that a download failed; a document would put up an alert.
+    override func handleError(_ error: any Error, userInteractionPermitted: Bool) {
+        finishedHandlingError(error, recovered: false)
     }
 }
 #endif

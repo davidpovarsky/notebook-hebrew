@@ -829,7 +829,8 @@ Notebook once you have switched to another app, a note open as you switch keeps 
 tells you about it the next time you open it; if the note can be saved after all, the copy goes again.
 
 Notes in iCloud Drive that aren't downloaded yet are fetched so that search finds them; other files that live only in
-iCloud show a cloud in the sidebar and download when you open them. A note that isn't on your Mac, iPhone or iPad yet
+iCloud show a cloud in the sidebar and download when you open them. On iPhone and iPad, the cloud turns into a circle
+that fills as the file comes down, with a square to tap to stop it. A note that isn't on your Mac, iPhone or iPad yet
 opens at once with its title, and its text follows when iCloud has brought it down, with "Downloading from iCloud…" if
 that takes a moment. Until then nothing can be typed into it, so nothing is saved over the note in iCloud.
 

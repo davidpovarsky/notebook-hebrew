@@ -166,6 +166,21 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 - **Don't break:** Keep exactly one notification, one copy with the exact text and no outstanding writer in
   `testANoteTriedAgainInFrontIsKeptAsNotebookGoesOutOfSight`.
 
+## Files in iCloud
+
+### 2026-12-27: A download shows how far it is around a square that stops it, as in Files
+
+- **Before:** on iPhone and iPad a row showed a plain spinner. The percentage came from `NSMetadataQuery` alone, which
+  often finds nothing for files outside the app's own iCloud container, so the circle meant for it hardly ever showed.
+- **Now:** `DownloadProgressRing` in `UI/iOS/FileRows.swift` draws a circle that fills, with a square in it; a tap stops
+  the download. `ICloudDownloads` asks a `UIDocument` open on the file for its progress first and the query second.
+  Until either knows, a short arc goes round.
+- **Why:** David asked for what the Files app shows. `Progress.addSubscriber(forFileURL:)` would be more direct, but
+  Apple has it on the Mac only.
+- **Don't break:** `DownloadingDocument` never writes and never puts up an alert. A stop drops only a file that hasn't
+  come down, and shows the cloud again, not a failure. The ring stays left to right, or it would start at the bottom in
+  Hebrew. Tests: `ICloudDownloadTests`. Real iCloud progress and stopping can only be tried on a device.
+
 ## Links and file moves
 
 ### 2026-12-26: Restore a missing link target on quick Undo and Redo of a single note move
