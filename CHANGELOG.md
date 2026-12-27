@@ -82,6 +82,10 @@ versions follow [semantic versioning](https://semver.org).
 - Fixed a crash when deleting the last to-do in a note without a final line break.
 - Fixed a case where choosing Keep Both or Keep This Version could replace some of your words with the other version’s text.
 - If another change arrives while you answer, copies of the earlier versions stay next to the note.
+- On the iPhone, going back from a new note you wrote nothing in no longer shows an "Untitled" card on the first screen
+  for a moment, pushing the folders down.
+- In Hebrew, the folder for new notes is called "פתקים חדשים" wherever Notebook shows it, instead of "Inbox". The folder
+  on disk keeps its name.
 - If text recognition fails, search keeps earlier words and can try again on a later indexing pass.
 - Fixed a cause of slow typing in plain Hebrew paragraphs in longer notes.
 - Fixed a case where dismissing a blank to-do that failed to save could delete another to-do and the text under it.

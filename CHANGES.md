@@ -185,6 +185,40 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   and request no new export. The alternative was to leave the affected note unacknowledged so sync
   would retry it. That could repeat on every sync if the picture never arrives.
 
+## The iPhone's first screen
+
+### 2026-12-27: A blank new note never shows on the screen you go back to
+
+- **Before:** going back from a new note left empty waited half a second and only then took it off the first screen, so
+  that you saw it go. Its "Untitled" card came in with the screen, pushed the folders down and went again. A blank
+  handwritten note stayed on the lists until its file was gone.
+- **Now:** a note made a moment ago leaves the lists before the screen comes. The open new note has no card on the iPhone
+  until something is written in it, so a swipe back held partway doesn't show it either.
+- **Original files touched:** `Workspace.swift` only, at the lines marked "Fork": `throwAwayLeftEmpty` (one line, which
+  keeps the half second for older notes), `leaveNewHandwrittenNote` (four lines, the same calls `throwAwayLeftEmpty`
+  makes; they are private to that file) and `recentCardURLs` (one line). The rule itself is in our own
+  `Workspace+FirstScreen.swift`.
+- **After an upstream merge:** check that these lines are still there, and run `NewNoteGoingBackTests` on an iPhone
+  simulator.
+- **Why:** David asked for it after the simulator round of 2026-12-27 (3 of 10 tries showed the card). The half second
+  comes from upstream (`3a31f507`) and stays for an older note you emptied, whose card was there before.
+- **Don't break:** what is written stays, and a note that can't go, or was written in meanwhile, comes back to the
+  lists. Tests: `NewNoteGoingBackTests` (iOS), `EmptyNoteTests`.
+
+### 2026-12-27: The Inbox is shown in Hebrew
+
+- **Before:** the folder Notebook makes for new notes was "Inbox" in the Hebrew app: in the list, under a note's card
+  and as the folder's title. Settings called it "תיבת דואר נכנס", a mailbox, until the folder was made.
+- **Now:** that one folder is shown in the app's language, "פתקים חדשים" in Hebrew. Where the folder is Notes
+  (`inboxFolder`) it is "פתקים". Move To, Settings and the share sheet say the same.
+- **Original files touched:** `Workspace.swift`: `folderName` (one line added), `moveTargets` and `defaultFolderChoices` (the
+  name in one line each). `Workspace+Sharing.swift`: the folder's name in one line. The name itself is in our own
+  `Workspace+FirstScreen.swift`, and the words are in the Hebrew strings.
+- **After an upstream merge:** a new place that shows a folder by `lastPathComponent` would say "Inbox" again.
+- **Why:** David asked for natural Hebrew on the first screen.
+- **Don't break:** only what is shown changes. On disk, in links and between devices the folder stays "Inbox". A folder
+  called Inbox anywhere else keeps its name. Test: `NewNoteTests.testOnlyTheAppsOwnInboxIsShownInTheAppsLanguage`.
+
 ## Locations in the sidebar
 
 ### 2026-12-27: One location per folder after an update, and none blank without a reason

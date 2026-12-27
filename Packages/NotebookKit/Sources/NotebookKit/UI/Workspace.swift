@@ -896,6 +896,7 @@ public final class Workspace: NSObject {
     func folderName(_ url: URL) -> String {
         if let location = locations.first(where: { FileNode.samePath($0.url, url.standardizedFileURL) }) { return location.name }
         if let linked = locations.lazy.flatMap(\.linked).first(where: { FileNode.samePath($0.url, url.standardizedFileURL) }) { return linked.name }
+        if let name = shownInboxName(url) { return name } // Fork: Workspace+FirstScreen.
         return url.lastPathComponent
     }
 
@@ -1570,6 +1571,8 @@ public final class Workspace: NSObject {
         } else {
             change = keepForUndo(FileChange(.trash, String(localized: "Delete Empty Note", bundle: .module), from: url))
         }
+        // Fork: only an older note goes in view. One made a moment ago is gone before the screen comes (Workspace+FirstScreen).
+        let goingBack = goingBack && change != nil
         // Out of Recent, the folder's count and search; on iPhone and iPad out of the lists too. At once, or back on the
         // iPhone once the screen under the note is in view: what changes while it is out of sight just is so when it
         // comes, and you wouldn't see the note go. The changes to files after it wait that moment.
@@ -1625,12 +1628,17 @@ public final class Workspace: NSObject {
         // Written in a moment ago, and not told yet: it stays.
         if let session = pdfEditing.session, FileNode.samePath(session.url, url), session.isTouched { return }
         if let change = newNoteChange, change.after.map({ FileNode.samePath($0, url) }) == true { dropFromUndo(change) }
+        // Fork: out of the lists at once, as a typed note, and back in them if it can't go (Workspace+FirstScreen).
+        takeOutOfRecent(url)
+        beginLeaving(url)
         changeFiles { [self] follow in
             let url = follow(url)
             let thrownAway = await Task.detached(priority: .userInitiated) {
                 // As an empty note: where there is no Recently Deleted, it goes for good, and nothing is lost.
                 FileOperations.trash(url) || FileOperations.delete(url).done
             }.value
+            endLeaving(url, animated: !thrownAway)
+            if !thrownAway { putBackInRecent(url) }
             if thrownAway {
                 forgetRecent(url)
                 showChanges(in: [url.deletingLastPathComponent()], removing: [url])
@@ -1908,6 +1916,7 @@ public final class Workspace: NSObject {
     var recentCardURLs: [URL] {
         recentCards.compactMap { path in
             let url = URL(fileURLWithPath: path)
+            if isBlankNewNoteOnPhone(url) { return nil } // Fork: Workspace+FirstScreen.
             return fadedCards.contains(path) || isListable(url) ? url : nil
         }
     }
@@ -2607,7 +2616,7 @@ public final class Workspace: NSObject {
         let source = url.standardizedFileURL.path
         return currentMoveFolders().targets.map { target in
             (target.location, target.folders.compactMap { folder in
-                folder.depth >= 0 && (folder.path == source || folder.path.hasPrefix(source + "/")) ? nil : (folder.url, folder.name, folder.depth)
+                folder.depth >= 0 && (folder.path == source || folder.path.hasPrefix(source + "/")) ? nil : (folder.url, shownFolderName(folder.name, of: folder.url), folder.depth)
             })
         }
     }
@@ -2617,7 +2626,7 @@ public final class Workspace: NSObject {
     var defaultFolderChoices: [(location: Location, folders: [(url: URL, name: String, depth: Int)])] {
         let inbox = inboxFolder
         return currentMoveFolders().targets.enumerated().map { number, target in
-            var folders = target.folders.map { (url: $0.url, name: $0.name, depth: $0.depth) }
+            var folders = target.folders.map { (url: $0.url, name: shownFolderName($0.name, of: $0.url), depth: $0.depth) }
             if number == 0, let inbox, !folders.contains(where: { FileNode.samePath($0.url, inbox) }) {
                 // Inbox, or Notes on this iPhone or iPad (`inboxFolder`).
                 let name = inbox.lastPathComponent == "Notes" ? String(localized: "Notes", bundle: .module) : String(localized: "Inbox", bundle: .module)
