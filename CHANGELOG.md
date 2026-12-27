@@ -76,6 +76,8 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- Fixed a bug that could check or delete the wrong to-do when two had identical text.
+- Fixed a crash when deleting the last to-do in a note without a final line break.
 - Fixed a case where dismissing a blank to-do that failed to save could delete another to-do and the text under it.
 - On iPad and iPhone, the Apple Notes folder is in the sidebar once, instead of once more after every update of the app.
   Extra ones from before go by themselves; no note or folder is deleted.

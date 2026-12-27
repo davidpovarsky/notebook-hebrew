@@ -200,6 +200,20 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Folder to-dos
 
+### 2026-12-27: Keep identical to-dos separate and allow deletion at the end of a note
+
+- **Before** A change to one checkbox redirected actions on any identical line in the note.
+  Deleting the last block without a final line break could write the file, then crash reading the old line.
+- **Now** Workspace+Todos keys edits by normalized path, line and raw checkbox. Successful edits,
+  deletions, restorations and folder insertions move remembered destinations. A queued action checks
+  the live task headers before writing. If another task occupies an old key or the rewritten header
+  has multiple matches, the action stops and refreshes. A successful write can return no line.
+- **Why** The list can still show an earlier version. A line number can also belong to a different
+  checkbox after a repeat, a change to indented lines or removal of a blank separator.
+- **Don't break** Keep quick edits from the old row, unique shifted rows, repeat receipts, both blank
+  dismissal safeguards and byte-exact Undo and Redo. TodoListTests covers both read timings, loose
+  and open notes, queued shifts, and final blocks with LF and CRLF.
+
 ### 2026-12-27: Keep a failed blank addition from deleting an older to-do
 
 - **Before:** Dismissing a new blank queued a deletion even if its write failed. The nearest identical
