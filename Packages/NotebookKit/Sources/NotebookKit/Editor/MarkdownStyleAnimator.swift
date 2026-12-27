@@ -178,7 +178,7 @@ final class MarkdownStyleAnimator: NSObject {
     private func apply(_ progress: CGFloat, to storage: NSTextStorage) {
         for run in runs where NSMaxRange(run.range) <= storage.length {
             #if DEBUG
-            (storage.layoutManagers.first as? NotebookLayoutManager)?.h1?.add("animate", run.range)
+            (storage.layoutManagers.first as? NotebookLayoutManager)?.h2?.add("animate", run.range)
             #endif
             if progress >= 1 {
                 if let font = run.to.font { storage.addAttribute(.font, value: font, range: run.range) }

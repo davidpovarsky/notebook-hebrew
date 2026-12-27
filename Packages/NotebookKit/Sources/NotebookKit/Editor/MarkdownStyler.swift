@@ -72,14 +72,9 @@ enum MarkdownStyler {
         defer { blockDecorations = [:]; gridBlocks = [:]; isStyling = false }
         for index in lines where index < doc.lines.count {
             #if DEBUG
-            let p = (storage.layoutManagers.first as? NotebookLayoutManager)?.h1
-            if let p, p.active, p.variant == "noStyle" { continue }
-            p?.add("style", doc.lines[index].fullRange)
+            (storage.layoutManagers.first as? NotebookLayoutManager)?.h2?.add("style", doc.lines[index].fullRange)
             #endif
             styleLine(storage, text: text, doc: doc, index: index, env: env)
-            #if DEBUG
-            p?.transform?(storage, doc.lines[index].fullRange)
-            #endif
         }
     }
 
@@ -101,9 +96,6 @@ enum MarkdownStyler {
     /// link accessory survives that pass. The paragraph and its visible Hebrew words retain their own direction.
     private static func protectMarkupGlyphs(_ storage: NSTextStorage, in range: NSRange) {
         guard range.length > 0, range.upperBound <= storage.length else { return }
-        #if DEBUG
-        if (storage.layoutManagers.first as? NotebookLayoutManager)?.h1?.variant == "noProtect" { return }
-        #endif
         for key in [NSAttributedString.Key.notebookHidden, .notebookObject] {
             var runs: [NSRange] = []
             storage.enumerateAttribute(key, in: range) { value, run, _ in
@@ -137,17 +129,6 @@ enum MarkdownStyler {
         if !literal, let rich = RichStyleRenderer.paragraphStyle(in: line.spans, fallbackToFirstRun: true) {
             RichStyleRenderer.paragraph(rich, into: style, automaticDirection: style.baseWritingDirection)
         }
-        #if DEBUG
-        if !literal, let p = (storage.layoutManagers.first as? NotebookLayoutManager)?.h1 {
-            switch p.variant {
-            case "natural": style.baseWritingDirection = .natural
-            case "ltr": style.baseWritingDirection = .leftToRight
-            case "rtl": style.baseWritingDirection = .rightToLeft
-            case "right": style.alignment = .right
-            default: break
-            }
-        }
-        #endif
         storage.addAttribute(.paragraphStyle, value: style, range: line.fullRange)
     }
 

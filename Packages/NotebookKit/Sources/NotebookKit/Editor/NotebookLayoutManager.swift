@@ -6,9 +6,9 @@ import UIKit
 import NotebookCapture
 
 #if DEBUG
-/// Installed on one layout manager by the temporary H1 tests. Never query layout from a counter.
+/// Installed on one layout manager by the temporary H2 tests. Never query layout from a counter.
 @MainActor
-final class H1Probe {
+final class H2Probe {
     struct Ranges: CustomStringConvertible {
         var calls = 0, sum = 0
         var union = IndexSet()
@@ -25,8 +25,55 @@ final class H1Probe {
     }
 
     let variant: String
-    var transform: ((NSTextStorage, NSRange) -> Void)?
-    var inject: ((NSTextStorage) -> Void)?
+    // Count consecutive delegate batches between actual fragment writes, including the final tail.
+    var cuts = [String]()
+    var low = Int.max, high = -1, previousTotal = 0, previousDisplay = 0
+    func boundary(_ next: Int) {
+        let n = generated.sum - previousTotal
+        let span = n == 0 ? "-" : "\(low)...\(high)"
+        cuts.append("\(next)=\(n)/\(underDisplay - previousDisplay)@\(span)")
+        previousTotal = generated.sum
+        previousDisplay = underDisplay
+        low = Int.max
+        high = -1
+    }
+    var oldSpecial = IndexSet()
+
+    func special(_ storage: NSTextStorage, _ r: NSRange) -> IndexSet {
+        var found = IndexSet()
+        storage.enumerateAttributes(in: r) { row, run, _ in
+            if row[.notebookObject] != nil || row[.notebookHidden] != nil || row[.notebookSoftBreak] != nil {
+                found.insert(integersIn: run.location..<run.upperBound)
+            }
+        }
+        return found
+    }
+
+    // Test oracle before the action. Deleted marks have no new range, so retain their splice boundary.
+    func prepare(_ storage: NSTextStorage, replacing r: NSRange, by length: Int) {
+        oldSpecial = IndexSet()
+        guard variant == "runs" || variant == "skipPlain" else { return }
+        let n = storage.length + length - r.length
+        guard n > 0 else { return }
+        for i in special(storage, NSRange(location: 0, length: storage.length)) {
+            if i < r.location { oldSpecial.insert(i) }
+            else if i >= r.upperBound { oldSpecial.insert(i + length - r.length) }
+            else {
+                oldSpecial.insert(integersIn: min(r.location, n - 1)..<min(n, r.location + max(1, length)))
+            }
+        }
+    }
+
+    func filtered(_ storage: NSTextStorage, _ r: NSRange) -> IndexSet? {
+        guard variant == "runs" || variant == "skipPlain" else { return nil }
+        let old = oldSpecial.intersection(IndexSet(integersIn: r.location..<r.upperBound))
+        let new = special(storage, r)
+        edits.append("special[\(r.location)]=\(old.count)/\(new.count)")
+        let both = old.union(new)
+        if both.isEmpty { add("skipPlain", r); return IndexSet() }
+        return variant == "runs" ? both : nil
+    }
+
     var active = false
     var origin = "system"
     var head = [String]()
@@ -42,6 +89,7 @@ final class H1Probe {
 
     func reset(_ length: Int) {
         events = [:]; edits = []; fonts = [:]; head = []
+        cuts = []; low = Int.max; high = -1; previousTotal = 0; previousDisplay = 0
         generated = Ranges(); fragments = Ranges(); proposed = Ranges()
         hits = Array(repeating: 0, count: length)
         single = 0; underDisplay = 0; lookups = 0; copies = 0; copied = 0
@@ -101,11 +149,11 @@ extension EditorLayoutSource {
 @MainActor
 final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutManagerDelegate {
     #if DEBUG
-    var h1: H1Probe?
+    var h2: H2Probe?
 
     override func processEditing(for storage: NSTextStorage, edited mask: NSTextStorageEditActions,
                                  range r: NSRange, changeInLength d: Int, invalidatedRange invalid: NSRange) {
-        let p = h1, old = p?.origin
+        let p = h2, old = p?.origin
         if let p, p.active {
             p.edits.append("TK[\(mask.rawValue),d\(d)]=\(r.location)+\(r.length)->\(invalid.location)+\(invalid.length)")
             p.origin = "storage"
@@ -115,7 +163,7 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
     }
 
     override func invalidateGlyphs(forCharacterRange r: NSRange, changeInLength d: Int, actualCharacterRange out: NSRangePointer?) {
-        guard let p = h1, p.active else {
+        guard let p = h2, p.active else {
             return super.invalidateGlyphs(forCharacterRange: r, changeInLength: d, actualCharacterRange: out)
         }
         p.add("glyphReqC", r)
@@ -126,7 +174,7 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
     }
 
     override func invalidateLayout(forCharacterRange r: NSRange, actualCharacterRange out: NSRangePointer?) {
-        guard let p = h1, p.active else {
+        guard let p = h2, p.active else {
             return super.invalidateLayout(forCharacterRange: r, actualCharacterRange: out)
         }
         p.add("layoutReqC", r)
@@ -137,14 +185,17 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
     }
 
     override func invalidateDisplay(forCharacterRange r: NSRange) {
-        h1?.add("displayC", r)
-        h1?.displayDepth += 1
+        h2?.add("displayC", r)
+        h2?.displayDepth += 1
         super.invalidateDisplay(forCharacterRange: r)
-        h1?.displayDepth -= 1
+        h2?.displayDepth -= 1
     }
 
     override func setLineFragmentRect(_ rect: NSRect, forGlyphRange r: NSRange, usedRect used: NSRect) {
-        if let p = h1, p.active { p.fragments.add(r) }
+        if let p = h2, p.active {
+            p.boundary(r.location)
+            p.fragments.add(r)
+        }
         super.setLineFragmentRect(rect, forGlyphRange: r, usedRect: used)
     }
     #endif
@@ -207,7 +258,7 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
     ) -> Int {
         guard let storage = textStorage else { return 0 }
         #if DEBUG
-        let probe = h1?.active == true ? h1 : nil
+        let probe = h2?.active == true ? h2 : nil
         probe?.glyphs(glyphRange, aFont)
         #endif
         let count = glyphRange.length
@@ -223,7 +274,11 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
             let index = charIndexes[i]
             guard index < length else { continue }
             #if DEBUG
-            if let probe, index < probe.hits.count { probe.hits[index] += 1 }
+            if let probe, index >= 0, index < probe.hits.count {
+                probe.hits[index] += 1
+                probe.low = min(probe.low, index)
+                probe.high = max(probe.high, index)
+            }
             #endif
             if !NSLocationInRange(index, objectRun) {
                 #if DEBUG
@@ -298,7 +353,7 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
         guard let storage = textStorage else { return nil }
         let characters = characterRange(forGlyphRange: glyphRange, actualGlyphRange: nil)
         #if DEBUG
-        if let p = h1, p.active { p.proposed.add(characters) }
+        if let p = h2, p.active { p.proposed.add(characters) }
         #endif
         var found: (Int, EditorObject)?
         storage.enumerateAttribute(.notebookObject, in: characters) { value, range, stop in

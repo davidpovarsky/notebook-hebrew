@@ -460,11 +460,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     static let wholeLayoutLimit = 20_000
 
     private func updateLayoutMode(for length: Int) {
-        #if DEBUG
-        let partial = length > Self.wholeLayoutLimit || layoutManager.h1?.variant == "partial"
-        #else
         let partial = length > Self.wholeLayoutLimit
-        #endif
         if layoutManager.allowsNonContiguousLayout != partial { layoutManager.allowsNonContiguousLayout = partial }
     }
 
@@ -551,7 +547,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     public func textStorage(_ textStorage: NSTextStorage, didProcessEditing editedMask: NSTextStorageEditActions, range editedRange: NSRange, changeInLength delta: Int) {
         guard editedMask.contains(.editedCharacters), !isApplyingStyle else { return }
         #if DEBUG
-        layoutManager.h1?.add("edited", editedRange)
+        layoutManager.h2?.add("edited", editedRange)
         #endif
         inspectionGeneration &+= 1
         #if os(iOS)
@@ -633,17 +629,42 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
                 MarkdownStyler.style(storage, document: document, lines: lines, environment: environment)
                 // The edit's own fixing ran before the styling, which undid it: an emoji got the text's font.
                 #if DEBUG
-                layoutManager.h1?.add("fix", scope)
+                layoutManager.h2?.add("fix", scope)
                 #endif
                 storage.fixAttributes(in: scope)
             }
             revealAnimator.reapply(to: storage)
-            #if DEBUG
-            if let p = layoutManager.h1, p.active { p.inject?(storage) }
-            #endif
         }
         isApplyingStyle = false
+        #if DEBUG
+        if !isLoading, let p = layoutManager.h2, p.active, p.variant == "inside" {
+            // Before processEditing the glyph tree is still in old coordinates. Never request layout or display here.
+            let limit = min(storage.length, storage.length - delta)
+            let previous = p.origin
+            p.origin = "inside"
+            for i in lines {
+                let r = document.lines[i].fullRange
+                let safe = NSIntersectionRange(r, NSRange(location: 0, length: limit))
+                p.add("intended", r)
+                guard safe.length > 0 else { continue }
+                layoutManager.invalidateGlyphs(forCharacterRange: safe, changeInLength: 0, actualCharacterRange: nil)
+                layoutManager.invalidateLayout(forCharacterRange: safe, actualCharacterRange: nil)
+            }
+            p.origin = previous
+        } else if !isLoading, let p = layoutManager.h2, p.active, p.variant == "prose" {
+            let plain = document.syntax == .markdown && oldDocument.syntax == .markdown &&
+                lineDelta == 0 && lines.count == 1 && lines.allSatisfy { i in
+                    let a = oldDocument.lines[i], b = document.lines[i]
+                    return a.kind == .paragraph && b.kind == .paragraph &&
+                        a.block == nil && b.block == nil && a.spans.isEmpty && b.spans.isEmpty &&
+                        !embeddedLines.contains(i)
+                }
+            if plain { p.add("skipProse", document.lines[lines[0]].fullRange) }
+            else { invalidateGlyphs(of: lines) }
+        } else if !isLoading { invalidateGlyphs(of: lines) }
+        #else
         if !isLoading { invalidateGlyphs(of: lines) }
+        #endif
         #if os(iOS)
         textView.reader.textChanged(LineMoves(from: oldDocument, to: document, in: storage.mutableString, edited: editedRange, removed: removed))
         textView.reader.invalidate()
@@ -658,6 +679,21 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         for index in lines where index < document.lines.count {
             let line = document.lines[index].fullRange
             let end = min(storage.length, line.upperBound)
+            #if DEBUG
+            if let p = layoutManager.h2, p.active, end > line.location {
+                let r = NSRange(location: line.location, length: end - line.location)
+                if p.variant == "noBreak" {
+                    let content = document.lines[index].range
+                    if content.length > 0 { pendingGlyphs.insert(integersIn: content.location..<content.upperBound) }
+                    p.add("trimmed", r)
+                    continue
+                }
+                if let filtered = p.filtered(storage, r) {
+                    pendingGlyphs.formUnion(filtered)
+                    continue
+                }
+            }
+            #endif
             if end > line.location { pendingGlyphs.insert(integersIn: line.location..<end) }
         }
         flushGlyphs()
@@ -667,6 +703,13 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     func invalidateGlyphs(in ranges: [NSRange]) {
         for range in ranges where range.upperBound <= storage.length {
             let line = nsText.lineRange(for: range)
+            #if DEBUG
+            if let p = layoutManager.h2, p.active, line.length > 0,
+               let filtered = p.filtered(storage, line) {
+                pendingGlyphs.formUnion(filtered)
+                continue
+            }
+            #endif
             if line.length > 0 { pendingGlyphs.insert(integersIn: line.location..<line.upperBound) }
         }
         flushGlyphs()
@@ -691,11 +734,37 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         for run in pending.rangeView where run.lowerBound < storage.length {
             let range = NSRange(location: run.lowerBound, length: min(run.upperBound, storage.length) - run.lowerBound)
             #if DEBUG
-            let probe = layoutManager.h1
-            if let probe, probe.active, probe.variant == "noFlush" { probe.add("skippedFlush", range); continue }
-            let old = probe?.origin
-            probe?.origin = "flush"
-            defer { if let old { probe?.origin = old } }
+            if let p = layoutManager.h2, p.active {
+                let previous = p.origin
+                defer { p.origin = previous }
+                p.origin = "flush"
+                p.add("pending", range)
+                let mode = p.variant
+                if mode == "none" { continue }
+                if mode == "ensureFirst" {
+                    p.origin = "ensureFirst"
+                    let paragraph = storage.mutableString.paragraphRange(for: range)
+                    p.add("paragraph", paragraph)
+                    layoutManager.ensureLayout(forCharacterRange: paragraph)
+                    p.origin = "flush"
+                }
+                if !["layout", "display", "layoutDisplay"].contains(mode) {
+                    layoutManager.invalidateGlyphs(forCharacterRange: range, changeInLength: 0, actualCharacterRange: nil)
+                }
+                if !["glyph", "display", "glyphDisplay"].contains(mode) {
+                    layoutManager.invalidateLayout(forCharacterRange: range, actualCharacterRange: nil)
+                }
+                if !["glyph", "layout", "pair"].contains(mode) {
+                    layoutManager.invalidateDisplay(forCharacterRange: range)
+                }
+                if mode == "ensureAfter" {
+                    p.origin = "ensureAfter"
+                    let paragraph = storage.mutableString.paragraphRange(for: range)
+                    p.add("paragraph", paragraph)
+                    layoutManager.ensureLayout(forCharacterRange: paragraph)
+                }
+                continue
+            }
             #endif
             layoutManager.invalidateGlyphs(forCharacterRange: range, changeInLength: 0, actualCharacterRange: nil)
             layoutManager.invalidateLayout(forCharacterRange: range, actualCharacterRange: nil)
@@ -983,7 +1052,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
             for range in old + target.ranges + folding.appearing + folding.disappearing where range.upperBound <= storage.length {
                 let lineRange = nsText.lineRange(for: range)
                 #if DEBUG
-                let probe = layoutManager.h1, oldOrigin = layoutManager.h1?.origin
+                let probe = layoutManager.h2, oldOrigin = layoutManager.h2?.origin
                 probe?.origin = "reveal"
                 defer { if let oldOrigin { probe?.origin = oldOrigin } }
                 #endif
@@ -1205,7 +1274,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     func selectionNeedsDisplay() {
         let now = selectedRanges
         #if DEBUG
-        let p = layoutManager.h1, old = layoutManager.h1?.origin
+        let p = layoutManager.h2, old = layoutManager.h2?.origin
         p?.origin = "selection"
         #endif
         linesNeedDisplay(displayedSelection + now)

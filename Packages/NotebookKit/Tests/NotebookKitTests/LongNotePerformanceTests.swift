@@ -3,7 +3,6 @@ import AppKit
 #else
 import UIKit
 #endif
-import CoreText
 import Darwin
 import XCTest
 @testable import NotebookKit
@@ -54,36 +53,209 @@ final class LongNotePerformanceTests: XCTestCase {
     }
 
     #if DEBUG
-    func testH1Baseline() async throws {
-        for language in ["he", "en"] {
-            for size in [100, 200, 400] {
-                try await measureNote(language: language, lines: size, passes: 1, h1: "base")
+    private var variants: [String] {
+        ["base", "none", "glyph", "layout", "display", "pair", "glyphDisplay", "layoutDisplay",
+         "runs", "ensureFirst", "ensureAfter", "skipPlain", "noBreak", "prose"]
+    }
+
+    func testH2Performance() async throws { try await performance(variants) }
+    func testH2Correctness() async throws { try await correctness(variants) }
+
+    // Keep the in-edit experiment in separate processes from the normal deferred flush matrix.
+    func testH2InsidePerformance() async throws { try await performance(["inside"]) }
+    func testH2InsideCorrectness() async throws { try await correctness(["inside"]) }
+
+    private func performance(_ modes: [String]) async throws {
+        for variant in modes {
+            for language in ["he", "en"] {
+                try await measureNote(language: language, lines: 200, passes: 1, h2: variant)
             }
         }
     }
 
-    func testH1Threshold() async throws {
-        for language in ["en", "he"] {
-            for size in [1540, 1700] {
-                try await measureNote(language: language, lines: size, passes: 1, h1: "base")
-            }
-            try await measureNote(language: language, lines: 200, passes: 1, h1: "partial")
+    private var example: String {
+        "Top\n\nאבג abc\n\nSee **bold** here\n\n- [ ] רשימה\n\n- marker\n\n| Key | Does |\n|---|---|\n| Up | Moves |\n\nmore"
+    }
+
+    private func correctness(_ modes: [String]) async throws {
+        let settings = NotebookSettings.shared
+        let saved = settings.editsTablesAsMarkdown
+        defer { settings.editsTablesAsMarkdown = saved }
+        for variant in modes {
+            settings.editsTablesAsMarkdown = true
+            let n = example.components(separatedBy: "\n").count
+            try await measureNote(language: "check", lines: n, passes: 1, h2: variant)
         }
     }
 
-    func testH1Factors() async throws {
-        for variant in ["natural", "ltr", "right", "font", "plain", "noProtect", "noFlush", "noStyle"] {
-            try await measureNote(language: "he", lines: 200, passes: 1, h1: variant)
-        }
-        try await measureNote(language: "en", lines: 200, passes: 1, h1: "rtl")
+    private struct Fragment: Equatable {
+        let range: NSRange
+        let rect: CGRect
+        let used: CGRect
     }
 
-    func testH1Attributes() async throws {
-        for language in ["en", "he"] {
-            for variant in ["sameStyle", "equalStyle", "sameEmbedding", "equalEmbedding", "tailBase", "tailEmbedding", "tailSpacing", "tailFont"] {
-                try await measureNote(language: language, lines: 200, passes: 1, h1: variant)
+    private struct State {
+        var glyphs = [CGGlyph]()
+        var properties = [NSLayoutManager.GlyphProperty]()
+        var chars = [Int]()
+        var fragments = [Fragment]()
+        var holes = 0
+        var caret = CGRect.null
+        var selection = NSRange()
+    }
+
+    private func snapshot(_ e: EditorController) -> State {
+        var s = State()
+        let lm = e.layoutManager
+        s.selection = e.selection
+        let n = lm.numberOfGlyphs
+        var i = 0
+        while i < n {
+            var r = NSRange()
+            let rect = lm.lineFragmentRect(forGlyphAt: i, effectiveRange: &r, withoutAdditionalLayout: true)
+            if rect.isEmpty || r.length == 0 || r.location == NSNotFound || r.upperBound <= i {
+                s.holes += 1
+                i += 1
+                continue
+            }
+            let used = lm.lineFragmentUsedRect(forGlyphAt: i, effectiveRange: nil, withoutAdditionalLayout: true)
+            s.fragments.append(Fragment(range: r, rect: rect, used: used))
+            i = r.upperBound
+        }
+        if n > 0 {
+            var ids = [CGGlyph](repeating: 0, count: n)
+            var props = [NSLayoutManager.GlyphProperty](repeating: [], count: n)
+            var chars = [Int](repeating: -1, count: n)
+            let read = lm.getGlyphs(in: NSRange(location: 0, length: n), glyphs: &ids, properties: &props,
+                                    characterIndexes: &chars, bidiLevels: nil)
+            XCTAssertEqual(read, n)
+            s.glyphs = ids
+            s.properties = props
+            s.chars = chars
+        }
+        // Query the native caret last, since the native view can request additional layout.
+        #if os(macOS)
+        if let window = e.textView.window {
+            let screen = e.textView.firstRect(forCharacterRange: s.selection, actualRange: nil)
+            let view = e.textView.convert(window.convertFromScreen(screen), from: nil)
+            if view.height > 0 {
+                s.caret = e.caretRect(proposed: CGRect(x: view.minX, y: view.minY, width: 1, height: view.height))
             }
         }
+        #else
+        if let pos = e.textView.position(from: e.textView.beginningOfDocument, offset: s.selection.location) {
+            s.caret = e.textView.caretRect(for: pos)
+        }
+        #endif
+        return s
+    }
+
+    private func differences<T: Equatable>(_ a: [T], _ b: [T]) -> Int {
+        abs(a.count - b.count) + zip(a, b).filter { $0.0 != $0.1 }.count
+    }
+
+    private func checkActions(_ e: EditorController, _ p: H2Probe, platform: String) {
+        let lm = e.layoutManager
+        e.marksShowOverride = true
+        func find(_ text: String) -> NSRange { e.storage.mutableString.range(of: text) }
+        func at(_ i: Int) -> NSRange { NSRange(location: i, length: 0) }
+        func settle() {
+            e.styleAnimator.complete()
+            e.revealAnimator.complete()
+            e.flushGlyphs()
+            layoutViewport(e)
+        }
+        func warm(_ i: Int) {
+            e.setSelection(at(i))
+            settle()
+            lm.ensureLayout(for: e.container)
+            XCTAssertEqual(e.selection, at(i))
+        }
+        func control(_ i: Int) -> Bool {
+            lm.propertyForGlyph(at: lm.glyphIndexForCharacter(at: i)).contains(.controlCharacter)
+        }
+        func rtl(_ i: Int) -> Bool {
+            (e.storage.attribute(.paragraphStyle, at: i, effectiveRange: nil) as? NSParagraphStyle)?.baseWritingDirection == .rightToLeft
+        }
+        var failures = 0
+        func check(_ name: String, _ r: NSRange, _ replacement: String? = nil, expected: () -> Bool) {
+            let target = at(r.location + (replacement?.utf16.count ?? 0))
+            let text = replacement.map { e.storage.mutableString.replacingCharacters(in: r, with: $0) } ?? e.text
+            p.reset(max(text.utf16.count, e.storage.length) + 1)
+            p.prepare(e.storage, replacing: r, by: replacement?.utf16.count ?? 0)
+            p.active = true
+            if let replacement {
+                XCTAssertTrue(e.replace(r, with: replacement, select: target))
+            } else {
+                e.setSelection(target)
+            }
+            settle()
+            p.active = false
+            // Freeze the incremental result before any semantic queries or reference invalidation.
+            let a = snapshot(e)
+            let semantic = expected() && e.text == text && a.selection == target
+            let all = NSRange(location: 0, length: e.storage.length)
+            lm.invalidateGlyphs(forCharacterRange: all, changeInLength: 0, actualCharacterRange: nil)
+            lm.invalidateLayout(forCharacterRange: all, actualCharacterRange: nil)
+            lm.ensureLayout(for: e.container)
+            layoutViewport(e)
+            let b = snapshot(e)
+            let props = differences(a.properties, b.properties)
+            let ids = differences(a.glyphs, b.glyphs)
+            let mapping = differences(a.chars, b.chars)
+            let lines = differences(a.fragments, b.fragments)
+            let valid = !a.caret.isNull && !b.caret.isNull && a.caret.height > 0 && b.caret.height > 0
+            let caret = valid && a.caret == b.caret ? 0 : 1
+            let selection = a.selection == b.selection && b.selection == target ? 0 : 1
+            let behavior = semantic && expected() ? 0 : 1
+            let count = props + ids + mapping + lines + caret + selection + behavior
+            failures += count
+            print("H2CHECK platform=\(platform) variant=\(p.variant) action=\(name) mismatch=\(count) " +
+                  "props=\(props) ids=\(ids) map=\(mapping) fragments=\(lines) holes=\(a.holes)/\(b.holes) " +
+                  "caret=\(caret) selection=\(selection) semantic=\(behavior) calls=\(p.generated.calls) " +
+                  "before=\(a.caret) full=\(b.caret) \(p.summary())")
+        }
+
+        let bold = find("**bold**").location
+        warm(0)
+        check("reveal", at(bold + 3)) { !control(bold) && !control(bold + 7) }
+        check("hide", at(0)) { control(bold) && control(bold + 7) }
+        let box = find("[ ]").location
+        let word = find("רשימה").location
+        warm(word + 1)
+        check("rtlChecklist", at(word + 1), "ט") {
+            rtl(word) && control(box) && lm.rect(forObjectAt: box, origin: e.textOrigin) != nil
+        }
+        let bullet = find("- marker").location
+        warm(bullet + 2)
+        XCTAssertTrue(control(bullet))
+        check("deleteLastMarker", NSRange(location: bullet, length: 2), "") {
+            !control(bullet) && lm.object(at: bullet) == nil
+        }
+        let first = find("אבג").location
+        warm(first)
+        XCTAssertTrue(rtl(first))
+        check("firstStrongLTR", NSRange(location: first, length: 1), "A") {
+            (e.storage.attribute(.paragraphStyle, at: first, effectiveRange: nil) as? NSParagraphStyle)?.baseWritingDirection == .leftToRight
+        }
+        check("firstStrongRTL", NSRange(location: first, length: 1), "א") { rtl(first) }
+        let cell = find("Moves").location
+        let header = find("Key").location
+        warm(0)
+        check("openSource", at(cell + 1)) { e.activeBlock != nil && !control(header) && !control(cell) }
+        check("closeSource", at(e.storage.length)) { e.activeBlock == nil && control(header) && control(cell) }
+        let tail = find("\n\nmore")
+        check("reopenByDeletion", tail, "") { e.activeBlock != nil && !control(header) && !control(cell) }
+
+        warm(0)
+        NotebookSettings.shared.editsTablesAsMarkdown = false
+        warm(0)
+        check("grid", at(cell + 1)) {
+            control(header) && e.tableCaretRect(at: cell + 1) != nil &&
+                e.storage.attribute(.notebookSoftBreak, at: find("|\n|---").location + 1, effectiveRange: nil) != nil
+        }
+        check("gridEdit", at(cell + 1), "ט") { control(header) && e.tableCaretRect(at: cell + 2) != nil }
+        print("H2TOTAL platform=\(platform) variant=\(p.variant) mismatch=\(failures)")
     }
 
     #if os(macOS)
@@ -91,67 +263,6 @@ final class LongNotePerformanceTests: XCTestCase {
     #else
     private typealias Face = UIFont
     #endif
-
-    private func configureH1(_ variant: String, _ editor: EditorController) throws -> H1Probe {
-        let p = H1Probe(variant)
-        editor.layoutManager.h1 = p
-        if variant == "font" {
-            let letters = Array("אבגדהוזחטיךכלםמןנסעףפץצקרשתAa0.".utf16)
-            func covers(_ face: Face) -> Bool {
-                var glyphs = [CGGlyph](repeating: 0, count: letters.count)
-                return CTFontGetGlyphsForCharacters(face as CTFont, letters, &glyphs, letters.count)
-            }
-            let name = try XCTUnwrap(["Arial", "ArialHebrew", "TimesNewRomanPSMT", "Helvetica"].first { name in
-                guard let face = Face(name: name, size: 16) else { return false }
-                return covers(face)
-            }, "No verified Hebrew face")
-            print("H1 font=\(name) body=\(EditorStyle.body.fontName) bodyCovers=\(covers(EditorStyle.body))")
-            p.transform = { storage, r in
-                var runs: [(NSRange, CGFloat)] = []
-                storage.enumerateAttribute(.font, in: r) { value, range, _ in
-                    if let face = value as? Face { runs.append((range, face.pointSize)) }
-                }
-                for (range, size) in runs { storage.addAttribute(.font, value: Face(name: name, size: size)!, range: range) }
-            }
-        }
-        if variant.hasPrefix("tail") || variant.hasPrefix("equal") || variant.hasPrefix("same") {
-            p.inject = { [weak editor, weak p] storage in
-                guard let editor, let p else { return }
-                let line = editor.document.lines[180]
-                var r = line.fullRange
-                let style = (storage.attribute(.paragraphStyle, at: r.location, effectiveRange: nil)
-                             as! NSParagraphStyle).mutableCopy() as! NSMutableParagraphStyle
-                var key = NSAttributedString.Key.paragraphStyle
-                var value: Any = style
-                switch variant {
-                case "sameStyle": value = storage.attribute(key, at: r.location, effectiveRange: nil)!
-                case "tailBase":
-                    style.baseWritingDirection = style.baseWritingDirection == .rightToLeft ? .leftToRight : .rightToLeft
-                case "tailSpacing": style.paragraphSpacing += 1
-                case "tailFont":
-                    key = .font
-                    let face = storage.attribute(key, at: r.location, effectiveRange: nil) as! Face
-                    value = Face.systemFont(ofSize: face.pointSize + 2)
-                case "tailEmbedding":
-                    key = .writingDirection
-                    r = line.range
-                    value = [NSWritingDirection.leftToRight.rawValue | NSWritingDirectionFormatType.embedding.rawValue]
-                case "sameEmbedding", "equalEmbedding":
-                    key = .writingDirection
-                    let search = editor.document.lines[184].range
-                    var run = NSRange()
-                    guard let old = storage.attribute(key, at: search.location, effectiveRange: &run) as? NSArray
-                    else { return XCTFail("Expected protected bold marker") }
-                    r = NSIntersectionRange(run, search)
-                    if variant == "sameEmbedding" { value = old } else { value = old.mutableCopy() }
-                default: break // equalStyle writes a fresh, equal copy.
-                }
-                p.add("injected", r)
-                storage.addAttribute(key, value: value, range: r)
-            }
-        }
-        return p
-    }
 
     private typealias Attr = [NSAttributedString.Key: Any]
     private func suffix(_ storage: NSTextStorage, from start: Int) -> [Attr] {
@@ -181,16 +292,18 @@ final class LongNotePerformanceTests: XCTestCase {
         }.joined(separator: " ")
     }
 
-    private func h1Key(_ p: H1Probe, editor: EditorController, key: String, tag: String) {
+    private func h2Key(_ p: H2Probe, editor: EditorController, key: String, tag: String) {
         let lm = editor.layoutManager, storage = editor.storage
         let offset = editor.selection.location
-        XCTAssertEqual(lm.allowsNonContiguousLayout, storage.length > 20_000 || p.variant == "partial")
+        XCTAssertEqual(lm.allowsNonContiguousLayout, storage.length > 20_000)
         let before = suffix(storage, from: offset)
-        let viewport = H1Probe(p.variant)
+        let viewport = H2Probe(p.variant)
         viewport.origin = "view"
+        p.prepare(storage, replacing: editor.selection, by: 1)
+        viewport.oldSpecial = p.oldSpecial
         p.reset(storage.length + 1)
         viewport.reset(storage.length + 1)
-        lm.h1 = p
+        lm.h2 = p
         p.active = true
         let inputMS = milliseconds {
             #if os(macOS)
@@ -200,18 +313,17 @@ final class LongNotePerformanceTests: XCTestCase {
             #endif
         }
         p.active = false
-        lm.h1 = viewport
+        lm.h2 = viewport
         viewport.active = true
         let layoutMS = milliseconds { self.layoutViewport(editor) }
         viewport.active = false
-        lm.h1 = p
-        XCTAssertEqual(lm.allowsNonContiguousLayout, storage.length > 20_000 || p.variant == "partial")
+        lm.h2 = p
+        XCTAssertEqual(lm.allowsNonContiguousLayout, storage.length > 20_000)
         let start = offset + 1
         guard storage.length >= start, editor.selection == NSRange(location: start, length: 0),
               storage.mutableString.substring(with: NSRange(location: offset, length: 1)) == key else {
             return XCTFail("Wrong insertion or selection \(tag)")
         }
-        if p.inject != nil { XCTAssertTrue(p.events.keys.contains { $0.hasSuffix(".injected") }) }
         let end = storage.mutableString.lineRange(for: NSRange(location: offset, length: 1)).upperBound
         let after = suffix(storage, from: start)
         let diff = attrDiff(before, after, start: start, next: end)
@@ -224,21 +336,28 @@ final class LongNotePerformanceTests: XCTestCase {
         let tail = visits.dropFirst(end)
         let coverage = tail.filter { $0 > 0 }.count
         let sets = p.fragments.calls + viewport.fragments.calls
-        print("H1 \(tag) calls=\(calls) glyphs=\(total) uniqueG=\(unique) fragments=\(sets) " +
+        print("H2 \(tag) calls=\(calls) glyphs=\(total) uniqueG=\(unique) fragments=\(sets) " +
               "tailVisits=\(tail.reduce(0, +)) tailAnchors=\(coverage) peak=\(visits.max() ?? 0) edit=\(offset)+1 lineEnd=\(end) partial=\(lm.allowsNonContiguousLayout) " +
               "base=\(style.baseWritingDirection.rawValue) align=\(style.alignment.rawValue) face=\(face?.fontName ?? "-") \(diff)")
-        print("H1 \(tag) input_ms=\(format(inputMS)) \(p.summary())")
-        print("H1 \(tag) viewport_ms=\(format(layoutMS)) \(viewport.summary())")
+        print("H2 \(tag) input_ms=\(format(inputMS)) \(p.summary())")
+        print("H2 \(tag) viewport_ms=\(format(layoutMS)) \(viewport.summary())")
+        if p.variant == "base", key == "ט" {
+            viewport.boundary(-1)
+            print("H2CUTS \(tag) \(viewport.cuts.joined(separator: " "))")
+        }
+        if p.variant == "prose" {
+            XCTAssertGreaterThan(calls, 0, tag)
+            XCTAssertTrue(p.events.keys.contains { $0.hasSuffix(".skipProse") })
+            XCTAssertLessThan(calls, 256, tag)
+        }
         assertCaretVisible(editor, at: tag)
     }
     #endif
 
-    private func measureNote(language: String, lines: Int, passes: Int, h1: String? = nil) async throws {
-        var source = note(hebrew: language == "he", lines: lines)
+    private func measureNote(language: String, lines: Int, passes: Int, h2: String? = nil) async throws {
+        var source = note(hebrew: language == "he", lines: max(lines, 20))
         #if DEBUG
-        if h1 == "plain" {
-            source = String(source.map { $0.isWhitespace || ($0 >= "א" && $0 <= "ת") ? $0 : "א" })
-        }
+        if language == "check" { source = example }
         #endif
         #if os(macOS)
         // EditorHarness.init settles for a fixed interval and warms layout before focus has necessarily settled.
@@ -280,12 +399,19 @@ final class LongNotePerformanceTests: XCTestCase {
         #endif
 
         #if DEBUG
-        let probe = try h1.map { try configureH1($0, editor) }
-        defer { editor.layoutManager.h1 = nil }
+        let probe = h2.map { H2Probe($0) }
+        editor.layoutManager.h2 = probe
+        defer { editor.layoutManager.h2 = nil }
         #endif
         editor.load(text: source, folder: nil, title: "Trip", meta: "")
         editor.makeTextFirstResponder()
         guard try await ready(editor, source: source, lines: lines) else { return }
+        #if DEBUG
+        if let probe, language == "check" {
+            checkActions(editor, probe, platform: platform)
+            return
+        }
+        #endif
         let label = "platform=\(platform) lang=\(language) lines=\(lines) utf16=\(editor.storage.length) " +
             "width=\(editor.visibleRect.width) height=\(editor.visibleRect.height) topInset=\(editor.topInset) bottomInset=\(editor.bottomInset)"
         let keys = String(repeating: language == "he" ? "טקסט " : "text ", count: 4)
@@ -317,8 +443,7 @@ final class LongNotePerformanceTests: XCTestCase {
 
             #if DEBUG
             if let p = probe {
-                for (position, offset) in positions {
-                    if position != "start", p.variant != "base" || lines != 200 { continue }
+                for (position, offset) in positions where position != "end" {
                     let caret = NSRange(location: offset, length: 0)
                     editor.setSelection(caret)
                     editor.layoutManager.ensureLayout(for: editor.container)
@@ -327,13 +452,12 @@ final class LongNotePerformanceTests: XCTestCase {
                     XCTAssertEqual(editor.selection, caret)
                     assertCaretVisible(editor, at: position)
                     let key = language == "he" ? "ט" : "t"
-                    let count = lines == 200 && p.variant == "base" ? 2 : 1
-                    for number in 1...count {
+                    for number in 1...2 {
                         let tag = "\(label) variant=\(p.variant) pos=\(position) key=\(number)"
-                        h1Key(p, editor: editor, key: key, tag: tag)
+                        h2Key(p, editor: editor, key: key, tag: tag)
                     }
-                    guard editor.replace(NSRange(location: offset, length: count), with: "", select: caret),
-                          editor.text == source else { return XCTFail("H1 restore failed") }
+                    guard editor.replace(NSRange(location: offset, length: 2), with: "", select: caret),
+                          editor.text == source else { return XCTFail("H2 restore failed") }
                 }
                 return
             }
@@ -446,7 +570,7 @@ final class LongNotePerformanceTests: XCTestCase {
         let origin = editor.textOrigin
         let rect = editor.visibleRect.offsetBy(dx: -origin.x, dy: -origin.y)
         #if DEBUG
-        if let p = editor.layoutManager.h1, p.active { p.origin = "ensure" }
+        if let p = editor.layoutManager.h2, p.active { p.origin = "ensure" }
         #endif
         editor.layoutManager.ensureLayout(forBoundingRect: rect, in: editor.container)
     }
