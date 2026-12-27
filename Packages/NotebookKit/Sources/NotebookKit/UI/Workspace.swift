@@ -3383,22 +3383,52 @@ extension Workspace: EditorControllerDelegate {
     }
 }
 
-/// Render a dismissal before presenting the same question again, even when the answer finished in one turn.
+/// Asks about each conflict. Two alerts can't follow each other in one update: SwiftUI then sees one that never went
+/// away and shows nothing, and the note stays unsaved without a word. So the next one waits until the last is gone.
 struct ConflictAlert: ViewModifier {
     let workspace: Workspace
-    @State private var revision = 0
+    @State private var isShown = false
+    @State private var asked = Asked()
+    @State private var isLeaving = false
+
+    private struct Asked: Equatable {
+        var note: ObjectIdentifier?
+        var revision = 0
+    }
+
+    private struct Turn: Equatable {
+        var current: Asked?
+        var isShown: Bool
+    }
+
+    /// The question there is now, if any.
+    private var current: Asked? {
+        workspace.conflictQuestion.map { Asked(note: ObjectIdentifier($0.document), revision: $0.document.conflictRevision) }
+    }
 
     func body(content: Content) -> some View {
-        let current = workspace.note?.conflictRevision ?? 0
-        let question = workspace.conflictQuestion(at: revision)
-        content.alert(conflictTitle, isPresented: Binding(get: { question != nil }, set: { _ in }), presenting: question) { question in
+        content.alert(conflictTitle, isPresented: $isShown, presenting: workspace.conflictQuestion(at: asked.revision)) { question in
             Button(String(localized: "Keep Both", bundle: .module)) { workspace.resolveConflict(.keepBoth, for: question) }
             Button(String(localized: "Keep This Version", bundle: .module)) { workspace.resolveConflict(.keepThis, for: question) }
             Button(String(localized: "Use the Other Version", bundle: .module)) { workspace.resolveConflict(.takeOther, for: question) }
         } message: { question in
             Text(String(localized: "It changed on \(question.conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.", bundle: .module))
         }
-        .onChange(of: current, initial: true) { _, value in revision = value }
+        .onChange(of: isShown) { _, shown in if !shown { isLeaving = true } }
+        .task(id: Turn(current: current, isShown: isShown)) {
+            if isShown {
+                // Answered, or changed again meanwhile: this one goes first.
+                if current != asked { isShown = false }
+                return
+            }
+            if isLeaving {
+                do { try await Task.sleep(for: .milliseconds(600)) } catch { return }
+                isLeaving = false
+            }
+            guard let current else { return }
+            asked = current
+            isShown = true
+        }
     }
 
     private var conflictTitle: String {

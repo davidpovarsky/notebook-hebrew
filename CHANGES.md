@@ -23,6 +23,23 @@ An entry looks like this:
 
 Changes made before 2026-12-26 are in the Git history, the changelog and the fork decisions.
 
+## Editor
+
+### 2026-12-27: Keep typing in a plain Hebrew paragraph local
+
+- **Before:** after TextKit handled an edit, the editor asked it to regenerate glyphs, lay out and redraw the
+  restyled lines. In bidirectional text that second request could lay out the rest of a long note.
+- **Now:** `EditorController` saves the character range before attribute fixing can widen it through the newline.
+  It skips the extra request only for one restyled Markdown paragraph that was plain before and remains plain.
+  It checks the edited line for stored controls, including hidden stars left by a horizontal rule. Replacing all
+  the old content leaves no characters to check, so it refreshes. A line break, missing or repeated edit capture,
+  marked input (including UIKit replacement commits), unsettled animation or pending work also keeps the refresh.
+- **Why:** `daa8fc1f2` fixed a table whose source stayed hidden when Backspace reopened it. `964500df3` uses
+  the same queue to hide marks when folding finishes. Both still need fresh glyphs.
+- **Don't break:** lists, checkboxes, headings, lines with any mark or link, table source, embeds, metadata and
+  AsciiDoc still refresh. Preserve queued ranges, Undo and Redo, composition and mixed-direction selections.
+  `PlainParagraphGlyphTests` checks the edit decision and bounds glyph and layout calls in a 200-line Hebrew note.
+
 ## Assistant (Navon)
 
 ### 2026-12-26: Navon's fixes for the first message, for saving a provider and for too little address space
@@ -253,6 +270,8 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   bytes elsewhere before cleanup. Recheck plain close snapshots against disk.
 - Embedded navigation, close and quit wait for a successful flush. Recheck all renderers before
   Use Other. After three unsettled drains or a stale answer, show the pending question again.
+- `ConflictAlert` lets one alert leave the screen before the next comes. Shown again in the same update, SwiftUI
+  showed none, and the note stayed unsaved without a word. Only a real screen shows it: ConflictScreenTests.
 - **Why:** A read or another edit can arrive between an answer and its write. A write failure alone
   supplies no new version to choose between.
 - **Don't break:** Preserve the three existing answers and alert text, automatic merges outside a choice,
