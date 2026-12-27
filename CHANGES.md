@@ -76,6 +76,27 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 - **Don't break:** Only the fresh trigger may claim the next batch. Replay must leave exactly 338 distinct notes.
   See `testSavedBatchIsVisibleAndFencedManualResumeCompletes338WithoutDuplicates`.
 
+### 2026-12-26: Restore twelve preserved regression tests
+
+- **Before:** The package tests covered parts of cancellation, replay and rich import, leaving gaps at the app
+  boundary, across process exits and after reopening stored notes.
+- **Now:** NotebookKitTests adds six Apple Notes service and writer cases, a macOS XCTest child-process helper,
+  two rich archive suites and two cases in RichNotesImportTests. NotesSyncRestartRecoveryTests adds two
+  fresh-engine cases in NotesSyncKit. The previously opt-in concurrent writer and interrupted cancellation
+  cases now start their own child XCTest processes automatically on macOS.
+  AppleNotesTestHost starts and stops only its own children, gives each five seconds to exit, and keeps their folder
+  and settings if an exit isn't confirmed. Product code is unchanged.
+- **Why:** Exercise the real commit lock, permission loss, cancellation and restart while checking file bytes,
+  receipts, outgoing claims, formatting and conflict copies together.
+- **Don't break:** Only the current writer can commit. Preserve prior ACKs, uncertain sends, local edits, links
+  and original assets.
+- **Missing pictures:** On 2026-12-26 the project coordinator chose to keep the existing behavior. David
+  has not yet reviewed this choice. RichNotesMissingResourceTests now checks that both notes enter the
+  completed batch receipt, the affected note keeps its text and original archive, and its companion file
+  records `missingEmbeddedResource`. Preparing the same manifest again must leave the files unchanged
+  and request no new export. The alternative was to leave the affected note unacknowledged so sync
+  would retry it. That could repeat on every sync if the picture never arrives.
+
 ## Saving notes
 
 ### 2026-12-26: Wait for the save queued behind the recovery copy
