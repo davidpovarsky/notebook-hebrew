@@ -49,13 +49,36 @@ extension NotesSyncEngine {
             guard let data = try NotesSyncDurableFile.readCheckpoint(at: sessionURL) else { return nil }
             guard data.count <= 32 * 1024 * 1024 else { throw NotesSyncBatchError.invalidCheckpoint }
             let ledger = try JSONDecoder().decode(SessionLedger.self, from: data)
-            guard ledger.schemaVersion == 2, ledger.manifest.count <= 25_000,
-                  Set(ledger.manifest.map(\.identity)).count == ledger.manifest.count,
-                  ledger.committed.isSubset(of: Set(ledger.manifest.map(\.identity))) else {
+            guard ledger.schemaVersion == 2, ledger.manifest.count <= 25_000 else {
+                throw NotesSyncBatchError.invalidCheckpoint
+            }
+            let identities = Set(ledger.manifest.map(\.identity))
+            guard identities.count == ledger.manifest.count, ledger.committed.isSubset(of: identities),
+                  receiptsMatch(ledger) else {
                 throw NotesSyncBatchError.invalidCheckpoint
             }
             return ledger
         } catch { throw NotesSyncBatchError.invalidCheckpoint }
+    }
+
+    // A plausible count can still skip an unimported note if a committed identity was swapped.
+    private func receiptsMatch(_ ledger: SessionLedger) -> Bool {
+        var remaining = ledger.committed
+        var lastID: String?
+        for (id, commit) in ledger.receipts.sorted(by: { $0.value.envelope.leaseEpoch < $1.value.envelope.leaseEpoch }) {
+            let ack = commit.envelope
+            guard !commit.items.isEmpty, ack.sessionID == ledger.sessionID, ack.batchID == id,
+                  ack.receipt?.runID == id, ack.manifestRevision == ledger.manifestRevision,
+                  ack.leaseEpoch <= ledger.leaseEpoch else { return false }
+            for item in commit.items {
+                guard remaining.remove(item.identity) != nil else { return false }
+            }
+            guard ack.checkpoint == NotesSyncCheckpoint(sessionID: ledger.sessionID,
+                manifestRevision: ledger.manifestRevision, cursor: ledger.committed.count - remaining.count,
+                leaseEpoch: ack.leaseEpoch, receiptID: id) else { return false }
+            lastID = id
+        }
+        return remaining.isEmpty && lastID == ledger.lastReceiptID
     }
 
     private func storeSession(_ ledger: SessionLedger) throws {

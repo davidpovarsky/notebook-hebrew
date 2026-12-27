@@ -124,6 +124,32 @@ final class NotesSyncBatchTests: XCTestCase {
         XCTAssertNotNil(queue.claim)
     }
 
+    func testCommittedIdentitiesMustMatchDurableReceipts() async throws {
+        let (destination, state, engine) = try fixture()
+        let items = manifest(2)
+        let prepared = try await engine.prepareBatch(.init(manifest: items), batchSize: 1)
+        let content = try await notes(engine, prepared)
+        let ack = try await engine.commitBatch(prepared, notes: content)
+        let url = state.appendingPathComponent("session-v2.json")
+        let valid = try Data(contentsOf: url)
+        let ledger = try JSONDecoder().decode(NotesSyncEngine.SessionLedger.self, from: valid)
+        var missing = ledger, extra = ledger, swapped = ledger
+        missing.receipts.removeAll()
+        extra.committed = Set(items.map(\.identity))
+        swapped.committed = extra.committed.subtracting(ledger.committed)
+        let reopened = NotesSyncEngine(destination: destination, stateFolder: state) { text, _, _ in text }
+        for broken in [missing, extra, swapped] {
+            let bytes = try JSONEncoder().encode(broken)
+            try bytes.write(to: url)
+            do { _ = try await reopened.prepareBatch(.init(manifest: items)); XCTFail("Trusted unverified cursor") }
+            catch NotesSyncBatchError.invalidCheckpoint {}
+            XCTAssertEqual(try Data(contentsOf: url), bytes)
+        }
+        try valid.write(to: url)
+        let recovered = try await reopened.currentCheckpoint()
+        XCTAssertEqual(recovered, ack.checkpoint)
+    }
+
     func testAllBatchBoundariesAndReorderedInventory() async throws {
         for count in [0, 1, 99, 100, 101, 200, 201] {
             let (_, _, engine) = try fixture()

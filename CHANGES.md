@@ -142,6 +142,15 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Apple Notes sync
 
+### 2026-12-27: Check the saved import cursor against the batch receipts
+
+- **Before:** A decodable ledger could count an unimported note as committed or lose a receipt and still advance.
+- **Now:** NotesSyncBatches.swift checks each saved ACK against its batch, session and cumulative cursor in lease
+  order. Each committed identity must appear exactly once and the final receipt ID must match.
+- **Why:** Being a subset of the manifest does not prove those notes were saved.
+- **Don't break:** Reject missing, extra and substituted identities without rewriting the ledger. Keep valid
+  historical ACKs across pause, recovery and cancellation. See testCommittedIdentitiesMustMatchDurableReceipts.
+
 ### 2026-12-27: Distinguish a missing Notes checkpoint from first use
 
 - **Before:** Losing state.json after file commit could hide an uncertain send and create a duplicate note on retry.
