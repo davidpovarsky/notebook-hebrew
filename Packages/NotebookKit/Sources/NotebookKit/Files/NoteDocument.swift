@@ -744,13 +744,8 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     private func keepUnsaved() {
         let (mine, url, earlier) = (text, url, keptCopy)
         let mayStillBeWritten = !isClosed || retryTimer != nil || (decision != nil && wantsSave)
-        let protected = decision != nil && !mayStillBeWritten && earlier == nil ? preservation.verified : [:]
         work { finish in
             Self.fileQueue.addOperation {
-                // A displaced draft may already have a permanent, reported recovery in this folder.
-                if !protected.isEmpty, let file = protected[Data(SHA256.hash(data: Data(mine.utf8)))],
-                   Self.sameFile(file.deletingLastPathComponent(), UnsavedNotes.folder),
-                   (try? Data(contentsOf: file)) == Data(mine.utf8) { return finish(.failed) }
                 finish(.keptUnsaved(mine, at: UnsavedNotes.keep(mine, of: url, over: earlier), mayStillBeWritten: mayStillBeWritten))
             }
         }

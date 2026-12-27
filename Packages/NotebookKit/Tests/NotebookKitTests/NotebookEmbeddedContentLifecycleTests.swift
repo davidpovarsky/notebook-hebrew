@@ -1323,11 +1323,64 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
             // The primary itself cannot be replaced here. Keep answers stay pending.
             if answer == .takeOther { c.state("Next", saved: "Next") }
             else { c.state(c.draft, saved: c.base) }
-            c.note.close()
-            await NoteDocument.allWritten()
+            var expected = [other, local] + (answer == .keepBoth ? [new] : [])
+            if answer == .takeOther {
+                c.note.close()
+                await NoteDocument.allWritten()
+            } else {
+                expected += try await kbCloseWithReport(c)
+            }
             try c.files(new)
-            try kbRecovery(recovery, [other, local] + (answer == .keepBoth ? [new] : []))
+            try kbRecovery(recovery, expected)
         }
+    }
+
+    // A permanent recovery may duplicate an earlier safety copy. Count only the reported extra file.
+    private func kbCloseWithReport(_ c: KBCase) async throws -> [Data] {
+        let folder = UnsavedNotes.folder, previous = NoteDocument.onUnsaved
+        let before = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
+        var reports: [UnsavedNote] = []
+        NoteDocument.onUnsaved = { reports.append($0) }
+        defer {
+            NoteDocument.onUnsaved = previous
+            c.note.letGoOfUnsaved() // Don't strand teardown if both destinations unexpectedly refuse.
+        }
+        c.note.close()
+        await c.note.saved()
+        XCTAssertEqual(reports.count, 1)
+        let report = try XCTUnwrap(reports.first)
+        XCTAssertTrue(report.document === c.note)
+        XCTAssertFalse(report.mayStillBeWritten)
+        let copy = try XCTUnwrap(report.copy), draft = Data(c.draft.utf8)
+        XCTAssertTrue(FileNode.samePath(copy.deletingLastPathComponent(), folder))
+        XCTAssertEqual(Data(report.text.utf8), draft)
+        XCTAssertEqual(try Data(contentsOf: copy), draft)
+        return before.contains { FileNode.samePath($0, copy) } ? [] : [draft]
+    }
+
+    func testKB2RefusedPrimaryInsideUnsavedNotesReportsOnClose() async throws {
+        let c = try await kbPlain(.overlap)
+        let previous = UnsavedNotes.folder, delays = NoteDocument.retryDelays
+        UnsavedNotes.keep(in: c.first.deletingLastPathComponent())
+        NoteDocument.retryDelays = []
+        defer {
+            UnsavedNotes.keep(in: previous)
+            NoteDocument.retryDelays = delays
+        }
+        let next = Data("Next".utf8), siblings = [Data(c.remote.utf8), Data(c.draft.utf8)]
+        try FileOperations.replace(c.first, with: next)
+        try await kbHold(c, bytes: next) {}
+        await c.note.saved()
+        c.state(c.draft, saved: c.base, conflict: "Next")
+        try c.files(next, siblings)
+        let restore = try kbReadOnly(c.first)
+        defer { restore() }
+        c.workspace.resolveConflict(.keepThis)
+        await c.note.saved()
+        c.state(c.draft, saved: c.base)
+        XCTAssertGreaterThan(c.note.failedWrites, 0)
+        let extra = try await kbCloseWithReport(c)
+        try c.files(next, siblings + extra)
     }
 
     func testKB2RefusedFolderEmbeddedNavigationAndQuit() async throws {

@@ -217,8 +217,9 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   first. Before asking about a new change, verify earlier versions beside the note or in Unsaved
   Notes. If neither accepts a safety copy, keep the question open and the original intact.
 - A failed write to the original keeps the answer through ordinary retries and later edits. Plain
-  close keeps an unwritten draft in Unsaved Notes. Refresh temporary recovery on resign or suspension
-  and verify matching bytes elsewhere before cleanup. Recheck plain close snapshots against disk.
+  close keeps a nonempty unwritten draft in Unsaved Notes. If that fails too, Notebook offers
+  Copy Text and Try Again. Refresh temporary recovery on resign or suspension and verify matching
+  bytes elsewhere before cleanup. Recheck plain close snapshots against disk.
 - Embedded navigation, close and quit wait for a successful flush. Recheck all renderers before
   Use Other. After three unsettled drains or a stale answer, show the pending question again.
 - **Why:** A read or another edit can arrive between an answer and its write. A write failure alone
