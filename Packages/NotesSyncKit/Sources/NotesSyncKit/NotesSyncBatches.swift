@@ -54,6 +54,8 @@ extension NotesSyncEngine {
             }
             let identities = Set(ledger.manifest.map(\.identity))
             guard identities.count == ledger.manifest.count, ledger.committed.isSubset(of: identities),
+                  ![.exporting, .committing].contains(ledger.status) || ledger.claim != nil,
+                  ledger.status != .completed || (ledger.claim == nil && ledger.committed == identities),
                   receiptsMatch(ledger) else {
                 throw NotesSyncBatchError.invalidCheckpoint
             }

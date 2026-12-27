@@ -142,6 +142,12 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Apple Notes sync
 
+### 2026-12-27: Verify active and completed import phases
+
+- A missing active claim let another Shortcut start, and a premature completed flag skipped outstanding notes.
+  NotesSyncBatches.swift requires a claim during export and commit, and all receipts with no claim at completion.
+  Preserve active leases and empty completed inventories. See testDamagedSessionCannotReplaceAnActiveClaimOrSkipPendingNotes.
+
 ### 2026-12-27: Reject contradictory outgoing claims
 
 - A damaged lease could point to a queued change marked as never sent. NotesSyncEngine.swift now rejects that

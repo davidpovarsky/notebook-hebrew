@@ -37,6 +37,28 @@ final class NotesSyncBatchTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: url), damaged)
     }
 
+    func testDamagedSessionCannotReplaceAnActiveClaimOrSkipPendingNotes() async throws {
+        let (_, state, engine) = try fixture()
+        let request = NotesSyncPrepareRequest(manifest: manifest(2))
+        let batch = try await engine.prepareBatch(request, batchSize: 1)
+        let url = state.appendingPathComponent("session-v2.json")
+        let original = try Data(contentsOf: url)
+        var broken = try JSONDecoder().decode(NotesSyncEngine.SessionLedger.self, from: original)
+        broken.claim = nil
+        for phase in [SyncPhase.exporting, .committing, .completed] {
+            broken.status = phase
+            let damaged = try JSONEncoder().encode(broken)
+            try damaged.write(to: url)
+            do { _ = try await engine.prepareBatch(request); XCTFail("Accepted inconsistent phase \(phase)") }
+            catch NotesSyncBatchError.invalidCheckpoint {}
+            XCTAssertEqual(try Data(contentsOf: url), damaged)
+        }
+        try original.write(to: url)
+        let waiting = try await engine.prepareBatch(request)
+        XCTAssertEqual(waiting.nextAction, "wait")
+        XCTAssertEqual(waiting.batchID, batch.batchID)
+    }
+
     func testUnclaimedAcknowledgementCannotDropQueuedChanges() async throws {
         let (_, state, engine) = try fixture()
         let first = UUID().uuidString, later = UUID().uuidString
