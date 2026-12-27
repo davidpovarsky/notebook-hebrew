@@ -259,6 +259,20 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Typing tests
 
+### 2026-12-28: Put the caret in the table before the test selects a row
+
+- **Before** testTypingAMarkerOverAWholeLineWrapsItsWords selected a table row right after the editor
+  opened. When the Mac stalled, the editor didn't know yet that the caret was in the table, the
+  selection grew to the whole table, and the typed character replaced it all.
+- **Now** The test puts the caret in the row first, as the next test does. The app is unchanged.
+- **Why** The editor treats a table without the caret as one object. The original app does the same:
+  its own version (705a1d3e) failed this test 7 times in 200, and ours before this 1 to 5 in 100.
+- **Not covered** A row selected before the editor knows the caret is in the table, with any character.
+  Clicking and extending the selection with the keyboard on a Mac was right 120 times in 120, and one
+  Undo restored the table. Selecting by touch on iPhone and iPad is still to be checked on a device.
+- **Original file touched** EditorBehaviorTests.swift: one line and its comment inside that test, which
+  can't be set from a file of ours. After an upstream merge, check that the caret line is still there.
+
 ### 2026-12-27: Check the immediate bold weight with either motion setting
 
 - **Before:** `TypingRulesTests.testBoldThickensAndAlwaysGetsThere` expected weight 400 even with Reduce Motion on.

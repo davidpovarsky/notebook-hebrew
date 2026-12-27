@@ -592,6 +592,9 @@ final class EditorBehaviorTests: XCTestCase {
         h.type("_")
         XCTAssertEqual(h.text, "> _Quoted words_ ")
         let cell = EditorHarness("| A | B |\n| --- | --- |\n| one | two |")
+        // The caret first: a row selected before the editor knows it is in the table selects the whole table, as in
+        // the original app. That order isn't tested here (CHANGES.md).
+        cell.caret(cell.range(of: "one").location)
         cell.select(cell.range(of: "| one | two |"))
         cell.type("*")
         XCTAssertEqual(cell.text, "| A | B |\n| --- | --- |\n| * |  |", "across cells of the grid the marker goes into the first, the others are emptied")
