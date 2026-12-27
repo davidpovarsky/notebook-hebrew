@@ -319,7 +319,8 @@ public final class Workspace: NSObject {
     @ObservationIgnored private var preparingMoveFolders: MoveFolders.Key?
     /// Counts the times Move To's folders were sorted again in the background, for the menus that show them.
     private var moveFoldersVersion = 0
-    /// The extensions of each mounted root, for the links in notes that are theirs to open (`openInExtension`).
+    /// The extensions of each mounted root, for the links in notes that are theirs to open (`openInExtension`) and the
+    /// text add-ons get (`editorOpenAddOns`).
     @ObservationIgnored var linkOpeners: [ObjectIdentifier: [NotebookWorkspaceExtension]] = [:]
     /// The last change to files asked for, which the next one waits for (`changeFiles`), and how many are under way.
     @ObservationIgnored private var lastChange: Task<Void, Never>?
@@ -3277,6 +3278,17 @@ extension Workspace: EditorControllerDelegate {
     }
 
     public func editorShowsBoards(_ editor: EditorController) -> Bool { editor === self.editor }
+
+    public func editorHasAddOns(_ editor: EditorController) -> Bool { addOns(for: editor) != nil }
+
+    public func editorOpenAddOns(_ editor: EditorController, text: String?) {
+        addOns(for: editor)?.openText(text, in: self)
+    }
+
+    private func addOns(for editor: EditorController) -> NotebookWorkspaceExtension? {
+        guard editor === self.editor else { return nil }
+        return linkOpeners.values.joined().first { $0.opensText(in: self) }
+    }
 
     #if os(iOS)
     public func editor(_ editor: EditorController, mayWriteIn folder: URL) -> Bool {
