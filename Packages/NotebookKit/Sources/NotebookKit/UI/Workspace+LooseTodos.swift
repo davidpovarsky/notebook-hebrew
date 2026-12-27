@@ -24,13 +24,14 @@ extension Workspace {
         let after = todos.items.filter(\.isLoose).map { $0.todo.line + $0.todo.lines.count + 1 }.max() ?? 0
         let line = max(LooseTodos.adding([source], to: snapshot?.text ?? "").line, after)
         guard let todo = TodoList.todo([source], line: line) else { return nil }
-        let item = TodoList.Item(url: url, note: "", modified: snapshot?.modified, todo: todo, isLoose: true)
+        let addition = TodoList.Addition()
+        let item = TodoList.Item(url: url, note: "", modified: snapshot?.modified, todo: todo, isLoose: true, addition: addition)
         todos.add(item)
         let reference = item.reference
         // One added before it said the same before it was typed in: what that one's line became isn't this one's.
         todoRewrites[Self.rewriteKey(reference)] = nil
-        writeTodoChange(in: url, { LooseTodos.append([source], to: url) == nil ? .failed : .written }, failed: { [weak self] in
-            self?.todos.unpatch(reference)
+        writeTodoChange(in: url, { LooseTodos.append([source], to: url, addition: addition) == nil ? .failed : .written }, failed: { [weak self] in
+            self?.todos.unpatch(addition)
         }, whenWritten: nil)
         return item
     }
@@ -43,8 +44,53 @@ extension Workspace {
     /// A to-do just added that was left without words goes again, as if it had never been added, and so does the note
     /// made for it in a folder.
     func dropNewTodo(_ todo: TodoReference) {
-        deleteTodo(todo, undoable: false)
-        removeFolderTodosNoteIfEmpty(todo.url)
+        guard let addition = todo.addition, addition.claimDrop() else { return }
+        let hide: @MainActor () -> Void = { [todos] in
+            let line = addition.written?.line
+            guard let row = todos.items.first(where: {
+                ($0.addition === addition || ($0.addition == nil && $0.todo.line == line)) &&
+                FileNode.samePath($0.url, todo.url) && $0.todo.source == todo.source && $0.todo.text.isEmpty && $0.todo.lines.isEmpty
+            }) else { return }
+            var shown = todo
+            shown.line = row.todo.line
+            todos.patch(shown, to: nil, under: nil)
+        }
+        let remove: @Sendable (NSString, MarkdownDocument) -> (range: NSRange, replacement: String)? = { text, document in
+            guard let saved = addition.written, text.isEqual(to: saved.text), let line = document.lines[safe: saved.line],
+                  text.substring(with: line.range) == todo.source, Todos.parts(of: todo.source)?.words.isEmpty == true,
+                  case .listItem(let item) = line.kind, item.isTask, !item.checked,
+                  Todos.noteLines(under: saved.line, in: document, string: text).isEmpty else { return nil }
+            return Todos.deleting(in: text, document: document, line: saved.line).map { ($0.range, "") }
+        }
+        // Only a disk write hides the row in advance. The index can't restore an unsaved editor row.
+        let editor = editorShowing(todo.url)
+        let hiddenEarly = editor == nil
+        if hiddenEarly { hide() }
+        let drop: @MainActor (EditorController) -> Void = { [weak self] editor in
+            guard let self else { return }
+            let name = String(localized: "Delete To-do", bundle: .module)
+            if editor.editTodoLines(line: 0, actionName: name, edit: { text, document, _ in remove(text, document) }) {
+                if !hiddenEarly { hide() }
+                saveNote(showing: todo.url)
+            } else if hiddenEarly { todos.unpatch(addition) }
+        }
+        if let editor, addition.written != nil { return drop(editor) }
+        chainTodoWrite { [weak self] in
+            guard let self else { return }
+            guard let saved = addition.written else { return todos.unpatch(addition) }
+            if let editor = editorShowing(todo.url) { return drop(editor) }
+            if !hiddenEarly { hide() }
+            let outcome = await Task.detached(priority: .userInitiated) { Self.write(todo.url, edit: remove) }.value
+            if outcome != .written { todos.unpatch(addition) }
+            if outcome == .failed { NotebookKit.beep() }
+            if isLoose(todo.url) { return looseTodos.read() }
+            let folder = todo.url.deletingLastPathComponent()
+            if outcome == .written, saved.madeNote, editorShowing(todo.url) == nil,
+               await Task.detached(priority: .userInitiated, operation: { FileOperations.removeEmptyNote(todo.url) }).value {
+                return showChanges(in: [folder], removing: [todo.url])
+            }
+            index.refresh(folders: [folder], locations: locations)
+        }
     }
 
     // MARK: - Moving into a note

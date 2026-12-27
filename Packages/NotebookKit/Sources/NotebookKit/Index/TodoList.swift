@@ -17,11 +17,13 @@ final class TodoList {
         var todo: Todo
         /// In no note: added in To-dos (`LooseTodos`).
         var isLoose = false
+        /// Kept by the editing session even after a read retires the list patch.
+        var addition: Addition? = nil
 
         var id: String { url.path + "\u{0}\(todo.line)\u{0}" + todo.source }
         /// In no note and without words or lines under it: just added, or left so.
         var isNewAndEmpty: Bool { isLoose && todo.text.isEmpty && todo.lines.isEmpty }
-        var reference: TodoReference { TodoReference(url: url, line: todo.line, source: todo.source) }
+        var reference: TodoReference { TodoReference(url: url, line: todo.line, source: todo.source, addition: addition) }
 
         /// Where it is under a folder, for To-dos limited to that folder: the folders on the way and its note,
         /// "Challenge Roth 2027 › Logistics", or only its note when that is right in the folder.
@@ -123,10 +125,32 @@ final class TodoList {
     // MARK: - Changes not yet read
 
     /// Shared with the coordinated writer. The row can be dropped before the write finishes.
-    final class FolderAddition: Sendable {
-        private let saved = Mutex<(line: Int, modified: Date?)?>(nil)
-        var written: (line: Int, modified: Date?)? { saved.withLock { $0 } }
-        func record(line: Int, modified: Date?) { saved.withLock { $0 = (line, modified) } }
+    final class Addition: Hashable, Sendable {
+        typealias Written = (line: Int, modified: Date?, text: String, madeNote: Bool)
+        private let saved = Mutex((written: nil as Written?, spent: false))
+        var written: Written? { saved.withLock { $0.written } }
+
+        func claimDrop() -> Bool {
+            saved.withLock { state in
+                defer { state.spent = true }
+                return !state.spent
+            }
+        }
+
+        // A later edit may have found a twin. Once the chain breaks, no edit can start it again.
+        func record(line: Int, text: String, url: URL? = nil, madeNote: Bool? = nil, from before: String? = nil) {
+            let modified = url.flatMap { NoteDocument.modificationDate(URL(fileURLWithPath: $0.path)) }
+            saved.withLock { state in
+                if let madeNote {
+                    state.written = (line, modified, text, madeNote)
+                } else if let before, let last = state.written, last.line == line, last.text.utf8.elementsEqual(before.utf8) {
+                    state.written = (line, modified, text, last.madeNote)
+                } else { state = (nil, true) }
+            }
+        }
+
+        static func == (lhs: Addition, rhs: Addition) -> Bool { lhs === rhs }
+        func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
     }
 
     /// A change Notebook just made to a to-do, shown until its note has been read again.
@@ -142,7 +166,7 @@ final class TodoList {
         var until: Date
         /// A to-do just added, kept until a reading has it, even if it was already dropped.
         var added: Item?
-        var addition: FolderAddition? = nil
+        var addition: Addition? = nil
         var dropped: Bool { added != nil && todo == nil }
     }
 
@@ -165,12 +189,12 @@ final class TodoList {
         var added = pending?.added
         added?.todo = changed ?? old
         patches.removeAll(where: isThis)
-        if source == nil, !items[index].isLoose, todo.url.lastPathComponent == LooseTodos.fileName,
+        if source == nil, (!items[index].isLoose || todo.addition != nil), todo.url.lastPathComponent == LooseTodos.fileName,
            old.text.isEmpty, old.lines.isEmpty {
             // Remove the selected row once. Reapplying this to the displayed list could take a neighbour.
             let drop = Patch(url: todo.url, source: todo.source, line: old.line,
                              modified: added == nil ? items[index].modified : nil, todo: nil,
-                             until: .now.addingTimeInterval(10), added: items[index], addition: pending?.addition)
+                             until: .now.addingTimeInterval(10), added: items[index], addition: pending?.addition ?? todo.addition)
             patches.append(drop)
             expireDrop(drop)
             items.remove(at: index)
@@ -185,18 +209,29 @@ final class TodoList {
 
     /// Shows a to-do Notebook just added at once, before its note is read again: after the others of its note. It goes
     /// once a reading of the note after the one shown now has it.
-    func add(_ item: Item, addition: FolderAddition? = nil) {
+    func add(_ item: Item) {
         var item = item
         item.modified = item.isLoose ? shownLoose?.modified : items.first { FileNode.samePath($0.url, item.url) }?.modified ?? item.modified
         patches.removeAll { FileNode.samePath($0.url, item.url) && $0.source == item.todo.source && $0.line == item.todo.line }
         patches.append(Patch(url: item.url, source: item.todo.source, line: item.todo.line, modified: item.modified, todo: item.todo,
-                             until: .now.addingTimeInterval(10), added: item, addition: addition))
+                             until: .now.addingTimeInterval(10), added: item, addition: item.addition))
         show()
     }
+
+    #if DEBUG
+    @ObservationIgnored var holdDropExpiry = false
+
+    func finishReads() async {
+        while let task { await task.value }
+    }
+    #endif
 
     // Let an in-flight read finish with the patch. If the same version is still current, check it
     // again without the patch so even a replacement with an identical date cannot stay hidden.
     private func expireDrop(_ drop: Patch) {
+        #if DEBUG
+        if holdDropExpiry { return }
+        #endif
         Task { [weak self] in
             try? await Task.sleep(for: .seconds(max(0, drop.until.timeIntervalSinceNow)))
             await self?.task?.value
@@ -207,6 +242,7 @@ final class TodoList {
             // Check both spellings accepted by FileNode.samePath without walking the whole index.
             let path = HiddenFolders.withoutPrivate(drop.url.path)
             guard let date = drop.addition?.written?.modified ?? drop.modified,
+                  (drop.added?.isLoose == true && loose?.modified == date) ||
                   entries[path]?.modified == date || entries["/private" + path]?.modified == date else { return }
             isWanted = true
             if task == nil { readNext() }
@@ -224,6 +260,13 @@ final class TodoList {
     /// A change that couldn't be written: the note, read again, shows what is there.
     func unpatch(_ todo: TodoReference) {
         patches.removeAll { FileNode.samePath($0.url, todo.url) && $0.source == todo.source }
+    }
+
+    func unpatch(_ addition: Addition) {
+        patches.removeAll { $0.addition === addition }
+        // The index need not publish again when a refused drop left its snapshot unchanged.
+        isWanted = true
+        if task == nil { readNext() }
     }
 
     /// The changes in `items` that a reading may not have caught up with yet.
@@ -342,6 +385,14 @@ struct TodoReference: Hashable, Identifiable, Sendable {
     var url: URL
     var line: Int
     var source: String
+    var addition: TodoList.Addition? = nil
+
+    // A read from disk has no editing session but still refers to the same row.
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.url == rhs.url && lhs.line == rhs.line && lhs.source == rhs.source
+    }
+
+    func hash(into hasher: inout Hasher) { hasher.combine(id) }
 
     var id: String { url.path + "\u{0}\(line)\u{0}" + source }
 }

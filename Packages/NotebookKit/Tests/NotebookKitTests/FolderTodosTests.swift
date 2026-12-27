@@ -236,6 +236,424 @@ final class FolderTodosTests: XCTestCase {
     }
 
     #if DEBUG
+    private func failNextWrite(to url: URL) {
+        let path = HiddenFolders.withoutPrivate(url.path)
+        FileOperations.failNextWrite.withLock { _ = $0.insert(path) }
+        addTeardownBlock {
+            XCTAssertNil(FileOperations.failNextWrite.withLock { $0.remove(path) }, "write failure was not consumed")
+        }
+    }
+
+    private func startAdding(_ workspace: Workspace, day: Date? = nil) throws -> TodoEditing {
+        let item = try XCTUnwrap(workspace.addTodo(due: day, in: year))
+        let session = TodoEditing(workspace: workspace, item: item)
+        session.added = day == nil ? .someday : .today
+        workspace.todoEditing = session
+        return session
+    }
+
+    private func dismiss(_ session: TodoEditing) {
+        XCTAssertTrue(session.isEmpty)
+        session.end()
+        session.workspace.dropNewTodo(session.current)
+    }
+
+    func testQueuedDropAfterFailedAdditionKeepsExistingBlankAndItsText() async throws {
+        let workspace = try await makeWorkspace()
+        let original = Data("- [ ]\n    - Keep the address\n".utf8)
+        try original.write(to: yearNote)
+        workspace.index.refresh(folders: [year], locations: workspace.locations)
+        try await until { workspace.todos.items.contains { $0.todo.lines.first?.text == "Keep the address" } }
+
+        failNextWrite(to: yearNote)
+        let session = try startAdding(workspace)
+        XCTAssertEqual(session.current.line, 2)
+        dismiss(session)
+        await workspace.todosWritten()
+
+        XCTAssertEqual(try Data(contentsOf: yearNote), original)
+    }
+
+    func testFailedAdditionLeavesOneOlderBareBlank() async throws {
+        let workspace = try await makeWorkspace()
+        try Data("- [ ]\n".utf8).write(to: yearNote)
+        failNextWrite(to: yearNote)
+        dismiss(try startAdding(workspace))
+        await workspace.todosWritten()
+        XCTAssertEqual(text(yearNote), "- [ ]\n")
+        try await until { workspace.todos.items.contains { FileNode.samePath($0.url, self.yearNote) && $0.modified != nil } }
+    }
+
+    func testFailedAdditionDoesNotCleanUpAnExistingEmptyFile() async throws {
+        let workspace = try await makeWorkspace()
+        try Data().write(to: yearNote)
+        failNextWrite(to: yearNote)
+        let added = try XCTUnwrap(workspace.addTodo(due: nil, in: year))
+        workspace.dropNewTodo(added.reference)
+        await workspace.todosWritten()
+        XCTAssertEqual(try Data(contentsOf: yearNote), Data())
+    }
+
+    func testLaterSuccessfulAdditionHasItsOwnDropAfterFailure() async throws {
+        let workspace = try await makeWorkspace()
+        failNextWrite(to: yearNote)
+        let failed = try XCTUnwrap(workspace.addTodo(due: nil, in: year))
+        await workspace.todosWritten()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: yearNote.path))
+        let retry = try XCTUnwrap(workspace.addTodo(due: nil, in: year))
+        workspace.dropNewTodo(failed.reference)
+        await workspace.todosWritten()
+        XCTAssertEqual(try Data(contentsOf: yearNote), Data("- [ ]\n".utf8))
+        workspace.dropNewTodo(retry.reference)
+        await workspace.todosWritten()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: yearNote.path))
+    }
+
+    func testFailedLooseAdditionCannotDropAnOlderBlank() async throws {
+        let workspace = try await makeWorkspace()
+        let url = try XCTUnwrap(workspace.looseTodos.url)
+        let original = Data("- [ ]\n    - Keep this too\n".utf8)
+        try original.write(to: url, options: .atomic)
+        failNextWrite(to: url)
+        let added = try XCTUnwrap(workspace.addTodo(due: nil))
+        workspace.dropNewTodo(added.reference)
+        await workspace.todosWritten()
+        XCTAssertEqual(try Data(contentsOf: url), original)
+    }
+
+    func testImmediateDropLeavesTheOlderIdenticalBlankAndItsText() async throws {
+        let workspace = try await makeWorkspace()
+        workspace.index.refreshGate = { _ in nil }
+        let original = Data("- [ ]\n    - Keep the address\n".utf8)
+        try original.write(to: yearNote)
+        let added = try XCTUnwrap(workspace.addTodo(due: nil, in: year))
+        XCTAssertEqual(added.todo.line, 0, "the estimate points to the older blank")
+        let note = yearNote
+        workspace.chainTodoWrite {
+            XCTAssertEqual(try? Data(contentsOf: note), original + Data("- [ ]\n".utf8))
+        }
+        workspace.dropNewTodo(added.reference)
+        await workspace.todosWritten()
+        XCTAssertEqual(try Data(contentsOf: yearNote), original)
+    }
+
+    func testSuccessfulImmediateDropRestoresTheOriginalBytes() async throws {
+        let workspace = try await makeWorkspace()
+        let original = Data("- [ ]\n    - Keep the address\n".utf8)
+        try original.write(to: yearNote)
+        workspace.index.refresh(folders: [year], locations: workspace.locations)
+        try await until { workspace.todos.items.contains { $0.todo.lines.first?.text == "Keep the address" } }
+        let next = try XCTUnwrap(workspace.addTodo(due: nil, in: year))
+        let note = yearNote
+        workspace.chainTodoWrite {
+            XCTAssertEqual(try? Data(contentsOf: note), original + Data("- [ ]\n".utf8))
+        }
+        workspace.dropNewTodo(next.reference)
+        await workspace.todosWritten()
+        XCTAssertEqual(try Data(contentsOf: yearNote), original)
+    }
+
+    func testImmediateDropRemovesTheNoteJustMadeForIt() async throws {
+        let workspace = try await makeWorkspace()
+        let added = try XCTUnwrap(workspace.addTodo(due: nil, in: year))
+        let note = yearNote
+        workspace.chainTodoWrite {
+            XCTAssertEqual(try? Data(contentsOf: note), Data("- [ ]\n".utf8))
+        }
+        workspace.dropNewTodo(added.reference)
+        await workspace.todosWritten()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: yearNote.path))
+    }
+
+    func testReturnOnEmptySecondNewTodoKeepsOnlyTheFirst() async throws {
+        let workspace = try await makeWorkspace()
+        let first = try startAdding(workspace)
+        first.title = "Call"
+        first.end()
+        workspace.keepNewTodo(first.current)
+
+        // Return after the words starts another row in the same group. Return again ends it.
+        let second = try startAdding(workspace)
+        XCTAssertNotEqual(first.rowID, second.rowID)
+        let note = yearNote
+        workspace.chainTodoWrite {
+            XCTAssertEqual(try? Data(contentsOf: note), Data("- [ ] Call\n- [ ]\n".utf8))
+        }
+        dismiss(second)
+        await workspace.todosWritten()
+        XCTAssertEqual(text(yearNote), "- [ ] Call\n")
+        try await until {
+            workspace.todos.items.filter { FileNode.samePath($0.url, self.yearNote) }.map(\.todo.text) == ["Call"]
+        }
+    }
+
+    func testDismissAfterCommittingThenErasingWords() async throws {
+        let workspace = try await makeWorkspace()
+        let session = try startAdding(workspace)
+        session.title = "Call"
+        session.commit()
+        await workspace.todosWritten()
+        XCTAssertEqual(text(yearNote), "- [ ] Call\n")
+        session.title = ""
+        dismiss(session)
+        await workspace.todosWritten()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: yearNote.path))
+    }
+
+    func testDismissLooseBlankAfterErasingWords() async throws {
+        let workspace = try await makeWorkspace()
+        let item = try XCTUnwrap(workspace.addTodo(due: nil))
+        let session = TodoEditing(workspace: workspace, item: item)
+        session.added = .someday
+        session.title = "Call"
+        session.commit()
+        await workspace.todosWritten()
+        XCTAssertEqual(text(item.url), "- [ ] Call the plumber\n- [ ] Call\n")
+        session.title = ""
+        dismiss(session)
+        await workspace.todosWritten()
+        XCTAssertEqual(text(item.url), "- [ ] Call the plumber\n")
+    }
+
+    func testDismissAfterChangingDateTwice() async throws {
+        let workspace = try await makeWorkspace()
+        let session = try startAdding(workspace, day: today)
+        for days in [1, 2] {
+            let day = try XCTUnwrap(Calendar.current.date(byAdding: .day, value: days, to: today))
+            let due = TodoDue(day, time: false)
+            session.setDue(due)
+            await workspace.todosWritten()
+            XCTAssertEqual(text(yearNote), "- [ ] \(due.markdown)\n")
+        }
+        dismiss(session)
+        await workspace.todosWritten()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: yearNote.path))
+    }
+
+    func testDismissOneOfTwoIdenticalBlanks() async throws {
+        let workspace = try await makeWorkspace()
+        let original = "- [ ]\n- [ ] Keep the middle\n"
+        try Data(original.utf8).write(to: yearNote)
+        let session = try startAdding(workspace)
+        await workspace.todosWritten()
+        XCTAssertEqual(text(yearNote), original + "- [ ]\n")
+        dismiss(session)
+        await workspace.todosWritten()
+        XCTAssertEqual(text(yearNote), original)
+    }
+
+    func testTwoEditsToTheOlderTwinCannotTransferTheDrop() async throws {
+        let workspace = try await makeWorkspace()
+        workspace.index.refreshGate = { _ in nil }
+        try Data("- [ ]\n- [ ] Keep\n".utf8).write(to: yearNote)
+        let session = try startAdding(workspace)
+        XCTAssertEqual(session.current.line, 0)
+        await workspace.todosWritten()
+        XCTAssertEqual(text(yearNote), "- [ ]\n- [ ] Keep\n- [ ]\n")
+        session.title = "Call"
+        session.commit()
+        await workspace.todosWritten()
+        XCTAssertEqual(text(yearNote), "- [ ] Call\n- [ ] Keep\n- [ ]\n")
+        session.title = ""
+        session.commit()
+        await workspace.todosWritten()
+        let erased = try XCTUnwrap(text(yearNote))
+        XCTAssertEqual(erased, session.current.source + "\n- [ ] Keep\n- [ ]\n")
+        XCTAssertEqual(session.current.source.trimmingCharacters(in: .whitespaces), "- [ ]")
+        dismiss(session)
+        await workspace.todosWritten()
+        XCTAssertEqual(text(yearNote), erased)
+    }
+
+    func testEditOnTheRightLineAfterOutsideChangeSpendsTheDrop() async throws {
+        let workspace = try await makeWorkspace()
+        let session = try startAdding(workspace)
+        await workspace.todosWritten()
+        try Data("- [ ]\nKeep this\n".utf8).write(to: yearNote)
+        session.title = "Call"
+        session.commit()
+        await workspace.todosWritten()
+        XCTAssertEqual(text(yearNote), "- [ ] Call\nKeep this\n")
+        session.title = ""
+        dismiss(session)
+        await workspace.todosWritten()
+        XCTAssertEqual(text(yearNote), session.current.source + "\nKeep this\n")
+    }
+
+    func testDismissTwiceLeavesTheOlderTwin() async throws {
+        let workspace = try await makeWorkspace()
+        try Data("- [ ]\n".utf8).write(to: yearNote)
+        let session = try startAdding(workspace)
+        await workspace.todosWritten()
+        XCTAssertEqual(text(yearNote), "- [ ]\n- [ ]\n")
+        dismiss(session)
+        await workspace.todosWritten()
+        XCTAssertEqual(text(yearNote), "- [ ]\n")
+        dismiss(session)
+        XCTAssertFalse(workspace.isWritingTodos)
+        await workspace.todosWritten()
+        XCTAssertEqual(text(yearNote), "- [ ]\n")
+    }
+
+    func testDismissDoesNotRemoveAPreExistingEmptyFile() async throws {
+        let workspace = try await makeWorkspace()
+        try Data().write(to: yearNote)
+        let session = try startAdding(workspace)
+        await workspace.todosWritten()
+        XCTAssertEqual(text(yearNote), "- [ ]\n")
+        dismiss(session)
+        await workspace.todosWritten()
+        XCTAssertEqual(try Data(contentsOf: yearNote), Data())
+    }
+
+    private func checkDropAfterExternalChange(_ replacement: String, original: String = "", sameDate: Bool = false) async throws {
+        let workspace = try await makeWorkspace()
+        if !original.isEmpty { try Data(original.utf8).write(to: yearNote) }
+        let session = try startAdding(workspace)
+        await workspace.todosWritten()
+        XCTAssertEqual(text(yearNote), original + "- [ ]\n")
+        let modified = try XCTUnwrap(NoteDocument.modificationDate(yearNote))
+        try Data(replacement.utf8).write(to: yearNote, options: .atomic)
+        let date = sameDate ? modified : modified.addingTimeInterval(60)
+        try FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: yearNote.path)
+        dismiss(session)
+        await workspace.todosWritten()
+        XCTAssertEqual(try Data(contentsOf: yearNote), Data(replacement.utf8))
+        let expected = Todos.open(in: replacement)
+        try await until {
+            workspace.index.entry(for: self.yearNote)?.text == replacement &&
+            workspace.todos.items.filter { FileNode.samePath($0.url, self.yearNote) }.map(\.todo) == expected
+        }
+    }
+
+    func testDropAfterLinesInsertedAboveTheBlank() async throws {
+        try await checkDropAfterExternalChange("Heading\n\n- [ ]\nAfter\n")
+    }
+
+    func testDropRefusesTwoBlanksAfterLinesInsertedAbove() async throws {
+        try await checkDropAfterExternalChange("- [ ]\nHeading\n- [ ]\nAfter\n")
+    }
+
+    func testDropAfterTextWasWrittenUnderTheBlank() async throws {
+        try await checkDropAfterExternalChange("- [ ]\n    - Keep the address\n")
+    }
+
+    func testChildUnderNewBlankDoesNotExposeOlderBareBlank() async throws {
+        let original = "- [ ]\n- [ ] Keep\n"
+        try await checkDropAfterExternalChange(original + "- [ ]\n    כתובת\n", original: original)
+    }
+
+    func testDropAfterReplacementWithSameDateAndDifferentText() async throws {
+        try await checkDropAfterExternalChange("- [ ]\nReplacement\n", sameDate: true)
+    }
+
+    func testFailedDropShowsIndexedBlankAgainWithoutAnIndexChange() async throws {
+        let workspace = try await makeWorkspace()
+        let session = try startAdding(workspace)
+        await workspace.todosWritten()
+        try await until { workspace.todos.items.contains { $0.id == session.rowID && $0.modified != nil } }
+        let indexed = try XCTUnwrap(workspace.todos.items.first { $0.id == session.rowID })
+        XCTAssertNil(indexed.addition)
+        XCTAssertNotNil(session.current.addition)
+        XCTAssertEqual(Set([session.current, indexed.reference]).count, 1)
+        workspace.index.refreshGate = { _ in nil }
+        workspace.todos.holdDropExpiry = true
+        await workspace.todos.finishReads()
+        failNextWrite(to: yearNote)
+        dismiss(session)
+        XCTAssertFalse(workspace.todos.items.contains { $0.id == session.rowID })
+        await workspace.todosWritten()
+        await workspace.todos.finishReads()
+        XCTAssertEqual(try Data(contentsOf: yearNote), Data("- [ ]\n".utf8))
+        XCTAssertTrue(workspace.todos.items.contains { $0.id == session.rowID })
+
+        // Control: leave the same drop patched. Even a fresh read of the unchanged note hides it.
+        workspace.todos.patch(session.current, to: nil, under: nil)
+        let entry = try XCTUnwrap(workspace.index.entry(for: yearNote))
+        let rows = try await read(entry, in: workspace, marker: "Without unpatch")
+        XCTAssertTrue(rows.isEmpty)
+    }
+
+    #if os(macOS)
+    func testRefusedEditorDropKeepsUnsavedRowVisible() async throws {
+        let workspace = try await makeWorkspace()
+        let original = "- [ ] Keep\n"
+        try Data(original.utf8).write(to: yearNote)
+        workspace.index.refresh(folders: [year], locations: workspace.locations)
+        try await until { workspace.todos.items.contains { $0.todo.text == "Keep" } }
+        workspace.showTodos(in: year)
+        FileWindows.shared.open(yearNote)
+        let window = try XCTUnwrap(FileWindows.shared.windows.compactMap { $0.windowController as? FileWindowController }
+            .first { FileNode.samePath($0.url, yearNote) })
+        defer { window.window?.close() }
+        try await until { window.isLoaded }
+        let note = window.noteDocument
+        do {
+            note.beginMove()
+            defer { note.endMove(to: nil) }
+            let session = try startAdding(workspace)
+            let child = "    Keep this address\n"
+            let end = NSRange(location: window.editor.text.utf16.count, length: 0)
+            XCTAssertTrue(window.editor.replace(end, with: child))
+            XCTAssertTrue(workspace.todos.items.contains { $0.id == session.rowID })
+            dismiss(session)
+            XCTAssertTrue(workspace.todos.items.contains { $0.id == session.rowID })
+            await workspace.todos.finishReads()
+            XCTAssertTrue(workspace.todos.items.contains { $0.id == session.rowID })
+            XCTAssertEqual(window.editor.text, original + "- [ ]\n" + child)
+            XCTAssertTrue(note.hasUnsavedChanges)
+            XCTAssertEqual(workspace.index.entry(for: yearNote)?.text, original)
+            XCTAssertEqual(text(yearNote), original)
+        }
+        await note.saved()
+    }
+
+    func testClosedEditorWithSaveOnHoldCannotDropABlankOnDisk() async throws {
+        let workspace = try await makeWorkspace()
+        try Data("- [ ]\n".utf8).write(to: yearNote)
+        workspace.showTodos(in: year)
+        FileWindows.shared.open(yearNote)
+        let window = try XCTUnwrap(FileWindows.shared.windows.compactMap { $0.windowController as? FileWindowController }
+            .first { FileNode.samePath($0.url, yearNote) })
+        defer { window.window?.close() }
+        try await until { window.isLoaded }
+        let note = window.noteDocument
+        do {
+            // Moving suspends the document's normal save, including the one requested on close.
+            note.beginMove()
+            defer { note.endMove(to: nil) }
+            let session = try startAdding(workspace)
+            XCTAssertEqual(window.editor.text, "- [ ]\n- [ ]\n")
+            window.window?.close()
+            XCTAssertNil(workspace.editorShowing(yearNote))
+            XCTAssertTrue(note.hasUnsavedChanges)
+            XCTAssertEqual(text(yearNote), "- [ ]\n")
+            dismiss(session)
+            await workspace.todosWritten()
+            XCTAssertEqual(text(yearNote), "- [ ]\n")
+        }
+        await note.saved()
+    }
+
+    func testEditorDropAfterReloadKeepsTheOlderBlankAndItsText() async throws {
+        let workspace = try await makeWorkspace()
+        let original = "- [ ]\n    - Keep this\n"
+        try Data(original.utf8).write(to: yearNote)
+        workspace.showTodos(in: year)
+        FileWindows.shared.open(yearNote)
+        let window = try XCTUnwrap(FileWindows.shared.windows.compactMap { $0.windowController as? FileWindowController }
+            .first { FileNode.samePath($0.url, yearNote) })
+        defer { window.window?.close() }
+        try await until { window.isLoaded }
+        let session = try startAdding(workspace)
+        XCTAssertEqual(window.editor.text, original + "- [ ]\n")
+        window.editor.reload(text: original)
+        XCTAssertEqual(window.editor.text, original)
+        dismiss(session)
+        XCTAssertEqual(window.editor.text, original)
+    }
+    #endif
+
     private func yearEntry() throws -> SearchIndex.Entry {
         var saved: SearchIndex.Entry?
         SearchIndex.walk(year.path, root: library.path, locationName: "Library", locationID: UUID(), deep: false) { entry, _ in
@@ -319,13 +737,19 @@ final class FolderTodosTests: XCTestCase {
     func testDroppingOneBlankKeepsItsTwin() async throws {
         let workspace = try await makeWorkspace()
         workspace.index.refreshGate = { _ in nil }
-        try "- [ ]\n- [ ]\n".write(to: yearNote, atomically: true, encoding: .utf8)
+        try Data("- [ ]\n".utf8).write(to: yearNote)
+        let session = try startAdding(workspace)
+        await workspace.todosWritten()
         let saved = try yearEntry()
         let rows = try await read(saved, in: workspace, marker: "Two rows")
         let second = try XCTUnwrap(rows.last)
         XCTAssertEqual(second.todo.line, 1)
+        XCTAssertNil(second.reference.addition)
         workspace.dropNewTodo(second.reference)
+        XCTAssertTrue(workspace.todos.items.contains { $0.id == second.id }, "a readback has no right to drop the row")
+        dismiss(session)
         await workspace.todosWritten()
+        XCTAssertEqual(text(yearNote), "- [ ]\n")
         let remaining = try await read(saved, in: workspace, marker: "Old snapshot")
         XCTAssertEqual(remaining.map(\.todo.line), [0])
         // Showing another change must not apply the deletion to the nearest remaining match.
