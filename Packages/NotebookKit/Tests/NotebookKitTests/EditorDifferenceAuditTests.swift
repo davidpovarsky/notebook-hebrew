@@ -19,6 +19,14 @@ final class EditorDifferenceAuditTests: XCTestCase {
         }
     }
 
+    func testChangingLineEndingsKeepsCRLFTogetherForUndo() {
+        for (old, new) in [("a\r\nb", "a\nb"), ("a\nb", "a\r\nb"), ("a\r\nb", "a\rb"), ("a\rb", "a\r\nb")] {
+            let edit = MarkdownEditing.difference(from: old, to: new)
+            XCTAssertEqual(edit.range, NSRange(location: 1, length: old.utf16.count - 2))
+            XCTAssertEqual(Array(edit.replacement.utf16), Array(new.utf16.dropFirst().dropLast()))
+        }
+    }
+
     @MainActor
     func testReplacingSourceCanRoundTripEmojiWithoutSplittingSurrogates() async throws {
         let prefix = "שָׁלוֹם abc "

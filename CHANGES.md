@@ -25,6 +25,12 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Editor
 
+### 2026-12-27: Keep Windows line endings whole in an edit
+
+- **Before:** Changing CRLF to LF or CR, or back, could split the pair in the edit or its inverse.
+- **Now:** `NotebookEditBoundaries.swift` checks both boundaries for CRLF because NSString can separate the two units.
+- **Don't break:** Keep the surrounding text outside the edit. See `testChangingLineEndingsKeepsCRLFTogetherForUndo`.
+
 ### 2026-12-27: Keep the removed and inserted text whole for Undo
 
 - **Before:** A source update could replace half a surrogate pair, corrupting both the inserted emoji
