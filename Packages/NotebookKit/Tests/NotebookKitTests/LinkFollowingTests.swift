@@ -186,6 +186,92 @@ final class LinkFollowingTests: XCTestCase {
         XCTAssertEqual(text(draft), draftText)
         XCTAssertEqual(text(index), indexText)
     }
+
+    func testRedoFollowsLinksWhileUndoIsStillIndexingTheRestoredFolder() async throws {
+        let sub = papers.appendingPathComponent("Parts")
+        let moved = later.appendingPathComponent("Papers")
+        let oldPlan = archive.appendingPathComponent("Plan.md")
+        let originalIndex = "[draft](Papers/Draft.md) and [part](Papers/Parts/One.md)\n"
+        let movedIndex = "[draft](Later/Papers/Draft.md) and [part](Later/Papers/Parts/One.md)\n"
+        let inside = draftText + "[part](Parts/One.md) and "
+        let originalDraft = inside + "[home](../Index.md)\n"
+        let movedDraft = inside + "[home](../../Index.md)\n"
+        try FileManager.default.createDirectory(at: sub, withIntermediateDirectories: true)
+        try "# One\n".write(to: sub.appendingPathComponent("One.md"), atomically: true, encoding: .utf8)
+        try originalDraft.write(to: draft, atomically: true, encoding: .utf8)
+        try originalIndex.write(to: index, atomically: true, encoding: .utf8)
+        let (workspace, manager) = try await makeWindow()
+        let search = workspace.index
+        func checkNotes(moved isMoved: Bool, line: UInt = #line) {
+            let folder = isMoved ? moved : papers
+            XCTAssertFalse(exists(isMoved ? papers : moved), line: line)
+            XCTAssertEqual(text(index), isMoved ? movedIndex : originalIndex, line: line)
+            XCTAssertEqual(text(folder.appendingPathComponent("Draft.md")), isMoved ? movedDraft : originalDraft, line: line)
+            XCTAssertEqual(text(folder.appendingPathComponent("Parts/One.md")), "# One\n", line: line)
+            XCTAssertEqual(text(folder.appendingPathComponent("Plan.md")), "# Plan\n", line: line)
+            XCTAssertEqual(text(oldPlan), "# Old plan\n", line: line)
+        }
+
+        // Admit only the first move's parent, deep and link scans. A watcher must not fill the gap later.
+        let parentPaths = Set([library.path, later.path])
+        var initial = Set([parentPaths, Set([moved.path]), Set([library.path, moved.path])])
+        search.refreshGate = { paths in
+            guard self.exists(moved), initial.remove(paths) != nil else { return nil }
+            return AsyncStream { $0.finish() }
+        }
+        defer { search.refreshGate = nil }
+        _ = await workspace.move(papers, into: later).value
+        try await settle(workspace, manager)
+        checkNotes(moved: true)
+        try await until("the moved folder and its rewritten notes were indexed") {
+            initial.isEmpty && search.entry(for: self.papers) == nil && search.entry(for: moved) != nil &&
+                search.entry(for: moved.appendingPathComponent("Draft.md"))?.text == movedDraft &&
+                search.entry(for: moved.appendingPathComponent("Parts/One.md"))?.text == "# One\n" &&
+                search.entry(for: moved.appendingPathComponent("Plan.md")) != nil &&
+                search.entry(for: self.index)?.text == movedIndex
+        }
+        // Retire the fully indexed forward move so only Undo can supply missing targets.
+        XCTAssertTrue(workspace.linkSnapshot().recent.isEmpty)
+
+        let parents = AsyncStream<Void>.makeStream()
+        let deep = AsyncStream<Void>.makeStream()
+        let edits = AsyncStream<Void>.makeStream()
+        let editPaths = Set([library.path, papers.path])
+        var sawParents = false, sawDeep = false, sawEdits = false
+        search.refreshGate = { paths in
+            if self.exists(moved) { return sawEdits ? AsyncStream { $0.finish() } : nil }
+            if paths == parentPaths && !sawParents { sawParents = true; return parents.stream }
+            if paths == [self.papers.path] && sawParents && !sawDeep { sawDeep = true; return deep.stream }
+            if paths == editPaths && sawDeep && !sawEdits { sawEdits = true; return edits.stream }
+            return nil
+        }
+        defer {
+            parents.continuation.finish()
+            deep.continuation.finish()
+            edits.continuation.finish()
+        }
+        try await undo(workspace, manager)
+        checkNotes(moved: false)
+        guard sawParents && sawDeep && sawEdits else { return XCTFail("Missing an Undo refresh") }
+
+        // The edits already own the root. Only Later merges, removing the entire moved tree.
+        parents.continuation.finish()
+        try await until("Later/Papers left the index") { search.entry(for: moved) == nil }
+        for folder in [papers, moved] {
+            XCTAssertNil(search.entry(for: folder))
+            for path in ["Draft.md", "Plan.md", "Parts", "Parts/One.md"] {
+                XCTAssertNil(search.entry(for: folder.appendingPathComponent(path)))
+            }
+        }
+        XCTAssertEqual(search.entry(for: index)?.text, movedIndex)
+        try await redo(workspace, manager)
+        search.refreshGate = nil
+        deep.continuation.finish()
+        edits.continuation.finish()
+        checkNotes(moved: true)
+        try await undo(workspace, manager)
+        checkNotes(moved: false)
+    }
     #endif
 
     func testLinklessSourceDoesNotNominateAReplacementForLinkEdits() async throws {

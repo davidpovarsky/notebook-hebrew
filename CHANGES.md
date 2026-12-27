@@ -156,6 +156,17 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Links and file moves
 
+### 2026-12-27: Reproduce stale links on quick Redo of a folder move
+
+- **Before:** Only the single-note test covered Redo while Undo was still updating the index.
+- **Now:** `LinkFollowingTests.testRedoFollowsLinksWhileUndoIsStillIndexingTheRestoredFolder` holds Undo's
+  refreshes, checks that neither tree is indexed and checks five notes after each move and Undo. The folder
+  case remains unfixed. Redo is expected to leave old paths in Index.md and Draft.md.
+- **Why:** Removing the old folder can finish before the restored folder is listed. Replaying old folder
+  entries can hide a replacement at a reused path, and the writer has no file identity to check.
+- **Don't break:** Keep the exact link text checks, including the nested note and second Undo. Preserve
+  single-note recovery, newer indexed edits and the links of any replacement note.
+
 ### 2026-12-26: Restore a missing link target on quick Undo and Redo of a single note move
 
 - **Before:** Redo could miss a note while Undo's two refreshes left both paths absent from the index.
@@ -168,5 +179,6 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   `testLinklessSourceDoesNotNominateAReplacementForLinkEdits`. LinkUpdateTests.swift checks candidate URLs in
   `testSettlingCannotReplaceAnIndexedSourceWithOlderLinkText` and
   `testUnknownArrivalCannotInheritThePreviousOccupantsLinks`.
-- **Pre-existing cases left alone:** folder moves, a second same-named note also missing from the index
+- **Pre-existing cases left alone:** folder moves (the quick Redo case above remains open),
+  a second same-named note also missing from the index
   and AsciiDoc `link:link[...]`.
