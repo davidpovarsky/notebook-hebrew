@@ -95,6 +95,24 @@ struct LinkTargets: Sendable {
         for entry in arrived { add(entry) }
     }
 
+    /// Undo's refreshes can leave neither path indexed. The destination might already hold a different note.
+    mutating func restoreMissingMovedNote(_ move: LinkUpdate.Move, from recent: [LinkUpdate.RecentMove]) {
+        guard entry(for: move.from) == nil,
+              !FileNode.samePath(move.from.deletingLastPathComponent(), move.to.deletingLastPathComponent()),
+              NoteSyntax.isNote(pathExtension: move.from.pathExtension) else { return }
+        var known = LinkTargets.empty
+        for step in recent {
+            if let note = step.note {
+                known.add(note)
+            } else if known.entry(for: step.move.from) == nil, let former = known.entry(for: step.move.to) {
+                // An untracked arrival displaces the previous occupant. A continuous move still carries its source.
+                _ = known.remove(former.path)
+            }
+            known.apply(step.move, settling: false)
+        }
+        if let source = known.entry(for: move.from) { add(source) }
+    }
+
     private mutating func add(_ entry: SearchIndex.Entry) {
         byPath[entry.path] = entry
         for key in SearchIndex.nameKeys(of: entry) { byName[key, default: []].insert(entry.path) }
@@ -142,6 +160,12 @@ struct LinkUpdate: Sendable {
         var to: URL
 
         var reversed: Move { Move(from: to, to: from) }
+    }
+
+    struct RecentMove: Sendable {
+        let move: Move
+        let note: SearchIndex.Entry?
+        let date = Date()
     }
 
     let before: LinkTargets

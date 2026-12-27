@@ -242,11 +242,29 @@ final class AppleNotesAutomaticDestinationTests: XCTestCase {
 
         let old = NotesSyncTrigger(purpose: "nextBatch", sessionID: progress.sessionID, leaseEpoch: progress.leaseEpoch,
                                    requestID: UUID().uuidString)
-        do {
-            _ = try await prepare(service, trigger: String(decoding: try JSONEncoder().encode(old), as: UTF8.self))
-            XCTFail("An older notification must not claim the manually resumed batch")
-        } catch NotesSyncBatchError.staleLease {}
+        // The Shortcut receives a wait response for an obsolete delivery, without a new claim or ACK.
+        let before = try await service.batchCheckpointJSON()
+        let (_, wait) = try await prepare(service, trigger: String(decoding: try JSONEncoder().encode(old), as: UTF8.self))
+        XCTAssertEqual(wait.nextAction, "wait")
+        XCTAssertEqual(wait.status, .waitingNext)
+        XCTAssertEqual(wait.sessionID, progress.sessionID)
+        XCTAssertEqual(wait.leaseEpoch, trigger.leaseEpoch)
+        XCTAssertNil(wait.batchID)
+        XCTAssertTrue(wait.selectedEntries.isEmpty)
+        XCTAssertTrue(wait.selectedIndices.isEmpty)
+        XCTAssertNil(wait.receipt)
+        XCTAssertEqual(wait.checkpoint.cursor, 100)
+        XCTAssertEqual(try wait.checkpoint.canonicalJSON(), before)
+        let after = try await service.batchCheckpointJSON()
+        XCTAssertEqual(after, before)
+        let resumed = try await service.refreshBatchProgress()
+        XCTAssertEqual(resumed?.sessionID, progress.sessionID)
+        XCTAssertEqual(resumed?.leaseEpoch, trigger.leaseEpoch)
+        XCTAssertNil(resumed?.batchID)
         let second = try await prepare(service, trigger: route)
+        XCTAssertEqual(second.1.nextAction, "export")
+        XCTAssertEqual(second.1.leaseEpoch, trigger.leaseEpoch + 1)
+        XCTAssertEqual(second.1.selectedEntries.count, 100)
         let secondAck = try await commit(service, second)
         XCTAssertEqual(secondAck.checkpoint.cursor, 200)
         let replayed = try await commit(service, second)
@@ -261,6 +279,7 @@ final class AppleNotesAutomaticDestinationTests: XCTestCase {
         XCTAssertEqual(completion?.status, .completed)
         let files = try FileManager.default.contentsOfDirectory(at: imported, includingPropertiesForKeys: nil)
             .filter { $0.pathExtension == "md" }
+        XCTAssertEqual(files.count, 338)
         XCTAssertEqual(Set(files.map(\.lastPathComponent)), Set(notes.map { $0.title + ".md" }))
         XCTAssertTrue(try String(contentsOf: XCTUnwrap(files.first), encoding: .utf8).contains("Saved content"))
     }

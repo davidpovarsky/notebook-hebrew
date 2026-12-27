@@ -37,14 +37,19 @@ extension Workspace {
     /// renamed and moved a moment ago, which the index may not have read again yet.
     struct LinkSnapshot: Sendable {
         var targets: LinkTargets
-        var recent: [LinkUpdate.Move] = []
+        var recent: [LinkUpdate.RecentMove] = []
         /// The text Notebook gave notes a moment ago, by their paths, which the index may not have read yet.
         var texts: [String: String] = [:]
         /// The folders to read instead, while the index has nothing yet (the first time Notebook opens them).
         var reading: [URL]?
 
         /// What links mean before the move: what the index knew, as Notebook changed it since.
-        var before: LinkTargets { targets.settled(recent).withTexts(texts) }
+        func before(_ move: LinkUpdate.Move) -> LinkTargets {
+            var before = targets.settled(recent.map(\.move))
+            // Settling can remove a current indexed entry. Never substitute older text for it.
+            if targets.entry(for: move.from) == nil { before.restoreMissingMovedNote(move, from: recent) }
+            return before.withTexts(texts)
+        }
     }
 
     func linkSnapshot() -> LinkSnapshot {
@@ -59,7 +64,7 @@ extension Workspace {
             now.timeIntervalSince(written.date) < 20 && index.entry(for: URL(fileURLWithPath: path))?.text != written.text
         }
         guard index.count > 0 else { return LinkSnapshot(targets: .empty, reading: locations.flatMap { $0.folders.map(\.url) }) }
-        return LinkSnapshot(targets: index.linkTargets, recent: recentMoves.map(\.move), texts: recentLinkTexts.mapValues(\.text))
+        return LinkSnapshot(targets: index.linkTargets, recent: recentMoves, texts: recentLinkTexts.mapValues(\.text))
     }
 
     /// After a file or folder was renamed or moved, the links in notes that would point somewhere else now are
@@ -79,8 +84,10 @@ extension Workspace {
             for (path, written) in recentLinkTexts { snapshot.texts[Self.relocated(path, from: move.to.path, to: move.from.path)] = written.text }
             let update = await Task.detached(priority: .utility) { [snapshot] in
                 // Without the index, the files as they are now, with the move taken back.
-                guard let folders = snapshot.reading else { return LinkUpdate(before: snapshot.before, moves: [move]) }
-                return LinkUpdate(before: LinkTargets.reading(folders, deep: true).moving([move.reversed]), moves: [move])
+                if let folders = snapshot.reading {
+                    return LinkUpdate(before: LinkTargets.reading(folders, deep: true).moving([move.reversed]), moves: [move])
+                }
+                return LinkUpdate(before: snapshot.before(move), moves: [move])
             }.value
             await rewriteLinks(update, following: following)
         }

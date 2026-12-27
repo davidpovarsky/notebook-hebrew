@@ -328,7 +328,7 @@ public final class Workspace: NSObject {
     @ObservationIgnored private var relocations: [(from: URL, to: URL)] = []
     /// Files renamed or moved a moment ago, which the index may not have read again yet: links are worked out with
     /// them where they went (`linkSnapshot`).
-    @ObservationIgnored var recentMoves: [(move: LinkUpdate.Move, date: Date)] = []
+    @ObservationIgnored var recentMoves: [LinkUpdate.RecentMove] = []
     /// The text Notebook gave notes a moment ago when links in them followed a file, by their paths, for the index to
     /// catch up with the same way.
     @ObservationIgnored var recentLinkTexts: [String: (text: String, date: Date)] = [:]
@@ -2418,6 +2418,8 @@ public final class Workspace: NSObject {
         guard !FileNode.samePath(source, folder) else { return url }
         let isNote = FileKind(url: url, isDirectory: false) == .note
         let links = undoing ? nil : linkSnapshot()
+        // Undo replays recorded edits without a link snapshot, but Redo may need this source entry.
+        let sourceNote = isNote ? (links?.targets ?? index.linkTargets).entry(for: url) : nil
         let document = noteMoving(with: url)
         let documents = await NoteDocument.beginMoving(url)
         let drawings = await PDFDrawingSession.beginMoving(url)
@@ -2448,7 +2450,8 @@ public final class Workspace: NSObject {
                 FileOperations.cleanUpAssets(in: source, candidates: assets.names)
             }
         }
-        self.moved(url, to: moved, listing: result.listing, document: document, documents: documents, drawings: drawings)
+        self.moved(url, to: moved, listing: result.listing, document: document, documents: documents, drawings: drawings,
+                   sourceNote: sourceNote)
         // A picture whose name another had there came under a name of its own: the open note takes in what it says now.
         if result.assets?.renamed == true { document?.presentedItemDidChange() }
         if undoing {
@@ -2477,7 +2480,8 @@ public final class Workspace: NSObject {
     /// A file Notebook renamed or moved, followed everywhere: by the notes open in it (`documents`, the main window's
     /// `document` among them) and the PDFs drawn on there (`drawings`), by what remembers files by their address, and
     /// in the sidebar, at once.
-    private func moved(_ old: URL, to new: URL, listing: FileNode.Listing?, document: NoteDocument?, documents: [NoteDocument], drawings: [PDFDrawingSession]) {
+    private func moved(_ old: URL, to new: URL, listing: FileNode.Listing?, document: NoteDocument?, documents: [NoteDocument],
+                       drawings: [PDFDrawingSession], sourceNote: SearchIndex.Entry? = nil) {
         NoteDocument.endMoving(documents, from: old, to: new)
         PDFDrawingSession.endMoving(drawings, from: old, to: new)
         #if os(macOS)
@@ -2485,7 +2489,7 @@ public final class Workspace: NSObject {
         #endif
         replacePath(old, with: new)
         relocations.append((old, new))
-        recentMoves.append((LinkUpdate.Move(from: old, to: new), Date()))
+        recentMoves.append(.init(move: .init(from: old, to: new), note: sourceNote?.kind == .note ? sourceNote : nil))
         if !recentLinkTexts.isEmpty {
             recentLinkTexts = Dictionary(recentLinkTexts.map { (Self.relocated($0.key, from: old.path, to: new.path), $0.value) }) { a, _ in a }
         }
