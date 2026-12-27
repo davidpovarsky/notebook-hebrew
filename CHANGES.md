@@ -97,6 +97,25 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   and request no new export. The alternative was to leave the affected note unacknowledged so sync
   would retry it. That could repeat on every sync if the picture never arrives.
 
+## Folder to-dos
+
+### 2026-12-27: Recognize a late reading of a discarded blank to-do
+
+- **Before:** The first read of a new checkbox could put it back after dismissal. Its date differed from the
+  one shown before the write. Reapplying a deletion could also hide an identical row on another line.
+- **Now:** Workspace+FolderTodos.swift records the inserted line and file date under coordination. TodoList.swift
+  filters that exact blank row on a read and rechecks a matching version after ten seconds and any active read.
+  The recheck accepts both `/var` and `/private/var`, just as the filter does. An exact key lookup could leave
+  the replacement hidden. Both expiry tests check that the initial read actually hid the row.
+- **Why:** Guessing from the first read could hide a real replacement. With no known date a ghost can briefly
+  show. An identical replacement with the same date must not stay hidden indefinitely.
+- **Don't break:** Preserve words, lines underneath, other checkboxes, quick reuse and editor Undo.
+  FolderTodosTests covers `testReadingTheAdditionAfterDroppingANewTodoDoesNotShowItAgain`,
+  `testExternalReplacementAfterDrop`, `testIdenticalReplacementIsRecheckedWithoutAnotherRead`,
+  `testIdenticalReplacementExpiresAcrossPrivatePathAlias`,
+  `testDroppingOneBlankKeepsItsTwin`, `testOlderCheckboxCannotConfirmNewAddition`,
+  `testQuickReuseKeepsTheNewEdit` and `testEditorUndoRestoresDroppedRow`.
+
 ## Saving notes
 
 ### 2026-12-26: Wait for the save queued behind the recovery copy
