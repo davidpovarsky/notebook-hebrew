@@ -30,7 +30,8 @@ struct LocationSurvey: Sendable {
     var name: String?
     /// The location is a file, not a folder: one chosen from an app that gives other apps no folders (`Location.found`).
     var isFile = false
-    /// The location's folder is there but Notebook can't read it: it has no access to it. Nil when its top wasn't read.
+    /// Notebook can't read the location's folder: it has no access to it, or the folder isn't there, which look the same
+    /// where the system hides what an app has no access to. Nil when its top wasn't read.
     var isUnreadable: Bool?
     var linked: [LinkedFolder]
     /// Plain bookmarks to the location's folder and its linked folders, for Quick Look on the Mac (QuickLookAccess).
@@ -64,7 +65,7 @@ struct LocationSurvey: Sendable {
         if !job.isRead || moved || survey.linked != job.linked {
             let top = FileNode.read(url, linked: survey.linked)
             survey.top = top.listing
-            survey.isUnreadable = found == .folder && !top.isReadable
+            survey.isUnreadable = found != .file && !top.isReadable
         }
         guard !job.isRead || moved else { return survey }
         let places = [url.path] + survey.linked.map(\.url.path)
