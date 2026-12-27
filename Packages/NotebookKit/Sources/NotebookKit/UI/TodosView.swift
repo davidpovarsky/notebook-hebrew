@@ -14,7 +14,7 @@ struct TodosView: View {
     var isInSplitView = false
     /// Rows just ticked: they stay a moment, ticked, where they were, before they go, and a second click unticks them.
     /// With the rows of their group as they were then, to keep their place.
-    @State private var ticked: [String: (row: TodoRow, section: TodoSection.Kind, order: [String])] = [:]
+    @State private var ticked: [String: (row: TodoRow, section: TodoSection.Kind, order: [String], repeatTick: TodoTick?)] = [:]
     @State private var isDragging = false
     /// The parts of groups a row is dragged over: a group lights up while one of its parts is.
     @State private var dropTargets: [String: TodoSection.Kind] = [:]
@@ -589,10 +589,11 @@ struct TodosView: View {
     }
 
     private func rowView(_ slot: TodoSlot, in section: TodoSection, proxy: ScrollViewProxy) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            TodoRowView(workspace: workspace, row: slot.row, section: section.kind, isTicked: ticked[slot.row.id] != nil,
+        let kept = ticked[slot.row.id]
+        return VStack(alignment: .leading, spacing: 0) {
+            TodoRowView(workspace: workspace, row: slot.row, section: section.kind, isTicked: kept != nil,
                         editing: slot.editing, focus: $focus) {
-                tick(slot.row, in: section.kind)
+                tick(slot.row, in: section.kind, displayed: kept?.repeatTick)
             } edit: { item, offset in
                 startEditing(item, at: offset)
             } endEditing: {
@@ -601,11 +602,11 @@ struct TodosView: View {
             } returned: {
                 returned(proxy)
             } delete: {
-                delete(slot.row)
+                delete(slot.row, displayed: kept?.repeatTick)
             }
             #if os(iOS)
             .modifier(TodoSwipe(id: slot.row.id, swiped: $swiped, isEnabled: slot.editing == nil && slot.row.isTodo && ticked[slot.row.id] == nil) {
-                delete(slot.row)
+                delete(slot.row, displayed: kept?.repeatTick)
             })
             #endif
             .modifier(TodoDragging(id: Self.dragPrefix + slot.row.id, title: title(of: slot.row), isEnabled: slot.editing == nil))
@@ -667,26 +668,28 @@ struct TodosView: View {
     // MARK: - Ticking
 
     /// Ticks a row: it shows ticked for a moment, then goes. Ticked again meanwhile, it stays.
-    private func tick(_ row: TodoRow, in section: TodoSection.Kind) {
-        if ticked[row.id] != nil {
+    private func tick(_ row: TodoRow, in section: TodoSection.Kind, displayed: TodoTick?) {
+        let repeatTick = displayed ?? ticked[row.id]?.repeatTick
+        if repeatTick != nil || ticked[row.id] != nil {
             ticked[row.id] = nil
             // Back to the mark it had: in progress stays in progress.
-            if case .todo(let item) = row { workspace.untickTodo(item.reference, to: item.todo.mark) }
+            if case .todo(let item) = row { workspace.untickTodo(item.reference, to: item.todo.mark, ticked: repeatTick) }
             return
         }
         let order = shownSections.first { $0.kind == section }?.rows.map(\.id) ?? []
-        withAnimation(Theme.quick) { ticked[row.id] = (row, section, order) }
+        let started: TodoTick?
         switch row {
         case .todo(let item):
             // What was typed is written first.
             if let editing, editing.isEditing(item) { endEditing() }
-            workspace.setTodoDone(item.reference, true)
+            started = workspace.tickTodoRow(item.reference)
         case .note:
-            break
+            started = nil
         }
+        withAnimation(Theme.quick) { ticked[row.id] = (row, section, order, started) }
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(Self.tickedFor))
-            guard ticked[row.id] != nil else { return }
+            guard let kept = ticked[row.id], kept.repeatTick?.written === started?.written else { return }
             if case .note(let note) = row { workspace.finishReminder(note.reminder.id) }
             withAnimation(Theme.spring) { ticked[row.id] = nil }
             // Done with the to-dos you ticked, the last one gone: a moment to ask for a rating, unless you went on to
@@ -704,14 +707,15 @@ struct TodosView: View {
 
     /// Deletes a to-do from its note, with the lines under it: its row goes at once. What was typed in it is written
     /// first, so the line deleted is the line as it is now.
-    private func delete(_ row: TodoRow) {
+    private func delete(_ row: TodoRow, displayed: TodoTick? = nil) {
         guard case .todo(let item) = row else { return }
         if let editing, editing.isEditing(item) { endEditing(animated: false) }
         #if os(iOS)
         if swiped == row.id { swiped = nil }
         #endif
+        let repeatTick = displayed ?? ticked[row.id]?.repeatTick
         ticked[row.id] = nil
-        withAnimation(Theme.spring) { _ = workspace.deleteTodo(item.reference) }
+        withAnimation(Theme.spring) { _ = workspace.deleteTodo(item.reference, ticked: repeatTick) }
     }
 
     #if os(macOS)

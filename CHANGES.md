@@ -217,6 +217,23 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Folder to-dos
 
+### 2026-12-27: Delete the completed repeat while its row still shows a check
+
+- **Before** Delete on a just-checked repeat could remove the next occurrence and end the series.
+- **Now** For the three seconds the row stays checked, Delete and Not Done use the same saved tick.
+  Delete takes only the completed occurrence and its indented lines. Undo restores them and Redo
+  removes them again. A queued action waits for the tick. If the tick failed, there is no new
+  completion to remove. If the note has changed, the completed line must appear exactly once
+  and the lines under it must still match. A missing or replaced tick, an ambiguous or missing
+  completion, or changed details mean a beep and no edit.
+- **Why** The next occurrence can reuse the row's line and words, even after a reread. If the
+  note still matches the digest saved after the tick, its recorded line identifies the completion
+  even beside a twin. Otherwise, check the line and its details inside the edit so that ticking
+  another to-do or typing elsewhere can move the first completion without blocking the action.
+- **Don't break** An unchecked row with those same words still acts on the open occurrence.
+  Keep the menu, accessibility and Mac Delete paths together. This covers neither other rows
+  shifted by the tick nor actions such as editing and rescheduling that use ordinary references.
+
 ### 2026-12-27: Distinguish identical to-dos on separate lines and handle deletion at EOF
 
 - **Before** Renaming or ticking one checkbox could redirect a later action on an identical
@@ -234,9 +251,10 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   isn't: 455 refuse and 54 change the wrong to-do, 39 of those a deleted or replaced text. Overall wrong changes went
   from 20,203 to 2,574 and crashes from 21,938 to none. The sequences favour identical to-dos and say nothing about how
   often it happens in use. Those 509 are the input for stage 2, which has to give each to-do an identity.
-  This change doesn't check the text under a to-do or handle changes from outside Notebook.
-  Two quick actions can also still hit the wrong to-do, as before this change: deleting or renaming through a row
-  from before the list was read again, after a deletion or a repeating tick moved the lines. A proposal that follows
+  Those figures describe stage 1 alone. Ordinary references still don't check the text under a to-do or
+  handle outside changes. After a deletion or a repeating tick moves lines, deleting or renaming a
+  different row before the list catches up can still hit the wrong to-do. The checked repeat itself
+  now has the separate Delete and Not Done check above. A proposal that follows
   each to-do and compares its whole block before writing exists (stage 2); it was put off on 2026-12-27, not built.
 
 ### 2026-12-27: Keep a failed blank addition from deleting an older to-do
