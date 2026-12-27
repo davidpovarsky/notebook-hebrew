@@ -80,7 +80,8 @@ final class NotebookHanlinNativeMiniAppsTests: XCTestCase {
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
             .first { $0.activationState == .foregroundActive })
 
-        // The grid supplies the host. Package management relies on the running app's bundle ID.
+        // Once with the host the grid hands on, once with only the running app's bundle ID. The grid's own handoff isn't
+        // covered: without it the bundle ID gives the same result.
         // Give each a fresh store so the second import cannot inherit the first one's hosts.
         for fromGrid in [true, false] {
             let platform = HanlinScriptingPlatform(
