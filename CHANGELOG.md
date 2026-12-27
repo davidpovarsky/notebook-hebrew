@@ -41,6 +41,8 @@ versions follow [semantic versioning](https://semver.org).
 - On iPhone and iPad, Notebook opens with its icon coming together: the page lands, the rings close and the pencil writes
   three lines. It takes a second, a tap skips it, and it doesn't play when a link, a widget or a notification opens
   Notebook.
+- On iPhone and iPad, Add-Ons is in the menu of selected text and in the bar above the keyboard. With text selected, it
+  shows the add-ons that work on text, such as Translation, Sefaria and Wikipedia, and the one you choose opens with it.
 - On iPad, two actions in Shortcuts, Get App Window Location and Get App Window Details, tell where Notebook's window is
   on the screen and how large it is, and which side is free for another app.
 - On iPhone and iPad, Settings › Shortcuts and Diagnostics. You can prepare a support report, read it and then share it,
@@ -58,6 +60,8 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Changed
 
+- The add-ons open in a sheet over the note, with only Close, at the side, and Search on top. Adding an add-on is a button
+  below them.
 - Notebook Hebrew has an icon of its own: a spiral notebook and a pencil on orange.
 - The settings for Apple Notes sync and Nextcloud say less and are in Hebrew throughout, as are the choices of line
   spacing and text width.
