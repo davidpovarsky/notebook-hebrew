@@ -60,6 +60,15 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Version history
 
+### 2026-12-27: Check the destination of a history placeholder
+
+- **Before:** a stale iCloud placeholder could nominate a dated note's entire history folder for thinning.
+- **Now:** upstream `NoteHistory.swift` checks the unwrapped path in `version(named:in:)`, where the deletion URL
+  is chosen. The branch's five changelog entries moved within Fixed to avoid an integration conflict.
+- **Why:** the directory entry and the path passed to removal can be different.
+- **Don't break:** after merges keep both directory checks and allow ordinary file placeholders.
+  See `HistoryProtectionTests.testPlaceholderCannotNominateAHistoryFolderForThinning`.
+
 ### 2026-12-27: Remove only empty history folders
 
 - **Before:** after a failed move to the history Trash, the parent cleanup still deleted the source folder

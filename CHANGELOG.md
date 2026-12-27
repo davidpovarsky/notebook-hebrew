@@ -76,11 +76,6 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
-- If moving a backup to the history Trash fails, the backup stays in its original folder.
-- A note named like a dated backup keeps its own version history.
-- Moving a note keeps the original if an attachment cannot be copied, and keeps drawings with identical previews separate.
-- Attachments stay in place when Notebook cannot list a folder or read one of its notes.
-- Removing an attachment link no longer sends a whole folder or a file outside the attachments folder to the Trash.
 - Deleting a repeating to-do just after checking it off now keeps the next one.
 - Fixed a case where changing one to-do could make a later action on an identical one change the wrong to-do.
 - Fixed a crash when deleting the last to-do in a note without a final line break.
@@ -93,6 +88,11 @@ versions follow [semantic versioning](https://semver.org).
   Extra ones from before go by themselves; no note or folder is deleted.
 - On iPad, a location in the sidebar with nothing to show says why: a spinner while it is read, Empty, or that Notebook
   can't read the folder, with a button to choose it again. iCloud Drive could stay blank after an update.
+- If moving a backup to the history Trash fails, the backup stays in its original folder.
+- A note named like a dated backup keeps its own version history.
+- Moving a note keeps the original if an attachment cannot be copied, and keeps drawings with identical previews separate.
+- Attachments stay in place when Notebook cannot list a folder or read one of its notes.
+- Removing an attachment link no longer sends a whole folder or a file outside the attachments folder to the Trash.
 - In notes without mini apps, typing during a save no longer cancels a rename or move. Later edits
   save as usual. A pending save failure or conflict still stops the move. Afterward, failed saves
   use the usual retry and recovery process.

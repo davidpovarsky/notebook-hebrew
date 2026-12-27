@@ -879,7 +879,11 @@ final class NoteHistory: @unchecked Sendable {
     private static func version(named name: String, in folder: URL) -> Version? {
         // A note named like a history copy has a whole folder here, never a version to thin.
         guard let parsed = parse(name), !isFolder(folder.appendingPathComponent(name)) else { return nil }
-        return Version(url: folder.appendingPathComponent(realName(of: name)), date: parsed.date, device: parsed.device, deviceID: parsed.deviceID)
+        // A placeholder nominates the unwrapped path for deletion, so check that path as well.
+        let real = realName(of: name)
+        let url = folder.appendingPathComponent(real)
+        guard real == name || !isFolder(url) else { return nil }
+        return Version(url: url, date: parsed.date, device: parsed.device, deviceID: parsed.deviceID)
     }
 
     /// The copies in a note's folder, by their names.

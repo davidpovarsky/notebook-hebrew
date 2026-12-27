@@ -29,6 +29,24 @@ final class HistoryProtectionTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: local.appendingPathComponent("Notes/" + older + "/" + version)), Data([1]))
     }
 
+    func testPlaceholderCannotNominateAHistoryFolderForThinning() async throws {
+        let local = try folder()
+        let history = NoteHistory(local: local, cloud: .none, iCloudDrive: local.path)
+        let now = Date()
+        let old = NoteHistory.name(for: now - 400 * 86400, device: "Mac")
+        let recent = NoteHistory.name(for: now, device: "Mac")
+        let directory = local.appendingPathComponent(old)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let backup = directory.appendingPathComponent(recent)
+        try Data([1]).write(to: backup)
+        try Data([2]).write(to: local.appendingPathComponent(recent))
+        try Data().write(to: local.appendingPathComponent("." + old + ".icloud"))
+
+        history.tidyUp(defaults: TestRun.settings(), device: "Mac", now: now)
+        await history.written()
+        XCTAssertEqual(try Data(contentsOf: backup), Data([1]))
+    }
+
     func testFailedTrashMoveDoesNotEraseTheBackup() async throws {
         let root = try folder()
         let local = root.appendingPathComponent("History")
