@@ -180,8 +180,12 @@ enum FileOperations {
     /// taken by creating the file, and when that finds one there, the next ("Groceries (Anna’s iPhone) 2"). Nil when it
     /// couldn't be written, as when the folder is gone.
     static func createNoteWithoutOverwriting(in folder: URL, title: String, text: String, syntax: NoteSyntax = .markdown) -> URL? {
+        createNoteWithoutOverwriting(in: folder, title: title, data: Data(text.utf8), syntax: syntax)
+    }
+
+    static func createNoteWithoutOverwriting(in folder: URL, title: String, data: Data, syntax: NoteSyntax) -> URL? {
         debugWait("made a note in", folder)
-        guard let url = try? writeNewFile(Data(text.utf8), in: folder, title: title, extension: syntax.pathExtension) else { return nil }
+        guard let url = try? writeNewFile(data, in: folder, title: title, extension: syntax.pathExtension) else { return nil }
         NoteHistory.shared.made(url)
         return url
     }
@@ -435,14 +439,14 @@ enum FileOperations {
     /// `Data.write(.atomic)` alone would drop with the old file. Still whole or not at all: the text is written next to
     /// it first and then put in its place.
     static func write(_ data: Data, to url: URL) -> Bool {
-        #if DEBUG
-        if failNextWrite.withLock({ $0.remove(HiddenFolders.withoutPrivate(url.path)) != nil }) { return false }
-        #endif
         return (try? replace(url, with: data)) != nil
     }
 
     /// `write`, throwing why it couldn't: a full disk, a folder that can't be written to.
     static func replace(_ url: URL, with data: Data) throws {
+        #if DEBUG
+        if failNextWrite.withLock({ $0.remove(HiddenFolders.withoutPrivate(url.path)) != nil }) { throw POSIXError(.ENOSPC) }
+        #endif
         let manager = FileManager.default
         if manager.fileExists(atPath: url.path),
            let folder = try? manager.url(for: .itemReplacementDirectory, in: .userDomainMask, appropriateFor: url, create: true) {

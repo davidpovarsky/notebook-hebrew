@@ -302,6 +302,49 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Saving notes
 
+### 2026-12-27: Keep the whole draft when a conflict is answered
+
+- **Before:** A repeat read could merge the other device’s text into the draft even after an answer.
+  Keep Both could leave the other device’s words in both files. A stale alert could answer a newer
+  question, and input arriving while another renderer drained could escape history.
+- **Now:** Check the displayed document and exact bytes again when answering and writing. For a
+  separate iCloud version, also recognize the unchanged base. Keep Both protects the other version
+  first. Before asking about a new change, verify earlier versions beside the note or in Unsaved
+  Notes. If neither accepts a safety copy, keep the question open and the original intact.
+- A failed write to the original keeps the answer through ordinary retries and later edits. Plain
+  close keeps a nonempty unwritten draft in Unsaved Notes. If that fails too, Notebook offers
+  Copy Text and Try Again. Refresh temporary recovery on resign or suspension and verify matching
+  bytes elsewhere before cleanup. Recheck plain close snapshots against disk.
+- Embedded navigation, close and quit wait for a successful flush. Recheck all renderers before
+  Use Other. After three unsettled drains or a stale answer, show the pending question again.
+- Each publication gets its own `conflictRevision`, so a lookup for the previous revision cannot return
+  a different version (`testKB2EveryVersionIsAQuestionOfItsOwn`).
+- When a new version came 5 to 33 ms after the old question cleared, SwiftUI drew the new one but never
+  started the task that `task(id:)` should start for it: 26 of 100 rounds on an iPad had no question. Now one
+  task follows the questions with `Observations`, and a single presenter shows the current one. It waits for a
+  clear screen, and once a second while a question is open, looks whether an alert is up, showing it again if not.
+  Don't go back to `task(id:)`. An answer underway isn't asked again. Tests:
+  `testKB2ScreenAsksAfterBrieflyClearingConflict` and `testKB2ScreenWaitsForAnAnswerUnderway`.
+  The first goes through the same moment, but the fault is a race inside SwiftUI, so it doesn't fail on every run
+  without the fix. Only many rounds on an iPad show it.
+- **Known limits of the question:** A file that never stops changing puts the question off, and with it the copy
+  kept for a failed save; what you typed stays in the open note. Another sheet or alert on the screen makes the
+  question wait until it is closed.
+- If an old button fires while a new question is being prepared, the worker may already have read
+  an empty or short file mid-write. Recheck before publishing. Keep the draft and displaced bytes,
+  reject the old answer and ask once about the completed file (`testKB2TapDuringDeliveryOfPartialRecheck`).
+- A notice after that reread must also trigger another check before publication. With no notice, the
+  next overlapping edit must still meet the changed file at save, including after Keep This or Use Other
+  (`testKB2NoticeBetweenRecheckAndPublication` and `testKB2NextSaveAfter…`). An uncoordinated writer
+  can change the file between comparison and replacement. A later read cannot recover displaced bytes.
+- **Why:** A read or another edit can arrive between an answer and its write. A write failure alone
+  supplies no new version to choose between.
+- **Don't break:** Preserve the three existing answers and alert text, automatic merges outside a choice,
+  fresh rewrites after settlement, clean closes and embedded save receipts. A refused primary write
+  must never reopen the same question. Keep comparing each later save against the approved bytes.
+  ConflictScreenTests answers on a real iPad screen, `testKB2Screen` in Mac windows. The `testKB2` cases in
+  NotebookEmbeddedContentLifecycleTests compare complete files and their multiplicity.
+
 ### 2026-12-26: Wait for the save queued behind the recovery copy
 
 - **Before:** The suspension check could run after the copy callback while the original save was still in flight.

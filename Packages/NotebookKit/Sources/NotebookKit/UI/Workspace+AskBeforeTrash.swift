@@ -39,7 +39,7 @@ extension Workspace {
     func asksBeforeTrashing(_ url: URL) async -> Bool {
         guard mayAskBeforeTrashing(url) else { return false }
         let documents = NoteDocument.documents(atOrInside: url)
-        if documents.contains(where: { !$0.isLoaded || $0.conflict != nil || !$0.isEmpty }) { return true }
+        if documents.contains(where: { !$0.isLoaded || $0.hasChoice || !$0.isEmpty }) { return true }
         // Open and emptied, with the old text still on disk until it is saved.
         if documents.contains(where: { !$0.isClosed }) { return false }
         await PDFDrawingSession.save(atOrInside: url)
