@@ -89,6 +89,8 @@ enum FileOperations {
         for match in matches {
             let path = (markdown as NSString).substring(with: match.range(at: 1))
             let decoded = path.removingPercentEncoding ?? path
+            // Pasted links can name paths outside the source assets.
+            guard AssetProtection.allows(String(decoded.unicodeScalars.dropFirst(".assets/".count)), in: source.appendingPathComponent(".assets")) else { continue }
             let file = source.appendingPathComponent(decoded)
             guard FileManager.default.fileExists(atPath: file.path), let stored = store(file) else { continue }
             result = (result as NSString).replacingCharacters(in: match.range(at: 1), with: stored)
@@ -507,6 +509,8 @@ enum FileOperations {
         let target = note.deletingLastPathComponent().appendingPathComponent(".assets")
         var renamed: [String: String] = [:]
         func copy(_ name: String, as newName: String) {
+            // Neither side of a move may follow a linked asset folder.
+            guard AssetProtection.allows(name, in: source), AssetProtection.allows(newName, in: target) else { return }
             let from = source.appendingPathComponent(name)
             let to = target.appendingPathComponent(newName)
             guard FileManager.default.fileExists(atPath: from.path), !FileManager.default.fileExists(atPath: to.path) else { return }
@@ -514,6 +518,7 @@ enum FileOperations {
             try? FileManager.default.copyItem(at: from, to: to)
         }
         for name in assets {
+            guard AssetProtection.allows(name, in: source), AssetProtection.allows(name, in: target) else { continue }
             let from = source.appendingPathComponent(name)
             guard FileManager.default.fileExists(atPath: from.path) else { continue }
             var newName = name
@@ -580,6 +585,8 @@ enum FileOperations {
         // A name in another case is the same file: a picture whose link was made upper case is still used.
         let usedNames = Set(used.union(used.flatMap(companionNames)).map { $0.lowercased() })
         for name in candidates.union(candidates.flatMap(companionNames)) where !usedNames.contains(name.lowercased()) {
+            // Recheck here too, since the candidates may predate a change on disk.
+            guard AssetProtection.allows(name, in: folder.appendingPathComponent(".assets"), forCleanup: true) else { continue }
             let url = folder.appendingPathComponent(".assets").appendingPathComponent(name)
             if FileManager.default.fileExists(atPath: url.path) { _ = trash(url) }
         }
@@ -603,7 +610,9 @@ enum FileOperations {
         var names = Set<String>()
         for match in expression.matches(in: text, range: NSRange(location: 0, length: (text as NSString).length)) {
             let raw = (text as NSString).substring(with: match.range(at: 1))
-            names.insert(raw.removingPercentEncoding ?? raw)
+            // Decoding can introduce separators or parent components.
+            let name = raw.removingPercentEncoding ?? raw
+            if AssetProtection.isRelativeName(name) { names.insert(name) }
         }
         return names
     }

@@ -23,6 +23,19 @@ An entry looks like this:
 
 Changes made before 2026-12-26 are in the Git history, the changelog and the fork decisions.
 
+## Attachments
+
+### 2026-12-27: Keep attachment cleanup inside .assets
+
+- **Before:** a decoded parent path, a linked directory or a link to a folder could send unrelated files to the Trash.
+- **Now:** `AssetProtection.swift` validates decoded components and checks for symbolic links. In upstream
+  `FileOperations.swift` the parser, paste, move and cleanup call it where the link or its disk location is known.
+  Automatic cleanup takes regular files only.
+- **Why:** a note can contain arbitrary text. A candidate can also outlive the directory it was read from.
+- **Don't break:** after upstream merges check all four calls, nested Apple Notes paths, quoted Hebrew with niqqud
+  and case-insensitive links. See `AssetProtectionTests.testCleanupCannotLeaveAssetsOrTrashAnEntireFolder`,
+  `testCopyAndCleanupDoNotFollowLinkedAssetFolders` and `testQuotedHebrewAndNestedAssetsRemainCopyable`.
+
 ## Editor
 
 ### 2026-12-27: Keep typing in a plain Hebrew paragraph local
