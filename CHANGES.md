@@ -156,6 +156,15 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   `testALocationNotebookCantReadIsMarkedUntilItIsChosenAgain`. The new address at launch runs on iOS only and has no test
   of its own beyond `MovedFolderTests`.
 
+## Typing tests
+
+### 2026-12-27: Check the start of bold animation only when motion is allowed
+
+- **Before:** `TypingRulesTests.testBoldThickensAndAlwaysGetsThere` expected weight 400 even with Reduce Motion on.
+- **Now:** Report when Reduce Motion skips that one assertion. Always check the Markdown edit and final weight 590.
+- **Why:** With Reduce Motion the editor applies the final style immediately. The setting is on at GitHub's Macs, read there.
+- **Don't break:** With motion allowed, the first weight must still be 400. Keep the offscreen completion check.
+
 ## Spotlight tests
 
 ### 2026-12-27: Finish pending Spotlight updates before moving the note
