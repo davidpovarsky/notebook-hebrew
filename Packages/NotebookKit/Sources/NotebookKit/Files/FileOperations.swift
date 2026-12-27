@@ -180,8 +180,12 @@ enum FileOperations {
     /// taken by creating the file, and when that finds one there, the next ("Groceries (Anna’s iPhone) 2"). Nil when it
     /// couldn't be written, as when the folder is gone.
     static func createNoteWithoutOverwriting(in folder: URL, title: String, text: String, syntax: NoteSyntax = .markdown) -> URL? {
+        createNoteWithoutOverwriting(in: folder, title: title, data: Data(text.utf8), syntax: syntax)
+    }
+
+    static func createNoteWithoutOverwriting(in folder: URL, title: String, data: Data, syntax: NoteSyntax) -> URL? {
         debugWait("made a note in", folder)
-        guard let url = try? writeNewFile(Data(text.utf8), in: folder, title: title, extension: syntax.pathExtension) else { return nil }
+        guard let url = try? writeNewFile(data, in: folder, title: title, extension: syntax.pathExtension) else { return nil }
         NoteHistory.shared.made(url)
         return url
     }

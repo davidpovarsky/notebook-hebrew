@@ -503,7 +503,10 @@ public final class NotebookAppDelegate: NSObject, NSApplicationDelegate {
 
     /// Notes are written as you switch to another app, whichever of Notebook's windows are open.
     public func applicationWillResignActive(_ notification: Notification) {
-        MainActor.assumeIsolated { Workspace.shared.saveAll() }
+        MainActor.assumeIsolated {
+            NoteDocument.keepConflictedDrafts()
+            Workspace.shared.saveAll()
+        }
     }
 
     public func applicationWillTerminate(_ notification: Notification) {

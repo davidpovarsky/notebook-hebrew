@@ -387,8 +387,7 @@ extension Workspace {
 
     private func sameEmbeddedContentConflict(_ current: NoteDocument.Conflict?, _ approved: NoteDocument.Conflict) -> Bool {
         guard let current else { return false }
-        return current.date == approved.date && current.otherText.utf8.elementsEqual(approved.otherText.utf8)
-            && current.source.utf8.elementsEqual(approved.source.utf8)
+        return current.bytes == approved.bytes
     }
 
     /// Validates that a host remapper did not leave any active identity shared with the original note.

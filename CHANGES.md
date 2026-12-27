@@ -207,6 +207,30 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Saving notes
 
+### 2026-12-27: Keep the whole draft when a conflict is answered
+
+- **Before:** A second read of the other version could replace or merge the draft under the question or
+  after the answer. Keep Both could save the other device's words in both files. A newer change could
+  also become the base for an overwrite without anyone choosing it.
+- **Now:** NoteDocument compares the original bytes while the question or answer is active and checks the
+  disk again inside the coordinated save. Keep Both writes the other bytes to a sibling first. If a new
+  version intervenes, the existing copy writer keeps the previous version and the available local draft
+  before the same question returns. Those safety copies stay after the next answer. Retries reuse
+  a copy only after verifying its bytes. A missing original is recreated exclusively. An explicit
+  deletion keeps the chosen draft beside the former original.
+- A separate iCloud version can leave the saved file unchanged. Only in that case do the exact base
+  bytes also count as a repeat. Distinct readable versions are offered in turn. Unreadable versions
+  stay unresolved for a later check. Resolving matching versions never purges the version store.
+- On Mac resign or iOS suspension, an open conflict or queued decision can now use the existing
+  temporary Unsaved Notes copy even before a write fails. Refresh it as renderer input reaches the
+  draft and let it go after saving. The ordinary history request alone is asynchronous and a held
+  embedded flush can stop before that request.
+- **Why:** The editor can finish an embedded edit while a read is in flight. Once the renderer has drained,
+  the normal line merge can succeed even though the user chose to keep two separate versions.
+- **Don't break:** Keep all three answers, typed words and embedded edits, unanswered close, background
+  saving, automatic merges outside a conflict and real rewrites after settlement. The `testKB2` cases
+  in NotebookEmbeddedContentLifecycleTests compare full file bytes, including distinct encodings.
+
 ### 2026-12-26: Wait for the save queued behind the recovery copy
 
 - **Before:** The suspension check could run after the copy callback while the original save was still in flight.
