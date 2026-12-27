@@ -217,6 +217,22 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Folder to-dos
 
+### 2026-12-27: Check Undo and Redo for a repeat beside an older completion
+
+- **Before** The test ticked and deleted in the same event but expected Undo to restore
+  only the deletion. With an open occurrence already above, the earlier implementation
+  also undid the tick on the older completion below. Both results had the same byte count.
+- **Now** The test waits for the tick's Undo group to close before Delete. Undo must restore
+  exactly the checked note and Redo must remove only that occurrence. Separate tests cover
+  a single group, a plain tick without Delete, and two deletions that move matching rows.
+- **Why** The three seconds keep the row visible. Undo groups follow events. The line
+  tracking change already uses the actual completion for Undo and the starting row for Redo.
+  Reopening the older completion instead put a done line between it and the open occurrence,
+  so Redo used to insert another open occurrence.
+- **Don't break** Compare the full bytes, including CRLF, the older row's details and
+  the missing final line break. Undo of a deliberately grouped pair restores the original
+  note. Undo of a separate Delete leaves the tick in place.
+
 ### 2026-12-27: Follow a listed to-do when an earlier edit moves its line
 
 - **Before** Two quick actions could reach the wrong checkbox before the list caught up.

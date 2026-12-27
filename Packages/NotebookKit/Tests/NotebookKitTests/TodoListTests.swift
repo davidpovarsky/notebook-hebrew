@@ -500,6 +500,30 @@ final class TodoListTests: XCTestCase {
         XCTAssertEqual(try String(contentsOf: trip, encoding: .utf8), prefix + "- [ ] Call\n    Home\n")
     }
 
+    func testShiftTwoDeletesUndoRedoInOneAndTwoGroups() async throws {
+        let original = "- [ ] Start\n    Remove\n" + twins
+        let remaining = Data("- [ ] Call\n    Work\n".utf8)
+        for together in [false, true] {
+            let workspace = try await listedWorkspace(original)
+            let start = try XCTUnwrap(workspace.todos.items.first { $0.todo.text == "Start" })
+            let home = try listedCall(workspace, line: 2)
+            let manager = workspace.fileUndoManager
+            manager.groupsByEvent = false
+            if together { manager.beginUndoGrouping() }
+            workspace.deleteTodo(start.reference)
+            workspace.deleteTodo(home.reference)
+            if together { manager.endUndoGrouping() }
+            await workspace.todosWritten()
+            XCTAssertEqual(try Data(contentsOf: trip), remaining)
+            manager.undo()
+            await workspace.todosWritten()
+            XCTAssertEqual(try Data(contentsOf: trip), Data((together ? original : twins).utf8))
+            manager.redo()
+            await workspace.todosWritten()
+            XCTAssertEqual(try Data(contentsOf: trip), remaining)
+        }
+    }
+
     func testShiftDeleteUndoRedoAndReread() async throws {
         let prefix = "- [ ] Start\n\n"
         let workspace = try await listedWorkspace(prefix + twins)
@@ -783,22 +807,65 @@ final class TodoListTests: XCTestCase {
     func testDeleteTickedRepeatInEditor() async throws { try await checkRepeatDates(open: true, reread: false) }
     func testDeleteTickedRepeatInEditorAfterRead() async throws { try await checkRepeatDates(open: true, reread: true) }
 
-    func testDeleteTickedRepeatWithNextAlreadyAboveAndOlderDoneBelow() async throws {
+    private func repeatBetweenOpenAndDone() async throws -> (workspace: Workspace, row: TodoReference, original: Data, checked: Data, deleted: Data) {
         let source = "- [ ] Stretch 🔁 every day\r\n"
         let done = "- [x] Stretch 🔁 every day ✅ \(TodoDay.today)\r\n"
         let older = done + "    Keep me"
-        let workspace = try await listedWorkspace(source + source + older)
+        let original = source + source + older
+        let workspace = try await listedWorkspace(original)
         let row = try XCTUnwrap(workspace.todos.items.first { FileNode.samePath($0.url, trip) && $0.todo.line == 1 }).reference
+        return (workspace, row, Data(original.utf8), Data((source + done + older).utf8), Data((source + older).utf8))
+    }
+
+    func testDeleteTickedRepeatWithNextAlreadyAboveAndOlderDoneBelow() async throws {
+        let (workspace, row, _, checked, deleted) = try await repeatBetweenOpenAndDone()
+        let manager = workspace.fileUndoManager
         let tick = try XCTUnwrap(workspace.tickTodoRow(row))
-        // No line was inserted. The predicted line one below is an older completion.
+        // Delete is a second user event. The tick's Undo group closes independently of its file write.
+        try await until { manager.groupingLevel == 0 }
         await workspace.deleteTodo(row, ticked: tick)?.value
-        XCTAssertEqual(try Data(contentsOf: trip), Data((source + older).utf8))
-        workspace.fileUndoManager.undo()
+        try await until { manager.groupingLevel == 0 }
+        XCTAssertEqual(try Data(contentsOf: trip), deleted)
+        manager.undo()
         await workspace.todosWritten()
-        XCTAssertEqual(try Data(contentsOf: trip), Data((source + done + older).utf8))
-        workspace.fileUndoManager.redo()
+        XCTAssertEqual(try Data(contentsOf: trip), checked)
+        XCTAssertTrue(manager.canUndo, "The tick is still a separate step")
+        manager.redo()
         await workspace.todosWritten()
-        XCTAssertEqual(try Data(contentsOf: trip), Data((source + older).utf8))
+        XCTAssertEqual(try Data(contentsOf: trip), deleted)
+    }
+
+    func testTickAndDeleteRepeatInOneUndoGroup() async throws {
+        let (workspace, row, original, _, deleted) = try await repeatBetweenOpenAndDone()
+        let manager = workspace.fileUndoManager
+        manager.groupsByEvent = false
+        manager.beginUndoGrouping()
+        let tick = workspace.tickTodoRow(row)
+        if let tick { workspace.deleteTodo(row, ticked: tick) }
+        manager.endUndoGrouping()
+        XCTAssertNotNil(tick)
+        await workspace.todosWritten()
+        XCTAssertEqual(try Data(contentsOf: trip), deleted)
+        manager.undo()
+        await workspace.todosWritten()
+        XCTAssertEqual(try Data(contentsOf: trip), original)
+        manager.redo()
+        await workspace.todosWritten()
+        XCTAssertEqual(try Data(contentsOf: trip), deleted)
+    }
+
+    func testPlainRepeatTickUndoRedoWithNextAlreadyAboveAndOlderDoneBelow() async throws {
+        let (workspace, row, original, checked, _) = try await repeatBetweenOpenAndDone()
+        let manager = workspace.fileUndoManager
+        await workspace.setTodoDone(row, true)?.value
+        XCTAssertEqual(try Data(contentsOf: trip), checked)
+        manager.undo()
+        await workspace.todosWritten()
+        // Reopening the older completion instead would give the same byte count.
+        XCTAssertEqual(try Data(contentsOf: trip), original)
+        manager.redo()
+        await workspace.todosWritten()
+        XCTAssertEqual(try Data(contentsOf: trip), checked)
     }
 
     func testNotDoneOnTickedRepeat() async throws {
