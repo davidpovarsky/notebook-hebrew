@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "413aeda37490f5c4cd5a4cfd978189609ba40554", persist-credentials: false }
+        with: { ref: "a6c025b941a64589e6462d7a9d2d5b57529f64a4", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
@@ -47,7 +47,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "413aeda37490f5c4cd5a4cfd978189609ba40554", persist-credentials: false }
+        with: { ref: "a6c025b941a64589e6462d7a9d2d5b57529f64a4", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
