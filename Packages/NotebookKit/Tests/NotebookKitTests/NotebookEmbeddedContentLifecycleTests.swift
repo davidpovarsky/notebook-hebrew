@@ -1,6 +1,7 @@
 import AppKit
 import SwiftUI
 import XCTest
+import Observation
 @testable import NotebookKit
 
 /// Native ownership tests. The injected input fixture qualifies the host boundary, not the original Hanlin UI.
@@ -177,6 +178,536 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         XCTAssertTrue(copies.filter { $0 != first }.contains { (try? String(contentsOf: $0, encoding: .utf8)) == remote },
                       "The original native Keep Both must preserve the remote source")
     }
+
+    #if DEBUG
+    // The extra files in setup() are sentinels. Compare raw bytes and multiplicity, including
+    // any unexpected entries. Sibling names depend on localization and the machine's name.
+    @MainActor
+    private final class KBCase {
+        let workspace: Workspace
+        let note: NoteDocument
+        let first: URL
+        let base: String
+        let remote: String
+        let renderer: PendingInput?
+        var draft: String
+        var staged: String?
+
+        init(_ workspace: Workspace, _ first: URL, base: String, remote: String, renderer: PendingInput? = nil) throws {
+            self.workspace = workspace
+            self.note = try XCTUnwrap(workspace.note)
+            self.first = first
+            self.base = base
+            self.remote = remote
+            self.renderer = renderer
+            draft = workspace.editor.text
+            renderer?.kbStaged = { [weak self] in
+                guard let self else { return }
+                self.staged = self.workspace.editor.text
+            }
+        }
+
+        var local: String {
+            get throws {
+                guard let renderer else { return draft }
+                let source = try XCTUnwrap(staged)
+                let before = try XCTUnwrap(NotebookEmbeddedContentFormat.scan(draft).blocks.first)
+                let operation = try XCTUnwrap(NotebookEmbeddedContentFormat.scan(source).blocks.first?.content.operationID)
+                let expected = try NotebookEmbeddedContentFormat.replacing(in: draft, expected: before.content.reference,
+                    payload: renderer.nextPayload, fallbackSummary: "nine", operationID: operation).text
+                XCTAssertEqual(Data(source.utf8), Data(expected.utf8))
+                return expected
+            }
+        }
+
+        func files(_ original: Data, _ siblings: [Data] = [], file: StaticString = #filePath, line: UInt = #line) throws {
+            let urls = try FileManager.default.contentsOfDirectory(at: first.deletingLastPathComponent(),
+                                                                   includingPropertiesForKeys: nil)
+            var entries: [String: Data] = [:]
+            for url in urls {
+                entries[url.lastPathComponent] = try Data(contentsOf: url)
+            }
+            XCTAssertEqual(entries.removeValue(forKey: first.lastPathComponent), original, file: file, line: line)
+            XCTAssertEqual(entries.removeValue(forKey: "Second.md"), Data("Second note".utf8), file: file, line: line)
+            XCTAssertEqual(entries.removeValue(forKey: "Third.md"), Data("Third note".utf8), file: file, line: line)
+            XCTAssertEqual(entries.values.sorted { $0.lexicographicallyPrecedes($1) },
+                           siblings.sorted { $0.lexicographicallyPrecedes($1) }, file: file, line: line)
+        }
+
+        func state(_ editor: String, saved: String, conflict: String? = nil,
+                   file: StaticString = #filePath, line: UInt = #line) {
+            XCTAssertEqual(Data(workspace.editor.text.utf8), Data(editor.utf8), file: file, line: line)
+            XCTAssertEqual(Data(note.text.utf8), Data(editor.utf8), file: file, line: line)
+            XCTAssertEqual(Data(note.savedText.utf8), Data(saved.utf8), file: file, line: line)
+            XCTAssertEqual(note.conflict.map { Data($0.otherText.utf8) }, conflict.map { Data($0.utf8) }, file: file, line: line)
+        }
+
+        func idle() async throws {
+            try await workspace.embeddedContentLifecycle.enqueue { () }.value
+            await note.saved()
+        }
+    }
+
+    private func kbVersion(_ c: KBCase, _ text: String) async {
+        let delivered = expectation(description: "independent version delivered")
+        c.note.kbVersionResult = .init(otherText: text, source: "Fixture", date: nil)
+        c.note.kbVersionDelivered = { delivered.fulfill() }
+        c.note.kbStartVersionQuery()
+        await fulfillment(of: [delivered], timeout: TestRun.patience)
+    }
+
+    private enum KBPlain { case overlap, separate, clean, automatic }
+
+    private func kbPlain(_ kind: KBPlain, remote: String = "Remote\n\nEnd") async throws -> KBCase {
+        let dir = try folder()
+        let first = dir.appendingPathComponent("First.md")
+        try Data("Before\n\nEnd".utf8).write(to: first)
+        try Data("Second note".utf8).write(to: dir.appendingPathComponent("Second.md"))
+        try Data("Third note".utf8).write(to: dir.appendingPathComponent("Third.md"))
+        let workspace = Workspace()
+        workspaces.append(workspace)
+        workspace.open(first)
+        let editor = workspace.editor
+        XCTAssertNil(editor.embeddedContentBinding)
+        editor.textView.insertText(" my words", replacementRange: NSRange(location: 6, length: 0))
+        let note = try XCTUnwrap(workspace.note)
+        note.saveNow()
+        await note.saved()
+        let base = "Before my words\n\nEnd"
+        let incoming = kind == .overlap ? "Remote\n\nOut" : remote
+        let c = try KBCase(workspace, first, base: base, remote: incoming)
+        c.state(base, saved: base)
+        try c.files(Data(base.utf8))
+        if kind != .clean {
+            editor.textView.insertText(" unsaved", replacementRange: NSRange(location: editor.storage.length, length: 0))
+            c.draft = base + " unsaved"
+        }
+        // The provider has replaced the bytes, without requesting a presenter save first.
+        try FileOperations.replace(first, with: Data(incoming.utf8))
+        try FileManager.default.setAttributes([.modificationDate: Date(timeIntervalSince1970: 1_700_000_000)],
+                                              ofItemAtPath: first.path)
+        if kind == .overlap {
+            note.presentedItemDidChange()
+            await note.saved()
+        } else if kind != .automatic {
+            await kbVersion(c, incoming)
+        }
+        c.state(c.draft, saved: base, conflict: kind == .automatic ? nil : incoming)
+        return c
+    }
+
+    private func kbEmbedded() async throws -> KBCase {
+        let (workspace, renderer, first, _, _, base) = try setup()
+        let remote = base.replacingOccurrences(of: "Before\n", with: "Before changed elsewhere\n")
+        let c = try KBCase(workspace, first, base: base, remote: remote, renderer: renderer)
+        try FileOperations.replace(first, with: Data(remote.utf8))
+        try FileManager.default.setAttributes([.modificationDate: Date(timeIntervalSince1970: 1_700_000_000)],
+                                              ofItemAtPath: first.path)
+        c.note.presentedItemDidChange()
+        await c.note.saved()
+        c.state(base, saved: base, conflict: remote)
+        XCTAssertTrue(renderer.pending)
+        return c
+    }
+
+    // Suspend only delivery of this document's read, leaving isWorking set. No thread or
+    // file coordination lock waits for the test. On a throw, always release for teardown.
+    private func kbHold(_ c: KBCase, bytes: Data? = nil, fail: Bool = false,
+                        whileHeld: @MainActor () async throws -> Void) async throws {
+        let ready = expectation(description: "read completion parked")
+        var release: (() -> Void)?
+        c.note.kbFailDelivery = fail
+        c.note.kbReadReady = { disk, resume in
+            release = resume
+            XCTAssertEqual(Data(disk.utf8), bytes ?? Data(c.remote.utf8))
+            ready.fulfill()
+        }
+        defer {
+            c.note.kbReadReady = nil
+            c.note.kbFailDelivery = false
+            release?()
+        }
+        c.note.presentedItemDidChange()
+        await fulfillment(of: [ready], timeout: TestRun.patience)
+        guard release != nil else { throw FixtureError.timeout }
+        try await whileHeld()
+    }
+
+    private func kbChoose(_ c: KBCase, _ answer: NoteDocument.Resolution) async {
+        let queued = expectation(description: "choice queued behind parked read")
+        c.note.kbDecisionQueued = { queued.fulfill() }
+        c.workspace.resolveConflict(answer)
+        await fulfillment(of: [queued], timeout: TestRun.patience)
+        c.note.kbDecisionQueued = nil
+    }
+
+    private func kbResult(_ c: KBCase, _ answer: NoteDocument.Resolution,
+                          file: StaticString = #filePath, line: UInt = #line) async throws {
+        try await c.idle()
+        let local = try c.local
+        let expected = answer == .takeOther ? c.remote : local
+        let siblings = answer == .keepBoth ? [Data(c.remote.utf8)] : []
+        try c.files(Data(expected.utf8), siblings, file: file, line: line)
+        c.state(expected, saved: expected, file: file, line: line)
+        // A fresh notification reads the actual committed bytes. No extra copies or questions.
+        c.note.presentedItemDidChange()
+        await c.note.saved()
+        try c.files(Data(expected.utf8), siblings, file: file, line: line)
+        c.state(expected, saved: expected, file: file, line: line)
+        let history = try XCTUnwrap(c.note.history)
+        let versions = await history.versions(of: c.first)
+        var snapshots: [Data] = []
+        for version in versions {
+            if let text = await history.text(of: version) { snapshots.append(Data(text.utf8)) }
+        }
+        XCTAssertTrue(snapshots.contains(Data(local.utf8)), file: file, line: line)
+        XCTAssertTrue(snapshots.contains(Data(c.remote.utf8)), file: file, line: line)
+    }
+
+    private func kbLate(_ c: KBCase, _ answer: NoteDocument.Resolution) async throws {
+        try await kbHold(c) { await kbChoose(c, answer) }
+        try await kbResult(c, answer)
+    }
+
+    func testKB2TypedBoth() async throws { try await kbLate(kbPlain(.separate), .keepBoth) }
+    func testKB2TypedThis() async throws { try await kbLate(kbPlain(.separate), .keepThis) }
+    func testKB2TypedOther() async throws { try await kbLate(kbPlain(.separate), .takeOther) }
+    func testKB2CleanBoth() async throws { try await kbLate(kbPlain(.clean), .keepBoth) }
+    func testKB2OverlapBoth() async throws { try await kbLate(kbPlain(.overlap), .keepBoth) }
+    func testKB2OverlapThis() async throws { try await kbLate(kbPlain(.overlap), .keepThis) }
+    func testKB2OverlapOther() async throws { try await kbLate(kbPlain(.overlap), .takeOther) }
+    func testKB2EmbeddedBoth() async throws { try await kbLate(kbEmbedded(), .keepBoth) }
+    func testKB2EmbeddedThis() async throws { try await kbLate(kbEmbedded(), .keepThis) }
+    func testKB2EmbeddedOther() async throws { try await kbLate(kbEmbedded(), .takeOther) }
+
+    func testKB2EmbeddedAndUnsavedWords() async throws {
+        let c = try await kbEmbedded()
+        let range = (c.base as NSString).range(of: "After")
+        c.workspace.editor.textView.insertText(" unsaved", replacementRange: NSRange(location: range.upperBound, length: 0))
+        c.draft = c.base.replacingOccurrences(of: "\nAfter\n", with: "\nAfter unsaved\n")
+        XCTAssertNotEqual(c.draft, c.base)
+        c.state(c.draft, saved: c.base, conflict: c.remote)
+        try await kbLate(c, .keepBoth)
+    }
+
+    func testKB2AutomaticMergeAndRepeatNotice() async throws {
+        let c = try await kbPlain(.automatic)
+        try await kbHold(c) {
+            c.note.presentedItemDidChange()
+            c.note.saveNow()
+        }
+        await c.note.saved()
+        let merged = "Remote\n\nEnd unsaved"
+        try c.files(Data(merged.utf8))
+        c.state(merged, saved: merged)
+        try await kbHold(c, bytes: Data(merged.utf8)) {}
+        await c.note.saved()
+        try c.files(Data(merged.utf8))
+        c.state(merged, saved: merged)
+    }
+
+    func testKB2FreshReversionAfterAutomaticMerge() async throws {
+        let c = try await kbPlain(.automatic)
+        try await kbHold(c) {}
+        await c.note.saved()
+        let merged = "Remote\n\nEnd unsaved"
+        try c.files(Data(merged.utf8))
+        c.state(merged, saved: merged)
+        // A later external writer has deliberately put back the old bytes. This is a
+        // fresh generation on a clean document, not a replay of the earlier result.
+        try FileOperations.replace(c.first, with: Data(c.remote.utf8))
+        try await kbHold(c) {}
+        await c.note.saved()
+        try c.files(Data(c.remote.utf8))
+        c.state(c.remote, saved: c.remote)
+        let history = try XCTUnwrap(c.note.history)
+        let versions = await history.versions(of: c.first)
+        var kept = false
+        for version in versions {
+            if let text = await history.text(of: version), Data(text.utf8) == Data(merged.utf8) { kept = true }
+        }
+        XCTAssertTrue(kept)
+    }
+
+    func testKB2QuestionOpenPending() async throws {
+        let c = try await kbEmbedded()
+        try await kbHold(c) {}
+        await c.note.saved()
+        c.state(c.base, saved: c.base, conflict: c.remote)
+        try c.files(Data(c.remote.utf8))
+        c.workspace.resolveConflict(.keepBoth)
+        try await kbResult(c, .keepBoth)
+    }
+
+    func testKB2QuestionOpenDrained() async throws {
+        let c = try await kbEmbedded()
+        try await kbHold(c) { try await c.workspace.editor.drainEmbeddedContentInput() }
+        await c.note.saved()
+        c.state(try c.local, saved: c.base, conflict: c.remote)
+        try c.files(Data(c.remote.utf8))
+        c.workspace.resolveConflict(.keepBoth)
+        try await kbResult(c, .keepBoth)
+    }
+
+    func testKB2QuestionOpenTyped() async throws {
+        let c = try await kbPlain(.separate)
+        try await kbHold(c) {}
+        await c.note.saved()
+        c.state(c.draft, saved: c.base, conflict: c.remote)
+        try c.files(Data(c.remote.utf8))
+        c.workspace.resolveConflict(.keepBoth)
+        try await kbResult(c, .keepBoth)
+    }
+
+    private func kbClose(_ c: KBCase, decided: Bool) async throws {
+        let next = c.first.deletingLastPathComponent().appendingPathComponent("Second.md")
+        try await kbHold(c) {
+            if decided { await kbChoose(c, .keepBoth) }
+            c.workspace.open(next)
+            if c.renderer == nil { XCTAssertTrue(c.note.isClosed) }
+        }
+        try await c.idle()
+        if c.renderer != nil && !decided {
+            // Navigation cannot retire the active draft while persistence is refused.
+            XCTAssertFalse(c.note.isClosed)
+            XCTAssertTrue(c.workspace.note === c.note)
+            c.state(try c.local, saved: c.base, conflict: c.remote)
+            try c.files(Data(c.remote.utf8))
+            c.workspace.resolveConflict(.keepBoth)
+            try await kbResult(c, .keepBoth)
+        } else {
+            XCTAssertTrue(c.note.isClosed)
+            XCTAssertEqual(c.workspace.editor.text, "Second note")
+            let local = try c.local
+            let original = decided ? local : c.remote
+            try c.files(Data(original.utf8), [Data((decided ? c.remote : local).utf8)])
+            XCTAssertEqual(Data(c.note.text.utf8), Data(original.utf8))
+            XCTAssertEqual(Data(c.note.savedText.utf8), Data(original.utf8))
+            XCTAssertNil(c.note.conflict)
+        }
+    }
+
+    func testKB2CloseOpenTyped() async throws { try await kbClose(kbPlain(.overlap), decided: false) }
+    func testKB2CloseOpenVersionWithUnsavedWords() async throws { try await kbClose(kbPlain(.separate), decided: false) }
+    func testKB2CloseOpenEmbedded() async throws { try await kbClose(kbEmbedded(), decided: false) }
+    func testKB2CloseDecidedTyped() async throws { try await kbClose(kbPlain(.separate), decided: true) }
+    func testKB2CloseDecidedEmbedded() async throws { try await kbClose(kbEmbedded(), decided: true) }
+
+    func testKB2CloseAfterDrainingOpenChoice() async throws {
+        let c = try await kbEmbedded()
+        try await kbHold(c) {
+            c.workspace.open(c.first.deletingLastPathComponent().appendingPathComponent("Second.md"))
+            // The close attempt has drained the input, then failed the conflict guard.
+            try await c.workspace.embeddedContentLifecycle.enqueue { () }.value
+            XCTAssertFalse(c.note.isClosed)
+            XCTAssertNotNil(c.staged)
+        }
+        await c.note.saved()
+        try c.files(Data(c.remote.utf8))
+        c.state(try c.local, saved: c.base, conflict: c.remote)
+        c.workspace.resolveConflict(.keepBoth)
+        try await kbResult(c, .keepBoth)
+    }
+
+    private func kbBackground(_ c: KBCase, mobile: Bool, decided: Bool) async throws {
+        let old = NoteDocument.mayBeEnded
+        defer { NoteDocument.mayBeEnded = old }
+        try await kbHold(c) {
+            if decided { await kbChoose(c, .keepBoth) }
+            if mobile { NoteDocument.mayBeEnded = true }
+            if c.renderer == nil {
+                XCTAssertTrue(c.workspace.savesWithoutEmbeddedContent)
+                c.workspace.saveAll()
+            } else if !decided {
+                // The shared slow path drains the renderer but must not acknowledge a conflict.
+                do {
+                    try await c.workspace.saveAllWithEmbeddedContent()
+                    XCTFail("A conflicting document cannot acknowledge persistence")
+                } catch NotebookEmbeddedContentError.closed {
+                    // The existing conflict remains editable.
+                }
+            }
+        }
+        if !decided {
+            try await c.idle()
+            c.state(try c.local, saved: c.base, conflict: c.remote)
+            try c.files(Data(c.remote.utf8))
+            c.workspace.resolveConflict(.keepBoth)
+        }
+        try await kbResult(c, .keepBoth)
+    }
+
+    func testKB2ResignTyped() async throws { try await kbBackground(kbPlain(.separate), mobile: false, decided: false) }
+    func testKB2BackgroundTyped() async throws { try await kbBackground(kbPlain(.separate), mobile: true, decided: false) }
+    func testKB2ResignEmbedded() async throws { try await kbBackground(kbEmbedded(), mobile: false, decided: false) }
+    func testKB2BackgroundEmbedded() async throws { try await kbBackground(kbEmbedded(), mobile: true, decided: false) }
+    func testKB2BackgroundDecided() async throws { try await kbBackground(kbPlain(.separate), mobile: true, decided: true) }
+
+    func testKB2BackgroundQueuedBehindEmbeddedChoice() async throws {
+        let c = try await kbEmbedded()
+        let old = NoteDocument.mayBeEnded
+        defer { NoteDocument.mayBeEnded = old }
+        var save: Task<Void, Error>?
+        try await kbHold(c) {
+            await kbChoose(c, .keepBoth)
+            NoteDocument.mayBeEnded = true
+            let started = expectation(description: "background save joining the decision")
+            save = Task { @MainActor in
+                started.fulfill()
+                try await c.workspace.saveAllWithEmbeddedContent()
+            }
+            await fulfillment(of: [started], timeout: TestRun.patience)
+            XCTAssertGreaterThanOrEqual(c.workspace.embeddedContentLifecycle.pending, 2)
+        }
+        try await save?.value
+        try await kbResult(c, .keepBoth)
+    }
+
+    func testKB2StaleVersionQuery() async throws {
+        let c = try await kbPlain(.overlap)
+        try await kbHold(c) {
+            let delivered = expectation(description: "old version query returned")
+            c.note.kbVersionResult = c.note.conflict
+            c.note.kbVersionDelivered = { delivered.fulfill() }
+            // Both calls are synchronous on main. Delivery cannot run before resolve returns.
+            c.note.kbStartVersionQuery()
+            c.workspace.resolveConflict(.keepBoth)
+            await fulfillment(of: [delivered], timeout: TestRun.patience)
+            XCTAssertNil(c.note.conflict)
+        }
+        try await kbResult(c, .keepBoth)
+    }
+
+    func testKB2SameBytesDifferentDate() async throws {
+        let c = try await kbPlain(.overlap)
+        let later = try XCTUnwrap(NoteDocument.modificationDate(c.first)).addingTimeInterval(120)
+        try FileManager.default.setAttributes([.modificationDate: later], ofItemAtPath: c.first.path)
+        try await kbLate(c, .keepBoth)
+    }
+
+    // New disk N stays at First.md. Both sides of the initial decision must already
+    // exist as separate files at the first observable publication of the new question.
+    private func kbNew(_ c: KBCase, new: Data, answer: NoteDocument.Resolution = .keepBoth,
+                       atSettlement: Bool = false, fail: Bool = false) async throws {
+        let date = try XCTUnwrap(NoteDocument.modificationDate(c.first))
+        func changeDisk() throws {
+            try FileOperations.replace(c.first, with: new)
+            try FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: c.first.path)
+            XCTAssertEqual(NoteDocument.modificationDate(c.first), date)
+        }
+        if !atSettlement { try changeDisk() }
+        let decoded = try XCTUnwrap(NoteDocument.decode(new))
+        try await kbHold(c, bytes: atSettlement ? nil : Data(decoded.utf8), fail: fail) {
+            await kbChoose(c, answer)
+            if atSettlement { try changeDisk() }
+            let local = try c.local
+            withObservationTracking {
+                _ = c.note.conflict
+            } onChange: {
+                MainActor.assumeIsolated {
+                    do { try c.files(new, [Data(local.utf8), Data(c.remote.utf8)]) }
+                    catch { XCTFail("Could not inspect the protected versions at publication") }
+                }
+            }
+        }
+        try await c.idle()
+        let local = try c.local
+        try c.files(new, [Data(local.utf8), Data(c.remote.utf8)])
+        XCTAssertEqual(c.note.conflict.map { Data($0.otherText.utf8) }, Data(decoded.utf8))
+        XCTAssertEqual(Data(c.note.text.utf8), Data(local.utf8))
+        XCTAssertEqual(Data(c.workspace.editor.text.utf8), Data(local.utf8))
+        guard c.note.conflict != nil else { return }
+        // A duplicate of the new version must not issue more copies.
+        c.note.presentedItemDidChange()
+        await c.note.saved()
+        try c.files(new, [Data(local.utf8), Data(c.remote.utf8)])
+        XCTAssertEqual(c.note.conflict.map { Data($0.otherText.utf8) }, Data(decoded.utf8))
+        c.workspace.resolveConflict(.keepBoth)
+        try await c.idle()
+        try c.files(Data(local.utf8), [Data(c.remote.utf8), new])
+        c.state(local, saved: local)
+        c.note.presentedItemDidChange()
+        await c.note.saved()
+        try c.files(Data(local.utf8), [Data(c.remote.utf8), new])
+        c.state(local, saved: local)
+    }
+
+    func testKB2NewVersionDuringDrain() async throws {
+        let c = try await kbEmbedded()
+        let renderer = try XCTUnwrap(c.renderer)
+        let newer = c.remote.replacingOccurrences(of: "changed elsewhere", with: "newer replacement")
+        let bytes = Data(newer.utf8)
+        try FileOperations.replace(c.first, with: bytes)
+        let started = expectation(description: "old answer draining the local fields")
+        renderer.suspend = true
+        renderer.kbSuspended = { started.fulfill() }
+        defer { renderer.release() }
+        try await kbHold(c, bytes: bytes) {
+            c.workspace.resolveConflict(.keepBoth)
+            await fulfillment(of: [started], timeout: TestRun.patience)
+            XCTAssertNotNil(renderer.gate)
+            withObservationTracking {
+                _ = c.note.conflict
+            } onChange: {
+                MainActor.assumeIsolated {
+                    do {
+                        let local = try c.local
+                        try c.files(bytes, [Data(local.utf8), Data(c.remote.utf8)])
+                    } catch { XCTFail("New decision exposed before the local input was protected") }
+                }
+            }
+        }
+        renderer.release()
+        try await c.idle()
+        let local = try c.local
+        try c.files(bytes, [Data(local.utf8), Data(c.remote.utf8)])
+        XCTAssertEqual(c.note.conflict.map { Data($0.otherText.utf8) }, bytes)
+        XCTAssertEqual(Data(c.workspace.editor.text.utf8), Data(local.utf8))
+        XCTAssertEqual(Data(c.note.text.utf8), Data(local.utf8))
+    }
+
+    func testKB2NewDiskSameDateAndSize() async throws {
+        try await kbNew(kbPlain(.overlap), new: Data("Remote\n\nEnd".utf8))
+    }
+
+    func testKB2NewDiskKeepThis() async throws {
+        try await kbNew(kbPlain(.overlap), new: Data("Remote\n\nEnd".utf8), answer: .keepThis)
+    }
+
+    func testKB2NewDiskTakeOther() async throws {
+        try await kbNew(kbPlain(.overlap), new: Data("Remote\n\nEnd".utf8), answer: .takeOther)
+    }
+
+    func testKB2NewDiskEmbedded() async throws {
+        let c = try await kbEmbedded()
+        let new = c.remote.replacingOccurrences(of: "changed elsewhere", with: "newer replacement")
+        try await kbNew(c, new: Data(new.utf8))
+    }
+
+    func testKB2ChangeBetweenReadAndSettlement() async throws {
+        try await kbNew(kbPlain(.overlap), new: Data("Second device\n\nEnd".utf8), atSettlement: true)
+    }
+
+    func testKB2UnavailableReadRequiresRecheck() async throws {
+        try await kbNew(kbPlain(.overlap), new: Data("Second device\n\nEnd".utf8), fail: true)
+    }
+
+    func testKB2CanonicalEquivalenceIsNotByteEquality() async throws {
+        let old = "a\u{301}\u{323}\n\nEnd"
+        let new = "a\u{323}\u{301}\n\nEnd"
+        XCTAssertEqual(old, new)
+        XCTAssertNotEqual(Data(old.utf8), Data(new.utf8))
+        try await kbNew(kbPlain(.separate, remote: old), new: Data(new.utf8))
+    }
+
+    func testKB2DistinctEncodingSameDecodedText() async throws {
+        let text = "Café\n\nEnd"
+        let new = try XCTUnwrap(text.data(using: .isoLatin1))
+        XCTAssertEqual(NoteDocument.decode(new), text)
+        XCTAssertNotEqual(Data(text.utf8), new)
+        try await kbNew(kbPlain(.separate, remote: text), new: new)
+    }
+    #endif
 
     func testRestoreVersionJoinsPendingInputBeforeOriginalUndoableReplacement() async throws {
         let (workspace, renderer, first, _, _, original) = try setup()
@@ -503,6 +1034,8 @@ private final class SDKNativeUndoDelegate: EditorControllerDelegate {
 
 @MainActor
 private final class PendingInput {
+    var kbSuspended: (() -> Void)?
+    var kbStaged: (() -> Void)?
     var pending = false
     var suspend = false
     var fail = false
@@ -525,10 +1058,10 @@ private final class PendingInput {
             defer { concurrentDrains -= 1 }
             if suspend {
                 suspend = false
-                await withCheckedContinuation { gate = $0 }
+                await withCheckedContinuation { gate = $0; kbSuspended?() }
             }
             if fail { throw FixtureError.rejected }
-            if pending { try changed(nextPayload, "nine"); pending = false }
+            if pending { try changed(nextPayload, "nine"); pending = false; kbStaged?() }
             events.append("finish")
         }, replaceDocument: { _ in }, revoke: { [self] in revokes += 1 }, hasPendingChanges: { [self] in pending })
     }

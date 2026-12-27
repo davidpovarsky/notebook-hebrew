@@ -93,6 +93,15 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// time: what is asked for meanwhile (`wantsSave`, `wantsRead`, `settling`) comes after it, and so does whatever
     /// waits for the note to be written (`whenIdle`).
     @ObservationIgnored private var isWorking = false
+    #if DEBUG
+    // One-shot test hooks. Never wait on the coordinator queue or block the main actor.
+    @ObservationIgnored var kbReadReady: ((String, @escaping () -> Void) -> Void)?
+    @ObservationIgnored var kbFailDelivery = false
+    @ObservationIgnored var kbDecisionQueued: (() -> Void)?
+    @ObservationIgnored var kbVersionResult: Conflict?
+    @ObservationIgnored var kbVersionDelivered: (() -> Void)?
+    func kbStartVersionQuery() { checkForConflictVersions() }
+    #endif
     @ObservationIgnored private var wantsSave = false
     @ObservationIgnored private var wantsRead = false
     @ObservationIgnored private var wantsDeletionCheck = false
@@ -552,6 +561,15 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     }
 
     private func finish(_ outcome: Outcome) {
+        #if DEBUG
+        if case .read(let disk, _) = outcome, let hold = kbReadReady {
+            kbReadReady = nil
+            let delivered: Outcome = kbFailDelivery ? .failed : outcome
+            kbFailDelivery = false
+            hold(disk) { [weak self] in self?.finish(delivered) }
+            return
+        }
+        #endif
         isWorking = false
         switch outcome {
         case .written(let written, let modified):
@@ -892,13 +910,33 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// Asks iCloud for versions of the file from other devices that it couldn't put together with this one. That asks
     /// another process and can take a while, so it is done off the main thread.
     private func checkForConflictVersions() {
+        #if DEBUG
+        let injected = kbVersionResult
+        kbVersionResult = nil
+        let delivered = kbVersionDelivered
+        kbVersionDelivered = nil
+        #endif
         let url = url
         Self.fileQueue.addOperation {
+            #if DEBUG
+            let found: Conflict
+            if let injected {
+                found = injected
+            } else {
+                guard let versions = NSFileVersion.unresolvedConflictVersionsOfItem(at: url), let other = versions.first,
+                      let otherText = Self.read(other.url) else { return }
+                found = Conflict(otherText: otherText, source: other.localizedNameOfSavingComputer ?? String(localized: "another device", bundle: .module), date: other.modificationDate)
+            }
+            #else
             guard let versions = NSFileVersion.unresolvedConflictVersionsOfItem(at: url), let other = versions.first,
                   let otherText = Self.read(other.url) else { return }
             let found = Conflict(otherText: otherText, source: other.localizedNameOfSavingComputer ?? String(localized: "another device", bundle: .module), date: other.modificationDate)
+            #endif
             DispatchQueue.main.async {
                 MainActor.assumeIsolated {
+                    #if DEBUG
+                    defer { delivered?() }
+                    #endif
                     guard !self.isClosed, self.url == url, self.conflict == nil, found.otherText != self.text else { return }
                     self.conflict = found
                 }
@@ -920,6 +958,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         }
         self.conflict = nil
         settling = .resolved(copying: resolution == .keepBoth ? conflict : nil)
+        #if DEBUG
+        kbDecisionQueued?()
+        #endif
         next()
         return text
     }
