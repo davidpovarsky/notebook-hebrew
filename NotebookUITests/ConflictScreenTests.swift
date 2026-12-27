@@ -138,7 +138,7 @@ final class ConflictScreenTests: XCTestCase {
             let offset = try trace.seekToEnd()
             let handled = " handled \(folder) \(answer) rev="
             // Arm the file event before tapping. Read only this attempt, including any callback during tap().
-            let ready = DispatchSemaphore(value: 0), written = expectation(description: "write after \(answer) \(number)")
+            let ready = DispatchSemaphore(value: 0), written = DispatchSemaphore(value: 0)
             let source = DispatchSource.makeFileSystemObjectSource(fileDescriptor: trace.fileDescriptor, eventMask: .write,
                                                                    queue: DispatchQueue(label: "ConflictScreenTests.answer"))
             source.setRegistrationHandler { ready.signal() }
@@ -156,7 +156,7 @@ final class ConflictScreenTests: XCTestCase {
                     source.cancel()
                     XCTFail("Answer writer failed \(error)")
                 }
-                written.fulfill()
+                written.signal()
             }
             source.activate()
             guard ready.wait(timeout: .now() + 5) == .success else {
@@ -164,9 +164,24 @@ final class ConflictScreenTests: XCTestCase {
                 return XCTFail("Could not arm the answer writer")
             }
             let tap = Date().timeIntervalSince1970
-            question.buttons[title].tap()
+            // On a loaded Mac the simulator can lose a tap: the question stays up and the app hears of no button. Tap again
+            // then, and say so. A press the app did hear of is never repeated.
+            func heard() throws -> Bool {
+                try trace.seek(toOffset: offset)
+                return String(decoding: try trace.readToEnd() ?? Data(), as: UTF8.self).contains(" button \(answer) ")
+            }
+            var isWritten = false, taps = 0
+            while !isWritten, taps < 4, taps == 0 || (try !heard() && question.exists) {
+                if taps > 0 { print("SCREEN answered VERSION \(number) \(answer) TAP LOST \(taps)") }
+                taps += 1
+                question.buttons[title].tap()
+                let end = Date(timeIntervalSinceNow: 6)
+                while !isWritten, Date() < end { isWritten = written.wait(timeout: .now()) == .success; if !isWritten { pause(0.05) } }
+            }
             print("SCREEN answered VERSION \(number) \(answer) tapStart=\(tap) tapReturned=\(Date().timeIntervalSince1970)")
-            guard XCTWaiter.wait(for: [written], timeout: 20) == .completed else {
+            let end = Date(timeIntervalSinceNow: 20)
+            while !isWritten, Date() < end { isWritten = written.wait(timeout: .now()) == .success; if !isWritten { pause(0.05) } }
+            guard isWritten else {
                 source.cancel()
                 return XCTFail("No handled callback or write for \(title) at \(number)")
             }
