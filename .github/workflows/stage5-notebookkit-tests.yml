@@ -16,13 +16,13 @@ env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
-  library-now:
-    name: File change tests as they are, five times
+  todo-stage1:
+    name: To-dos stage 1: tests that need a screen and a clipboard, three times
     runs-on: xcode-27
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "046cc2d98dd10d7702e77579219314c66bf74c07", persist-credentials: false }
+        with: { ref: "3a87485d21be2465e2beeb67331b330ab905d9a2", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
@@ -32,25 +32,6 @@ jobs:
           P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
           export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
           D=Packages/NotebookKit/Tests/NotebookKitTests; C=NotebookKitTests.NotebookEmbeddedContentLifecycleTests
-          for n in 1 2 3 4 5; do for c in FileChangeTests TestRunTests; do
-            perl -e 'alarm 600; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$c" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1; r=$?
-            echo "SUITE $n $c exit $r $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -aE "error: -|Test Case.*started" "$RUNNER_TEMP/o.log" | grep -a -B1 "error: -" | sed 's/^/  L:/'; done; done
-  library-try:
-    name: File change tests with the proposed change, five times
-    runs-on: xcode-27
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: "b65a64165b67a89f59ac040abaef35abda921fac", persist-credentials: false }
-      - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
-      - name: Run
-        run: |
-          set +e
-          (cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- \
-            build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40)
-          P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
-          export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
-          D=Packages/NotebookKit/Tests/NotebookKitTests; C=NotebookKitTests.NotebookEmbeddedContentLifecycleTests
-          for n in 1 2 3 4 5; do for c in FileChangeTests TestRunTests; do
+          for n in 1 2 3; do for c in EditorFeatureTests WidgetDataTests TodoListTests FolderTodosTests; do
             perl -e 'alarm 600; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$c" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1; r=$?
             echo "SUITE $n $c exit $r $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -aE "error: -|Test Case.*started" "$RUNNER_TEMP/o.log" | grep -a -B1 "error: -" | sed 's/^/  L:/'; done; done
