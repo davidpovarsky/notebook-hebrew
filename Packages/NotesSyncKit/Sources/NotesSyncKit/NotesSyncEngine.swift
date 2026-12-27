@@ -195,6 +195,14 @@ public actor NotesSyncEngine {
     private func load() throws -> State {
         guard fm.fileExists(atPath: stateURL.path) else { return State() }
         var state = try JSONDecoder().decode(State.self, from: Data(contentsOf: stateURL))
+        // Legacy claims may lack a generation. A generation without its operations is a lost fence.
+        let pending = Set(state.outbox.map(\.id))
+        let leased = state.outboxLeaseIDs ?? []
+        guard state.outboxClaimGeneration == nil || !leased.isEmpty,
+              Set(leased).isSubset(of: pending), pending.count == state.outbox.count,
+              pending.isDisjoint(with: state.acknowledged), pending.isDisjoint(with: state.withdrawnOutboxIDs ?? []) else {
+            throw NotesSyncBatchError.invalidCheckpoint
+        }
         if state.version == 1 && state.entryJournalID == nil { return state }
         guard state.version == 2, let id = state.entryJournalID else {
             throw Failure.invalid(NotesSyncText.text("The sync data was created by a newer version."))
@@ -724,9 +732,10 @@ public actor NotesSyncEngine {
     public func acknowledge(_ ids: [String]) throws {
         try locked {
             var state = try load()
-            let known = Set(state.outbox.map(\.id)).union(state.acknowledged)
+            let known = Set(state.outboxLeaseIDs ?? []).union(state.acknowledged)
             guard Set(ids).isSubset(of: known) else { throw Failure.invalid(NotesSyncText.text("The acknowledgement names an unknown change.")) }
-            let confirmed = Set(ids)
+            let confirmed = Set(ids).subtracting(state.acknowledged)
+            guard !confirmed.isEmpty else { return }
             state.outbox.removeAll { confirmed.contains($0.id) }
             state.unclaimedOutboxIDs?.removeAll { confirmed.contains($0) }
             state.acknowledged = Array(Set(state.acknowledged).union(confirmed))

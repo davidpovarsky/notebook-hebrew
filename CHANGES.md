@@ -142,6 +142,16 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Apple Notes sync
 
+### 2026-12-27: Keep outgoing acknowledgements within the claimed operations
+
+- **Before:** An ACK could remove a later, unsent change. Losing the leased IDs while retaining the generation
+  also made an uncertain append available to a second writer.
+- **Now:** NotesSyncEngine.swift checks the queue and lease together on load, accepts only claimed or previously
+  acknowledged IDs and leaves repeated ACKs alone. AppleNotesSyncTests.swift now claims before testing duplicate ACKs.
+- **Why:** A queued ID alone cannot prove a handoff. A damaged claim needs recovery before another send.
+- **Don't break:** Preserve partial ACKs, old leases without a generation and all queued bytes on rejection.
+  See testUnclaimedAcknowledgementCannotDropQueuedChanges and testDamagedLeaseCannotReleaseUncertainAppend.
+
 ### 2026-12-26: A failed read no longer empties the list of changes waiting to be sent
 
 - **Before:** the sync settings cleared the waiting changes, their undo and an interrupted send before every read. If

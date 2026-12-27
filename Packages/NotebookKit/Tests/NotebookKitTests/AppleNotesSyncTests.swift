@@ -260,6 +260,8 @@ final class AppleNotesSyncTests: XCTestCase {
         do { _ = try await engine.enqueue(kind: .create, sourceNoteID: nil, title: "Note", markdown: "other", requestID: id); XCTFail("Different replay accepted") } catch {}
         let pending = try await engine.pendingChanges()
         XCTAssertEqual(pending.count, 1)
+        let claimed = try await engine.claimPendingChanges()
+        XCTAssertEqual(claimed.map(\.id), [id])
         try await engine.acknowledge([id])
         try await engine.acknowledge([id])
         let empty = try await engine.pendingChanges()

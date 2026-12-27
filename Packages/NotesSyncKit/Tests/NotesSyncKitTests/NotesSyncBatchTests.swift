@@ -21,6 +21,52 @@ final class NotesSyncBatchTests: XCTestCase {
         }
     }
 
+    func testUnclaimedAcknowledgementCannotDropQueuedChanges() async throws {
+        let (_, state, engine) = try fixture()
+        let first = UUID().uuidString, later = UUID().uuidString
+        _ = try await engine.enqueue(kind: .create, sourceNoteID: nil, title: "First", markdown: "A", requestID: first)
+        _ = try await engine.claimPendingChanges()
+        _ = try await engine.enqueue(kind: .create, sourceNoteID: nil, title: "Later", markdown: "B", requestID: later)
+        let url = state.appendingPathComponent("state.json")
+        let before = try Data(contentsOf: url)
+        do { try await engine.acknowledge([first, later]); XCTFail("Accepted an unsent operation") }
+        catch NotesSyncEngine.Failure.invalid {}
+        XCTAssertEqual(try Data(contentsOf: url), before)
+        try await engine.acknowledge([first])
+        try await engine.acknowledge([first])
+        do { try await engine.acknowledge([later]); XCTFail("Accepted an ACK without a claim") }
+        catch NotesSyncEngine.Failure.invalid {}
+        let remaining = try await engine.claimPendingChanges()
+        XCTAssertEqual(remaining.map(\.id), [later])
+    }
+
+    func testDamagedLeaseCannotReleaseUncertainAppend() async throws {
+        let (destination, state, engine) = try fixture()
+        let created = "2026-11-29T12:00:00Z"
+        _ = try await engine.apply(.init(notes: [.init(id: "n", title: "N", markdown: "A", legacyCreatedAt: created)]))
+        let id = UUID().uuidString
+        _ = try await engine.enqueue(kind: .append, sourceNoteID: "created:" + created, title: "N", markdown: "B", requestID: id)
+        let claimed = try await engine.claimPendingChanges()
+        XCTAssertEqual(claimed.map(\.id), [id])
+        let url = state.appendingPathComponent("state.json")
+        var saved = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        saved.removeValue(forKey: "outboxLeaseIDs")
+        let damaged = try JSONSerialization.data(withJSONObject: saved)
+        try damaged.write(to: url)
+        let reopened = NotesSyncEngine(destination: destination, stateFolder: state) { text, _, _ in text }
+        do { _ = try await reopened.claimPendingChanges(); XCTFail("Released an unresolved send") }
+        catch NotesSyncBatchError.invalidCheckpoint {}
+        XCTAssertEqual(try Data(contentsOf: url), damaged)
+
+        // Older claims had IDs but no generation. They still block another writer.
+        saved["outboxLeaseIDs"] = [id]
+        saved.removeValue(forKey: "outboxClaimGeneration")
+        try JSONSerialization.data(withJSONObject: saved).write(to: url)
+        let blocked = try await reopened.claimPendingChanges()
+        XCTAssertTrue(blocked.isEmpty)
+        try await reopened.acknowledge([id])
+    }
+
     func testAllBatchBoundariesAndReorderedInventory() async throws {
         for count in [0, 1, 99, 100, 101, 200, 201] {
             let (_, _, engine) = try fixture()
