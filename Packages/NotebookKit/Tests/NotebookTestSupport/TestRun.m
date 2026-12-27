@@ -51,6 +51,8 @@ static void removeFoldersOfEndedRuns(void) {
         [super setObject:value forKey:key];
         return;
     }
+    // Clear the suite before lifting the override. Foundation's removeObjectForKey: calls back into this setter.
+    if (!value) [super setObject:nil forKey:key];
     NSMutableDictionary *arguments = [[self volatileDomainForName:NSArgumentDomain] mutableCopy] ?: [NSMutableDictionary dictionary];
     arguments[key] = value;
     [self setVolatileDomain:arguments forName:NSArgumentDomain];

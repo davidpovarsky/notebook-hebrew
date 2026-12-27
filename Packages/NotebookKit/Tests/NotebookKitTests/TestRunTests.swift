@@ -24,10 +24,7 @@ final class TestRunTests: XCTestCase {
         let suite = TestRun.folder.appendingPathComponent("Settings").path
         let disk = try XCTUnwrap(UserDefaults(suiteName: suite))
         let arguments = settings.volatileDomain(forName: UserDefaults.argumentDomain)
-        defer {
-            disk.removeObject(forKey: key)
-            settings.removeObject(forKey: key)
-        }
+        defer { settings.removeObject(forKey: key) }
 
         try TestRun.setLibrary("/first")
         settings.removeObject(forKey: key)
@@ -40,7 +37,19 @@ final class TestRunTests: XCTestCase {
         disk.set("/first", forKey: key)
         XCTAssertEqual(settings.persistentDomain(forName: suite)?[key] as? String, "/first")
         try second()
-        disk.removeObject(forKey: key)
+        settings.removeObject(forKey: key)
+        XCTAssertNil(settings.persistentDomain(forName: suite)?[key])
+        XCTAssertNil(settings.string(forKey: key))
+
+        try TestRun.setLibrary("/second")
+        disk.set("/first", forKey: key)
+        XCTAssertEqual(settings.persistentDomain(forName: suite)?[key] as? String, "/first")
+        try second()
+        settings.set(nil, forKey: key)
+        XCTAssertNil(settings.persistentDomain(forName: suite)?[key])
+        XCTAssertNil(settings.string(forKey: key))
+
+        try TestRun.setLibrary("/second")
         settings.set("/first", forKey: key)
         XCTAssertThrowsError(try second())
         XCTAssertEqual(UserDefaults.standard.string(forKey: key), "/first")

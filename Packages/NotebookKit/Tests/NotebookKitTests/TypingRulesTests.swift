@@ -109,7 +109,7 @@ final class TypingRulesTests: XCTestCase {
         h.textView.toggleBoldface(nil)
         XCTAssertEqual(h.text, "some **words**")
         if NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
-            print("Reduce Motion is on. Skipping only the starting weight check for bold.")
+            XCTAssertEqual(weight(h, at: 8), 590)
         } else {
             XCTAssertEqual(weight(h, at: 8), 400)
         }

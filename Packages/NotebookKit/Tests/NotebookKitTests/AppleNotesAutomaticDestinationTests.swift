@@ -183,8 +183,8 @@ final class AppleNotesAutomaticDestinationTests: XCTestCase {
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         }
         let priorLibrary = UserDefaults.standard.object(forKey: "NotebookLibrary")
-        try TestRun.setLibrary(library.path)
         defer { UserDefaults.standard.set(priorLibrary, forKey: "NotebookLibrary") }
+        let checkLibrary = try TestRun.setLibrary(library.path)
 
         let notes = (1...338).map {
             NotesSyncManifestItem(sourceID: "note-\($0)", title: "Sample \($0)", folder: "Imported",
@@ -218,7 +218,9 @@ final class AppleNotesAutomaticDestinationTests: XCTestCase {
 
         let service = f.service()
         let workspace = Workspace()
+        try checkLibrary()
         let shown = try XCTUnwrap(service.showDestination(in: workspace))
+        XCTAssertTrue(samePath(try XCTUnwrap(workspace.locations.first).url, library))
         XCTAssertTrue(samePath(shown, oldDestination))
         XCTAssertEqual(service.destinationIdentifier, first.destinationIdentifier)
         workspace.openFolder(shown)

@@ -162,11 +162,14 @@ final class SpotlightTests: XCTestCase {
         let workspace = try await makeWorkspace()
         let index = try XCTUnwrap(workspace.spotlight)
         let id = try XCTUnwrap(workspace.locations.first).id.uuidString
+        let updates = index.updates
         spotlight.lateAnswers = 1
         spotlight.pauseAfterError = true
         try "Boxes for the move\n".write(to: library.appendingPathComponent("Archive/Boxes.md"), atomically: true, encoding: .utf8)
         workspace.readAgain([library.appendingPathComponent("Archive")])
-        try await until("Spotlight took the batch without answering") { self.spotlight.lateAnswers == 0 && !index.isUpdating }
+        try await until("Spotlight took the batch without answering") {
+            index.updates > updates && self.spotlight.lateAnswers == 0 && !index.isUpdating
+        }
         XCTAssertTrue(index.lastUpdate.failed)
         XCTAssertNotNil(spotlight.items[id + "/Archive/Boxes.md"], "Spotlight has it, the app doesn't know")
 

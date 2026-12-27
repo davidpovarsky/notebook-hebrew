@@ -210,7 +210,7 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 - **Before:** A Vision error on the Mac runner looked like four missing words in the handwritten PDF.
 - **Now:** `HandwrittenNoteTests.testSearchReadsTheHandwriting` first asks Vision directly to read black print
-  on white. Only a thrown error from that request skips the test, with the error in the message.
+  on white. If Vision throws, the test reports the error as a failure and continues with the PDF checks.
 - **Why:** On the affected runner Vision also threw on ordinary printed pages, independently of the app's languages.
 - **Don't break:** Empty probe results must fail. Keep the PDF's lack of native text and all four word checks.
 
@@ -225,11 +225,11 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Typing tests
 
-### 2026-12-27: Check the start of bold animation only when motion is allowed
+### 2026-12-27: Check the immediate bold weight with either motion setting
 
 - **Before:** `TypingRulesTests.testBoldThickensAndAlwaysGetsThere` expected weight 400 even with Reduce Motion on.
-- **Now:** Report when Reduce Motion skips that one assertion. Always check the Markdown edit and final weight 590.
-- **Why:** With Reduce Motion the editor applies the final style immediately. The setting is on at GitHub's Macs, read there.
+- **Now:** Expect 590 immediately with Reduce Motion and 400 otherwise. Always check the Markdown edit and final weight 590.
+- **Why:** Reduce Motion was enabled on the traced runner. Waiting for the final style alone would miss unwanted animation.
 - **Don't break:** With motion allowed, the first weight must still be 400. Keep the offscreen completion check.
 
 ## Spotlight tests
@@ -238,11 +238,13 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 - **Before:** A successful retry could replace the failure and change the store before the test inspected either.
 - **Now:** In these two SpotlightTests the stand-in becomes unavailable once it consumes the injected error.
-  Check the first result, then restore availability before the folder is hidden or Doctor is edited.
+  For a lost answer, wait until the update count advances, the store consumes the timeout and the index is idle.
+  Check the result before restoring availability and hiding the folder or editing Doctor.
 - **Why:** An idle index can already have finished more than one update.
 - **Don't break:** `testABatchTakenWithoutAnAnswerLeavesNothingBehind` must see Boxes accepted and both hidden notes removed.
   `testABatchThatFailedIsGivenAgain` must see refusal, an empty store and then all three titles.
-  `testARefusedBatchIsRetriedWithoutAnotherChange` checks automatic redelivery without an edit or refresh.
+  `testARefusedBatchIsRetriedWithoutAnotherChange` checks redelivery without a test-issued edit or refresh.
+  It does not identify which callback triggered the update.
   Keep the separate launch retry in `testSpotlightIsAskedAgainWhenItCantBeAtLaunch`.
 
 ### 2026-12-27: Finish pending Spotlight updates before moving the note
@@ -251,7 +253,7 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 - **Now:** Wait for Spotlight to finish the rejected picks' updates before changing the delay and moving Kyoto.
   Check that the destination still has no donation at pick time.
 - **Why:** An update already scheduled with zero delay could see the move. The resolver excludes notes with
-  their own donation. Holding that update back until after the move gives the same failure every time.
+  their own donation. Holding that update back until after the move reproduced the failure in the forced run.
 - **Don't break:** The old identifier must open the exact moved path. Keep the protection against opening another note.
 
 ## Test settings
@@ -260,15 +262,25 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 - **Before:** FileChangeTests stopped in setup on an immediate library mismatch. The saved Mac output cuts
   off before the actual path. It doesn't identify a writer or prove that an earlier value returned.
-- **Now:** The run's standard defaults put only the fixture path in the volatile argument domain, preserving
-  launch arguments and the same suite for retained stores. FileChangeTests checks again just before start
-  and verifies the location the workspace actually selected.
+- **Now:** The run's standard defaults put the fixture path in the volatile argument domain unless a real
+  `-NotebookLibrary` launch argument is present. That argument keeps precedence. Retained stores keep the same suite.
+  Removal and nil also clear the run's persistent key before lifting the override, so a stale path cannot reappear.
+  FileChangeTests checks again just before start and verifies the location the workspace actually selected.
 - **Why:** A test path is local to the process. A late persistent value can't displace the active override.
   TestRunTests forces that order, a later explicit write, removal and a stale first read.
 - **Don't break:** Keep Foundation's reads and the first exact mismatch fatal. Never rewrite on a failed
   check, retry startup or replace the defaults object between tests.
-- **Not proven:** On GitHub's Macs the 13 failures didn't come back in five runs without this change, so nothing
-  shows it was their cause. On Linux a forced stale path also reproduced the failed TodoListTests round exactly.
+- **Not proven:** The cause of the 13 FileChangeTests failures remains unknown. Five Mac runs without this change
+  did not reproduce them. In a separate TodoListTests investigation, 39 Linux probes with a forced stale path
+  matched the 36 failing test names and 70 assertion messages in order. The Mac round had 88 tests.
+
+### 2026-12-27: Restore and recheck the library in the Apple Notes destination test
+
+- **Before:** A failed readback could leave a deleted fixture selected. A change during batch preparation or
+  commit could start the workspace in the wrong folder while still showing the saved destination.
+- **Now:** Register restoration before the throwing write, recheck before showing the destination and verify
+  that the first workspace location is the original library.
+- **Don't break:** Restore even a missing prior value and keep the separate destination and import checks.
 
 ### 2026-12-27: Catch a stale test library before starting the workspace
 

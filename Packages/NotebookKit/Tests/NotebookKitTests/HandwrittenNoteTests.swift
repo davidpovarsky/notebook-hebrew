@@ -722,7 +722,7 @@ final class HandwrittenNoteTests: XCTestCase {
 
     // MARK: - Search
 
-    /// Only a Vision error on independent printed text can excuse the handwriting check.
+    /// Check Vision independently so a failed handwriting test also reports trouble reading print.
     private func checkVision() throws {
         let context = try XCTUnwrap(CGContext(data: nil, width: 1200, height: 320, bitsPerComponent: 8, bytesPerRow: 0,
                                               space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue))
@@ -744,14 +744,15 @@ final class HandwrittenNoteTests: XCTestCase {
         do {
             try VNImageRequestHandler(cgImage: image).perform([request])
         } catch {
-            throw XCTSkip("Vision failed on printed text: \(error)")
+            XCTFail("Vision failed on printed text as well with error \(error)")
+            return
         }
         let text = (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined()
         XCTAssertFalse(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, "Vision returned no printed text")
     }
 
     func testSearchReadsTheHandwriting() throws {
-        try checkVision()
+        XCTAssertNoThrow(try checkVision())
         // The sample's lecture notes, read as search reads a page without text of its own: drawn, then Live Text.
         let url = folder.appendingPathComponent("Lecture 4.pdf")
         DemoHandwriting.writeLecture(to: url)
