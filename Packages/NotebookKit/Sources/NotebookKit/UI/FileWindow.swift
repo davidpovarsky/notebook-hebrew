@@ -102,9 +102,10 @@ public final class FileWindows {
         for controller in Array(controllers.values) { try await controller.editor.flushEmbeddedContent() }
     }
 
-    func closeEmbeddedContent(atOrInside url: URL? = nil) async throws {
+    func closeEmbeddedContent(atOrInside url: URL? = nil, quitting: Bool = false) async throws {
         for controller in Array(controllers.values) where url.map({ FileNode.isSameOrInside(controller.url, $0) }) ?? true {
-            try await controller.editor.closeEmbeddedContent()
+            if quitting { try await controller.editor.closeForDeparture() }
+            else { try await controller.editor.closeEmbeddedContent() }
         }
     }
 
@@ -215,7 +216,7 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
             guard !note.isClosed, editor.loadCount == expectedLoad else {
                 throw NotebookEmbeddedContentLifecycleError.changedDocument
             }
-            try await editor.closeEmbeddedContent()
+            try await editor.closeForDeparture()
             guard !note.isClosed, editor.loadCount == expectedLoad else {
                 throw NotebookEmbeddedContentLifecycleError.changedDocument
             }
@@ -260,7 +261,7 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
             let expectedLoad = editor.loadCount
             let task = workspace.embeddedContentLifecycle.enqueue { [self] in
                 guard !note.isClosed, editor.loadCount == expectedLoad else { throw NotebookEmbeddedContentLifecycleError.changedDocument }
-                if quitting { try await editor.closeEmbeddedContent() } else { try await editor.flushEmbeddedContent() }
+                if quitting { try await editor.closeForDeparture() } else { try await editor.flushEmbeddedContent() }
                 guard !note.isClosed, editor.loadCount == expectedLoad else { throw NotebookEmbeddedContentLifecycleError.changedDocument }
                 workspace.embeddedContentLifecycle.apply { save(quitting: quitting) }
             }

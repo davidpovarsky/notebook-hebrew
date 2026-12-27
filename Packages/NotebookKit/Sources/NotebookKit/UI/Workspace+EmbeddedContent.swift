@@ -168,7 +168,7 @@ extension Workspace {
         try await embeddedContentLifecycle.enqueue { [self] in
             guard embeddedContentLifecycle.fileMutations == 0 else { throw NotebookEmbeddedContentError.notDurable }
             if quitting {
-                do { try await closeAllEmbeddedContent() }
+                do { try await closeAllEmbeddedContent(quitting: true) }
                 catch { bindOpenEmbeddedContent(); throw error }
             } else {
                 try await editor.flushEmbeddedContent()
@@ -225,10 +225,11 @@ extension Workspace {
         #endif
     }
 
-    private func closeAllEmbeddedContent() async throws {
-        try await editor.closeEmbeddedContent()
+    private func closeAllEmbeddedContent(quitting: Bool = false) async throws {
+        if quitting { try await editor.closeForDeparture() }
+        else { try await editor.closeEmbeddedContent() }
         #if os(macOS)
-        try await FileWindows.shared.closeEmbeddedContent()
+        try await FileWindows.shared.closeEmbeddedContent(quitting: quitting)
         #endif
     }
 
@@ -272,7 +273,7 @@ extension Workspace {
                 throw NotebookEmbeddedContentLifecycleError.changedDocument
             }
             do {
-                try await editor.closeEmbeddedContent()
+                try await editor.closeForDeparture()
                 guard note === expectedNote, editor.loadCount == expectedLoad else {
                     throw NotebookEmbeddedContentLifecycleError.changedDocument
                 }
@@ -348,7 +349,7 @@ extension Workspace {
         try await embeddedContentLifecycle.enqueue { [self] in
             guard request == embeddedContentLifecycle.navigation else { throw NotebookEmbeddedContentLifecycleError.supersededNavigation }
             guard note === expectedNote, editor.loadCount == expectedLoad else { throw NotebookEmbeddedContentLifecycleError.changedDocument }
-            try await editor.closeEmbeddedContent()
+            try await editor.closeForDeparture()
             guard request == embeddedContentLifecycle.navigation else { throw NotebookEmbeddedContentLifecycleError.supersededNavigation }
             guard note === expectedNote, editor.loadCount == expectedLoad else { throw NotebookEmbeddedContentLifecycleError.changedDocument }
         }.value
@@ -361,24 +362,10 @@ extension Workspace {
                                         isCurrent: @escaping @MainActor () -> Bool) {
         let expectedLoad = target.loadCount
         let task = embeddedContentLifecycle.enqueue { [self] in
-            guard isCurrent(), target.loadCount == expectedLoad else {
-                throw NotebookEmbeddedContentLifecycleError.changedDocument
-            }
-            guard document.accepts(approvedConflict) else {
-                throw NotebookEmbeddedContentLifecycleError.changedConflict
-            }
-            try await target.drainEmbeddedContentInput()
-            guard isCurrent(), target.loadCount == expectedLoad else {
-                throw NotebookEmbeddedContentLifecycleError.changedDocument
-            }
-            // A newer remote version can arrive while its original fields are being drained. A decision approved
-            // for the previous version never authorizes accepting or overwriting that new conflict.
-            guard document.accepts(approvedConflict) else {
-                throw NotebookEmbeddedContentLifecycleError.changedConflict
-            }
-            document.update(text: target.text)
-            let resolved = document.resolve(resolution)
-            target.reload(text: resolved)
+            guard try await target.applyConflictAnswer(resolution, to: document, checking: {
+                guard isCurrent(), target.loadCount == expectedLoad else { throw NotebookEmbeddedContentLifecycleError.changedDocument }
+                guard document.accepts(approvedConflict) else { throw NotebookEmbeddedContentLifecycleError.changedConflict }
+            }) else { return }
             bindEmbeddedContent(document, editor: target)
             try await target.flushEmbeddedContent()
         }

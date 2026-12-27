@@ -5,6 +5,7 @@ import SystemConfiguration
 import UIKit
 #endif
 import Synchronization
+import CryptoKit
 
 /// An open note: its text, saved shortly after you stop typing, and kept in step with the file when something else
 /// (iCloud, another app, the same note in another window) changes it. A note that is on this device in full is read at
@@ -58,14 +59,15 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         didSet { if Self.mayBeEnded, conflict != nil { keepIfNotWritten() } }
     }
     // A read can finish between the answer and its write. Keep both inputs until the write wins.
-    private typealias Decision = (other: Conflict, local: String, answer: Resolution)
+    private typealias Decision = (other: Conflict, local: Data, answer: Resolution)
     @ObservationIgnored private var decision: Decision?
-    @ObservationIgnored private var protection: (local: String, incoming: Conflict)?
-    private var hasChoice: Bool { conflict != nil || decision != nil || protection != nil }
+    @ObservationIgnored private var preservation = Preservation()
+    var hasChoice: Bool { conflict != nil || decision != nil || preservation.goal != nil }
     @ObservationIgnored private var versionQuery = 0
-    @ObservationIgnored private let copies = Mutex<[Data: URL]>([:])
     #if DEBUG
     @ObservationIgnored let kbFailCopy = Mutex<Data?>(nil)
+    @ObservationIgnored let kbFailFirst = Mutex<Data?>(nil)
+    @ObservationIgnored var kbRetryReady: ((@escaping () -> Void) -> Void)?
     @ObservationIgnored var kbProtectionReady: (((Conflict) -> Void) -> Void)?
     @ObservationIgnored var kbReadReady: ((Data, @escaping (Bool) -> Void) -> Void)?
     #endif
@@ -106,13 +108,12 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// Copies asked for while the file is being renamed or moved, kept under its new name once that is done.
     @ObservationIgnored private var heldCopies: [(text: String, date: Date)] = []
     /// A save, a read of what changed elsewhere, or a conflict being settled, under way off the main thread. One at a
-    /// time: what is asked for meanwhile (`wantsSave`, `wantsRead`, `settling`) comes after it, and so does whatever
+    /// time: what is asked for meanwhile (`wantsSave`, `wantsRead`, `preservation`) comes after it, and so does whatever
     /// waits for the note to be written (`whenIdle`).
     @ObservationIgnored private var isWorking = false
     @ObservationIgnored private var wantsSave = false
     @ObservationIgnored private var wantsRead = false
     @ObservationIgnored private var wantsDeletionCheck = false
-    @ObservationIgnored private var settling: Settling?
     @ObservationIgnored private var whenIdle: [() -> Void] = []
     /// The file was deleted or put in the Trash, or is about to be replaced and it isn't known yet which: nothing is
     /// written there. Read off the main thread, where it is written.
@@ -234,10 +235,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         reader = nil
         saveTimer?.invalidate()
         saveTimer = nil
-        if conflict != nil {
-            conflict = nil
-            // Even a clean draft may have disappeared from disk. The copy worker checks first.
+        if conflict != nil || preservation.incoming != nil {
             keepBoth()
+            conflict = nil
         }
         wantsSave = true
         next()
@@ -412,7 +412,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     var hasUnsavedChanges: Bool { text != savedText }
 
     private var canSave: Bool {
-        isLoaded && moves == 0 && conflict == nil && (decision != nil || text != savedText) && !isDeleted.withLock { $0 }
+        isLoaded && moves == 0 && conflict == nil && preservation.goal == nil && (decision != nil || text != savedText) && !isDeleted.withLock { $0 }
     }
 
     /// Waits until what the note is writing, and whatever was asked for meanwhile, is done: written, or held for now (a
@@ -514,10 +514,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         case deleted(from: URL)
         /// It is there but can't be read, so it isn't written over.
         case unreadable
-        case settled
-        case ask(Conflict)
-        /// What was typed here went into a copy next to the note, which says this.
-        case keptBoth(String, Data?)
+        case preserved(Preservation, disk: Data?, recovered: [URL: Data])
         /// It couldn't be written, for this reason when the system gave one; `copying`: the copy that keeps both next to
         /// it couldn't (`keepBoth`).
         case notWritten(String?, copying: Bool)
@@ -529,11 +526,36 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         case failed
     }
 
-    private enum Settling: Sendable {
-        /// Keep Both makes its sibling before the coordinated save checks the original.
-        case resolved(copying: Conflict?)
-        /// No one left to ask: this text goes into a copy named after this device, and the note stays as it is.
-        case keepingBoth(String, device: String)
+    // The worker gets immutable inputs. A close can add more while that worker is running.
+    private struct Preservation: Sendable {
+        enum Goal: Sendable { case save, question(Conflict, Conflict), leave, close }
+        struct Item: Sendable {
+            let bytes: Data
+            let source: String
+        }
+        var goal: Goal?
+        var requested = false
+        var checkRecovery = false
+        var owed: [Item] = []
+        var verified: [Data: URL] = [:] // digest to location, always verified against the actual bytes
+        var leaving: Bool {
+            switch goal {
+            case .close, .leave: return true
+            default: return false
+            }
+        }
+        var incoming: Conflict? {
+            if case .question(_, let incoming) = goal { return incoming }
+            return nil
+        }
+        mutating func add(_ bytes: Data, from source: String) {
+            if !owed.contains(where: { $0.bytes == bytes }) { owed.append(Item(bytes: bytes, source: source)) }
+        }
+        mutating func request(_ next: Goal) {
+            goal = next
+            checkRecovery = true
+            requested = true
+        }
     }
 
     /// Starts what was asked for, unless something is under way: then it comes after that.
@@ -543,16 +565,17 @@ public final class NoteDocument: NSObject, NSFilePresenter {
             wantsDeletionCheck = false
             return checkDeletion()
         }
-        if let settling {
-            self.settling = nil
-            cancelRetry()
-            if case .resolved(nil) = settling { wantsSave = true }
-            else { return settle(settling) }
+        if preservation.requested {
+            preservation.requested = false
+            if case .save = preservation.goal, preservation.owed.isEmpty {
+                preservation.goal = nil
+                wantsSave = true
+            } else { return preserve() }
         }
-        // Respect an announced deletion. Keep the chosen draft next to the former original.
         if decision != nil, deletedFrom != nil, isDeleted.withLock({ $0 }) {
             decision = nil
-            return settle(.keepingBoth(text, device: Self.deviceName))
+            keepBoth()
+            return next()
         }
         if wantsToKeepUnsaved {
             wantsToKeepUnsaved = false
@@ -567,16 +590,17 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         }
         wantsSave = false
         // A note left reads nothing more: what it still has to write is checked against the file as it is written.
-        if wantsRead, isLoaded, !isClosed {
+        if wantsRead, isLoaded, !isClosed, preservation.goal == nil {
             wantsRead = false
             return readChanges()
         }
-        wantsRead = false
+        if preservation.goal == nil { wantsRead = false }
         // The note says what was typed after all: the copy kept meanwhile isn't needed.
         if let kept = keptCopy, isLoaded, !hasChoice, !hasUnsavedChanges {
             keptCopy = nil
             return throwAway(kept)
         }
+        if !hasChoice { preservation = Preservation() }
         let waiting = whenIdle
         whenIdle = []
         updateWriting()
@@ -606,9 +630,8 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         case .written(let written, let bytes, let modified):
             savedText = written
             savedBytes = bytes
-            if decision != nil, settling == nil {
+            if decision != nil, preservation.goal == nil {
                 decision = nil
-                copies.withLock { $0.removeAll() }
                 if !isClosed { checkForConflictVersions() }
             }
             failedWrites = 0
@@ -636,25 +659,13 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         case .unreadable:
             // Kept until the file can be read again, or as a copy once no one can wait for that.
             if isClosed { keepBoth() }
-        case .settled:
-            wantsSave = true
-        case .ask(let other):
-            if protection?.incoming.bytes == other.bytes { protection = nil }
-            decision = nil
-            if isClosed { keepBoth() } else { conflict = other }
-        case .keptBoth(let disk, let bytes):
-            protection = nil
-            savedBytes = bytes
-            copies.withLock { $0.removeAll() }
-            wantsToKeepUnsaved = false
-            decision = nil
-            text = disk
-            savedText = disk
-            failedWrites = 0
-            noteWhetherChangedSinceOpening()
+        case .preserved(let result, let disk, let recovered):
+            finishPreserving(result, disk: disk, recovered: recovered)
         case .notWritten(let why, let copying):
-            if let choice = decision, settling == nil, !isClosed, choice.answer != .takeOther {
-                return finish(.ask(choice.other))
+            if let choice = decision, preservation.goal == nil, !isClosed {
+                decision = nil
+                conflict = choice.other
+                break
             }
             whyNotWritten = why
             failedCopying = copying
@@ -663,13 +674,18 @@ public final class NoteDocument: NSObject, NSFilePresenter {
             if copying { wantsSave = false }
             if failedWrites <= Self.retryDelays.count {
                 tryAgain(after: Self.retryDelays[failedWrites - 1])
+            } else if copying, let first = preservation.owed.first {
+                // Both destinations refused. Offer the exact outstanding text through the existing quit path.
+                isAskingAboutUnsaved = Self.onUnsaved != nil
+                Self.onUnsaved?(UnsavedNote(note: url, copy: nil, reason: why, text: Self.decode(first.bytes) ?? "",
+                                             mayStillBeWritten: false, document: self))
             } else if isClosed, !isEmpty {
                 // Nothing more is typed here: never let go of it without keeping it. A note still open keeps it on
                 // screen, and its saves go on as you type, until it is left.
                 wantsToKeepUnsaved = true
             }
             // Unless Notebook may be ended any moment: then it is kept at once, open or not, and tried again meanwhile.
-            if Self.mayBeEnded, !isEmpty, keptCopy?.text != text { wantsToKeepUnsaved = true }
+            if !copying, Self.mayBeEnded, !isEmpty, keptCopy?.text != text { wantsToKeepUnsaved = true }
         case .keptUnsaved(let mine, let copy, let mayStillBeWritten):
             let unsaved = UnsavedNote(note: url, copy: copy, reason: whyNotWritten, text: mine, mayStillBeWritten: mayStillBeWritten, document: self)
             // The copy kept before was changed there, and what was typed went into another: that one is someone's own.
@@ -707,14 +723,20 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         let timer = Timer(timeInterval: delay, repeats: false) { [weak self] _ in
             MainActor.assumeIsolated { self?.retry() }
         }
-        RunLoop.main.add(timer, forMode: .common)
         retryTimer = timer
+        #if DEBUG
+        if let hold = kbRetryReady {
+            kbRetryReady = nil
+            return hold { [weak self] in self?.retry() }
+        }
+        #endif
+        RunLoop.main.add(timer, forMode: .common)
     }
 
     private func retry() {
-        retryTimer = nil
+        cancelRetry()
         if failedCopying {
-            keepBoth()
+            preservation.requested = true
         } else if canSave || moves > 0 {
             wantsSave = true
         } else if isClosed, hasUnsavedChanges, !isEmpty {
@@ -733,10 +755,16 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// Notebook's folder (`UnsavedNotes`), and the app says where; or, when that can't be written either, asks. Kept
     /// before that, as Notebook may be ended, it goes over the copy kept then.
     private func keepUnsaved() {
-        let (mine, url, earlier) = (text, url, keptCopy)
+        let (mine, url, earlier, verified) = (text, url, keptCopy, preservation.verified)
         let mayStillBeWritten = !isClosed || retryTimer != nil || (decision != nil && wantsSave)
         work { finish in
             Self.fileQueue.addOperation {
+                if !verified.isEmpty, mayStillBeWritten {
+                    let bytes = Data(mine.utf8)
+                    if let file = verified[Data(SHA256.hash(data: bytes))], (try? Data(contentsOf: file)) == bytes {
+                        return finish(.failed)
+                    }
+                }
                 finish(.keptUnsaved(mine, at: UnsavedNotes.keep(mine, of: url, over: earlier), mayStillBeWritten: mayStillBeWritten))
             }
         }
@@ -753,8 +781,17 @@ public final class NoteDocument: NSObject, NSFilePresenter {
 
     /// The note was written after all: the copy kept in Notebook's folder meanwhile goes, unless it was changed there.
     private func throwAway(_ copy: UnsavedNotes.Copy) {
+        let original = url, receipts = preservation.verified, check = preservation.checkRecovery
         work { finish in
             Self.fileQueue.addOperation {
+                let bytes = Data(copy.text.utf8)
+                let saved = receipts[Data(SHA256.hash(data: bytes))]
+                // An unmodified recovery may be the only remaining copy of a displaced base.
+                if check {
+                    let elsewhere = saved.map { !Self.sameFile($0, copy.url) && (try? Data(contentsOf: $0)) == bytes } ?? false
+                    guard elsewhere || (!Self.sameFile(original, copy.url) && self.currentBytes(at: original) == bytes)
+                    else { return finish(.failed) }
+                }
                 UnsavedNotes.throwAway(copy)
                 finish(.thrownAway(copy.url))
             }
@@ -774,6 +811,10 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     func letGoOfUnsaved() {
         guard isAskingAboutUnsaved else { return }
         isAskingAboutUnsaved = false
+        if failedCopying, !preservation.owed.isEmpty {
+            preservation.owed.removeFirst()
+            preservation.requested = true
+        }
         next()
     }
 
@@ -828,6 +869,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
             if let choice {
                 guard choice.other.matches(bytes, base: baseBytes) else { return .changed(bytes, modified: Self.modificationDate(url)) }
                 if bytes == output { return .written(mine, output, modified: Self.modificationDate(url)) }
+                // Atomic replacement can otherwise replace a read-only item in a writable folder.
                 guard FileManager.default.isWritableFile(atPath: url.path) else { return .notWritten(nil, copying: false) }
             } else if disk != base { return .changed(bytes, modified: Self.modificationDate(url)) }
         } else if current != nil || FileManager.default.fileExists(atPath: url.path) {
@@ -877,19 +919,34 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// merged when the two touched different lines (and the merge saved), else asked about, or, with no one left to ask,
     /// both kept (`keepBoth`).
     private func takeIn(_ bytes: Data, modified: Date?) {
-        guard protection == nil, let disk = Self.decode(bytes) else { return }
+        guard let disk = Self.decode(bytes) else { return }
         var incoming: Conflict {
             Conflict(otherText: disk, bytes: bytes, source: String(localized: "another device", bundle: .module), date: modified ?? self.modified)
+        }
+        if let goal = preservation.goal {
+            switch goal {
+            case .close, .leave:
+                // This read may already have been displaced. The close worker checks the original again.
+                preservation.add(bytes, from: incoming.source)
+                return
+            case .question(_, let latest):
+                if latest.bytes != bytes { preservation.add(bytes, from: latest.source) }
+                wantsRead = true
+                return
+            case .save: break
+            }
         }
         if let previous = decision?.other ?? conflict {
             guard !previous.matches(bytes, base: savedBytes) else { return }
             // Use Other already installed a live draft. Protect the earlier local text without touching the editor.
-            let local = decision.flatMap { $0.answer == .takeOther ? $0.local : nil } ?? text
+            let local = decision.flatMap { $0.answer == .takeOther ? $0.local : nil } ?? localBytes
             versionQuery += 1
-            protection = (local, incoming)
+            preservation.add(previous.bytes, from: previous.source)
+            preservation.add(local, from: Self.deviceName)
+            preservation.request(.question(previous, incoming))
             decision = nil
+            if isClosed { keepBoth() }
             if conflict != nil { conflict = nil }
-            settling = .resolved(copying: previous)
             return
         }
         guard disk != savedText else { savedBytes = bytes; return }
@@ -930,67 +987,142 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         }
     }
 
-    /// A conflict met once the note was left (or as the app quits), when no one can be asked: what was typed here is
-    /// written as a copy next to the note, named after this device, the way Keep Both keeps the other version, and the
-    /// note stays as it is on disk.
-    private func keepBoth() {
-        settling = .keepingBoth(text, device: Self.deviceName)
+    private func keepBoth(leaving: Bool = false) {
+        // A separate system version still exists. A confirmed deletion must not recreate the deleted file.
+        if deletedFrom == nil, let other = conflict, !other.separateVersion { preservation.add(other.bytes, from: other.source) }
+        if let incoming = preservation.incoming { preservation.add(incoming.bytes, from: incoming.source) }
+        preservation.add(localBytes, from: Self.deviceName)
+        preservation.request(leaving ? .leave : .close)
     }
 
-    /// Keep the sibling first. The coordinated save checks the original against the approved bytes.
-    private func settle(_ settling: Settling) {
-        let url = url
-        // Where it was, when it was said to be deleted before now: a copy goes there, not after the file into the Trash.
-        let origin = deletedFrom ?? noticedAt
-        let intent = NSFileAccessIntent.readingIntent(with: url, options: .withoutChanges)
+    // A departure can retire a drained renderer after an independent durable copy. It never issues a save ACK.
+    func preserveForDeparture(_ draft: String) async throws {
+        guard !isClosed, conflict != nil else { throw NotebookEmbeddedContentError.notDurable }
+        update(text: draft)
+        let previous = preservation.goal
+        keepBoth(leaving: true)
+        next()
+        await saved()
+        if case .leave = preservation.goal { preservation.goal = previous }
+        guard !isClosed, preservation.owed.isEmpty, text.utf8.elementsEqual(draft.utf8) else { throw NotebookEmbeddedContentError.notDurable }
+    }
+
+    nonisolated private func currentBytes(at url: URL) -> Data? {
+        var result: Data?
+        NSFileCoordinator(filePresenter: self).coordinate(readingItemAt: url, options: .withoutChanges, error: nil) {
+            result = try? Data(contentsOf: $0)
+        }
+        return result
+    }
+
+    private func preserve() {
+        let plan = preservation, url = url, original = deletedFrom ?? noticedAt ?? url, temporary = keptCopy
+        if plan.incoming != nil || plan.leaving { wantsRead = false }
         work { finish in
-            if case .resolved(let other?) = settling {
-                let pending = protection, device = Self.deviceName
-                #if DEBUG
-                if pending != nil { kbProtectionReady?(offerVersion) }
-                #endif
-                Self.fileQueue.addOperation {
-                    let remote = self.writeCopy(of: url, from: other.source, bytes: other.bytes)
-                    let local = pending.map { self.writeCopy(of: url, from: device, bytes: Data($0.local.utf8)) } ?? true
-                    guard remote && local else { return finish(.ask(other)) }
-                    guard let pending else { return finish(.settled) }
-                    if other.separateVersion { Self.resolveVersions(at: url, matching: other.bytes) }
-                    finish(.ask(pending.incoming))
-                }
-            } else if case .keepingBoth(let mine, let device) = settling {
-                let earlier = protection?.local
-                NSFileCoordinator(filePresenter: self).coordinate(with: [intent], queue: Self.fileQueue) { error in
-                    let bytes = error == nil ? try? Data(contentsOf: intent.url) : nil
-                    let disk = bytes.flatMap(Self.decode)
-                    // Next to where the note is now, or, said to be deleted (and maybe moved into the Trash), where it was.
-                    let note = origin ?? (self.isDeleted.withLock { $0 } ? url : intent.url)
-                    // Written once the note is let go of.
-                    Self.fileQueue.addOperation {
-                        let safe = earlier.map { self.writeCopy(of: note, from: device, bytes: Data($0.utf8)) } ?? true
-                        let kept = disk?.utf8.elementsEqual(mine.utf8) == true || self.writeCopy(of: note, from: device, bytes: Data(mine.utf8))
-                        finish(safe && kept ? .keptBoth(disk ?? mine, bytes) : .notWritten(nil, copying: true))
+            #if DEBUG
+            if plan.incoming != nil, let hook = kbProtectionReady {
+                kbProtectionReady = nil
+                hook(offerVersion)
+            }
+            #endif
+            Self.fileQueue.addOperation {
+                var result = plan, recovered: [URL: Data] = [:]
+                let disk = plan.leaving ? self.currentBytes(at: url) : nil
+                result.owed = []
+                for item in plan.owed where item.bytes != disk {
+                    let key = Data(SHA256.hash(data: item.bytes))
+                    func matches(_ file: URL?) -> Bool {
+                        guard let file, !Self.sameFile(file, original) else { return false }
+                        return (try? Data(contentsOf: file)) == item.bytes
                     }
+                    if matches(result.verified[key]) { continue }
+                    let sibling = self.writeCopy(of: original, item: item)
+                    if matches(sibling) { result.verified[key] = sibling; continue }
+                    let rescue = matches(temporary?.url) ? temporary?.url : UnsavedNotes.keep(item.bytes, of: original)
+                    guard let rescue, matches(rescue) else { result.owed.append(item); continue }
+                    result.verified[key] = rescue
+                    recovered[rescue] = item.bytes
                 }
+                // On retry even the original may have been replaced since the first attempt.
+                if plan.leaving, !result.owed.isEmpty, let onDisk = plan.owed.first(where: { $0.bytes == disk }) {
+                    result.owed.append(onDisk)
+                }
+                if case .question(let previous, _) = plan.goal, result.owed.isEmpty, previous.separateVersion {
+                    Self.resolveVersions(at: url, matching: previous.bytes)
+                }
+                let reread = plan.incoming != nil && result.owed.isEmpty
+                finish(.preserved(result, disk: reread ? self.currentBytes(at: url) : disk, recovered: recovered))
             }
         }
     }
 
-    /// A copy of a note next to it, named after where its text comes from: "Groceries (Lukas’s iPhone)". Two made at
-    /// once (the note open in two windows, left as the app quits) take a name each. Not written when the folder is gone.
-    nonisolated private func writeCopy(of url: URL, from source: String, bytes: Data) -> Bool {
-        // A sibling can succeed before the next one fails. Reuse it only while it still says the same.
-        if let earlier = copies.withLock({ $0[bytes] }), FileManager.default.fileExists(atPath: earlier.path) {
-            guard let kept = try? Data(contentsOf: earlier) else { return false }
-            if kept == bytes { return true }
-        }
+    nonisolated private func writeCopy(of url: URL, item: Preservation.Item) -> URL? {
         #if DEBUG
-        if kbFailCopy.withLock({ $0 == bytes }) { return false }
+        if kbFailFirst.withLock({ target in
+            guard target == item.bytes else { return false }
+            target = nil
+            return true
+        }) { return nil }
+        if kbFailCopy.withLock({ $0 == item.bytes }) { return nil }
         #endif
-        let name = "\(url.deletingPathExtension().lastPathComponent) (\(source))"
-        guard let copy = FileOperations.createNoteWithoutOverwriting(in: url.deletingLastPathComponent(), title: name,
-                                                                    data: bytes, syntax: NoteSyntax(url: url)) else { return false }
-        copies.withLock { $0[bytes] = copy }
-        return (try? Data(contentsOf: copy)) == bytes
+        let name = "\(url.deletingPathExtension().lastPathComponent) (\(item.source))"
+        return FileOperations.createNoteWithoutOverwriting(in: url.deletingLastPathComponent(), title: name,
+                                                          data: item.bytes, syntax: NoteSyntax(url: url))
+    }
+
+    private func finishPreserving(_ result: Preservation, disk: Data?, recovered: [URL: Data]) {
+        preservation.verified = result.verified
+        for (file, bytes) in recovered {
+            if keptCopy?.url == file { keptCopy = nil }
+            Self.onUnsaved?(UnsavedNote(note: url, copy: file, reason: nil, text: Self.decode(bytes) ?? "", mayStillBeWritten: false, document: self))
+        }
+        // A queued close takes over the batch, including a newer read from this worker.
+        if preservation.requested {
+            if let disk { preservation.add(disk, from: result.incoming?.source ?? Self.deviceName) }
+            return
+        }
+        // An item skipped because it was the original may have moved out from under the other copies.
+        if result.leaving, result.owed.isEmpty, wantsRead || wantsDeletionCheck {
+            preservation.requested = true
+            return
+        }
+        preservation.owed = result.owed
+        if case .leave = result.goal { return }
+        if result.owed.isEmpty { preservation.goal = nil }
+        switch result.goal {
+        case .save:
+            if result.owed.isEmpty { wantsSave = true }
+            else {
+                let other = decision?.other
+                decision = nil
+                if isClosed { keepBoth() }
+                else {
+                    preservation.goal = nil
+                    preservation.owed = []
+                    conflict = other
+                }
+            }
+        case .question(let previous, let incoming):
+            if !result.owed.isEmpty { conflict = previous; return }
+            if let disk, disk != incoming.bytes, let changed = Self.decode(disk) {
+                preservation.add(incoming.bytes, from: incoming.source)
+                preservation.add(localBytes, from: Self.deviceName)
+                let newer = Conflict(otherText: changed, bytes: disk, source: incoming.source, date: nil)
+                preservation.request(.question(incoming, newer))
+            } else if wantsRead || wantsDeletionCheck {
+                preservation.request(.question(previous, incoming))
+            } else { conflict = incoming }
+        case .close:
+            guard result.owed.isEmpty else { return finish(.notWritten(nil, copying: true)) }
+            wantsToKeepUnsaved = false
+            decision = nil
+            savedBytes = disk
+            savedText = disk.flatMap(Self.decode) ?? text
+            text = savedText
+            failedWrites = 0
+            noteWhetherChangedSinceOpening()
+        case .leave, nil: break
+        }
     }
 
     /// This Mac's or device's name, as the Finder and the Files app say it.
@@ -1039,26 +1171,30 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         conflict = found
     }
 
-    func accepts(_ displayed: Conflict) -> Bool { !isClosed && conflict?.bytes == displayed.bytes }
+    func accepts(_ displayed: Conflict) -> Bool {
+        if case .leave = preservation.goal { return false }
+        return !isClosed && conflict?.bytes == displayed.bytes
+    }
 
     enum Resolution { case keepThis, takeOther, keepBoth }
 
-    /// Settles a conflict; returns the text to show. The rest is done off the main thread (`settle`), and then this
-    /// note's text is saved over what is on disk.
+    /// Return the chosen draft now. A coordinated save checks the decision against the file again.
     func resolve(_ resolution: Resolution) -> String {
-        guard let conflict, !isClosed else { return text }
-        // A failed protection owns both earlier versions. Retry it before accepting any answer.
-        if protection == nil {
+        guard let conflict, accepts(conflict) else { return text }
+        if preservation.incoming != nil {
+            preservation.requested = true
+        } else {
             versionQuery += 1
-            decision = (conflict, text, resolution)
+            decision = (conflict, localBytes, resolution)
             keepVersions(theirs: conflict.otherText)
             if resolution == .takeOther {
                 text = conflict.otherText
                 noteWhetherChangedSinceOpening()
             }
+            if resolution == .keepBoth { preservation.add(conflict.bytes, from: conflict.source) }
+            preservation.request(.save)
         }
         self.conflict = nil
-        settling = .resolved(copying: protection != nil || resolution == .keepBoth ? conflict : nil)
         next()
         return text
     }

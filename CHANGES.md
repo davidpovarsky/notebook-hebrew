@@ -209,36 +209,39 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ### 2026-12-27: Keep the whole draft when a conflict is answered
 
-- **Before:** A second read of the other version could replace or merge the draft under the question or
-  after the answer. Keep Both could save the other device's words in both files. A newer change could
-  also become the base for an overwrite without anyone choosing it. An old alert could answer a new
-  question, and rolling back Use Other could discard typing or revoke a renderer with pending input.
-- **Now:** NoteDocument compares the original bytes while the question or answer is active and checks the
-  disk again inside the coordinated save. Keep Both writes the other bytes to a sibling first. If a new
-  version intervenes, the existing copy writer keeps the previous version and the available local draft
-  before the same question returns. Those safety copies stay after the next answer. Retries reuse
-  a copy only after verifying its bytes. A missing original is recreated exclusively. An explicit
-  deletion keeps the chosen draft beside the former original. An unanswered close checks the file
-  even when the draft still equals the saved text.
-- After Use Other, the new question compares the live draft, including subsequent edits, with the new
-  version. Protection never reloads the editor. If a copy fails, the earlier draft stays owned and the
-  next answer retries protection. A refused Keep This or Keep Both write reopens the question while
-  the note is open. Copies follow the existing “Title (device)” naming and numbering rules.
-- Alert actions check the displayed document and bytes. No iCloud question or answer can intervene
-  during protection. A move retains a pending decision even when the draft equals the saved base.
-- A separate iCloud version can leave the saved file unchanged. Only in that case do the exact base
-  bytes also count as a repeat. Learn the representation on equal-text reads and preserve an
-  unchanged Latin-1 original. Distinct readable versions are offered in turn. Unreadable versions
-  stay unresolved for a later check. Resolving matching versions never purges the version store.
-- On Mac resign or iOS suspension, an open conflict or queued decision can now use the existing
-  temporary Unsaved Notes copy even before a write fails. Refresh it for edits during either the
-  question or the pending decision and let it go after saving. The ordinary history request is
-  asynchronous and a held embedded flush can stop before that request.
-- **Why:** The editor can finish an embedded edit while a read is in flight. Once the renderer has drained,
-  the normal line merge can succeed even though the user chose to keep two separate versions.
-- **Don't break:** Keep all three answers, typed words and embedded edits, unanswered close, background
-  saving, automatic merges outside a conflict and real rewrites after settlement. The `testKB2` cases
-  in NotebookEmbeddedContentLifecycleTests compare full file bytes, including distinct encodings.
+- **Before:** A repeat read could merge the other version into the draft under an open question or
+  after an answer. Keep Both could leave the other device’s words in both files. A stale alert could
+  answer a different question. A field entered while another renderer drained could escape history.
+  The rollback introduced in `23fc07eb` could also revoke a renderer. In `ff269c72` a refused safety
+  copy could make every answer retry it, preventing navigation or quit. Close could forget a displaced
+  version or remove the only recovery of the saved base.
+- **Now:** Alert actions check the displayed document and bytes. While a question or decision is active,
+  only those exact bytes count as a repeat. For a separate iCloud version the unchanged base bytes
+  count too. Learn the representation on equal-text reads and keep an untouched Latin-1 original.
+  Check again inside the coordinated save. Respect read-only notes even where atomic replacement
+  would succeed. A missing original is recreated exclusively. An announced deletion keeps the chosen
+  draft beside the former original. A move retains a decision even when the draft equals the base.
+- Keep Both protects the other version before writing. A newer change holds the answer and protects
+  the earlier version and local draft. After Use Other the live draft includes any further edits.
+  Never roll it back. Hold ordinary saves, preserve scheduled retries and recheck the disk before
+  asking again. No iCloud offer or answer intervenes during copying. Offer distinct readable versions
+  in turn, leave unreadable ones unresolved and never purge the version store.
+- Keep exact snapshots through close and retry, including reads delivered during close. Check the
+  original even for a clean draft. Leave an unchanged file with a separate iCloud question alone.
+  Reuse a verified copy for each distinct version until settlement, then release the digest index.
+  Try the existing “Title (device)” sibling first, then the existing Unsaved Notes names. Verify the
+  bytes at either destination. If both refuse, retain the missing inputs and keep the original intact.
+  A failed primary write reopens the question while open. A closed note can still retry or offer Copy Text.
+- On Mac resign or iOS suspension, refresh the temporary Unsaved Notes draft during a question or
+  queued answer. Remove a conflict recovery only after verifying the same bytes elsewhere. History
+  remains asynchronous. Navigation, close and quit can retire drained input after a verified handoff
+  without reporting a successful save to a renderer. An outstanding choice prevents empty-note trash.
+  Before Use Other reloads, recheck every renderer. After three unsettled drains leave the question open.
+- **Why:** A read, another writer or a renderer can run between an answer and its write. Current editor
+  text alone cannot reconstruct each captured version.
+- **Don't break:** Preserve the three existing answers and alert text, automatic merges outside a choice,
+  fresh rewrites after settlement, clean closes and embedded save receipts. The `testKB2` cases in
+  NotebookEmbeddedContentLifecycleTests compare complete files and their multiplicity.
 
 ### 2026-12-26: Wait for the save queued behind the recovery copy
 

@@ -1547,7 +1547,7 @@ public final class Workspace: NSObject {
         #else
         let goes = NotebookSettings.shared.deletesEmptyNotes
         #endif
-        guard goes, note.isLoaded, note.conflict == nil, note.isEmpty else { return false }
+        guard goes, note.isLoaded, !note.hasChoice, note.isEmpty else { return false }
         if reminder(for: note.url) != nil || isFavorite(note.url) || isKept(note.url) { return false }
         return !NoteDocument.documents(atOrInside: note.url).contains { $0 !== note && !$0.isClosed }
     }
