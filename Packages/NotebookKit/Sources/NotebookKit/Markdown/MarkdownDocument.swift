@@ -52,6 +52,9 @@ public struct MarkdownLine: Equatable {
     public var spans: [InlineSpan]
     /// A hash of the line's characters, line break included, to tell cheaply whether it changed.
     public var textHash: Int = 0
+    /// A separator or attachment inside a Markdown line can still split or replace text in TextKit.
+    var hasInlineControl = false
+    var isPlainParagraph: Bool { kind == .paragraph && block == nil && spans.isEmpty && !hasInlineControl }
 
     public var fullRange: NSRange { NSRange(location: range.location, length: range.length + breakLength) }
 

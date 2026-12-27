@@ -39,6 +39,7 @@ final class MarkdownStyleAnimator: NSObject {
 
     private weak var storage: NSTextStorage?
     private var runs: [Run] = []
+    var isRunning: Bool { !runs.isEmpty }
     /// When the first frame of the ease was shown; 0 until then.
     private var started: CFTimeInterval = 0
     private var displayLink: CADisplayLink?
