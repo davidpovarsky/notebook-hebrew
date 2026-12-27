@@ -25,6 +25,15 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Attachments
 
+### 2026-12-27: Stop cleanup after an incomplete scan
+
+- **Before:** a failed directory listing counted as empty and an unreadable note counted as having no links.
+- **Now:** upstream `FileOperations.swift` returns at either failure in `cleanUpAssets`, where those errors
+  were discarded. A later complete scan can still clean up.
+- **Why:** an unreadable note may still need the last copy of an attachment.
+- **Don't break:** keep both early returns and the iCloud placeholder checks after merges. See
+  `AssetProtectionTests.testUnreadableNoteKeepsAttachments` and `testFailedDirectoryListingKeepsAttachments`.
+
 ### 2026-12-27: Keep attachment cleanup inside .assets
 
 - **Before:** a decoded parent path, a linked directory or a link to a folder could send unrelated files to the Trash.

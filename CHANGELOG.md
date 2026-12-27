@@ -76,6 +76,7 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- Attachments stay in place when Notebook cannot list a folder or read one of its notes.
 - Removing an attachment link no longer sends a whole folder or a file outside the attachments folder to the Trash.
 - Deleting a repeating to-do just after checking it off now keeps the next one.
 - Fixed a case where changing one to-do could make a later action on an identical one change the wrong to-do.

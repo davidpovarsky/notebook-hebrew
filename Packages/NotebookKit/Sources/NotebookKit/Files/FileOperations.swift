@@ -569,7 +569,8 @@ enum FileOperations {
     static func cleanUpAssets(in folder: URL, candidates: Set<String>) {
         guard !candidates.isEmpty else { return }
         let keys: [URLResourceKey] = [.isUbiquitousItemKey, .ubiquitousItemDownloadingStatusKey]
-        let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: keys)) ?? []
+        // Only a complete listing and successful note reads can establish that an asset is unused.
+        guard let files = try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: keys) else { return }
         var used = Set<String>()
         for file in files {
             // A note not on this device, as iCloud used to show it: ".Groceries.md.icloud".
@@ -579,7 +580,7 @@ enum FileOperations {
             guard NoteSyntax.isNote(pathExtension: file.pathExtension) else { continue }
             if let values = try? file.resourceValues(forKeys: Set(keys)), values.isUbiquitousItem == true,
                values.ubiquitousItemDownloadingStatus != .current { return }
-            guard let text = NoteDocument.read(file) else { continue }
+            guard let text = NoteDocument.read(file) else { return }
             used.formUnion(assetNames(in: text))
         }
         // A name in another case is the same file: a picture whose link was made upper case is still used.

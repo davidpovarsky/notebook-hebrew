@@ -52,4 +52,29 @@ final class AssetProtectionTests: XCTestCase {
             return "copy"
         }, "[a](copy)")
     }
+
+    func testUnreadableNoteKeepsAttachments() throws {
+        let root = try folder()
+        let image = root.appendingPathComponent(".assets/diagram.png")
+        try Data([1]).write(to: image)
+        let note = root.appendingPathComponent("Other.adoc")
+        try FileManager.default.createSymbolicLink(at: note, withDestinationURL: root.appendingPathComponent("missing"))
+        XCTAssertNil(NoteDocument.read(note))
+        FileOperations.cleanUpAssets(in: root, candidates: ["diagram.png"])
+        XCTAssertEqual(try Data(contentsOf: image), Data([1]))
+    }
+
+    func testFailedDirectoryListingKeepsAttachments() throws {
+        let root = try folder()
+        let image = root.appendingPathComponent(".assets/diagram.png")
+        try Data([2]).write(to: image)
+        let manager = FileManager.default
+        try manager.setAttributes([.posixPermissions: 0o111], ofItemAtPath: root.path)
+        defer { try? manager.setAttributes([.posixPermissions: 0o700], ofItemAtPath: root.path) }
+        guard (try? manager.contentsOfDirectory(atPath: root.path)) == nil else {
+            throw XCTSkip("This account can still list the folder")
+        }
+        FileOperations.cleanUpAssets(in: root, candidates: ["diagram.png"])
+        XCTAssertEqual(try Data(contentsOf: image), Data([2]))
+    }
 }
