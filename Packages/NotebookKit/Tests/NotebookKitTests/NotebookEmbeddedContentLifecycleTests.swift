@@ -389,7 +389,8 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
                 let files = try FileManager.default.contentsOfDirectory(at: old.deletingLastPathComponent(),
                                                                         includingPropertiesForKeys: nil)
                 XCTAssertEqual(try Data(contentsOf: main), answer == .takeOther ? remote : Data(local.utf8))
-                let siblings = try files.filter { $0 != main }.map { try Data(contentsOf: $0) }
+                // By name: on a Mac the listing says /private/var where the note says /var.
+                let siblings = try files.filter { $0.lastPathComponent != main.lastPathComponent }.map { try Data(contentsOf: $0) }
                 XCTAssertEqual(siblings, answer == .keepBoth ? [remote] : [])
             }
             try checkFiles(old)
