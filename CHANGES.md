@@ -142,6 +142,12 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Apple Notes sync
 
+### 2026-12-27: Use session receipts to detect a lost pre-marker checkpoint
+
+- A legacy session could report success after losing state.json, then import the same note twice. NotesSyncBatches.swift
+  now requires the state file for committed sessions. NotesSyncEngine.swift checks that evidence before starting empty.
+  Preserve first imports and outgoing-only queues. See testLegacySessionReceiptsPreventResetWhenStateIsMissing.
+
 ### 2026-12-27: Verify active and completed import phases
 
 - A missing active claim let another Shortcut start, and a premature completed flag skipped outstanding notes.

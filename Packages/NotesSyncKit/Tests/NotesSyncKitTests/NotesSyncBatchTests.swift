@@ -59,6 +59,29 @@ final class NotesSyncBatchTests: XCTestCase {
         XCTAssertEqual(waiting.batchID, batch.batchID)
     }
 
+    func testLegacySessionReceiptsPreventResetWhenStateIsMissing() async throws {
+        let (destination, state, engine) = try fixture()
+        let request = NotesSyncPrepareRequest(manifest: manifest(1))
+        let batch = try await engine.prepareBatch(request)
+        let content = try await notes(engine, batch)
+        _ = try await engine.commitBatch(batch, notes: content)
+        let url = state.appendingPathComponent("state.json")
+        let saved = try Data(contentsOf: url)
+        // Before initialization markers, the session receipt itself proved state had been written.
+        try FileManager.default.removeItem(at: url.appendingPathExtension("initialized"))
+        try FileManager.default.removeItem(at: url)
+        let reopened = NotesSyncEngine(destination: destination, stateFolder: state) { text, _, _ in text }
+        do { _ = try await reopened.prepareBatch(request); XCTFail("Reported a lost checkpoint as complete") }
+        catch NotesSyncBatchError.invalidCheckpoint {}
+        do { _ = try await reopened.apply(.init(notes: content)); XCTFail("Imported the note twice") }
+        catch NotesSyncBatchError.invalidCheckpoint {}
+        XCTAssertFalse(FileManager.default.fileExists(atPath: url.path))
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: destination.appendingPathComponent("QA").path).count, 1)
+        try saved.write(to: url)
+        let finished = try await reopened.prepareBatch(request)
+        XCTAssertEqual(finished.nextAction, "finish")
+    }
+
     func testUnclaimedAcknowledgementCannotDropQueuedChanges() async throws {
         let (_, state, engine) = try fixture()
         let first = UUID().uuidString, later = UUID().uuidString

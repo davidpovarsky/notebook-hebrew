@@ -180,7 +180,7 @@ public actor NotesSyncEngine {
         return try body()
     }
 
-    private var stateURL: URL { stateFolder.appendingPathComponent("state.json") }
+    var stateURL: URL { stateFolder.appendingPathComponent("state.json") }
     private var journalURL: URL { stateFolder.appendingPathComponent("pending.json") }
 
     // Under the destination flock, this sidecar describes the already published entries in
@@ -195,6 +195,8 @@ public actor NotesSyncEngine {
     private func load() throws -> State {
         guard let data = try NotesSyncDurableFile.readCheckpoint(at: stateURL) else {
             guard !fm.fileExists(atPath: journalURL.path) else { throw NotesSyncBatchError.invalidCheckpoint }
+            // A session receipt also proves that older installations wrote state before markers existed.
+            _ = try loadSession()
             return State()
         }
         var state = try JSONDecoder().decode(State.self, from: data)
