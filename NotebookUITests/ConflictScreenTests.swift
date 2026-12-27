@@ -67,13 +67,18 @@ final class ConflictScreenTests: XCTestCase {
         typeWhileTheFileChanges(to: "SECOND VERSION from outside\n\nLast line\n")
         XCTAssertTrue(question.waitForExistence(timeout: 15), app.debugDescription)
         shot("1 question")
-        var words = ["SECOND VERSION from outside", "TYPED"]
+        var words = ["TYPED", "SECOND VERSION from outside"]
         for number in 3...5 {
             // Not announced to the app, so that only the check inside the answer's own write can see it.
             try Data("VERSION \(number) from outside\n\nLast line\n".utf8).write(to: note)
             words.append("VERSION \(number) from outside")
             question.buttons[answer].tap()
-            XCTAssertTrue(question.waitForNonExistence(timeout: 5), "the answered question stayed")
+            // The answered version is in a copy: what is up after that is the next question, however fast it came.
+            let answered = words[words.count - 2]
+            let deadline = Date(timeIntervalSinceNow: 10)
+            while !isInACopy(answered), Date() < deadline { pause(0.2) }
+            XCTAssertTrue(isInACopy(answered), "\(answered) is in no copy")
+            pause(2)
             let came = question.waitForExistence(timeout: 10)
             shot("\(number) a new question after the answer")
             print("SCREEN \(answer): question \(number) came \(came)")
@@ -204,6 +209,11 @@ final class ConflictScreenTests: XCTestCase {
             all += text + "\u{0}"
         }
         for word in words { XCTAssertTrue(all.contains(word), "\(word) is in no file") }
+    }
+
+    private func isInACopy(_ words: String) -> Bool {
+        let files = (try? FileManager.default.contentsOfDirectory(at: library, includingPropertiesForKeys: nil)) ?? []
+        return files.contains { $0.lastPathComponent != note.lastPathComponent && ((try? String(contentsOf: $0, encoding: .utf8)) ?? "").contains(words) }
     }
 
     private func pause(_ seconds: TimeInterval) { RunLoop.current.run(until: Date(timeIntervalSinceNow: seconds)) }
