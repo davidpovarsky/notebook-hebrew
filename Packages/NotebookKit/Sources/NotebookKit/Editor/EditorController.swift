@@ -302,7 +302,8 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// Characters whose glyphs are to be made again once the edit going on is over (`flushGlyphs`).
     private var pendingGlyphs = IndexSet()
     private var isGlyphFlushScheduled = false
-    private var characterEdit: (range: NSRange, delta: Int)?
+    private enum CharacterEdit { case captured(NSRange, Int), rejected }
+    private var characterEdit: CharacterEdit?
     // The view can publish the marked range after the first edit and clear it before the commit.
     private var composing = false
     #if DEBUG
@@ -563,13 +564,17 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     public func textStorage(_ textStorage: NSTextStorage, willProcessEditing mask: NSTextStorageEditActions, range: NSRange, changeInLength delta: Int) {
         guard characterEdit == nil, mask.contains(.editedCharacters), !isLoading, !isApplyingStyle, !composing, !hasMarkedText,
               document.length + delta == textStorage.length, range.length >= delta, range.upperBound <= textStorage.length,
-              let line = document.line(containing: range.location), line.isPlainParagraph,
-              line.range.touches(range.location), line.range.touches(range.upperBound - delta) else { characterEdit = nil; return }
-        characterEdit = (range, delta)
+              document.syntax == .markdown, let line = document.line(containing: range.location), line.isPlainParagraph,
+              line.range.touches(range.location), line.range.touches(range.upperBound - delta),
+              line.range.length == 0 || range.length - delta < line.range.length else { characterEdit = .rejected; return }
+        characterEdit = .captured(range, delta)
         // Focus can reparse a rule as a paragraph while the surviving stars still carry its controls.
         let scope = textStorage.mutableString.lineRange(for: NSRange(location: range.location, length: 0))
-        textStorage.enumerateAttributes(in: scope, options: .longestEffectiveRangeNotRequired) { a, _, _ in
-            if a[.notebookObject] != nil || a[.notebookHidden] != nil || a[.attachment] != nil || a[.notebookSoftBreak] != nil { self.characterEdit = nil }
+        textStorage.enumerateAttributes(in: scope, options: .longestEffectiveRangeNotRequired) { a, _, stop in
+            if a[.notebookObject] != nil || a[.notebookHidden] != nil || a[.attachment] != nil || a[.notebookSoftBreak] != nil {
+                self.characterEdit = .rejected
+                stop.pointee = true
+            }
         }
     }
 
@@ -665,15 +670,16 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         if !isLoading {
             // TextKit already handles plain edits. Refreshing twice can lay out the entire bidi suffix,
             // but a change to hidden marks or objects needs fresh glyphs (e.g. reopening a table).
-            let plain = settled && !composing && !hasMarkedText &&
-                !styleAnimator.isRunning && pendingGlyphs.isEmpty && oldRevealed.isEmpty &&
-                oldDocument.syntax == .markdown && document.syntax == .markdown &&
-                lineDelta == 0 && lines.count == 1 && lines.first.map { i in
-                    guard let (range, change) = edit, delta == change, oldDocument.length + delta == document.length else { return false }
-                    let line = document.lines[i]
-                    return !embeddedLines.contains(i) && line.isPlainParagraph && editedRange.touches(range.location) &&
-                        editedRange.touches(range.upperBound) && line.range.touches(range.location) && line.range.touches(range.upperBound)
-                } == true
+            func canSkipRefresh() -> Bool {
+                guard case let .captured(range, change)? = edit, delta == change, oldDocument.length + delta == document.length,
+                      settled, !composing, !hasMarkedText, !styleAnimator.isRunning, pendingGlyphs.isEmpty, oldRevealed.isEmpty,
+                      document.syntax == .markdown, lineDelta == 0, lines.count == 1, let i = lines.first,
+                      !embeddedLines.contains(i) else { return false }
+                let line = document.lines[i]
+                return line.isPlainParagraph && editedRange.touches(range.location) && editedRange.touches(range.upperBound) &&
+                    line.range.touches(range.location) && line.range.touches(range.upperBound)
+            }
+            let plain = canSkipRefresh()
             #if DEBUG
             onEditRefresh?(!plain)
             #endif

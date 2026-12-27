@@ -314,8 +314,8 @@ final class PlainParagraphGlyphTests: XCTestCase {
         }
     }
 
-    private func expectPlainKeys(_ e: EditorController, at index: Int) {
-        warm(e, index)
+    private func expectPlainKeys(_ e: EditorController, at index: Int? = nil) {
+        if let index { warm(e, index) }
         for key in ["ט", "ק"] {
             let caret = e.selection.location
             let expected = e.nsText.replacingCharacters(in: at(caret), with: key)
@@ -349,6 +349,13 @@ final class PlainParagraphGlyphTests: XCTestCase {
                 }
             }
         }
+        try await withEditor(source) { e in
+            self.warm(e, 0)
+            // On the first key 31 ends after LF and 32 includes the next line's first character.
+            self.replayInsertion(e, at: 0, processed: NSRange(location: 0, length: 32))
+            XCTAssertEqual(e.document.lines[0].fullRange.length, 31)
+            self.compare(e, "Fixing reached the following line", text: "ט" + source, refresh: true)
+        }
     }
 
     // Supply both delegate ranges explicitly. Adding attributes in a batch would widen will as well.
@@ -366,7 +373,7 @@ final class PlainParagraphGlyphTests: XCTestCase {
 
     func testMissingRepeatedOrInconsistentCaptureRefreshes() async throws {
         try await withEditor("אב") { e in
-            for deltas in [[1], [], [1, 1], [0]] {
+            for deltas in [[1], [], [1, 1], [1, 1, 1], [0], [0, 1], [1]] {
                 self.warm(e, 1)
                 let expected = e.nsText.replacingCharacters(in: self.at(1), with: "ט")
                 self.replayInsertion(e, at: 1, processed: NSRange(location: 1, length: 1), willDeltas: deltas)
@@ -406,6 +413,22 @@ final class PlainParagraphGlyphTests: XCTestCase {
                     let lm = e.layoutManager
                     XCTAssertFalse(lm.propertyForGlyph(at: lm.glyphIndexForCharacter(at: i)).contains(.controlCharacter))
                 }
+            }
+        }
+    }
+
+    func testCleanReplacementOfWholeFocusedRuleRefreshes() async throws {
+        try await withEditor("****") { e in
+            self.warm(e, 0)
+            let line = e.document.lines[0]
+            XCTAssertTrue(line.isPlainParagraph)
+            XCTAssertNotNil(e.storage.attribute(.notebookObject, at: 0, effectiveRange: nil))
+            XCTAssertNotNil(e.storage.attribute(.notebookHidden, at: 1, effectiveRange: nil))
+            e.storage.replaceCharacters(in: line.range, with: NSAttributedString(string: "abcd"))
+            self.compare(e, "No surviving stars", text: "abcd", refresh: true) {
+                XCTAssertTrue(e.document.lines[0].isPlainParagraph)
+                XCTAssertNil(e.storage.attribute(.notebookObject, at: 0, effectiveRange: nil))
+                XCTAssertNil(e.storage.attribute(.notebookHidden, at: 1, effectiveRange: nil))
             }
         }
     }
@@ -460,6 +483,15 @@ final class PlainParagraphGlyphTests: XCTestCase {
             self.insert("ט", in: e)
             self.compare(e, "Letter", text: typed, selection: self.at(8), refresh: false)
             try self.replay(e, "Letter", before: source, after: typed, refresh: false, undoCaret: 7, redoCaret: 8)
+        }
+    }
+
+    func testPlainHebrewLetterWithEmojiAndNiqqud() async throws {
+        let prefix = "שָׁלוֹם 🌍 ע"
+        try await withEditor(prefix + "לם") { e in
+            self.warm(e, prefix.utf16.count)
+            self.insert("ו", in: e)
+            self.compare(e, "Emoji and niqqud", text: prefix + "ולם", selection: self.at(prefix.utf16.count + 1), refresh: false)
         }
     }
 
@@ -571,14 +603,18 @@ final class PlainParagraphGlyphTests: XCTestCase {
                 tv.insertText(cancel ? "" : "ו", replacementRange: current)
                 #else
                 if cancel { mark("") }
-                else { tv.replace(try XCTUnwrap(tv.markedTextRange), withText: "ו") }
+                else {
+                    tv.replace(try XCTUnwrap(tv.markedTextRange), withText: "ו")
+                    XCTAssertFalse(self.decisions.isEmpty, "Replacement must refresh before any separate unmark")
+                    XCTAssertTrue(self.decisions.allSatisfy { $0 })
+                }
                 #endif
                 let result = cancel ? "" : "ו"
                 if e.hasMarkedText { tv.unmarkText() }
                 XCTAssertFalse(e.hasMarkedText)
                 self.compare(e, cancel ? "Cancel" : "Commit", text: "אב" + result + " hello",
                              selection: self.at(2 + result.utf16.count), refresh: true)
-                self.expectPlainKeys(e, at: 2 + result.utf16.count)
+                self.expectPlainKeys(e)
             }
         }
     }
@@ -628,6 +664,24 @@ final class PlainParagraphGlyphTests: XCTestCase {
                 let expected = e.nsText.replacingCharacters(in: target, with: "גד")
                 XCTAssertTrue(e.replace(target, with: "גד", select: self.at(0)))
                 self.compare(e, "Embedded source", text: expected, refresh: true)
+            }
+        }
+    }
+
+    func testDocumentMetadataWithoutEmbeddedBlockRefreshes() async throws {
+        let metadata = NotebookEmbeddedContentFormat.documentMetadata(UUID(), syntax: .markdown)
+        let source = "אב\n\n" + metadata.replacingOccurrences(of: "document:", with: "documen:")
+        try await withEditor(source) { e in
+            self.warm(e, 0)
+            XCTAssertTrue(e.document.lines[2].isPlainParagraph)
+            XCTAssertTrue(e.embeddedContentScan.metadataLines.isEmpty)
+            let colon = (source as NSString).range(of: ":").location
+            XCTAssertTrue(e.replace(self.at(colon), with: "t", select: self.at(0)))
+            self.compare(e, "Complete metadata", text: "אב\n\n" + metadata, refresh: true) {
+                XCTAssertTrue(e.document.lines[2].isPlainParagraph)
+                XCTAssertTrue(e.embeddedContentScan.blocks.isEmpty)
+                XCTAssertEqual(e.embeddedContentScan.metadataLines, [2])
+                XCTAssertNotNil(e.storage.attribute(.notebookHidden, at: colon, effectiveRange: nil))
             }
         }
     }

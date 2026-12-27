@@ -21,6 +21,9 @@ final class MarkdownTextView: UITextView {
         EditorController.withInput(controller) { super.setAttributedMarkedText(text, selectedRange: selectedRange) }
     }
     override func insertText(_ text: String) { EditorController.withInput(controller, marking: false) { super.insertText(text) } }
+    override func replace(_ range: UITextRange, withText text: String) {
+        EditorController.withInput(controller, marking: false) { super.replace(range, withText: text) }
+    }
     override func unmarkText() { EditorController.withInput(controller) { super.unmarkText() } }
 
     let titleField = TitleField()

@@ -31,8 +31,9 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   restyled lines. In bidirectional text that second request could lay out the rest of a long note.
 - **Now:** `EditorController` saves the character range before attribute fixing can widen it through the newline.
   It skips the extra request only for one restyled Markdown paragraph that was plain before and remains plain.
-  It checks the edited line for stored controls, including hidden stars left by a horizontal rule. A line break,
-  marked input, an unsettled animation or pending glyph work keeps the refresh.
+  It checks the edited line for stored controls, including hidden stars left by a horizontal rule. Replacing all
+  the old content leaves no characters to check, so it refreshes. A line break, missing or repeated edit capture,
+  marked input (including UIKit replacement commits), unsettled animation or pending work also keeps the refresh.
 - **Why:** `daa8fc1f2` fixed a table whose source stayed hidden when Backspace reopened it. `964500df3` uses
   the same queue to hide marks when folding finishes. Both still need fresh glyphs.
 - **Don't break:** lists, checkboxes, headings, lines with any mark or link, table source, embeds, metadata and
