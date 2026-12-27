@@ -1626,7 +1626,13 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
 
     // MARK: The question in a real window
 
-    private func kbQuestionWindow(_ workspace: Workspace) -> NSWindow {
+    /// AppKit ends the process when a sheet comes up where nobody is logged in, as over SSH.
+    private func kbNeedsScreen() throws {
+        try XCTSkipIf(CGSessionCopyCurrentDictionary() == nil, "no one is logged in to show a sheet to")
+    }
+
+    private func kbQuestionWindow(_ workspace: Workspace) throws -> NSWindow {
+        try kbNeedsScreen()
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 800, height: 600),
                               styleMask: [.titled, .closable], backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
@@ -1682,6 +1688,7 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
     func testKB2ScreenAsksAgainAfterUseOther() async throws { try await kbMainWindow("Use the Other Version") }
 
     private func kbFileWindow(_ title: String) async throws {
+        try kbNeedsScreen()
         let first = try folder().appendingPathComponent("First.md")
         try Data("Before\n\nEnd".utf8).write(to: first)
         FileWindows.shared.open(first)
@@ -1701,10 +1708,25 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
     func testKB2ScreenAsksAgainInAFileWindowAfterKeepThis() async throws { try await kbFileWindow("Keep This Version") }
     func testKB2ScreenAsksAgainInAFileWindowAfterUseOther() async throws { try await kbFileWindow("Use the Other Version") }
 
+    /// The next version can come before the screen has seen the last question go: it has to look like another one.
+    func testKB2EveryVersionIsAQuestionOfItsOwn() async throws {
+        let c = try await kbPlain(.overlap)
+        for number in 1...3 {
+            let revision = c.note.conflictRevision
+            XCTAssertNotNil(c.workspace.conflictQuestion(at: revision))
+            let new = "Version \(number)\n\nOut"
+            try FileOperations.replace(c.first, with: Data(new.utf8))
+            c.note.presentedItemDidChange()
+            try await until { c.note.conflict?.bytes == Data(new.utf8) }
+            XCTAssertNotEqual(c.note.conflictRevision, revision)
+            XCTAssertNil(c.workspace.conflictQuestion(at: revision))
+        }
+    }
+
     /// Embedded content takes its time before the answer is done: the same question doesn't come back meanwhile.
     func testKB2ScreenWaitsForAnAnswerUnderway() async throws {
         let c = try await kbEmbedded()
-        let window = kbQuestionWindow(c.workspace)
+        let window = try kbQuestionWindow(c.workspace)
         try await until { window.attachedSheet != nil }
         let renderer = try XCTUnwrap(c.renderer)
         renderer.suspend = true
@@ -1724,7 +1746,7 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
     /// The answer couldn't be given: the question comes back, to be answered again.
     func testKB2ScreenAsksAgainWhenAnAnswerFails() async throws {
         let c = try await kbEmbedded()
-        let window = kbQuestionWindow(c.workspace)
+        let window = try kbQuestionWindow(c.workspace)
         try await until { window.attachedSheet != nil }
         let renderer = try XCTUnwrap(c.renderer), sheet = try XCTUnwrap(window.attachedSheet)
         renderer.fail = true
@@ -1742,7 +1764,7 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
     /// Another note is opened before the next question is up: it isn't asked over that note, whose own comes once.
     func testKB2ScreenAsksForTheNoteThatIsOpen() async throws {
         let c = try await kbPlain(.overlap)
-        let window = kbQuestionWindow(c.workspace)
+        let window = try kbQuestionWindow(c.workspace)
         try await until { window.attachedSheet != nil }
         let new = "Version 1\n\nOut"
         try FileOperations.replace(c.first, with: Data(new.utf8))
