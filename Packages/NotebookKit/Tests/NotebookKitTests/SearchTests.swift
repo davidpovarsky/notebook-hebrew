@@ -310,6 +310,9 @@ final class SearchTests: XCTestCase {
 
     func testUnreadableScanIsNotMarkedAsRead() async throws {
         var scan = entry(try write("scan.pdf", "broken PDF"), .pdf)
+        let values = try scan.url.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey])
+        scan.modified = values.contentModificationDate
+        scan.size = values.fileSize
         scan.pagesWithoutText = [0]
         let index = SearchIndex()
         let reader = TextRecognizer(index: index, storeURL: nil)
@@ -319,7 +322,72 @@ final class SearchTests: XCTestCase {
         XCTAssertEqual(reader.readCount, 1, "only the marker was read")
     }
 
+    private func pdf(_ count: Int, locked: Bool = false) throws -> SearchIndex.Entry {
+        let data = try XCTUnwrap(NotebookPaper.document(.lined, size: PaperSize.a4.size))
+        let document = try XCTUnwrap(PDFDocument(data: data))
+        for page in 1..<count { document.insert(try XCTUnwrap(PDFDocument(data: data)?.page(at: 0)), at: page) }
+        let options: [AnyHashable: Any] = locked ? [PDFDocumentWriteOption.userPasswordOption: UUID().uuidString,
+                                                   PDFDocumentWriteOption.ownerPasswordOption: UUID().uuidString] : [:]
+        let url = library.appendingPathComponent("scan.pdf")
+        try XCTUnwrap(document.dataRepresentation(options: options)).write(to: url, options: .atomic)
+        let date = Date(timeIntervalSince1970: 1_700_000_000)
+        try FileManager.default.setAttributes([.modificationDate: date], ofItemAtPath: url.path)
+        var scan = entry(url, .pdf)
+        scan.modified = date
+        scan.size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize
+        scan.pagesWithoutText = Array(0..<count)
+        return scan
+    }
+
+    func testLockedScanIsDeferred() async throws {
+        let scan = try pdf(1, locked: true)
+        XCTAssertTrue(try XCTUnwrap(PDFDocument(url: scan.url)).isLocked)
+        let index = SearchIndex()
+        let reader = TextRecognizer(index: index, storeURL: nil)
+        reader.start()
+        try await consider(scan, with: reader, in: index)
+        XCTAssertNil(index.recognized[scan.path])
+        XCTAssertEqual(reader.readCount, 1)
+    }
+
+    func testPDFPageListChangesWithSizeAlone() async throws {
+        for count in [2, 1] {
+            let scan = try pdf(count)
+            let index = try await makeIndex()
+            try await waitUntil { !index.isReadingPDFs }
+            XCTAssertEqual(index.byPathSnapshot[scan.path]?.pagesWithoutText, scan.pagesWithoutText)
+        }
+    }
+
+    private func cache(_ rows: [String: [Any]]) throws -> URL {
+        let url = library.appendingPathComponent("cache.plist")
+        try PropertyListSerialization.data(fromPropertyList: rows, format: .binary, options: 0).write(to: url)
+        return url
+    }
+
+    func testOldEmptyAndNonemptyReadingsAreReused() async throws {
+        var note = entry(try write("Trip.md"), .note)
+        note.assets = ["blank.png", "ticket.png"]
+        var rows: [String: [Any]] = [:]
+        for (asset, text) in zip(note.assets, ["", "Kyoto"]) {
+            let url = try write(".assets/" + asset, "image")
+            let values = try url.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey])
+            rows[url.path] = [try XCTUnwrap(values.contentModificationDate).timeIntervalSinceReferenceDate,
+                              try XCTUnwrap(values.fileSize), text, false]
+        }
+        let index = SearchIndex()
+        let reader = TextRecognizer(index: index, storeURL: try cache(rows))
+        reader.start()
+        try await consider(note, with: reader, in: index)
+        for (key, row) in rows { XCTAssertEqual(index.recognized[key]?.text, row[2] as? String) }
+        XCTAssertEqual(reader.readCount, 1, "only the marker was read")
+    }
+
     private final class RecognitionCalls: Sendable {
+        private let start = ContinuousClock.now
+        private let seconds = Atomic<Int>(0)
+        var now: ContinuousClock.Instant { start.advanced(by: .seconds(seconds.load(ordering: .relaxed))) }
+        func advance(_ time: Int) { _ = seconds.wrappingAdd(time, ordering: .relaxed) }
         private let count = Atomic<Int>(0)
         var total: Int { count.load(ordering: .relaxed) }
         func next() -> Int { count.wrappingAdd(1, ordering: .relaxed).newValue }
@@ -336,7 +404,7 @@ final class SearchTests: XCTestCase {
     func testScanImportRetriesOnLaterConsiderationAndSearchFindsTheNote() async throws {
         let (note, url) = try noteWithScan()
         let index = SearchIndex(), calls = RecognitionCalls()
-        let reader = TextRecognizer(index: index, storeURL: nil, readImage: { _ in
+        let reader = TextRecognizer(index: index, storeURL: nil, now: { calls.now }, readImage: { _ in
             if calls.next() == 1 { throw CancellationError() }
             return "nozomi"
         })
@@ -344,6 +412,12 @@ final class SearchTests: XCTestCase {
         try await consider(note, with: reader, in: index)
         XCTAssertEqual(calls.total, 1)
         XCTAssertNil(index.recognized[url.path])
+        calls.advance(59)
+        let marker = entry(try write("marker.png"), .image)
+        reader.consider([note.path: note, marker.path: marker])
+        calls.advance(1) // The worker will see 60 seconds, but the request arrived at 59.
+        try await waitUntil { index.recognized[marker.path] != nil }
+        XCTAssertEqual(calls.total, 1)
         try await consider(note, with: reader, in: index)
         let corpus = SearchCorpus(version: 0, entries: [note], hidden: [], recognized: index.recognized)
         XCTAssertEqual(corpus.search(try XCTUnwrap(SearchCorpus.Query("nozomi"))).pictures.first?.item.url, note.url)
@@ -354,7 +428,7 @@ final class SearchTests: XCTestCase {
     func testTwoAttemptsPerVersionKeepEarlierText() async throws {
         let (note, url) = try noteWithScan()
         let index = SearchIndex(), calls = RecognitionCalls()
-        let reader = TextRecognizer(index: index, storeURL: nil, readImage: { _ in
+        let reader = TextRecognizer(index: index, storeURL: nil, now: { calls.now }, readImage: { _ in
             if calls.next() == 1 { return "earlier" }
             throw CancellationError()
         })
@@ -362,7 +436,10 @@ final class SearchTests: XCTestCase {
         try await consider(note, with: reader, in: index)
         for version in 1...2 {
             try FileManager.default.setAttributes([.modificationDate: Date(timeIntervalSince1970: Double(version) * 1000)], ofItemAtPath: url.path)
-            for _ in 0..<5 { try await consider(note, with: reader, in: index) }
+            for _ in 0..<5 {
+                try await consider(note, with: reader, in: index)
+                calls.advance(60)
+            }
             XCTAssertEqual(calls.total, 1 + 2 * version)
             XCTAssertEqual(index.recognized[url.path]?.text, "earlier")
             reader.stop()
@@ -372,56 +449,136 @@ final class SearchTests: XCTestCase {
         }
     }
 
-    func testPartialScanKeepsPageNumbersAndIsStillUnfinished() async throws {
-        let url = library.appendingPathComponent("scan.pdf")
-        let data = try XCTUnwrap(NotebookPaper.document(.lined, size: PaperSize.a4.size))
-        let document = try XCTUnwrap(PDFDocument(data: data))
-        document.insert(try XCTUnwrap(PDFDocument(data: data)?.page(at: 0)), at: 1)
-        XCTAssertTrue(document.write(to: url))
-        var scan = entry(url, .pdf)
-        scan.pagesWithoutText = [0, 1]
+    func testStaleScanDoesNotSpendATryOnTheShorterPDF() async throws {
+        let stale = try pdf(2)
+        let index = SearchIndex(), calls = RecognitionCalls()
+        let reader = TextRecognizer(index: index, storeURL: nil, now: { calls.now }, readImage: { _ in
+            if calls.next() == 1 { throw CancellationError() }
+            return "short"
+        })
+        reader.start()
+        let marker = entry(try write("marker.png"), .image)
+        reader.consider([stale.path: stale, marker.path: marker])
+        // Replace before yielding the main actor to the worker.
+        var current = try pdf(1)
+        XCTAssertNotEqual(stale.size, current.size)
+        try await waitUntil { index.recognized[marker.path] != nil }
+        current.modified = current.modified?.addingTimeInterval(-1)
+        try await consider(current, with: reader, in: index)
+        XCTAssertEqual(calls.total, 0)
+        XCTAssertNil(index.recognized[stale.path])
+        current.modified = stale.modified
+        current.pagesWithoutText = [0, 1, 60]
+        try await consider(current, with: reader, in: index)
+        XCTAssertEqual(calls.total, 1)
+        calls.advance(60)
+        try await consider(current, with: reader, in: index)
+        XCTAssertEqual(index.recognized[current.path]?.text, "short")
+    }
+
+    func testSizeChangeDiscardsFinishedPagesAndCooldown() async throws {
+        let first = try pdf(2)
+        let index = SearchIndex(), calls = RecognitionCalls()
+        let reader = TextRecognizer(index: index, storeURL: nil, readImage: { _ in
+            if calls.next() == 2 { throw CancellationError() }
+            return "page \(calls.total)"
+        })
+        reader.start()
+        try await consider(first, with: reader, in: index)
+        let shorter = try pdf(1)
+        try await consider(shorter, with: reader, in: index)
+        XCTAssertEqual(index.recognized[first.path]?.text, "page 3")
+    }
+
+    func testStopBetweenPagesDiscardsTheCancelledRead() async throws {
+        let scan = try pdf(2)
+        let index = SearchIndex(), calls = RecognitionCalls()
+        let gate = DispatchSemaphore(value: 0)
+        let reader = TextRecognizer(index: index, storeURL: nil, readImage: { _ in
+            let call = calls.next()
+            if call == 1 { _ = gate.wait(timeout: .now() + TestRun.patience) }
+            return "page \(call)"
+        })
+        reader.start()
+        reader.consider([scan.path: scan])
+        try await waitUntil { calls.total == 1 }
+        reader.stop()
+        reader.start()
+        gate.signal()
+        try await consider(scan, with: reader, in: index)
+        XCTAssertEqual(index.recognized[scan.path]?.text, "page 2\u{0C}page 3")
+        XCTAssertEqual(calls.total, 3)
+    }
+
+    func testPartialScanReplacesBlankAndRetriesOnlyMissingPages() async throws {
+        let scan = try pdf(3)
+        let store = try cache([scan.path: [0.0, 123, "old\u{0C}Paris\u{0C}earlier\u{0C}deleted", false]])
+        let index = SearchIndex(), calls = RecognitionCalls()
+        let reader = TextRecognizer(index: index, storeURL: store, now: { calls.now }, readImage: { _ in
+            switch calls.next() {
+            case 1: return ""
+            case 2: return "Oslo"
+            case 3: throw CancellationError()
+            default: return "trail"
+            }
+        })
+        reader.start()
+        try await consider(scan, with: reader, in: index)
+        XCTAssertEqual(index.recognized[scan.path]?.text, "\u{0C}Oslo\u{0C}earlier")
+        let corpus = SearchCorpus(version: 0, entries: [scan], hidden: [], recognized: index.recognized)
+        XCTAssertEqual(corpus.search(try XCTUnwrap(SearchCorpus.Query("Oslo"))).pictures.first?.page, 2)
+        calls.advance(59)
+        try await consider(scan, with: reader, in: index)
+        XCTAssertEqual(calls.total, 3)
+        calls.advance(1)
+        try await consider(scan, with: reader, in: index)
+        XCTAssertEqual(index.recognized[scan.path]?.text, "\u{0C}Oslo\u{0C}trail")
+        XCTAssertEqual(calls.total, 4)
+        try await waitUntil { self.savedSize(store, scan.path) == scan.size }
+    }
+
+    private func savedSize(_ url: URL, _ path: String) -> Int? {
+        guard let bytes = try? Data(contentsOf: url),
+              let list = try? PropertyListSerialization.propertyList(from: bytes, format: nil) as? [String: [Any]],
+              let record = list[path], record.count == 4 else { return nil }
+        return record[1] as? Int
+    }
+
+    func testReloadRetriesOnlyFailedAndBlankPages() async throws {
+        let scan = try pdf(3)
         let index = SearchIndex(), calls = RecognitionCalls()
         let store = library.appendingPathComponent("cache.plist")
         let reader = TextRecognizer(index: index, storeURL: store, readImage: { _ in
             switch calls.next() {
-            case 2: return "summit"
-            case 3: return "trail"
+            case 1: return "kept"
+            case 2: return ""
             default: throw CancellationError()
             }
         })
         reader.start()
         try await consider(scan, with: reader, in: index)
-        XCTAssertEqual(calls.total, 2)
-        let corpus = SearchCorpus(version: 0, entries: [scan], hidden: [], recognized: index.recognized)
-        XCTAssertEqual(corpus.search(try XCTUnwrap(SearchCorpus.Query("summit"))).pictures.first?.page, 2)
-        for _ in 0..<4 { try await consider(scan, with: reader, in: index) }
-        XCTAssertEqual(calls.total, 4)
-        XCTAssertEqual(index.recognized[url.path]?.text, "trail\u{0C}summit")
-        func savedText() -> String? {
-            guard let bytes = try? Data(contentsOf: store),
-                  let list = try? PropertyListSerialization.propertyList(from: bytes, format: nil) as? [String: [Any]],
-                  let record = list[url.path], record.count == 4 else { return nil }
-            return record[2] as? String
-        }
-        try await waitUntil { savedText() == "trail\u{0C}summit" }
+        try await waitUntil { self.savedSize(store, scan.path) == -1 }
         reader.stop()
-        let next = TextRecognizer(index: index, storeURL: store, readImage: { _ in "finished" })
+        let next = TextRecognizer(index: index, storeURL: store, readImage: { _ in "page \(calls.next())" })
         next.start()
-        try await waitUntil { index.recognized[url.path]?.text == "trail\u{0C}summit" }
         try await consider(scan, with: next, in: index)
-        XCTAssertEqual(index.recognized[url.path]?.text, "finished\u{0C}finished")
-        try await waitUntil { savedText() == "finished\u{0C}finished" }
+        XCTAssertEqual(index.recognized[scan.path]?.text, "kept\u{0C}page 4\u{0C}page 5")
+        XCTAssertEqual(calls.total, 5)
+        try await waitUntil { self.savedSize(store, scan.path) == scan.size }
     }
 
-    func testCancelledHandwritingIsRetriedAndEmptyHandwritingUsesThePicture() async throws {
+    func testNilHandwritingUsesThePictureAndRetriesVisionFailure() async throws {
         let (note, url) = try noteWithScan()
         XCTAssertTrue(DrawingFile(size: CGSize(width: 100, height: 100)).writeStrokes(picture: url))
         let index = SearchIndex(), calls = RecognitionCalls()
-        let reader = TextRecognizer(index: index, storeURL: nil, readImage: { _ in "ink" },
-                                    readStrokes: { _ in calls.next() == 1 ? nil : "" })
+        let reader = TextRecognizer(index: index, storeURL: nil, now: { calls.now }, readImage: { _ in
+            if calls.next() == 1 { throw CancellationError() }
+            return "ink"
+        }, readStrokes: { _ in nil })
         reader.start()
         try await consider(note, with: reader, in: index)
         XCTAssertNil(index.recognized[url.path])
+        calls.advance(60)
         try await consider(note, with: reader, in: index)
         XCTAssertEqual(index.recognized[url.path]?.text, "ink")
         XCTAssertEqual(index.recognized[url.path]?.isHandwriting, true)

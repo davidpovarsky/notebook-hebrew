@@ -280,20 +280,24 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Text recognition
 
-### 2026-12-27: Retry a failed reading without losing earlier search hits
+### 2026-12-27: A failed reading isn't a file without text
 
-- **Before:** Search kept a Vision failure as an empty reading, treated a partial PDF as finished and could
-  mistake cancelled PencilKit indexing for empty handwriting.
-- **Now:** `TextRecognizer.swift` keeps earlier words on failure. The next normal indexing pass can try again,
-  at most twice in all per path, modification date and size per launch. Partial PDFs keep searchable pages in
-  the same four-field plist with size −1 until a full reading replaces them.
-- **Why:** A temporary failure could hide words from search until the file changed.
-- **Don't break:** Keep page numbers, the drawing picture fallback after a successful empty reading, the power
-  and heat waits, and one file at a time. Tiny or undecodable pictures are finished. See `SearchTests`,
-  especially `testUnreadableScanIsNotMarkedAsRead`, `testTwoAttemptsPerVersionKeepEarlierText` and
-  `testPartialScanKeepsPageNumbersAndIsStillUnfinished`.
-- **Known limit:** Older empty records look exactly like successful readings with no words. They stay cached
-  until the file changes to avoid rereading the whole library. Hebrew remains outside Vision’s supported list.
+- **Before:** An error from Vision was saved as a reading without text, and a scan with a page that failed as
+  finished, so search didn't find the words and the file wasn't read again until it changed. A PDF that lost pages
+  while it waited to be read could crash the app.
+- **Now:** `TextRecognizer.swift` keeps the earlier words when a reading fails, and reads the file again when it is
+  next considered anyway: at most two tries per version of the file (date and size) per launch, at least a minute
+  apart. A partly read scan is searchable and unfinished, saved with size −1 in the same four fields. The next try
+  reads only the pages that aren't done. Locked PDFs, and those that changed since they were listed, wait without
+  spending a try. `SearchIndex.swift` tells PDFs apart by size as well as date.
+- **Why:** One bad moment hid the words until the file changed. Reading whole scans again would cost battery.
+- **Don't break:** One file at a time, the waits for battery and heat, and page numbers. A page read successfully
+  replaces the earlier text even when it is blank. A drawing whose strokes give no text is read from its picture. A
+  picture too small or unreadable is finished. Never try again right after a failure. Tests: `SearchTests`, from
+  `testUnreadableScanIsNotMarkedAsRead` to `testTinyUndecodableAndTextlessPicturesAreDone`.
+- **Known limits:** Empty readings saved by earlier versions look like files without text and stay until the file
+  changes, so the library isn't all read again. After a relaunch, a partly read scan whose size changed but not its
+  date isn't noticed. Vision doesn't read Hebrew.
 
 ## Folder scans
 
