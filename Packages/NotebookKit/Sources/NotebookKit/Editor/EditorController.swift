@@ -448,16 +448,10 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// What turns the text into `text`: the part between what the two share at the start and at the end, and where
     /// the caret goes. Nil when they are the same.
     func change(to text: String) -> (range: NSRange, replacement: String, caret: NSRange)? {
-        let old = storage.string as NSString
-        let new = text as NSString
-        guard old as String != text else { return nil }
-        var prefix = 0
-        let limit = min(old.length, new.length)
-        while prefix < limit, old.character(at: prefix) == new.character(at: prefix) { prefix += 1 }
-        var suffix = 0
-        while suffix < limit - prefix, old.character(at: old.length - 1 - suffix) == new.character(at: new.length - 1 - suffix) { suffix += 1 }
-        let range = NSRange(location: prefix, length: old.length - prefix - suffix)
-        let replacement = new.substring(with: NSRange(location: prefix, length: new.length - prefix - suffix))
+        let old = storage.string
+        guard old != text else { return nil }
+        // Source replacement needs the same complete UTF-16 characters as typing and Undo.
+        let (range, replacement) = MarkdownEditing.difference(from: old, to: text)
         let selection = self.selection
         let delta = (replacement as NSString).length - range.length
         var caret = selection

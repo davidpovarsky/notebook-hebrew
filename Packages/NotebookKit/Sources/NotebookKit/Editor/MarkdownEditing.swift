@@ -787,6 +787,8 @@ enum MarkdownEditing {
         // Never between the two halves of an emoji.
         if prefix > 0, prefix < a.length, CFStringIsSurrogateLowCharacter(a.character(at: prefix)) { prefix -= 1 }
         if suffix > 0, a.length - suffix > prefix, CFStringIsSurrogateLowCharacter(a.character(at: a.length - suffix)) { suffix -= 1 }
+        // Also protect combined letters and joined emoji in the edit and its inverse.
+        keepWholeCharacters(a, b, prefix: &prefix, suffix: &suffix)
         return (NSRange(location: prefix, length: a.length - prefix - suffix), b.substring(with: NSRange(location: prefix, length: b.length - prefix - suffix)))
     }
 

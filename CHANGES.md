@@ -25,6 +25,16 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Editor
 
+### 2026-12-27: Keep the removed and inserted text whole for Undo
+
+- **Before:** A source update could replace half a surrogate pair, corrupting both the inserted emoji
+  and the text captured for Undo. A typing edit could split a pointed letter or a joined emoji.
+- **Now:** Upstream `EditorController.swift` calls the typing difference at the source replacement site.
+  Upstream `MarkdownEditing.swift` calls `NotebookEditBoundaries.swift` before extracting the replacement.
+- **Why:** Both sides must end on whole characters before either substring reaches the undoable edit.
+- **Don't break:** After merging, verify UTF-16 ranges in both texts, byte-exact reconstruction and caret
+  placement with `EditorDifferenceAuditTests`. Keep the existing short edit for ordinary text.
+
 ### 2026-12-27: Keep the scheme of web autolinks containing @
 
 - **Before:** Markdown added `mailto:` to HTTP and HTTPS addresses containing an at sign.
