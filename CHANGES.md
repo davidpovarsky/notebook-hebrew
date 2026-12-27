@@ -256,6 +256,12 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   different row before the list catches up can still hit the wrong to-do. The checked repeat itself
   now has the separate Delete and Not Done check above. A proposal that follows
   each to-do and compares its whole block before writing exists (stage 2); it was put off on 2026-12-27, not built.
+- **Still wrong, as before this change:** A review on 2026-12-27 found these on the earlier code too. With an older
+  completion of the same repeat in the note: tick, Undo in the note's editor, then Delete removes the older one;
+  Remove Date on the row still showing its check can change the older one; tick, Undo, Redo can leave an extra open
+  to-do. Dragging a row while the list catches up can date its twin. A new blank to-do added right after ticking a
+  repeat above an older blank can give the older one its title. On the Mac, the selection can pass to a twin that
+  moves onto the row's line. fix/stage5-todo-twins-20261227 holds unfinished work on following rows as lines move.
 
 ### 2026-12-27: Keep a failed blank addition from deleting an older to-do
 

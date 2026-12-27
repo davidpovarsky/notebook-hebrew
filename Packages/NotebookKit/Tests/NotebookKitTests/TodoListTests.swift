@@ -562,14 +562,18 @@ final class TodoListTests: XCTestCase {
         let older = done + "    Keep me"
         let workspace = try await listedWorkspace(source + source + older)
         let row = try XCTUnwrap(workspace.todos.items.first { FileNode.samePath($0.url, trip) && $0.todo.line == 1 }).reference
+        let manager = workspace.fileUndoManager
         let tick = try XCTUnwrap(workspace.tickTodoRow(row))
+        // Delete is a second user event. The tick's Undo group closes independently of its file write.
+        try await until { manager.groupingLevel == 0 }
         // No line was inserted. The predicted line one below is an older completion.
         await workspace.deleteTodo(row, ticked: tick)?.value
+        try await until { manager.groupingLevel == 0 }
         XCTAssertEqual(try Data(contentsOf: trip), Data((source + older).utf8))
-        workspace.fileUndoManager.undo()
+        manager.undo()
         await workspace.todosWritten()
         XCTAssertEqual(try Data(contentsOf: trip), Data((source + done + older).utf8))
-        workspace.fileUndoManager.redo()
+        manager.redo()
         await workspace.todosWritten()
         XCTAssertEqual(try Data(contentsOf: trip), Data((source + older).utf8))
     }
