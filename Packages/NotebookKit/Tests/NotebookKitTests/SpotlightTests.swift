@@ -233,12 +233,15 @@ final class SpotlightTests: XCTestCase {
         XCTAssertEqual(workspace.currentURL?.path, trip.path)
 
         // Moved before Spotlight heard of it: found by its name. (Once it has, the old item is gone from Spotlight.)
+        // The rejected picks scheduled an update with the old delay. Let it finish before moving the note.
+        try await until("Spotlight is up to date") { !index.isUpdating }
         index.delay = .seconds(60)
         let moved = library.appendingPathComponent("Personal/Kyoto trip.md")
         try FileManager.default.moveItem(at: trip, to: moved)
         workspace.readAgain([library.appendingPathComponent("Travel"), library.appendingPathComponent("Personal")])
         try await until("the index has the moved note") { workspace.index.entry(for: moved) != nil }
         workspace.open(doctor)
+        XCTAssertNil(index.donated[id + "/Personal/Kyoto trip.md"], "Spotlight must still be unaware of the move")
         workspace.openSpotlightItem(id + "/Travel/Kyoto trip.md")
         XCTAssertEqual(workspace.currentURL?.path, moved.path)
     }

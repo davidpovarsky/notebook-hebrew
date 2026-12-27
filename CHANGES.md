@@ -156,6 +156,17 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   `testALocationNotebookCantReadIsMarkedUntilItIsChosenAgain`. The new address at launch runs on iOS only and has no test
   of its own beyond `MovedFolderTests`.
 
+## Spotlight tests
+
+### 2026-12-27: Finish pending Spotlight updates before moving the note
+
+- **Before:** `SpotlightTests.testANotePickedInSpotlightOpens` sometimes left Doctor open after a pick for Kyoto.
+- **Now:** Wait for Spotlight to finish the rejected picks' updates before changing the delay and moving Kyoto.
+  Check that the destination still has no donation at pick time.
+- **Why:** An update already scheduled with zero delay could see the move. The resolver excludes notes with
+  their own donation. Holding that update back until after the move gives the same failure every time.
+- **Don't break:** The old identifier must open the exact moved path. Keep the protection against opening another note.
+
 ## Test settings
 
 ### 2026-12-27: Catch a stale test library before starting the workspace
