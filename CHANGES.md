@@ -329,3 +329,7 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   Reusing the single-note approach was rejected because it could send a link to the wrong note.
   A safe fix would remember only the links the last Undo changed and verify that the file is still
   the same one before writing.
+
+## 2026-12-27 • Signed device enrollment
+
+The account bridge previously supplied an installation label without proof of possession. Use AccountKit 920a9883c9b71efe6d5afc109edfbb921946eb99 to sign the issuer's challenge for the exact live namespace and scene. The same device digest must reach gateway registration. Preserve the app's own active-account checks, consent, dispatcher and unrelated transports. No screen or entitlement changes.

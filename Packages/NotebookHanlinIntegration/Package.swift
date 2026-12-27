@@ -93,7 +93,7 @@ let package = Package(
         .package(name: "HanlinSDK", path: hanlinRoot),
         .package(name: "PinkhaKit", path: originalDocumentsRoot + "/Modules/PinkhaKit"),
         .package(url: "https://github.com/davidpovarsky/iTorahAccountKit.git",
-            revision: "93b94d5e8bfc8f7f72095384255ea3820eef64f6"),
+            revision: "920a9883c9b71efe6d5afc109edfbb921946eb99"),
         inspector,
     ],
     targets: [.target(name: "NotebookHanlinIntegration", dependencies: [
