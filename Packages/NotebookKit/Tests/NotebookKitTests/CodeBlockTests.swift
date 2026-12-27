@@ -116,7 +116,8 @@ final class CodeBlockTests: XCTestCase {
 
     func testContextMenuOfACodeBlockCopiesTheCode() throws {
         let h = EditorHarness(code)
-        let point = h.textView.convert(h.point(of: h.range(of: "print").location), to: nil)
+        // Showing the panel can change the offscreen window's geometry between the two events.
+        var point: NSPoint { h.textView.convert(h.point(of: h.range(of: "print").location), to: nil) }
         // A right-click opens the menu in glass; the AppKit menu it is made from is what VoiceOver's Show Menu gets, here
         // asked for by a click of another button.
         let click = try XCTUnwrap(NSEvent.mouseEvent(with: .rightMouseDown, location: point, modifierFlags: [], timestamp: 0,

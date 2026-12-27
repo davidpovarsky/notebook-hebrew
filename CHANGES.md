@@ -156,6 +156,15 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   `testALocationNotebookCantReadIsMarkedUntilItIsChosenAgain`. The new address at launch runs on iOS only and has no test
   of its own beyond `MovedFolderTests`.
 
+## Code block tests
+
+### 2026-12-27: Aim both simulated menu clicks at the code
+
+- **Before:** The second click reused a window point that was now above the text view on the Mac runner.
+- **Now:** `CodeBlockTests.testContextMenuOfACodeBlockCopiesTheCode` converts the position of `print` for each event.
+- **Why:** An offscreen editor's coordinates can change while the first menu is shown and closed.
+- **Don't break:** Keep the glass menu, both first-item checks, the exact clipboard text and the outside click.
+
 ## Typing tests
 
 ### 2026-12-27: Check the start of bold animation only when motion is allowed
@@ -166,6 +175,16 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 - **Don't break:** With motion allowed, the first weight must still be 400. Keep the offscreen completion check.
 
 ## Spotlight tests
+
+### 2026-12-27: Observe the failed batch before Spotlight recovers
+
+- **Before:** A successful retry could replace the failure and change the store before the test inspected either.
+- **Now:** In these two SpotlightTests the stand-in becomes unavailable once it consumes the injected error.
+  Check the first result, then restore availability before the folder is hidden or Doctor is edited.
+- **Why:** An idle index can already have finished more than one update.
+- **Don't break:** `testABatchTakenWithoutAnAnswerLeavesNothingBehind` must see Boxes accepted and both hidden notes removed.
+  `testABatchThatFailedIsGivenAgain` must see refusal, an empty store and then all three titles. Keep automatic retries
+  enabled in `testSpotlightIsAskedAgainWhenItCantBeAtLaunch`.
 
 ### 2026-12-27: Finish pending Spotlight updates before moving the note
 
