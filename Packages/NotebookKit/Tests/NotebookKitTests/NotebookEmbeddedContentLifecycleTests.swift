@@ -381,6 +381,51 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
     func testKB2EmbeddedThis() async throws { try await kbLate(kbEmbedded(), .keepThis) }
     func testKB2EmbeddedOther() async throws { try await kbLate(kbEmbedded(), .takeOther) }
 
+    func testKB2QueuedPlainBoth() async throws { try await kbQueuedPlain(.keepBoth) }
+    func testKB2QueuedPlainThis() async throws { try await kbQueuedPlain(.keepThis) }
+    func testKB2QueuedPlainOther() async throws { try await kbQueuedPlain(.takeOther) }
+    func testKB2QueuedPlainBindsAfterAnswer() async throws { try await kbQueuedPlain(.keepThis, configure: true) }
+
+    // Ordinary unbound taps resolve synchronously. Exercise the queue's own contract directly.
+    private func kbQueuedPlain(_ answer: NoteDocument.Resolution, configure: Bool = false) async throws {
+        let c = try await kbPlain(.overlap)
+        let workspace = c.workspace, editor = workspace.editor
+        var failures: [Error] = []
+        workspace.embeddedContentLifecycle.onFailure = { failures.append($0) }
+        if configure {
+            workspace.installEmbeddedContent(allowedAppIDs: ["notebook"], factory: PendingInput().make)
+        }
+        XCTAssertNil(editor.embeddedContentBinding)
+        let reads = c.note.timesTaken
+        workspace.resolveEmbeddedContentConflict(answer, document: c.note, editor: editor,
+                                                 approvedConflict: try XCTUnwrap(c.note.conflict)) {
+            workspace.note === c.note
+        }
+        try await kbResult(c, answer)
+        XCTAssertTrue(failures.isEmpty, "Unexpected report: \(failures)")
+        if configure {
+            XCTAssertTrue(editor.embeddedContentBinding?.document === c.note)
+            XCTAssertGreaterThan(c.note.timesTaken, reads, "Flush the binding created after the conflict cleared")
+        } else {
+            XCTAssertNil(editor.embeddedContentBinding)
+        }
+    }
+
+    func testKB2QueuedAnswerSurvivesBindingRetirement() async throws {
+        let c = try await kbEmbedded()
+        let editor = c.workspace.editor
+        try await editor.drainEmbeddedContentInput()
+        c.staged = editor.text
+        let original = try XCTUnwrap(editor.embeddedContentBinding)
+        c.workspace.resolveConflict(.keepBoth)
+        // No suspension between the tap and retirement. The queued answer still owns this load.
+        editor.retireEmbeddedContent()
+        try await kbResult(c, .keepBoth)
+        let current = try XCTUnwrap(editor.embeddedContentBinding)
+        XCTAssertTrue(current !== original && current.document === c.note)
+        XCTAssertTrue(try XCTUnwrap(c.renderer).failures.isEmpty)
+    }
+
     func testKB2OtherRemovedBlockBeforeLayout() async throws { try await kbBeforeLayout(.takeOther, withoutBlock: true) }
     func testKB2OtherChangedBlockBeforeLayout() async throws { try await kbBeforeLayout(.takeOther) }
     func testKB2ThisBeforeLayout() async throws { try await kbBeforeLayout(.keepThis) }
@@ -409,6 +454,47 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
             XCTAssertTrue(versions.contains { (try? Data(contentsOf: $0.url)) == local })
         }
         try await editor.closeEmbeddedContent()
+    }
+
+    func testKB2OtherFactoryLoadsAnotherNote() async throws {
+        for bindReplacement in [false, true] {
+            let (workspace, renderer, first, second, _, base) = try setup()
+            let editor = workspace.editor, load = editor.loadCount
+            let replacement = NoteDocument(url: second)
+            let chosen = "From the phone\n" + base
+            let c = try KBCase(workspace, first, base: base, remote: chosen, renderer: renderer)
+            // Exercise both an already-current file and a separate version that still needs a write.
+            if !bindReplacement { try FileOperations.replace(first, with: Data(chosen.utf8)) }
+            c.note.conflict = .init(otherText: chosen, bytes: Data(chosen.utf8), separateVersion: bindReplacement,
+                                    source: "Phone", date: nil)
+            editor.embeddedContentLayoutScheduled = true
+            renderer.onMake = {
+                editor.load(text: replacement.text, folder: second.deletingLastPathComponent(), title: "Second", meta: "")
+                if bindReplacement { workspace.bindEmbeddedContent(replacement, editor: editor) }
+            }
+            defer {
+                renderer.onMake = nil
+                editor.embeddedContentLayoutScheduled = false
+                editor.retireEmbeddedContent()
+                replacement.close()
+            }
+            try await kbHold(c, bytes: Data((bindReplacement ? base : chosen).utf8)) {
+                await kbChoose(c, .takeOther)
+            }
+            try await c.idle()
+            XCTAssertEqual(editor.loadCount, load + 1)
+            XCTAssertEqual(editor.text, "Second note")
+            if bindReplacement { XCTAssertTrue(editor.embeddedContentBinding?.document === replacement) }
+            else { XCTAssertNil(editor.embeddedContentBinding) }
+            XCTAssertEqual(replacement.timesTaken, 0, "The original answer must not flush the new note")
+            XCTAssertEqual(replacement.text, "Second note")
+            XCTAssertEqual(replacement.savedText, "Second note")
+            XCTAssertEqual(Data(c.note.text.utf8), Data(chosen.utf8))
+            XCTAssertEqual(Data(c.note.savedText.utf8), Data(chosen.utf8))
+            XCTAssertFalse(c.note.hasChoice)
+            try c.files(Data(chosen.utf8))
+            XCTAssertTrue(renderer.failures.isEmpty, "Unexpected report: \(renderer.failures)")
+        }
     }
 
     // Review regressions. The base is a duplicate only for a separate iCloud version.
@@ -2289,6 +2375,7 @@ private final class SDKNativeUndoDelegate: EditorControllerDelegate {
 
 @MainActor
 private final class PendingInput {
+    var onMake: (() -> Void)?
     var onDrain: (() -> Void)?
     var pending = false
     var suspend = false
@@ -2305,7 +2392,8 @@ private final class PendingInput {
     func release() { let held = gate; gate = nil; held?.resume() }
 
     func make(_ content: NotebookEmbeddedContent, changed: @escaping NotebookEmbeddedContentChangeHandler) throws -> NotebookEmbeddedContentPresentation {
-        NotebookEmbeddedContentPresentation(view: AnyView(Text(content.reference.title)), commitPendingChanges: { [self] in
+        onMake?()
+        return NotebookEmbeddedContentPresentation(view: AnyView(Text(content.reference.title)), commitPendingChanges: { [self] in
             starts += 1; concurrentDrains += 1
             maximumConcurrentDrains = max(maximumConcurrentDrains, concurrentDrains)
             events.append("start")

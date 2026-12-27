@@ -255,6 +255,21 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Saving notes
 
+### 2026-12-27: Keep a conflict answer with its original note
+
+- **Before:** During Use the Other Version, a host callback could load a second note. The first
+  note could then save the second note’s text, and the answer could flush the second note.
+- **Now:** Check the document and editor load after reload and again after refreshing the mini apps.
+  A binding may be absent or newly created, but must belong to this note if present. Stop quietly
+  on a switch. Never attach a retired block to the replacement editor.
+- **Why:** Reload can call the editor delegate and refresh can call the renderer factory. The
+  original document has already queued the chosen version for its own checked save.
+- **Don't break:** Keep checking the chosen bytes against disk. Leave the new editor and file
+  alone, even when the original still needs a write. See `testKB2OtherFactoryLoadsAnotherNote`.
+- **Known limits:** Automatic reloads or merges can leave an old receipt until layout. Reusing a
+  block UUID for an unsupported app ID can leave the old renderer and receipt even after layout.
+  History writes are best effort. A failed history copy does not block Use the Other Version.
+
 ### 2026-12-27: Avoid a false save warning after Use the Other Version
 
 - **Before:** A mini app edit could leave “The note is still open.” on screen after the chosen

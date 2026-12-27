@@ -364,14 +364,26 @@ extension Workspace {
         if isMain { conflictAnswersUnderway += 1 }
         let task = embeddedContentLifecycle.enqueue { [self] in
             defer { if isMain { conflictAnswersUnderway -= 1 } }
+            @MainActor func ownsEditor() -> Bool {
+                guard isCurrent(), target.loadCount == expectedLoad else { return false }
+                guard let binding = target.embeddedContentBinding else { return true }
+                return binding.document === document
+            }
             guard try await target.applyConflictAnswer(resolution, to: document, checking: {
-                guard isCurrent(), target.loadCount == expectedLoad else {
+                guard ownsEditor() else {
                     if target === editor, note !== document { note?.republishConflict() }
                     throw NotebookEmbeddedContentLifecycleError.changedDocument
                 }
                 guard document.accepts(approvedConflict) else { throw NotebookEmbeddedContentLifecycleError.changedConflict }
             }) else { return }
+            // Reload and renderer creation can each load another note. The original already owns its save.
+            guard ownsEditor() else { return }
+            if resolution == .takeOther {
+                target.updateEmbeddedContentViews()
+                guard ownsEditor() else { return }
+            }
             bindEmbeddedContent(document, editor: target)
+            guard ownsEditor() else { return }
             try await target.flushEmbeddedContent()
         }
         reportEmbeddedContentResult(task)

@@ -832,8 +832,6 @@ extension EditorController {
             if answer == .takeOther && hasPendingEmbeddedContentInput { continue }
             document.update(text: text)
             reload(text: document.resolve(answer))
-            // The immediate flush needs the chosen version's renderers and receipts before queued layout runs.
-            if answer == .takeOther { updateEmbeddedContentViews() }
             return true
         }
         return false
@@ -969,6 +967,7 @@ extension EditorController {
                 binding.mounts[id] = mount
                 changedMounts = true
             }
+            guard embeddedContentBinding === binding else { return }
             layoutManager.ensureLayout(forCharacterRange: NSRange(location: 0, length: min(storage.length, block.range.location + 1)))
             guard let rect = layoutManager.blockObjectRect(at: block.range.location, origin: textOrigin) else { continue }
             mount.attach(to: self)
