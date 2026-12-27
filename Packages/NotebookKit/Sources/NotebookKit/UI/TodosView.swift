@@ -1150,7 +1150,7 @@ struct TodoRowView: View {
         switch row {
         case .todo(let item): workspace.openTodo(item.reference)
         case .note(let note):
-            if let url = note.url { workspace.open(url) } else { beep() }
+            if let url = note.url { workspace.open(url) } else { NotebookKit.beep() }
         }
     }
 

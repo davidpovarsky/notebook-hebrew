@@ -447,12 +447,12 @@ extension Workspace {
                 return nil
             }
             guard let line = editor.todoLine(todo.source, near: todo.line) else {
-                if let outcome { outcome(.notThere) } else { beep() }
+                if let outcome { outcome(.notThere) } else { NotebookKit.beep() }
                 return nil
             }
             guard editor.editTodoLines(line: line, actionName: actionName, edit: edit) else {
                 // The lines under it changed meanwhile.
-                if let outcome { outcome(.notThere) } else if under != nil { beep() }
+                if let outcome { outcome(.notThere) } else if under != nil { NotebookKit.beep() }
                 return nil
             }
             if rewrites { rewrote(todo, to: changed) }
@@ -593,7 +593,7 @@ extension Workspace {
         if let editor = editorShowing(todo.url) {
             // Any line will do: what goes back finds its own place.
             guard editor.editTodoLines(line: 0, actionName: String(localized: "Delete To-do", bundle: .module), edit: { text, document, _ in edit(text, document) }) else {
-                beep()
+                NotebookKit.beep()
                 return nil
             }
             saveNote(showing: todo.url)

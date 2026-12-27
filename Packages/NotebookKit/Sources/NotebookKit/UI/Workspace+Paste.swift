@@ -22,7 +22,7 @@ extension Workspace {
     func paste(from pasteboard: NSPasteboard, into folder: URL) {
         if let urls = pasteboard.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL], !urls.isEmpty {
             let files = urls.filter { !FileNode.isSameOrInside(folder, $0) }
-            if files.count < urls.count { beep() }
+            if files.count < urls.count { NotebookKit.beep() }
             if !files.isEmpty { drop(files, into: folder, copying: true) }
             return
         }

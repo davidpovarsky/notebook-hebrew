@@ -47,7 +47,7 @@ extension Workspace {
                 let inserting = Todos.inserting([source], in: text, document: document)
                 return (inserting.range, inserting.replacement)
             }) else {
-                beep()
+                NotebookKit.beep()
                 return nil
             }
             saveNote(showing: note)

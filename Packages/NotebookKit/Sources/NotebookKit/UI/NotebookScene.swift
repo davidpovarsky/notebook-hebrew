@@ -69,7 +69,7 @@ public struct NotebookScene: Scene {
                 Divider()
                 // The file itself, as ⌘C in the Finder: the one selected in the sidebar while it has the keyboard, else
                 // the file open in the window in front, whatever it is.
-                Button { if let file = workspace.fileToCopy { workspace.copyFile(file) } else { beep() } } label: {
+                Button { if let file = workspace.fileToCopy { workspace.copyFile(file) } else { NotebookKit.beep() } } label: {
                     Label(String(localized: "Copy File", bundle: .module), systemImage: "doc.on.doc")
                 }
                 .keyboardShortcut("c", modifiers: [.command, .shift])
@@ -78,7 +78,7 @@ public struct NotebookScene: Scene {
                     .keyboardShortcut("a", modifiers: [.command, .shift])
                     .disabled(!workspace.hasNoteInFront)
                 // To the text that has the keyboard, so it never goes in the note while you type a title or a search.
-                Button { if !NSApp.sendAction(#selector(MarkdownTextView.pasteWithFormatting(_:)), to: nil, from: nil) { beep() } } label: {
+                Button { if !NSApp.sendAction(#selector(MarkdownTextView.pasteWithFormatting(_:)), to: nil, from: nil) { NotebookKit.beep() } } label: {
                     Label(String(localized: "Paste with Formatting", bundle: .module), systemImage: "doc.on.clipboard")
                 }
                 .disabled(!workspace.hasNoteInFront)

@@ -97,6 +97,17 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   and request no new export. The alternative was to leave the affected note unacknowledged so sync
   would retry it. That could repeat on every sync if the picture never arrives.
 
+## Building
+
+### 2026-12-27: Say which `beep()` is meant
+
+- **Before:** A partial Mac build could stop at CalendarPanel.swift with "ambiguous use of 'beep()'". The SDK's
+  curses.h has a `beep()` too, and it is only in sight when certain files are compiled together.
+- **Now:** Calls that don't return the result say `NotebookKit.beep()`. The sound and when it plays are the same.
+- **Why:** Ours returns nothing and the C one a number, so both fit a call on its own. `return beep()` in a function
+  that returns nothing fits only ours and is left as it was.
+- **Don't break:** Write `NotebookKit.beep()` in new calls. No test: only the compiler can meet this.
+
 ## Folder to-dos
 
 ### 2026-12-27: Recognize a late reading of a discarded blank to-do
