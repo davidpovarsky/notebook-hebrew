@@ -542,7 +542,8 @@ final class SearchCorpus: Sendable {
             ?? query.words.lazy.compactMap { text.range(of: $0, options: options) }.first
         guard let range else { return (String(text.prefix(120)), [], nil) }
         let page = pageNumber(in: text, before: range.lowerBound)
-        let breaks: (Character) -> Bool = { $0 == "\n" || $0 == "\u{0C}" }
+        // Swift treats CRLF as one Character. Bound the excerpt before stripping markup.
+        let breaks: (Character) -> Bool = { $0.isNewline }
         let lineStart = text[..<range.lowerBound].lastIndex(where: breaks).map { text.index(after: $0) } ?? text.startIndex
         let lineEnd = text[range.upperBound...].firstIndex(where: breaks) ?? text.endIndex
         let start = text.index(range.lowerBound, offsetBy: -48, limitedBy: lineStart) ?? lineStart

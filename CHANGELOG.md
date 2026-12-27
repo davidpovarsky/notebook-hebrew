@@ -76,6 +76,7 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- Search excerpts stay on the matching line in notes with Windows or Unicode line breaks.
 - Fixed crashes when opening AsciiDoc tables with invalid column counts or enormous spans.
 - Markdown tables keep the last cell when it ends in a backslash, and recognize pipes inside code with matching backticks.
 - Deleting next to a link now takes a whole character, including emoji and Hebrew vowel marks, and keeps adjacent links intact.

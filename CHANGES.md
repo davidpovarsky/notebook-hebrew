@@ -25,6 +25,14 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Editor
 
+### 2026-12-27: Bound search excerpts at all line breaks
+
+- **Before:** Only LF and form feed bounded an excerpt. CRLF, CR and Unicode separators brought in
+  surrounding lines and could leave the matching line's Markdown prefix intact.
+- **Now:** Upstream `SearchCorpus.swift` uses Swift's newline predicate at the excerpt boundary.
+- **Why:** This is where the original text is sliced, before markup removal and highlight calculation.
+- **Don't break:** Check the matching words, page and line after merges with `EditorSearchAuditTests`.
+
 ### 2026-12-27: Check AsciiDoc table dimensions before expanding them
 
 - **Before:** Negative column counts crashed array construction. A very large span could overflow the
