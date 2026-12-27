@@ -219,7 +219,35 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 - **Don't break:** only what is shown changes. On disk, in links and between devices the folder stays "Inbox". A folder
   called Inbox anywhere else keeps its name. Test: `NewNoteTests.testOnlyTheAppsOwnInboxIsShownInTheAppsLanguage`.
 
+## PDF pictures
+
+### 2026-12-27: Keep the page that opened the picker and report unreadable pictures
+
+- **Before** delayed selections could reach a later page or drawing session, including one restarted
+  while saving. Photos and scans accumulated full-size originals. File reads blocked the picker callback
+  and failures disappeared.
+- **Now** the original `PagePictures.swift` binds each system controller at presentation and supplies
+  one input at a time to `PagePictureImport.swift`. The original `PDFDrawing.swift` changes a generation
+  at drawing start, exposes the displayed document and alert callback, and accepts a target page.
+  These connections belong at the picker, session and canvas. Read files, fetch scan images and convert
+  off the main thread. Keep the reduced pictures in order for the original single Undo operation.
+- **After an upstream merge** keep the page through scrolling. Check the generation, document and
+  page around each load. Stop silently on closure or restart and count unreadable selections once.
+  See `PagePictureImportTests` and `NotebookQARegressionTests.testHebrewFolderAndPictureErrors`.
+
 ## Locations in the sidebar
+
+### 2026-12-27: Hebrew folder errors and the Mac Inbox label
+
+- **Before** the compact folder error bypassed the package strings and the Mac sidebar used the raw name.
+- **Now** the original `PhoneBrowser.swift` reads all three labels from NotebookKit. The original
+  `SidebarController.swift` uses `shownFolderName` at cell configuration and after cancelled or failed
+  renames. Editing starts with the real name so accepting it unchanged cannot rename the folder.
+  The English and Hebrew NotebookKit tables and `Tools/Localization/notebook-qa-he.json` include
+  the new folder and picture messages.
+- **After an upstream merge** keep these display connections and the folder substitution. Preserve
+  other folders called Inbox, stored names, links and sync keys. See the sidebar and translation
+  cases in `NotebookQARegressionTests` and the Inbox checks in `NewNoteTests`.
 
 ### 2026-12-27: One location per folder after an update, and none blank without a reason
 
@@ -291,6 +319,16 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 - **Don't break:** The old identifier must open the exact moved path. Keep the protection against opening another note.
 
 ## Test settings
+
+### 2026-12-27: Run desktop-dependent NotebookKit tests in a Mac login session
+
+- **Before** an SSH session without a desktop could not create scoped bookmarks, write a private
+  pasteboard, scroll a view or present a sheet, even in a standalone AppKit program.
+- **Now** the manual `.github/workflows/notebook-mac-session.yml` job selects the Mac runner used
+  for the wider suite, checks desktop services and runs the original Location, KeptFiles,
+  SidebarLayout and VersionHistory suites. Missing suites, test failures and skips fail the job.
+- **Don't break** the scoped bookmark, drag, wheel and sheet assertions. Keep the app's access
+  options intact. A headless run cannot establish the result of a desktop interaction.
 
 ### 2026-12-27: Keep the test library out of the run's preferences file
 
@@ -424,6 +462,27 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   `testQuickReuseKeepsTheNewEdit` and `testEditorUndoRestoresDroppedRow`.
 
 ## Saving notes
+
+### 2026-12-27: Verify the note taken for automatic cleanup
+
+- **Before** a write or replacement could slip between the empty read and Trash, including on Mac quit
+  or Redo. A later arrival could lose its Recent entry and history. An open writer could still add text
+  to an item due to be erased on the next iOS launch.
+- **Now** `EmptyNoteRemoval.swift` requires a single regular file, safe local cloud metadata and empty
+  text or the generated blank PDF. Keep the descriptor open through the direct move to system Trash.
+  Verify identity, time and bytes at the returned URL. Restore a mismatch exclusively, leaving it in
+  Trash if the original name is taken. Nothing is renamed within the watched folder.
+- **Original connections** `Workspace.swift` handles leaving and quitting, remembers the generated
+  paper and refreshes a name that came back. `FileOperations.swift` supplies that paper at creation,
+  checks folder to-do cleanup and selects the temporary Undo location only for explicit deletion.
+  Without Recently Deleted on iOS, automatic cleanup uses an exclusive move into the durable Undo
+  branch under Application Support. Even a blank there can receive late writes, so launch leaves it
+  intact. `Workspace+Undo.swift` marks automatic changes for rechecking on Redo. `NoteHistory.swift`
+  checks the path again on its own queue before moving versions.
+- **After an upstream merge** keep save and open-document guards, immediate hiding on Back, Recent and
+  history for replacements, explicit deletion behavior and the one-second quit limit. Never permanently
+  delete a presumed blank. See `NotebookQARegressionTests`, `EmptyNoteTests`, `NewNoteGoingBackTests`
+  and the new-note cleanup cases in `FolderTodosTests`.
 
 ### 2026-12-27: Keep a conflict answer with its original note
 

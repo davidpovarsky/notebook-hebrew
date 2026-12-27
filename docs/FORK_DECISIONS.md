@@ -124,3 +124,19 @@ Major product and architecture choices, and what was ruled out. Append only: add
 - **If undone:** also return the launch screen to the system background, or it keeps the opening's colour.
 - **Where:** `AppOpening.swift` (the same file in every iTorah app), `AppOpeningArt+Notebook.swift`, two places in
   `NotebookApp`.
+
+## 2026-12-27: Verify automatic removal at its recoverable destination
+
+- **Choice** Require a single-link regular file and a locally current iCloud version without conflicts.
+  Check the text or generated blank paper, then move the original path directly to system Trash. Hold
+  the file open and verify the returned entry against its identity, time and bytes. Restore a mismatch
+  exclusively. An occupied name leaves the other file recoverable in Trash. Recheck the name before
+  updating Recent and on the history queue. Redo repeats the checks.
+- **iOS** Where Recently Deleted is unavailable, use one exclusive same-volume move to the durable
+  branch of the Undo store, preserving the basename. Keep automatic removals across launches because
+  an open descriptor can still receive writes. This trades space for safety. Only explicit deletion
+  uses the temporary store cleared at launch. Keep the note if a safe move fails.
+- **Rejected** Staging beside the note exposes a transient filename to sync and folder watchers.
+  Interruption or the Mac quit deadline could strand a replacement there under an unfamiliar name.
+  A second read alone cannot exclude a replacement. Coordinating around the iOS Trash call can deadlock
+  with the system's own coordinator. Permanent deletion would lose late writes.

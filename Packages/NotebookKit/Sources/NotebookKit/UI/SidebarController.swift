@@ -649,7 +649,8 @@ final class SidebarController: NSObject, NSOutlineViewDataSource, NSOutlineViewD
             workspace.prefetch(node)
             // Hidden folders show dimmed while their location shows them, as hidden files in the Finder.
             let dimmed = NotebookSettings.shared.dimsOtherFiles && !node.isFolder && node.kind != .note || node.isFolder && workspace.isHidden(node.url)
-            cell.configure(name: workspace.newName(for: node.url) ?? node.name, kind: node.kind, inCloud: node.isInCloud, url: node.url, icon: node.icon, nested: nested,
+            // Fork: localize only the built-in Inbox label.
+            cell.configure(name: workspace.newName(for: node.url) ?? workspace.shownFolderName(node.name, of: node.url), kind: node.kind, inCloud: node.isInCloud, url: node.url, icon: node.icon, nested: nested,
                            dimmed: dimmed, reminder: node.kind == .note ? workspace.reminder(for: node.url) : nil,
                            items: node.isFolder ? workspace.shownCount(of: node.url) : nil)
         }
@@ -812,6 +813,7 @@ final class SidebarController: NSObject, NSOutlineViewDataSource, NSOutlineViewD
         guard row >= 0, let cell = outline.view(atColumn: 0, row: row, makeIfNecessary: true) as? SidebarFileCell else { return }
         renaming = url
         renameID = UUID()
+        if workspace.shownInboxName(url) != nil { cell.label.stringValue = node.name } // Fork: rename the disk name.
         cell.label.isEditable = true
         cell.label.isSelectable = true
         outline.window?.makeFirstResponder(cell.label)
@@ -833,7 +835,7 @@ final class SidebarController: NSObject, NSOutlineViewDataSource, NSOutlineViewD
         let name = field.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
         let current = FileKind(url: url, isDirectory: false) == .note ? url.deletingPathExtension().lastPathComponent : url.lastPathComponent
         if movement == NSTextMovement.cancel.rawValue || name.isEmpty || name == current {
-            field.stringValue = current
+            field.stringValue = workspace.shownFolderName(current, of: url) // Fork: restore the display name.
         } else {
             var target = name
             // Typing a name with the extension for a file that has one keeps just one extension.
@@ -855,7 +857,7 @@ final class SidebarController: NSObject, NSOutlineViewDataSource, NSOutlineViewD
                 guard row >= 0, (self.outline.item(atRow: row) as? FileNode) === node,
                       FileNode.samePath(node.url, url),
                       (self.outline.view(atColumn: 0, row: row, makeIfNecessary: false) as? SidebarFileCell)?.label === field else { return }
-                field.stringValue = current
+                field.stringValue = self.workspace.shownFolderName(current, of: url) // Fork: failed rename.
             }
         }
         outline.window?.makeFirstResponder(outline)

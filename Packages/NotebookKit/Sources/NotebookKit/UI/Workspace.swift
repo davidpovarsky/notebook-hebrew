@@ -236,6 +236,7 @@ public final class Workspace: NSObject {
     let pdfEditing = PDFEditing()
     /// A new note made a moment ago with nothing in it yet, which can still become the other kind (`switchNewNote`).
     var freshNote: URL?
+    @ObservationIgnored private var freshPaper: Data? // Fork: only the original blank PDF may go.
     /// The new note being switched for one of the other kind: it goes, whatever Settings say about empty new notes.
     @ObservationIgnored var switchingFrom: URL?
     /// The iPhone shows the next file opened in place of the one on its screen, as for a new note switched.
@@ -1570,6 +1571,7 @@ public final class Workspace: NSObject {
             change = nil
         } else {
             change = keepForUndo(FileChange(.trash, String(localized: "Delete Empty Note", bundle: .module), from: url))
+            change?.automaticEmpty = true // Fork: Redo must check the restored note again.
         }
         // Fork: only an older note goes in view. One made a moment ago is gone before the screen comes (Workspace+FirstScreen).
         let goingBack = goingBack && change != nil
@@ -1588,18 +1590,9 @@ public final class Workspace: NSObject {
             }
             await note.saved()
             let url = follow(url)
-            // Written in meanwhile, on another device or in another app, it stays.
-            let isEmpty = await Task.detached(priority: .userInitiated) { FileOperations.isEmptyNote(url) }.value
-            var gone: (done: Bool, place: URL?) = (false, nil)
             let remembered = remembered(url)
-            // Opened again meanwhile, from its card before it went, say: it stays.
-            let isOpen = NoteDocument.documents(atOrInside: url).contains { !$0.isClosed }
-            if isEmpty, !isOpen {
-                gone = await trashNow(url)
-                #if os(iOS)
-                if !gone.done { gone = await deleteNow(url) }
-                #endif
-            }
+            // Fork: verify the file after all saves, with no unchecked delete fallback.
+            let gone = await trashIfStillEmpty(url)
             endLeaving(url, animated: !gone.done)
             guard gone.done else {
                 if let change { dropFromUndo(change) }
@@ -1607,7 +1600,7 @@ public final class Workspace: NSObject {
                 return
             }
             // Copies of what was typed and taken away again go along, and come back with it.
-            NoteHistory.shared.trash(url, as: remembered.history)
+            NoteHistory.shared.trash(url, as: remembered.history, ifVacant: true) // Fork: protect a replacement.
             if let change {
                 change.remembered = remembered
                 changeDone(change, from: url, to: gone.place)
@@ -1623,6 +1616,8 @@ public final class Workspace: NSObject {
         guard let url = currentURL, FileKind(url: url, isDirectory: false) == .pdf,
               freshNote.map({ FileNode.samePath($0, url) }) == true else { return }
         freshNote = nil
+        guard let paper = freshPaper else { return } // Fork: no proof of the original paper, keep it.
+        freshPaper = nil
         let switching = switchingFrom.map { FileNode.samePath($0, url) } == true
         guard switching || NotebookSettings.shared.deletesEmptyNotes else { return }
         // Written in a moment ago, and not told yet: it stays.
@@ -1633,10 +1628,8 @@ public final class Workspace: NSObject {
         beginLeaving(url)
         changeFiles { [self] follow in
             let url = follow(url)
-            let thrownAway = await Task.detached(priority: .userInitiated) {
-                // As an empty note: where there is no Recently Deleted, it goes for good, and nothing is lost.
-                FileOperations.trash(url) || FileOperations.delete(url).done
-            }.value
+            // Fork: a PDF replaced or annotated outside this session stays.
+            let thrownAway = await trashIfStillEmpty(url, expecting: .paper(paper)).done
             endLeaving(url, animated: !thrownAway)
             if !thrownAway { putBackInRecent(url) }
             if thrownAway {
@@ -1687,7 +1680,8 @@ public final class Workspace: NSObject {
         let history = NoteHistory.trashedName()
         let done = DispatchSemaphore(value: 0)
         DispatchQueue.global(qos: .userInitiated).async {
-            if FileOperations.trash(url) { NoteHistory.shared.trash(url, as: history) }
+            // Fork: quitting has the same replacement race as Back.
+            if EmptyNoteRemoval.trash(url).done { NoteHistory.shared.trash(url, as: history, ifVacant: true) }
             done.signal()
         }
         _ = done.wait(timeout: .now() + 1)
@@ -2270,13 +2264,14 @@ public final class Workspace: NSObject {
             catch { dropFromUndo(change); bindOpenEmbeddedContent(); reportEmbeddedContentFailure(error); return nil }
             defer { bindOpenEmbeddedContent() }
             let inbox = inbox.map(follow)
-            let result = await Task.detached(priority: .userInitiated) { () -> Result<(url: URL, folder: URL, listing: FileNode.Listing?, folderListing: FileNode.Listing?, snapshot: FileSnapshot?), Error> in
+            let result = await Task.detached(priority: .userInitiated) { () -> Result<(url: URL, folder: URL, listing: FileNode.Listing?, folderListing: FileNode.Listing?, snapshot: FileSnapshot?, paper: Data?), Error> in
                 Result {
                     let folder = inbox.flatMap { FileManager.default.fileExists(atPath: chosen.path) ? nil : $0 } ?? chosen
-                    let made = try FileOperations.createHandwrittenNoteResult(in: folder, paper: paper, size: size).get()
+                    var blank: Data? // Fork: carry the generated PDF to leaveNewHandwrittenNote.
+                    let made = try FileOperations.createHandwrittenNoteResult(in: folder, paper: paper, size: size) { blank = $0 }.get()
                     let destination = made.url.deletingLastPathComponent()
                     return (made.url, destination, FileNode.listing(of: made.url), made.madeFolder ? FileNode.listing(of: destination) ?? FileNode.Listing(url: destination, kind: .folder) : nil,
-                            FileSnapshot(of: made.url))
+                            FileSnapshot(of: made.url), blank)
                 }
             }.value
             let made = try? result.get()
@@ -2297,6 +2292,7 @@ public final class Workspace: NSObject {
             #if os(iOS)
             // Ready to write in.
             drawsOnPDF = made.url
+            freshPaper = made.paper // Fork: the exact blank page created above.
             freshNote = made.url
             pdfEditing.touched = { [weak self] url in
                 if let self, self.freshNote.map({ FileNode.samePath($0, url) }) == true { self.freshNote = nil }
@@ -2863,7 +2859,7 @@ public final class Workspace: NSObject {
     }
 
     /// A file thrown away: forgotten everywhere, and gone from the sidebar at once.
-    private func thrownAway(_ url: URL) {
+    func thrownAway(_ url: URL) { // Fork: shared by guarded cleanup and its Redo.
         hiddenFolderMoved(from: url, to: nil)
         reminderMoved(from: url, to: nil)
         defaultFolderMoved(from: url, to: nil)

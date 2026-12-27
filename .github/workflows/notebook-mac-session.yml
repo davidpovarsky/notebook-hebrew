@@ -1,0 +1,43 @@
+name: Notebook Mac session tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notebookkit:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify Mac desktop services in the test session
+        working-directory: Packages/NotebookKit
+        run: |
+          swift - <<'SWIFT'
+          import AppKit
+          _ = NSApplication.shared
+          guard !NSScreen.screens.isEmpty else { fatalError("No Mac desktop for scroll events and sheets") }
+          let folder = URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)
+          let bookmark = try folder.bookmarkData(options: .withSecurityScope)
+          var stale = false
+          _ = try URL(resolvingBookmarkData: bookmark, options: .withSecurityScope, bookmarkDataIsStale: &stale)
+          let board = NSPasteboard.withUniqueName()
+          defer { board.releaseGlobally() }
+          guard board.writeObjects([folder as NSURL]),
+                board.readObjects(forClasses: [NSURL.self])?.count == 1 else { fatalError("No private pasteboard") }
+          SWIFT
+      - name: Run the original bookmark, sidebar and window tests
+        working-directory: Packages/NotebookKit
+        run: |
+          set -o pipefail
+          swift test --filter 'NotebookKitTests\.(LocationTests|KeptFilesTests|SidebarLayoutTests|VersionHistoryTests)/' 2>&1 | tee "$RUNNER_TEMP/session.log"
+          for suite in LocationTests KeptFilesTests SidebarLayoutTests VersionHistoryTests; do
+            grep -F "Test Suite '$suite' passed" "$RUNNER_TEMP/session.log"
+          done
+          if grep -E 'Test Case .* skipped \(' "$RUNNER_TEMP/session.log"; then exit 1; fi

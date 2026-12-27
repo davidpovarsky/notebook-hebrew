@@ -513,9 +513,13 @@ final class NoteHistory: @unchecked Sendable {
     /// A note or folder Notebook put in the Trash: its copies go into the History's own Trash, under `name`
     /// (`trashedName`). There they wait for Undo or Put Back (`putBack`), or for it to come back from the Trash in the
     /// Finder (`bringBack`), and go a year later. A note made later under its name starts without them.
-    func trash(_ url: URL, as name: String) {
+    func trash(_ url: URL, as name: String, ifVacant: Bool = false) {
         let url = url.standardizedFileURL
-        queue.async { [self] in toTrash(folders(for: url).all, of: url, as: name) }
+        queue.async { [self] in
+            // Fork: a replacement may arrive while an automatic removal waits in the queue.
+            guard !ifVacant || EmptyNoteRemoval.vacant(url) else { return }
+            toTrash(folders(for: url).all, of: url, as: name)
+        }
     }
 
     /// The copies of a note or folder put back from the Trash, to where it is now: its own name, or another.

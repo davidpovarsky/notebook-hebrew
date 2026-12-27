@@ -76,6 +76,10 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- Leaving an empty note or redoing its removal now protects edits made by another app or device.
+- Pictures added to a PDF go to the page where you opened the picker, even if you turn the page while they load.
+- Notebook loads pictures one at a time in the background, stops when drawing ends and reports unreadable pictures.
+- The iPhone now explains folder access errors in Hebrew. The Mac sidebar also shows “פתקים חדשים” for the built-in Inbox.
 - Fixed a false “The note is still open.” warning after choosing Use the Other Version in a note with a mini app.
 - Deleting a repeating to-do just after checking it off now keeps the next one.
 - Fixed a case where changing one to-do could make a later action on an identical one change the wrong to-do.

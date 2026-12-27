@@ -10,11 +10,12 @@ import VisionKit
 final class PagePicturePicker: NSObject, PHPickerViewControllerDelegate, UIImagePickerControllerDelegate, UINavigationControllerDelegate,
     VNDocumentCameraViewControllerDelegate, UIDocumentPickerDelegate {
     static let shared = PagePicturePicker()
-    private weak var session: PDFDrawingSession?
+    // Fork: a controller keeps its own target until its delegate finishes.
+    let destinations = NSMapTable<UIViewController, PagePictureDestination>.weakToStrongObjects()
 
     func present(_ source: AttachmentSource, for session: PDFDrawingSession) {
         guard let presenter = session.window?.rootViewController?.topmostPresented else { return }
-        self.session = session
+        guard let destination = PagePictureDestination(session) else { return } // Fork: capture before presenting.
         let controller: UIViewController
         switch source {
         case .photos:
@@ -39,17 +40,8 @@ final class PagePicturePicker: NSObject, PHPickerViewControllerDelegate, UIImage
             picker.delegate = self
             controller = picker
         }
+        destinations.setObject(destination, forKey: controller) // Fork: keyed by the actual sender.
         presenter.present(controller, animated: true)
-    }
-
-    /// Made ready in the background: a photo can be twelve megapixels.
-    private func place(_ files: [Data] = [], images: [UIImage] = []) {
-        Task {
-            let pictures = await Task.detached(priority: .userInitiated) {
-                files.compactMap(PictureImage.make(from:)) + images.compactMap { $0.upright.cgImage.flatMap(PictureImage.make(from:)) }
-            }.value
-            session?.insert(pictures)
-        }
     }
 
     // MARK: - Photos
@@ -57,11 +49,10 @@ final class PagePicturePicker: NSObject, PHPickerViewControllerDelegate, UIImage
     nonisolated func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
         Task { @MainActor in
             picker.dismiss(animated: true)
-            var files: [Data] = []
-            for result in results {
-                if let data = await Self.loadData(result.itemProvider) { files.append(data) }
+            // Fork: release each original before requesting the next one.
+            await place(from: picker, count: results.count) { index in
+                await Self.loadData(results[index].itemProvider).map(PagePictureInput.data)
             }
-            place(files)
         }
     }
 
@@ -79,7 +70,7 @@ final class PagePicturePicker: NSObject, PHPickerViewControllerDelegate, UIImage
         let image = info[.originalImage] as? UIImage
         Task { @MainActor in
             picker.dismiss(animated: true)
-            place(images: image.map { [$0] } ?? [])
+            await place(from: picker, count: 1) { _ in image.map(PagePictureInput.image) } // Fork: use its own page.
         }
     }
 
@@ -91,9 +82,8 @@ final class PagePicturePicker: NSObject, PHPickerViewControllerDelegate, UIImage
 
     nonisolated func documentCameraViewController(_ controller: VNDocumentCameraViewController, didFinishWith scan: VNDocumentCameraScan) {
         Task { @MainActor in
-            let pages = (0..<scan.pageCount).map { scan.imageOfPage(at: $0) }
             controller.dismiss(animated: true)
-            place(images: pages)
+            await place(from: controller, count: scan.pageCount) { .scan(scan, $0) } // Fork: one page at a time.
         }
     }
 
@@ -108,8 +98,8 @@ final class PagePicturePicker: NSObject, PHPickerViewControllerDelegate, UIImage
     // MARK: - Files
 
     nonisolated func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-        let files = urls.compactMap { try? Data(contentsOf: $0) }
-        Task { @MainActor in place(files) }
+        // Fork: PagePictureDestination reads and decodes off the main thread.
+        Task { @MainActor in await place(from: controller, count: urls.count) { .file(urls[$0]) } }
     }
 }
 #endif

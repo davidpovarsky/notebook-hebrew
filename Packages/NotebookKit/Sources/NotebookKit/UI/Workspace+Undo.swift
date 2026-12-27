@@ -31,6 +31,7 @@ final class FileChange {
     var remembered: Remembered?
     /// Deleted for good once you agreed to it, where there is no Recently Deleted: Redo does it again without asking.
     var forGood = false
+    var automaticEmpty = false // Fork: a restored blank may since have been edited.
     /// What a file Notebook made was like then. Where a place has no Recently Deleted, Undo deletes it for good without
     /// asking only while it still is: a new note left empty, not one written in since, nor an import edited since.
     var made: FileSnapshot?
@@ -286,7 +287,9 @@ extension Workspace {
         if change.kind == (undoing ? .make : .trash) {
             let remembered = remembered(source)
             change.remembered = remembered
-            if change.kind == .trash {
+            if change.automaticEmpty {
+                result = await trashIfStillEmpty(source).place // Fork: Redo checks the current contents.
+            } else if change.kind == .trash {
                 result = await throwAwayNow(source, asking: change.forGood ? nil : remembered)
             } else {
                 #if os(iOS)
@@ -298,7 +301,7 @@ extension Workspace {
                 #endif
                 result = await throwAwayNow(source, asking: remembered, unlessAsMade: drawnOn ? nil : change.made)
             }
-            if result != nil { NoteHistory.shared.trash(source, as: remembered.history) }
+            if result != nil { NoteHistory.shared.trash(source, as: remembered.history, ifVacant: change.automaticEmpty) } // Fork: preserve replacements.
         } else if let target, change.kind == (undoing ? .trash : .make) {
             result = await putBackNow(source, to: target, remembered: change.remembered)
         } else if let target {

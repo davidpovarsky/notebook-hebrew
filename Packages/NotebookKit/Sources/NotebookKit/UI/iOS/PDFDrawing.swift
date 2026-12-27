@@ -57,6 +57,7 @@ final class PDFDrawingSession: NSObject, @preconcurrency PDFPageOverlayViewProvi
     private(set) var isSaving = false
     /// Drawing: the canvases take the touches. Once the pen goes off, what was drawn is saved and the pages draw it.
     private(set) var isActive = false
+    private(set) var pictureGeneration = UUID() // Fork: a pending save may outlive drawing.
     /// The pages draw what was drawn again, and have no canvases.
     private var isFinished = false
     private var shownIndex: Int?
@@ -83,6 +84,7 @@ final class PDFDrawingSession: NSObject, @preconcurrency PDFPageOverlayViewProvi
     func start(in view: PDFView) {
         self.view = view
         isActive = true
+        pictureGeneration = UUID() // Fork: discard pickers from the previous start.
         isFinished = false
         guard let document = view.document else { return }
         self.document = document
@@ -419,9 +421,14 @@ final class PDFDrawingSession: NSObject, @preconcurrency PDFPageOverlayViewProvi
 
     // MARK: - Pictures
 
+    // Fork: validate the picker against the displayed document and use the existing error alert.
+    var pictureDocument: PDFDocument? { view?.document }
+    var pictureReport: (String, String) -> Void { report }
+
     /// Puts pictures on the page in view, in the middle of what shows of it, picked so they can be moved at once.
-    func insert(_ pictures: [PictureImage]) {
-        guard isActive, let view, let page = currentPage, !pictures.isEmpty else { return }
+    // Fork: the picker can outlive the page in view. Keep the original editor and Undo path.
+    func insert(_ pictures: [PictureImage], on target: PDFPage? = nil) {
+        guard isActive, let view, let page = target ?? currentPage, !pictures.isEmpty else { return }
         let editor = editor(for: page)
         guard var markup = editor.controller.markup else { return }
         let before = markup

@@ -356,11 +356,12 @@ struct FolderScreen: View {
             if children.isEmpty, !isSearching {
                 if let location = workspace.locations.first(where: { FileNode.samePath($0.url, page.url) }), workspace.isUnreadable(location) {
                     ContentUnavailableView {
-                        Label("Notebook Can’t Read This Folder", systemImage: "folder.badge.questionmark")
+                        // Fork: these strings belong to NotebookKit.
+                        Label(String(localized: "Notebook Can’t Read This Folder", bundle: .module), systemImage: "folder.badge.questionmark")
                     } description: {
-                        Text("Choose “\(location.name)” again to let Notebook read it.")
+                        Text(String(localized: "Choose “\(location.name)” again to let Notebook read it.", bundle: .module))
                     } actions: {
-                        Button("Choose Again…") { workspace.chooseAgain(location) }
+                        Button(String(localized: "Choose Again…", bundle: .module)) { workspace.chooseAgain(location) }
                     }
                 } else if workspace.isRead(page.url) {
                     ContentUnavailableView {
