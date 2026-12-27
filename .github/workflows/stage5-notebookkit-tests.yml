@@ -16,13 +16,13 @@ env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
-  loading:
-    name: Trace the to-do list that does not load
+  keepboth:
+    name: Trace Keep both after a conflict
     runs-on: xcode-27
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "902aba2fc8a98330df0f66effafc9fec901a75be", persist-credentials: false }
+        with: { ref: "cae3e05fb88db4087f585e4cb1f9213dfa82bece", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
@@ -30,18 +30,12 @@ jobs:
           (cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- \
             build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40)
           P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
-          cd Packages/NotebookKit
-          for i in 1 2 3; do
-            echo "RUN$i $(uptime)"; R="$RUNNER_TEMP/ol$i"
-            python3 -B Tests/ol-run.py "$P" "$R" > "$R.trace" 2>&1; echo "RUN$i exit $? $(grep -a Executed "$R/class.log" | tail -1 | sed 's/.*Executed/Executed/')"
-            wc -l < "$R.trace"
-            n=$(grep -anE " BEGIN | END " "$R/class.log" | cut -c1-200 | wc -l); echo "marks $n"
-            if grep -qa "timed out" "$R/class.log"; then
-              echo "STALLED in run $i"
-              L=$(grep -anE "timed out" "$R/class.log" | head -1 | cut -d: -f1); A=$((L>260?L-260:1)); sed -n "${A},$((L+120))p" "$R/class.log" | cut -c1-330
-              for d in 2 12; do echo "STACK $d"; head -170 "$R/stack-$d.txt" 2>/dev/null | cut -c1-200; done
-              break
-            fi
-            grep -aE "^OL " "$R/class.log" | head -60 | cut -c1-260
-          done
-          OL_CONTROL=missing python3 -B Tests/ol-run.py "$P" "$RUNNER_TEMP/olm" > "$RUNNER_TEMP/olm.trace" 2>&1; echo "CONTROL missing exit $?"; grep -aE "^OL |Tests\.swift:|Executed" "$RUNNER_TEMP/olm/class.log" | cut -c1-260 | head -70
+          export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
+          C=NotebookKitTests.NotebookEmbeddedContentLifecycleTests; T=testExternalReplacementRetainsRealConflictUntilOriginalInputIsDrained
+          for t in testKBEmbeddedLateRead testKBTypedOverlapLateRead testKBTypedVersionLateRead testKBTypedSavedVersionLateRead testKBTypedNewDiskLateRead; do
+            perl -e 'alarm 300; exec @ARGV' xcrun xctest -XCTest "$C/$t" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/$t.log" 2>&1; echo "FORCED $t exit $?"
+            grep -aE "^KB|Tests\.swift:" "$RUNNER_TEMP/$t.log" | cut -c1-420 | head -90; done
+          n=0; for i in $(seq 1 120); do
+            perl -e 'alarm 120; exec @ARGV' xcrun xctest -XCTest "$C/$T" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/k.log" 2>&1 && continue
+            n=$((n+1)); echo "NATURAL failure in run $i"; [ $n -le 2 ] && grep -aE "^KB|Tests\.swift:" "$RUNNER_TEMP/k.log" | cut -c1-420 | head -110; done
+          echo "NATURAL $n of 120 failed; $(uptime)"
