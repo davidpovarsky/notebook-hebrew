@@ -25,6 +25,12 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Editor
 
+### 2026-12-27: Retain both sets of release notes
+
+- The editor fixes and the integration branch added lines at the same point in upstream `CHANGELOG.md`.
+  Moved only the six editor entries within Unreleased → Fixed. Keep each entry once when reconciling
+  the shared changelog. Check with `git merge-tree --write-tree` against integration.
+
 ### 2026-12-27: Delete complete inline objects and escapes next to a link
 
 - **Before:** Deleting through a hidden link marker could take just one bracket of a wiki link, picture or

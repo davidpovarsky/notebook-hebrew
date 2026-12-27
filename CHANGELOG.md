@@ -76,12 +76,6 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
-- Changing text and undoing the change keep joined emoji and letters with vowel marks intact.
-- Web addresses inside angle brackets that contain @ now open as web links.
-- Search excerpts stay on the matching line in notes with Windows or Unicode line breaks.
-- Fixed crashes when opening AsciiDoc tables with invalid column counts or enormous spans.
-- Markdown tables keep the last cell when it ends in a backslash, and recognize pipes inside code with matching backticks.
-- Deleting next to a link now takes a whole character, including emoji and Hebrew vowel marks, and keeps adjacent links intact.
 - Deleting a repeating to-do just after checking it off now keeps the next one.
 - Fixed a case where changing one to-do could make a later action on an identical one change the wrong to-do.
 - Fixed a crash when deleting the last to-do in a note without a final line break.
@@ -89,6 +83,12 @@ versions follow [semantic versioning](https://semver.org).
 - If another change arrives while you answer, copies of the earlier versions stay next to the note.
 - If text recognition fails, search keeps earlier words and can try again on a later indexing pass.
 - Fixed a cause of slow typing in plain Hebrew paragraphs in longer notes.
+- Changing text and undoing the change keep joined emoji and letters with vowel marks intact.
+- Web addresses inside angle brackets that contain @ now open as web links.
+- Search excerpts stay on the matching line in notes with Windows or Unicode line breaks.
+- Fixed crashes when opening AsciiDoc tables with invalid column counts or enormous spans.
+- Markdown tables keep the last cell when it ends in a backslash, and recognize pipes inside code with matching backticks.
+- Deleting next to a link now takes a whole character, including emoji and Hebrew vowel marks, and keeps adjacent links intact.
 - Fixed a case where dismissing a blank to-do that failed to save could delete another to-do and the text under it.
 - On iPad and iPhone, the Apple Notes folder is in the sidebar once, instead of once more after every update of the app.
   Extra ones from before go by themselves; no note or folder is deleted.
