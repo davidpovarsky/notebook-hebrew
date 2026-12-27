@@ -127,10 +127,9 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   David also decided on 2026-12-27 that adding an add-on in an app should list it there, even without an author's
   declaration. A first import without `hosts` in Notebook lists it only in Notebook.
 - **Don't break:** package management is never filtered. The insertion sheet still offers only Text Studio and
-  checks the listed catalog before inserting. This code needs a Navon with `MiniAppCatalogHost` (`cd637eac7` or later)
-  and doesn't compile with the one in the lock, `69299602c`. The lock can't name `cd637eac7` itself: its sources no
-  longer match its prepared `HanlinNodeHostSupport`, so `prepare-app.py` refuses it. Move `HanlinSDK.lock.json` and
-  `ORIGINAL-INSTALLER.json` together to the Navon commit that publishes that part again. Tests:
+  checks the listed catalog before inserting. This code needs a Navon that writes the host on import
+  and has prepared parts to match, so `HanlinSDK.lock.json` and `ORIGINAL-INSTALLER.json` name `352867c28`, which
+  published `HanlinNodeHostSupport` again. Don't move them back: this code doesn't compile with an older one. Tests:
   `testOriginalMiniAppsCatalogInEnglishPortrait`, `testHebrewMiniAppsLaunchInsideNotebook`,
   `testNotebookListsOnlyDeclaredAddOnsAndResolvesUnlistedIDs`, `testTheAppsOfferedForSelectedTextOpenWithIt`,
   `testSavedTextStudioResolvesWithoutAHostDeclaration` and `testEditorOpensSavedTextStudioOutsideTheListedCatalog`.
