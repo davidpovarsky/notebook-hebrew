@@ -25,6 +25,16 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Editor
 
+### 2026-12-27: Delete complete inline objects and escapes next to a link
+
+- **Before:** Deleting through a hidden link marker could take just one bracket of a wiki link, picture or
+  embed, or leave an escape that hid the closing bracket of the link itself.
+- **Now:** `NotebookLinkDeletion.swift` uses the parsed escape and object ranges. Upstream
+  `EditorController+Editing.swift` passes the line and its own atomicity check at the three deletion sites.
+- **Why:** Only the controller knows whether a wiki link is still being typed.
+- **Don't break:** After merging, check deletion in both directions, the remaining link and the caret with
+  `LinkDeletionAuditTests`. A wiki link still being typed stays editable.
+
 ### 2026-12-27: Keep Windows line endings whole in an edit
 
 - **Before:** Changing CRLF to LF or CR, or back, could split the pair in the edit or its inverse.
