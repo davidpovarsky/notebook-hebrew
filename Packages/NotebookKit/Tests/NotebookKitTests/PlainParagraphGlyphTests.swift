@@ -9,18 +9,20 @@ import XCTest
 
 @MainActor
 final class PlainParagraphGlyphTests: XCTestCase {
+    private var decisions: [Bool] = []
+    private var drained: [NSRange] = []
     private let table = "| Key | Does |\n|---|---|\n| Up | Moves |"
 
     private func at(_ index: Int) -> NSRange { NSRange(location: index, length: 0) }
 
-    private func withEditor(_ text: String, syntax: NoteSyntax = .markdown,
-                            _ body: @MainActor (EditorController) throws -> Void) async throws {
+    private func withEditor(_ text: String, syntax: NoteSyntax = .markdown, sourceTables: Bool = true,
+                            _ body: @MainActor (EditorController) async throws -> Void) async throws {
         #if os(macOS)
         _ = NSApplication.shared
         #endif
         let settings = NotebookSettings.shared
         let previous = settings.editsTablesAsMarkdown
-        settings.editsTablesAsMarkdown = true
+        settings.editsTablesAsMarkdown = sourceTables
         defer { settings.editsTablesAsMarkdown = previous }
         #if os(macOS)
         let harness = EditorHarness(text, height: 650, syntax: syntax)
@@ -64,7 +66,10 @@ final class PlainParagraphGlyphTests: XCTestCase {
         XCTAssertEqual(e.text, text)
         e.marksShowOverride = true
         e.skipQueuedGlyphRefresh = ProcessInfo.processInfo.environment["NOTEBOOK_SKIP_QUEUED_GLYPHS"] == "1"
-        try body(e)
+        e.onEditRefresh = { self.decisions.append($0) }
+        e.onGlyphDrain = { self.drained.append($0) }
+        defer { e.onEditRefresh = nil; e.onGlyphDrain = nil }
+        try await body(e)
     }
 
     private func viewport(_ e: EditorController) {
@@ -86,10 +91,12 @@ final class PlainParagraphGlyphTests: XCTestCase {
 
     private func warm(_ e: EditorController, _ index: Int) {
         e.setSelection(at(index))
+        e.updateReveal()
         settle(e)
         e.layoutManager.ensureLayout(for: e.container)
         XCTAssertEqual(e.selection, at(index))
-        e.lineRefreshRequests = 0
+        decisions.removeAll()
+        drained.removeAll()
     }
 
     private func insert(_ text: String, in e: EditorController) {
@@ -121,6 +128,7 @@ final class PlainParagraphGlyphTests: XCTestCase {
         var fragments: [Fragment] = []
         var carets: [CGRect] = []
         var highlights: [CGRect] = []
+        var movingEnd: CGRect?
         let selection: NSRange
     }
 
@@ -167,16 +175,18 @@ final class PlainParagraphGlyphTests: XCTestCase {
 
     // Read the live glyphs first. A new editor would lose the current composition, folds and selection.
     private func compare(_ e: EditorController, _ action: String, text: String, selection: NSRange? = nil,
-                         refresh: Bool? = nil, inspect: @MainActor () -> Void = {}) {
+                         refresh: Bool, inspect: @MainActor () -> Void = {}) {
         settle(e)
         let live = layout(e)
         XCTAssertEqual(e.text, text, action)
         if let selection { XCTAssertEqual(live.selection, selection, action) }
-        if let refresh { XCTAssertEqual(e.lineRefreshRequests > 0, refresh, action) }
+        XCTAssertFalse(decisions.isEmpty, "No edit decision for " + action)
+        XCTAssertTrue(decisions.allSatisfy { $0 == refresh }, "Refresh for \(action): \(decisions)")
         inspect()
         relayout(e)
         assertEqual(live, layout(e), action)
-        e.lineRefreshRequests = 0
+        decisions.removeAll()
+        drained.removeAll()
     }
 
     private func relayout(_ e: EditorController) {
@@ -196,6 +206,7 @@ final class PlainParagraphGlyphTests: XCTestCase {
         XCTAssertEqual(live.carets, full.carets, action)
         XCTAssertEqual(live.selection, full.selection, action)
         XCTAssertEqual(live.highlights, full.highlights, action)
+        XCTAssertEqual(live.movingEnd, full.movingEnd, action)
     }
 
     private func separate(_ e: EditorController) {
@@ -207,15 +218,15 @@ final class PlainParagraphGlyphTests: XCTestCase {
     }
 
     private func replay(_ e: EditorController, _ name: String, before: String, after: String,
-                        refresh: Bool? = nil, inspectRedo: @MainActor () -> Void = {}) throws {
+                        refresh: Bool, undoCaret: Int? = nil, redoCaret: Int? = nil, inspectRedo: @MainActor () -> Void = {}) throws {
         separate(e)
         let manager = try XCTUnwrap(e.textView.undoManager)
         guard manager.canUndo, manager.groupingLevel <= 1 else { return XCTFail("Missing Undo for \(name)") }
         manager.undo()
-        compare(e, name + " Undo", text: before, refresh: refresh)
+        compare(e, name + " Undo", text: before, selection: undoCaret.map(at), refresh: refresh)
         guard manager.canRedo else { return XCTFail("Missing Redo for \(name)") }
         manager.redo()
-        compare(e, name + " Redo", text: after, refresh: refresh, inspect: inspectRedo)
+        compare(e, name + " Redo", text: after, selection: redoCaret.map(at), refresh: refresh, inspect: inspectRedo)
         separate(e)
     }
 
@@ -229,8 +240,10 @@ final class PlainParagraphGlyphTests: XCTestCase {
                 lm.propertyForGlyph(at: lm.glyphIndexForCharacter(at: i)).contains(.controlCharacter)
             }
             XCTAssertTrue(control(start + 2))
-            for _ in 0..<6 { self.backspace(e) }
-            self.compare(e, "Backspace", text: source, selection: self.at(source.utf16.count)) {
+            for _ in 0..<5 { self.backspace(e) }
+            self.decisions.removeAll()
+            self.backspace(e)
+            self.compare(e, "Backspace", text: source, selection: self.at(source.utf16.count), refresh: true) {
                 XCTAssertNotNil(e.activeBlock)
                 for i in start..<source.utf16.count where e.nsText.character(at: i) != 10 {
                     XCTAssertFalse(control(i), "Hidden table character at \(i)")
@@ -260,7 +273,7 @@ final class PlainParagraphGlyphTests: XCTestCase {
             }
             XCTAssertTrue(e.replace(tail, with: "", select: self.at(end)))
             self.compare(e, "Reopen", text: source, selection: self.at(end), refresh: true, inspect: visible)
-            try self.replay(e, "Reopen", before: original, after: source, inspectRedo: visible)
+            try self.replay(e, "Reopen", before: original, after: source, refresh: true, inspectRedo: visible)
         }
     }
 
@@ -292,12 +305,152 @@ final class PlainParagraphGlyphTests: XCTestCase {
                     }
                 }
                 try self.replay(e, name, before: plain, after: marked, refresh: true)
+                self.warm(e, marked.utf16.count)
                 XCTAssertTrue(e.replace(NSRange(location: i, length: 1), with: "", select: self.at(i)))
                 self.compare(e, "Break " + name, text: plain, selection: self.at(i), refresh: true, inspect: checkPlain)
                 try self.replay(e, "Break " + name, before: marked, after: plain, refresh: true)
+                self.expectPlainKeys(e, at: plain.utf16.count)
             }
         }
     }
+
+    private func expectPlainKeys(_ e: EditorController, at index: Int) {
+        warm(e, index)
+        for key in ["ט", "ק"] {
+            let caret = e.selection.location
+            let expected = e.nsText.replacingCharacters(in: at(caret), with: key)
+            insert(key, in: e)
+            compare(e, "Plain after transition", text: expected, selection: at(caret + 1), refresh: false)
+        }
+    }
+
+    func testRecordedMacRanges() async throws {
+        // H2, 200 lines. Each second key widens from the insertion point through the LF.
+        let row = "היום נכתוב פתק על הטיול לעיר."
+        var rows = Array(repeating: "אבגדהוזחטיכ", count: 200)
+        rows[0] = row
+        rows[1] += "אב"
+        rows[100] = row
+        rows[199] += "אבגדהו"
+        let source = rows.joined(separator: "\n")
+        XCTAssertEqual(source.utf16.count, 2443)
+        for (start, wholeLine) in [(0, true), (1220, true), (0, false), (1220, false)] {
+            try await withEditor(source) { e in
+                XCTAssertEqual(e.document.lines.count, 200)
+                self.warm(e, start)
+                for key in 0...1 {
+                    let location = start + key
+                    let before = try XCTUnwrap(e.document.line(containing: location))
+                    XCTAssertEqual(before.range, NSRange(location: start, length: 29 + key))
+                    let expected = e.nsText.replacingCharacters(in: self.at(location), with: "ט")
+                    let processed = wholeLine ? NSRange(location: start, length: 31 + key) : NSRange(location: location, length: 31)
+                    self.replayInsertion(e, at: location, processed: processed)
+                    self.compare(e, "Mac \(location)+1 to \(processed)", text: expected, refresh: false)
+                }
+            }
+        }
+    }
+
+    // Supply both delegate ranges explicitly. Adding attributes in a batch would widen will as well.
+    private func replayInsertion(_ e: EditorController, at location: Int, processed: NSRange, willDeltas: [Int] = [1]) {
+        let storage = e.storage
+        storage.delegate = nil
+        storage.replaceCharacters(in: at(location), with: "ט")
+        storage.delegate = e
+        for delta in willDeltas {
+            e.textStorage(storage, willProcessEditing: .editedCharacters, range: NSRange(location: location, length: 1), changeInLength: delta)
+        }
+        e.textStorage(storage, didProcessEditing: [.editedCharacters, .editedAttributes], range: processed, changeInLength: 1)
+        e.updateReveal()
+    }
+
+    func testMissingRepeatedOrInconsistentCaptureRefreshes() async throws {
+        try await withEditor("אב") { e in
+            for deltas in [[1], [], [1, 1], [0]] {
+                self.warm(e, 1)
+                let expected = e.nsText.replacingCharacters(in: self.at(1), with: "ט")
+                self.replayInsertion(e, at: 1, processed: NSRange(location: 1, length: 1), willDeltas: deltas)
+                self.compare(e, "Captured deltas \(deltas)", text: expected, refresh: deltas != [1])
+            }
+        }
+    }
+
+    func testEqualLineCountsAndBatchedEdits() async throws {
+        try await withEditor("אב\nגד") { e in
+            self.warm(e, 0)
+            XCTAssertTrue(e.replace(NSRange(location: 2, length: 1), with: "\n"))
+            self.compare(e, "Replace LF", text: "אב\nגד", refresh: true)
+            XCTAssertTrue(e.replace(NSRange(location: 1, length: 2), with: "\nב"))
+            self.compare(e, "Join and split", text: "א\nבגד", refresh: true)
+            // No drawing occurs between these primitives. Their aggregate is one ordinary insertion.
+            self.warm(e, 3)
+            e.storage.beginEditing()
+            e.storage.replaceCharacters(in: self.at(3), with: "\n")
+            e.storage.replaceCharacters(in: NSRange(location: 3, length: 1), with: "ט")
+            e.storage.endEditing()
+            self.compare(e, "Temporary split", text: "א\nבטגד", refresh: false)
+            self.expectPlainKeys(e, at: 3)
+        }
+    }
+
+    func testFocusedRuleStillHasStoredControls() async throws {
+        XCTAssertEqual(MarkdownParser.parse("****").lines.first?.kind, .thematicBreak)
+        try await withEditor("****") { e in
+            self.warm(e, 0)
+            XCTAssertTrue(e.document.lines[0].isPlainParagraph)
+            XCTAssertNotNil(e.storage.attribute(.notebookObject, at: 0, effectiveRange: nil))
+            XCTAssertNotNil(e.storage.attribute(.notebookHidden, at: 1, effectiveRange: nil))
+            e.reload(text: "***x")
+            self.compare(e, "Stored rule", text: "***x", refresh: true) {
+                for i in 0..<3 {
+                    let lm = e.layoutManager
+                    XCTAssertFalse(lm.propertyForGlyph(at: lm.glyphIndexForCharacter(at: i)).contains(.controlCharacter))
+                }
+            }
+        }
+    }
+
+    func testShiftedControlLineAndUnterminatedLastLine() async throws {
+        try await withEditor("אב\nג\u{2028}ד\nסוף") { e in
+            self.expectPlainKeys(e, at: 1)
+            XCTAssertTrue(e.document.lines[1].hasInlineControl)
+            let i = e.document.lines[1].range.location
+            self.warm(e, i)
+            self.insert("ט", in: e)
+            self.compare(e, "Shifted control", text: "אטקב\nטג\u{2028}ד\nסוף", refresh: true)
+            self.expectPlainKeys(e, at: e.storage.length)
+        }
+    }
+
+    func testNestedCompositionAndMultiCallbackCommit() async throws {
+        try await withEditor("אב") { e in
+            self.warm(e, 1)
+            EditorController.withInput(e) {
+                EditorController.withInput(e) {}
+                self.insert("ג", in: e)
+                self.insert("ד", in: e)
+            }
+            XCTAssertEqual(self.decisions, [true, true])
+            self.compare(e, "Two callbacks", text: "אגדב", refresh: true)
+            self.expectPlainKeys(e, at: 3)
+        }
+    }
+
+    #if os(iOS)
+    func testAttributedMarkedTextWhenAvailable() async throws {
+        try await withEditor("אב") { e in
+            self.warm(e, 1)
+            let input: any UITextInput = e.textView
+            guard let mark = input.setAttributedMarkedText else { throw XCTSkip("No attributed input setter") }
+            mark(NSAttributedString(string: "ג"), self.at(1))
+            XCTAssertTrue(e.hasMarkedText)
+            self.compare(e, "Attributed marked text", text: "אגב", refresh: true)
+            e.textView.unmarkText()
+            XCTAssertFalse(e.hasMarkedText)
+            self.expectPlainKeys(e, at: 2)
+        }
+    }
+    #endif
 
     func testPlainLetterUndoAndRedo() async throws {
         let source = "מילה שלום מילה"
@@ -306,7 +459,7 @@ final class PlainParagraphGlyphTests: XCTestCase {
             self.warm(e, 7)
             self.insert("ט", in: e)
             self.compare(e, "Letter", text: typed, selection: self.at(8), refresh: false)
-            try self.replay(e, "Letter", before: source, after: typed)
+            try self.replay(e, "Letter", before: source, after: typed, refresh: false, undoCaret: 7, redoCaret: 8)
         }
     }
 
@@ -347,26 +500,47 @@ final class PlainParagraphGlyphTests: XCTestCase {
         let text = String(repeating: "אבג English 123 שלום ", count: 6)
         for (anchor, end, letter, source) in [(1, 94, "A", text), (94, 1, "א", "English " + text)] {
             try await withEditor(source) { e in
+                e.container.widthTracksTextView = false
+                e.container.size = CGSize(width: 160, height: CGFloat.greatestFiniteMagnitude)
                 self.warm(e, 0)
                 self.insert(letter, in: e)
                 self.settle(e)
                 XCTAssertEqual(e.text, letter + source)
                 XCTAssertEqual(e.selection, self.at(1))
-                XCTAssertEqual(e.lineRefreshRequests, 0)
-                let moves = [anchor, 12, 6, end, anchor].map(self.at) + [40, end, 12, anchor].map { focus in
-                    NSRange(location: min(anchor, focus), length: abs(focus - anchor))
-                }
-                @MainActor func select(_ range: NSRange) -> Layout {
+                XCTAssertEqual(self.decisions, [false])
+                let style = try XCTUnwrap(e.storage.attribute(.paragraphStyle, at: 0, effectiveRange: nil) as? NSParagraphStyle)
+                XCTAssertEqual(style.baseWritingDirection, letter == "A" ? .leftToRight : .rightToLeft)
+                let moves = [anchor, 40, end, 12, anchor]
+                @MainActor func select(_ focus: Int) -> Layout {
+                    let range = NSRange(location: min(anchor, focus), length: abs(anchor - focus))
+                    #if os(macOS)
+                    e.textView.setSelectedRange(range, affinity: focus < anchor ? .upstream : .downstream, stillSelecting: false)
+                    #else
                     e.setSelection(range)
+                    #endif
                     self.settle(e)
                     XCTAssertEqual(e.selection, range)
-                    return self.layout(e)
+                    var snapshot = self.layout(e)
+                    XCTAssertGreaterThan(snapshot.fragments.count, 1)
+                    let movingStart = focus < anchor
+                    XCTAssertEqual(movingStart ? e.selection.location : e.selection.upperBound, focus)
+                    #if os(macOS)
+                    snapshot.movingEnd = movingStart ? snapshot.carets.first : snapshot.carets.last
+                    #else
+                    if let selected = e.textView.selectedTextRange {
+                        let handle = movingStart ? selected.start : selected.end
+                        XCTAssertEqual(e.textView.offset(from: e.textView.beginningOfDocument, to: handle), focus)
+                        snapshot.movingEnd = e.textView.caretRect(for: handle)
+                    }
+                    #endif
+                    XCTAssertGreaterThan(snapshot.movingEnd?.height ?? 0, 0)
+                    return snapshot
                 }
                 let live = moves.map(select)
                 e.setSelection(self.at(1))
                 self.relayout(e)
-                for (range, snapshot) in zip(moves, live) {
-                    self.assertEqual(snapshot, select(range), "From \(anchor) to \(range)")
+                for (focus, snapshot) in zip(moves, live) {
+                    self.assertEqual(snapshot, select(focus), "Anchor \(anchor), moving end \(focus)")
                 }
             }
         }
@@ -394,19 +568,17 @@ final class PlainParagraphGlyphTests: XCTestCase {
                                  selection: self.at(2 + part.utf16.count), refresh: true)
                 }
                 #if os(macOS)
-                let result = cancel ? "" : "ו"
-                let changesText = true
-                tv.insertText(result, replacementRange: current)
+                tv.insertText(cancel ? "" : "ו", replacementRange: current)
                 #else
-                let result = cancel ? "" : "דה"
-                let changesText = cancel
                 if cancel { mark("") }
+                else { tv.replace(try XCTUnwrap(tv.markedTextRange), withText: "ו") }
                 #endif
+                let result = cancel ? "" : "ו"
                 if e.hasMarkedText { tv.unmarkText() }
                 XCTAssertFalse(e.hasMarkedText)
-                // UIKit's unmark alone need not change any characters.
                 self.compare(e, cancel ? "Cancel" : "Commit", text: "אב" + result + " hello",
-                             selection: self.at(2 + result.utf16.count), refresh: changesText ? true : nil)
+                             selection: self.at(2 + result.utf16.count), refresh: true)
+                self.expectPlainKeys(e, at: 2 + result.utf16.count)
             }
         }
     }
@@ -431,6 +603,35 @@ final class PlainParagraphGlyphTests: XCTestCase {
         }
     }
 
+    func testGridAndEmbeddedLinesRefresh() async throws {
+        try await withEditor(table, sourceTables: false) { e in
+            let i = (self.table as NSString).range(of: "Moves").location + 1
+            self.warm(e, i)
+            XCTAssertNotNil(e.tableFocus)
+            let expected = e.nsText.replacingCharacters(in: self.at(i), with: "ט")
+            XCTAssertTrue(e.replace(self.at(i), with: "ט", select: self.at(i + 1)))
+            self.compare(e, "Grid", text: expected, refresh: true)
+        }
+
+        let id = UUID()
+        let content = try NotebookEmbeddedContent(documentID: id, appID: "notebook", title: "שם",
+                                                  fallbackSummary: "פרטים", payload: Data("{}".utf8))
+        let block = try NotebookEmbeddedContentFormat.source(content, syntax: .markdown)
+        let metadata = NotebookEmbeddedContentFormat.documentMetadata(id, syntax: .markdown)
+        for token in ["פרטים", metadata] {
+            let source = "אב\n\n" + block + "\n\n" + metadata + "\n"
+            try await withEditor(source) { e in
+                self.warm(e, 0)
+                XCTAssertEqual(e.embeddedContentScan.blocks.count, 1)
+                XCTAssertFalse(e.embeddedContentScan.metadataLines.isEmpty)
+                let target = (source as NSString).range(of: token)
+                let expected = e.nsText.replacingCharacters(in: target, with: "גד")
+                XCTAssertTrue(e.replace(target, with: "גד", select: self.at(0)))
+                self.compare(e, "Embedded source", text: expected, refresh: true)
+            }
+        }
+    }
+
     func testPlainEditWhileMarksFold() async throws {
         try await withEditor("שלום\n## Heading") { e in
             e.revealAnimator.isForced = true
@@ -439,8 +640,11 @@ final class PlainParagraphGlyphTests: XCTestCase {
             e.updateReveal()
             e.revealAnimator.advance(to: 0.5)
             XCTAssertTrue(e.revealAnimator.isRunning)
-            e.lineRefreshRequests = 0
+            self.decisions.removeAll()
+            self.drained.removeAll()
             self.insert("ט", in: e)
+            XCTAssertTrue(e.revealAnimator.isConcealing(6))
+            XCTAssertTrue(e.isRevealed(6))
             self.compare(e, "Folding", text: "שלוםט\n## Heading", selection: self.at(5), refresh: true)
         }
     }
@@ -452,7 +656,11 @@ final class PlainParagraphGlyphTests: XCTestCase {
             e.storage.replaceCharacters(in: self.at(2), with: "ט")
             e.invalidateGlyphs(in: [NSRange(location: 6, length: 3)])
             e.storage.endEditing()
-            self.compare(e, "Pending refresh", text: "שלטום\nעוד", refresh: true)
+            self.compare(e, "Pending refresh", text: "שלטום\nעוד", refresh: true) {
+                var actual = IndexSet()
+                for range in self.drained { actual.insert(integersIn: range.location..<range.upperBound) }
+                XCTAssertEqual(actual, IndexSet(integersIn: 0..<9))
+            }
         }
     }
 
@@ -464,6 +672,7 @@ final class PlainParagraphGlyphTests: XCTestCase {
                 self.compare(e, "Add control", text: "אב" + control + "גד", refresh: true)
                 XCTAssertTrue(e.replace(NSRange(location: 2, length: 1), with: "", select: self.at(2)))
                 self.compare(e, "Remove control", text: "אבגד", refresh: true)
+                self.expectPlainKeys(e, at: 2)
             }
         }
     }
@@ -474,10 +683,15 @@ final class PlainParagraphGlyphTests: XCTestCase {
         try await withEditor(source) { e in
             XCTAssertEqual(e.document.lines.count, 200)
             XCTAssertLessThan(e.storage.length, 20_000)
+            #if os(iOS)
+            // Let the initial keyboard frame transition finish before warming the viewport.
+            try await Task.sleep(for: .milliseconds(400))
+            #endif
             self.warm(e, 7)
             let lm = e.layoutManager
             XCTAssertFalse(lm.allowsNonContiguousLayout)
             var calls = 0, lastCharacter = -1, fragments = 0, glyphEnd = 0
+            defer { lm.onGenerateGlyphs = nil; lm.onLayoutFragment = nil }
             lm.onGenerateGlyphs = { indices in
                 calls += 1
                 lastCharacter = max(lastCharacter, indices.max() ?? -1)
@@ -488,10 +702,21 @@ final class PlainParagraphGlyphTests: XCTestCase {
             }
             self.insert("ט", in: e)
             self.viewport(e)
+            // Count the main-queue flush and layout it may schedule on the following turn.
+            for _ in 0..<2 {
+                await withCheckedContinuation { continuation in
+                    DispatchQueue.main.async { continuation.resume() }
+                }
+                e.flushGlyphs()
+                self.viewport(e)
+            }
+            try await Task.sleep(for: .milliseconds(40))
+            self.viewport(e)
             lm.onGenerateGlyphs = nil
             lm.onLayoutFragment = nil
 
-            // H4 measured 12 calls and one fragment on both platforms, vs 74,812 / 1,823 calls.
+            XCTAssertTrue(self.drained.isEmpty, "Unexpected glyph drain: \(self.drained)")
+            // H4's mixed rows measured 12 calls and one fragment, vs 74,812 / 1,823 calls.
             // Allow 4x for shaping variation, but no work across the first paragraph boundary.
             XCTAssertTrue((1...48).contains(calls), "Glyph callbacks: \(calls)")
             XCTAssertTrue((1...4).contains(fragments), "Fragment callbacks: \(fragments)")
@@ -499,7 +724,7 @@ final class PlainParagraphGlyphTests: XCTestCase {
             XCTAssertLessThan(lastCharacter, first.upperBound)
             let firstGlyphs = lm.glyphRange(forCharacterRange: first, actualCharacterRange: nil)
             XCTAssertLessThanOrEqual(glyphEnd, firstGlyphs.upperBound)
-            XCTAssertEqual(e.lineRefreshRequests, 0)
+            XCTAssertEqual(self.decisions, [false])
             XCTAssertEqual(e.selection, self.at(8))
             XCTAssertEqual(e.text, (source as NSString).replacingCharacters(in: self.at(7), with: "ט"))
         }

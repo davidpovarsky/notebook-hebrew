@@ -213,14 +213,16 @@ public enum MarkdownParser {
             var hash: UInt64 = 0xcbf29ce484222325
             let range = lines[line].fullRange
             let end = lines[line].range.upperBound
+            var hasInlineControl = false
             for i in range.location..<min(range.upperBound, u.count) {
                 switch u[i] {
                 case 0x0B...0x0D, 0x85, 0x2028, 0x2029, 0xFFFC:
-                    if i < end { lines[line].hasInlineControl = true }
+                    if i < end { hasInlineControl = true }
                 default: break
                 }
                 hash = (hash ^ UInt64(u[i])) &* 0x100000001b3
             }
+            lines[line].hasInlineControl = hasInlineControl
             lines[line].textHash = Int(truncatingIfNeeded: hash)
         }
     }

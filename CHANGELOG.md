@@ -72,7 +72,7 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
-- Typing Hebrew in a plain paragraph near the start of a long note is faster.
+- Fixed a cause of slow typing in plain Hebrew paragraphs in longer notes.
 - On iPad and iPhone, the Apple Notes folder is in the sidebar once, instead of once more after every update of the app.
   Extra ones from before go by themselves; no note or folder is deleted.
 - On iPad, a location in the sidebar with nothing to show says why: a spinner while it is read, Empty, or that Notebook

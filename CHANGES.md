@@ -25,19 +25,19 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Editor
 
-### 2026-12-27: Keep Hebrew typing in a plain paragraph local
+### 2026-12-27: Keep typing in a plain Hebrew paragraph local
 
-- **Before:** after TextKit processed an edit, Notebook asked it to regenerate glyphs, lay out and redraw the styled
-  lines. In bidirectional text this second request could make TextKit lay out the rest of the note.
-- **Now:** `EditorController` skips that request only for an edit contained in one restyled Markdown paragraph that
-  was plain before and is plain afterwards. The parser records inline separators and attachment placeholders while
-  hashing each line. Both text views signal composition through the edit that commits it.
-- **Why:** the refresh in `daa8fc1f2` fixed table source staying hidden when Backspace reopened the table.
-  `964500df3` reuses it to hide marks when they finish folding. Ordinary text needs neither correction.
-- **Don't break:** lists, checkboxes, headings, any line with a mark or link, table source, other blocks, embeds,
-  metadata and AsciiDoc still take the full path. Keep pending work, reveal and fold completion, composition, Undo
-  and Redo, mixed-direction carets and selections intact. `PlainParagraphGlyphTests` checks these paths and bounds
-  glyph generation and layout for a letter near the start of 200 Hebrew lines.
+- **Before:** after TextKit handled an edit, the editor asked it to regenerate glyphs, lay out and redraw the
+  restyled lines. In bidirectional text that second request could lay out the rest of a long note.
+- **Now:** `EditorController` saves the character range before attribute fixing can widen it through the newline.
+  It skips the extra request only for one restyled Markdown paragraph that was plain before and remains plain.
+  It checks the edited line for stored controls, including hidden stars left by a horizontal rule. A line break,
+  marked input, an unsettled animation or pending glyph work keeps the refresh.
+- **Why:** `daa8fc1f2` fixed a table whose source stayed hidden when Backspace reopened it. `964500df3` uses
+  the same queue to hide marks when folding finishes. Both still need fresh glyphs.
+- **Don't break:** lists, checkboxes, headings, lines with any mark or link, table source, embeds, metadata and
+  AsciiDoc still refresh. Preserve queued ranges, Undo and Redo, composition and mixed-direction selections.
+  `PlainParagraphGlyphTests` checks the edit decision and bounds glyph and layout calls in a 200-line Hebrew note.
 
 ## Assistant (Navon)
 

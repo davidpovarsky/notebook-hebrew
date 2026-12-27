@@ -12,10 +12,16 @@ final class MarkdownTextView: UITextView {
     }
 
     override func setMarkedText(_ markedText: String?, selectedRange: NSRange) {
-        controller?.settingMarkedText = true
-        defer { controller?.settingMarkedText = false }
-        super.setMarkedText(markedText, selectedRange: selectedRange)
+        EditorController.withInput(controller) { super.setMarkedText(markedText, selectedRange: selectedRange) }
     }
+    override func setAttributedMarkedText(_ text: NSAttributedString?, selectedRange: NSRange) {
+        guard UITextView.instancesRespond(to: #selector(UITextInput.setAttributedMarkedText(_:selectedRange:))) else {
+            return setMarkedText(text?.string, selectedRange: selectedRange)
+        }
+        EditorController.withInput(controller) { super.setAttributedMarkedText(text, selectedRange: selectedRange) }
+    }
+    override func insertText(_ text: String) { EditorController.withInput(controller, marking: false) { super.insertText(text) } }
+    override func unmarkText() { EditorController.withInput(controller) { super.unmarkText() } }
 
     let titleField = TitleField()
     let metaLabel = UILabel()

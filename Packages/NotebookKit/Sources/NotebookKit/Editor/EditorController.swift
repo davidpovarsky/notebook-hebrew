@@ -302,14 +302,13 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// Characters whose glyphs are to be made again once the edit going on is over (`flushGlyphs`).
     private var pendingGlyphs = IndexSet()
     private var isGlyphFlushScheduled = false
+    private var characterEdit: (range: NSRange, delta: Int)?
     // The view can publish the marked range after the first edit and clear it before the commit.
-    var settingMarkedText = false {
-        didSet { if settingMarkedText { markedTextPending = true } }
-    }
-    private var markedTextPending = false
+    private var composing = false
     #if DEBUG
     var skipQueuedGlyphRefresh = false
-    var lineRefreshRequests = 0
+    var onEditRefresh: ((Bool) -> Void)?
+    var onGlyphDrain: ((NSRange) -> Void)?
     #endif
     /// The selection as last drawn: when it moves, the lines it leaves are drawn again, as are the ones it goes to.
     var displayedSelection: [NSRange] = []
@@ -553,7 +552,29 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         )
     }
 
+    static func withInput(_ editor: EditorController?, marking: Bool = true, _ body: () -> Void) {
+        guard let editor, marking || editor.hasMarkedText else { return body() }
+        let previous = editor.composing
+        editor.composing = true
+        defer { editor.composing = previous }
+        body()
+    }
+
+    public func textStorage(_ textStorage: NSTextStorage, willProcessEditing mask: NSTextStorageEditActions, range: NSRange, changeInLength delta: Int) {
+        guard characterEdit == nil, mask.contains(.editedCharacters), !isLoading, !isApplyingStyle, !composing, !hasMarkedText,
+              document.length + delta == textStorage.length, range.length >= delta, range.upperBound <= textStorage.length,
+              let line = document.line(containing: range.location), line.isPlainParagraph,
+              line.range.touches(range.location), line.range.touches(range.upperBound - delta) else { characterEdit = nil; return }
+        characterEdit = (range, delta)
+        // Focus can reparse a rule as a paragraph while the surviving stars still carry its controls.
+        let scope = textStorage.mutableString.lineRange(for: NSRange(location: range.location, length: 0))
+        textStorage.enumerateAttributes(in: scope, options: .longestEffectiveRangeNotRequired) { a, _, _ in
+            if a[.notebookObject] != nil || a[.notebookHidden] != nil || a[.attachment] != nil || a[.notebookSoftBreak] != nil { self.characterEdit = nil }
+        }
+    }
+
     public func textStorage(_ textStorage: NSTextStorage, didProcessEditing editedMask: NSTextStorageEditActions, range editedRange: NSRange, changeInLength delta: Int) {
+        let edit = characterEdit.take()
         guard editedMask.contains(.editedCharacters), !isApplyingStyle else { return }
         inspectionGeneration &+= 1
         #if os(iOS)
@@ -572,9 +593,8 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         let oldDocument = document
         let oldSignatures = lineSignatures
         let oldActiveBlock = activeBlock
-        let settled = !markedTextPending && tableFocus == nil && editedMarks == nil &&
+        let settled = oldActiveBlock == nil && tableFocus == nil && editedMarks == nil &&
             !revealAnimator.isRunning && !styleAnimator.isRunning && pendingGlyphs.isEmpty
-        markedTextPending = settingMarkedText || hasMarkedText
         // Read again from the block above the edit to where the lines read as they did before.
         let update = MarkdownParser.update(document, storage.mutableString, edited: editedRange, changeInLength: delta,
                                            typing: isTypingIn, syntax: syntax)
@@ -645,17 +665,18 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         if !isLoading {
             // TextKit already handles plain edits. Refreshing twice can lay out the entire bidi suffix,
             // but a change to hidden marks or objects needs fresh glyphs (e.g. reopening a table).
-            let plain = settled && !markedTextPending && oldActiveBlock == nil && activeBlock == nil &&
+            let plain = settled && !composing && !hasMarkedText &&
                 !styleAnimator.isRunning && pendingGlyphs.isEmpty && oldRevealed.isEmpty &&
                 oldDocument.syntax == .markdown && document.syntax == .markdown &&
-                lineDelta == 0 && lines.count == 1 && lines.allSatisfy { i in
-                    let old = oldDocument.lines[i], new = document.lines[i]
-                    return old.kind == .paragraph && new.kind == .paragraph && !embeddedLines.contains(i) &&
-                        old.block == nil && new.block == nil && old.spans.isEmpty && new.spans.isEmpty &&
-                        !old.hasInlineControl && !new.hasInlineControl &&
-                        old.range.touches(editedRange.location) && old.range.touches(oldEnd) &&
-                        new.range.touches(editedRange.location) && new.range.touches(editedRange.upperBound)
-                }
+                lineDelta == 0 && lines.count == 1 && lines.first.map { i in
+                    guard let (range, change) = edit, delta == change, oldDocument.length + delta == document.length else { return false }
+                    let line = document.lines[i]
+                    return !embeddedLines.contains(i) && line.isPlainParagraph && editedRange.touches(range.location) &&
+                        editedRange.touches(range.upperBound) && line.range.touches(range.location) && line.range.touches(range.upperBound)
+                } == true
+            #if DEBUG
+            onEditRefresh?(!plain)
+            #endif
             if !plain { invalidateGlyphs(of: lines) }
         }
         #if os(iOS)
@@ -668,9 +689,6 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// and a change of attributes alone, above all one made while the text view is in the middle of its own edit,
     /// leaves the old ones (a table's source stayed hidden after it opened again).
     private func invalidateGlyphs(of lines: [Int]) {
-        #if DEBUG
-        lineRefreshRequests += 1
-        #endif
         // Line by line, so that two blocks far apart don't lay out the whole note between them again.
         for index in lines where index < document.lines.count {
             let line = document.lines[index].fullRange
@@ -710,6 +728,9 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         #endif
         for run in pending.rangeView where run.lowerBound < storage.length {
             let range = NSRange(location: run.lowerBound, length: min(run.upperBound, storage.length) - run.lowerBound)
+            #if DEBUG
+            onGlyphDrain?(range)
+            #endif
             layoutManager.invalidateGlyphs(forCharacterRange: range, changeInLength: 0, actualCharacterRange: nil)
             layoutManager.invalidateLayout(forCharacterRange: range, actualCharacterRange: nil)
             layoutManager.invalidateDisplay(forCharacterRange: range)
