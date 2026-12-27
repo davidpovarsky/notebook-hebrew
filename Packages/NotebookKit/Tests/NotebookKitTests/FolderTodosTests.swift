@@ -330,7 +330,7 @@ final class FolderTodosTests: XCTestCase {
         XCTAssertEqual(added.todo.line, 0, "the estimate points to the older blank")
         let note = yearNote
         workspace.chainTodoWrite {
-            XCTAssertEqual(try Data(contentsOf: note), original + Data("- [ ]\n".utf8))
+            XCTAssertEqual(try? Data(contentsOf: note), original + Data("- [ ]\n".utf8))
         }
         workspace.dropNewTodo(added.reference)
         await workspace.todosWritten()
@@ -346,7 +346,7 @@ final class FolderTodosTests: XCTestCase {
         let next = try XCTUnwrap(workspace.addTodo(due: nil, in: year))
         let note = yearNote
         workspace.chainTodoWrite {
-            XCTAssertEqual(try Data(contentsOf: note), original + Data("- [ ]\n".utf8))
+            XCTAssertEqual(try? Data(contentsOf: note), original + Data("- [ ]\n".utf8))
         }
         workspace.dropNewTodo(next.reference)
         await workspace.todosWritten()
@@ -358,7 +358,7 @@ final class FolderTodosTests: XCTestCase {
         let added = try XCTUnwrap(workspace.addTodo(due: nil, in: year))
         let note = yearNote
         workspace.chainTodoWrite {
-            XCTAssertEqual(try Data(contentsOf: note), Data("- [ ]\n".utf8))
+            XCTAssertEqual(try? Data(contentsOf: note), Data("- [ ]\n".utf8))
         }
         workspace.dropNewTodo(added.reference)
         await workspace.todosWritten()
@@ -377,7 +377,7 @@ final class FolderTodosTests: XCTestCase {
         XCTAssertNotEqual(first.rowID, second.rowID)
         let note = yearNote
         workspace.chainTodoWrite {
-            XCTAssertEqual(try Data(contentsOf: note), Data("- [ ] Call\n- [ ]\n".utf8))
+            XCTAssertEqual(try? Data(contentsOf: note), Data("- [ ] Call\n- [ ]\n".utf8))
         }
         dismiss(second)
         await workspace.todosWritten()
