@@ -4,6 +4,68 @@ import XCTest
 /// What a test sets reaches no other test run on the Mac, and the tests stay out of the app's own stores, also when
 /// they run with `swift test` (#136, #198).
 final class TestRunTests: XCTestCase {
+    func testEarlierCheckCannotUndoANewerLibraryOrHideALateWrite() throws {
+        let settings = TestRun.settings()
+        let first = try TestRun.setLibrary("/first", in: settings)
+        settings.removeObject(forKey: "NotebookLibrary")
+        let second = try TestRun.setLibrary("/second", in: settings)
+        XCTAssertThrowsError(try first()) { error in
+            XCTAssertTrue(error.localizedDescription.contains("Expected /first, read /second"))
+        }
+        try second()
+        settings.set("/first", forKey: "NotebookLibrary")
+        XCTAssertThrowsError(try second())
+        try first()
+    }
+
+    func testNextLibraryReplacesThePreviousOneOnlyForThisRun() throws {
+        let key = "NotebookLibrary"
+        let settings = UserDefaults.standard
+        let suite = TestRun.folder.appendingPathComponent("Settings").path
+        let disk = try XCTUnwrap(UserDefaults(suiteName: suite))
+        let arguments = settings.volatileDomain(forName: UserDefaults.argumentDomain)
+        defer {
+            disk.removeObject(forKey: key)
+            settings.removeObject(forKey: key)
+        }
+
+        try TestRun.setLibrary("/first")
+        settings.removeObject(forKey: key)
+        XCTAssertNil(settings.string(forKey: key))
+        let second = try TestRun.setLibrary("/second")
+        XCTAssertEqual(settings.volatileDomain(forName: UserDefaults.argumentDomain)[key] as? String, "/second")
+        XCTAssertNil(settings.persistentDomain(forName: suite)?[key])
+
+        // Force an older persistent value to arrive after setup, then a real change through the run's defaults.
+        disk.set("/first", forKey: key)
+        XCTAssertEqual(settings.persistentDomain(forName: suite)?[key] as? String, "/first")
+        try second()
+        disk.removeObject(forKey: key)
+        settings.set("/first", forKey: key)
+        XCTAssertThrowsError(try second())
+        XCTAssertEqual(UserDefaults.standard.string(forKey: key), "/first")
+        settings.removeObject(forKey: key)
+        XCTAssertNil(UserDefaults.standard.string(forKey: key))
+        XCTAssertEqual(settings.volatileDomain(forName: UserDefaults.argumentDomain) as NSDictionary, arguments as NSDictionary)
+    }
+
+    func testStaleFirstReadFailsEvenIfTheNextReadWouldMatch() throws {
+        final class StaleSettings: UserDefaults {
+            var reads = 0
+            override func string(forKey key: String) -> String? {
+                guard key == "NotebookLibrary" else { return super.string(forKey: key) }
+                reads += 1
+                return reads == 1 ? "/private/var/notes" : super.string(forKey: key)
+            }
+        }
+        let settings = try XCTUnwrap(StaleSettings(suiteName: TestRun.folder.appendingPathComponent("Stale").path))
+        XCTAssertThrowsError(try TestRun.setLibrary("/var/notes", in: settings)) { error in
+            XCTAssertTrue(error.localizedDescription.contains("Expected /var/notes, read /private/var/notes"))
+        }
+        XCTAssertEqual(settings.reads, 1)
+        XCTAssertEqual(settings.string(forKey: "NotebookLibrary"), "/var/notes")
+    }
+
     func testRefusedLibraryWriteFailsAtOnce() throws {
         final class RefusingSettings: UserDefaults {
             var attempts = 0
