@@ -342,7 +342,9 @@ extension Workspace {
 
     // Call after all note and drawing waits, immediately before dispatching the move.
     func canMove(_ documents: [NoteDocument], from url: URL, drawings: [PDFDrawingSession] = []) -> Bool {
-        guard documents.contains(where: { ($0.conflict != nil || $0.failedWrites > 0) && $0.hasUnsavedChanges }) else { return true }
+        guard documents.contains(where: {
+            $0.hasPendingDecision || ($0.conflict != nil || $0.failedWrites > 0) && $0.hasUnsavedChanges
+        }) else { return true }
         NoteDocument.endMoving(documents, from: url, to: nil)
         PDFDrawingSession.endMoving(drawings, from: url, to: nil)
         reportEmbeddedContentFailure(NotebookEmbeddedContentError.notDurable)

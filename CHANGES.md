@@ -261,6 +261,7 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 - **Now:** For notes without mini apps, typing during the save no longer cancels a rename or move.
   Later edits save normally. If an unsaved edit still has a failed write or conflicts with another
   version when the move is about to start, Notebook refuses the move and keeps the draft at the old path.
+  An unwritten conflict answer also stops the move, even when Use Other restores the saved text.
   After a move, a failed save follows the usual retry and recovery process at the new path.
 - **Why:** The save can succeed while the editor already has the next keystroke. Check for a later
   failure or conflict after the last wait, before moving the file or its folder.

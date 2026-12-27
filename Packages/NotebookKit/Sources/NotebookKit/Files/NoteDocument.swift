@@ -71,6 +71,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     // A read can finish between the answer and its write. Keep both inputs until the write wins.
     private typealias Decision = (other: Conflict, local: Data, answer: Resolution)
     @ObservationIgnored private var decision: Decision?
+    var hasPendingDecision: Bool { decision != nil }
     @ObservationIgnored private var preservation = Preservation()
     var hasChoice: Bool { conflict != nil || decision != nil || preservation.goal != nil }
     @ObservationIgnored private var versionQuery = 0

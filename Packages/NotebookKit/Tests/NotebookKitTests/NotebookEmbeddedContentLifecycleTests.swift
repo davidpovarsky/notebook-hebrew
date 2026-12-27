@@ -348,6 +348,58 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         XCTAssertNil(again)
     }
 
+    func testRenameRefusesUnwrittenConflictAnswer() async throws {
+        for (answer, other) in [(NoteDocument.Resolution.keepBoth, "Remote"), (.keepThis, "Remote"),
+                                (.takeOther, "Remote"), (.takeOther, "First line")] {
+            let (workspace, renderer, note) = try plainNote()
+            let old = note.url, local = "Late typing", remote = Data(other.utf8)
+            onFirstSave(note) { workspace.editor.reload(text: local) }
+            try await workspace.prepareEmbeddedContentFileMutation(atOrInside: old, moving: true)
+            if other == note.savedText {
+                // A separate version can match the saved text even though the local draft differs.
+                note.conflict = .init(otherText: other, bytes: remote, separateVersion: true, source: "Cloud", date: nil)
+            } else {
+                try remote.write(to: old, options: .atomic)
+            }
+            let documents = await NoteDocument.beginMoving(old)
+            XCTAssertEqual(note.conflict?.bytes, remote)
+            workspace.resolveConflict(answer)
+            note.cancelAutosaveTimerForTesting()
+            await note.saved()
+            XCTAssertNil(note.conflict)
+            XCTAssertTrue(note.hasChoice)
+            if other == "First line" { XCTAssertFalse(note.hasUnsavedChanges) }
+
+            let allowed = workspace.canMove(documents, from: old)
+            if allowed { NoteDocument.endMoving(documents, from: old, to: nil) }
+            workspace.finishEmbeddedContentFileMutation()
+            XCTAssertFalse(allowed, "\(answer), \(other)")
+            XCTAssertEqual(renderer.failures.first as? NotebookEmbeddedContentError, .notDurable)
+            XCTAssertTrue(workspace.editor.embeddedContentBinding?.document === note)
+            await note.saved()
+            XCTAssertFalse(note.hasChoice)
+            let history = try XCTUnwrap(note.history)
+            await history.written()
+            let versions = await history.versions(of: old)
+            let copies = try versions.map { try Data(contentsOf: $0.url) }
+            XCTAssertTrue(copies.contains(Data(local.utf8)))
+            XCTAssertTrue(copies.contains(remote))
+
+            func checkFiles(_ main: URL) throws {
+                let files = try FileManager.default.contentsOfDirectory(at: old.deletingLastPathComponent(),
+                                                                        includingPropertiesForKeys: nil)
+                XCTAssertEqual(try Data(contentsOf: main), answer == .takeOther ? remote : Data(local.utf8))
+                let siblings = try files.filter { $0 != main }.map { try Data(contentsOf: $0) }
+                XCTAssertEqual(siblings, answer == .keepBoth ? [remote] : [])
+            }
+            try checkFiles(old)
+            let renamed = await workspace.rename(old, to: "Retry", updatingLinks: false).value
+            XCTAssertEqual(renamed, old.deletingLastPathComponent().appendingPathComponent("Retry.md"))
+            try checkFiles(try XCTUnwrap(renamed))
+            XCTAssertEqual(renderer.failures.count, 1)
+        }
+    }
+
     func testMoveRefusesFailedWriteDuringMovePreparation() async throws {
         let (workspace, renderer, note) = try plainNote()
         let old = note.url, target = try folder(), directory = old.deletingLastPathComponent()
