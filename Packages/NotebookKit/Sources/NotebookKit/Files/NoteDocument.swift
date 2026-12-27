@@ -53,6 +53,14 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     public private(set) var pending: Pending?
     /// The file changed elsewhere while there were unsaved edits here (or iCloud has another version).
     var conflict: Conflict?
+    #if DEBUG
+    @ObservationIgnored var kbReadReady: ((String, @escaping () -> Void) -> Void)?
+    @MainActor final class ConflictGates {
+        var retry: ((@escaping () -> Void) -> Void)?
+        nonisolated let copy = Mutex<(@Sendable (Data) -> Bool)?>(nil)
+    }
+    @ObservationIgnored let gates = ConflictGates()
+    #endif
     /// Called when the file changed on disk and the new text was taken in.
     @ObservationIgnored var onExternalChange: ((String) -> Void)?
     /// Pending original renderer fields keep an external source in the existing conflict until the user resolves it.
@@ -552,6 +560,13 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     }
 
     private func finish(_ outcome: Outcome) {
+        #if DEBUG
+        if case .read(let disk, _) = outcome, let hold = kbReadReady {
+            kbReadReady = nil
+            hold(disk) { [weak self] in self?.finish(outcome) }
+            return
+        }
+        #endif
         isWorking = false
         switch outcome {
         case .written(let written, let modified):
@@ -641,6 +656,17 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         let timer = Timer(timeInterval: delay, repeats: false) { [weak self] _ in
             MainActor.assumeIsolated { self?.retry() }
         }
+        #if DEBUG
+        if let hold = gates.retry {
+            gates.retry = nil
+            retryTimer = timer
+            hold { [weak self, weak timer] in
+                guard let self, let timer, self.retryTimer === timer else { return }
+                self.retry()
+            }
+            return
+        }
+        #endif
         RunLoop.main.add(timer, forMode: .common)
         retryTimer = timer
     }
@@ -844,7 +870,13 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         work { finish in
             if case .resolved(let copying) = settling {
                 Self.fileQueue.addOperation {
+                    #if DEBUG
+                    if let copying, self.gates.copy.withLock({ $0 })?(Data(copying.otherText.utf8)) != true {
+                        Self.writeCopy(of: url, from: copying.source, text: copying.otherText)
+                    }
+                    #else
                     if let copying { Self.writeCopy(of: url, from: copying.source, text: copying.otherText) }
+                    #endif
                     if let versions = NSFileVersion.unresolvedConflictVersionsOfItem(at: url) {
                         for version in versions { version.isResolved = true }
                         try? NSFileVersion.removeOtherVersionsOfItem(at: url)
@@ -862,6 +894,11 @@ public final class NoteDocument: NSObject, NSFilePresenter {
                     // Written once the note is let go of.
                     Self.fileQueue.addOperation {
                         guard disk != mine else { return finish(.keptBoth(mine)) }
+                        #if DEBUG
+                        if self.gates.copy.withLock({ $0 })?(Data(mine.utf8)) == true {
+                            return finish(.notWritten(nil, copying: true))
+                        }
+                        #endif
                         let kept = Self.writeCopy(of: note, from: device, text: mine)
                         finish(kept ? .keptBoth(disk ?? mine) : .notWritten(nil, copying: true))
                     }
