@@ -25,6 +25,16 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Editor
 
+### 2026-12-27: Delete whole characters at link boundaries
+
+- **Before:** Backspace checked only the first link in a line. Deleting beside a hidden address could split
+  a UTF-16 pair or a pointed letter, or take the bracket of the adjacent link.
+- **Now:** `NotebookLinkDeletion.swift` finds the relevant link and bounds a composed character to its text
+  or its neighbour. Upstream `EditorController+Editing.swift` calls it at the three deletion sites.
+- **Why:** Only those handlers know the hidden edge and set the caret in the original undoable edit.
+- **Don't break:** After a merge check both directions, a second link, adjacent links, the caret and the
+  untouched addresses with `LinkDeletionAuditTests`.
+
 ### 2026-12-27: Keep typing in a plain Hebrew paragraph local
 
 - **Before:** after TextKit handled an edit, the editor asked it to regenerate glyphs, lay out and redraw the

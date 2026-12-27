@@ -712,10 +712,12 @@ extension EditorController {
         }
 
         // Around a link the address is hidden: deleting takes the link's text, never its punctuation.
-        if let link = line.spans.first(where: { if case .link = $0.kind { return true } else { return false } }) {
+        // Match the link at the caret even when another link precedes it.
+        if let link = NotebookLinkDeletion.backwardLink(at: location, in: line) {
             if location == link.range.upperBound || (location > link.content.upperBound && location < link.range.upperBound) {
                 if link.content.length > 0 {
-                    replace(NSRange(location: link.content.upperBound - 1, length: 1), with: "", select: NSRange(location: link.content.upperBound - 1, length: 0), actionName: String(localized: "Delete", bundle: .module))
+                    let removed = NotebookLinkDeletion.character(in: nsText, at: link.content.upperBound - 1, within: link.content)
+                    replace(removed, with: "", select: NSRange(location: removed.location, length: 0), actionName: String(localized: "Delete", bundle: .module))
                 } else {
                     replace(link.range, with: "", select: NSRange(location: link.range.location, length: 0), actionName: String(localized: "Delete", bundle: .module))
                 }
@@ -723,7 +725,8 @@ extension EditorController {
             }
             if location == link.content.location {
                 guard link.range.location > line.range.location else { return true }
-                replace(NSRange(location: link.range.location - 1, length: 1), with: "", select: NSRange(location: link.range.location - 1, length: 0), actionName: String(localized: "Delete", bundle: .module))
+                let removed = NotebookLinkDeletion.neighbor(of: link, forward: false, in: line, text: nsText)
+                replace(removed, with: "", select: NSRange(location: removed.location, length: 0), actionName: String(localized: "Delete", bundle: .module))
                 return true
             }
         }
@@ -783,7 +786,9 @@ extension EditorController {
         // At the end of a link's text, forward delete takes what comes after the link.
         if let link = line.spans.first(where: { if case .link = $0.kind { return $0.content.upperBound == selection.location } else { return false } }) {
             guard link.range.upperBound < line.range.upperBound else { return true }
-            replace(NSRange(location: link.range.upperBound, length: 1), with: "", select: NSRange(location: link.content.upperBound, length: 0), actionName: String(localized: "Delete", bundle: .module))
+            // Keep the hidden address intact while deleting the next composed character.
+            let removed = NotebookLinkDeletion.neighbor(of: link, forward: true, in: line, text: nsText)
+            replace(removed, with: "", select: NSRange(location: link.content.upperBound, length: 0), actionName: String(localized: "Delete", bundle: .module))
             return true
         }
         return deleteByRules(forward: true)

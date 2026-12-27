@@ -76,6 +76,7 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- Deleting next to a link now takes a whole character, including emoji and Hebrew vowel marks, and keeps adjacent links intact.
 - Deleting a repeating to-do just after checking it off now keeps the next one.
 - Fixed a case where changing one to-do could make a later action on an identical one change the wrong to-do.
 - Fixed a crash when deleting the last to-do in a note without a final line break.
