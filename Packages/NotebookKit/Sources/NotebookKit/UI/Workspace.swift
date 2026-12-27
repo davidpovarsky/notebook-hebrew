@@ -2573,7 +2573,7 @@ public final class Workspace: NSObject {
                 let accessing = url.startAccessingSecurityScopedResource()
                 defer { if accessing { url.stopAccessingSecurityScopedResource() } }
                 do {
-                    try await prepareEmbeddedContentFileMutation(atOrInside: url)
+                    try await prepareEmbeddedContentFileMutation(atOrInside: url, forCopy: true)
                     defer { finishEmbeddedContentFileMutation() }
                     await NoteDocument.save(atOrInside: url)
                     let plan = try await prepareEmbeddedContentCopy(from: url)
@@ -2729,7 +2729,7 @@ public final class Workspace: NSObject {
         #endif
         // What was typed in notes there goes along to the Trash, rather than coming back where they were, and what
         // was drawn in PDFs there, a save under way too: Undo of a new handwritten note looks at it as written.
-        await NoteDocument.save(atOrInside: url)
+        guard await NoteDocument.saveBeforeRemoval(atOrInside: url) else { return (false, nil) }
         await PDFDrawingSession.save(atOrInside: url)
         let trashed = await Task.detached(priority: .userInitiated, operation: { FileOperations.moveToTrash(url) }).value
         guard trashed.done else { return trashed }
@@ -2786,7 +2786,7 @@ public final class Workspace: NSObject {
         catch { reportEmbeddedContentFailure(error); return (false, nil) }
         defer { finishEmbeddedContentFileMutation() }
         if let current = currentURL, FileNode.isSameOrInside(current, url) { closeThrownAway() }
-        await NoteDocument.save(atOrInside: url)
+        guard await NoteDocument.saveBeforeRemoval(atOrInside: url) else { return (false, nil) }
         await PDFDrawingSession.save(atOrInside: url)
         let deleted = await Task.detached(priority: .userInitiated, operation: { FileOperations.delete(url) }).value
         if deleted.done { thrownAway(url) }
@@ -2866,7 +2866,7 @@ public final class Workspace: NSObject {
         let change = keepForUndo(FileChange(.make, String(localized: "Duplicate", bundle: .module)))
         return changeFiles { [self] follow in
             let url = follow(url)
-            do { try await prepareEmbeddedContentFileMutation(atOrInside: url) }
+            do { try await prepareEmbeddedContentFileMutation(atOrInside: url, forCopy: true) }
             catch { dropFromUndo(change); reportEmbeddedContentFailure(error); return nil }
             defer { finishEmbeddedContentFileMutation() }
             let plan: NotebookEmbeddedContentCopyPlan

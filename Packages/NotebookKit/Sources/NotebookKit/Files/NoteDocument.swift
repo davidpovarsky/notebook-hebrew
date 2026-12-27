@@ -35,7 +35,12 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// The text as last taken from the editor, or read from the file. Nothing on screen shows it, so it isn't observed:
     /// setting an observed text compares the whole of it with what it was.
     @ObservationIgnored private var taken: String
-    @ObservationIgnored private(set) var savedText: String
+    @ObservationIgnored private(set) var savedText: String {
+        didSet { savedWrite = nil }
+    }
+    // Only a completed local write can supersede a requested snapshot. A disk read also sets savedText.
+    @ObservationIgnored private var startedWrites = 0
+    @ObservationIgnored private var savedWrite: Int?
     /// The editor this note was last typed in, and which of the notes it showed was this one (its `loadCount`): what
     /// is typed there is taken from it only when the note needs its text, not with every key (`typed(in:)`).
     @ObservationIgnored private weak var typingEditor: EditorController?
@@ -556,6 +561,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         switch outcome {
         case .written(let written, let modified):
             savedText = written
+            savedWrite = startedWrites
             failedWrites = 0
             if let modified { self.modified = modified }
             onSave?()
@@ -719,6 +725,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// ask it to save first (`.withoutChanges`), and a plain write, unlike one `.forReplacing`, is no deletion to it. So
     /// nothing here waits for the main thread. The read makes iCloud bring down a newer version first.
     private func save() {
+        startedWrites += 1
         let report = NotebookOperation.begin?(.save)
         let (base, mine) = (savedText, text)
         let read = NSFileAccessIntent.readingIntent(with: url, options: .withoutChanges)
@@ -955,7 +962,17 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// What was typed in the notes at `url` or in it is written, and kept as a version: before it goes to the Trash, so
     /// both go along. A note open in a window of its own there closes once it is gone, with nothing left to keep.
     static func save(atOrInside url: URL) async {
+        await save(documents(atOrInside: url))
+    }
+
+    static func saveBeforeRemoval(atOrInside url: URL) async -> Bool {
         let documents = documents(atOrInside: url)
+        await save(documents)
+        // Idle can also mean a retry is pending. Moving such a file to Trash would strand the retry.
+        return documents.allSatisfy { $0.writeSettled && !$0.hasUnsavedChanges }
+    }
+
+    private static func save(_ documents: [NoteDocument]) async {
         for document in documents {
             document.keepCopyOfChanges()
             document.saveNow()
@@ -1104,6 +1121,22 @@ extension NoteDocument {
 
     var isEmbeddedContentWritable: Bool {
         isLoaded && !isClosed && conflict == nil && !isDeleted.withLock { $0 }
+    }
+
+    private var writeSettled: Bool {
+        moves == 0 && conflict == nil && failedWrites == 0 && retryTimer == nil && !isWorking
+    }
+
+    func saveWorkspaceSnapshot(from editor: EditorController) async throws {
+        typed(in: editor)
+        let snapshot = text, previous = startedWrites
+        saveNow()
+        await saved()
+        try Task.checkCancellation()
+        guard writeSettled, isEmbeddedContentWritable,
+              savedText.utf8.elementsEqual(snapshot.utf8) || (savedWrite ?? 0) > previous else {
+            throw NotebookEmbeddedContentError.notDurable
+        }
     }
 
     /// This waits for the existing file coordinator, atomic replacement, conflict handling and

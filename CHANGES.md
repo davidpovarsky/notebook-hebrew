@@ -259,14 +259,16 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 - **Before:** A key during a save could cancel a rename and leave Untitled on disk. The same check
   could interrupt other file operations, queued navigation, new notes, window closes and conflict answers.
-- **Now:** Retire a plain binding synchronously. Native move and close keep later edits with their note.
-  A workspace flush checks the written snapshot and leaves newer typing for the next native save.
-  A planned duplicate reads the saved snapshot without asking for a second save before its byte check.
-- **Why:** A plain editor can have a mini app binding even though it owes no renderer a receipt.
-- **Don't break:** Keep the strict close for mounted blocks, metadata awaiting layout, staged receipts
-  and drains in progress. Preserve conflict checks, recovery and the native move barrier.
-- **Limits:** This does not change the editor’s explicit durability contract or save delays.
-  See `testPlainNoteRenameKeepsTypingDuringTheFirstSave` and the related lifecycle tests.
+- **Now:** Plain transitions and workspace flushes verify that the requested text or a newer local
+  write reached disk. Save later edits through the native writer. Replay a background save after
+  the file operation and let quit finish on the final path. Refuse Trash and deletion on a failed save.
+- **Why:** Later typing can leave a successful save dirty. An idle writer can also be waiting for a
+  retry or conflict resolution. Retiring the editor without checking the write allowed stale copies
+  and a retry at the old path after Trash.
+- **Don't break:** Keep Duplicate's original presenter save and strict close, even for plain notes.
+  Preserve the move barrier, recovery and strict checks for metadata, mounts, staged receipts and active flushes.
+- **Limits:** Later typing need not finish writing before the transition. The renderer still requires
+  a durable receipt. See `testPlainNoteRenameKeepsTypingDuringTheFirstSave` and the lifecycle tests.
 
 ### 2026-12-26: Wait for the save queued behind the recovery copy
 

@@ -102,9 +102,9 @@ public final class FileWindows {
         for controller in Array(controllers.values) { try await controller.editor.flushWorkspaceContent() }
     }
 
-    func closeEmbeddedContent(atOrInside url: URL? = nil) async throws {
+    func closeEmbeddedContent(atOrInside url: URL? = nil, forCopy: Bool = false) async throws {
         for controller in Array(controllers.values) where url.map({ FileNode.isSameOrInside(controller.url, $0) }) ?? true {
-            try await controller.editor.closeEmbeddedContentForTransition()
+            try await controller.editor.closeEmbeddedContentForTransition(forCopy: forCopy)
         }
     }
 

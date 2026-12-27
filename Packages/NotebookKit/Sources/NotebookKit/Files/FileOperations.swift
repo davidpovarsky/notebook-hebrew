@@ -379,10 +379,7 @@ enum FileOperations {
         let ext = url.pathExtension.isEmpty ? nil : url.pathExtension
         let destination = requestedDestination ?? uniqueURL(in: url.deletingLastPathComponent(), name: "\(base) copy", extension: ext)
         var copied = false
-        // A planned copy already saved and fingerprinted its source. Asking presenters to save again
-        // could put later keystrokes in that snapshot and invalidate the plan.
-        NSFileCoordinator().coordinate(readingItemAt: url, options: transform == nil ? [] : .withoutChanges,
-                                       writingItemAt: destination, options: .forReplacing, error: nil) { from, to in
+        NSFileCoordinator().coordinate(readingItemAt: url, options: [], writingItemAt: destination, options: .forReplacing, error: nil) { from, to in
             do {
                 if let transform {
                     // Keep original identities outside the published destination until every opaque payload is
