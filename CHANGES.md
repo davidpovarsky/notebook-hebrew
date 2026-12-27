@@ -58,6 +58,18 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   and case-insensitive links. See `AssetProtectionTests.testCleanupCannotLeaveAssetsOrTrashAnEntireFolder`,
   `testCopyAndCleanupDoNotFollowLinkedAssetFolders` and `testQuotedHebrewAndNestedAssetsRemainCopyable`.
 
+## Version history
+
+### 2026-12-27: Never thin a note’s history folder as a single version
+
+- **Before:** with two notes named like history files, thinning could delete the older named folder and
+  every version inside, even one saved today.
+- **Now:** upstream `NoteHistory.swift` checks for a directory in `version(named:in:)`, where the filename
+  first becomes a version for listing and thinning.
+- **Why:** a date in a note’s name says nothing about the age of its backups.
+- **Don't break:** after merges keep descending into these folders, while still parsing regular copies and
+  iCloud placeholders. See `HistoryProtectionTests.testNotesNamedLikeVersionsKeepTheirOwnHistory`.
+
 ## Editor
 
 ### 2026-12-27: Keep typing in a plain Hebrew paragraph local
