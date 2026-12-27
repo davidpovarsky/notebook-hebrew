@@ -16,14 +16,13 @@ env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
-  loading:
-    name: Trace the to-do list that does not load
+  plain-mac:
+    name: Small typing fix on the Mac
     runs-on: xcode-27
-    strategy: { fail-fast: false, matrix: { machine: [1, 2, 3] } }
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "902aba2fc8a98330df0f66effafc9fec901a75be", persist-credentials: false }
+        with: { ref: "b65e84b7d58db23a24ad6df7c0bc051b157b6b55", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
@@ -31,17 +30,8 @@ jobs:
           (cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- \
             build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40)
           P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
-          cd Packages/NotebookKit
-          for i in 1 2 3 4 5 6; do
-            echo "RUN$i $(uptime)"; R="$RUNNER_TEMP/ol$i"
-            python3 -B Tests/ol-run.py "$P" "$R" > "$R.trace" 2>&1; echo "RUN$i exit $? $(grep -a Executed "$R/class.log" | tail -1 | sed 's/.*Executed/Executed/')"
-            wc -l < "$R.trace"
-            n=$(grep -anE " BEGIN | END " "$R/class.log" | cut -c1-200 | wc -l); echo "marks $n"
-            if grep -qa "timed out" "$R/class.log"; then
-              echo "STALLED in run $i"
-              L=$(grep -anE "timed out" "$R/class.log" | head -1 | cut -d: -f1); A=$((L>260?L-260:1)); sed -n "${A},$((L+120))p" "$R/class.log" | cut -c1-330
-              for d in 2 12; do echo "STACK $d"; head -170 "$R/stack-$d.txt" 2>/dev/null | cut -c1-200; done
-              break
-            fi
-            grep -aE "^OL " "$R/class.log" | head -60 | cut -c1-260
-          done
+          export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
+          run() { perl -e 'alarm 900; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$2" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1
+            echo "$1 $2 exit $? $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -aE "^Test Case .* failed" "$RUNNER_TEMP/o.log" | sed 's/^/  /'; grep -a "error: -" "$RUNNER_TEMP/o.log" | sed 's/^.*Tests\//  /' | cut -c1-330 | head -30; }
+          run FIX PlainParagraphGlyphTests
+          NOTEBOOK_SKIP_QUEUED_GLYPHS=1 run SKIPALL PlainParagraphGlyphTests
