@@ -295,6 +295,8 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   accepting results. Keep page numbers and replace successful slots even when blank. Drawings fall back to their
   pictures. Tiny or undecodable pictures are finished. See `SearchTests.testPictureReplacedDuringRecognitionDoesNotSpendATry`,
   `testStoppingTwoStartedScansExhaustsTheVersion` and `testRestoringAnExhaustedVersionDoesNotShowItsReplacement`.
+  Keep the worker at utility priority, whoever starts it: as a plain task it took the main thread's when the
+  setting was turned on, and competed with typing. Test: `SearchTests.testReadingStaysOffTheMainThreadAtLowPriority`.
 - **Known limits:** Old empty readings remain cached until the file changes. Searchable partial scans use size −1
   in the same four fields. Within a launch, retries skip successful pages including blanks. After relaunch, a
   matching date reuses nonempty slots even if the size changed. Vision's supported languages did not include

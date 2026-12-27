@@ -197,7 +197,8 @@ final class TextRecognizer {
 
     private func run() {
         guard isEnabled, isLoaded, worker == nil, !queue.isEmpty else { return }
-        worker = Task { [weak self] in
+        // Turning the setting on comes from the main thread: at its priority, reading would compete with typing.
+        worker = Task(priority: .utility) { [weak self] in
             while let self, !Task.isCancelled, self.isEnabled, let job = self.queue.popLast(),
                   let requested = self.queued.removeValue(forKey: job) {
                 let outcome = await self.read(job, requested: requested, known: self.records[job.key])

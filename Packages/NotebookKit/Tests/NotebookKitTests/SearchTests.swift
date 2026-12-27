@@ -653,6 +653,30 @@ final class SearchTests: XCTestCase {
         XCTAssertEqual(index.recognized[url.path]?.isHandwriting, true)
     }
 
+    /// PDFKit opens and draws the page in the same call that hands it to `readImage`, so where that runs is where all of it runs.
+    func testReadingStaysOffTheMainThreadAtLowPriority() async throws {
+        final class Seen: Sendable { let runs = Mutex<[(isMain: Bool, priority: TaskPriority)]>([]) }
+        let scan = try pdf(1)
+        let index = SearchIndex(), seen = Seen()
+        let reader = TextRecognizer(index: index, storeURL: nil, readImage: { _ in
+            seen.runs.withLock { $0.append((Thread.isMainThread, Task.currentPriority)) }
+            return "nozomi"
+        })
+        // Turned off with a file on its way, so that turning it on again is what starts the reading.
+        reader.start()
+        reader.consider([scan.path: scan])
+        reader.stop()
+        try await waitUntil { reader.status.contains("loaded=true queued=1 reading=false") }
+        await Task(priority: .high) { reader.start() }.value
+        try await waitUntil { index.recognized[scan.path] != nil }
+        let runs = seen.runs.withLock { $0 }
+        XCTAssertEqual(runs.count, 1)
+        for run in runs {
+            XCTAssertFalse(run.isMain)
+            XCTAssertLessThanOrEqual(run.priority, .utility)
+        }
+    }
+
     func testTinyUndecodableAndTextlessPicturesAreDone() async throws {
         let (original, url) = try noteWithScan()
         var note = original
