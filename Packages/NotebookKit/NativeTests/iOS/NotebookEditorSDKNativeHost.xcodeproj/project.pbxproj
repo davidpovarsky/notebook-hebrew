@@ -69,13 +69,13 @@
 		};
 		"7640C3398B9A6AF0A0B62881" = {
 			"isa" = "PBXGroup";
-			"children" = ("43BCD5ECAEC840C3DA97E5CA", "387916457AB18BC722950961", "8243955A4BEE4CA8F4C738C8", );
+			"children" = ("43BCD5ECAEC840C3DA97E5CA", "B4FF20261227DE1E7E000001", "387916457AB18BC722950961", "8243955A4BEE4CA8F4C738C8", );
 			"name" = "Products";
 			"sourceTree" = "<group>";
 		};
 		"DC92538B766F6BE8EDEB7EF9" = {
 			"isa" = "PBXGroup";
-			"children" = ("7640C3398B9A6AF0A0B62881", "9D83A67B5278A38D351E0C21", "6A1A59508A14A4EB33097410", "A399CCBF41034073A21DE330", "78A0F1C6E8932E348EDBDD41", "A1F26879C275222788B88FEC", "1B5F9A7C11E5CD93AC8502C3", "BA68AAFDD423D4A336C29FA2", "139724AB2058A29B8AAE0EED", "02D7EE97125060552C2747CD", "C86566B56735B25E15099399", "F023AEFA558A1C4B951F7BC0", "3EE612EDCDE8D20F6EBDC54B", "228C7DCE0414E537BAAF5F87", );
+			"children" = ("7640C3398B9A6AF0A0B62881", "B4FF20261227DE1E7E000002", "9D83A67B5278A38D351E0C21", "6A1A59508A14A4EB33097410", "A399CCBF41034073A21DE330", "78A0F1C6E8932E348EDBDD41", "A1F26879C275222788B88FEC", "1B5F9A7C11E5CD93AC8502C3", "BA68AAFDD423D4A336C29FA2", "139724AB2058A29B8AAE0EED", "02D7EE97125060552C2747CD", "C86566B56735B25E15099399", "F023AEFA558A1C4B951F7BC0", "3EE612EDCDE8D20F6EBDC54B", "228C7DCE0414E537BAAF5F87", );
 			"sourceTree" = "<group>";
 		};
 		"97F155C1D3B250CA6B06DAA2" = {
@@ -387,12 +387,105 @@
 			"target" = "05D2D95C111B4FCF8C109DFD";
 			"targetProxy" = "815B047BD3165B36B9624932";
 		};
+		"B4FF20261227DE1E7E000001" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.cfbundle";
+			"includeInIndex" = "0";
+			"path" = "TodoWindowIPadTests.xctest";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"B4FF20261227DE1E7E000002" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "../../Tests/NotebookKitTests/TodoWindowTests.swift";
+			"sourceTree" = "SOURCE_ROOT";
+		};
+		"B4FF20261227DE1E7E000003" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "B4FF20261227DE1E7E000002";
+		};
+		"B4FF20261227DE1E7E000004" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "88C7C6DB99E76F9F310BB304";
+		};
+		"B4FF20261227DE1E7E000005" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ("B4FF20261227DE1E7E000003", );
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"B4FF20261227DE1E7E000006" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ("B4FF20261227DE1E7E000004", );
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"B4FF20261227DE1E7E000007" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"SWIFT_VERSION" = "5.0";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "$(inherited) TODO_WINDOW_IPAD";
+				"PRODUCT_NAME" = "TodoWindowIPadTests";
+				"PRODUCT_MODULE_NAME" = "TodoWindowIPadTests";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.itorah.notebook.editor-sdk-native-host-ios.5d1c1ec6.todo-window";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CODE_SIGN_IDENTITY" = "-";
+				"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks", );
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/NotebookEditorSDKNativeHost.app/NotebookEditorSDKNativeHost";
+				"BUNDLE_LOADER" = "$(TEST_HOST)";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"ENABLE_TESTABILITY" = "YES";
+				"ONLY_ACTIVE_ARCH" = "YES";
+			};
+		};
+		"B4FF20261227DE1E7E000008" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"SWIFT_VERSION" = "5.0";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "$(inherited) TODO_WINDOW_IPAD";
+				"PRODUCT_NAME" = "TodoWindowIPadTests";
+				"PRODUCT_MODULE_NAME" = "TodoWindowIPadTests";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.itorah.notebook.editor-sdk-native-host-ios.5d1c1ec6.todo-window";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CODE_SIGN_IDENTITY" = "-";
+				"LD_RUNPATH_SEARCH_PATHS" = ("$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks", );
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/NotebookEditorSDKNativeHost.app/NotebookEditorSDKNativeHost";
+				"BUNDLE_LOADER" = "$(TEST_HOST)";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+			};
+		};
+		"B4FF20261227DE1E7E000009" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("B4FF20261227DE1E7E000007", "B4FF20261227DE1E7E000008", );
+			"defaultConfigurationIsVisible" = "0";
+			"defaultConfigurationName" = "Debug";
+		};
+		"B4FF20261227DE1E7E00000A" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "B4FF20261227DE1E7E000009";
+			"buildPhases" = ("B4FF20261227DE1E7E000005", "B4FF20261227DE1E7E000006", );
+			"buildRules" = ();
+			"dependencies" = ("197B3348F4BC0835ABFA78E4", );
+			"name" = "TodoWindowIPadTests";
+			"packageProductDependencies" = ("88C7C6DB99E76F9F310BB304", );
+			"productName" = "TodoWindowIPadTests";
+			"productReference" = "B4FF20261227DE1E7E000001";
+			"productType" = "com.apple.product-type.bundle.unit-test";
+		};
 		"F8F5B1395117330778574DA4" = {
 			"isa" = "PBXProject";
 			"attributes" = {
 				"BuildIndependentTargetsInParallel" = "YES";
 				"LastUpgradeCheck" = "2700";
 				"TargetAttributes" = {
+					"B4FF20261227DE1E7E00000A" = {
+						"CreatedOnToolsVersion" = "27.0";
+						"TestTargetID" = "05D2D95C111B4FCF8C109DFD";
+					};
 					"1FE6C2AE2DFBB78F288E9DE5" = {
 						"CreatedOnToolsVersion" = "27.0";
 						"TestTargetID" = "05D2D95C111B4FCF8C109DFD";
@@ -416,7 +509,7 @@
 			"productRefGroup" = "7640C3398B9A6AF0A0B62881";
 			"projectDirPath" = "";
 			"projectRoot" = "";
-			"targets" = ("05D2D95C111B4FCF8C109DFD", "F6E6D3C66D0D8C98883B5B30", "1FE6C2AE2DFBB78F288E9DE5", );
+			"targets" = ("05D2D95C111B4FCF8C109DFD", "B4FF20261227DE1E7E00000A", "F6E6D3C66D0D8C98883B5B30", "1FE6C2AE2DFBB78F288E9DE5", );
 		};
 		"1B5F9A7C11E5CD93AC8502C3" = {
 			"isa" = "PBXFileReference";
