@@ -270,6 +270,8 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   bytes elsewhere before cleanup. Recheck plain close snapshots against disk.
 - Embedded navigation, close and quit wait for a successful flush. Recheck all renderers before
   Use Other. After three unsettled drains or a stale answer, show the pending question again.
+- `ConflictAlert` lets one alert leave the screen before the next comes. Shown again in the same update, SwiftUI
+  showed none, and the note stayed unsaved without a word. Only a real screen shows it: ConflictScreenTests.
 - **Why:** A read or another edit can arrive between an answer and its write. A write failure alone
   supplies no new version to choose between.
 - **Don't break:** Preserve the three existing answers and alert text, automatic merges outside a choice,
