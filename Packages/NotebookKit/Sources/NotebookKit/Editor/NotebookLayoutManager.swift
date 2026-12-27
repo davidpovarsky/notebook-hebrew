@@ -5,6 +5,71 @@ import UIKit
 #endif
 import NotebookCapture
 
+#if DEBUG
+/// Installed on one layout manager by the temporary H1 tests. Never query layout from a counter.
+@MainActor
+final class H1Probe {
+    struct Ranges: CustomStringConvertible {
+        var calls = 0, sum = 0
+        var union = IndexSet()
+        mutating func add(_ r: NSRange) {
+            calls += 1
+            guard r.location != NSNotFound, r.length > 0 else { return }
+            sum += r.length
+            union.insert(integersIn: r.location..<r.upperBound)
+        }
+        var description: String {
+            let span = union.rangeView.prefix(4).map { "\($0.lowerBound)..<\($0.upperBound)" }.joined(separator: ",")
+            return "\(calls)/\(sum)/\(union.count)@\(span)~\(union.last ?? -1)"
+        }
+    }
+
+    let variant: String
+    var transform: ((NSTextStorage, NSRange) -> Void)?
+    var inject: ((NSTextStorage) -> Void)?
+    var active = false
+    var origin = "system"
+    var head = [String]()
+    var displayDepth = 0
+    var events = [String: Ranges]()
+    var edits = [String]()
+    var generated = Ranges(), fragments = Ranges(), proposed = Ranges()
+    var hits = [Int]()
+    var fonts = [ObjectIdentifier: (NSFont, Int)]()
+    var single = 0, underDisplay = 0, lookups = 0, copies = 0, copied = 0
+    var objectHits = 0, hiddenHits = 0
+    init(_ variant: String) { self.variant = variant }
+
+    func reset(_ length: Int) {
+        events = [:]; edits = []; fonts = [:]; head = []
+        generated = Ranges(); fragments = Ranges(); proposed = Ranges()
+        hits = Array(repeating: 0, count: length)
+        single = 0; underDisplay = 0; lookups = 0; copies = 0; copied = 0
+        objectHits = 0; hiddenHits = 0
+    }
+    func add(_ name: String, _ range: NSRange) {
+        if active { events[origin + "." + name, default: Ranges()].add(range) }
+    }
+    func glyphs(_ r: NSRange, _ font: NSFont) {
+        if head.count < 5 { head.append("\(r.location)+\(r.length)") }
+        generated.add(r)
+        if r.length == 1 { single += 1 }
+        if displayDepth > 0 { underDisplay += r.length }
+        fonts[ObjectIdentifier(font), default: (font, 0)].1 += r.length
+    }
+    func summary() -> String {
+        let seen = IndexSet(hits.indices.filter { hits[$0] > 0 })
+        let faces = fonts.values.sorted { $0.1 > $1.1 }.prefix(5).map { "\($0.0.fontName):\($0.1)" }
+        let ranges = events.keys.sorted().map { "\($0)=\(events[$0]!)" }
+        return (["genG=\(generated)", "firstG=\(head.joined(separator: ","))", "one=\(single)", "inDisplayG=\(underDisplay)",
+                 "anchorsC=\(seen.count)@\(seen.first ?? -1)...\(seen.last ?? -1)", "peak=\(hits.max() ?? 0)",
+                 "lookups=\(lookups)", "obj=\(objectHits)", "hide=\(hiddenHits)", "copies=\(copies)/\(copied)",
+                 "setG=\(fragments)", "proposedC=\(proposed)", "fonts=\(faces.joined(separator: ","))"]
+                + edits + ranges).joined(separator: " ")
+    }
+}
+#endif
+
 /// What the layout manager asks the editor while it lays out and draws.
 @MainActor
 protocol EditorLayoutSource: AnyObject {
@@ -35,6 +100,55 @@ extension EditorLayoutSource {
 /// Because nothing is inserted or removed, every character keeps its place and the caret never jumps.
 @MainActor
 final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutManagerDelegate {
+    #if DEBUG
+    var h1: H1Probe?
+
+    override func processEditing(for storage: NSTextStorage, edited mask: NSTextStorageEditActions,
+                                 range r: NSRange, changeInLength d: Int, invalidatedRange invalid: NSRange) {
+        let p = h1, old = p?.origin
+        if let p, p.active {
+            p.edits.append("TK[\(mask.rawValue),d\(d)]=\(r.location)+\(r.length)->\(invalid.location)+\(invalid.length)")
+            p.origin = "storage"
+        }
+        super.processEditing(for: storage, edited: mask, range: r, changeInLength: d, invalidatedRange: invalid)
+        if let old { p?.origin = old }
+    }
+
+    override func invalidateGlyphs(forCharacterRange r: NSRange, changeInLength d: Int, actualCharacterRange out: NSRangePointer?) {
+        guard let p = h1, p.active else {
+            return super.invalidateGlyphs(forCharacterRange: r, changeInLength: d, actualCharacterRange: out)
+        }
+        p.add("glyphReqC", r)
+        var actual = NSRange(location: NSNotFound, length: 0)
+        super.invalidateGlyphs(forCharacterRange: r, changeInLength: d, actualCharacterRange: &actual)
+        out?.pointee = actual
+        p.add("glyphActualC", actual)
+    }
+
+    override func invalidateLayout(forCharacterRange r: NSRange, actualCharacterRange out: NSRangePointer?) {
+        guard let p = h1, p.active else {
+            return super.invalidateLayout(forCharacterRange: r, actualCharacterRange: out)
+        }
+        p.add("layoutReqC", r)
+        var actual = NSRange(location: NSNotFound, length: 0)
+        super.invalidateLayout(forCharacterRange: r, actualCharacterRange: &actual)
+        out?.pointee = actual
+        p.add("layoutActualC", actual)
+    }
+
+    override func invalidateDisplay(forCharacterRange r: NSRange) {
+        h1?.add("displayC", r)
+        h1?.displayDepth += 1
+        super.invalidateDisplay(forCharacterRange: r)
+        h1?.displayDepth -= 1
+    }
+
+    override func setLineFragmentRect(_ rect: NSRect, forGlyphRange r: NSRange, usedRect used: NSRect) {
+        if let p = h1, p.active { p.fragments.add(r) }
+        super.setLineFragmentRect(rect, forGlyphRange: r, usedRect: used)
+    }
+    #endif
+
     weak var source: EditorLayoutSource?
     /// The ranges the text view has selected, for drawing selected objects.
     var selectedRanges: [NSRange] = []
@@ -92,6 +206,10 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
         forGlyphRange glyphRange: NSRange
     ) -> Int {
         guard let storage = textStorage else { return 0 }
+        #if DEBUG
+        let probe = h1?.active == true ? h1 : nil
+        probe?.glyphs(glyphRange, aFont)
+        #endif
         let count = glyphRange.length
         let length = storage.length
         var changed: [NSLayoutManager.GlyphProperty]?
@@ -104,16 +222,31 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
         for i in 0..<count {
             let index = charIndexes[i]
             guard index < length else { continue }
+            #if DEBUG
+            if let probe, index < probe.hits.count { probe.hits[index] += 1 }
+            #endif
             if !NSLocationInRange(index, objectRun) {
+                #if DEBUG
+                probe?.lookups += 1
+                #endif
                 object = storage.attribute(.notebookObject, at: index, effectiveRange: &objectRun) as? EditorObject
             }
             if !NSLocationInRange(index, modeRun) {
+                #if DEBUG
+                probe?.lookups += 1
+                #endif
                 mode = storage.attribute(.notebookHidden, at: index, effectiveRange: &modeRun) as? Int
             }
             if let object, showsAsObject(object, index) {
+                #if DEBUG
+                probe?.objectHits += 1
+                #endif
                 if changed == nil { changed = Array(UnsafeBufferPointer(start: props, count: count)) }
                 changed![i] = .controlCharacter
             } else if let mode, mode == HiddenMode.always.rawValue || !(source?.isRevealed(index) ?? false) {
+                #if DEBUG
+                probe?.hiddenHits += 1
+                #endif
                 // A control glyph without width rather than a null glyph: null glyphs at the start of a paragraph
                 // make TextKit lay its first line out as a continuation line.
                 if changed == nil { changed = Array(UnsafeBufferPointer(start: props, count: count)) }
@@ -121,6 +254,10 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
             }
         }
         guard let changed else { return 0 }
+        #if DEBUG
+        probe?.copies += 1
+        probe?.copied += count
+        #endif
         changed.withUnsafeBufferPointer { buffer in
             layoutManager.setGlyphs(glyphs, properties: buffer.baseAddress!, characterIndexes: charIndexes, font: aFont, forGlyphRange: glyphRange)
         }
@@ -160,6 +297,9 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
     func blockObject(inGlyphRange glyphRange: NSRange) -> (Int, EditorObject)? {
         guard let storage = textStorage else { return nil }
         let characters = characterRange(forGlyphRange: glyphRange, actualGlyphRange: nil)
+        #if DEBUG
+        if let p = h1, p.active { p.proposed.add(characters) }
+        #endif
         var found: (Int, EditorObject)?
         storage.enumerateAttribute(.notebookObject, in: characters) { value, range, stop in
             if let object = value as? EditorObject, object.isBlock, showsAsObject(object, range.location) {

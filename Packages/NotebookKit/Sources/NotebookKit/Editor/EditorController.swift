@@ -460,7 +460,11 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     static let wholeLayoutLimit = 20_000
 
     private func updateLayoutMode(for length: Int) {
+        #if DEBUG
+        let partial = length > Self.wholeLayoutLimit || layoutManager.h1?.variant == "partial"
+        #else
         let partial = length > Self.wholeLayoutLimit
+        #endif
         if layoutManager.allowsNonContiguousLayout != partial { layoutManager.allowsNonContiguousLayout = partial }
     }
 
@@ -546,6 +550,9 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
 
     public func textStorage(_ textStorage: NSTextStorage, didProcessEditing editedMask: NSTextStorageEditActions, range editedRange: NSRange, changeInLength delta: Int) {
         guard editedMask.contains(.editedCharacters), !isApplyingStyle else { return }
+        #if DEBUG
+        layoutManager.h1?.add("edited", editedRange)
+        #endif
         inspectionGeneration &+= 1
         #if os(iOS)
         let oldRange = NSRange(location: editedRange.location, length: editedRange.length - delta)
@@ -625,9 +632,15 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
             styleAnimator.restyle(storage, edited: editedRange, scope: scope) {
                 MarkdownStyler.style(storage, document: document, lines: lines, environment: environment)
                 // The edit's own fixing ran before the styling, which undid it: an emoji got the text's font.
+                #if DEBUG
+                layoutManager.h1?.add("fix", scope)
+                #endif
                 storage.fixAttributes(in: scope)
             }
             revealAnimator.reapply(to: storage)
+            #if DEBUG
+            if let p = layoutManager.h1, p.active { p.inject?(storage) }
+            #endif
         }
         isApplyingStyle = false
         if !isLoading { invalidateGlyphs(of: lines) }
@@ -677,6 +690,13 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         pendingGlyphs = IndexSet()
         for run in pending.rangeView where run.lowerBound < storage.length {
             let range = NSRange(location: run.lowerBound, length: min(run.upperBound, storage.length) - run.lowerBound)
+            #if DEBUG
+            let probe = layoutManager.h1
+            if let probe, probe.active, probe.variant == "noFlush" { probe.add("skippedFlush", range); continue }
+            let old = probe?.origin
+            probe?.origin = "flush"
+            defer { if let old { probe?.origin = old } }
+            #endif
             layoutManager.invalidateGlyphs(forCharacterRange: range, changeInLength: 0, actualCharacterRange: nil)
             layoutManager.invalidateLayout(forCharacterRange: range, actualCharacterRange: nil)
             layoutManager.invalidateDisplay(forCharacterRange: range)
@@ -962,6 +982,11 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
             revealAnimator.animate(appearing: folding.appearing, disappearing: folding.disappearing, in: storage)
             for range in old + target.ranges + folding.appearing + folding.disappearing where range.upperBound <= storage.length {
                 let lineRange = nsText.lineRange(for: range)
+                #if DEBUG
+                let probe = layoutManager.h1, oldOrigin = layoutManager.h1?.origin
+                probe?.origin = "reveal"
+                defer { if let oldOrigin { probe?.origin = oldOrigin } }
+                #endif
                 layoutManager.invalidateGlyphs(forCharacterRange: lineRange, changeInLength: 0, actualCharacterRange: nil)
                 layoutManager.invalidateLayout(forCharacterRange: lineRange, actualCharacterRange: nil)
                 layoutManager.invalidateDisplay(forCharacterRange: lineRange)
@@ -1179,7 +1204,14 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// whole window again on every key took longer than the rest of the keystroke.
     func selectionNeedsDisplay() {
         let now = selectedRanges
+        #if DEBUG
+        let p = layoutManager.h1, old = layoutManager.h1?.origin
+        p?.origin = "selection"
+        #endif
         linesNeedDisplay(displayedSelection + now)
+        #if DEBUG
+        if let old { p?.origin = old }
+        #endif
         displayedSelection = now
     }
 
