@@ -156,6 +156,19 @@ final class SpotlightTests: XCTestCase {
         XCTAssertEqual(spotlight.batches.count, batches)
     }
 
+    // Hold only the observer. Once the failed update drops its record, the next run checks
+    // availability before reloading it. Wait for that run to *finish* before looking.
+    private func waitForRecoveryAttempt(_ index: SpotlightIndex) async throws {
+        let deadline = Date().addingTimeInterval(TestRun.patience)
+        while spotlight.recoveryAvailable == nil || index.isUpdating {
+            guard Date() < deadline else { return XCTFail("No completed Spotlight recovery attempt") }
+            try Task.checkCancellation()
+            await Task.yield()
+        }
+        let available = try XCTUnwrap(spotlight.recoveryAvailable)
+        print("MT recovery available=\(available) updates=\(index.updates) failed=\(index.lastUpdate.failed) titles=\(titles.sorted())")
+    }
+
     /// Spotlight took a batch the app didn't hear back about, and a folder was hidden meanwhile: its notes still go,
     /// the one that batch gave too.
     func testABatchTakenWithoutAnAnswerLeavesNothingBehind() async throws {
@@ -167,6 +180,7 @@ final class SpotlightTests: XCTestCase {
         try "Boxes for the move\n".write(to: library.appendingPathComponent("Archive/Boxes.md"), atomically: true, encoding: .utf8)
         workspace.readAgain([library.appendingPathComponent("Archive")])
         try await until("Spotlight took the batch without answering") { self.spotlight.lateAnswers == 0 && !index.isUpdating }
+        try await waitForRecoveryAttempt(index)
         XCTAssertTrue(index.lastUpdate.failed)
         XCTAssertNotNil(spotlight.items[id + "/Archive/Boxes.md"], "Spotlight has it, the app doesn't know")
 
@@ -215,6 +229,7 @@ final class SpotlightTests: XCTestCase {
         spotlight.failures = 1
         spotlight.pauseAfterError = true
         let workspace = try await makeWorkspace()
+        try await waitForRecoveryAttempt(XCTUnwrap(workspace.spotlight))
         XCTAssertEqual(spotlight.refusals, 1)
         XCTAssertTrue(spotlight.items.isEmpty)
         XCTAssertTrue(try XCTUnwrap(workspace.spotlight).lastUpdate.failed)
@@ -366,6 +381,8 @@ final class StandInSpotlight: SpotlightStore {
         var failures = 0
         var lateAnswers = 0
         var refusals = 0
+        var injectedError = false
+        var recoveryAvailable: Bool?
         var pauseAfterError = false
     }
 
@@ -393,8 +410,14 @@ final class StandInSpotlight: SpotlightStore {
         set { contents.withLock { $0.pauseAfterError = newValue } }
     }
 
+    var recoveryAvailable: Bool? { contents.withLock { $0.recoveryAvailable } }
+
     var isAvailable: Bool {
-        contents.withLock { !$0.pauseAfterError || $0.failures > 0 || $0.lateAnswers > 0 }
+        contents.withLock {
+            let available = !$0.pauseAfterError || $0.failures > 0 || $0.lateAnswers > 0
+            if $0.injectedError { $0.recoveryAvailable = available }
+            return available
+        }
     }
 
     func apply(_ batch: SpotlightIndex.Batch, expected: Int?, state: Int) async throws {
@@ -402,6 +425,7 @@ final class StandInSpotlight: SpotlightStore {
             if contents.failures > 0 {
                 contents.failures -= 1
                 contents.refusals += 1
+                contents.injectedError = true
                 throw Refused()
             }
             if let expected, expected != contents.state { throw SpotlightMismatch.state }
@@ -412,6 +436,7 @@ final class StandInSpotlight: SpotlightStore {
             if !batch.items.isEmpty || !batch.deleted.isEmpty { contents.batches.append(batch) }
             if contents.lateAnswers > 0 {
                 contents.lateAnswers -= 1
+                contents.injectedError = true
                 throw SpotlightMismatch.timeout
             }
         }
