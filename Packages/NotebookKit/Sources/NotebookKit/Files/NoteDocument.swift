@@ -62,6 +62,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         didSet {
             #if DEBUG
             traceQuestion("conflict \(Self.sample(oldValue?.bytes)) -> \(Self.sample(conflict?.bytes))")
+            traceScreenState()
             if conflict == nil {
                 // Sample even if the alert task never runs again. Leave the note alone.
                 DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in
@@ -125,6 +126,12 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         case nil: goal = "nil"
         }
         return "goal=\(goal) requested=\(value.requested) owed=\(value.owed.map { sample($0.bytes) })"
+    }
+
+    private func traceScreenState() {
+        let folder = url.deletingLastPathComponent().lastPathComponent
+        guard folder.hasPrefix("ConflictScreen-"), url.lastPathComponent == "Test.md" else { return }
+        traceQuestion("screen \(folder) pending=\(conflict == nil ? 0 : 1)")
     }
 
     nonisolated func traceQuestion(_ line: String) {
@@ -321,6 +328,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         modified = Self.modificationDate(url)
         super.init()
         #if DEBUG
+        traceScreenState()
+        #endif
+        #if DEBUG
         traceQuestion("open \(Self.sample(bytes))")
         #endif
         NSFileCoordinator.addFilePresenter(self)
@@ -370,9 +380,20 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     nonisolated private static func readBytes(_ url: URL) -> Data? {
         var result: Data?
         var error: NSError?
+        #if DEBUG
+        let operation = "initial \(UUID().uuidString)"
+        Self.appendQuestionTrace("begin \(operation)")
+        #endif
         NSFileCoordinator().coordinate(readingItemAt: url, options: [], error: &error) { url in
+            #if DEBUG
+            Self.appendQuestionTrace("access \(operation)")
+            defer { Self.appendQuestionTrace("end \(operation)") }
+            #endif
             result = try? Data(contentsOf: url)
         }
+        #if DEBUG
+        Self.appendQuestionTrace("returned \(operation)")
+        #endif
         #if DEBUG
         appendQuestionTrace("doc readBytes \(sample(result))")
         #endif
@@ -409,7 +430,15 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         let coordinator = NSFileCoordinator()
         reader = coordinator
         let intent = NSFileAccessIntent.readingIntent(with: url, options: [])
+        #if DEBUG
+        let operation = "load \(UUID().uuidString)"
+        self.traceQuestion("begin \(operation)")
+        #endif
         coordinator.coordinate(with: [intent], queue: Self.fileQueue) { error in
+            #if DEBUG
+            self.traceQuestion("access \(operation) error=\(error != nil)")
+            defer { self.traceQuestion("end \(operation)") }
+            #endif
             #if DEBUG
             if let delay = FileLoading.debugDelay { Thread.sleep(forTimeInterval: delay) }
             #endif
@@ -940,7 +969,15 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         let read = NSFileAccessIntent.readingIntent(with: url, options: .withoutChanges)
         let write = NSFileAccessIntent.writingIntent(with: url, options: [])
         work { finish in
+            #if DEBUG
+            let operation = "save \(UUID().uuidString)"
+            self.traceQuestion("begin \(operation)")
+            #endif
             NSFileCoordinator(filePresenter: self).coordinate(with: [read, write], queue: Self.fileQueue) { error in
+                #if DEBUG
+                self.traceQuestion("access \(operation) error=\(error != nil)")
+                defer { self.traceQuestion("end \(operation)") }
+                #endif
                 let outcome = error.map { Outcome.notWritten($0.localizedDescription, copying: false) } ?? self.write(mine, over: base, bytes: bytes, at: write.url, choice: choice)
                 #if DEBUG
                 self.traceQuestion("save result \(Self.resultLine(outcome))")
@@ -1016,7 +1053,15 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         #endif
         let intent = NSFileAccessIntent.readingIntent(with: url, options: .withoutChanges)
         work { finish in
+            #if DEBUG
+            let operation = "read \(UUID().uuidString)"
+            self.traceQuestion("begin \(operation)")
+            #endif
             NSFileCoordinator(filePresenter: self).coordinate(with: [intent], queue: Self.fileQueue) { error in
+                #if DEBUG
+                self.traceQuestion("access \(operation) error=\(error != nil)")
+                defer { self.traceQuestion("end \(operation)") }
+                #endif
                 #if DEBUG
                 self.traceQuestion("begin change read")
                 #endif
@@ -1042,7 +1087,15 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         let intent = NSFileAccessIntent.readingIntent(with: original, options: .withoutChanges)
         work { finish in
             // Even when the coordinator fails, the file itself says whether it is still there.
-            NSFileCoordinator().coordinate(with: [intent], queue: Self.fileQueue) { _ in
+            #if DEBUG
+            let operation = "deletion \(UUID().uuidString)"
+            self.traceQuestion("begin \(operation)")
+            #endif
+            NSFileCoordinator().coordinate(with: [intent], queue: Self.fileQueue) { error in
+                #if DEBUG
+                self.traceQuestion("access \(operation) error=\(error != nil)")
+                defer { self.traceQuestion("end \(operation)") }
+                #endif
                 guard FileManager.default.fileExists(atPath: original.path) else { return finish(.deleted(from: original)) }
                 #if DEBUG
                 self.traceQuestion("begin deletion read")
@@ -1144,12 +1197,23 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         traceQuestion("coordinate recheck")
         #endif
         var result: Data?
+        #if DEBUG
+        let operation = "recheck \(UUID().uuidString)"
+        self.traceQuestion("begin \(operation)")
+        #endif
         NSFileCoordinator(filePresenter: self).coordinate(readingItemAt: url, options: .withoutChanges, error: nil) {
+            #if DEBUG
+            self.traceQuestion("access \(operation)")
+            defer { self.traceQuestion("end \(operation)") }
+            #endif
             #if DEBUG
             self.traceQuestion("begin recheck read")
             #endif
             result = try? Data(contentsOf: $0)
         }
+        #if DEBUG
+        self.traceQuestion("returned \(operation)")
+        #endif
         #if DEBUG
         traceQuestion("recheck read \(Self.sample(result))")
         #endif
@@ -1184,6 +1248,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
                         return actual == item.bytes
                     }
                     if matches(result.verified[key]) { continue }
+                    #if DEBUG
+                    self.traceQuestion("sibling write begin \(Self.sample(item.bytes))")
+                    #endif
                     let sibling = self.writeCopy(of: original, item: item)
                     #if DEBUG
                     self.traceQuestion("sibling write ok=\(sibling != nil) \(Self.sample(item.bytes))")
@@ -1276,6 +1343,10 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     // MARK: - Conflicts
 
     nonisolated private static func resolveVersions(at url: URL, matching approved: Data, or written: Data? = nil) {
+        #if DEBUG
+        appendQuestionTrace("doc resolveVersions begin \(sample(approved))")
+        defer { appendQuestionTrace("doc resolveVersions end \(sample(approved))") }
+        #endif
         for version in NSFileVersion.unresolvedConflictVersionsOfItem(at: url) ?? [] {
             if let bytes = readBytes(version.url), bytes == approved || bytes == written { version.isResolved = true }
         }
@@ -1283,12 +1354,19 @@ public final class NoteDocument: NSObject, NSFilePresenter {
 
     /// An unreadable version stays unresolved for a later notice. Neither it nor a duplicate can hide the next one.
     private func checkForConflictVersions() {
+        #if DEBUG
+        traceQuestion("checkForConflictVersions")
+        #endif
         guard !hasChoice else { return }
         let url = url, query = versionQuery, local = localBytes
         #if DEBUG
         traceQuestion("start version query \(query)")
         #endif
         Self.fileQueue.addOperation {
+            #if DEBUG
+            self.traceQuestion("version check begin")
+            defer { self.traceQuestion("version check end") }
+            #endif
             for other in NSFileVersion.unresolvedConflictVersionsOfItem(at: url) ?? [] {
                 guard let bytes = Self.readBytes(other.url), bytes != local,
                       let otherText = Self.decode(bytes) else { continue }
@@ -1470,6 +1548,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     nonisolated public var presentedItemOperationQueue: OperationQueue { .main }
 
     nonisolated public func presentedItemDidChange() {
+        #if DEBUG
+        traceQuestion("presentedItemDidChange")
+        #endif
         MainActor.assumeIsolated { fileChangedOnDisk() }
     }
 
@@ -1484,7 +1565,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// done and it is known which (`checkDeletion`).
     nonisolated public func accommodatePresentedItemDeletion(completionHandler: @escaping (Error?) -> Void) {
         #if DEBUG
-        traceQuestion("presenter deletion")
+        traceQuestion("accommodatePresentedItemDeletion")
         #endif
         isDeleted.withLock { $0 = true }
         completionHandler(nil)
@@ -1497,6 +1578,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     }
 
     nonisolated public func presentedItemDidGain(_ version: NSFileVersion) {
+        #if DEBUG
+        traceQuestion("presentedItemDidGain")
+        #endif
         MainActor.assumeIsolated {
             if isLoaded, !isClosed { checkForConflictVersions() }
         }
@@ -1510,13 +1594,19 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         #endif
         MainActor.assumeIsolated {
             saveNow()
-            if isWorking { whenIdle.append { completionHandler(nil) } } else { completionHandler(nil) }
+            let complete = {
+                #if DEBUG
+                self.traceQuestion("presenter save completion")
+                #endif
+                completionHandler(nil)
+            }
+            if isWorking { whenIdle.append(complete) } else { complete() }
         }
     }
 
     private func fileChangedOnDisk() {
         #if DEBUG
-        traceState("presenter change")
+        traceState("fileChangedOnDisk")
         #endif
         switch pending {
         case nil:

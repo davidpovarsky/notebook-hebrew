@@ -107,37 +107,73 @@ final class ConflictScreenTests: XCTestCase {
     }
 
     /// Trial only: how often no question comes, over many rounds.
-    func testStress() throws {
+    func testStress() throws { try stress(coordinated: false) }
+    func testStressCoordinated() throws { try stress(coordinated: true) }
+
+    private func stress(coordinated: Bool) throws {
         continueAfterFailure = true
         launch()
+        print("SCREEN run \(library.lastPathComponent) coordinated=\(coordinated)")
         typeWhileTheFileChanges(to: "SECOND VERSION from outside\n\nLast line\n")
         XCTAssertTrue(question.waitForExistence(timeout: 15))
-        var came = 0, missing = 0, noticed = 0
+        var came = 0, missing = 0, equal = 0, changedAgain = 0
+        var absent = 0, pending = 0, unknown = 0, missingAbsent = 0, missingPending = 0
         for number in 3..<103 {
             let answer = ["Keep Both", "Keep This Version", "Use the Other Version"][number % 3]
-            #if DEBUG
-            let started = Date().timeIntervalSince1970
-            #endif
-            try Data("VERSION \(number) from outside\n\nLast line\n".utf8).write(to: note)
-            #if DEBUG
-            let written = Date().timeIntervalSince1970
-            #endif
+            let version = "VERSION \(number) from outside\n\nLast line\n"
+            let start = Date().timeIntervalSince1970
+            let times: (Double, Double)
+            if coordinated {
+                times = try coordinatedWrite(version)
+            } else {
+                try Data(version.utf8).write(to: note)
+                times = (start, Date().timeIntervalSince1970)
+            }
+            let tap = Date().timeIntervalSince1970
             question.buttons[answer].tap()
-            #if DEBUG
-            print("SCREEN clock VERSION \(number) start=\(started) written=\(written) tapReturned=\(Date().timeIntervalSince1970)")
-            #endif
+            print("SCREEN clock VERSION \(number) coordinated=\(coordinated) start=\(start) writeStart=\(times.0) written=\(times.1) tapStart=\(tap) tapReturned=\(Date().timeIntervalSince1970)")
             pause(1.5)
             if question.waitForExistence(timeout: 12) { came += 1; continue }
+            let sampled = Date().timeIntervalSince1970
+            let trace = (try? String(contentsOfFile: "/tmp/stage5-question-trace.txt", encoding: .utf8)) ?? ""
+            let state = pendingConflict(in: trace, at: sampled)
             let shown = (app.textViews["Note"].firstMatch.value as? String ?? "").trimmingCharacters(in: .newlines)
-            let file = try String(contentsOf: note, encoding: .utf8).trimmingCharacters(in: .newlines)
-            if shown == file { noticed += 1 } else { missing += 1; shot("missing \(number)") }
-            print("SCREEN stress \(number) \(answer): no question, \(shown == file ? "answered" : "MISSING"), shown \(shown.prefix(30)), file \(file.prefix(30))")
-            for line in ((try? String(contentsOfFile: "/tmp/stage5-question-trace.txt", encoding: .utf8)) ?? "").split(separator: "\n").suffix(14) { print("SCREEN trace \(line)") }
+            let raw = try String(contentsOf: note, encoding: .utf8)
+            let file = raw.trimmingCharacters(in: .newlines)
+            if raw != version { changedAgain += 1 }
+            switch state {
+            case true?:
+                pending += 1
+                if shown != file { missingPending += 1 }
+            case false?:
+                absent += 1
+                if shown != file { missingAbsent += 1 }
+            case nil: unknown += 1
+            }
+            if shown == file { equal += 1 } else { missing += 1; shot("missing \(number)") }
+            print("SCREEN stress \(number) \(answer): no question, \(shown == file ? "equal" : "MISSING"), sampled=\(sampled) pending=\(String(describing: state)) fileStillN=\(raw == version) shown \(shown.prefix(30)), file \(file.prefix(30))")
+            for line in trace.split(separator: "\n").suffix(14) { print("SCREEN trace \(line)") }
             typeWhileTheFileChanges(to: "BETWEEN \(number) from outside\n\nLast line\n")
             guard question.exists else { print("SCREEN stress stopped at \(number)"); break }
         }
-        print("SCREEN STRESS came \(came) missing \(missing) noticed before \(noticed)")
+        print("SCREEN STRESS coordinated=\(coordinated) came \(came) missing \(missing) equal \(equal) no conflict pending \(absent) pending, no alert \(pending) unknown \(unknown) file no longer N \(changedAgain)")
+        print("SCREEN MISSING no conflict pending \(missingAbsent) pending, no alert \(missingPending) unknown \(missing - missingAbsent - missingPending)")
+        XCTAssertEqual(came + equal + missing, 100)
+        XCTAssertEqual(unknown, 0, "Document trace unavailable")
         XCTAssertEqual(missing, 0)
+        XCTAssertEqual(pending, 0, "Conflict pending without an alert")
+    }
+
+    // Each launch has a unique library. Ignore other documents and later changes during the timeout inspection.
+    private func pendingConflict(in trace: String, at time: Double) -> Bool? {
+        let marker = " screen \(library.lastPathComponent) pending="
+        for line in trace.split(separator: "\n").reversed() where line.contains(marker) {
+            guard let stamp = Double(line.prefix { $0 != " " }), stamp <= time else { continue }
+            if line.hasSuffix("pending=1") { return true }
+            if line.hasSuffix("pending=0") { return false }
+            return nil
+        }
+        return nil
     }
 
     /// Another note is opened while the next question is on its way: it isn't asked over that one.
@@ -231,11 +267,22 @@ final class ConflictScreenTests: XCTestCase {
 
     /// As another app does it: coordinated, so the note is told.
     private func write(_ text: String) {
+        do { _ = try coordinatedWrite(text) }
+        catch { XCTFail("SCREEN write failed \(error)") }
+    }
+
+    private func coordinatedWrite(_ text: String) throws -> (Double, Double) {
         var failure: NSError?
+        var result: Result<(Double, Double), Error>?
         NSFileCoordinator(filePresenter: nil).coordinate(writingItemAt: note, options: .forReplacing, error: &failure) { url in
-            do { try Data(text.utf8).write(to: url, options: .atomic) } catch { print("SCREEN write failed \(error)") }
+            result = Result {
+                let start = Date().timeIntervalSince1970
+                try Data(text.utf8).write(to: url, options: .atomic)
+                return (start, Date().timeIntervalSince1970)
+            }
         }
-        if let failure { print("SCREEN write not coordinated \(failure)") }
+        if let failure { throw failure }
+        return try XCTUnwrap(result).get()
     }
 
     private func answerWhateverIsLeft() {
