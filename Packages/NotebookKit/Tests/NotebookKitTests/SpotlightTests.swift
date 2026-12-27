@@ -227,19 +227,45 @@ final class SpotlightTests: XCTestCase {
         try await updated(workspace, since: updates)
         XCTAssertNil(spotlight.items[id + "/Travel/Gone.md"])
 
+        // Reopen the saved record so the stand-in can suspend the next update at its
+        // validation batch, before the real index asks search for a snapshot.
+        let pending = SpotlightIndex(store: spotlight, recordURL: record)
+        pending.source = index.source
+        pending.delay = .zero
+        workspace.spotlight = pending
+        let gate = AsyncStream<Void>.makeStream()
+        spotlight.validation.withLock { $0 = gate.stream }
+        defer { gate.continuation.finish() }
+
         // Nothing outside a location opens, whatever the identifier says.
         workspace.openSpotlightItem(id + "/../../etc/hosts")
         workspace.openSpotlightItem(UUID().uuidString + "/Travel/Kyoto trip.md")
         XCTAssertEqual(workspace.currentURL?.path, trip.path)
 
         // Moved before Spotlight heard of it: found by its name. (Once it has, the old item is gone from Spotlight.)
-        index.delay = .seconds(60)
+        XCTAssertTrue(pending.isUpdating)
+        pending.delay = .seconds(60)
+        try await until("zero-delay update waiting before snapshot") { self.spotlight.validation.withLock { $0 == nil } }
+        print("MT Spotlight held", pending.isUpdating, "updates", pending.updates, "donated", index.donated.keys.sorted())
         let moved = library.appendingPathComponent("Personal/Kyoto trip.md")
         try FileManager.default.moveItem(at: trip, to: moved)
         workspace.readAgain([library.appendingPathComponent("Travel"), library.appendingPathComponent("Personal")])
         try await until("the index has the moved note") { workspace.index.entry(for: moved) != nil }
+        let pick = id + "/Travel/Kyoto trip.md"
+        let destination = id + "/Personal/Kyoto trip.md"
+        print("MT Spotlight before release", "candidates", workspace.index.notes(named: moved.lastPathComponent).map(\.path),
+              "resolution", workspace.url(forSpotlightItem: pick)?.path as Any)
+        XCTAssertEqual(pending.updates, 0)
+        gate.continuation.finish()
+        // The move can have queued a second, long-delay update. Wait only for the held one.
+        try await until("held update completed") { pending.updates > 0 }
         workspace.open(doctor)
+        print("MT Spotlight after release", "updates", pending.updates, "donated", pending.donated.keys.sorted(),
+              "store", spotlight.items.keys.sorted(), "resolution", workspace.url(forSpotlightItem: pick)?.path as Any,
+              "surveying", workspace.isSurveying)
+        XCTAssertNotNil(pending.donated[destination])
         workspace.openSpotlightItem(id + "/Travel/Kyoto trip.md")
+        print("MT Spotlight opened", workspace.currentURL?.path as Any)
         XCTAssertEqual(workspace.currentURL?.path, moved.path)
     }
 
@@ -371,7 +397,17 @@ final class StandInSpotlight: SpotlightStore {
 
     var isAvailable: Bool { true }
 
+    let validation = Mutex<AsyncStream<Void>?>(nil)
+
     func apply(_ batch: SpotlightIndex.Batch, expected: Int?, state: Int) async throws {
+        if batch == SpotlightIndex.Batch(), expected != nil,
+           let gate = validation.withLock({ stream in
+               let held = stream
+               stream = nil
+               return held
+           }) {
+            for await _ in gate {}
+        }
         try contents.withLock { contents in
             if contents.failures > 0 {
                 contents.failures -= 1

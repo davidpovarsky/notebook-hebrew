@@ -292,6 +292,13 @@ extension EditorController {
             addTodoReminder(to: base, at: point)
             addTableItems(to: base, at: point)
         }
+        #if DEBUG
+        if MTCopy.active {
+            let hit = codeBlock(at: point)?.block.range
+            print("MT copy event=\(event.type) window=\(event.locationInWindow) point=\(point) visibleTop=\(visibleTop) hit=\(String(describing: hit))")
+            if let base { MTCopy.menu("beforeUpdate", base) } else { print("MT copy no base menu") }
+        }
+        #endif
         return base
     }
 
@@ -335,6 +342,9 @@ extension EditorController {
             #selector(NSText.selectAll(_:)): "⌘A",
         ]
         menu.update()
+        #if DEBUG
+        if MTCopy.active { MTCopy.menu("afterUpdate", menu) }
+        #endif
         var entries: [MenuEntry] = []
         var formatGoesNext = false
         for item in menu.items {
@@ -357,6 +367,9 @@ extension EditorController {
             entries.append(entry)
             if item.action == #selector(NSText.paste(_:)), syntax == .markdown, textView.isEditable { formatGoesNext = true }
         }
+        #if DEBUG
+        if MTCopy.active { print("MT copy glass menu=\(ObjectIdentifier(menu)) titles=\(entries.map(\.title))") }
+        #endif
         return entries
     }
 }

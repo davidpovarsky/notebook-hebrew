@@ -66,8 +66,22 @@ extension EditorController {
 #if os(macOS)
 extension MarkdownTextView {
     @objc func copyCodeBlock(_ sender: Any?) {
+        #if DEBUG
+        if MTCopy.active {
+            let offset = (sender as? NSMenuItem)?.representedObject as? Int
+            print("MT copy action entered sender=\(String(describing: offset)) hover=\(String(describing: controller?.layoutManager.copyButtonBlock))")
+        }
+        #endif
         guard let start = (sender as? NSMenuItem)?.representedObject as? Int ?? controller?.layoutManager.copyButtonBlock,
-              controller?.copyCode(at: start) == true else { return }
+              controller?.copyCode(at: start) == true else {
+            #if DEBUG
+            if MTCopy.active { print("MT copy action copiedBlock=false") }
+            #endif
+            return
+        }
+        #if DEBUG
+        if MTCopy.active { print("MT copy action copiedBlock=true offset=\(start)") }
+        #endif
         if sender is CodeCopyButton {
             copyButton.showCopied(true)
             NSAccessibility.post(element: copyButton, notification: .announcementRequested, userInfo: [.announcement: String(localized: "Copied", bundle: .module), .priority: NSAccessibilityPriorityLevel.high.rawValue])

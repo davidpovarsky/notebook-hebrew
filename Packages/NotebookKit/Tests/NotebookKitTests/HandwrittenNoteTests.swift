@@ -735,11 +735,90 @@ final class HandwrittenNoteTests: XCTestCase {
         context.fill(CGRect(x: 0, y: 0, width: context.width, height: context.height))
         context.scaleBy(x: scale, y: scale)
         page.draw(with: .mediaBox, to: context)
-        let text = TextRecognizer.recognize(try XCTUnwrap(context.makeImage())).lowercased()
+        let image = try XCTUnwrap(context.makeImage())
+        #if DEBUG && os(macOS)
+        let text = try traceOCR(image, page: "handwriting").lowercased()
+        let hebrew = [
+            "ביקור בספרייה העירונית",
+            "ביום שלישי יצאה הכיתה לביקור בספרייה.",
+            "הספרנית הציגה את מדפי הספרים החדשים.",
+            "התלמידים בחרו ספרים וקראו יחד בחצר.",
+            "בשעה שתיים חזרנו לבית הספר.",
+            "לקראת המפגש הבא",
+            "כל תלמיד יבחר סיפור קצר ויכתוב עליו.",
+            "אפשר להוסיף ציור או שאלה לדיון.",
+            "את הספרים יש להחזיר ביום חמישי."
+        ]
+        let english = [
+            "Visit to the town library",
+            "On Tuesday the class visited the library.",
+            "The librarian showed us the new books.",
+            "We chose books and read in the garden.",
+            "At two we went back to school.",
+            "For our next meeting",
+            "Choose a short story and write about it.",
+            "Bring a drawing or a question to discuss.",
+            "Please return the books on Thursday."
+        ]
+        _ = try traceOCR(printedPage(hebrew, rtl: true), page: "printed-he")
+        _ = try traceOCR(printedPage(english, rtl: false), page: "printed-en")
+        #else
+        let text = TextRecognizer.recognize(image).lowercased()
+        #endif
         for word in ["lecture", "eigenvalues", "summary", "direction"] {
             XCTAssertTrue(text.contains(word), "\(word) not read in: \(text)")
         }
     }
+
+    #if DEBUG && os(macOS)
+    private func printedPage(_ lines: [String], rtl: Bool) throws -> CGImage {
+        let page = try XCTUnwrap(CGContext(data: nil, width: 1414, height: 2000, bitsPerComponent: 8, bytesPerRow: 0,
+                                            space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue))
+        page.setFillColor(gray: 1, alpha: 1)
+        page.fill(CGRect(x: 0, y: 0, width: page.width, height: page.height))
+        page.setFillColor(gray: 0, alpha: 1)
+        for (i, text) in lines.enumerated() {
+            let font = try XCTUnwrap(CTFontCreateUIFontForLanguage(.system, i == 0 || i == 5 ? 62 : 48, nil))
+            let line = CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: [.init(kCTFontAttributeName as String): font]))
+            let offset = CTLineGetPenOffsetForFlush(line, rtl ? 1 : 0, 1214)
+            page.textPosition = CGPoint(x: 100 + offset, y: CGFloat(1800 - i * 98 - (i >= 5 ? 80 : 0)))
+            CTLineDraw(line, page)
+        }
+        return try XCTUnwrap(page.makeImage())
+    }
+
+    private func traceOCR(_ image: CGImage, page: String) throws -> String {
+        let w = image.width, h = image.height
+        let gray = try XCTUnwrap(CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w,
+                                            space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue))
+        gray.draw(image, in: CGRect(x: 0, y: 0, width: w, height: h))
+        let bytes = try XCTUnwrap(gray.data).assumingMemoryBound(to: UInt8.self)
+        var dark = 0
+        for i in 0..<(w * h) where bytes[i] < 128 { dark += 1 }
+        let app = NotebookLocalization.language
+        print("MT OCR page=\(page) pixels=\(w)x\(h) darkFraction=\(Double(dark) / Double(w * h)) app=\(app)")
+        // Remove the language even when it also occurs in the fixed fallbacks.
+        let appCode = Locale.Language(identifier: app).languageCode
+        let variants: [(String, [String]?)] = [
+            ("fork", nil),
+            ("no-he", [app, "en"].filter { Locale.Language(identifier: $0).languageCode?.identifier != "he" }),
+            ("no-app", ["he", "en"].filter { Locale.Language(identifier: $0).languageCode != appCode }),
+            ("original", [])
+        ]
+        var first = ""
+        for (mode, preferred) in variants {
+            for pass in 1...2 {
+                let tag = "MT OCR page=\(page) mode=\(mode) pass=\(pass)"
+                let probe = TextRecognizer.OCRProbe(tag: tag, preferred: preferred)
+                let text = autoreleasepool {
+                    TextRecognizer.probe.withValue(probe) { TextRecognizer.recognize(image) }
+                }
+                if mode == "fork" && pass == 1 { first = text }
+            }
+        }
+        return first
+    }
+    #endif
 
     // MARK: - Writing anew
 

@@ -46,6 +46,10 @@ final class MarkdownStyleAnimator: NSObject {
     /// How the characters an edit by the typing rules keeps looked, by where they are after it.
     private var kept: [(range: NSRange, look: Look)] = []
 
+    #if DEBUG && os(macOS)
+    var traceBold: ((String) -> Void)?
+    #endif
+
     static var isEnabled: Bool {
         #if os(macOS)
         !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
@@ -80,6 +84,9 @@ final class MarkdownStyleAnimator: NSObject {
             runs = changes(from: before, in: storage, edited: NSIntersectionRange(edited, scope))
             apply(0, to: storage)
         }
+        #if DEBUG && os(macOS)
+        traceBold?("restyle animates=\(animates) appliedZero=\(animates) kept=\(kept.count) runs=\(runs.map(\.range))")
+        #endif
         guard !runs.isEmpty else { return }
         self.storage = storage
         started = 0
@@ -124,6 +131,9 @@ final class MarkdownStyleAnimator: NSObject {
     }
 
     private func finish() {
+        #if DEBUG && os(macOS)
+        traceBold?("finish() runs=\(runs.count) firstFrame=\(started)")
+        #endif
         guard !runs.isEmpty else { return stop() }
         if let storage {
             storage.beginEditing()

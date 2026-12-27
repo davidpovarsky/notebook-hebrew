@@ -106,12 +106,21 @@ final class TypingRulesTests: XCTestCase {
     func testBoldThickensAndAlwaysGetsThere() {
         let h = EditorHarness("some words")
         h.caret(7)
+        let start = ContinuousClock.now
+        func trace(_ event: String) { print("MT bold t=\(start.duration(to: .now)) \(event)") }
+        #if DEBUG
+        h.editor.styleAnimator.traceBold = trace
+        defer { h.editor.styleAnimator.traceBold = nil }
+        #endif
+        trace("before weight=\(weight(h, at: 6)) reduceMotion=\(NSWorkspace.shared.accessibilityDisplayShouldReduceMotion) window=\(h.textView.window != nil)")
         h.textView.toggleBoldface(nil)
+        trace("after toggle weight=\(weight(h, at: 8))")
         XCTAssertEqual(h.text, "some **words**")
         // It starts from how the text looked...
         XCTAssertEqual(weight(h, at: 8), 400)
         // ...and ends bold, even where the screen doesn't draw (as here), when no frame comes.
         settle(h, until: { weight(h, at: 8) >= 590 }, timeout: 3)
+        trace("settled weight=\(weight(h, at: 8))")
         XCTAssertEqual(weight(h, at: 8), 590)
     }
 

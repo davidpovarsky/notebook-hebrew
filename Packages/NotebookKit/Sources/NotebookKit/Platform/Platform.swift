@@ -141,6 +141,22 @@ func openExternally(_ url: URL) {
 }
 
 #if os(macOS)
+#if DEBUG
+@MainActor
+enum MTCopy {
+    static var active = false
+    static func board(_ stage: String, _ board: NSPasteboard) {
+        print("MT copy \(stage) name=\(board.name.rawValue.debugDescription) count=\(board.changeCount) types=\((board.types ?? []).map(\.rawValue))")
+    }
+    static func menu(_ stage: String, _ menu: NSMenu) {
+        for (i, item) in menu.items.enumerated() {
+            let offset = item.representedObject as? Int
+            print("MT copy \(stage) menu=\(ObjectIdentifier(menu)) item=\(i) title=\(item.title.debugDescription) offset=\(String(describing: offset))")
+        }
+    }
+}
+#endif
+
 /// The pasteboard copying and pasting use: the general one, or in a debug build launched with
 /// `-NotebookPasteboard <name>` one of its own, so trying the app out leaves your clipboard alone.
 @MainActor
@@ -156,6 +172,17 @@ var appPasteboard: NSPasteboard {
 @MainActor
 func copyToPasteboard(_ string: String) {
     #if os(macOS)
+    #if DEBUG
+    if MTCopy.active {
+        let board = appPasteboard
+        MTCopy.board("write.before", board)
+        board.clearContents()
+        let written = board.setString(string, forType: .string)
+        let matches = written && board.string(forType: .string) == string
+        MTCopy.board("write.after setString=\(written) matches=\(matches)", board)
+        return
+    }
+    #endif
     appPasteboard.clearContents()
     appPasteboard.setString(string, forType: .string)
     #else

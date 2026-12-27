@@ -257,6 +257,14 @@ final class TextRecognizer {
         return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
     }
 
+    #if DEBUG && os(macOS)
+    struct OCRProbe: Sendable {
+        let tag: String
+        let preferred: [String]?
+    }
+    nonisolated static let probe = TaskLocal<OCRProbe?>(wrappedValue: nil)
+    #endif
+
     /// The lines of text Vision finds in a picture, top to bottom.
     nonisolated static func recognize(_ image: CGImage) -> String {
         let request = VNRecognizeTextRequest()
@@ -265,6 +273,25 @@ final class TextRecognizer {
         request.automaticallyDetectsLanguage = true
         // Prefer the app's language without requesting a language unavailable on this OS/runtime.
         // English remains available for mixed Hebrew/English notes, URLs and scanned documents.
+        #if DEBUG && os(macOS)
+        let trace = probe.get()
+        let available = Result { try request.supportedRecognitionLanguages() }
+        if let trace {
+            switch available {
+            case .success(let supported): print("\(trace.tag) supported=\(supported)")
+            case .failure(let error): print("\(trace.tag) supportError=\(String(describing: error as NSError).debugDescription)")
+            }
+        }
+        let preferred = trace?.preferred ?? [NotebookLocalization.language, "he", "en"]
+        if case .success(let supported) = available {
+            let languages = preferred.compactMap { language in
+                supported.first { $0 == language || $0.hasPrefix(language + "-") }
+            }
+            var seen = Set<String>()
+            let unique = languages.filter { seen.insert($0).inserted }
+            if !unique.isEmpty { request.recognitionLanguages = unique }
+        }
+        #else
         if let supported = try? request.supportedRecognitionLanguages() {
             let preferred = [NotebookLocalization.language, "he", "en"]
             let languages = preferred.compactMap { language in
@@ -274,8 +301,29 @@ final class TextRecognizer {
             let unique = languages.filter { seen.insert($0).inserted }
             if !unique.isEmpty { request.recognitionLanguages = unique }
         }
+        #endif
         let handler = VNImageRequestHandler(cgImage: image)
+        #if DEBUG && os(macOS)
+        if let trace {
+            print("\(trace.tag) revision=\(request.revision) preferred=\(preferred) languages=\(request.recognitionLanguages)")
+        }
+        let result = Result { try handler.perform([request]) }
+        if let trace {
+            switch result {
+            case .success: print("\(trace.tag) error=none")
+            case .failure(let error): print("\(trace.tag) error=\(String(describing: error as NSError).debugDescription)")
+            }
+            let observations = request.results ?? []
+            print("\(trace.tag) observations=\(observations.count)")
+            for (i, observation) in observations.enumerated() {
+                let raw = observation.topCandidates(1).first?.string
+                print("\(trace.tag) line=\(i) raw=\(raw?.debugDescription ?? "<no candidate>")")
+            }
+        }
+        if case .failure = result { return "" }
+        #else
         guard (try? handler.perform([request])) != nil else { return "" }
+        #endif
         return (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
     }
 

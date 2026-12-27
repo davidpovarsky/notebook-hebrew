@@ -114,8 +114,31 @@ final class CodeBlockTests: XCTestCase {
         XCTAssertTrue(button.isHidden, "nor on its source while you edit it")
     }
 
+    #if DEBUG
+    func testGeneralAndNamedPasteboards() {
+        let named = NSPasteboard(name: NSPasteboard.Name("notebook-mt-\(UUID().uuidString)"))
+        defer { named.releaseGlobally() }
+        for board in [NSPasteboard.general, named] {
+            let value = "Notebook test \(UUID().uuidString)"
+            MTCopy.board("probe.before", board)
+            board.clearContents()
+            let ok = board.setString(value, forType: .string)
+            let matches = ok && board.string(forType: .string) == value
+            MTCopy.board("probe.after setString=\(ok) matches=\(matches)", board)
+            XCTAssertTrue(ok)
+            XCTAssertTrue(matches)
+        }
+    }
+    #endif
+
     func testContextMenuOfACodeBlockCopiesTheCode() throws {
         let h = EditorHarness(code)
+        #if DEBUG
+        MTCopy.active = true
+        defer { MTCopy.active = false }
+        MTCopy.board("click.general", .general)
+        MTCopy.board("click.app", appPasteboard)
+        #endif
         let point = h.textView.convert(h.point(of: h.range(of: "print").location), to: nil)
         // A right-click opens the menu in glass; the AppKit menu it is made from is what VoiceOver's Show Menu gets, here
         // asked for by a click of another button.
@@ -132,8 +155,17 @@ final class CodeBlockTests: XCTestCase {
         let item = try XCTUnwrap(menu.items.first)
         XCTAssertEqual(item.title, "Copy Code")
         NSPasteboard.general.clearContents()
+        #if DEBUG
+        MTCopy.board("action.before.general", .general)
+        MTCopy.board("action.before.app", appPasteboard)
+        #endif
         h.textView.copyCodeBlock(item)
-        XCTAssertEqual(NSPasteboard.general.string(forType: .string), "let a = 1\n\nprint(a)")
+        let matches = NSPasteboard.general.string(forType: .string) == "let a = 1\n\nprint(a)"
+        #if DEBUG
+        MTCopy.board("action.after.general matches=\(matches)", .general)
+        MTCopy.board("action.after.app", appPasteboard)
+        #endif
+        XCTAssertTrue(matches, "Copy Code should put the fixture text on the general pasteboard")
 
         let outside = h.textView.convert(h.point(of: h.range(of: "After").location), to: nil)
         let plain = try XCTUnwrap(NSEvent.mouseEvent(with: .otherMouseDown, location: outside, modifierFlags: [], timestamp: 0,
