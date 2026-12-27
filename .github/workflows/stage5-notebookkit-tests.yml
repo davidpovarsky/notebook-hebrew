@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "2badabfe0a0ced7c34eccaa0ba32f67d2ecf6733", persist-credentials: false }
+        with: { ref: "6eb3f38b1296372e0e8809941f9aba23f936bbad", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
@@ -65,7 +65,7 @@ jobs:
     timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "d5a80c86fbfb377b92d30878659a4b32032df7fc", persist-credentials: false }
+        with: { ref: "62ebb655783e97855e9ea2c55d390f17a162432f", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
@@ -75,25 +75,31 @@ jobs:
             COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO build > "$T/b.log" 2>&1; echo "build $?"; grep -E "error:" "$T/b.log" | sort -u | head
           A="$T/dd/Build/Products/Debug/Notebook.app"; [ -d "$A" ] || exit 1; codesign --force --deep -s - "$A"
           ask() { osascript -e "tell application \"System Events\" to tell (first process whose unix id is $PID) to $1" 2>&1; }
-          up() { [ "$(ask 'exists (first button of sheet 1 of window 1 whose name is "Keep Both")')" = true ]; }
-          until_up() { for i in $(seq 40); do up && return 0; perl -e 'select(undef,undef,undef,0.25)'; done; return 1; }
+          blue() { screencapture -x -R 405,390,12,12 "$T/spot.png" && sips -s format bmp "$T/spot.png" --out "$T/spot.bmp" >/dev/null 2>&1; python3 -c 'import sys,struct
+          d=open(sys.argv[1],"rb").read(); o=struct.unpack("<I",d[10:14])[0]; b,g,r=d[o],d[o+1],d[o+2]; print(r,g,b); sys.exit(0 if b>r+50 and b>100 else 1)' "$T/spot.bmp"; }
+          up() { blue > /dev/null; }
+          until_up() { for i in $(seq 40); do up && return 0; sleep 0.25; done; return 1; }
           shot() { screencapture -x "$T/shots/$CASE-$1.png"; }
-          rest() { perl -e "select(undef,undef,undef,$1)"; }
+          rest() { sleep "$1"; }
           outside() { printf "$1" > "$T/new"; mv -f "$T/new" "$L/Test.md"; }
           files() { find "$L" "$HOME/Library/Application Support" -name "*.md" -newer "$T/mark" 2>/dev/null | while read -r f; do echo "$CASE FILE $(basename "$f"): $(tr '\n' '~' < "$f")"; done; }
-          begin() { CASE=$1; L="$T/lib-$CASE"; mkdir -p "$L"; touch "$T/mark"; rest 1.1; printf 'First line of the note\n\nLast line\n' > "$L/Test.md"; : > "$T/cmd-$CASE"
+          begin() { CASE=$1; L="$T/lib-$CASE"; mkdir -p "$L"; touch "$T/mark"; sleep 1.1; printf 'First line of the note\n\nLast line\n' > "$L/Test.md"; : > "$T/cmd-$CASE"
             "$A/Contents/MacOS/Notebook" -NotebookLibrary "$L" -NotebookLibraryName Library -NotebookTips hide -AppleLanguages "(en)" -AppleLocale en_US -ApplePersistenceIgnoreState YES -debugCommandFile "$T/cmd-$CASE" > "$T/app.log" 2>&1 & PID=$!
             rest 12; ask "set frontmost to true"; printf 'open Test.md\nwait 2\nfocus\n' >> "$T/cmd-$CASE"; rest 4; shot 0-open
             ( rest 1.5; outside 'SECOND VERSION from outside\n\nLast line\n' ) &
             osascript -e "tell application \"System Events\"" -e "set frontmost of (first process whose unix id is $PID) to true" -e "repeat 45 times" -e "keystroke \"typed \"" -e "delay 0.05" -e "end repeat" -e "end tell"
             if until_up; then echo "$CASE question up"; else echo "$CASE NO QUESTION"; ask "get entire contents of window 1" | cut -c1-600; fi; shot 1-question; }
-          keep() { echo "$CASE click: $(ask 'click button "Keep Both" of sheet 1 of window 1' | cut -c1-120)"; }
+          at() { osascript -e "tell application \"System Events\" to click at {512, $1}" 2>&1 | cut -c1-80; }
+          keep() { echo "$CASE click: $(at 397)"; }
           rest_of() { for n in 1 2 3 4; do until_up || return; shot "again-$n"; echo "$CASE answered again $n"; keep; rest 2; done; echo "$CASE NEVER ENDS"; }
           end() { rest 3; shot end; files; ask "keystroke \"q\" using command down"; rest 3; kill -0 $PID 2>/dev/null && { echo "$CASE still running after quit"; shot after-quit; kill $PID; }; echo "$CASE after quit"; files; }
           begin again; outside 'THIRD VERSION from outside\n\nLast line\n'; rest 4; shot 2-changed-under-question; up && echo "again: question still up"; keep; rest 2; shot 3-after-answer; up && echo "again: a question after the answer"; rest_of; end
-          press() { echo "$CASE click $1: $(ask "click button \"$1\" of sheet 1 of window 1" | cut -c1-100)"; }
-          gone() { for i in $(seq 40); do up || return 0; perl -e 'select(undef,undef,undef,0.1)'; done; return 1; }
-          several() { begin "$1"; for n in 3 4 5; do outside "VERSION $n from outside\n\nLast line\n"; press "$2"; gone && echo "$CASE $n: answered question left"; until_up && echo "$CASE $n: A NEW QUESTION CAME" || echo "$CASE $n: NO NEW QUESTION"; shot "$n-new-question"; done
+          press() { case "$1" in "Keep Both") y=397;; "Keep This Version") y=431;; *) y=465;; esac; echo "$CASE click $1: $(at $y)"; }
+          copied() { for i in $(seq 40); do grep -lq "$1" "$L"/Test\ *.md 2>/dev/null && return 0; sleep 0.25; done; return 1; }
+          ANSWERED="SECOND VERSION"
+          several() { begin "$1"; ANSWERED="SECOND VERSION"; for n in 3 4 5 6 7 8 9 10; do outside "VERSION $n from outside\n\nLast line\n"; press "$2"
+            copied "$ANSWERED" && echo "$CASE $n: the answered version is in a copy" || echo "$CASE $n: THE ANSWERED VERSION IS IN NO COPY"; ANSWERED="VERSION $n from"; sleep 2
+            until_up && echo "$CASE $n: A NEW QUESTION CAME" || echo "$CASE $n: NO NEW QUESTION, file $(head -1 "$L/Test.md")"; [ $n -lt 6 ] && shot "$n-new-question"; done
             press "$2"; rest 6; up && echo "$CASE: ONE QUESTION TOO MANY" || echo "$CASE: no question left"; end; }
           several both "Keep Both"; several this "Keep This Version"; several other "Use the Other Version"
           begin switch; printf 'Other note\n' > "$L/Other.md"; rest 3; outside 'THIRD VERSION from outside\n\nLast line\n'; press "Keep Both"; printf 'open Other.md\n' >> "$T/cmd-$CASE"; rest 6; shot 2-other-note
