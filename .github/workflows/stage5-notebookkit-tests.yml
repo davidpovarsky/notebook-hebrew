@@ -17,12 +17,12 @@ env:
 
 jobs:
   plain-mac:
-    name: Trace four tests, then the test fixes
+    name: Copy Code and Spotlight batch tests, before and after
     runs-on: xcode-27
-    timeout-minutes: 110
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "6aa0c6029b795424a5e91fa640ec7f0f6e2eb65c", persist-credentials: false }
+        with: { ref: "f3b232abf8dd00224dbdc00a7468cb89d6ddddde", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
@@ -33,14 +33,10 @@ jobs:
           export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
           run() { perl -e 'alarm 900; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$2" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1
             echo "$1 $2 exit $? $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -aE "^Test Case .* failed" "$RUNNER_TEMP/o.log" | sed 's/^/  /'; grep -a "error: -" "$RUNNER_TEMP/o.log" | sed 's/^.*Tests\//  /' | cut -c1-330 | head -30; }
-          mt() { grep -a "^MT " "$RUNNER_TEMP/o.log" | cut -c1-900 | head -${1:-60}; }
-          for n in 1 2; do run TRACE TypingRulesTests/testBoldThickensAndAlwaysGetsThere; mt; done
-          run TRACE SpotlightTests/testANotePickedInSpotlightOpens; mt
-          run TRACE CodeBlockTests/testContextMenuOfACodeBlockCopiesTheCode; mt 80
-          run TRACE CodeBlockTests/testGeneralAndNamedPasteboards; mt
-          run TRACE HandwrittenNoteTests/testSearchReadsTheHandwriting; mt 120
-          git fetch -q --depth 1 origin b63d1c2901e5db6e513f7532e965f3c064bcd7ea && git checkout -q -f b63d1c2901e5db6e513f7532e965f3c064bcd7ea && git log --oneline -1
+          for n in $(seq 15); do run BEFORE SpotlightTests; done
+          for n in 1 2 3; do run BEFORE CodeBlockTests; done
+          git fetch -q --depth 1 origin e5fa8bbb452a402e81b570aa260f0a358608d1d2 && git checkout -q -f e5fa8bbb452a402e81b570aa260f0a358608d1d2 && git log --oneline -1
           (cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- \
             build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40)
-          for n in 1 2 3 4 5; do run FIXED SpotlightTests; done
-          for c in $(cd Packages/NotebookKit/Tests/NotebookKitTests; grep -l "setLibrary" *Tests.swift | sed 's/\.swift//') TypingRulesTests; do run FIXED $c; done
+          for n in $(seq 15); do run AFTER SpotlightTests; done
+          for n in 1 2 3; do run AFTER CodeBlockTests; done
