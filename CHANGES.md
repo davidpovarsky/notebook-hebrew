@@ -278,6 +278,11 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   clear screen, and once a second while a question is open, looks whether an alert is up, showing it again if not.
   Don't go back to `task(id:)`. An answer underway isn't asked again. Tests:
   `testKB2ScreenAsksAfterBrieflyClearingConflict` and `testKB2ScreenWaitsForAnAnswerUnderway`.
+  The first goes through the same moment, but the fault is a race inside SwiftUI, so it doesn't fail on every run
+  without the fix. Only many rounds on an iPad show it.
+- **Known limits of the question:** A file that never stops changing puts the question off, and with it the copy
+  kept for a failed save; what you typed stays in the open note. Another sheet or alert on the screen makes the
+  question wait until it is closed.
 - If an old button fires while a new question is being prepared, the worker may already have read
   an empty or short file mid-write. Recheck before publishing. Keep the draft and displaced bytes,
   reject the old answer and ask once about the completed file (`testKB2TapDuringDeliveryOfPartialRecheck`).
