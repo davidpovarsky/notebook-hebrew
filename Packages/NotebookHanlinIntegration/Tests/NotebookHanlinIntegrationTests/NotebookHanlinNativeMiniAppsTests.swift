@@ -4,6 +4,7 @@ import HanlinMiniAppCore
 import HanlinMiniAppsUI
 import SwiftData
 import SwiftUI
+import UIKit
 import XCTest
 @testable import AI_Hanlin
 @testable import NotebookHanlinIntegration
@@ -49,6 +50,49 @@ final class NotebookHanlinNativeMiniAppsTests: XCTestCase {
         XCTAssertTrue(HanlinApplicationContextRegistry.soleContext() === original)
         XCTAssertEqual(try original.conversations(), before)
         XCTAssertFalse(original.modelContainer.mainContext.hasChanges)
+    }
+
+    func testTheAppsOfferedForSelectedTextOpenWithIt() async throws {
+        let original = try originalApplication()
+        _ = try await NotebookHanlinApplication.shared.launchableMiniAppsLibrary(text: "שלום")
+        let offered = try await original.miniAppsServices().catalog()
+            .filter { HanlinMiniAppHost.shared.acceptsTextInput($0) }.map(\.id.rawValue)
+        XCTAssertTrue(Set(offered).isSuperset(of: ["nativeapp.sefaria", "nativeapp.textstudio", "nativeapp.wikipedia"]),
+                      "\(offered)")
+        XCTAssertFalse(original.modelContainer.mainContext.hasChanges)
+    }
+
+    /// It was a full screen with the close button in the middle of Hanlin's own menus.
+    func testTheAddOnsAreASheetWithOnlyCloseAndSearchOnTop() async throws {
+        _ = try originalApplication()
+        let view = try await NotebookHanlinApplication.shared.launchableMiniAppsLibrary()
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let previous = scene.keyWindow
+        let window = UIWindow(windowScene: scene)
+        let host = UIHostingController(rootView: Color.clear
+            .notebookMiniAppsSheet(.constant(NotebookMiniAppsLibrary(view: view))))
+        window.rootViewController = host
+        window.makeKeyAndVisible()
+        defer {
+            window.isHidden = true
+            previous?.makeKey()
+        }
+        func bar(in view: UIView) -> UINavigationBar? {
+            view as? UINavigationBar ?? view.subviews.lazy.compactMap(bar).first
+        }
+        var item: UINavigationItem?
+        for _ in 0..<100 {
+            // The title comes with the catalog; the placeholder before it has none.
+            if let sheet = host.presentedViewController, let top = bar(in: sheet.view)?.topItem,
+               top.title?.isEmpty == false { item = top; break }
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        let sheet = try XCTUnwrap(host.presentedViewController)
+        XCTAssertFalse([.fullScreen, .overFullScreen].contains(sheet.modalPresentationStyle))
+        let top = try XCTUnwrap(item, "The catalog did not load")
+        XCTAssertEqual(top.leadingItemGroups.flatMap(\.barButtonItems).count, 1, "Close, at the side")
+        XCTAssertEqual(top.trailingItemGroups.flatMap(\.barButtonItems).count, 0)
+        XCTAssertNotNil(top.searchController)
     }
 
     func testNativeAdmissionClosesWithoutAConversationRegistration() throws {

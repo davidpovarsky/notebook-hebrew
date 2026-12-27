@@ -128,10 +128,11 @@ public final class NotebookHanlinApplication {
     }
 
     #if canImport(AI_Hanlin) && canImport(UIKit)
-    @ObservationIgnored private let miniAppsBrowser = PassthroughSubject<NotebookWorkspacePresentationScope, Never>()
+    @ObservationIgnored private let miniAppsBrowser = PassthroughSubject<NotebookMiniAppsBrowserRequest, Never>()
 
-    /// Use the original launcher, with no document filter or insertion callback.
-    func launchableMiniAppsLibrary() async throws -> AnyView {
+    /// Use the original launcher, with no document filter or insertion callback. With the words selected in a note, it
+    /// shows the apps that open with a text and gives them to the one chosen.
+    func launchableMiniAppsLibrary(text: String? = nil) async throws -> AnyView {
         // HanlinMiniAppsApp/MiniAppsLibrary.swift aliases this exact card grid.
         // Its own provider presents tools in-process. Only the note insertion
         // sheet below uses the filtered, selection-oriented library.
@@ -140,7 +141,7 @@ public final class NotebookHanlinApplication {
         guard try requireNativeMiniAppsContext() === original else {
             throw NotebookHanlinProductionError.retiredApplication
         }
-        return AnyView(NotebookMiniAppsGrid().hanlinApplicationContext(original))
+        return AnyView(NotebookMiniAppsGrid(text: text).hanlinApplicationContext(original))
     }
 
     public var miniAppsBrowserExtension: NotebookWorkspaceExtension {
@@ -148,14 +149,18 @@ public final class NotebookHanlinApplication {
             title: String(localized: "Mini Apps", bundle: .module),
             systemImage: "square.grid.2x2",
             onScopedInvoke: { [weak self] selection, workspace, scope in
-                // Browsing never retains document access or passes text to a tool.
+                // Browsing never retains document access or passes text to a tool. Only Add-Ons on selected text and
+                // in the writing bar does, with a copy of the words (`openingText`).
                 if case .success(let binding) = selection { binding.invalidate() }
                 guard scope.containsEditor(in: workspace) else { return }
-                self?.miniAppsBrowser.send(scope)
+                self?.miniAppsBrowser.send(.init(scope: scope, text: nil))
             }
         ) { content, workspace, scope in
             NotebookMiniAppsBrowserRoot(content: content, scope: scope, workspace: workspace,
                 requests: self.miniAppsBrowser, makeLibrary: self.launchableMiniAppsLibrary)
+        }
+        .openingText { [weak self] text, _, scope in
+            self?.miniAppsBrowser.send(.init(scope: scope, text: text))
         }
     }
 
@@ -310,54 +315,70 @@ private struct NotebookHanlinSettingsPage: View {
 #endif
 
 #if canImport(AI_Hanlin) && canImport(UIKit)
+/// The library asked for in one window, with the words selected there or none.
+struct NotebookMiniAppsBrowserRequest {
+    let scope: NotebookWorkspacePresentationScope
+    let text: String?
+}
+
 @MainActor
 private struct NotebookMiniAppsGrid: View {
+    let text: String?
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        HanlinMiniAppsCatalogView(navigationControl: .close(action: { dismiss() }))
+        HanlinMiniAppsCatalogView(navigationControl: .close(action: { dismiss() }), inputText: text,
+                                  showsManagement: false)
+    }
+}
+
+/// The add-ons over the note, never a full screen. A form's size, not the page's of `DocumentScreen` and `FileRows`:
+/// on an iPad held upright a page fills the window's width.
+struct NotebookMiniAppsLibrary: Identifiable {
+    let id = UUID()
+    let view: AnyView
+}
+
+extension View {
+    func notebookMiniAppsSheet(_ library: Binding<NotebookMiniAppsLibrary?>) -> some View {
+        sheet(item: library) { $0.view.presentationSizing(.form) }
     }
 }
 
 @MainActor
 private struct NotebookMiniAppsBrowserRoot: View {
-    struct Library: Identifiable {
-        let id = UUID()
-        let view: AnyView
-    }
-
     let content: AnyView
     let scope: NotebookWorkspacePresentationScope
     let workspace: Workspace
-    let requests: PassthroughSubject<NotebookWorkspacePresentationScope, Never>
-    let makeLibrary: @MainActor () async throws -> AnyView
+    let requests: PassthroughSubject<NotebookMiniAppsBrowserRequest, Never>
+    let makeLibrary: @MainActor (String?) async throws -> AnyView
     @State private var request: UUID?
-    @State private var library: Library?
+    @State private var text: String?
+    @State private var library: NotebookMiniAppsLibrary?
     @State private var showsError = false
 
     var body: some View {
         content
-            .onReceive(requests) { origin in
-                guard origin === scope, request == nil, library == nil, !showsError else { return }
+            .onReceive(requests) { asked in
+                guard asked.scope === scope, request == nil, library == nil, !showsError else { return }
+                text = asked.text
                 request = UUID()
             }
             .task(id: request) {
                 guard let current = request else { return }
                 defer { if request == current { request = nil } }
                 do {
-                    let view = try await makeLibrary()
+                    let view = try await makeLibrary(text)
                     try Task.checkCancellation()
                     guard request == current, scope.containsEditor(in: workspace) else { return }
-                    library = Library(view: view)
+                    library = NotebookMiniAppsLibrary(view: view)
                 } catch is CancellationError {
                     return
                 } catch {
                     if !Task.isCancelled && request == current { showsError = true }
                 }
             }
-            .fullScreenCover(item: $library) { presented in
-                presented.view
-            }
+            .notebookMiniAppsSheet($library)
             .alert(String(localized: "Mini Apps Unavailable", bundle: .module), isPresented: $showsError) {
                 Button(String(localized: "OK", bundle: .module), role: .cancel) {}
             }

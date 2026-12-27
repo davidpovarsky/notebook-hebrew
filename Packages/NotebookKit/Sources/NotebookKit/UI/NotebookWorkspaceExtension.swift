@@ -121,6 +121,8 @@ public struct NotebookWorkspaceExtension {
     private var linkScheme: String?
     private var onOpenLink: (@MainActor (String, Result<NotebookWorkspaceEditBinding, NotebookWorkspaceEditError>, Workspace, NotebookWorkspacePresentationScope) -> Void)?
 
+    private var onOpenText: (@MainActor (String?, Workspace, NotebookWorkspacePresentationScope) -> Void)?
+
     public init<Decorated: View>(title: String, systemImage: String,
         onInvoke: @escaping @MainActor (Result<NotebookWorkspaceEditBinding, NotebookWorkspaceEditError>) -> Void,
         @ViewBuilder decorate: @escaping @MainActor (AnyView, Workspace) -> Decorated) {
@@ -203,6 +205,28 @@ public struct NotebookWorkspaceExtension {
         do { onOpenLink(address, .success(try workspace.captureNativeSelection()), workspace, scope) }
         catch { onOpenLink(address, .failure(error as? NotebookWorkspaceEditError ?? .noActiveNote), workspace, scope) }
         return true
+    }
+
+    /// Puts the host in the menu of selected text and in the bar above the keyboard, as Add-Ons. It gets the words
+    /// selected, without their Markdown, or nil where nothing is, with the same originating root as the action. The
+    /// words are a copy: they are no capability to read or change the note.
+    public func openingText(
+        _ open: @escaping @MainActor (String?, Workspace, NotebookWorkspacePresentationScope) -> Void
+    ) -> NotebookWorkspaceExtension {
+        var opening = self
+        opening.onOpenText = open
+        return opening
+    }
+
+    /// Only in the window the editor is in.
+    func opensText(in workspace: Workspace) -> Bool {
+        guard onOpenText != nil, let scope else { return false }
+        return scope.containsEditor(in: workspace)
+    }
+
+    func openText(_ text: String?, in workspace: Workspace) {
+        guard let onOpenText, let scope, scope.containsEditor(in: workspace) else { return }
+        onOpenText(text, workspace, scope)
     }
 
     func root(_ content: AnyView, workspace: Workspace) -> AnyView {
