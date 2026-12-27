@@ -325,6 +325,30 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   come down, and shows the cloud again, not a failure. The ring stays left to right, or it would start at the bottom in
   Hebrew. Tests: `ICloudDownloadTests`. Real iCloud progress and stopping can only be tried on a device.
 
+## Text recognition
+
+### 2026-12-27: A failed reading isn't a file without text
+
+- **Before:** An error from Vision was saved as a reading without text, and a scan with a page that failed as
+  finished, so search didn't find the words and the file wasn't read again until it changed. A PDF that lost pages
+  while it waited to be read could crash the app.
+- **Now:** `TextRecognizer.swift` keeps earlier words as a fallback when a changed file fails. A restored version
+  with no eligible try drops an unrelated result. Recognition can retry on a later indexing pass, at most two
+  starts per path, date and size per launch. A failure or interruption after starting requires a new request at
+  least a minute later. Locked PDFs and detected version mismatches are skipped without spending a try.
+  `SearchIndex.swift` checks PDF size as well as date.
+- **Why:** One bad moment hid words until the file changed. Repeating successful pages wastes battery.
+- **Don't break:** Keep one worker, the power and heat waits, and the version checks after waiting and before
+  accepting results. Keep page numbers and replace successful slots even when blank. Drawings fall back to their
+  pictures. Tiny or undecodable pictures are finished. See `SearchTests.testPictureReplacedDuringRecognitionDoesNotSpendATry`,
+  `testStoppingTwoStartedScansExhaustsTheVersion` and `testRestoringAnExhaustedVersionDoesNotShowItsReplacement`.
+  Keep the worker at utility priority, whoever starts it: as a plain task it took the main thread's when the
+  setting was turned on, and competed with typing. Test: `SearchTests.testReadingStaysOffTheMainThreadAtLowPriority`.
+- **Known limits:** Old empty readings remain cached until the file changes. Searchable partial scans use size −1
+  in the same four fields. Within a launch, retries skip successful pages including blanks. After relaunch, a
+  matching date reuses nonempty slots even if the size changed. Vision's supported languages did not include
+  Hebrew on macOS 27.0.1, macOS 27.3.1 or the iOS 27.2 Simulator.
+
 ## Folder scans
 
 ### 2026-12-27: Keep a late scan from replacing a newer folder listing

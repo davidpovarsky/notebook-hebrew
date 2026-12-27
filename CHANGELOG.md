@@ -79,6 +79,7 @@ versions follow [semantic versioning](https://semver.org).
 - Deleting a repeating to-do just after checking it off now keeps the next one.
 - Fixed a case where changing one to-do could make a later action on an identical one change the wrong to-do.
 - Fixed a crash when deleting the last to-do in a note without a final line break.
+- If text recognition fails, search keeps earlier words and can try again on a later indexing pass.
 - Fixed a cause of slow typing in plain Hebrew paragraphs in longer notes.
 - Fixed a case where dismissing a blank to-do that failed to save could delete another to-do and the text under it.
 - On iPad and iPhone, the Apple Notes folder is in the sidebar once, instead of once more after every update of the app.

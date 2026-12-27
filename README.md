@@ -288,8 +288,8 @@ Search runs in the background on every core, a few milliseconds a letter even in
 waits for it; the results stay until the new ones are there. Notebook keeps what it has read between launches, so search
 finds everything the moment it opens, and then reads only the notes and PDFs that changed since; the very first time,
 while it is still reading your files, it finds what it has read so far. Pictures, scans and drawings are read on your
-Mac, iPhone or iPad with Apple's own text recognition, in the background and once each; Settings › General › Search
-turns it off.
+Mac, iPhone or iPad with Apple's own text recognition in the background. If a reading fails, Notebook keeps the words
+it found before and can try again later. Settings › General › Search turns it off.
 
 Your notes are in Spotlight too, on the Mac and on iPhone and iPad: it finds a note by its name or any word in it, with
 its first lines and its folder, and picking it opens it in Notebook. Search in App takes the words to ⌘K. Notes in
