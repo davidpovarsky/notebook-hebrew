@@ -351,3 +351,6 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 - Trial D restores d5bf93a3's revision per publication. Record the alert body, question reads,
   task ID comparisons and starts to separate a missing evaluation from a missing task. Keep B's
   test clocks, presenter trace, assistant-free host and both stress methods unchanged.
+- Trial testStressAnswered waits for a real button and an accepted decision. Only for this DEBUG
+  fixture, hold dispatch of the answer's save until the runner starts its coordinated replacement.
+  Count each choice separately. Keep both earlier stress tests and their normal scheduling.

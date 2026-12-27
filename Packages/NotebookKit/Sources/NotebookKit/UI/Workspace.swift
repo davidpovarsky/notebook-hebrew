@@ -3476,6 +3476,12 @@ struct ConflictAlert: ViewModifier {
             } while Self.isAnyOnScreen
             asked = current
             isShown = true
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-NotebookStressAnswered"),
+               let item = workspace.conflictQuestion(at: asked.revision), asked.note == ObjectIdentifier(item.document) {
+                item.document.traceQuestion("request \(NoteDocument.sample(item.conflict.bytes))")
+            }
+            #endif
         }
     }
 
