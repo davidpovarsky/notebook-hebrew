@@ -1701,6 +1701,44 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
     func testKB2ScreenAsksAgainInAFileWindowAfterKeepThis() async throws { try await kbFileWindow("Keep This Version") }
     func testKB2ScreenAsksAgainInAFileWindowAfterUseOther() async throws { try await kbFileWindow("Use the Other Version") }
 
+    /// Embedded content takes its time before the answer is done: the same question doesn't come back meanwhile.
+    func testKB2ScreenWaitsForAnAnswerUnderway() async throws {
+        let c = try await kbEmbedded()
+        let window = kbQuestionWindow(c.workspace)
+        try await until { window.attachedSheet != nil }
+        let renderer = try XCTUnwrap(c.renderer)
+        renderer.suspend = true
+        try kbPress("Keep Both", in: XCTUnwrap(window.attachedSheet))
+        try await until { renderer.gate != nil && window.attachedSheet == nil }
+        XCTAssertNotNil(c.note.conflict)
+        try await Task.sleep(for: .milliseconds(1500))
+        XCTAssertNil(window.attachedSheet, "asked again during the answer")
+        renderer.release()
+        try await until { c.note.conflict == nil && c.workspace.conflictAnswersUnderway == 0 }
+        try await Task.sleep(for: .milliseconds(1500))
+        XCTAssertNil(window.attachedSheet)
+        await NoteDocument.allWritten()
+        try kbInFiles([c.remote], beside: c.first)
+    }
+
+    /// The answer couldn't be given: the question comes back, to be answered again.
+    func testKB2ScreenAsksAgainWhenAnAnswerFails() async throws {
+        let c = try await kbEmbedded()
+        let window = kbQuestionWindow(c.workspace)
+        try await until { window.attachedSheet != nil }
+        let renderer = try XCTUnwrap(c.renderer), sheet = try XCTUnwrap(window.attachedSheet)
+        renderer.fail = true
+        try kbPress("Keep Both", in: sheet)
+        try await until { !renderer.failures.isEmpty || c.workspace.conflictAnswersUnderway == 0 }
+        XCTAssertNotNil(c.note.conflict)
+        try await until { window.attachedSheet.map { $0 !== sheet } ?? false }
+        renderer.fail = false
+        try kbPress("Keep Both", in: XCTUnwrap(window.attachedSheet))
+        try await until { c.note.conflict == nil && window.attachedSheet == nil }
+        await NoteDocument.allWritten()
+        try kbInFiles([c.remote], beside: c.first)
+    }
+
     /// Another note is opened before the next question is up: it isn't asked over that note, whose own comes once.
     func testKB2ScreenAsksForTheNoteThatIsOpen() async throws {
         let c = try await kbPlain(.overlap)

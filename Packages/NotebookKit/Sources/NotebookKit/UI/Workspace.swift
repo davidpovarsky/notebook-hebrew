@@ -35,6 +35,8 @@ public final class Workspace: NSObject {
     }
     @ObservationIgnored public let editor = EditorController()
     @ObservationIgnored let embeddedContentLifecycle = NotebookEmbeddedContentLifecycle()
+    /// Answers to conflicts still waiting for embedded content: not asked again meanwhile.
+    var conflictAnswersUnderway = 0
     let index = SearchIndex()
 
     private(set) var history: [URL] = []
@@ -3403,7 +3405,8 @@ struct ConflictAlert: ViewModifier {
 
     /// The question there is now, if any.
     private var current: Asked? {
-        workspace.conflictQuestion.map { Asked(note: ObjectIdentifier($0.document), revision: $0.document.conflictRevision) }
+        guard workspace.conflictAnswersUnderway == 0 else { return nil }
+        return workspace.conflictQuestion.map { Asked(note: ObjectIdentifier($0.document), revision: $0.document.conflictRevision) }
     }
 
     func body(content: Content) -> some View {
@@ -3424,9 +3427,10 @@ struct ConflictAlert: ViewModifier {
                 }
             }
             guard let current else { return }
-            while Self.isAnyOnScreen {
-                do { try await Task.sleep(for: .milliseconds(50)) } catch { return }
-            }
+            // At least once, or SwiftUI takes going and coming as one update.
+            repeat {
+                do { try await Task.sleep(for: .milliseconds(100)) } catch { return }
+            } while Self.isAnyOnScreen
             asked = current
             isShown = true
         }
