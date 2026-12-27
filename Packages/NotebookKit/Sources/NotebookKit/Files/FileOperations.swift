@@ -508,31 +508,13 @@ enum FileOperations {
         let source = folder.appendingPathComponent(".assets")
         let target = note.deletingLastPathComponent().appendingPathComponent(".assets")
         var renamed: [String: String] = [:]
-        func copy(_ name: String, as newName: String) {
-            // Neither side of a move may follow a linked asset folder.
-            guard AssetProtection.allows(name, in: source), AssetProtection.allows(newName, in: target) else { return }
-            let from = source.appendingPathComponent(name)
-            let to = target.appendingPathComponent(newName)
-            guard FileManager.default.fileExists(atPath: from.path), !FileManager.default.fileExists(atPath: to.path) else { return }
-            try? FileManager.default.createDirectory(at: target, withIntermediateDirectories: true)
-            try? FileManager.default.copyItem(at: from, to: to)
-        }
+        // Cleanup is safe only after the picture and all its editable files arrived together.
+        var leaving = Set<String>()
         for name in assets {
-            guard AssetProtection.allows(name, in: source), AssetProtection.allows(name, in: target) else { continue }
-            let from = source.appendingPathComponent(name)
-            guard FileManager.default.fileExists(atPath: from.path) else { continue }
-            var newName = name
-            let there = target.appendingPathComponent(name)
-            // Another file of its name, not the same one another note there shows too.
-            if renaming, FileManager.default.fileExists(atPath: there.path), !FileManager.default.contentsEqual(atPath: from.path, andPath: there.path) {
-                newName = freeAssetName(for: name, in: target)
-                renamed[name] = newName
-            }
-            copy(name, as: newName)
-            for (companion, newCompanion) in zip(companionNames(of: name), companionNames(of: newName)) { copy(companion, as: newCompanion) }
+            guard let stored = AssetProtection.copyForMove(name, from: source, to: target, renaming: renaming) else { continue }
+            if stored == name { leaving.insert(name) } else { renamed[name] = stored }
         }
-        guard !renamed.isEmpty, let expression = assetLinks else { return (assets, false) }
-        let leaving = assets.subtracting(renamed.keys)
+        guard !renamed.isEmpty, let expression = assetLinks else { return (leaving, false) }
         let changed = rewrite(note) { text in
             let string = NSMutableString(string: text)
             for match in expression.matches(in: text, range: NSRange(location: 0, length: string.length)).reversed() {

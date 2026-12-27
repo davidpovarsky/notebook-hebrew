@@ -26,4 +26,36 @@ enum AssetProtection {
         // A truncated link must never send an entire directory to the Trash.
         return !forCleanup || type == .typeRegular
     }
+
+    /// A preview can be identical even when the drawing or board behind it differs.
+    static func copyForMove(_ name: String, from source: URL, to target: URL, renaming: Bool) -> String? {
+        let manager = FileManager.default
+        let group = [name] + FileOperations.companionNames(of: name)
+        guard group.allSatisfy({ allows($0, in: source) && allows($0, in: target) }),
+              manager.fileExists(atPath: source.appendingPathComponent(name).path) else { return nil }
+        let present = group.filter { FileOperations.exists(source.appendingPathComponent($0)) }
+        let taken = group.filter { FileOperations.exists(target.appendingPathComponent($0)) }
+        var stored = name
+        if !taken.isEmpty {
+            if taken == present && present.allSatisfy({
+                manager.contentsEqual(atPath: source.appendingPathComponent($0).path,
+                                      andPath: target.appendingPathComponent($0).path)
+            }) { return name }
+            guard renaming else { return nil }
+            stored = FileOperations.freeAssetName(for: name, in: target)
+        }
+
+        let destinations = [stored] + FileOperations.companionNames(of: stored)
+        do {
+            for (old, new) in zip(group, destinations) where present.contains(old) {
+                let to = target.appendingPathComponent(new)
+                guard allows(new, in: target), !FileOperations.exists(to) else { return nil }
+                try manager.createDirectory(at: to.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try manager.copyItem(at: source.appendingPathComponent(old), to: to)
+            }
+            return stored
+        } catch {
+            return nil
+        }
+    }
 }

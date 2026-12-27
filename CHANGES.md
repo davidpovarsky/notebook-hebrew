@@ -25,6 +25,19 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Attachments
 
+### 2026-12-27: Keep the original until a moved attachment and its companions arrive
+
+- **Before:** a failed copy still nominated the source for cleanup. A missing nested folder blocked Apple Notes
+  assets, and matching PNGs could hide different drawing or board data.
+- **Now:** upstream `FileOperations.swift` delegates the copy in `copyAssets` to `AssetProtection.copyForMove`.
+  Only that loop knows which names to offer for cleanup and which links to rewrite. The helper creates the
+  parent path, checks the complete group and returns a name only on success or a matching group.
+- **Why:** deleting the original on failure can lose the only editable copy. A failed move of an attachment
+  can still leave a broken link in the moved note, with the original in the old folder.
+- **Don't break:** after upstream merges keep Undo from overwriting files and preserve originals for changed names.
+  See `AssetProtectionTests.testFailedCopyDoesNotOfferOriginalForCleanup`,
+  `testMatchingPreviewsWithDifferentStrokesStaySeparate` and `testUndoCannotDiscardADifferentBoardOrItsPicture`.
+
 ### 2026-12-27: Stop cleanup after an incomplete scan
 
 - **Before:** a failed directory listing counted as empty and an unreadable note counted as having no links.

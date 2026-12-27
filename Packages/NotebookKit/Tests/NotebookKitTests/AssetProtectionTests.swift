@@ -77,4 +77,57 @@ final class AssetProtectionTests: XCTestCase {
         FileOperations.cleanUpAssets(in: root, candidates: ["diagram.png"])
         XCTAssertEqual(try Data(contentsOf: image), Data([2]))
     }
+
+    func testFailedCopyDoesNotOfferOriginalForCleanup() throws {
+        let source = try folder()
+        let target = try folder()
+        let original = source.appendingPathComponent(".assets/apple-notes/item.pdf")
+        try FileManager.default.createDirectory(at: original.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data([4]).write(to: original)
+        let note = target.appendingPathComponent("Moved.md")
+        try Data("[a](.assets/apple-notes/item.pdf)".utf8).write(to: note)
+        let obstruction = target.appendingPathComponent(".assets/apple-notes")
+        try Data([5]).write(to: obstruction)
+        let failed = FileOperations.copyAssets(of: note, from: source)
+        XCTAssertTrue(failed.names.isEmpty)
+        XCTAssertFalse(failed.renamed)
+        XCTAssertEqual(try Data(contentsOf: obstruction), Data([5]))
+        try FileManager.default.removeItem(at: obstruction)
+        let copied = FileOperations.copyAssets(of: note, from: source)
+        XCTAssertEqual(copied.names, ["apple-notes/item.pdf"])
+        XCTAssertEqual(try Data(contentsOf: obstruction.appendingPathComponent("item.pdf")), Data([4]))
+    }
+
+    func testMatchingPreviewsWithDifferentStrokesStaySeparate() throws {
+        let source = try folder()
+        let target = try folder()
+        let note = target.appendingPathComponent("Moved.md")
+        try Data("![](.assets/plan.png)".utf8).write(to: note)
+        for root in [source, target] {
+            try Data([6]).write(to: root.appendingPathComponent(".assets/plan.png"))
+        }
+        try Data([7]).write(to: source.appendingPathComponent(".assets/plan.drawing"))
+        try Data([8]).write(to: target.appendingPathComponent(".assets/plan.drawing"))
+        let moved = FileOperations.copyAssets(of: note, from: source)
+        XCTAssertTrue(moved.names.isEmpty)
+        XCTAssertTrue(moved.renamed)
+        XCTAssertEqual(try String(contentsOf: note, encoding: .utf8), "![](.assets/plan%202.png)")
+        XCTAssertEqual(try Data(contentsOf: target.appendingPathComponent(".assets/plan 2.drawing")), Data([7]))
+        XCTAssertEqual(try Data(contentsOf: target.appendingPathComponent(".assets/plan.drawing")), Data([8]))
+    }
+
+    func testUndoCannotDiscardADifferentBoardOrItsPicture() throws {
+        let source = try folder()
+        let target = try folder()
+        let note = target.appendingPathComponent("Moved.md")
+        try Data("![](.assets/plan.png)".utf8).write(to: note)
+        try Data([1]).write(to: source.appendingPathComponent(".assets/plan.png"))
+        try Data([2]).write(to: source.appendingPathComponent(".assets/plan.board"))
+        try Data([3]).write(to: target.appendingPathComponent(".assets/plan.board"))
+        let moved = FileOperations.copyAssets(of: note, from: source, renaming: false)
+        XCTAssertTrue(moved.names.isEmpty)
+        XCTAssertFalse(moved.renamed)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: target.appendingPathComponent(".assets/plan.png").path))
+        XCTAssertEqual(try Data(contentsOf: target.appendingPathComponent(".assets/plan.board")), Data([3]))
+    }
 }
