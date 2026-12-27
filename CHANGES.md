@@ -261,7 +261,8 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   Remove Date on the row still showing its check can change the older one; tick, Undo, Redo can leave an extra open
   to-do. Dragging a row while the list catches up can date its twin. A new blank to-do added right after ticking a
   repeat above an older blank can give the older one its title. On the Mac, the selection can pass to a twin that
-  moves onto the row's line. fix/stage5-todo-twins-20261227 holds unfinished work on following rows as lines move.
+  moves onto the row's line. A to-do ticked in To-dos and then reopened with Undo in the note's editor, or inside
+  its parent's lines, can refuse another tick until the app is opened again. fix/stage5-todo-twins-20261227 holds unfinished work on following rows as lines move.
 
 ### 2026-12-27: Keep a failed blank addition from deleting an older to-do
 
