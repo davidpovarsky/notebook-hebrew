@@ -11,6 +11,7 @@ extension EditorController {
             // A line the range only touches at its end isn't in it.
             let shared = NSIntersectionRange(line.range, range)
             guard shared.length > 0 || (line.range.length == 0 && NSLocationInRange(line.range.location, range)) else { return nil }
+            if case .fence = line.kind { return nil }
             if case .code = line.kind { return string.substring(with: shared).trimmingCharacters(in: .newlines) }
             return NotePoints.plain(line, in: string, within: range)
         }

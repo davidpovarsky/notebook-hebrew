@@ -28,6 +28,7 @@ final class AddOnsTextTests: XCTestCase {
 
     func testCodeStaysAsWritten() {
         XCTAssertEqual(text("  let a  = 1", in: "```\n  let a  = 1\n```"), "let a  = 1")
+        XCTAssertEqual(text("```\nlet a  = 1\n```", in: "```\nlet a  = 1\n```\nend"), "let a  = 1")
     }
 
     func testNothingSelectedGivesNoText() {
