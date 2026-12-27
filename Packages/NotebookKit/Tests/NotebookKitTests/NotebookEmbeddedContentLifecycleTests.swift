@@ -108,22 +108,17 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
     func testPlainNoteRenameKeepsTypingDuringTheFirstSave() async throws {
         let (workspace, renderer, note) = try plainNote()
         let original = note.url, destination = original.deletingLastPathComponent().appendingPathComponent("Groceries.md")
-        var injected = false
-        onFirstSave(note) { [weak workspace] in
-            guard let workspace else { return }
-            injected = true
+        onFirstSave(note) {
+            XCTAssertTrue(workspace.editor.embeddedContentBinding?.isFlushing == true)
             self.appendLine(workspace.editor)
         }
         let result = await workspace.rename(original, to: "Groceries", updatingLinks: false).value
-        XCTAssertTrue(injected)
         XCTAssertEqual(result, destination)
         XCTAssertTrue(renderer.failures.isEmpty, "\(renderer.failures)")
         await NoteDocument.allWritten()
         XCTAssertEqual(try String(contentsOf: destination, encoding: .utf8), "First line\nLast line")
-        workspace.closeFile()
-        await NoteDocument.allWritten()
-        XCTAssertEqual(try String(contentsOf: destination, encoding: .utf8), "First line\nLast line")
         XCTAssertFalse(FileManager.default.fileExists(atPath: original.path))
+        XCTAssertTrue(workspace.editor.embeddedContentBinding?.document === note)
     }
 
     func testPlainMoveKeepsTypingEvenWhenClosedDuringMove() async throws {
@@ -142,249 +137,9 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         XCTAssertEqual(workspace.editor.text, "Other")
         await NoteDocument.allWritten()
         XCTAssertEqual(try String(contentsOf: XCTUnwrap(result), encoding: .utf8), "First line\nLast line")
-        workspace.closeFile()
-        await NoteDocument.allWritten()
-        XCTAssertEqual(try String(contentsOf: XCTUnwrap(result), encoding: .utf8), "First line\nLast line")
         XCTAssertEqual(try String(contentsOf: next, encoding: .utf8), "Other")
         XCTAssertFalse(FileManager.default.fileExists(atPath: original.path))
         XCTAssertTrue(renderer.failures.isEmpty)
-    }
-
-    private func typeDuringSave(_ workspace: Workspace, _ note: NoteDocument) {
-        onFirstSave(note) {
-            XCTAssertTrue(workspace.note === note)
-            XCTAssertFalse(note.isClosed)
-            self.appendLine(workspace.editor)
-        }
-    }
-
-    func testLeavingPlainNoteDuringSave() async throws {
-        for queued in [false, true] {
-            let (workspace, renderer, note) = try plainNote()
-            let next = note.url.deletingLastPathComponent().appendingPathComponent("Next.md")
-            try "Other".write(to: next, atomically: true, encoding: .utf8)
-            if queued {
-                _ = workspace.embeddedContentLifecycle.enqueue {}
-                typeDuringSave(workspace, note)
-            } else {
-                // Synchronous departure closes before onSave can run.
-                note.saveNow()
-                appendLine(workspace.editor)
-            }
-            workspace.open(next)
-            try await until { workspace.embeddedContentLifecycle.pending == 0 }
-            XCTAssertTrue(note.isClosed)
-            XCTAssertEqual(workspace.editor.text, "Other")
-            await NoteDocument.allWritten()
-            XCTAssertEqual(try String(contentsOf: note.url, encoding: .utf8), "First line\nLast line")
-            XCTAssertEqual(try String(contentsOf: next, encoding: .utf8), "Other")
-            XCTAssertTrue(renderer.failures.isEmpty)
-        }
-    }
-
-    func testNewPlainNoteDuringSave() async throws {
-        let (workspace, renderer, note) = try plainNote()
-        typeDuringSave(workspace, note)
-        let made = await workspace.newNote(in: note.url.deletingLastPathComponent(), title: "Next", text: "Other").value
-        XCTAssertNotNil(made)
-        XCTAssertTrue(note.isClosed)
-        XCTAssertEqual(workspace.editor.text, "Other")
-        await NoteDocument.allWritten()
-        XCTAssertEqual(try String(contentsOf: note.url, encoding: .utf8), "First line\nLast line")
-        XCTAssertEqual(try String(contentsOf: XCTUnwrap(made), encoding: .utf8), "Other")
-        XCTAssertTrue(renderer.failures.isEmpty)
-    }
-
-    func testTrashKeepsTypingAndDoesNotRecreatePlainNote() async throws {
-        let (workspace, renderer, note) = try plainNote()
-        let original = note.url
-        typeDuringSave(workspace, note)
-        let result = await workspace.trashNow(original)
-        let place = try XCTUnwrap(result.place)
-        defer { try? FileManager.default.removeItem(at: place) }
-        XCTAssertTrue(result.done)
-        await NoteDocument.allWritten()
-        XCTAssertEqual(try String(contentsOf: place, encoding: .utf8), "First line\nLast line")
-        XCTAssertFalse(FileManager.default.fileExists(atPath: original.path))
-        XCTAssertTrue(renderer.failures.isEmpty)
-    }
-
-    func testPlainNoteDuplicateDuringSave() async throws {
-        let (workspace, renderer, note) = try plainNote()
-        typeDuringSave(workspace, note)
-        let copy = await workspace.duplicate(note.url).value
-        XCTAssertNil(copy)
-        XCTAssertEqual(renderer.failures.first as? NotebookEmbeddedContentError, .notDurable)
-        XCTAssertEqual(workspace.editor.text, "First line\nLast line")
-        XCTAssertEqual(try String(contentsOf: note.url, encoding: .utf8), "First line")
-        workspace.closeFile()
-        await NoteDocument.allWritten()
-        XCTAssertEqual(try String(contentsOf: note.url, encoding: .utf8), "First line\nLast line")
-    }
-
-    func testPlainDuplicateRefusesConflictingSource() async throws {
-        let (workspace, _, note) = try plainNote()
-        try "Remote".write(to: note.url, atomically: true, encoding: .utf8)
-        let copy = await workspace.duplicate(note.url).value
-        XCTAssertNil(copy)
-        XCTAssertNotNil(note.conflict)
-        XCTAssertEqual(note.text, "First line")
-        XCTAssertEqual(try String(contentsOf: note.url, encoding: .utf8), "Remote")
-    }
-
-    // Deny replacement only during each save. The folder must allow the copy or move itself.
-    private func refuseWrites(_ note: NoteDocument, alreadyClosed: Bool = false, during action: @MainActor () async throws -> Void) async throws {
-        let folder = note.url.deletingLastPathComponent()
-        let permissions = try XCTUnwrap(FileManager.default.attributesOfItem(atPath: folder.path)[.posixPermissions] as? NSNumber).intValue
-        let previous = NotebookOperation.begin, delays = NoteDocument.retryDelays
-        NoteDocument.retryDelays = [60, 60]
-        NotebookOperation.begin = { kind in
-            guard case .save = kind else { return previous?(kind) }
-            let completion = previous?(kind)
-            do { try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: folder.path) }
-            catch { XCTFail("Could not deny the save: \(error)") }
-            return { result in
-                do { try FileManager.default.setAttributes([.posixPermissions: permissions], ofItemAtPath: folder.path) }
-                catch { XCTFail("Could not restore the folder: \(error)") }
-                completion?(result)
-            }
-        }
-        defer {
-            NotebookOperation.begin = previous
-            NoteDocument.retryDelays = delays
-            try? FileManager.default.setAttributes([.posixPermissions: permissions], ofItemAtPath: folder.path)
-            note.saveNow()
-        }
-        try await action()
-        XCTAssertGreaterThan(note.failedWrites, 0)
-        XCTAssertEqual(note.isClosed, alreadyClosed)
-        XCTAssertTrue(note.hasUnsavedChanges)
-        XCTAssertEqual(try String(contentsOf: note.url, encoding: .utf8), "First line")
-    }
-
-    func testReviewDuplicateWriteError() async throws {
-        let (workspace, _, note) = try plainNote()
-        note.saveNow()
-        await note.saved()
-        appendLine(workspace.editor)
-        try await refuseWrites(note) {
-            let copy = await workspace.duplicate(note.url).value
-            XCTAssertNil(copy)
-        }
-        await note.saved()
-        XCTAssertEqual(try String(contentsOf: note.url, encoding: .utf8), "First line\nLast line")
-    }
-
-    func testReviewTrashWriteFailure() async throws {
-        let (workspace, _, note) = try plainNote()
-        note.saveNow()
-        await note.saved()
-        appendLine(workspace.editor)
-        let original = note.url
-        try await refuseWrites(note) {
-            let result = await workspace.trashNow(original)
-            defer { if let place = result.place { try? FileManager.default.removeItem(at: place) } }
-            XCTAssertFalse(result.done)
-            XCTAssertNil(result.place)
-            XCTAssertTrue(workspace.note === note)
-            XCTAssertTrue(FileManager.default.fileExists(atPath: original.path))
-        }
-        await note.saved()
-        XCTAssertEqual(try String(contentsOf: original, encoding: .utf8), "First line\nLast line")
-    }
-
-    func testTrashRefusesFailedSaveAfterTheEditorClosed() async throws {
-        let (workspace, _, note) = try plainNote()
-        note.saveNow()
-        await note.saved()
-        appendLine(workspace.editor)
-        let original = note.url
-        try await refuseWrites(note, alreadyClosed: true) {
-            workspace.closeFile()
-            let result = await workspace.trashNow(original)
-            defer { if let place = result.place { try? FileManager.default.removeItem(at: place) } }
-            XCTAssertFalse(result.done)
-            XCTAssertNil(result.place)
-            XCTAssertTrue(FileManager.default.fileExists(atPath: original.path))
-        }
-        await note.saved()
-        XCTAssertEqual(try String(contentsOf: original, encoding: .utf8), "First line\nLast line")
-    }
-
-    func testReviewInputAfterPlan() async throws {
-        let (workspace, _, note) = try plainNote()
-        let url = note.url
-        try await workspace.prepareEmbeddedContentFileMutation(atOrInside: url)
-        await NoteDocument.save(atOrInside: url)
-        let plan = try await workspace.prepareEmbeddedContentCopy(from: url)
-        appendLine(workspace.editor)
-        let previous = NoteDocument.mayBeEnded
-        NoteDocument.mayBeEnded = true
-        defer { NoteDocument.mayBeEnded = previous }
-        do { try await workspace.saveAllWithEmbeddedContent() }
-        catch NotebookEmbeddedContentError.notDurable {}
-        let copy = await Task.detached {
-            FileOperations.duplicate(url, transform: { try plan.apply(to: $0) })
-        }.value
-        workspace.finishEmbeddedContentFileMutation()
-        await NoteDocument.allWritten()
-        XCTAssertNil(copy)
-        XCTAssertEqual(try String(contentsOf: url, encoding: .utf8), "First line\nLast line")
-        XCTAssertFalse(note.hasUnsavedChanges)
-    }
-
-    func testReviewLateQuit() async throws {
-        let (workspace, _, note) = try plainNote()
-        note.saveNow()
-        appendLine(workspace.editor)
-        try await workspace.saveAllWithEmbeddedContent(quitting: true)
-        await NoteDocument.allWritten()
-        XCTAssertTrue(note.isClosed)
-        XCTAssertEqual(try String(contentsOf: note.url, encoding: .utf8), "First line\nLast line")
-    }
-
-    func testBackgroundSaveBetweenMoveAndRebinding() async throws {
-        let (workspace, _, note) = try plainNote()
-        let original = note.url, moved = try folder().appendingPathComponent("Moved.md")
-        try await workspace.prepareEmbeddedContentFileMutation(atOrInside: original)
-        let documents = await NoteDocument.beginMoving(original)
-        try FileManager.default.moveItem(at: original, to: moved)
-        NoteDocument.endMoving(documents, from: original, to: moved)
-        appendLine(workspace.editor)
-        do { try await workspace.saveAllWithEmbeddedContent() }
-        catch { XCTFail("Background save failed: \(error)") }
-        await note.saved()
-        // Force an edit outside the first save. Finish must start a write before the timer can fire.
-        appendLine(workspace.editor)
-        workspace.finishEmbeddedContentFileMutation()
-        XCTAssertTrue(NoteDocument.isWriting)
-        await NoteDocument.allWritten()
-        XCTAssertEqual(try String(contentsOf: moved, encoding: .utf8), "First line\nLast line\nLast line")
-        XCTAssertFalse(FileManager.default.fileExists(atPath: original.path))
-    }
-
-    func testQuitWhileRenameHoldsLaterTyping() async throws {
-        let (workspace, _, note) = try plainNote()
-        let original = note.url, renamed = original.deletingLastPathComponent().appendingPathComponent("Groceries.md")
-        try await workspace.prepareEmbeddedContentFileMutation(atOrInside: original)
-        let documents = await NoteDocument.beginMoving(original)
-        appendLine(workspace.editor)
-        let (started, signal) = AsyncStream<Void>.makeStream()
-        let quit = Task { @MainActor in
-            signal.finish()
-            try await workspace.saveAllWithEmbeddedContent(quitting: true)
-        }
-        for await _ in started {}
-        try await workspace.embeddedContentLifecycle.enqueue {}.value
-        XCTAssertFalse(note.isClosed)
-        try FileManager.default.moveItem(at: original, to: renamed)
-        NoteDocument.endMoving(documents, from: original, to: renamed)
-        workspace.finishEmbeddedContentFileMutation()
-        try await quit.value
-        await NoteDocument.allWritten()
-        XCTAssertTrue(note.isClosed)
-        XCTAssertEqual(try String(contentsOf: renamed, encoding: .utf8), "First line\nLast line")
-        XCTAssertFalse(FileManager.default.fileExists(atPath: original.path))
     }
 
     func testPlainRenameWithNewerLocalWrite() async throws {
@@ -399,136 +154,149 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         XCTAssertEqual(try String(contentsOf: XCTUnwrap(result), encoding: .utf8), "First line\nLast line\nLast line")
     }
 
-    func testPlainNoteConflictAnswerDuringSave() async throws {
-        let (workspace, renderer, note) = try plainNote()
-        try "Remote".write(to: note.url, atomically: true, encoding: .utf8)
-        note.saveNow()
-        await note.saved()
-        XCTAssertNotNil(note.conflict)
-        onFirstSave(note) { self.appendLine(workspace.editor) }
-        workspace.resolveConflict(.keepThis)
-        try await until { workspace.embeddedContentLifecycle.pending == 0 }
-        await note.saved()
-        XCTAssertNil(note.conflict)
-        XCTAssertEqual(workspace.editor.text, "First line\nLast line")
-        await NoteDocument.allWritten()
-        XCTAssertEqual(try String(contentsOf: note.url, encoding: .utf8), "First line\nLast line")
-        workspace.closeFile()
-        await NoteDocument.allWritten()
-        XCTAssertEqual(try String(contentsOf: note.url, encoding: .utf8), "First line\nLast line")
-        XCTAssertTrue(renderer.failures.isEmpty, "\(renderer.failures)")
-    }
-
-    func testPlainNoteBackgroundSaveDuringTyping() async throws {
-        let (workspace, renderer, note) = try plainNote()
-        onFirstSave(note) { self.appendLine(workspace.editor) }
-        try await workspace.saveAllWithEmbeddedContent()
-        await note.saved()
-        await NoteDocument.allWritten()
-        XCTAssertEqual(try String(contentsOf: note.url, encoding: .utf8), "First line\nLast line")
-        workspace.closeFile()
-        await NoteDocument.allWritten()
-        XCTAssertEqual(try String(contentsOf: note.url, encoding: .utf8), "First line\nLast line")
-        XCTAssertTrue(renderer.failures.isEmpty)
-    }
-
-    func testPlainNoteQuitDuringSave() async throws {
-        let (workspace, _, note) = try plainNote()
-        typeDuringSave(workspace, note)
-        try await workspace.saveAllWithEmbeddedContent(quitting: true)
-        await NoteDocument.allWritten()
-        XCTAssertTrue(note.isClosed)
-        XCTAssertEqual(try String(contentsOf: note.url, encoding: .utf8), "First line\nLast line")
-    }
-
-    func testQueuedPlainEditorMutationDuringSave() async throws {
-        let (workspace, renderer, note) = try plainNote()
-        onFirstSave(note) { self.appendLine(workspace.editor) }
-        _ = workspace.embeddedContentLifecycle.enqueue {}
-        var applied = false
-        XCTAssertTrue(workspace.deferEmbeddedContentMutation(editor: workspace.editor, isCurrent: { workspace.note === note }) {
-            applied = true
-            note.saveNow()
-        })
-        try await until { workspace.embeddedContentLifecycle.pending == 0 }
-        await note.saved()
-        XCTAssertTrue(applied)
-        await NoteDocument.allWritten()
-        XCTAssertEqual(try String(contentsOf: note.url, encoding: .utf8), "First line\nLast line")
-        workspace.closeFile()
-        await NoteDocument.allWritten()
-        XCTAssertEqual(try String(contentsOf: note.url, encoding: .utf8), "First line\nLast line")
-        XCTAssertTrue(renderer.failures.isEmpty)
-    }
-
-    func testPlainWorkspaceFlushDuringTyping() async throws {
-        let (workspace, _, note) = try plainNote()
-        onFirstSave(note) { self.appendLine(workspace.editor) }
-        try await workspace.flushEmbeddedContent()
-        XCTAssertEqual(workspace.editor.text, "First line\nLast line")
-        await NoteDocument.allWritten()
-        XCTAssertEqual(try String(contentsOf: note.url, encoding: .utf8), "First line\nLast line")
-        workspace.closeFile()
-        await NoteDocument.allWritten()
-        XCTAssertEqual(try String(contentsOf: note.url, encoding: .utf8), "First line\nLast line")
-    }
-
-    func testPlainFileWindowFlushDuringTyping() async throws {
-        try await checkFileWindow(closing: false)
-    }
-
-    func testPlainFileWindowCloseDuringSave() async throws {
-        try await checkFileWindow(closing: true)
-    }
-
-    private func checkFileWindow(closing: Bool) async throws {
-        let url = try folder().appendingPathComponent("Window.md")
+    func testFolderMoveKeepsTypingInFileWindow() async throws {
+        let root = try folder(), target = try folder()
+        let url = root.appendingPathComponent("Window.md")
         try "".write(to: url, atomically: true, encoding: .utf8)
         FileWindows.shared.open(url)
-        defer { FileWindows.shared.close(atOrInside: url) }
+        defer {
+            FileWindows.shared.close(atOrInside: root)
+            FileWindows.shared.close(atOrInside: target)
+        }
         let editor = try XCTUnwrap(FileWindows.shared.editor(showing: url))
         let note = try XCTUnwrap(NoteDocument.documents(atOrInside: url).first)
         try editor.configureEmbeddedContent(document: note, allowedAppIDs: ["notebook"], factory: PendingInput().make)
         XCTAssertTrue(editor.replace(NSRange(location: 0, length: 0), with: "First line"))
         onFirstSave(note) { self.appendLine(editor) }
-        if closing {
-            try await FileWindows.shared.closeEmbeddedContent(atOrInside: url)
-            XCTAssertNil(editor.embeddedContentBinding)
-        } else {
-            try await FileWindows.shared.flushEmbeddedContent()
-            XCTAssertNotNil(editor.embeddedContentBinding)
-        }
-        XCTAssertEqual(editor.text, "First line\nLast line")
-        await note.saved()
-        XCTAssertEqual(try String(contentsOf: url, encoding: .utf8), "First line\nLast line")
-        FileWindows.shared.close(atOrInside: url)
+        let workspace = Workspace()
+        workspaces.append(workspace)
+        let moved = await workspace.move(root, into: target).value
+        let destination = try XCTUnwrap(moved).appendingPathComponent("Window.md")
         await NoteDocument.allWritten()
-        XCTAssertEqual(try String(contentsOf: url, encoding: .utf8), "First line\nLast line")
+        XCTAssertEqual(note.url, destination)
+        XCTAssertEqual(try String(contentsOf: destination, encoding: .utf8), "First line\nLast line")
+        XCTAssertFalse(FileManager.default.fileExists(atPath: url.path))
     }
 
-    func testQueuedFileWindowCloseDuringSave() async throws {
-        let url = try folder().appendingPathComponent("Window.md")
-        try "".write(to: url, atomically: true, encoding: .utf8)
-        let controller = FileWindowController(url: url)
-        windows.append(controller)
-        controller.showWindow(nil)
-        let note = controller.noteDocument, editor = controller.editor
-        let lifecycle = Workspace.shared.embeddedContentLifecycle
-        let previous = lifecycle.onFailure
-        defer { lifecycle.onFailure = previous }
-        lifecycle.onFailure = { XCTFail("Unexpected close failure: \($0)") }
-        try editor.configureEmbeddedContent(document: note, allowedAppIDs: ["notebook"], factory: PendingInput().make)
-        XCTAssertTrue(editor.replace(NSRange(location: 0, length: 0), with: "First line"))
-        onFirstSave(note) {
+    func testMoveSavesHeldTypingAfterBackgroundAndQuitRefuse() async throws {
+        let (workspace, _, note) = try plainNote()
+        let original = note.url, moved = try folder().appendingPathComponent("Moved.md")
+        try await workspace.prepareEmbeddedContentFileMutation(atOrInside: original)
+        defer { workspace.finishEmbeddedContentFileMutation() }
+        let documents = await NoteDocument.beginMoving(original)
+        for quitting in [false, true] {
+            appendLine(workspace.editor)
+            do {
+                try await workspace.saveAllWithEmbeddedContent(quitting: quitting)
+                XCTFail("A file mutation is still open")
+            } catch NotebookEmbeddedContentError.notDurable {}
             XCTAssertFalse(note.isClosed)
-            self.appendLine(editor)
         }
-        _ = lifecycle.enqueue {}
-        controller.close()
-        try await until { lifecycle.pending == 0 }
-        XCTAssertTrue(note.isClosed)
+        try FileManager.default.moveItem(at: original, to: moved)
+        NoteDocument.endMoving(documents, from: original, to: moved)
         await NoteDocument.allWritten()
-        XCTAssertEqual(try String(contentsOf: url, encoding: .utf8), "First line\nLast line")
+        XCTAssertEqual(try String(contentsOf: moved, encoding: .utf8), "First line\nLast line\nLast line")
+        XCTAssertFalse(FileManager.default.fileExists(atPath: original.path))
+    }
+
+    func testPlainNoteDuplicateDuringSave() async throws {
+        let (workspace, renderer, note) = try plainNote()
+        onFirstSave(note) { self.appendLine(workspace.editor) }
+        let copy = await workspace.duplicate(note.url).value
+        XCTAssertNil(copy)
+        XCTAssertEqual(renderer.failures.first as? NotebookEmbeddedContentError, .notDurable)
+        XCTAssertEqual(workspace.editor.text, "First line\nLast line")
+        XCTAssertTrue(workspace.editor.embeddedContentBinding?.document === note)
+    }
+
+    func testTrashRefusesTypingDuringSave() async throws {
+        let (workspace, renderer, note) = try plainNote()
+        let original = note.url
+        onFirstSave(note) { self.appendLine(workspace.editor) }
+        let result = await workspace.trashNow(original)
+        defer { if let place = result.place { try? FileManager.default.removeItem(at: place) } }
+        XCTAssertFalse(result.done)
+        XCTAssertEqual(renderer.failures.first as? NotebookEmbeddedContentError, .notDurable)
+        XCTAssertFalse(note.isClosed)
+        XCTAssertEqual(workspace.editor.text, "First line\nLast line")
+        XCTAssertTrue(FileManager.default.fileExists(atPath: original.path))
+    }
+
+    func testOwnPlaceholder() async throws {
+        let (workspace, _, note) = try plainNote()
+        let b = note.url.deletingLastPathComponent().appendingPathComponent("B.md")
+        try "B valuable text".write(to: b, atomically: true, encoding: .utf8)
+        try await workspace.prepareEmbeddedContentFileMutation(atOrInside: note.url)
+        defer { workspace.finishEmbeddedContentFileMutation() }
+        let delay = FileLoading.debugDelay
+        defer { FileLoading.debugDelay = delay }
+        FileLoading.debugDelay = 0
+        workspace.open(b)
+        let other = try XCTUnwrap(workspace.note)
+        XCTAssertFalse(other.isLoaded)
+        // Hold the real show callback until the background request is queued ahead of it.
+        let show = try XCTUnwrap(other.onLoad)
+        other.onLoad = nil
+        let (gate, release) = AsyncStream<Void>.makeStream()
+        defer { release.finish() }
+        let queue = workspace.embeddedContentLifecycle
+        let blocker = queue.enqueue { for await _ in gate {} }
+        let background = Task { @MainActor in try await workspace.saveAllWithEmbeddedContent() }
+        try await until { other.isLoaded && queue.pending == 2 }
+        show(other.text)
+        XCTAssertEqual(queue.pending, 3)
+        XCTAssertTrue(workspace.editor.isWaitingForText)
+        XCTAssertEqual(other.text, "B valuable text")
+        release.finish()
+        try await blocker.value
+        do {
+            try await background.value
+            XCTFail("Background save accepted a placeholder")
+        } catch NotebookEmbeddedContentError.notDurable {}
+        try await queue.enqueue {}.value
+        await other.saved()
+        XCTAssertEqual(workspace.editor.text, "B valuable text")
+        XCTAssertEqual(try String(contentsOf: b, encoding: .utf8), "B valuable text")
+    }
+
+    func testRenameAfterUndoOfFailedSave() async throws {
+        let (workspace, renderer, note) = try plainNote()
+        note.saveNow()
+        await note.saved()
+        appendLine(workspace.editor)
+        let directory = note.url.deletingLastPathComponent()
+        let permissions = try XCTUnwrap(FileManager.default.attributesOfItem(atPath: directory.path)[.posixPermissions])
+        let delays = NoteDocument.retryDelays
+        do {
+            try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: directory.path)
+            defer {
+                try? FileManager.default.setAttributes([.posixPermissions: permissions], ofItemAtPath: directory.path)
+                NoteDocument.retryDelays = delays
+            }
+            NoteDocument.retryDelays = []
+            let refused = await workspace.rename(note.url, to: "Blocked", updatingLinks: false).value
+            XCTAssertNil(refused)
+            XCTAssertEqual(renderer.failures.first as? NotebookEmbeddedContentError, .notDurable)
+            XCTAssertTrue(workspace.editor.embeddedContentBinding?.document === note)
+        }
+        XCTAssertEqual(note.failedWrites, 1)
+        workspace.editor.reload(text: "First line")
+        XCTAssertFalse(note.hasUnsavedChanges)
+        let result = await workspace.rename(note.url, to: "Clean", updatingLinks: false).value
+        XCTAssertEqual(try String(contentsOf: XCTUnwrap(result), encoding: .utf8), "First line")
+    }
+
+    func testRenameAfterCleanExternalChange() async throws {
+        let (workspace, _, note) = try plainNote()
+        onFirstSave(note) {
+            do { try "First line\nRemote".write(to: note.url, atomically: true, encoding: .utf8) }
+            catch { XCTFail("External update failed: \(error)") }
+            note.presentedItemDidChange()
+        }
+        let result = await workspace.rename(note.url, to: "Clean", updatingLinks: false).value
+        XCTAssertFalse(note.hasUnsavedChanges)
+        XCTAssertEqual(note.savedText, "First line\nRemote")
+        XCTAssertEqual(try String(contentsOf: XCTUnwrap(result), encoding: .utf8), note.savedText)
     }
 
     func testPendingRendererPreventsRenameOnDrainFailure() async throws {
@@ -549,19 +317,34 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         try XCTUnwrap(binding.mounts.values.first).session.retire()
         XCTAssertFalse(binding.staged.isEmpty)
         XCTAssertTrue(workspace.editor.needsEmbeddedContentDrain)
-        try await workspace.prepareEmbeddedContentFileMutation(atOrInside: first)
-        defer { workspace.finishEmbeddedContentFileMutation() }
+        let renamed = await workspace.rename(first, to: "Saved", updatingLinks: false).value
+        XCTAssertNotNil(renamed)
         XCTAssertTrue(binding.staged.isEmpty)
     }
 
-    func testPlainBindingAlreadyFlushingNeedsDrain() async throws {
-        let (workspace, _, note) = try plainNote()
+    func testRenameRefusesBlockPastedDuringPlainSave() async throws {
+        let (workspace, renderer, note) = try plainNote()
+        let (_, block) = try source()
         onFirstSave(note) {
-            XCTAssertTrue(workspace.editor.embeddedContentBinding?.isFlushing == true)
-            XCTAssertTrue(workspace.editor.needsEmbeddedContentDrain)
+            let editor = workspace.editor
+            XCTAssertTrue(editor.replace(NSRange(location: editor.storage.length, length: 0), with: "\n\n" + block))
         }
-        try await workspace.editor.flushEmbeddedContent()
-        XCTAssertFalse(workspace.editor.needsEmbeddedContentDrain)
+        let renamed = await workspace.rename(note.url, to: "Blocked", updatingLinks: false).value
+        XCTAssertNil(renamed)
+        XCTAssertEqual(renderer.failures.first as? NotebookEmbeddedContentError, .notDurable)
+        XCTAssertTrue(workspace.editor.embeddedContentBinding?.document === note)
+        XCTAssertTrue(workspace.editor.text.hasSuffix(block))
+    }
+
+    func testRenameRefusesAnInFlightFlush() async throws {
+        let (workspace, renderer, note) = try plainNote()
+        let binding = try XCTUnwrap(workspace.editor.embeddedContentBinding)
+        binding.isFlushing = true
+        defer { binding.isFlushing = false }
+        let renamed = await workspace.rename(note.url, to: "Blocked", updatingLinks: false).value
+        XCTAssertNil(renamed)
+        XCTAssertEqual(renderer.failures.first as? NotebookEmbeddedContentError, .notDurable)
+        XCTAssertTrue(workspace.editor.embeddedContentBinding?.document === note)
     }
 
     func testInactiveBlockActivatedDuringRenameSaveKeepsItsInput() async throws {

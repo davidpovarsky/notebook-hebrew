@@ -20,8 +20,6 @@ final class NotebookEmbeddedContentLifecycle {
     private(set) var navigation: UInt64 = 0
     var applying = false
     var fileMutations = 0
-    var saveAfterMutation = false
-    var waitingForMutation: [CheckedContinuation<Void, Never>] = []
     #if DEBUG
     var onFailure: ((Error) -> Void)?
     #endif
@@ -152,7 +150,7 @@ extension Workspace {
     /// Joins original input frontiers and the native atomic persistence receipts in all open note windows.
     public func flushEmbeddedContent() async throws {
         try await embeddedContentLifecycle.enqueue { [self] in
-            try await editor.flushWorkspaceContent()
+            try await editor.flushEmbeddedContent()
             #if os(macOS)
             try await FileWindows.shared.flushEmbeddedContent()
             #endif
@@ -167,36 +165,19 @@ extension Workspace {
 
     /// The lifecycle-aware background/termination boundary. A rejected drain never marks the workspace as quit.
     public func saveAllWithEmbeddedContent(quitting: Bool = false) async throws {
-        let completed = try await embeddedContentLifecycle.enqueue { [self] in
-            if embeddedContentLifecycle.fileMutations > 0 {
-                guard !quitting else { return false }
-                guard !editor.needsEmbeddedContentDrain, !hasEmbeddedContentFileWindows else {
-                    throw NotebookEmbeddedContentError.notDurable
-                }
-                // Protect the draft under the native background task even if the scene lease ends first.
-                embeddedContentLifecycle.saveAfterMutation = true
-                embeddedContentLifecycle.apply { saveAll() }
-                return true
-            }
+        try await embeddedContentLifecycle.enqueue { [self] in
+            guard embeddedContentLifecycle.fileMutations == 0 else { throw NotebookEmbeddedContentError.notDurable }
             if quitting {
                 do { try await closeAllEmbeddedContent() }
                 catch { bindOpenEmbeddedContent(); throw error }
             } else {
-                try await editor.flushWorkspaceContent()
+                try await editor.flushEmbeddedContent()
                 #if os(macOS)
                 try await FileWindows.shared.flushEmbeddedContent()
                 #endif
             }
             embeddedContentLifecycle.apply { saveAll(quitting: quitting) }
-            return true
         }.value
-        if !completed {
-            // Wait outside the lifecycle queue so a nested file operation can finish.
-            if embeddedContentLifecycle.fileMutations > 0 {
-                await withCheckedContinuation { embeddedContentLifecycle.waitingForMutation.append($0) }
-            }
-            try await saveAllWithEmbeddedContent(quitting: quitting)
-        }
     }
 
     /// Uses the existing native problem presentation; no private payload or renderer diagnostic is shown.
@@ -245,7 +226,7 @@ extension Workspace {
     }
 
     private func closeAllEmbeddedContent() async throws {
-        try await editor.closeEmbeddedContentForTransition()
+        try await editor.closeEmbeddedContent()
         #if os(macOS)
         try await FileWindows.shared.closeEmbeddedContent()
         #endif
@@ -291,7 +272,7 @@ extension Workspace {
                 throw NotebookEmbeddedContentLifecycleError.changedDocument
             }
             do {
-                try await editor.closeEmbeddedContentForTransition()
+                try await editor.closeEmbeddedContent()
                 guard note === expectedNote, editor.loadCount == expectedLoad else {
                     throw NotebookEmbeddedContentLifecycleError.changedDocument
                 }
@@ -321,7 +302,7 @@ extension Workspace {
                 throw NotebookEmbeddedContentLifecycleError.changedDocument
             }
             do {
-                try await target.closeEmbeddedContentForTransition()
+                try await target.closeEmbeddedContent()
                 guard isCurrent(), target.loadCount == expectedLoad else {
                     throw NotebookEmbeddedContentLifecycleError.changedDocument
                 }
@@ -338,14 +319,12 @@ extension Workspace {
 
     /// File operations already have an original serial queue. Join affected renderer input before it begins moving,
     /// closing or copying any native document; the caller rebinds after the original file operation finishes.
-    func prepareEmbeddedContentFileMutation(atOrInside url: URL, forCopy: Bool = false) async throws {
+    func prepareEmbeddedContentFileMutation(atOrInside url: URL, moving: Bool = false) async throws {
         try await embeddedContentLifecycle.enqueue { [self] in
             do {
-                if let note, FileNode.isSameOrInside(note.url, url) {
-                    try await editor.closeEmbeddedContentForTransition(forCopy: forCopy)
-                }
+                if let note, FileNode.isSameOrInside(note.url, url) { try await editor.closeEmbeddedContent(moving: moving) }
                 #if os(macOS)
-                try await FileWindows.shared.closeEmbeddedContent(atOrInside: url, forCopy: forCopy)
+                try await FileWindows.shared.closeEmbeddedContent(atOrInside: url, moving: moving)
                 #endif
                 embeddedContentLifecycle.fileMutations += 1
             } catch {
@@ -358,15 +337,7 @@ extension Workspace {
     func finishEmbeddedContentFileMutation() {
         precondition(embeddedContentLifecycle.fileMutations > 0)
         embeddedContentLifecycle.fileMutations -= 1
-        guard embeddedContentLifecycle.fileMutations == 0 else { return }
         bindOpenEmbeddedContent()
-        if embeddedContentLifecycle.saveAfterMutation {
-            embeddedContentLifecycle.saveAfterMutation = false
-            saveAll()
-        }
-        let waiting = embeddedContentLifecycle.waitingForMutation
-        embeddedContentLifecycle.waitingForMutation = []
-        for waiter in waiting { waiter.resume() }
     }
 
     /// A new native note is created only after the current input is safe. A later user destination can supersede
@@ -377,7 +348,7 @@ extension Workspace {
         try await embeddedContentLifecycle.enqueue { [self] in
             guard request == embeddedContentLifecycle.navigation else { throw NotebookEmbeddedContentLifecycleError.supersededNavigation }
             guard note === expectedNote, editor.loadCount == expectedLoad else { throw NotebookEmbeddedContentLifecycleError.changedDocument }
-            try await editor.closeEmbeddedContentForTransition()
+            try await editor.closeEmbeddedContent()
             guard request == embeddedContentLifecycle.navigation else { throw NotebookEmbeddedContentLifecycleError.supersededNavigation }
             guard note === expectedNote, editor.loadCount == expectedLoad else { throw NotebookEmbeddedContentLifecycleError.changedDocument }
         }.value
@@ -409,7 +380,7 @@ extension Workspace {
             let resolved = document.resolve(resolution)
             target.reload(text: resolved)
             bindEmbeddedContent(document, editor: target)
-            try await target.flushWorkspaceContent()
+            try await target.flushEmbeddedContent()
         }
         reportEmbeddedContentResult(task)
     }
@@ -467,34 +438,6 @@ extension EditorController {
     /// An inactive readable fallback owns no uncommitted renderer fields. Staged native edits still require a receipt.
     var needsEmbeddedContentDrain: Bool {
         guard let binding = embeddedContentBinding else { return false }
-        return binding.isFlushing || !binding.staged.isEmpty || binding.mounts.values.contains { $0.session.active }
-    }
-
-    // Layout may not have mounted a new block yet. Even an inactive or malformed block keeps the strict path.
-    private var plainBinding: NotebookEmbeddedContentBinding? {
-        guard let binding = embeddedContentBinding, binding.generation == loadCount,
-              binding.document?.isEmbeddedContentWritable == true, !needsEmbeddedContentDrain,
-              binding.mounts.isEmpty, embeddedContentScan.metadataLines.isEmpty else { return nil }
-        return binding
-    }
-
-    func closeEmbeddedContentForTransition(forCopy: Bool = false) async throws {
-        // Copies still require the exact source, including any input during the save.
-        if forCopy { return try await closeEmbeddedContent() }
-        try await flushWorkspaceContent()
-        retireEmbeddedContent()
-    }
-
-    func flushWorkspaceContent() async throws {
-        guard let binding = plainBinding, let document = binding.document else {
-            return try await flushEmbeddedContent()
-        }
-        do {
-            binding.isFlushing = true
-            defer { binding.isFlushing = false }
-            try await document.saveWorkspaceSnapshot(from: self)
-        }
-        guard plainBinding === binding else { throw NotebookEmbeddedContentError.notDurable }
-        if document.hasUnsavedChanges { document.saveNow() }
+        return !binding.staged.isEmpty || binding.mounts.values.contains { $0.session.active }
     }
 }

@@ -36,11 +36,11 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// setting an observed text compares the whole of it with what it was.
     @ObservationIgnored private var taken: String
     @ObservationIgnored private(set) var savedText: String {
-        didSet { savedWrite = nil }
+        didSet { savedWrite = 0 }
     }
-    // Only a completed local write can supersede a requested snapshot. A disk read also sets savedText.
+    // A disk read can also replace savedText. Only a local write started after the snapshot can supersede it.
     @ObservationIgnored private var startedWrites = 0
-    @ObservationIgnored private var savedWrite: Int?
+    @ObservationIgnored private var savedWrite = 0
     /// The editor this note was last typed in, and which of the notes it showed was this one (its `loadCount`): what
     /// is typed there is taken from it only when the note needs its text, not with every key (`typed(in:)`).
     @ObservationIgnored private weak var typingEditor: EditorController?
@@ -962,17 +962,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// What was typed in the notes at `url` or in it is written, and kept as a version: before it goes to the Trash, so
     /// both go along. A note open in a window of its own there closes once it is gone, with nothing left to keep.
     static func save(atOrInside url: URL) async {
-        await save(documents(atOrInside: url))
-    }
-
-    static func saveBeforeRemoval(atOrInside url: URL) async -> Bool {
         let documents = documents(atOrInside: url)
-        await save(documents)
-        // Idle can also mean a retry is pending. Moving such a file to Trash would strand the retry.
-        return documents.allSatisfy { $0.writeSettled && !$0.hasUnsavedChanges }
-    }
-
-    private static func save(_ documents: [NoteDocument]) async {
         for document in documents {
             document.keepCopyOfChanges()
             document.saveNow()
@@ -1123,39 +1113,31 @@ extension NoteDocument {
         isLoaded && !isClosed && conflict == nil && !isDeleted.withLock { $0 }
     }
 
-    private var writeSettled: Bool {
-        moves == 0 && conflict == nil && failedWrites == 0 && retryTimer == nil && !isWorking
-    }
-
-    func saveWorkspaceSnapshot(from editor: EditorController) async throws {
-        typed(in: editor)
-        let snapshot = text, previous = startedWrites
-        saveNow()
-        await saved()
-        try Task.checkCancellation()
-        guard writeSettled, isEmbeddedContentWritable,
-              savedText.utf8.elementsEqual(snapshot.utf8) || (savedWrite ?? 0) > previous else {
-            throw NotebookEmbeddedContentError.notDurable
-        }
-    }
-
     /// This waits for the existing file coordinator, atomic replacement, conflict handling and
     /// recovery queue. It never publishes a renderer ACK for a move, conflict or failed write.
     @MainActor
     func persistEmbeddedContent(_ receipts: [NotebookEmbeddedContentCommit], from editor: EditorController,
-                                generation: Int) async throws {
+                                generation: Int, movingPlainNote: Bool = false) async throws {
         guard isLoaded, !isClosed, conflict == nil, editor.loadCount == generation,
               editor.embeddedContentBinding?.document === self else {
             throw NotebookEmbeddedContentError.closed
         }
         typed(in: editor)
+        let snapshot = movingPlainNote ? text : nil, previous = startedWrites
         saveNow()
         await saved()
         try Task.checkCancellation()
-        guard isLoaded, !isClosed, conflict == nil, !hasUnsavedChanges,
+        guard isLoaded, !isClosed, conflict == nil,
               moves == 0, !isDeleted.withLock({ $0 }), editor.loadCount == generation,
               editor.embeddedContentBinding?.document === self else {
             throw NotebookEmbeddedContentError.notDurable
+        }
+        // beginMove/endMove save later typing at the right path. Clean notes still pass after Undo or a disk read.
+        if hasUnsavedChanges {
+            guard let snapshot, receipts.isEmpty, failedWrites == 0, retryTimer == nil, !isWorking,
+                  savedText.utf8.elementsEqual(snapshot.utf8) || savedWrite > previous else {
+                throw NotebookEmbeddedContentError.notDurable
+            }
         }
         let saved = NotebookEmbeddedContentFormat.scan(savedText, syntax: editor.syntax)
         guard !saved.hasInvalidDocumentIdentity else {

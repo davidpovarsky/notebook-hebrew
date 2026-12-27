@@ -255,20 +255,18 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Saving notes
 
-### 2026-12-27: Keep a plain note’s name and text while typing
+### 2026-12-27: Rename or move a plain note while typing
 
-- **Before:** A key during a save could cancel a rename and leave Untitled on disk. The same check
-  could interrupt other file operations, queued navigation, new notes, window closes and conflict answers.
-- **Now:** Plain transitions and workspace flushes verify that the requested text or a newer local
-  write reached disk. Save later edits through the native writer. Replay a background save after
-  the file operation and let quit finish on the final path. Refuse Trash and deletion on a failed save.
-- **Why:** Later typing can leave a successful save dirty. An idle writer can also be waiting for a
-  retry or conflict resolution. Retiring the editor without checking the write allowed stale copies
-  and a retry at the old path after Trash.
-- **Don't break:** Keep Duplicate's original presenter save and strict close, even for plain notes.
-  Preserve the move barrier, recovery and strict checks for metadata, mounts, staged receipts and active flushes.
-- **Limits:** Later typing need not finish writing before the transition. The renderer still requires
-  a durable receipt. See `testPlainNoteRenameKeepsTypingDuringTheFirstSave` and the lifecycle tests.
+- **Before:** Typing during the save could cancel a rename or move and leave a new note named Untitled.
+- **Now:** Only rename and move accept later typing in a note without mini apps. If the note is
+  still dirty, the requested text or a newer local write must have reached disk. The existing
+  move code saves later edits at the final path, including notes inside a folder that moves.
+- **Why:** The save can succeed while the editor already has the next keystroke.
+- **Don't break:** Keep conflicts, outstanding write failures, active flushes, staged receipts,
+  mounts and metadata on the strict path. A clean note still works after Undo or an external edit.
+  Never save a waiting editor's empty placeholder into another note.
+- **Limits:** Typing during a save can still make other actions refuse, as before. Background
+  and quit requests during a move retain their existing behavior.
 
 ### 2026-12-26: Wait for the save queued behind the recovery copy
 

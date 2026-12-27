@@ -2385,7 +2385,7 @@ public final class Workspace: NSObject {
     /// or (`fileName`) to a file name as it is, as Undo does. Nil when the name is taken, which an alert says. The links
     /// it rewrites are kept in `change`, and when `undoing` it, the links its rename rewrote are put back.
     func renameNow(_ url: URL, to name: String, fileName: Bool = false, updatingLinks: Bool, change: FileChange? = nil, undoing: Bool = false) async -> URL? {
-        do { try await prepareEmbeddedContentFileMutation(atOrInside: url) }
+        do { try await prepareEmbeddedContentFileMutation(atOrInside: url, moving: true) }
         catch { reportEmbeddedContentFailure(error); return nil }
         defer { finishEmbeddedContentFileMutation() }
         let isNote = FileKind(url: url, isDirectory: false) == .note
@@ -2438,7 +2438,7 @@ public final class Workspace: NSObject {
     /// gives it back (`fileName`), with a number when that is taken there. The links it rewrites are kept in `change`,
     /// and when `undoing` it, the links its move rewrote are put back.
     func moveNow(_ url: URL, into folder: URL, fileName: String? = nil, change: FileChange? = nil, undoing: Bool = false) async -> URL? {
-        do { try await prepareEmbeddedContentFileMutation(atOrInside: url) }
+        do { try await prepareEmbeddedContentFileMutation(atOrInside: url, moving: true) }
         catch { reportEmbeddedContentFailure(error); return nil }
         defer { finishEmbeddedContentFileMutation() }
         let source = url.deletingLastPathComponent()
@@ -2573,7 +2573,7 @@ public final class Workspace: NSObject {
                 let accessing = url.startAccessingSecurityScopedResource()
                 defer { if accessing { url.stopAccessingSecurityScopedResource() } }
                 do {
-                    try await prepareEmbeddedContentFileMutation(atOrInside: url, forCopy: true)
+                    try await prepareEmbeddedContentFileMutation(atOrInside: url)
                     defer { finishEmbeddedContentFileMutation() }
                     await NoteDocument.save(atOrInside: url)
                     let plan = try await prepareEmbeddedContentCopy(from: url)
@@ -2729,7 +2729,7 @@ public final class Workspace: NSObject {
         #endif
         // What was typed in notes there goes along to the Trash, rather than coming back where they were, and what
         // was drawn in PDFs there, a save under way too: Undo of a new handwritten note looks at it as written.
-        guard await NoteDocument.saveBeforeRemoval(atOrInside: url) else { return (false, nil) }
+        await NoteDocument.save(atOrInside: url)
         await PDFDrawingSession.save(atOrInside: url)
         let trashed = await Task.detached(priority: .userInitiated, operation: { FileOperations.moveToTrash(url) }).value
         guard trashed.done else { return trashed }
@@ -2786,7 +2786,7 @@ public final class Workspace: NSObject {
         catch { reportEmbeddedContentFailure(error); return (false, nil) }
         defer { finishEmbeddedContentFileMutation() }
         if let current = currentURL, FileNode.isSameOrInside(current, url) { closeThrownAway() }
-        guard await NoteDocument.saveBeforeRemoval(atOrInside: url) else { return (false, nil) }
+        await NoteDocument.save(atOrInside: url)
         await PDFDrawingSession.save(atOrInside: url)
         let deleted = await Task.detached(priority: .userInitiated, operation: { FileOperations.delete(url) }).value
         if deleted.done { thrownAway(url) }
@@ -2866,7 +2866,7 @@ public final class Workspace: NSObject {
         let change = keepForUndo(FileChange(.make, String(localized: "Duplicate", bundle: .module)))
         return changeFiles { [self] follow in
             let url = follow(url)
-            do { try await prepareEmbeddedContentFileMutation(atOrInside: url, forCopy: true) }
+            do { try await prepareEmbeddedContentFileMutation(atOrInside: url) }
             catch { dropFromUndo(change); reportEmbeddedContentFailure(error); return nil }
             defer { finishEmbeddedContentFileMutation() }
             let plan: NotebookEmbeddedContentCopyPlan

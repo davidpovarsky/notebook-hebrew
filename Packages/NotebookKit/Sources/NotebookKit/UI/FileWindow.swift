@@ -99,12 +99,12 @@ public final class FileWindows {
     }
 
     func flushEmbeddedContent() async throws {
-        for controller in Array(controllers.values) { try await controller.editor.flushWorkspaceContent() }
+        for controller in Array(controllers.values) { try await controller.editor.flushEmbeddedContent() }
     }
 
-    func closeEmbeddedContent(atOrInside url: URL? = nil, forCopy: Bool = false) async throws {
+    func closeEmbeddedContent(atOrInside url: URL? = nil, moving: Bool = false) async throws {
         for controller in Array(controllers.values) where url.map({ FileNode.isSameOrInside(controller.url, $0) }) ?? true {
-            try await controller.editor.closeEmbeddedContentForTransition(forCopy: forCopy)
+            try await controller.editor.closeEmbeddedContent(moving: moving)
         }
     }
 
@@ -215,7 +215,7 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
             guard !note.isClosed, editor.loadCount == expectedLoad else {
                 throw NotebookEmbeddedContentLifecycleError.changedDocument
             }
-            try await editor.closeEmbeddedContentForTransition()
+            try await editor.closeEmbeddedContent()
             guard !note.isClosed, editor.loadCount == expectedLoad else {
                 throw NotebookEmbeddedContentLifecycleError.changedDocument
             }
@@ -367,7 +367,7 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
         // what is typed meanwhile once it is done, under the new name.
         let (url, note, library) = (url, note, library)
         Task {
-            do { try await Workspace.shared.prepareEmbeddedContentFileMutation(atOrInside: url) }
+            do { try await Workspace.shared.prepareEmbeddedContentFileMutation(atOrInside: url, moving: true) }
             catch { Workspace.shared.reportEmbeddedContentFailure(error); return }
             defer { Workspace.shared.finishEmbeddedContentFileMutation() }
             note.beginMove()
