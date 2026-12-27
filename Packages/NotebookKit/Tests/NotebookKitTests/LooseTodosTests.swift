@@ -23,12 +23,13 @@ final class LooseTodosTests: XCTestCase {
     }
 
     private func makeWorkspace(loose text: String? = nil) async throws -> Workspace {
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        let checkLibrary = try TestRun.setLibrary(library.path)
         let workspace = Workspace()
         if let text {
             let url = await workspace.looseTodos.fileURL()
             try text.write(to: url, atomically: true, encoding: .utf8)
         }
+        try checkLibrary()
         workspace.start()
         try await until { !workspace.index.isBuilding && workspace.todos.isReady }
         return workspace
@@ -292,12 +293,13 @@ final class LooseTodosTests: XCTestCase {
     #endif
 
     func testAnUnreadableFileOfTodosDoesntHoldUpTheOthers() async throws {
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        let checkLibrary = try TestRun.setLibrary(library.path)
         let workspace = Workspace()
         let url = await workspace.looseTodos.fileURL()
         try "- [ ] Call the plumber ⏰ 2099-01-02 09:30\n".write(to: url, atomically: true, encoding: .utf8)
         try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: url.path)
         defer { try? FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: url.path) }
+        try checkLibrary()
         workspace.start()
         // Ready without it: the notes' to-dos remind, and its own notifications are left as they are.
         try await until { !workspace.index.isBuilding && workspace.todos.isReady }

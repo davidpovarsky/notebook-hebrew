@@ -19,7 +19,7 @@ final class SidebarLayoutTests: XCTestCase {
         for index in 1...24 {
             try "Note \(index).\n".write(to: library.appendingPathComponent("Note \(index).md"), atomically: true, encoding: .utf8)
         }
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         UserDefaults.standard.set("Notes", forKey: "NotebookLibraryName")
         UserDefaults.standard.removeObject(forKey: "expandedFolders")
         UserDefaults.standard.removeObject(forKey: "collapsedSections")

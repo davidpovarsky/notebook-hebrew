@@ -141,7 +141,7 @@ final class AppReviewTests: XCTestCase {
         try FileManager.default.createDirectory(at: library, withIntermediateDirectories: true)
         try "# Draft\n\nSome text.\n".write(to: draft, atomically: true, encoding: .utf8)
         try "Milk, eggs.\n".write(to: groceries, atomically: true, encoding: .utf8)
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         UserDefaults.standard.set("Notes", forKey: "NotebookLibraryName")
         UserDefaults.standard.set(true, forKey: "NotebookAsksForReview")
         AppReview.shared.prompt = { prompts(); return true }

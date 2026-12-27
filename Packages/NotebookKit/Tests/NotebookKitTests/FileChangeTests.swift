@@ -8,6 +8,7 @@ import XCTest
 @MainActor
 final class FileChangeTests: XCTestCase {
     private var library: URL!
+    private var checkLibrary: (() throws -> Void)!
     private var papers: URL { library.appendingPathComponent("Papers") }
     private var archive: URL { library.appendingPathComponent("Archive") }
     private var draft: URL { papers.appendingPathComponent("Draft.md") }
@@ -26,7 +27,7 @@ final class FileChangeTests: XCTestCase {
         try "# Draft\n\n![Chart](.assets/chart.png)\n".write(to: draft, atomically: true, encoding: .utf8)
         try "# Other\n".write(to: other, atomically: true, encoding: .utf8)
         try Data([0x89, 0x50, 0x4E, 0x47]).write(to: chart)
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        checkLibrary = try TestRun.setLibrary(library.path)
         UserDefaults.standard.set("Notes", forKey: "NotebookLibraryName")
         UserDefaults.standard.removeObject(forKey: "expandedFolders")
         UserDefaults.standard.removeObject(forKey: "collapsedSections")
@@ -51,7 +52,9 @@ final class FileChangeTests: XCTestCase {
     private func makeSidebar() async throws -> (Workspace, SidebarController) {
         let workspace = Workspace()
         let sidebar = SidebarController(workspace: workspace)
+        try checkLibrary()
         workspace.start()
+        XCTAssertEqual(workspace.locations.map(\.path), [library.path])
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 260, height: 600), styleMask: [.titled], backing: .buffered, defer: false)
         windows.append(window)
         sidebar.scrollView.frame = window.contentView!.bounds

@@ -17,7 +17,7 @@ final class NewNoteTests: XCTestCase {
         library = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-new-\(UUID().uuidString)").standardizedFileURL
         try FileManager.default.createDirectory(at: papers, withIntermediateDirectories: true)
         try "# Draft\n\nSome text.\n".write(to: draft, atomically: true, encoding: .utf8)
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         UserDefaults.standard.set("Notes", forKey: "NotebookLibraryName")
         UserDefaults.standard.removeObject(forKey: "expandedFolders")
         UserDefaults.standard.removeObject(forKey: "collapsedSections")

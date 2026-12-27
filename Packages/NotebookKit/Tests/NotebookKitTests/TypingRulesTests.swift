@@ -108,9 +108,12 @@ final class TypingRulesTests: XCTestCase {
         h.caret(7)
         h.textView.toggleBoldface(nil)
         XCTAssertEqual(h.text, "some **words**")
-        // It starts from how the text looked...
-        XCTAssertEqual(weight(h, at: 8), 400)
-        // ...and ends bold, even where the screen doesn't draw (as here), when no frame comes.
+        if NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
+            XCTAssertEqual(weight(h, at: 8), 590)
+        } else {
+            XCTAssertEqual(weight(h, at: 8), 400)
+        }
+        // It ends bold even where the screen doesn't draw (as here), when no frame comes.
         settle(h, until: { weight(h, at: 8) >= 590 }, timeout: 3)
         XCTAssertEqual(weight(h, at: 8), 590)
     }

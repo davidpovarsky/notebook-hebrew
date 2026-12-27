@@ -204,6 +204,95 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   `testALocationNotebookCantReadIsMarkedUntilItIsChosenAgain`. The new address at launch runs on iOS only and has no test
   of its own beyond `MovedFolderTests`.
 
+## Handwriting tests
+
+### 2026-12-27: Check Vision on printed words before reading handwriting
+
+- **Before:** A Vision error on the Mac runner looked like four missing words in the handwritten PDF.
+- **Now:** `HandwrittenNoteTests.testSearchReadsTheHandwriting` first asks Vision directly to read black print
+  on white. If Vision throws, the test reports the error as a failure and continues with the PDF checks.
+- **Why:** On the affected runner Vision also threw on ordinary printed pages, independently of the app's languages.
+- **Don't break:** Empty probe results must fail. Keep the PDF's lack of native text and all four word checks.
+
+## Code block tests
+
+### 2026-12-27: Aim both simulated menu clicks at the code
+
+- **Before:** The second click reused a window point that was now above the text view on the Mac runner.
+- **Now:** `CodeBlockTests.testContextMenuOfACodeBlockCopiesTheCode` converts the position of `print` for each event.
+- **Why:** An offscreen editor's coordinates can change while the first menu is shown and closed.
+- **Don't break:** Keep the glass menu, both first-item checks, the exact clipboard text and the outside click.
+
+## Typing tests
+
+### 2026-12-27: Check the immediate bold weight with either motion setting
+
+- **Before:** `TypingRulesTests.testBoldThickensAndAlwaysGetsThere` expected weight 400 even with Reduce Motion on.
+- **Now:** Expect 590 immediately with Reduce Motion and 400 otherwise. Always check the Markdown edit and final weight 590.
+- **Why:** Reduce Motion was enabled on the traced runner. Waiting for the final style alone would miss unwanted animation.
+- **Don't break:** With motion allowed, the first weight must still be 400. Keep the offscreen completion check.
+
+## Spotlight tests
+
+### 2026-12-27: Observe the failed batch before Spotlight recovers
+
+- **Before:** A successful retry could replace the failure and change the store before the test inspected either.
+- **Now:** In these two SpotlightTests the stand-in becomes unavailable once it consumes the injected error.
+  For a lost answer, wait until the update count advances, the store consumes the timeout and the index is idle.
+  Check the result before restoring availability and hiding the folder or editing Doctor.
+- **Why:** An idle index can already have finished more than one update.
+- **Don't break:** `testABatchTakenWithoutAnAnswerLeavesNothingBehind` must see Boxes accepted and both hidden notes removed.
+  `testABatchThatFailedIsGivenAgain` must see refusal, an empty store and then all three titles.
+  `testARefusedBatchIsRetriedWithoutAnotherChange` checks redelivery without a test-issued edit or refresh.
+  It does not identify which callback triggered the update.
+  Keep the separate launch retry in `testSpotlightIsAskedAgainWhenItCantBeAtLaunch`.
+
+### 2026-12-27: Finish pending Spotlight updates before moving the note
+
+- **Before:** `SpotlightTests.testANotePickedInSpotlightOpens` sometimes left Doctor open after a pick for Kyoto.
+- **Now:** Wait for Spotlight to finish the rejected picks' updates before changing the delay and moving Kyoto.
+  Check that the destination still has no donation at pick time.
+- **Why:** An update already scheduled with zero delay could see the move. The resolver excludes notes with
+  their own donation. Holding that update back until after the move reproduced the failure in the forced run.
+- **Don't break:** The old identifier must open the exact moved path. Keep the protection against opening another note.
+
+## Test settings
+
+### 2026-12-27: Keep the test library out of the run's preferences file
+
+- **Before:** FileChangeTests stopped in setup on an immediate library mismatch. The saved Mac output cuts
+  off before the actual path. It doesn't identify a writer or prove that an earlier value returned.
+- **Now:** The run's standard defaults put the fixture path in the volatile argument domain unless a real
+  `-NotebookLibrary` launch argument is present. That argument keeps precedence. Retained stores keep the same suite.
+  Removal and nil also clear the run's persistent key before lifting the override, so a stale path cannot reappear.
+  FileChangeTests checks again just before start and verifies the location the workspace actually selected.
+- **Why:** A test path is local to the process. A late persistent value can't displace the active override.
+  TestRunTests forces that order, a later explicit write, removal and a stale first read.
+- **Don't break:** Keep Foundation's reads and the first exact mismatch fatal. Never rewrite on a failed
+  check, retry startup or replace the defaults object between tests.
+- **Not proven:** The cause of the 13 FileChangeTests failures remains unknown. Five Mac runs without this change
+  did not reproduce them. In a separate TodoListTests investigation, 39 Linux probes with a forced stale path
+  matched the 36 failing test names and 70 assertion messages in order. The Mac round had 88 tests.
+
+### 2026-12-27: Restore and recheck the library in the Apple Notes destination test
+
+- **Before:** A failed readback could leave a deleted fixture selected. A change during batch preparation or
+  commit could start the workspace in the wrong folder while still showing the saved destination.
+- **Now:** Register restoration before the throwing write, recheck before showing the destination and verify
+  that the first workspace location is the original library.
+- **Don't break:** Restore even a missing prior value and keep the separate destination and import checks.
+
+### 2026-12-27: Catch a stale test library before starting the workspace
+
+- **Before:** FolderTodosTests waited 30 seconds for notes in a new folder while the run's settings still
+  pointed to the previous test's deleted folder. The first recorded read was 26 ms after the write.
+- **Now:** `TestRun.setLibrary` reads the path back and throws on a mismatch. FolderTodosTests and LooseTodosTests
+  check again after preparing the loose file, immediately before `start()`.
+- **Why:** The cause is unknown. Replacing the suite could split a test between a retained store such as
+  `AppReview.shared` and the new standard settings.
+- **Don't break:** Only a settings mismatch should fail setup. Never retry startup or hide an app failure.
+  TestRunTests covers `testRefusedLibraryWriteFailsAtOnce` and `testLibraryCheckCatchesALaterMismatchWithoutRewriting`.
+
 ## Building
 
 ### 2026-12-27: Say which `beep()` is meant
