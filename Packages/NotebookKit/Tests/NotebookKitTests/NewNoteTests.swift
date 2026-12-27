@@ -228,6 +228,18 @@ final class NewNoteTests: XCTestCase {
         XCTAssertEqual(workspace.place(of: inbox), "Notes › Inbox")
     }
 
+    /// The Inbox is shown in the app's language, and stays "Inbox" on disk, where every device looks for it. A folder of
+    /// that name anywhere else is yours, and keeps its name.
+    func testOnlyTheAppsOwnInboxIsShownInTheAppsLanguage() async throws {
+        let workspace = try await makeWorkspace()
+        let made = await workspace.newNote().value
+        XCTAssertEqual(made?.deletingLastPathComponent().lastPathComponent, "Inbox")
+        XCTAssertEqual(workspace.folderName(inbox), String(localized: "Inbox", bundle: .module))
+        XCTAssertEqual(workspace.folderName(papers.appendingPathComponent("Inbox")), "Inbox")
+        let hebrew = try XCTUnwrap(Bundle.module.path(forResource: "he", ofType: "lproj").flatMap(Bundle.init(path:)))
+        XCTAssertEqual(hebrew.localizedString(forKey: "Inbox", value: nil, table: nil), "פתקים חדשים")
+    }
+
     func testANewNoteMadeOutsideAFolderGoesToTheDefaultFolder() async throws {
         let workspace = try await makeWorkspace()
         workspace.chooseDefaultFolder(papers)

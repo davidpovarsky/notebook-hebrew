@@ -185,6 +185,31 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   and request no new export. The alternative was to leave the affected note unacknowledged so sync
   would retry it. That could repeat on every sync if the picture never arrives.
 
+## The iPhone's first screen
+
+### 2026-12-27: A blank new note never shows on the screen you go back to
+
+- **Before:** going back from a new note left empty waited half a second and only then took it off the first screen, so
+  that you saw it go. Its "Untitled" card came in with the screen, pushed the folders down and went again. A blank
+  handwritten note stayed on the lists until its file was gone.
+- **Now:** `throwAwayLeftEmpty` and `leaveNewHandwrittenNote` in `Workspace.swift` take a note made a moment ago off the
+  lists before the screen comes, without an animation. `recentCardURLs` leaves out the open new note on the iPhone
+  until something is written in it, so a swipe back held partway doesn't show it either.
+- **Why:** David asked for it after the simulator round of 2026-12-27 (3 of 10 tries showed the card). The half second
+  comes from upstream (`3a31f507`) and stays for an older note you emptied, whose card was there before.
+- **Don't break:** what is written stays, and a note that can't go, or was written in meanwhile, comes back to the
+  lists. Tests: `NewNoteGoingBackTests` (iOS), `EmptyNoteTests`.
+
+### 2026-12-27: The Inbox is shown in Hebrew
+
+- **Before:** the folder Notebook makes for new notes was "Inbox" in the Hebrew app: in the list, under a note's card
+  and as the folder's title. Settings called it "תיבת דואר נכנס", a mailbox, until the folder was made.
+- **Now:** `folderName` gives that one folder its name in the app's language, "פתקים חדשים" in Hebrew. Where the
+  folder is Notes (`inboxFolder`) it is "פתקים". Move To, Settings and the share sheet say the same.
+- **Why:** David asked for natural Hebrew on the first screen.
+- **Don't break:** only what is shown changes. On disk, in links and between devices the folder stays "Inbox". A folder
+  called Inbox anywhere else keeps its name. Test: `NewNoteTests.testOnlyTheAppsOwnInboxIsShownInTheAppsLanguage`.
+
 ## Locations in the sidebar
 
 ### 2026-12-27: One location per folder after an update, and none blank without a reason

@@ -38,7 +38,7 @@ extension Workspace {
             return
         }
         let last = ([currentURL].compactMap { $0 } + recents.map { URL(fileURLWithPath: $0) }).first(where: Self.isNote)
-        SharedNotes.places = SharedNotes.Places(defaultFolder: folder.lastPathComponent, lastNote: last?.path)
+        SharedNotes.places = SharedNotes.Places(defaultFolder: folderName(folder), lastNote: last?.path)
     }
 
     nonisolated static func isNote(_ url: URL) -> Bool {
