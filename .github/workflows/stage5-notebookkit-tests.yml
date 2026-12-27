@@ -9,8 +9,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: stage5-notebookkit-tests
-  cancel-in-progress: true
+  group: stage5-notebookkit-tests-${{ github.sha }}
+  cancel-in-progress: false
 
 env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
@@ -24,7 +24,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: merged, ref: 7b8d212384e845d3468ef48a5f552b68b63d50bb }
           - { name: before the merge, ref: 5479258f0a024a0ee9937bcf2e2a7283fdfc31ff }
     steps:
       - uses: actions/checkout@v4
@@ -71,28 +70,13 @@ jobs:
           done
           ! grep -qv ' 0$' "$L/exits.txt"
 
-  ios:
-    name: iOS Simulator compile
-    runs-on: xcode-27
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: 7b8d212384e845d3468ef48a5f552b68b63d50bb, persist-credentials: false }
-      - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
-      - name: Build
-        working-directory: Packages/NotebookKit
-        run: |
-          set -o pipefail
-          xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO \
-            build -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40
-
   probe:
     name: Typing probe in the iOS Simulator
     runs-on: xcode-27
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-        with: { ref: 8cff5ebdaa6fe320495097847a3381b3619ef067, persist-credentials: false }
+        with: { ref: 2706f46ceae82086adbac7a4aa41157b8e85a8c4, persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Count glyph work per key
         run: |
@@ -101,12 +85,33 @@ jobs:
           rt=$(xcrun simctl list runtimes | grep -oE 'com.apple.CoreSimulator.SimRuntime.iOS-27-[0-9]+' | sort | tail -1)
           ty=$(xcrun simctl list devicetypes | grep -oE 'com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11[^)]*' | tail -1)
           id=$(xcrun simctl create probe-ipad "$ty" "$rt"); echo "device $ty $rt $id"
-          for m in testH2Performance testH2Correctness; do
+          for m in testH4Performance testH4Correctness testH2Performance testH2Correctness; do
             xcodebuild test -project Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj -scheme NotebookEditorSDKNativeHost -configuration Debug \
               -skipPackagePluginValidation -skipMacroValidation CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO -destination "platform=iOS Simulator,id=$id" -derivedDataPath "$RUNNER_TEMP/dd" \
               -parallel-testing-enabled NO -only-testing:"NotebookEditorSDKNativeTests/LongNotePerformanceTests/$m" > "$RUNNER_TEMP/$m.log" 2>&1
             echo "METHOD $m exit $?"
             grep -aE "error:|Executed|\*\* " "$RUNNER_TEMP/$m.log" | sort -u | cut -c1-300 | head -20
-            grep -aE "^H2 .*calls=" "$RUNNER_TEMP/$m.log" | cut -c1-330
-            grep -aE "^H2TOTAL|^H2CHECK .*mismatch=[1-9]" "$RUNNER_TEMP/$m.log" | cut -c1-420
+            grep -aE "^H[24] .*calls=" "$RUNNER_TEMP/$m.log" | cut -c1-330
+            grep -aE "^H[24]TOTAL|^H4PATH|^H[24]CHECK .*mismatch=[1-9]" "$RUNNER_TEMP/$m.log" | cut -c1-420
+          done
+
+  probe-mac:
+    name: Typing probe on the Mac
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: 2706f46ceae82086adbac7a4aa41157b8e85a8c4, persist-credentials: false }
+      - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
+      - name: Count glyph work per key
+        working-directory: Packages/NotebookKit
+        run: |
+          set +e
+          xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- \
+            build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -30
+          P="$RUNNER_TEMP/dd/Build/Products/Debug"; export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
+          for m in testH4Performance testH4Correctness; do
+            xcrun xctest -XCTest "NotebookKitTests.LongNotePerformanceTests/$m" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/$m.log" 2>&1; echo "METHOD $m exit $?"
+            grep -aE "error:|Fatal|Executed" "$RUNNER_TEMP/$m.log" | sort -u | cut -c1-300 | head -12
+            grep -aE "^H4 .*calls=|^H4PATH|^H4TOTAL|^H4CHECK .*mismatch=[1-9]" "$RUNNER_TEMP/$m.log" | cut -c1-420
           done
