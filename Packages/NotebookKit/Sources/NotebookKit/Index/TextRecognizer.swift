@@ -27,18 +27,18 @@ struct PictureText: Sendable {
 /// notes (in `.assets`), whose words are found as the note's.
 ///
 /// It goes one file at a time in the background, waits in Low Power Mode and while the device is hot, reads only what
-/// is on this device, and keeps what it read between launches, so each file is read once, until it changes.
+/// is on this device, and keeps what it read between launches, retrying unfinished readings on later passes.
 @MainActor
 final class TextRecognizer {
-    enum Kind: Sendable, Equatable {
+    enum Kind: Sendable, Hashable {
         case picture
         /// A drawing's picture: the strokes next to it are read for handwriting.
         case drawing
         /// A PDF, with the pages that have no text, counted from 0.
-        case scan(pages: [Int])
+        case scan(pages: [Int], modified: Date?, size: Int?)
     }
 
-    struct Job: Sendable {
+    struct Job: Sendable, Hashable {
         let url: URL
         /// Where the text goes in the index: the file's address, or `folder/.assets/name` for a picture in a note.
         let key: String
@@ -49,7 +49,28 @@ final class TextRecognizer {
         var modified: Double
         var size: Int
         var reading: PictureText
+        var partial = false
+        var fallbackFor: Version?
     }
+
+    private struct Version: Hashable, Sendable {
+        let key: String
+        let modified: Double
+        let size: Int
+    }
+
+    private struct Attempts: Sendable {
+        var count = 0
+        var retryAfter: ContinuousClock.Instant?
+        var pages: [Int: String] = [:]
+    }
+
+    // The four-field cache uses an impossible file size for unfinished scans.
+    nonisolated private static let partialSize = -1
+    private var attempts: [Version: Attempts] = [:]
+    private let now: @Sendable () -> ContinuousClock.Instant
+    private let readImage: @Sendable (CGImage) throws -> String
+    private let readStrokes: @Sendable (URL) async -> String?
 
     /// Weak, so reading that finishes after its index is gone (in tests) is dropped rather than crashing.
     private weak var index: SearchIndex?
@@ -57,13 +78,11 @@ final class TextRecognizer {
     private var records: [String: Record] = [:]
     /// What is still to be read, the next last, so taking it is quick with tens of thousands.
     private var queue: [Job] = []
-    private var queued = Set<String>()
+    private var queued: [Job: ContinuousClock.Instant] = [:]
     private var worker: Task<Void, Never>?
-    private var workerID = UUID()
     private var isLoaded = false
-    /// Files found before what was read before had been loaded.
-    private var waiting: [Job] = []
     private var unsaved = 0
+    private let writes = DispatchQueue(label: "Notebook.TextRecognizer.save", qos: .background)
     private var publishScheduled = false
     private(set) var isEnabled = false
     /// How many files were read since launch, for the debug remote.
@@ -74,7 +93,13 @@ final class TextRecognizer {
     /// Pages of a scan read at most, from the first.
     nonisolated static let mostPages = 60
 
-    init(index: SearchIndex, storeURL: URL? = TextRecognizer.defaultStoreURL) {
+    init(index: SearchIndex, storeURL: URL? = TextRecognizer.defaultStoreURL,
+         now: @escaping @Sendable () -> ContinuousClock.Instant = { .now },
+         readImage: @escaping @Sendable (CGImage) throws -> String = { try TextRecognizer.recognize($0) },
+         readStrokes: @escaping @Sendable (URL) async -> String? = { await TextRecognizer.handwriting(in: $0) }) {
+        self.now = now
+        self.readImage = readImage
+        self.readStrokes = readStrokes
         self.index = index
         self.storeURL = storeURL
     }
@@ -103,8 +128,7 @@ final class TextRecognizer {
                 for (key, record) in loaded where self.records[key] == nil { self.records[key] = record }
                 self.isLoaded = true
                 self.publish()
-                self.add(self.waiting)
-                self.waiting = []
+                self.run()
             }
         }
     }
@@ -113,9 +137,8 @@ final class TextRecognizer {
     func stop() {
         isEnabled = false
         worker?.cancel()
-        worker = nil
         queue = []
-        queued = []
+        queued = [:]
         index?.recognized = [:]
     }
 
@@ -123,9 +146,11 @@ final class TextRecognizer {
     /// notes, and PDFs with pages without text. Sorted out in the background, as there can be a hundred thousand.
     func consider(_ entries: [String: SearchIndex.Entry]) {
         guard isEnabled else { return }
+        // A long queue must not turn an early request into an eligible retry.
+        let requested = now()
         Task.detached(priority: .utility) { [weak self] in
             let jobs = Self.jobs(in: entries.values)
-            await MainActor.run { [weak self] in self?.add(jobs) }
+            await MainActor.run { [weak self] in self?.add(jobs, requested: requested) }
         }
     }
 
@@ -138,7 +163,8 @@ final class TextRecognizer {
             case .image where isReadable(entry.url):
                 later.append(Job(url: entry.url, key: entry.path, kind: .picture))
             case .pdf where !entry.pagesWithoutText.isEmpty:
-                first.append(Job(url: entry.url, key: entry.path, kind: .scan(pages: entry.pagesWithoutText)))
+                let kind = Kind.scan(pages: entry.pagesWithoutText, modified: entry.modified, size: entry.size)
+                first.append(Job(url: entry.url, key: entry.path, kind: kind))
             case .note:
                 for asset in entry.assets {
                     let url = URL(fileURLWithPath: entry.folder).appendingPathComponent(".assets").appendingPathComponent(asset)
@@ -157,12 +183,11 @@ final class TextRecognizer {
         ["png", "jpg", "jpeg", "heic", "heif", "tiff", "tif", "bmp", "webp"].contains(url.pathExtension.lowercased())
     }
 
-    private func add(_ jobs: [Job]) {
-        guard isLoaded else {
-            waiting += jobs
-            return
+    private func add(_ jobs: [Job], requested: ContinuousClock.Instant) {
+        let fresh = jobs.filter { job in
+            if let latest = queued[job], latest >= requested { return false }
+            return queued.updateValue(requested, forKey: job) == nil
         }
-        let fresh = jobs.filter { queued.insert($0.key).inserted }
         // After what is waiting already, which is at the front.
         queue.insert(contentsOf: fresh.reversed(), at: 0)
         run()
@@ -171,67 +196,101 @@ final class TextRecognizer {
     // MARK: - Reading
 
     private func run() {
-        guard isEnabled, worker == nil, !queue.isEmpty else { return }
-        let id = UUID()
-        workerID = id
-        worker = Task { [weak self] in
-            while let self, self.isEnabled, let job = self.nextJob() {
-                let known = self.records[job.key].map { (modified: $0.modified, size: $0.size) }
-                let outcome = await Task.detached(priority: .utility) { await Self.read(job, known: known) }.value
-                guard !Task.isCancelled else { break }
-                self.queued.remove(job.key)
+        guard isEnabled, isLoaded, worker == nil, !queue.isEmpty else { return }
+        // Turning the setting on comes from the main thread: at its priority, reading would compete with typing.
+        worker = Task(priority: .utility) { [weak self] in
+            while let self, !Task.isCancelled, self.isEnabled, let job = self.queue.popLast(),
+                  let requested = self.queued.removeValue(forKey: job) {
+                let outcome = await self.read(job, requested: requested, known: self.records[job.key])
                 switch outcome {
                 case .unchanged:
                     continue
                 case .gone:
-                    if self.records.removeValue(forKey: job.key) != nil { self.changed() }
-                case .read(let reading, let modified, let size):
-                    self.records[job.key] = Record(modified: modified, size: size, reading: reading)
-                    self.readCount += 1
+                    if !Task.isCancelled, self.records.removeValue(forKey: job.key) != nil { self.changed() }
+                case .attempted(let version, let reading, let partial):
+                    self.attempts[version, default: Attempts()].count += 1
+                    if Task.isCancelled || reading == nil || partial != nil {
+                        self.attempts[version]?.retryAfter = self.now().advanced(by: .seconds(60))
+                    }
+                    guard !Task.isCancelled else { break }
+                    guard let reading else {
+                        self.records[job.key]?.fallbackFor = version
+                        continue
+                    }
+                    let record = Record(modified: version.modified, size: version.size, reading: reading, partial: partial != nil)
+                    let old = self.records.updateValue(record, forKey: job.key)
+                    if let old, old.partial { self.attempts[Version(key: job.key, modified: old.modified, size: old.size)]?.pages = [:] }
+                    self.attempts[version]?.pages = partial ?? [:]
+                    if partial == nil { self.readCount += 1 }
                     self.changed()
                 }
             }
-            guard let self, self.workerID == id else { return }
+            guard let self else { return }
             self.worker = nil
+            // If turned off and on mid-read, let the old worker finish before starting another.
+            if Task.isCancelled { self.run() }
             self.publish()
             self.save()
         }
     }
 
-    private func nextJob() -> Job? {
-        queue.popLast()
-    }
-
     private enum Outcome: Sendable {
-        case unchanged
-        case gone
-        case read(PictureText, modified: Double, size: Int)
+        case unchanged, gone
+        case attempted(Version, PictureText?, partial: [Int: String]? = nil)
     }
 
-    /// Reads a file, unless it is as it was when it was read before. One that is only in iCloud now keeps what was read
-    /// while it was here.
-    nonisolated private static func read(_ job: Job, known: (modified: Double, size: Int)?) async -> Outcome {
-        let placeholder = job.url.deletingLastPathComponent().appendingPathComponent(".\(job.url.lastPathComponent).icloud")
-        guard let values = try? job.url.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey, .ubiquitousItemDownloadingStatusKey]) else {
+    nonisolated private static func version(of job: Job) throws -> Version? {
+        var url = job.url
+        url.removeAllCachedResourceValues()
+        let values = try url.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey, .ubiquitousItemDownloadingStatusKey])
+        if values.ubiquitousItemDownloadingStatus == .notDownloaded { return nil }
+        guard let date = values.contentModificationDate, let size = values.fileSize else { return nil }
+        if case .scan(_, let expectedDate, let expectedSize) = job.kind, expectedDate != date || expectedSize != size { return nil }
+        return Version(key: job.key, modified: date.timeIntervalSinceReferenceDate, size: size)
+    }
+
+    nonisolated private func read(_ job: Job, requested: ContinuousClock.Instant, known: Record?) async -> Outcome {
+        let version: Version
+        do {
+            guard let current = try Self.version(of: job) else { return .unchanged }
+            version = current
+        } catch CocoaError.fileReadNoSuchFile, CocoaError.fileNoSuchFile {
+            let placeholder = job.url.deletingLastPathComponent().appendingPathComponent(".\(job.url.lastPathComponent).icloud")
             return FileManager.default.fileExists(atPath: placeholder.path) ? .unchanged : .gone
+        } catch { return .unchanged }
+        let matches = known?.modified == version.modified && (known?.size == version.size || known?.size == Self.partialSize)
+        if matches, known?.partial == false { return .unchanged }
+        let prior = await attempts[version] ?? Attempts()
+        guard prior.count < 2, prior.retryAfter.map({ requested >= $0 }) ?? true else {
+            // Keep the fallback from this version's failed read, never an unrelated intervening success.
+            return matches || known?.fallbackFor == version ? .unchanged : .gone
         }
-        if values.ubiquitousItemDownloadingStatus == .notDownloaded { return .unchanged }
-        let modified = values.contentModificationDate?.timeIntervalSinceReferenceDate ?? 0
-        let size = values.fileSize ?? 0
-        if let known, known.modified == modified, known.size == size { return .unchanged }
-        await waitForGoodTime()
-        let text: String
-        var isHandwriting = false
+        await Self.waitForGoodTime()
+        guard (try? Self.version(of: job)) == version, !Task.isCancelled else { return .unchanged }
+
+        // Remember when recognition starts. The single worker counts it only after confirming the version.
+        var started = false
+        func recognize(_ image: CGImage) throws -> String {
+            try Task.checkCancellation()
+            started = true
+            return try readImage(image)
+        }
+        let outcome: Outcome
         switch job.kind {
-        case .picture:
-            text = picture(job.url).map(recognize) ?? ""
-        case .drawing:
-            isHandwriting = true
-            text = await handwriting(in: job.url) ?? picture(job.url).map(recognize) ?? ""
-        case .scan(let pages):
-            text = scan(job.url, pages: pages)
+        case .picture, .drawing:
+            var text: String? = ""
+            if job.kind == .drawing {
+                started = true
+                text = await readStrokes(job.url) ?? ""
+            }
+            if text == "", !Task.isCancelled, let image = Self.picture(job.url) { text = try? recognize(image) }
+            outcome = .attempted(version, text.map { PictureText($0, isHandwriting: job.kind == .drawing) })
+        case .scan(let pages, _, _):
+            outcome = scan(job, pages: pages, version: version, known: known, finished: prior.pages, recognize: recognize)
         }
-        return .read(PictureText(text, isHandwriting: isHandwriting), modified: modified, size: size)
+        guard (try? Self.version(of: job)) == version else { return .unchanged }
+        if Task.isCancelled { return started ? .attempted(version, nil) : .unchanged }
+        return outcome
     }
 
     /// Not on battery saver, and not while the device is hot: this can wait.
@@ -257,8 +316,10 @@ final class TextRecognizer {
         return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
     }
 
+    private enum RecognitionError: Error { case missingResults }
+
     /// The lines of text Vision finds in a picture, top to bottom.
-    nonisolated static func recognize(_ image: CGImage) -> String {
+    nonisolated static func recognize(_ image: CGImage) throws -> String {
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.usesLanguageCorrection = true
@@ -275,8 +336,9 @@ final class TextRecognizer {
             if !unique.isEmpty { request.recognitionLanguages = unique }
         }
         let handler = VNImageRequestHandler(cgImage: image)
-        guard (try? handler.perform([request])) != nil else { return "" }
-        return (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
+        try handler.perform([request])
+        guard let results = request.results else { throw RecognitionError.missingResults }
+        return results.compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
     }
 
     /// What is written in a drawing, read from its strokes.
@@ -288,21 +350,35 @@ final class TextRecognizer {
         return text
     }
 
-    /// The text on the pages of a PDF that have none of their own, read from their pictures; every page up to the
-    /// last one read is there, split by form feeds, so search can say which page it is on.
-    nonisolated private static func scan(_ url: URL, pages: [Int]) -> String {
-        guard let document = PDFDocument(url: url) else { return "" }
-        let wanted = Set(pages.filter { $0 < mostPages })
-        guard let last = wanted.max() else { return "" }
-        var texts: [String] = []
-        for index in 0...last {
-            guard wanted.contains(index), let page = document.page(at: index), let image = render(page) else {
-                texts.append("")
-                continue
+    nonisolated private func scan(_ job: Job, pages: [Int], version: Version, known: Record?, finished: [Int: String],
+                                  recognize: (CGImage) throws -> String) -> Outcome {
+        let document = PDFDocument(url: job.url)
+        // The file may have changed during the power wait or while PDFKit opened it.
+        guard (try? Self.version(of: job)) == version else { return .unchanged }
+        guard let document else { return .attempted(version, nil) }
+        guard !document.isLocked else { return .unchanged }
+        let count = min(document.pageCount, Self.mostPages)
+        let wanted = Set(pages.filter { (0..<count).contains($0) })
+        let previous = known?.reading.text.components(separatedBy: "\u{0C}") ?? []
+        var texts = Array(repeating: "", count: count)
+        var done = finished
+        for index in 0..<count where wanted.contains(index) {
+            guard !Task.isCancelled else { return .unchanged }
+            let old = index < previous.count ? previous[index] : ""
+            // Only a disk partial lacks the real size. Within this launch even a blank success is in done.
+            if known?.size == Self.partialSize, known?.modified == version.modified, !old.isEmpty {
+                done[index] = old
             }
-            texts.append(recognize(image))
+            if done[index] == nil, let page = document.page(at: index), let image = Self.render(page) {
+                done[index] = try? recognize(image)
+            }
+            texts[index] = done[index] ?? old
         }
-        return texts.joined(separator: "\u{0C}")
+        let complete = wanted.isSubset(of: done.keys)
+        let text = texts.joined(separator: "\u{0C}")
+        if !complete && done.isEmpty && (known == nil || known?.reading.text == text) { return .attempted(version, nil) }
+        let reading = PictureText(text, isHandwriting: false)
+        return .attempted(version, reading, partial: complete ? nil : done)
     }
 
     /// A page as a picture about 2000 pixels on its longer side, on white.
@@ -344,9 +420,9 @@ final class TextRecognizer {
     private func save() {
         unsaved = 0
         guard let storeURL else { return }
-        let list = records.mapValues { [$0.modified, $0.size, $0.reading.text, $0.reading.isHandwriting] as [Any] }
+        let list = records.mapValues { [$0.modified, $0.partial ? Self.partialSize : $0.size, $0.reading.text, $0.reading.isHandwriting] as [Any] }
         guard let data = try? PropertyListSerialization.data(fromPropertyList: list, format: .binary, options: 0) else { return }
-        Task.detached(priority: .background) {
+        writes.async {
             try? FileManager.default.createDirectory(at: storeURL.deletingLastPathComponent(), withIntermediateDirectories: true)
             try? data.write(to: storeURL, options: .atomic)
         }
@@ -359,7 +435,7 @@ final class TextRecognizer {
         for (key, values) in list where values.count == 4 {
             guard let modified = values[0] as? Double, let size = values[1] as? Int, let text = values[2] as? String,
                   let handwriting = values[3] as? Bool else { continue }
-            records[key] = Record(modified: modified, size: size, reading: PictureText(text, isHandwriting: handwriting))
+            records[key] = Record(modified: modified, size: size, reading: PictureText(text, isHandwriting: handwriting), partial: size == partialSize)
         }
         return records
     }

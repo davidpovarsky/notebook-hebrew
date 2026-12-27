@@ -375,35 +375,21 @@ extension Workspace {
                                         editor target: EditorController, approvedConflict: NoteDocument.Conflict,
                                         isCurrent: @escaping @MainActor () -> Bool) {
         let expectedLoad = target.loadCount
+        let isMain = target === editor
+        if isMain { conflictAnswersUnderway += 1 }
         let task = embeddedContentLifecycle.enqueue { [self] in
-            guard isCurrent(), target.loadCount == expectedLoad else {
-                throw NotebookEmbeddedContentLifecycleError.changedDocument
-            }
-            guard sameEmbeddedContentConflict(document.conflict, approvedConflict) else {
-                throw NotebookEmbeddedContentLifecycleError.changedConflict
-            }
-            try await target.drainEmbeddedContentInput()
-            guard isCurrent(), target.loadCount == expectedLoad else {
-                throw NotebookEmbeddedContentLifecycleError.changedDocument
-            }
-            // A newer remote version can arrive while its original fields are being drained. A decision approved
-            // for the previous version never authorizes accepting or overwriting that new conflict.
-            guard sameEmbeddedContentConflict(document.conflict, approvedConflict) else {
-                throw NotebookEmbeddedContentLifecycleError.changedConflict
-            }
-            document.update(text: target.text)
-            let resolved = document.resolve(resolution)
-            target.reload(text: resolved)
+            defer { if isMain { conflictAnswersUnderway -= 1 } }
+            guard try await target.applyConflictAnswer(resolution, to: document, checking: {
+                guard isCurrent(), target.loadCount == expectedLoad else {
+                    if target === editor, note !== document { note?.republishConflict() }
+                    throw NotebookEmbeddedContentLifecycleError.changedDocument
+                }
+                guard document.accepts(approvedConflict) else { throw NotebookEmbeddedContentLifecycleError.changedConflict }
+            }) else { return }
             bindEmbeddedContent(document, editor: target)
             try await target.flushEmbeddedContent()
         }
         reportEmbeddedContentResult(task)
-    }
-
-    private func sameEmbeddedContentConflict(_ current: NoteDocument.Conflict?, _ approved: NoteDocument.Conflict) -> Bool {
-        guard let current else { return false }
-        return current.date == approved.date && current.otherText.utf8.elementsEqual(approved.otherText.utf8)
-            && current.source.utf8.elementsEqual(approved.source.utf8)
     }
 
     /// Validates that a host remapper did not leave any active identity shared with the original note.
