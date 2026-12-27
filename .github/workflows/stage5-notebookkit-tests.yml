@@ -16,43 +16,59 @@ env:
   DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
 
 jobs:
-  screen-mac:
-    name: Conflict question in the Mac app, on the screen
+  answers-mac:
+    name: Conflict answers with the fix on the Mac
     runs-on: xcode-27
-    timeout-minutes: 70
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with: { ref: "a6c025b941a64589e6462d7a9d2d5b57529f64a4", persist-credentials: false }
+        with: { ref: "37c046ab1259ca60af8b4f0dc429121ee5752dd5", persist-credentials: false }
       - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
       - name: Run
         run: |
           set +e
-          T="$RUNNER_TEMP"; mkdir -p "$T/shots"; launchctl print "gui/$(id -u)" 2>&1 | head -1; stat -f "console %Su" /dev/console
-          xcodebuild -project Notebook.xcodeproj -scheme Notebook -configuration Debug -destination "platform=macOS,arch=arm64" -derivedDataPath "$T/dd" -skipPackagePluginValidation -skipMacroValidation \
-            COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO build > "$T/b.log" 2>&1; echo "build $?"; grep -E "error:" "$T/b.log" | sort -u | head
-          A="$T/dd/Build/Products/Debug/Notebook.app"; [ -d "$A" ] || exit 1; codesign --force --deep -s - "$A"
-          ask() { osascript -e "tell application \"System Events\" to tell (first process whose unix id is $PID) to $1" 2>&1; }
-          up() { [ "$(ask 'exists (first button of sheet 1 of window 1 whose name is "Keep Both")')" = true ]; }
-          until_up() { for i in $(seq 40); do up && return 0; perl -e 'select(undef,undef,undef,0.25)'; done; return 1; }
-          shot() { screencapture -x "$T/shots/$CASE-$1.png"; }
-          rest() { perl -e "select(undef,undef,undef,$1)"; }
-          outside() { printf "$1" > "$T/new"; mv -f "$T/new" "$L/Test.md"; }
-          files() { find "$L" "$HOME/Library/Application Support" -name "*.md" -newer "$T/mark" 2>/dev/null | while read -r f; do echo "$CASE FILE $(basename "$f"): $(tr '\n' '~' < "$f")"; done; }
-          begin() { CASE=$1; L="$T/lib-$CASE"; mkdir -p "$L"; touch "$T/mark"; rest 1.1; printf 'First line of the note\n\nLast line\n' > "$L/Test.md"; : > "$T/cmd-$CASE"
-            "$A/Contents/MacOS/Notebook" -NotebookLibrary "$L" -NotebookLibraryName Library -NotebookTips hide -AppleLanguages "(en)" -AppleLocale en_US -ApplePersistenceIgnoreState YES -debugCommandFile "$T/cmd-$CASE" > "$T/app.log" 2>&1 & PID=$!
-            rest 12; ask "set frontmost to true"; printf 'open Test.md\nwait 2\nfocus\n' >> "$T/cmd-$CASE"; rest 4; shot 0-open
-            ( rest 1.5; outside 'SECOND VERSION from outside\n\nLast line\n' ) &
-            osascript -e "tell application \"System Events\"" -e "set frontmost of (first process whose unix id is $PID) to true" -e "repeat 45 times" -e "keystroke \"typed \"" -e "delay 0.05" -e "end repeat" -e "end tell"
-            if until_up; then echo "$CASE question up"; else echo "$CASE NO QUESTION"; ask "get entire contents of window 1" | cut -c1-600; fi; shot 1-question; }
-          keep() { echo "$CASE click: $(ask 'click button "Keep Both" of sheet 1 of window 1' | cut -c1-120)"; }
-          rest_of() { for n in 1 2 3 4; do until_up || return; shot "again-$n"; echo "$CASE answered again $n"; keep; rest 2; done; echo "$CASE NEVER ENDS"; }
-          end() { rest 3; shot end; files; ask "keystroke \"q\" using command down"; rest 3; kill -0 $PID 2>/dev/null && { echo "$CASE still running after quit"; shot after-quit; kill $PID; }; echo "$CASE after quit"; files; }
-          begin again; outside 'THIRD VERSION from outside\n\nLast line\n'; rest 4; shot 2-changed-under-question; up && echo "again: question still up"; keep; rest 2; shot 3-after-answer; up && echo "again: a question after the answer"; rest_of; end
-          begin answered; outside 'THIRD VERSION from outside\n\nLast line\n'; keep; until_up && echo "answered: a new question came up"; shot 2-new-question; rest_of; end
-          begin readonly; chmod 444 "$L/Test.md"; keep; rest 8; shot 2-eight-seconds-later; up && echo "readonly: THE QUESTION CAME BACK" || echo "readonly: no question"
-          ask 'keystroke "MORE "'; rest 2; shot 3-typed-on; echo "readonly original: $(tr '\n' '~' < "$L/Test.md")"; chmod 644 "$L/Test.md"; ask 'keystroke "AGAIN "'; rest 5; up && echo "readonly: ASKED AGAIN" || echo "readonly: no second question"; end
-          ls "$T/shots"
-      # Pictures of made-up test notes only, for the owner; gone after a day.
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: conflict-screens, path: "${{ runner.temp }}/shots", retention-days: 1 }
+          (cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- \
+            build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40)
+          P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
+          export DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P"
+          D=Packages/NotebookKit/Tests/NotebookKitTests; C=NotebookKitTests.NotebookEmbeddedContentLifecycleTests
+          for t in $(grep -oE "func testKB2[A-Za-z0-9]+" $D/NotebookEmbeddedContentLifecycleTests.swift | cut -c6-); do
+            perl -e 'alarm 120; exec @ARGV' xcrun xctest -XCTest "$C/$t" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/$t.log" 2>&1; r=$?
+            echo "CASE $t exit $r"; [ $r = 0 ] || grep -aE "Tests\.swift:[0-9]+: error" "$RUNNER_TEMP/$t.log" | sed 's/.*Tests\.swift:/T:/' | cut -c1-900 | head -6; done
+          for c in $(grep -lE "NoteDocument|Conflict|UnsavedNotes|FileOperations|Workspace" -r $D --include='*Tests.swift' | sed 's/.*\///; s/\.swift//' | grep -v LongNotePerformance | sort -u); do
+            perl -e 'alarm 900; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$c" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1; r=$?
+            echo "SUITE $c exit $r $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -a "error: -" "$RUNNER_TEMP/o.log" | sed 's/.*Tests\.swift:/  T:/' | cut -c1-330 | head -8; done
+          T=testExternalReplacementRetainsRealConflictUntilOriginalInputIsDrained; n=0
+          for i in $(seq 1 120); do perl -e 'alarm 120; exec @ARGV' xcrun xctest -XCTest "$C/$T" "$P/NotebookKitTests.xctest" > /dev/null 2>&1 || n=$((n+1)); done
+          echo "NATURAL $n of 120 failed; $(uptime)"
+  answers-ios:
+    name: Conflict answers with the fix build for iOS
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "37c046ab1259ca60af8b4f0dc429121ee5752dd5", persist-credentials: false }
+      - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
+      - name: Run
+        run: |
+          set +e
+          cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGNING_ALLOWED=NO \
+            build -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -40
+  clipboard-mac:
+    name: Copy, paste and drag with the typing fix and without it
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "596a8ece23bf15d184ad17e6409360e44206f645", fetch-depth: 0, persist-credentials: false }
+      - run: git submodule update --init --depth 1 Vendor/UnifiedDocuments
+      - name: Run
+        run: |
+          set +e
+          for v in FIX:596a8ece23bf15d184ad17e6409360e44206f645 BASE:c1bda0cda45ba7e2facbaa5bfb752da3731f1514; do n=${v%%:*}; git checkout -q --detach ${v#*:}
+          (cd Packages/NotebookKit && xcodebuild -scheme NotebookKit-Package -skipPackagePluginValidation -skipMacroValidation COMPILER_INDEX_STORE_ENABLE=NO CODE_SIGN_IDENTITY=- \
+            build-for-testing -destination "platform=macOS,arch=arm64" -derivedDataPath "$RUNNER_TEMP/dd" 2>&1 | grep -E "error:|\*\* " | sort -u | head -20)
+          P="$RUNNER_TEMP/dd/Build/Products/Debug"; [ -d "$P/NotebookKitTests.xctest" ] || exit 1
+          for c in PastedNoteTests CopyFileTests DragAndDropTests EditorBehaviorTests EditorFeatureTests; do
+            DYLD_FRAMEWORK_PATH="$P/PackageFrameworks:$P" DYLD_LIBRARY_PATH="$P" perl -e 'alarm 900; exec @ARGV' xcrun xctest -XCTest "NotebookKitTests.$c" "$P/NotebookKitTests.xctest" > "$RUNNER_TEMP/o.log" 2>&1; r=$?
+            echo "CLIP $n $c exit $r $(grep -a Executed "$RUNNER_TEMP/o.log" | tail -1 | sed 's/.*Executed/Executed/')"; grep -a "error: -" "$RUNNER_TEMP/o.log" | sed 's/.*Tests\.swift:/  T:/' | cut -c1-260 | head -8; done; done
