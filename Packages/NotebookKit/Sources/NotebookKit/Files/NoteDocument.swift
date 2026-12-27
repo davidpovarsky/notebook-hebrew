@@ -65,6 +65,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     @ObservationIgnored private var versionQuery = 0
     @ObservationIgnored private let copies = Mutex<[Data: URL]>([:])
     #if DEBUG
+    @ObservationIgnored var kbRetryReady: ((@escaping () -> Void) -> Void)?
+    @ObservationIgnored let kbFailFirst = Mutex<Data?>(nil)
+    var kbHasChoice: Bool { hasChoice }
     @ObservationIgnored let kbFailCopy = Mutex<Data?>(nil)
     @ObservationIgnored var kbProtectionReady: (((Conflict) -> Void) -> Void)?
     @ObservationIgnored var kbReadReady: ((Data, @escaping (Bool) -> Void) -> Void)?
@@ -707,6 +710,17 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         let timer = Timer(timeInterval: delay, repeats: false) { [weak self] _ in
             MainActor.assumeIsolated { self?.retry() }
         }
+        #if DEBUG
+        if let hold = kbRetryReady {
+            kbRetryReady = nil
+            retryTimer = timer
+            hold { [weak self, weak timer] in
+                guard let self, let timer, self.retryTimer === timer else { return }
+                self.retry()
+            }
+            return
+        }
+        #endif
         RunLoop.main.add(timer, forMode: .common)
         retryTimer = timer
     }
@@ -984,6 +998,11 @@ public final class NoteDocument: NSObject, NSFilePresenter {
             if kept == bytes { return true }
         }
         #if DEBUG
+        if kbFailFirst.withLock({ target in
+            guard target == bytes else { return false }
+            target = nil
+            return true
+        }) { return false }
         if kbFailCopy.withLock({ $0 == bytes }) { return false }
         #endif
         let name = "\(url.deletingPathExtension().lastPathComponent) (\(source))"
