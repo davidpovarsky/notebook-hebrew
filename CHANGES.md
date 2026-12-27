@@ -115,12 +115,17 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 - **Before:** the grid listed add-ons for other apps too. Opening a saved add-on looked for it in that same list.
   The English and Hebrew UI tests expected those extra cards and a full-width grid.
+  An add-on whose author left out Notebook could disappear from the sheet as soon as you added it.
 - **Now:** `NotebookHanlinApplication.swift` passes `.notebook` to the grid and both services. In
   `NotebookMiniAppsHost.swift`, saved add-ons resolve through `catalogItem(appID:)`, never `catalog()`.
   Both UI tests scroll the sheet to check the localized cards. The editor test follows a saved Text Studio
   instance through activation to `openInstance` with an empty listing.
+  When you add an add-on, Navon adds `notebook` to `hosts` in the installed copy's own `script.json`. The sheet
+  passes `.notebook` through to import. Imports without an explicit host use Notebook's bundle identifier.
 - **Why:** David's decision of 2026-12-27. A host declaration only controls listing. An add-on saved in a note must
   still open if it never declared Notebook or later drops the declaration.
+  David also decided on 2026-12-27 that adding an add-on in an app should list it there, even without an author's
+  declaration. A first import without `hosts` in Notebook lists it only in Notebook.
 - **Don't break:** package management is never filtered. The insertion sheet still offers only Text Studio and
   checks the listed catalog before inserting. This code needs a Navon with `MiniAppCatalogHost` (`cd637eac7` or later)
   and doesn't compile with the one in the lock, `69299602c`. The lock can't name `cd637eac7` itself: its sources no
@@ -129,6 +134,8 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   `testOriginalMiniAppsCatalogInEnglishPortrait`, `testHebrewMiniAppsLaunchInsideNotebook`,
   `testNotebookListsOnlyDeclaredAddOnsAndResolvesUnlistedIDs`, `testTheAppsOfferedForSelectedTextOpenWithIt`,
   `testSavedTextStudioResolvesWithoutAHostDeclaration` and `testEditorOpensSavedTextStudioOutsideTheListedCatalog`.
+  Keep the incoming archive and existing host declarations intact. Never keep a separate record of import hosts.
+  Test: `NotebookHanlinNativeMiniAppsTests.testAddOnsImportListsAndResolvesAnUndeclaredPackageOnlyInNotebook`.
 
 ### 2026-12-27: The add-ons open in a sheet, with only Close and Search on top
 

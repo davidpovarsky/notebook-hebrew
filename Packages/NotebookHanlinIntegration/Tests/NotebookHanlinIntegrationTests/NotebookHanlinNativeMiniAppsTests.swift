@@ -70,6 +70,91 @@ final class NotebookHanlinNativeMiniAppsTests: XCTestCase {
         XCTAssertFalse(original.modelContainer.mainContext.hasChanges)
     }
 
+    func testAddOnsImportListsAndResolvesAnUndeclaredPackageOnlyInNotebook() async throws {
+        _ = try originalApplication()
+        let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let archive = try undeclaredPackage(in: root)
+        let original = try Data(contentsOf: archive)
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive })
+
+        // The grid supplies the host. Package management relies on the running app's bundle ID.
+        // Give each a fresh store so the second import cannot inherit the first one's hosts.
+        for fromGrid in [true, false] {
+            let platform = HanlinScriptingPlatform(
+                rootOverride: root.appending(path: fromGrid ? "Grid" : "Management", directoryHint: .isDirectory),
+                initialization: .init(registerExpoDefines: {}, makeExtensionStore: { throw CocoaError(.fileNoSuchFile) },
+                                      enqueuePublication: { _ in }),
+                registersForegroundContinuation: false)
+            let importer = ScriptingPackageImportView(platform: platform, initialImportURL: archive,
+                                                       host: fromGrid ? .notebook : nil)
+            let previous = scene.keyWindow
+            let window = UIWindow(windowScene: scene)
+            window.rootViewController = UIHostingController(rootView: NavigationStack { importer })
+            window.makeKeyAndVisible()
+            defer {
+                window.isHidden = true
+                previous?.makeKey()
+                platform.discardPreview()
+            }
+            let deadline = ContinuousClock.now.advanced(by: .seconds(30))
+            while platform.preview == nil && ContinuousClock.now < deadline {
+                if case .failed(let message) = platform.activity { return XCTFail(message) }
+                try await Task.sleep(for: .milliseconds(50))
+            }
+            let attempt = try XCTUnwrap(platform.currentImportAttemptID)
+            XCTAssertNil(try XCTUnwrap(platform.preview?.manifest).hosts)
+            guard platform.canInstallPreview else { return XCTFail("\(platform.importDiagnostics)") }
+            guard case .installed(let id) = await platform.installPreview(expectedAttemptID: attempt) else {
+                return XCTFail("Package installation failed: \(platform.activity)")
+            }
+            XCTAssertEqual(try Data(contentsOf: archive), original)
+            let package = try XCTUnwrap(platform.installedPackages.first { $0.record.installedPackageID == id })
+            let artifact = try XCTUnwrap(platform.activeArtifactURL(for: package))
+            let bytes = try Data(contentsOf: artifact.appending(path: "source/script.json"))
+            let manifest = try XCTUnwrap(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+            XCTAssertEqual(manifest["hosts"] as? [String], ["notebook"])
+
+            // Discover from the installed snapshot without replacing the app's shared catalog.
+            let services = HanlinMiniAppsServices(
+                discovery: HanlinMiniAppHost.packageDiscovery(installedPackages: platform.installedPackages),
+                launch: { _ in throw CancellationError() }, packageManagement: { throw CancellationError() })
+            let catalog = try await services.catalog()
+            let filter = NativeAppsCatalogFilter(host: .notebook, itemFilter: nil)
+            let listed = catalog.filter { filter.includes($0) }
+            XCTAssertEqual(listed.map(\.id), [package.appID])
+            let item = try XCTUnwrap(listed.first)
+            XCTAssertEqual(item.hosts, ["notebook"])
+            XCTAssertFalse(NativeAppsCatalogFilter(host: .maayanot, itemFilter: nil).includes(item))
+            XCTAssertFalse(NativeAppsCatalogFilter(host: .anytype, itemFilter: nil).includes(item))
+            let resolved = try await services.catalogItem(appID: package.appID)
+            XCTAssertEqual(resolved, item)
+        }
+    }
+
+    private func undeclaredPackage(in root: URL) throws -> URL {
+        let folder = root.appending(path: "Example", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let files = [
+            "script.json": #"{"name":"Notebook Import","version":"1.0.0","entry":"bundle.js","hanlinRuntime":"hanlin-expo"}"#,
+            "package.json": #"{"name":"notebook-import","main":"bundle.js","hanlinRuntime":"hanlin-expo"}"#,
+            "bundle.js": "console.log('Notebook import')"
+        ]
+        for (name, text) in files {
+            try Data(text.utf8).write(to: folder.appending(path: name))
+        }
+        let archive = root.appending(path: "Example.hanlinExpo")
+        var error: NSError?
+        NSFileCoordinator(filePresenter: nil).coordinate(readingItemAt: folder, options: .forUploading, error: &error) { zip in
+            do { try FileManager.default.copyItem(at: zip, to: archive) }
+            catch { XCTFail(error.localizedDescription) }
+        }
+        if let error { throw error }
+        return archive
+    }
+
     func testTheAppsOfferedForSelectedTextOpenWithIt() async throws {
         let original = try originalApplication()
         _ = try await NotebookHanlinApplication.shared.launchableMiniAppsLibrary(text: "שלום")

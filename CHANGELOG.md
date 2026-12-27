@@ -60,7 +60,7 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Changed
 
-- Add-Ons shows only the add-ons made for Notebook. The ones already in your notes still open.
+- Add-Ons shows add-ons made for Notebook and any you add here. The ones already in your notes still open.
 - The add-ons open in a sheet over the note, with only Close, at the side, and Search on top. Adding an add-on is a button
   below them.
 - Notebook Hebrew has an icon of its own: a spiral notebook and a pencil on orange.
