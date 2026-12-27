@@ -567,7 +567,8 @@ system's edit menu over it: Add Above and Add Below, or Add Left and Add Right, 
 always, a circle of its own hides the keyboard. Which tools and in what order is yours to choose: touch and hold
 the bar, or tap the sliders after its last tool, or go to Settings › Writing Bar. Aa brings up the Format panel in the
 keyboard's place, as in Notes: the text styles, bold, italic and the rest, lists, indenting and quotes. Pictures come
-from the camera, the document scanner, your photos or the Files app. The pencil, at the bottom of the screen or in the
+from the camera, the document scanner, your photos or the Files app. Add-Ons, in the bar and in the menu of selected
+text, opens the add-ons that work on text with the words you selected. The pencil, at the bottom of the screen or in the
 bar, draws in the note with Apple's tool picker. Tap a checkbox to tick it, a link to
 follow it, a picture to look at it, a drawing to draw in it; touch and hold a picture and drag it to move it in the
 note, or let go to copy, share or delete it. Swipe a file to move or delete it, or to make it a favourite; touch and

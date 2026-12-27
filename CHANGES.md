@@ -92,6 +92,21 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   for exactly 1.6.0.
 - **Don't break:** don't force 1.5.7 on a build that uses `prepare-corpus.py`; the packages wouldn't resolve.
 
+## Add-ons
+
+### 2026-12-27: Add-Ons on selected text and in the writing bar
+
+- **Before:** add-ons opened only from the ⋯ menu and the toolbar, and never got anything from the note.
+- **Now:** Add-Ons is last in the menu of selected text (`EditorController+UIKit.swift`) and a tool of the bar above the
+  keyboard (`WritingTool.addOns`, after Attach; it joins a bar you changed too). Both go through
+  `EditorController.openAddOns` and the window's `NotebookWorkspaceExtension.openingText` to the same screen of add-ons
+  as before. With words selected, it shows the add-ons that open with a text, and the one chosen gets them.
+- **Why:** David asked for it, with the add-on connected to the text selected.
+- **Don't break:** the add-on gets a copy of the words selected, without their Markdown, and no more of the note, and no
+  way to change it. The action in the ⋯ menu and the toolbar still passes no text. Which add-ons take a text is theirs
+  to say (`acceptsTextInput` in the Hanlin SDK). Tests: `AddOnsTextTests`,
+  `NotebookHanlinNativeMiniAppsTests.testTheAppsOfferedForSelectedTextOpenWithIt`.
+
 ## Apple Notes sync
 
 ### 2026-12-26: A failed read no longer empties the list of changes waiting to be sent

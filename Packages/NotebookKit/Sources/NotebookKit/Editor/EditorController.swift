@@ -49,6 +49,10 @@ public protocol EditorControllerDelegate: AnyObject {
     func editorDrawingDidChange(_ editor: EditorController)
     /// Whether boards can be opened from this editor: where the window shows them (`NotebookBoards`).
     func editorShowsBoards(_ editor: EditorController) -> Bool
+    /// Whether the window has add-ons to open from selected text and the writing bar (`openingText`).
+    func editorHasAddOns(_ editor: EditorController) -> Bool
+    /// Add-Ons was chosen: with the words selected, or nil where nothing is.
+    func editorOpenAddOns(_ editor: EditorController, text: String?)
     /// The reminder under the title, or the writing bar's bell, was tapped: to set, change or remove the note's reminder.
     func editorShowReminder(_ editor: EditorController)
     /// A to-do's pill or bell was clicked: to set, change or remove its date or place, or with `.reminder` both.
@@ -80,6 +84,8 @@ public extension EditorControllerDelegate {
     func editorEditingDidChange(_ editor: EditorController) {}
     func editorDrawingDidChange(_ editor: EditorController) {}
     func editorShowsBoards(_ editor: EditorController) -> Bool { false }
+    func editorHasAddOns(_ editor: EditorController) -> Bool { false }
+    func editorOpenAddOns(_ editor: EditorController, text: String?) {}
     func editorShowReminder(_ editor: EditorController) {}
     func editor(_ editor: EditorController, showTodoReminderOnLine line: Int, part: TodoPart) {}
     func editor(_ editor: EditorController, tickedRepeatingTodo source: String, line: Int, next: String) {}

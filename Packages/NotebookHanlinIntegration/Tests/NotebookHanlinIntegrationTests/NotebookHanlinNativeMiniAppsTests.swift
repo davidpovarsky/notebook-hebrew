@@ -51,6 +51,16 @@ final class NotebookHanlinNativeMiniAppsTests: XCTestCase {
         XCTAssertFalse(original.modelContainer.mainContext.hasChanges)
     }
 
+    func testTheAppsOfferedForSelectedTextOpenWithIt() async throws {
+        let original = try originalApplication()
+        _ = try await NotebookHanlinApplication.shared.launchableMiniAppsLibrary(text: "שלום")
+        let offered = try await original.miniAppsServices().catalog()
+            .filter { HanlinMiniAppHost.shared.acceptsTextInput($0) }.map(\.id.rawValue)
+        XCTAssertTrue(Set(offered).isSuperset(of: ["nativeapp.sefaria", "nativeapp.textstudio", "nativeapp.wikipedia"]),
+                      "\(offered)")
+        XCTAssertFalse(original.modelContainer.mainContext.hasChanges)
+    }
+
     func testNativeAdmissionClosesWithoutAConversationRegistration() throws {
         let original = try originalApplication()
         let before = try original.conversations()
