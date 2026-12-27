@@ -142,6 +142,14 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Apple Notes sync
 
+### 2026-12-27: Verify the pending note before recovery writes it
+
+- **Before:** A still-decodable pending.json with altered data could overwrite a good note and be removed as complete.
+- **Now:** NotesSyncEngine.swift compares the bytes with the journal entry's imported hash before touching either file.
+- **Why:** The expected hash protects the previous version only.
+- **Don't break:** Leave the original, checkpoint and damaged journal intact for recovery. See
+  testDamagedPendingBytesCannotOverwritePublishedNote and testPendingFileJournalRecoversAgainstPublishedWindowAndPreservesLocalEdit.
+
 ### 2026-12-27: Keep outgoing acknowledgements within the claimed operations
 
 - **Before:** An ACK could remove a later, unsent change. Losing the leased IDs while retaining the generation

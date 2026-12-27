@@ -67,6 +67,30 @@ final class NotesSyncBatchTests: XCTestCase {
         try await reopened.acknowledge([id])
     }
 
+    func testDamagedPendingBytesCannotOverwritePublishedNote() async throws {
+        let (destination, state, engine) = try fixture()
+        let note = NotesSyncEngine.Note(id: "n", title: "Original", markdown: "Saved")
+        _ = try await engine.apply(.init(notes: [note]))
+        let url = state.appendingPathComponent("state.json")
+        let before = try Data(contentsOf: url)
+        let saved = try JSONDecoder().decode(NotesSyncEngine.State.self, from: before)
+        var entry = try XCTUnwrap(saved.entries[note.id])
+        let previous = entry.importedHash
+        entry.importedHash = NotesSyncEngine.hash(Data("Next".utf8))
+        let pending: [String: Any] = ["id": note.id, "expectedHash": previous,
+            "entry": try JSONSerialization.jsonObject(with: JSONEncoder().encode(entry)),
+            "data": Data("Lost".utf8).base64EncodedString()]
+        let journal = state.appendingPathComponent("pending.json")
+        let damaged = try JSONSerialization.data(withJSONObject: pending)
+        try damaged.write(to: journal)
+        let reopened = NotesSyncEngine(destination: destination, stateFolder: state) { text, _, _ in text }
+        do { _ = try await reopened.apply(.init(notes: [])); XCTFail("Published corrupt bytes") }
+        catch NotesSyncBatchError.invalidCheckpoint {}
+        XCTAssertEqual(try Data(contentsOf: destination.appendingPathComponent(entry.path)), Data("Saved".utf8))
+        XCTAssertEqual(try Data(contentsOf: url), before)
+        XCTAssertEqual(try Data(contentsOf: journal), damaged)
+    }
+
     func testAllBatchBoundariesAndReorderedInventory() async throws {
         for count in [0, 1, 99, 100, 101, 200, 201] {
             let (_, _, engine) = try fixture()

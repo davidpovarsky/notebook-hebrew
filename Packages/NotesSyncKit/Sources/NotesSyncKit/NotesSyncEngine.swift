@@ -353,6 +353,7 @@ public actor NotesSyncEngine {
         guard fm.fileExists(atPath: journalURL.path) else { return }
         var journal = try JSONDecoder().decode(Journal.self, from: Data(contentsOf: journalURL))
         let incoming = Self.hash(journal.data)
+        guard incoming == journal.entry.importedHash else { throw NotesSyncBatchError.invalidCheckpoint }
         var target = try url(journal.entry.path)
         if try fileHash(target) != incoming {
             do { try write(journal.data, to: target, expected: journal.expectedHash) }
