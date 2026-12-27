@@ -121,7 +121,13 @@ final class LooseTodos {
             }
         }
         Task {
+            #if DEBUG
+            OL.mark("loose.read.begin")
+            #endif
             let read = await Self.read(url)
+            #if DEBUG
+            OL.mark("loose.read.return ok=\(read != nil)")
+            #endif
             // Not read now (iCloud couldn't bring it down): what was read before stays.
             if let read, read.url == self.url {
                 if let old = snapshot, old.url == read.url { noteGone(from: old.text, to: read.text) }
@@ -180,7 +186,13 @@ final class LooseTodos {
         try? FileManager.default.startDownloadingUbiquitousItem(at: url)
         return await withCheckedContinuation { continuation in
             let intent = NSFileAccessIntent.readingIntent(with: url, options: [])
+            #if DEBUG
+            OL.mark("loose.coordinate.begin")
+            #endif
             NSFileCoordinator().coordinate(with: [intent], queue: readQueue) { error in
+                #if DEBUG
+                OL.mark("loose.coordinate.callback error=\(error != nil)")
+                #endif
                 guard error == nil else { return continuation.resume(returning: nil) }
                 guard FileManager.default.fileExists(atPath: intent.url.path) else {
                     return continuation.resume(returning: Snapshot(url: url, text: "", modified: nil))

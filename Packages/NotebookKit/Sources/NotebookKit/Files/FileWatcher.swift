@@ -40,6 +40,9 @@ final class FileWatcher {
 
         func start(_ paths: [String]) {
             guard !isStopped else { return }
+            #if DEBUG
+            OL.mark("fsevents.worker paths=\(paths.count)")
+            #endif
             // Not retained: it lives until `stop`, which runs on this queue, after which no change comes in any more.
             var context = FSEventStreamContext(version: 0, info: Unmanaged.passUnretained(self).toOpaque(), retain: nil, release: nil, copyDescription: nil)
             let callback: FSEventStreamCallback = { _, info, count, paths, _, _ in
@@ -54,6 +57,9 @@ final class FileWatcher {
             if let ref {
                 FSEventStreamSetDispatchQueue(ref, Self.queue)
                 FSEventStreamStart(ref)
+                #if DEBUG
+                OL.mark("fsevents.start.return")
+                #endif
             }
         }
 

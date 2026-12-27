@@ -69,6 +69,9 @@ final class TodoList {
         self.entries = entries
         self.hidden = hidden
         if built { buildDone = true }
+        #if DEBUG
+        OL.mark("todos.update t=\(ObjectIdentifier(self)) entries=\(entries.count) built=\(built) busy=\(task != nil)")
+        #endif
         isWanted = true
         guard task == nil else { return }
         readNext()
@@ -99,8 +102,17 @@ final class TodoList {
         let cache = self.cache
         let ready = buildDone && (!waitsForLoose || loose != nil || isLooseUnread)
         let entries = entries, hidden = hidden, loose = loose
+        #if DEBUG
+        OL.mark("todos.enqueue t=\(ObjectIdentifier(self)) entries=\(entries.count) loose=\(loose != nil) ready=\(ready)")
+        #endif
         task = Task.detached(priority: .utility) { [weak self] in
+            #if DEBUG
+            OL.mark("todos.worker entries=\(entries.count)")
+            #endif
             let (items, fresh) = Self.read(entries, hidden: hidden, loose: loose, cache: cache)
+            #if DEBUG
+            OL.mark("todos.toMain rows=\(items.count)")
+            #endif
             await self?.finished(items, cache: fresh, ready: ready, loose: loose)
         }
     }
@@ -118,6 +130,9 @@ final class TodoList {
         if changed { items = fresh }
         let becameReady = ready && !isReady
         if becameReady { isReady = true }
+        #if DEBUG
+        OL.mark("todos.finished t=\(ObjectIdentifier(self)) ready=\(isReady) rows=\(items.count) wanted=\(isWanted)")
+        #endif
         if changed || becameReady || wasUnread != isLooseUnread { onChange?() }
         readNext()
     }

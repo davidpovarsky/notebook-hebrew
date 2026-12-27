@@ -14,6 +14,9 @@ extension Workspace {
     /// says when something changed; whether the folder is still there is asked off the main thread.
     func checkTodosFolder() {
         guard showsTodos, let folder = todosFolder else { return }
+        #if DEBUG
+        OL.mark("filter i=\(ObjectIdentifier(index)) member=\(location(containing: folder) != nil) hidden=\(index.isHidden(folder))")
+        #endif
         guard location(containing: folder) != nil, !SearchIndex.isHidden(folder.path, in: index.hiddenPaths) else { return stopLimitingTodos() }
         Task { [weak self] in
             let isThere = await Task.detached(priority: .utility) { FileManager.default.fileExists(atPath: folder.path) }.value

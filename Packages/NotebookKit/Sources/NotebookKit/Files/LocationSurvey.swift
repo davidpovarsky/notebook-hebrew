@@ -43,6 +43,9 @@ struct LocationSurvey: Sendable {
 
     static func run(_ job: Job) -> LocationSurvey {
         var url = job.url
+        #if DEBUG
+        OL.mark("job.begin id=\(job.id) bookmark=\(job.bookmark != nil)")
+        #endif
         var survey = LocationSurvey(id: job.id, url: url, linked: [])
         if let saved = job.bookmark, let resolved = LocationStore.resolve(saved) {
             url = resolved.url
@@ -54,16 +57,31 @@ struct LocationSurvey: Sendable {
             survey.name = LocationStore.name(for: url)
         }
         let found = Location.found(at: url)
+        #if DEBUG
+        OL.mark("job.stat id=\(job.id) found=\(found)")
+        #endif
         survey.isFile = found == .file
         let isICloudDrive = Location(id: job.id, name: "", path: url.path, bookmark: nil).isICloudDrive
         survey.linked = isICloudDrive ? Location.iCloudDriveLinks(in: url) : []
         #if os(macOS)
         // Made while the app has its access afresh, at every launch and for a new location.
+        #if DEBUG
+        OL.mark("job.quicklook.begin id=\(job.id)")
+        #endif
         survey.quickLook = QuickLookAccess.bookmarks(for: [url] + survey.linked.map(\.url))
+        #if DEBUG
+        OL.mark("job.quicklook.end id=\(job.id)")
+        #endif
         #endif
         let moved = url.path != job.url.path
         if !job.isRead || moved || survey.linked != job.linked {
+            #if DEBUG
+            OL.mark("job.list.begin id=\(job.id)")
+            #endif
             let top = FileNode.read(url, linked: survey.linked)
+            #if DEBUG
+            OL.mark("job.list.end id=\(job.id) readable=\(top.isReadable) top=\(top.listing.count)")
+            #endif
             survey.top = top.listing
             survey.isUnreadable = found != .file && !top.isReadable
         }

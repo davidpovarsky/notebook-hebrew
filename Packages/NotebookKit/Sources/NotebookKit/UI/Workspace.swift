@@ -409,6 +409,7 @@ public final class Workspace: NSObject {
         #if DEBUG
         // The welcome screen, for screenshots, without touching the locations you added.
         if UserDefaults.standard.bool(forKey: "NotebookWelcome") {
+            OL.mark("welcome")
             temporaryLocations = true
             return
         }
@@ -417,7 +418,13 @@ public final class Workspace: NSObject {
         recents = UserDefaults.standard.stringArray(forKey: "recents") ?? []
         recentCards = recents
         chosenDefaultFolder = UserDefaults.standard.string(forKey: "defaultFolder")
+        #if DEBUG
+        OL.mark("library.get.begin")
+        #endif
         if let path = UserDefaults.standard.string(forKey: "NotebookLibrary") {
+            #if DEBUG
+            OL.mark("library.get.string defaults=\(ObjectIdentifier(UserDefaults.standard))")
+            #endif
             // A folder given on the command line (tests, screenshots): used for this run, not remembered.
             temporaryLocations = true
             let url = URL(fileURLWithPath: (path as NSString).expandingTildeInPath, isDirectory: true).standardizedFileURL
@@ -454,6 +461,9 @@ public final class Workspace: NSObject {
             recentCards = []
             chosenDefaultFolder = nil
         } else {
+            #if DEBUG
+            OL.mark("library.get.nil defaults=\(ObjectIdentifier(UserDefaults.standard))")
+            #endif
             locations = LocationStore.load()
             keptFiles = KeptFileStore.load()
             hidden = HiddenFolders()
@@ -482,6 +492,9 @@ public final class Workspace: NSObject {
         #endif
         // The index kept from the last run is read while the locations are looked up, for search to have it all at once.
         index.storeURL = SearchIndex.storeURL(library: temporaryLocations ? locations.first?.url.path : nil)
+        #if DEBUG
+        OL.mark("cache.request store=\(index.storeURL != nil) locations=\(locations.count)")
+        #endif
         index.loadKept(for: locations)
         startSpotlight()
         todos.waitsForLoose = true
@@ -551,12 +564,18 @@ public final class Workspace: NSObject {
         }
         #if DEBUG
         let delay = resolving ? Self.bookmarkLookupDelay : 0
+        let trace = "survey i=\(ObjectIdentifier(index)) n=\(count)"
+        OL.mark("\(trace) enqueue jobs=\(jobs.count) delay=\(delay)")
         #endif
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
             #if DEBUG
+            OL.mark("\(trace) worker")
             if delay > 0 { Thread.sleep(forTimeInterval: delay) }
             #endif
             let surveys = jobs.map(LocationSurvey.run)
+            #if DEBUG
+            OL.mark("\(trace) return jobs=\(surveys.count)")
+            #endif
             DispatchQueue.main.async {
                 MainActor.assumeIsolated { self?.surveyed(surveys, count: count) }
             }
@@ -566,6 +585,9 @@ public final class Workspace: NSObject {
     private func surveyed(_ surveys: [LocationSurvey], count: Int) {
         var changed: [FileNode] = []
         var reloadsAll = false
+        #if DEBUG
+        OL.mark("survey.main i=\(ObjectIdentifier(index)) n=\(count)")
+        #endif
         var saves = false
         for survey in surveys {
             guard let index = locations.firstIndex(where: { $0.id == survey.id }) else { continue }
@@ -632,12 +654,21 @@ public final class Workspace: NSObject {
         let followedBookmarks = count == bookmarkSurvey
         if followedBookmarks { bookmarkSurvey = nil }
         if reloadsAll { sidebarReloadAll() } else if !changed.isEmpty { sidebarReload(changed) }
+        #if DEBUG
+        OL.mark("survey.gate n=\(count) latest=\(self.surveys) done=\(surveysDone) followed=\(followedBookmarks) surveying=\(isSurveying)")
+        #endif
         guard count == self.surveys || followedBookmarks, !isSurveying else { return }
+        #if DEBUG
+        OL.mark("survey.accept watcher.init")
+        #endif
         watcher = FileWatcher(paths: locations.flatMap { $0.folders.map(\.url.path) }) { [weak self] paths in
             MainActor.assumeIsolated { self?.filesChanged(paths) }
         }
         updateHiddenPaths()
         index.rebuild(locations, files: indexedKeptFiles)
+        #if DEBUG
+        OL.mark("watcher.created hidden.updated")
+        #endif
         scheduleReminders()
         #if os(iOS)
         if learnsFormerDocuments {
@@ -1012,6 +1043,9 @@ public final class Workspace: NSObject {
     // MARK: - Files changing
 
     private func filesChanged(_ paths: [String]) {
+        #if DEBUG
+        OL.mark("events i=\(ObjectIdentifier(index)) paths=\(paths.count)")
+        #endif
         for path in paths {
             let url = URL(fileURLWithPath: path)
             pendingFolders.insert(url.deletingLastPathComponent().standardizedFileURL.path)

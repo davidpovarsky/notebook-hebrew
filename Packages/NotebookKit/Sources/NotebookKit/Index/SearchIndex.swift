@@ -249,9 +249,14 @@ public final class SearchIndex {
         #if DEBUG
         let started = CACurrentMediaTime()
         let notesRead = Self.notesRead.load(ordering: .relaxed)
+        let trace = "build i=\(ObjectIdentifier(self)) g=\(generation)"
+        OL.mark("\(trace) enqueue roots=\(roots.count) kept=\(kept != nil)")
         #endif
         Task.detached(priority: .utility) {
             var known = current
+            #if DEBUG
+            OL.mark("\(trace) worker cancelled=\(Task.isCancelled) priority=\(Task.currentPriority)")
+            #endif
             if let kept, let lookups = await kept.value {
                 known = lookups.byPath
                 // Anything read since launch is newer.
@@ -259,9 +264,15 @@ public final class SearchIndex {
                 await MainActor.run { self.install(lookups, generation: generation) }
             }
             var found = Lookups()
+            #if DEBUG
+            OL.mark("\(trace) kept.done known=\(known.count)")
+            #endif
             var changes = 0
             var shown = CACurrentMediaTime()
             for (root, name, id) in roots {
+                #if DEBUG
+                OL.mark("\(trace) walk.begin id=\(id)")
+                #endif
                 Self.walk(root.path, root: root.path, locationName: name, locationID: id, known: known) { entry, isNew in
                     found.add(entry)
                     if isNew { changes += 1 }
@@ -278,6 +289,9 @@ public final class SearchIndex {
                     }
                 }
             }
+            #if DEBUG
+            OL.mark("\(trace) walk.end entries=\(found.byPath.count)")
+            #endif
             for entry in Self.fileEntries(files, known: known) {
                 found.add(entry)
                 if !(known[entry.path]?.isSame(as: entry) ?? false) { changes += 1 }
@@ -286,7 +300,13 @@ public final class SearchIndex {
             // Every file as the index had it, as after most launches: what it has stays, with what changed meanwhile.
             let isUnchanged = !known.isEmpty && changes == 0 && found.byPath.count == known.count
             let built = found
+            #if DEBUG
+            OL.mark("\(trace) toMain entries=\(built.byPath.count) texts=\(built.byPath.values.filter { $0.text != nil }.count)")
+            #endif
             await MainActor.run {
+                #if DEBUG
+                OL.mark("\(trace) main current=\(self.generation) unchanged=\(isUnchanged)")
+                #endif
                 guard generation == self.generation else { return }
                 self.kept = nil
                 self.hasBuilt = true
@@ -296,6 +316,9 @@ public final class SearchIndex {
                     self.folderVersion += 1
                 }
                 self.isBuilding = false
+                #if DEBUG
+                OL.mark("\(trace) published entries=\(self.count)")
+                #endif
                 #if DEBUG
                 self.lastBuild = (Self.notesRead.load(ordering: .relaxed) - notesRead, pdfs.count)
                 self.log(String(format: "built %d files in %.0f ms, reading %d notes and %d PDFs", built.byPath.count, (CACurrentMediaTime() - started) * 1000,
@@ -374,11 +397,22 @@ public final class SearchIndex {
         // Every folder gone through, with its place: what the files in it share.
         var folders: [(path: String, place: String)] = [(folder, ([locationName] + relative).joined(separator: " › "))]
         let options = FTS_PHYSICAL | FTS_NOCHDIR | FTS_COMFOLLOW
-        guard let fts = folder.withCString({ fts_open([UnsafeMutablePointer(mutating: $0), nil], options, nil) }) else { return }
+        guard let fts = folder.withCString({ fts_open([UnsafeMutablePointer(mutating: $0), nil], options, nil) }) else {
+            #if DEBUG
+            let code = errno
+            OL.mark("fts.open.failed errno=\(code)")
+            #endif
+            return
+        }
         defer { fts_close(fts) }
         while let found = fts_read(fts) {
             let file = found.pointee
             let info = Int32(file.fts_info)
+            #if DEBUG
+            if info == FTS_ERR || info == FTS_DNR || info == FTS_NS {
+                OL.mark("fts.error level=\(file.fts_level) info=\(info) errno=\(file.fts_errno)")
+            }
+            #endif
             // A folder that can't be read is shown, empty.
             let isDirectory = info == FTS_D || info == FTS_DNR
             guard isDirectory || info == FTS_F || info == FTS_SL || info == FTS_SLNONE || info == FTS_DEFAULT, let stat = file.fts_statp?.pointee else { continue }
@@ -605,6 +639,9 @@ public final class SearchIndex {
             }
             return nil
         }
+        #if DEBUG
+        OL.mark("refresh i=\(ObjectIdentifier(self)) g=\(self.generation) jobs=\(jobs.count) gated=\(refreshGate != nil)")
+        #endif
         guard !jobs.isEmpty else { return }
         #if DEBUG
         let gate = refreshGate?(paths)
@@ -640,6 +677,9 @@ public final class SearchIndex {
                 let folders = self.folderPaths.count
                 // Keep the newest request until older scans finish, including folders discovered by a deep scan.
                 self.pendingRefreshes -= 1
+                #if DEBUG
+                OL.mark("refresh.merge i=\(ObjectIdentifier(self)) g=\(generation) id=\(id) scanned=\(scanned.count)")
+                #endif
                 for (folder, found) in scanned where (self.newestRefresh[folder] ?? 0) <= id {
                     if self.pendingRefreshes > 0 {
                         self.newestRefresh[folder] = id

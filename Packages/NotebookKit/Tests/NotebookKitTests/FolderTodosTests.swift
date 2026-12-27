@@ -31,12 +31,70 @@ final class FolderTodosTests: XCTestCase {
     }
 
     private func makeWorkspace() async throws -> Workspace {
+        #if DEBUG
+        OL.mark("BEGIN \(name)")
+        OL.mark("set.begin defaults=\(ObjectIdentifier(UserDefaults.standard))")
+        #endif
         UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        #if DEBUG
+        OL.mark("set.end")
+        if OL.enabled, ProcessInfo.processInfo.environment["OL_ECHO"] == "1" {
+            OL.mark("echo match=\(UserDefaults.standard.string(forKey: "NotebookLibrary") == library.path)")
+        }
+        #endif
         let workspace = Workspace()
+        #if DEBUG
+        OL.mark("lookup.begin index=\(ObjectIdentifier(workspace.index)) todos=\(ObjectIdentifier(workspace.todos))")
+        #endif
         let url = await workspace.looseTodos.fileURL()
+        #if DEBUG
+        OL.mark("lookup.end")
+        #endif
         try "- [ ] Call the plumber\n".write(to: url, atomically: true, encoding: .utf8)
+        #if DEBUG
+        let mode = OL.enabled ? ProcessInfo.processInfo.environment["OL_CONTROL"] : nil
+        let oldDelay = Workspace.bookmarkLookupDelay
+        if mode == "missing" { UserDefaults.standard.removeObject(forKey: "NotebookLibrary") }
+        if mode == "survey" { Workspace.bookmarkLookupDelay = 35 }
+        OL.mark("start.begin control=\(mode ?? "none")")
+        #endif
         workspace.start()
-        try await until { !workspace.index.isBuilding && workspace.todos.isReady && workspace.todos.items.count == 5 }
+        #if DEBUG
+        if mode == "survey" { Workspace.bookmarkLookupDelay = oldDelay }
+        func state(_ phase: String) {
+            guard OL.enabled else { return }
+            let i = workspace.index, t = workspace.todos
+            let containsYear = workspace.location(containing: year) != nil
+            let matches = workspace.locations.contains { Location.isFolder($0.url, library) }
+            OL.mark("\(phase) temp=\(workspace.temporaryLocations) locations=\(workspace.locations.count) match=\(matches) containsYear=\(containsYear) hidden=\(i.isHidden(year)) surveying=\(workspace.isSurveying) built=\(i.hasBuilt) building=\(i.isBuilding) entries=\(i.count) plan=\(i.entry(for: plan) != nil) loose=\(workspace.looseTodos.snapshot != nil) ready=\(t.isReady) rows=\(t.items.count)")
+        }
+        state("start.end")
+        let began = DispatchTime.now().uptimeNanoseconds
+        var next: UInt64 = 2
+        #endif
+        try await until {
+            #if DEBUG
+            if OL.enabled, (DispatchTime.now().uptimeNanoseconds - began) / 1_000_000_000 >= next {
+                state("wait.\(next)")
+                if next == 2 {
+                    OL.mark("probes.enqueue")
+                    DispatchQueue.global(qos: .userInitiated).async { OL.mark("probe.gcd") }
+                    Task.detached(priority: .utility) { OL.mark("probe.swift.utility") }
+                    Task.detached(priority: .userInitiated) { OL.mark("probe.swift.initiated") }
+                }
+                next += 10
+            }
+            #endif
+            return !workspace.index.isBuilding && workspace.todos.isReady && workspace.todos.items.count == 5
+        }
+        #if DEBUG
+        if OL.enabled, workspace.todos.items.count != 5 {
+            OL.mark("timeout.defaults.begin")
+            let setting = UserDefaults.standard.string(forKey: "NotebookLibrary")
+            OL.mark("timeout.defaults missing=\(setting == nil) match=\(setting == library.path) file=\(FileManager.default.fileExists(atPath: plan.path))")
+        }
+        state("END")
+        #endif
         return workspace
     }
 

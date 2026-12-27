@@ -14,3 +14,16 @@ extension ProcessInfo {
         #endif
     }()
 }
+
+#if DEBUG
+// Opt in only in the isolated XCTest process. No note contents or absolute paths.
+enum OL {
+    static let enabled = ProcessInfo.processInfo.environment["OL_TRACE"] == "1" && ProcessInfo.isTesting
+    static func mark(_ event: @autoclosure () -> String) {
+        guard enabled else { return }
+        let ms = DispatchTime.now().uptimeNanoseconds / 1_000_000
+        let line = "OL pid=\(getpid()) ms=\(ms) main=\(Thread.isMainThread) \(event())\n"
+        FileHandle.standardError.write(Data(line.utf8))
+    }
+}
+#endif
