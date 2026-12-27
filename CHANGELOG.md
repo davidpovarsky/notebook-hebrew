@@ -78,6 +78,7 @@ versions follow [semantic versioning](https://semver.org).
 
 - Fixed a case where choosing Keep Both or Keep This Version could replace some of your words with the other version’s text.
 - If another change arrives while you answer, copies of the earlier versions stay next to the note.
+- If text recognition fails, search keeps earlier words and can try again on a later indexing pass.
 - Fixed a cause of slow typing in plain Hebrew paragraphs in longer notes.
 - Fixed a case where dismissing a blank to-do that failed to save could delete another to-do and the text under it.
 - On iPad and iPhone, the Apple Notes folder is in the sidebar once, instead of once more after every update of the app.
