@@ -7,6 +7,12 @@ import AppKit
 final class MarkdownTextView: NSTextView {
     weak var controller: EditorController?
 
+    override func setMarkedText(_ string: Any, selectedRange: NSRange, replacementRange: NSRange) {
+        controller?.settingMarkedText = true
+        defer { controller?.settingMarkedText = false }
+        super.setMarkedText(string, selectedRange: selectedRange, replacementRange: replacementRange)
+    }
+
     override var undoManager: UndoManager? { controller?.sessionUndoManager ?? super.undoManager }
 
     /// Admit native Undo before AppKit opens the replay group. Its original manager and registrations stay intact.

@@ -11,6 +11,12 @@ final class MarkdownTextView: UITextView {
         didSet { controller?.undoStack.editor = controller }
     }
 
+    override func setMarkedText(_ markedText: String?, selectedRange: NSRange) {
+        controller?.settingMarkedText = true
+        defer { controller?.settingMarkedText = false }
+        super.setMarkedText(markedText, selectedRange: selectedRange)
+    }
+
     let titleField = TitleField()
     let metaLabel = UILabel()
     /// The note's reminder, a bell and its time, before the date under the title. A tap changes or removes it.

@@ -302,6 +302,15 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// Characters whose glyphs are to be made again once the edit going on is over (`flushGlyphs`).
     private var pendingGlyphs = IndexSet()
     private var isGlyphFlushScheduled = false
+    // The view can publish the marked range after the first edit and clear it before the commit.
+    var settingMarkedText = false {
+        didSet { if settingMarkedText { markedTextPending = true } }
+    }
+    private var markedTextPending = false
+    #if DEBUG
+    var skipQueuedGlyphRefresh = false
+    var lineRefreshRequests = 0
+    #endif
     /// The selection as last drawn: when it moves, the lines it leaves are drawn again, as are the ones it goes to.
     var displayedSelection: [NSRange] = []
     #if os(macOS)
@@ -563,6 +572,9 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         let oldDocument = document
         let oldSignatures = lineSignatures
         let oldActiveBlock = activeBlock
+        let settled = !markedTextPending && tableFocus == nil && editedMarks == nil &&
+            !revealAnimator.isRunning && !styleAnimator.isRunning && pendingGlyphs.isEmpty
+        markedTextPending = settingMarkedText || hasMarkedText
         // Read again from the block above the edit to where the lines read as they did before.
         let update = MarkdownParser.update(document, storage.mutableString, edited: editedRange, changeInLength: delta,
                                            typing: isTypingIn, syntax: syntax)
@@ -630,7 +642,22 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
             revealAnimator.reapply(to: storage)
         }
         isApplyingStyle = false
-        if !isLoading { invalidateGlyphs(of: lines) }
+        if !isLoading {
+            // TextKit already handles plain edits. Refreshing twice can lay out the entire bidi suffix,
+            // but a change to hidden marks or objects needs fresh glyphs (e.g. reopening a table).
+            let plain = settled && !markedTextPending && oldActiveBlock == nil && activeBlock == nil &&
+                !styleAnimator.isRunning && pendingGlyphs.isEmpty && oldRevealed.isEmpty &&
+                oldDocument.syntax == .markdown && document.syntax == .markdown &&
+                lineDelta == 0 && lines.count == 1 && lines.allSatisfy { i in
+                    let old = oldDocument.lines[i], new = document.lines[i]
+                    return old.kind == .paragraph && new.kind == .paragraph && !embeddedLines.contains(i) &&
+                        old.block == nil && new.block == nil && old.spans.isEmpty && new.spans.isEmpty &&
+                        !old.hasInlineControl && !new.hasInlineControl &&
+                        old.range.touches(editedRange.location) && old.range.touches(oldEnd) &&
+                        new.range.touches(editedRange.location) && new.range.touches(editedRange.upperBound)
+                }
+            if !plain { invalidateGlyphs(of: lines) }
+        }
         #if os(iOS)
         textView.reader.textChanged(LineMoves(from: oldDocument, to: document, in: storage.mutableString, edited: editedRange, removed: removed))
         textView.reader.invalidate()
@@ -641,6 +668,9 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     /// and a change of attributes alone, above all one made while the text view is in the middle of its own edit,
     /// leaves the old ones (a table's source stayed hidden after it opened again).
     private func invalidateGlyphs(of lines: [Int]) {
+        #if DEBUG
+        lineRefreshRequests += 1
+        #endif
         // Line by line, so that two blocks far apart don't lay out the whole note between them again.
         for index in lines where index < document.lines.count {
             let line = document.lines[index].fullRange
@@ -675,6 +705,9 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
         }
         let pending = pendingGlyphs
         pendingGlyphs = IndexSet()
+        #if DEBUG
+        if skipQueuedGlyphRefresh { return }
+        #endif
         for run in pending.rangeView where run.lowerBound < storage.length {
             let range = NSRange(location: run.lowerBound, length: min(run.upperBound, storage.length) - run.lowerBound)
             layoutManager.invalidateGlyphs(forCharacterRange: range, changeInLength: 0, actualCharacterRange: nil)

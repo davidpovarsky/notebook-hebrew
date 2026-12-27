@@ -23,6 +23,22 @@ An entry looks like this:
 
 Changes made before 2026-12-26 are in the Git history, the changelog and the fork decisions.
 
+## Editor
+
+### 2026-12-27: Keep Hebrew typing in a plain paragraph local
+
+- **Before:** after TextKit processed an edit, Notebook asked it to regenerate glyphs, lay out and redraw the styled
+  lines. In bidirectional text this second request could make TextKit lay out the rest of the note.
+- **Now:** `EditorController` skips that request only for an edit contained in one restyled Markdown paragraph that
+  was plain before and is plain afterwards. The parser records inline separators and attachment placeholders while
+  hashing each line. Both text views signal composition through the edit that commits it.
+- **Why:** the refresh in `daa8fc1f2` fixed table source staying hidden when Backspace reopened the table.
+  `964500df3` reuses it to hide marks when they finish folding. Ordinary text needs neither correction.
+- **Don't break:** lists, checkboxes, headings, any line with a mark or link, table source, other blocks, embeds,
+  metadata and AsciiDoc still take the full path. Keep pending work, reveal and fold completion, composition, Undo
+  and Redo, mixed-direction carets and selections intact. `PlainParagraphGlyphTests` checks these paths and bounds
+  glyph generation and layout for a letter near the start of 200 Hebrew lines.
+
 ## Assistant (Navon)
 
 ### 2026-12-26: Navon's fixes for the first message, for saving a provider and for too little address space
