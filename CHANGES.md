@@ -275,8 +275,6 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   not by a set time, so a slow device only asks later. An answer still waiting for embedded content isn't asked again.
   Every new version gets its own `conflictRevision`: with the same one, a version that came before the screen caught
   up looked like the question just answered, and nothing asked. Test: `testKB2EveryVersionIsAQuestionOfItsOwn`.
-  One task asks until the question is answered. It used to start again only when `isShown` changed, and the last alert,
-  still going, can turn that off in the update that turned it on: seen on iPad, 2 in 45 rounds asked nothing.
 - **Why:** A read or another edit can arrive between an answer and its write. A write failure alone
   supplies no new version to choose between.
 - **Don't break:** Preserve the three existing answers and alert text, automatic merges outside a choice,
