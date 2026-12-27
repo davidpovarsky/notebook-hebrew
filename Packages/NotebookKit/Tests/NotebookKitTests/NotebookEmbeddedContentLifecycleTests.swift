@@ -1669,6 +1669,14 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
         try await Task.sleep(for: .milliseconds(1500))
         XCTAssertNil(window.attachedSheet)
         XCTAssertNil(note.conflict)
+        // The last one was given up on purpose: the note's history has it, not a file of its own.
+        if title == "Keep This Version" {
+            let last = texts.removeLast(), history = try XCTUnwrap(note.history)
+            await history.written()
+            var kept: [String] = []
+            for version in await history.versions(of: first) { kept.append(await history.text(of: version) ?? "") }
+            XCTAssertTrue(kept.contains(last), "not in the history: \(last)")
+        }
         try kbInFiles(texts, beside: first)
     }
 
