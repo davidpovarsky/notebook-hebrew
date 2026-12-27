@@ -349,12 +349,14 @@ final class NoteHistory: @unchecked Sendable {
                 // What stayed in iCloud and has gone since isn't looked for any more.
                 if !keepLeftovers(listedIn: folder) { left -= 1 }
             } else if isRoot, name == Self.trashName {
+                // The listing can be stale or incomplete. Never recursively remove remaining backups.
                 if emptyTrash(url, now: now, device: device) {
-                    try? manager.removeItem(at: url)
+                    FileOperations.removeEmptyFolder(url)
                     left -= 1
                 }
             } else if Self.isFolder(url), tidyUp(url, in: root, now: now, device: device, seen: seen) {
-                try? manager.removeItem(at: url)
+                // A move to the History Trash may have failed.
+                FileOperations.removeEmptyFolder(url)
                 left -= 1
             }
         }
@@ -655,7 +657,8 @@ final class NoteHistory: @unchecked Sendable {
                 move(source, to: aside)
                 list(aside, asLeftoversIn: target)
             }
-            if ((try? manager.contentsOfDirectory(atPath: source.path)) ?? []).isEmpty { try? manager.removeItem(at: source) }
+            // An incomplete transfer must leave any remaining versions in place.
+            FileOperations.removeEmptyFolder(source)
             return
         }
         guard Self.isDownloaded(source) else {
@@ -732,7 +735,8 @@ final class NoteHistory: @unchecked Sendable {
             let named = manager.fileExists(atPath: source.appendingPathComponent(real).path) ? real : name
             move(source.appendingPathComponent(named), to: target.appendingPathComponent(named))
         }
-        if ((try? manager.contentsOfDirectory(atPath: source.path)) ?? []).isEmpty { try? manager.removeItem(at: source) }
+        // A failed move can leave copies in the source.
+        FileOperations.removeEmptyFolder(source)
     }
 
     /// Takes away folders emptied by a move, up to the History folder.
@@ -741,7 +745,8 @@ final class NoteHistory: @unchecked Sendable {
         let roots = roots().map(\.path)
         while !roots.contains(folder.path), roots.contains(where: { folder.path.hasPrefix($0 + "/") }),
               let names = try? FileManager.default.contentsOfDirectory(atPath: folder.path), names.isEmpty {
-            try? FileManager.default.removeItem(at: folder)
+            // Another copy can arrive between the listing and removal.
+            FileOperations.removeEmptyFolder(folder)
             folder = folder.deletingLastPathComponent()
         }
     }

@@ -60,6 +60,17 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Version history
 
+### 2026-12-27: Remove only empty history folders
+
+- **Before:** after a failed move to the history Trash, the parent cleanup still deleted the source folder
+  recursively, including the backup. Failed or stale listings could also cause recursive removal.
+- **Now:** upstream `NoteHistory.swift` calls the existing `FileOperations.removeEmptyFolder` at the five
+  cleanup sites in tidy-up, transfer, move and ancestor cleanup. Only these callers know that the intent
+  is to remove an empty folder. Deliberate expiry of old Trash entries is unchanged.
+- **Why:** only the filesystem can check emptiness and remove a directory in the same operation.
+- **Don't break:** after merging keep these calls nonrecursive. `HistoryProtectionTests.testFailedTrashMoveDoesNotEraseTheBackup`
+  denies the second scan permission to move the only copy into the history Trash.
+
 ### 2026-12-27: Never thin a note’s history folder as a single version
 
 - **Before:** with two notes named like history files, thinning could delete the older named folder and
