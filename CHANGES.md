@@ -42,6 +42,13 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Assistant (Navon)
 
+### 2026-12-27 Align AccountKit across the native hosts
+
+- **Before** The host package selected AccountKit `f25c8406` and the app lock omitted this dependency.
+- **Now** The app lock and host manifest both pin `93b94d5e` for the merged AccountKit session and connection logic.
+- **Why** Keep the active account and device checks consistent across apps.
+- **Don't break** Keep the two revisions identical, preserve every unrelated pin and leave the private Hanlin lock unchanged.
+
 ### 2026-12-27 Shared native note actions
 
 - **Before** Quick Capture served the New Note intent directly. The bridge had a replacement gate and no Account transport for the two note actions. The installer provenance still named an earlier revision.
