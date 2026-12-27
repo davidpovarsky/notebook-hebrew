@@ -341,3 +341,12 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   Reusing the single-note approach was rejected because it could send a link to the wrong note.
   A safe fix would remember only the links the last Undo changed and verify that the file is still
   the same one before writing.
+
+### Stage 5 conflict diagnostics (trial only)
+
+- The alert log could not show whether a conflict was still pending or a file operation was waiting.
+  Trace presenter calls, coordination and document state on the test clock. Preserve the original
+  uncoordinated stress case and keep the trace independent of the alert.
+- Also exercise coordinated replacements and count missing alerts separately from documents without a conflict.
+- Compare the assistant-free host with NotebookKit sources from c1bda0cd. Leave that revision's
+  settlement and alert behaviour intact for this trial.

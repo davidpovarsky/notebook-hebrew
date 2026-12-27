@@ -391,8 +391,7 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
     }
 
     /// Copy Code first in the menu of a selection in a code block, and Paste with Formatting last when what was copied
-    /// has any. Asking which types there are, unlike reading them, doesn't make iOS ask to allow pasting. Add-Ons comes
-    /// after all of them, where the window has any: it opens them with the words selected.
+    /// has any. Asking which types there are, unlike reading them, doesn't make iOS ask to allow pasting.
     public func textView(_ textView: UITextView, editMenuForTextIn range: NSRange, suggestedActions: [UIMenuElement]) -> UIMenu? {
         var suggestedActions = suggestedActions
         let pastesFormatting = textView.isEditable && syntax == .markdown && activeGrid == nil
@@ -402,14 +401,8 @@ extension EditorController: UITextViewDelegate, UITextFieldDelegate, UIGestureRe
                 self?.textView.pasteWithFormatting(nil)
             })
         }
-        let opensAddOns = delegate?.editorHasAddOns(self) == true && readableText(in: range) != nil
-        if opensAddOns {
-            suggestedActions.append(UIAction(title: String(localized: "Add-Ons…", bundle: .module), image: UIImage(systemName: "square.grid.2x2")) { [weak self] _ in
-                self?.openAddOns()
-            })
-        }
         guard range.location < storage.length, let block = document.line(containing: range.location)?.block,
-              case .code = document.blocks[block].kind else { return pastesFormatting || opensAddOns ? UIMenu(children: suggestedActions) : nil }
+              case .code = document.blocks[block].kind else { return pastesFormatting ? UIMenu(children: suggestedActions) : nil }
         let start = document.blocks[block].range.location
         let copyCode = UIAction(title: String(localized: "Copy Code", bundle: .module), image: UIImage(systemName: "doc.on.doc")) { [weak self] _ in self?.copyCode(at: start) }
         return UIMenu(children: [copyCode] + suggestedActions)

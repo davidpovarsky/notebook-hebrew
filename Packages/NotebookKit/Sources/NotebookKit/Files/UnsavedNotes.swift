@@ -43,20 +43,16 @@ enum UnsavedNotes {
     /// written either. Off the main thread.
     static func keep(_ text: String, of note: URL, over earlier: Copy? = nil) -> URL? {
         if let earlier, let url = keep(text, over: earlier) { return url }
-        return keep(Data(text.utf8), of: note)
-    }
-
-    static func keep(_ bytes: Data, of note: URL) -> URL? {
         let folder = folder
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        return FileOperations.createNoteWithoutOverwriting(in: folder, title: note.deletingPathExtension().lastPathComponent, data: bytes, syntax: NoteSyntax(url: note))
+        return FileOperations.createNoteWithoutOverwriting(in: folder, title: note.deletingPathExtension().lastPathComponent, text: text, syntax: NoteSyntax(url: note))
     }
 
     private static func keep(_ text: String, over earlier: Copy) -> URL? {
         var kept: URL?
         NSFileCoordinator().coordinate(writingItemAt: earlier.url, options: [], error: nil) { url in
             guard says(url, earlier.text) else { return }
-            if text.utf8.elementsEqual(earlier.text.utf8) || (try? FileOperations.replace(url, with: Data(text.utf8))) != nil { kept = url }
+            if text == earlier.text || (try? FileOperations.replace(url, with: Data(text.utf8))) != nil { kept = url }
         }
         return kept
     }
@@ -70,7 +66,7 @@ enum UnsavedNotes {
     }
 
     private static func says(_ url: URL, _ text: String) -> Bool {
-        (try? Data(contentsOf: url)) == Data(text.utf8)
+        (try? Data(contentsOf: url)).flatMap(NoteDocument.decode) == text
     }
 
     /// Where they are, as you would find them: "On My iPhone › Notebook › Unsaved Notes", or, on the Mac, Notebook's

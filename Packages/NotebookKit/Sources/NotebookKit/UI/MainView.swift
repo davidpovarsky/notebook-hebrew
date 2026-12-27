@@ -55,7 +55,13 @@ struct MainView: View {
         }
         .navigationTitle(workspace.currentTitle)
         .overlay { PaletteHost(workspace: workspace, actions: paletteActions) }
-        .modifier(ConflictAlert(workspace: workspace))
+        .alert(conflictTitle, isPresented: Binding(get: { workspace.note?.conflict != nil }, set: { _ in }), presenting: workspace.note?.conflict) { _ in
+            Button(String(localized: "Keep Both", bundle: .module)) { workspace.resolveConflict(.keepBoth) }
+            Button(String(localized: "Keep This Version", bundle: .module)) { workspace.resolveConflict(.keepThis) }
+            Button(String(localized: "Use the Other Version", bundle: .module)) { workspace.resolveConflict(.takeOther) }
+        } message: { conflict in
+            Text(String(localized: "It changed on \(conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.", bundle: .module))
+        }
     }
 
     private var paletteActions: PaletteActions {
@@ -67,6 +73,10 @@ struct MainView: View {
             newFolder: { workspace.newFolder() },
             addLocation: { workspace.chooseLocation(iCloud: false) }
         )
+    }
+
+    private var conflictTitle: String {
+        String(localized: "“\(workspace.currentTitle)” was changed somewhere else.", bundle: .module)
     }
 }
 

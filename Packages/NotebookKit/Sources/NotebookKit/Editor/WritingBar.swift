@@ -60,14 +60,12 @@ enum WritingTool: String, CaseIterable, Identifiable {
     case bulletedList, numberedList, outdent, indent
     case camera, scanner, photos, files
     case reminder
-    case addOns
 
     var id: Self { self }
 
-    /// The bar as it comes: what Notes has first, then the formatting, then lists and pictures. Add-Ons stands with
-    /// what goes into a note, so that it is on the first page on an iPhone too.
+    /// The bar as it comes: what Notes has first, then the formatting, then lists and pictures.
     static let standard: [WritingTool] = [
-        .format, .checklist, .table, .attach, .addOns, .drawing, .link, .undo, .redo,
+        .format, .checklist, .table, .attach, .drawing, .link, .undo, .redo,
         .bold, .italic, .strikethrough, .highlight, .code, .quote,
         .bulletedList, .numberedList, .outdent, .indent, .camera, .scanner,
     ]
@@ -110,7 +108,6 @@ enum WritingTool: String, CaseIterable, Identifiable {
         case .drawing: return String(localized: "Drawing", bundle: .module)
         case .undo: return String(localized: "Undo", bundle: .module)
         case .redo: return String(localized: "Redo", bundle: .module)
-        case .addOns: return String(localized: "Add-Ons", bundle: .module)
         default: return String(localized: "Remind Me", bundle: .module)
         }
     }
@@ -124,7 +121,6 @@ enum WritingTool: String, CaseIterable, Identifiable {
         case .drawing: return "pencil.tip.crop.circle"
         case .undo: return "arrow.uturn.backward"
         case .redo: return "arrow.uturn.forward"
-        case .addOns: return "square.grid.2x2"
         default: return "bell"
         }
     }
@@ -382,9 +378,7 @@ struct WritingBarView: View {
             // The tools, and Edit after the last of them.
             let tools: [WritingTool?] = limited
                 ? WritingTool.editing(editor.supportedCommands).map(Optional.some)
-                : NotebookSettings.shared.writingBarTools.filter { tool in
-                    tool.isAvailable && (tool != .addOns || editor.delegate?.editorHasAddOns(editor) == true)
-                }.map(Optional.some) + [nil]
+                : NotebookSettings.shared.writingBarTools.filter(\.isAvailable).map(Optional.some) + [nil]
             let layout = WritingBarLayout(width: proxy.size.width, caretTools: wanted.count, tools: tools.count)
             let caretTools = Array(wanted.prefix(layout.caretCount))
             HStack(spacing: WritingBar.spacing) {
@@ -545,7 +539,6 @@ struct WritingBarView: View {
         case .undo: editor.textView.undoManager?.undo()
         case .redo: editor.textView.undoManager?.redo()
         case .reminder: editor.delegate?.editorShowReminder(editor)
-        case .addOns: editor.openAddOns()
         default: break
         }
     }

@@ -35,8 +35,6 @@ public final class Workspace: NSObject {
     }
     @ObservationIgnored public let editor = EditorController()
     @ObservationIgnored let embeddedContentLifecycle = NotebookEmbeddedContentLifecycle()
-    /// Answers to conflicts still waiting for embedded content: not asked again meanwhile.
-    var conflictAnswersUnderway = 0
     let index = SearchIndex()
 
     private(set) var history: [URL] = []
@@ -321,8 +319,7 @@ public final class Workspace: NSObject {
     @ObservationIgnored private var preparingMoveFolders: MoveFolders.Key?
     /// Counts the times Move To's folders were sorted again in the background, for the menus that show them.
     private var moveFoldersVersion = 0
-    /// The extensions of each mounted root, for the links in notes that are theirs to open (`openInExtension`) and the
-    /// text add-ons get (`editorOpenAddOns`).
+    /// The extensions of each mounted root, for the links in notes that are theirs to open (`openInExtension`).
     @ObservationIgnored var linkOpeners: [ObjectIdentifier: [NotebookWorkspaceExtension]] = [:]
     /// The last change to files asked for, which the next one waits for (`changeFiles`), and how many are under way.
     @ObservationIgnored private var lastChange: Task<Void, Never>?
@@ -1550,7 +1547,7 @@ public final class Workspace: NSObject {
         #else
         let goes = NotebookSettings.shared.deletesEmptyNotes
         #endif
-        guard goes, note.isLoaded, !note.hasChoice, note.isEmpty else { return false }
+        guard goes, note.isLoaded, note.conflict == nil, note.isEmpty else { return false }
         if reminder(for: note.url) != nil || isFavorite(note.url) || isKept(note.url) { return false }
         return !NoteDocument.documents(atOrInside: note.url).contains { $0 !== note && !$0.isClosed }
     }
@@ -3041,23 +3038,13 @@ public final class Workspace: NSObject {
         if quitting { note.close() } else { note.saveNow() }
     }
 
-    var conflictQuestion: (document: NoteDocument, conflict: NoteDocument.Conflict)? {
-        note.flatMap { document in document.conflict.map { (document, $0) } }
-    }
-
-    func conflictQuestion(at revision: Int) -> (document: NoteDocument, conflict: NoteDocument.Conflict)? {
-        note?.conflictRevision == revision ? conflictQuestion : nil
-    }
-
-    func resolveConflict(_ resolution: NoteDocument.Resolution, for question: (NoteDocument, NoteDocument.Conflict)? = nil) {
+    func resolveConflict(_ resolution: NoteDocument.Resolution) {
         #if DEBUG
-        (question?.0 ?? note)?.traceState("button \(resolution) displayed=\(NoteDocument.sample(question?.1.bytes)) sameNote=\(note === question?.0) underway=\(conflictAnswersUnderway)")
+        note?.traceState("button \(resolution)")
         #endif
-        guard let (note, conflict) = question ?? conflictQuestion, self.note === note, note.accepts(conflict) else {
-            self.note?.republishConflict()
-            return
-        }
+        guard let note else { return }
         if editor.embeddedContentBinding != nil {
+            guard let conflict = note.conflict else { return }
             resolveEmbeddedContentConflict(resolution, document: note, editor: editor, approvedConflict: conflict) { [weak self, weak note] in
                 note != nil && self?.note === note
             }
@@ -3294,17 +3281,6 @@ extension Workspace: EditorControllerDelegate {
 
     public func editorShowsBoards(_ editor: EditorController) -> Bool { editor === self.editor }
 
-    public func editorHasAddOns(_ editor: EditorController) -> Bool { addOns(for: editor) != nil }
-
-    public func editorOpenAddOns(_ editor: EditorController, text: String?) {
-        addOns(for: editor)?.openText(text, in: self)
-    }
-
-    private func addOns(for editor: EditorController) -> NotebookWorkspaceExtension? {
-        guard editor === self.editor else { return nil }
-        return linkOpeners.values.joined().first { $0.opensText(in: self) }
-    }
-
     #if os(iOS)
     public func editor(_ editor: EditorController, mayWriteIn folder: URL) -> Bool {
         FolderAccess.mayWrite(in: folder)
@@ -3385,92 +3361,5 @@ extension Workspace: EditorControllerDelegate {
     public func editor(_ editor: EditorController, tickedRepeatingTodo source: String, line: Int, next: String) {
         guard let currentURL, note != nil else { return }
         repeatingTodoTicked(in: currentURL, line: line, source: source, next: next)
-    }
-}
-
-/// Asks about each conflict. Two alerts can't follow each other in one update: SwiftUI then sees one that never went
-/// away and shows nothing, and the note stays unsaved without a word. So the next one waits until no alert is on the
-/// screen, however long that takes, and one that didn't come up is shown again.
-struct ConflictAlert: ViewModifier {
-    let workspace: Workspace
-    @State private var isShown = false
-    @State private var asked = Asked()
-
-    private struct Asked: Equatable {
-        var note: ObjectIdentifier?
-        var revision = 0
-    }
-
-    private struct Turn: Equatable {
-        var current: Asked?
-        var isShown: Bool
-    }
-
-    /// The question there is now, if any.
-    private var current: Asked? {
-        guard workspace.conflictAnswersUnderway == 0 else { return nil }
-        return workspace.conflictQuestion.map { Asked(note: ObjectIdentifier($0.document), revision: $0.document.conflictRevision) }
-    }
-
-    func body(content: Content) -> some View {
-        content.alert(conflictTitle, isPresented: $isShown, presenting: workspace.conflictQuestion(at: asked.revision)) { question in
-            Button(String(localized: "Keep Both", bundle: .module)) { workspace.resolveConflict(.keepBoth, for: question) }
-            Button(String(localized: "Keep This Version", bundle: .module)) { workspace.resolveConflict(.keepThis, for: question) }
-            Button(String(localized: "Use the Other Version", bundle: .module)) { workspace.resolveConflict(.takeOther, for: question) }
-        } message: { question in
-            Text(String(localized: "It changed on \(question.conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.", bundle: .module))
-        }
-        .task(id: Turn(current: current, isShown: isShown)) { [drawn = current] in
-            Self.trace("start drawn \(drawn.map { String($0.revision) } ?? "none") now \(current.map { String($0.revision) } ?? "none") version \(workspace.conflictQuestion?.conflict.otherText.prefix(10) ?? "none") shown \(isShown)")
-            defer { Self.trace("end now \(current.map { String($0.revision) } ?? "none") shown \(isShown) cancelled \(Task.isCancelled)") }
-            if isShown {
-                // Answered, or changed again meanwhile: this one goes first.
-                guard current == asked else { return isShown = false }
-                while true {
-                    do { try await Task.sleep(for: .seconds(1)) } catch { return }
-                    if !Self.isAnyOnScreen { return isShown = false }
-                }
-            }
-            guard let current else { return }
-            // At least once, or SwiftUI takes going and coming as one update.
-            repeat {
-                do { try await Task.sleep(for: .milliseconds(100)) } catch { return }
-            } while Self.isAnyOnScreen
-            asked = current
-            isShown = true
-        }
-    }
-
-    private static func trace(_ line: String) {
-        #if DEBUG
-        NoteDocument.appendQuestionTrace(line)
-        #else
-        let url = URL(fileURLWithPath: "/tmp/stage5-question-trace.txt")
-        if !FileManager.default.fileExists(atPath: url.path) { try? Data().write(to: url) }
-        guard let file = try? FileHandle(forWritingTo: url) else { return }
-        _ = try? file.seekToEnd()
-        try? file.write(contentsOf: Data("\(Date().timeIntervalSince1970) \(line)\n".utf8))
-        try? file.close()
-        #endif
-    }
-
-    /// Whether an alert is up, this one or another: what SwiftUI was told to show isn't always there.
-    private static var isAnyOnScreen: Bool {
-        #if os(macOS)
-        NSApp.windows.contains { $0.attachedSheet != nil }
-        #else
-        UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows).contains { window in
-            var top = window.rootViewController
-            while let controller = top {
-                if controller is UIAlertController { return true }
-                top = controller.presentedViewController
-            }
-            return false
-        }
-        #endif
-    }
-
-    private var conflictTitle: String {
-        String(localized: "“\(workspace.currentTitle)” was changed somewhere else.", bundle: .module)
     }
 }

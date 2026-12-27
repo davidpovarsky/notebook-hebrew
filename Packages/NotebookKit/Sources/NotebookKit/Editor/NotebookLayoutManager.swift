@@ -36,15 +36,6 @@ extension EditorLayoutSource {
 @MainActor
 final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutManagerDelegate {
     weak var source: EditorLayoutSource?
-    #if DEBUG
-    var onGenerateGlyphs: ((UnsafeBufferPointer<Int>) -> Void)?
-    var onLayoutFragment: ((NSRange) -> Void)?
-
-    override func setLineFragmentRect(_ rect: CGRect, forGlyphRange range: NSRange, usedRect: CGRect) {
-        onLayoutFragment?(range)
-        super.setLineFragmentRect(rect, forGlyphRange: range, usedRect: usedRect)
-    }
-    #endif
     /// The ranges the text view has selected, for drawing selected objects.
     var selectedRanges: [NSRange] = []
     /// For a copy that is printed or exported: controls for editing (a link's pencil) take no room and aren't drawn.
@@ -101,9 +92,6 @@ final class NotebookLayoutManager: NSLayoutManager, @preconcurrency NSLayoutMana
         forGlyphRange glyphRange: NSRange
     ) -> Int {
         guard let storage = textStorage else { return 0 }
-        #if DEBUG
-        onGenerateGlyphs?(UnsafeBufferPointer(start: charIndexes, count: glyphRange.length))
-        #endif
         let count = glyphRange.length
         let length = storage.length
         var changed: [NSLayoutManager.GlyphProperty]?
