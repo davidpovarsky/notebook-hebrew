@@ -5,9 +5,14 @@ These scripts derive the version and build number from the exact checked-out
 match the checkout, and rejects modified tracked source files.
 
 Use the existing Scaleway Mac signing environment as the normal m1 user.
-Do not print environment values or move signing credentials. The default
-release root is the established Notebook workspace; `NOTEBOOK_RELEASE_ROOT`
-may select another prepared root with the same provisioning layout.
+Do not print environment values or move signing credentials. Each build has a
+release root of its own, `~/builds/notebook-release-BUILD`, and
+`NOTEBOOK_RELEASE_ROOT` must name it: there is no default. Copy
+`required-entitlements`, `provisioning-appstore` and `ExportOptions.plist` from
+the last build's folder, and check that the profiles are still valid.
+Builds 2026122402 and 2026122601 were archived, signed and uploaded with short
+shell scripts kept in those folders (`archive.sh`, `sign.sh`, then `altool`),
+not with the scripts here.
 Archives, exports and receipts are scoped by the source SHA. Existing products
 and historical 1.5.0 scripts remain untouched.
 
@@ -46,6 +51,9 @@ The app is signed with `RELEASE_ROOT/required-entitlements/BUNDLE_ID.plist` and 
 `RELEASE_ROOT/provisioning-appstore`, not with the files in `Config`. When an entitlement is added there, add it to
 `required-entitlements` too and replace the profile, also where Xcode looks for installed ones. Preflight and
 `sign_and_export.py` stop when `required-entitlements` lacks something the app's own file asks for.
+
+A renewed profile keeps its name, so Xcode may find several installed under one. Name profiles in `ExportOptions.plist`
+by UUID.
 
 ## Export execution context
 

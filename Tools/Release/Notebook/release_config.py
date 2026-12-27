@@ -6,7 +6,9 @@ import re
 import subprocess
 
 SOURCE_ROOT = pathlib.Path(__file__).resolve().parents[3]
-RELEASE_ROOT = pathlib.Path(os.environ.get("NOTEBOOK_RELEASE_ROOT", "/Users/m1/builds/notebook-hebrew-release-20261127"))
+if not os.environ.get("NOTEBOOK_RELEASE_ROOT"):
+    raise SystemExit("Set NOTEBOOK_RELEASE_ROOT to the folder prepared for this build; see README.md")
+RELEASE_ROOT = pathlib.Path(os.environ["NOTEBOOK_RELEASE_ROOT"])
 
 def release_context(sha):
     if not re.fullmatch(r"[0-9a-f]{40}", sha):
