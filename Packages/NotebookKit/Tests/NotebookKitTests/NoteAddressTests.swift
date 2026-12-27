@@ -110,7 +110,7 @@ final class WorkspaceAddressTests: XCTestCase {
         try "[A](https://example.org/a)\n\nMine\n".write(to: about, atomically: true, encoding: .utf8)
         try citingText.write(to: citing, atomically: true, encoding: .utf8)
         try "Nothing\n".write(to: other, atomically: true, encoding: .utf8)
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         UserDefaults.standard.set("Notes", forKey: "NotebookLibraryName")
     }
 

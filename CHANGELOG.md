@@ -77,6 +77,9 @@ versions follow [semantic versioning](https://semver.org).
 ### Fixed
 
 - Fixed a false “The note is still open.” warning after choosing Use the Other Version in a note with a mini app.
+- Deleting a repeating to-do just after checking it off now keeps the next one.
+- Fixed a case where changing one to-do could make a later action on an identical one change the wrong to-do.
+- Fixed a crash when deleting the last to-do in a note without a final line break.
 - Fixed a case where choosing Keep Both or Keep This Version could replace some of your words with the other version’s text.
 - If another change arrives while you answer, copies of the earlier versions stay next to the note.
 - If text recognition fails, search keeps earlier words and can try again on a later indexing pass.
@@ -86,6 +89,9 @@ versions follow [semantic versioning](https://semver.org).
   Extra ones from before go by themselves; no note or folder is deleted.
 - On iPad, a location in the sidebar with nothing to show says why: a spinner while it is read, Empty, or that Notebook
   can't read the folder, with a button to choose it again. iCloud Drive could stay blank after an update.
+- In notes without mini apps, typing during a save no longer cancels a rename or move. Later edits
+  save as usual. A pending save failure or conflict still stops the move. Afterward, failed saves
+  use the usual retry and recovery process.
 - Fixed a case where a new to-do left blank in a folder could reappear after you dismissed it.
 - Fixed a case where links kept pointing to the old folder after you moved a single note and quickly undid and redid the move.
 - A to-do ticked in a widget is only shown as done once that is saved. If it can't be, the widget says so, and to-dos

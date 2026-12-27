@@ -2388,7 +2388,7 @@ public final class Workspace: NSObject {
     /// or (`fileName`) to a file name as it is, as Undo does. Nil when the name is taken, which an alert says. The links
     /// it rewrites are kept in `change`, and when `undoing` it, the links its rename rewrote are put back.
     func renameNow(_ url: URL, to name: String, fileName: Bool = false, updatingLinks: Bool, change: FileChange? = nil, undoing: Bool = false) async -> URL? {
-        do { try await prepareEmbeddedContentFileMutation(atOrInside: url) }
+        do { try await prepareEmbeddedContentFileMutation(atOrInside: url, moving: true) }
         catch { reportEmbeddedContentFailure(error); return nil }
         defer { finishEmbeddedContentFileMutation() }
         let isNote = FileKind(url: url, isDirectory: false) == .note
@@ -2397,6 +2397,7 @@ public final class Workspace: NSObject {
         // What notes there are writing is written where they are still, and what was drawn in PDFs there.
         let documents = await NoteDocument.beginMoving(url)
         let drawings = await PDFDrawingSession.beginMoving(url)
+        guard canMove(documents, from: url, drawings: drawings) else { return nil }
         let result = await Task.detached(priority: .userInitiated) { () -> (url: URL, listing: FileNode.Listing?)? in
             let renamed = fileName ? FileOperations.rename(url, toFileName: name, presenter: document) : FileOperations.rename(url, to: name, presenter: document)
             guard let renamed else { return nil }
@@ -2441,7 +2442,7 @@ public final class Workspace: NSObject {
     /// gives it back (`fileName`), with a number when that is taken there. The links it rewrites are kept in `change`,
     /// and when `undoing` it, the links its move rewrote are put back.
     func moveNow(_ url: URL, into folder: URL, fileName: String? = nil, change: FileChange? = nil, undoing: Bool = false) async -> URL? {
-        do { try await prepareEmbeddedContentFileMutation(atOrInside: url) }
+        do { try await prepareEmbeddedContentFileMutation(atOrInside: url, moving: true) }
         catch { reportEmbeddedContentFailure(error); return nil }
         defer { finishEmbeddedContentFileMutation() }
         let source = url.deletingLastPathComponent()
@@ -2454,6 +2455,7 @@ public final class Workspace: NSObject {
         let document = noteMoving(with: url)
         let documents = await NoteDocument.beginMoving(url)
         let drawings = await PDFDrawingSession.beginMoving(url)
+        guard canMove(documents, from: url, drawings: drawings) else { return nil }
         let name = fileName ?? url.lastPathComponent
         let result = await Task.detached(priority: .userInitiated) { () -> (url: URL, listing: FileNode.Listing?, assets: (names: Set<String>, renamed: Bool)?)? in
             // Read before it moves only when that is quick: a note still in iCloud would have to come down first.

@@ -36,7 +36,12 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// The text as last taken from the editor, or read from the file. Nothing on screen shows it, so it isn't observed:
     /// setting an observed text compares the whole of it with what it was.
     @ObservationIgnored private var taken: String
-    @ObservationIgnored private(set) var savedText: String
+    @ObservationIgnored private(set) var savedText: String {
+        didSet { savedWrite = 0 }
+    }
+    // A disk read can also replace savedText. Only a local write started after the snapshot can supersede it.
+    @ObservationIgnored private var startedWrites = 0
+    @ObservationIgnored private var savedWrite = 0
     // A separate iCloud version can coexist with the unchanged file, including a Latin-1 base.
     @ObservationIgnored private(set) var savedBytes: Data?
     /// The editor this note was last typed in, and which of the notes it showed was this one (its `loadCount`): what
@@ -66,6 +71,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     // A read can finish between the answer and its write. Keep both inputs until the write wins.
     private typealias Decision = (other: Conflict, local: Data, answer: Resolution)
     @ObservationIgnored private var decision: Decision?
+    var hasPendingDecision: Bool { decision != nil }
     @ObservationIgnored private var preservation = Preservation()
     var hasChoice: Bool { conflict != nil || decision != nil || preservation.goal != nil }
     @ObservationIgnored private var versionQuery = 0
@@ -98,6 +104,9 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     public private(set) var isChangedSinceOpening = false
 
     @ObservationIgnored private var saveTimer: Timer?
+    #if DEBUG
+    func cancelAutosaveTimerForTesting() { saveTimer?.invalidate() }
+    #endif
     static let saveDelay: TimeInterval = 0.6
     /// The read in the background, to call off when the note is closed first.
     @ObservationIgnored private var reader: NSFileCoordinator?
@@ -636,6 +645,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
         switch outcome {
         case .written(let written, let bytes, let modified):
             savedText = written
+            savedWrite = startedWrites
             savedBytes = bytes
             if decision != nil, preservation.goal == nil {
                 decision = nil
@@ -814,6 +824,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     /// ask it to save first (`.withoutChanges`), and a plain write, unlike one `.forReplacing`, is no deletion to it. So
     /// nothing here waits for the main thread. The read makes iCloud bring down a newer version first.
     private func save() {
+        startedWrites += 1
         let report = NotebookOperation.begin?(.save)
         let (base, bytes, mine, choice) = (savedText, savedBytes, text, decision)
         let read = NSFileAccessIntent.readingIntent(with: url, options: .withoutChanges)
@@ -1350,19 +1361,27 @@ extension NoteDocument {
     /// recovery queue. It never publishes a renderer ACK for a move, conflict or failed write.
     @MainActor
     func persistEmbeddedContent(_ receipts: [NotebookEmbeddedContentCommit], from editor: EditorController,
-                                generation: Int) async throws {
+                                generation: Int, movingPlainNote: Bool = false) async throws {
         guard isLoaded, !isClosed, conflict == nil, editor.loadCount == generation,
               editor.embeddedContentBinding?.document === self else {
             throw NotebookEmbeddedContentError.closed
         }
         typed(in: editor)
+        let snapshot = movingPlainNote ? text : nil, previous = startedWrites
         saveNow()
         await saved()
         try Task.checkCancellation()
-        guard isLoaded, !isClosed, conflict == nil, decision == nil, !hasUnsavedChanges,
+        guard isLoaded, !isClosed, conflict == nil, decision == nil,
               moves == 0, !isDeleted.withLock({ $0 }), editor.loadCount == generation,
               editor.embeddedContentBinding?.document === self else {
             throw NotebookEmbeddedContentError.notDurable
+        }
+        // beginMove/endMove save later typing at the right path. Clean notes still pass after Undo or a disk read.
+        if hasUnsavedChanges {
+            guard let snapshot, receipts.isEmpty, failedWrites == 0, retryTimer == nil, !isWorking,
+                  savedText.utf8.elementsEqual(snapshot.utf8) || savedWrite > previous else {
+                throw NotebookEmbeddedContentError.notDurable
+            }
         }
         let saved = NotebookEmbeddedContentFormat.scan(savedText, syntax: editor.syntax)
         guard !saved.hasInvalidDocumentIdentity else {

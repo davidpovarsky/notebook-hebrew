@@ -102,9 +102,9 @@ public final class FileWindows {
         for controller in Array(controllers.values) { try await controller.editor.flushEmbeddedContent() }
     }
 
-    func closeEmbeddedContent(atOrInside url: URL? = nil) async throws {
+    func closeEmbeddedContent(atOrInside url: URL? = nil, moving: Bool = false) async throws {
         for controller in Array(controllers.values) where url.map({ FileNode.isSameOrInside(controller.url, $0) }) ?? true {
-            try await controller.editor.closeEmbeddedContent()
+            try await controller.editor.closeEmbeddedContent(moving: moving)
         }
     }
 
@@ -373,7 +373,7 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
         // what is typed meanwhile once it is done, under the new name.
         let (url, note, library) = (url, note, library)
         Task {
-            do { try await Workspace.shared.prepareEmbeddedContentFileMutation(atOrInside: url) }
+            do { try await Workspace.shared.prepareEmbeddedContentFileMutation(atOrInside: url, moving: true) }
             catch { Workspace.shared.reportEmbeddedContentFailure(error); return }
             defer { Workspace.shared.finishEmbeddedContentFileMutation() }
             note.beginMove()
@@ -385,6 +385,11 @@ final class FileWindowController: NSWindowController, NSWindowDelegate, EditorCo
             } else {
                 // What the note, here and in any other window, is writing is written under the old name first.
                 let documents = await NoteDocument.beginMoving(url)
+                guard Workspace.shared.canMove(documents, from: url) else {
+                    note.endMove(to: nil)
+                    editor.setTitle(url.deletingPathExtension().lastPathComponent)
+                    return
+                }
                 // The notes next to it, which are what its links and theirs find, as they are before it is renamed.
                 (renamed, next) = await Task.detached(priority: .userInitiated) {
                     let targets = LinkTargets.reading(url.deletingLastPathComponent(), deep: false)

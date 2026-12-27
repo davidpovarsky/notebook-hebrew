@@ -46,7 +46,7 @@ final class LocationTests: XCTestCase {
     private func makeWorkspace(settled: Bool = true) async throws -> Workspace {
         let library = base.appendingPathComponent("Library")
         try make(library)
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         let workspace = Workspace()
         workspace.start()
         workspace.openFolder(drive)
@@ -485,7 +485,7 @@ final class LocationTests: XCTestCase {
     func testTheSidebarShowsANewLocationOnceWithItsLinkedFolders() async throws {
         let library = base.appendingPathComponent("Library")
         try make(library)
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         let workspace = Workspace()
         let sidebar = SidebarController(workspace: workspace)
         workspace.start()
@@ -505,7 +505,7 @@ final class LocationTests: XCTestCase {
         UserDefaults.standard.set(0.2, forKey: "NotebookSlowFolders")
         let trip = desktop.appendingPathComponent("Trip")
         UserDefaults.standard.set([drive.appendingPathComponent("Papers").path, desktop.path, trip.path], forKey: "expandedFolders")
-        UserDefaults.standard.set(drive.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(drive.path)
         let workspace = Workspace()
         workspace.start()
         guard let location = workspace.locations.first, let root = workspace.root(for: location) else { return XCTFail("no location") }

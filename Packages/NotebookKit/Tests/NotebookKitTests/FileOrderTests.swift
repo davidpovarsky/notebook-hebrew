@@ -16,7 +16,7 @@ final class FileOrderTests: XCTestCase {
     override func setUp() async throws {
         base = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-order-\(UUID().uuidString)").standardizedFileURL
         try FileManager.default.createDirectory(at: notes, withIntermediateDirectories: true)
-        UserDefaults.standard.set(base.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(base.path)
         UserDefaults.standard.set("Library", forKey: "NotebookLibraryName")
         UserDefaults.standard.removeObject(forKey: "expandedFolders")
         UserDefaults.standard.removeObject(forKey: "collapsedSections")
@@ -323,7 +323,7 @@ final class FileOrderTests: XCTestCase {
         XCTAssertEqual(lchflags(link.path, UInt32(UF_HIDDEN)), 0)
         try FileManager.default.setAttributes([.modificationDate: Date(timeIntervalSinceNow: -2000)], ofItemAtPath: desktop.path)
         UserDefaults.standard.set(drive.path, forKey: "NotebookICloudDrive")
-        UserDefaults.standard.set(drive.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(drive.path)
         let workspace = Workspace()
         workspace.start()
         func desktopNode() -> FileNode? {

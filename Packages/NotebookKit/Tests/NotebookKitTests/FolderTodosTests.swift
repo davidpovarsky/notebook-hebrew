@@ -31,10 +31,11 @@ final class FolderTodosTests: XCTestCase {
     }
 
     private func makeWorkspace() async throws -> Workspace {
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        let checkLibrary = try TestRun.setLibrary(library.path)
         let workspace = Workspace()
         let url = await workspace.looseTodos.fileURL()
         try "- [ ] Call the plumber\n".write(to: url, atomically: true, encoding: .utf8)
+        try checkLibrary()
         workspace.start()
         try await until { !workspace.index.isBuilding && workspace.todos.isReady && workspace.todos.items.count == 5 }
         return workspace

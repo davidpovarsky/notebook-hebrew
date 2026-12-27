@@ -204,6 +204,95 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   `testALocationNotebookCantReadIsMarkedUntilItIsChosenAgain`. The new address at launch runs on iOS only and has no test
   of its own beyond `MovedFolderTests`.
 
+## Handwriting tests
+
+### 2026-12-27: Check Vision on printed words before reading handwriting
+
+- **Before:** A Vision error on the Mac runner looked like four missing words in the handwritten PDF.
+- **Now:** `HandwrittenNoteTests.testSearchReadsTheHandwriting` first asks Vision directly to read black print
+  on white. If Vision throws, the test reports the error as a failure and continues with the PDF checks.
+- **Why:** On the affected runner Vision also threw on ordinary printed pages, independently of the app's languages.
+- **Don't break:** Empty probe results must fail. Keep the PDF's lack of native text and all four word checks.
+
+## Code block tests
+
+### 2026-12-27: Aim both simulated menu clicks at the code
+
+- **Before:** The second click reused a window point that was now above the text view on the Mac runner.
+- **Now:** `CodeBlockTests.testContextMenuOfACodeBlockCopiesTheCode` converts the position of `print` for each event.
+- **Why:** An offscreen editor's coordinates can change while the first menu is shown and closed.
+- **Don't break:** Keep the glass menu, both first-item checks, the exact clipboard text and the outside click.
+
+## Typing tests
+
+### 2026-12-27: Check the immediate bold weight with either motion setting
+
+- **Before:** `TypingRulesTests.testBoldThickensAndAlwaysGetsThere` expected weight 400 even with Reduce Motion on.
+- **Now:** Expect 590 immediately with Reduce Motion and 400 otherwise. Always check the Markdown edit and final weight 590.
+- **Why:** Reduce Motion was enabled on the traced runner. Waiting for the final style alone would miss unwanted animation.
+- **Don't break:** With motion allowed, the first weight must still be 400. Keep the offscreen completion check.
+
+## Spotlight tests
+
+### 2026-12-27: Observe the failed batch before Spotlight recovers
+
+- **Before:** A successful retry could replace the failure and change the store before the test inspected either.
+- **Now:** In these two SpotlightTests the stand-in becomes unavailable once it consumes the injected error.
+  For a lost answer, wait until the update count advances, the store consumes the timeout and the index is idle.
+  Check the result before restoring availability and hiding the folder or editing Doctor.
+- **Why:** An idle index can already have finished more than one update.
+- **Don't break:** `testABatchTakenWithoutAnAnswerLeavesNothingBehind` must see Boxes accepted and both hidden notes removed.
+  `testABatchThatFailedIsGivenAgain` must see refusal, an empty store and then all three titles.
+  `testARefusedBatchIsRetriedWithoutAnotherChange` checks redelivery without a test-issued edit or refresh.
+  It does not identify which callback triggered the update.
+  Keep the separate launch retry in `testSpotlightIsAskedAgainWhenItCantBeAtLaunch`.
+
+### 2026-12-27: Finish pending Spotlight updates before moving the note
+
+- **Before:** `SpotlightTests.testANotePickedInSpotlightOpens` sometimes left Doctor open after a pick for Kyoto.
+- **Now:** Wait for Spotlight to finish the rejected picks' updates before changing the delay and moving Kyoto.
+  Check that the destination still has no donation at pick time.
+- **Why:** An update already scheduled with zero delay could see the move. The resolver excludes notes with
+  their own donation. Holding that update back until after the move reproduced the failure in the forced run.
+- **Don't break:** The old identifier must open the exact moved path. Keep the protection against opening another note.
+
+## Test settings
+
+### 2026-12-27: Keep the test library out of the run's preferences file
+
+- **Before:** FileChangeTests stopped in setup on an immediate library mismatch. The saved Mac output cuts
+  off before the actual path. It doesn't identify a writer or prove that an earlier value returned.
+- **Now:** The run's standard defaults put the fixture path in the volatile argument domain unless a real
+  `-NotebookLibrary` launch argument is present. That argument keeps precedence. Retained stores keep the same suite.
+  Removal and nil also clear the run's persistent key before lifting the override, so a stale path cannot reappear.
+  FileChangeTests checks again just before start and verifies the location the workspace actually selected.
+- **Why:** A test path is local to the process. A late persistent value can't displace the active override.
+  TestRunTests forces that order, a later explicit write, removal and a stale first read.
+- **Don't break:** Keep Foundation's reads and the first exact mismatch fatal. Never rewrite on a failed
+  check, retry startup or replace the defaults object between tests.
+- **Not proven:** The cause of the 13 FileChangeTests failures remains unknown. Five Mac runs without this change
+  did not reproduce them. In a separate TodoListTests investigation, 39 Linux probes with a forced stale path
+  matched the 36 failing test names and 70 assertion messages in order. The Mac round had 88 tests.
+
+### 2026-12-27: Restore and recheck the library in the Apple Notes destination test
+
+- **Before:** A failed readback could leave a deleted fixture selected. A change during batch preparation or
+  commit could start the workspace in the wrong folder while still showing the saved destination.
+- **Now:** Register restoration before the throwing write, recheck before showing the destination and verify
+  that the first workspace location is the original library.
+- **Don't break:** Restore even a missing prior value and keep the separate destination and import checks.
+
+### 2026-12-27: Catch a stale test library before starting the workspace
+
+- **Before:** FolderTodosTests waited 30 seconds for notes in a new folder while the run's settings still
+  pointed to the previous test's deleted folder. The first recorded read was 26 ms after the write.
+- **Now:** `TestRun.setLibrary` reads the path back and throws on a mismatch. FolderTodosTests and LooseTodosTests
+  check again after preparing the loose file, immediately before `start()`.
+- **Why:** The cause is unknown. Replacing the suite could split a test between a retained store such as
+  `AppReview.shared` and the new standard settings.
+- **Don't break:** Only a settings mismatch should fail setup. Never retry startup or hide an app failure.
+  TestRunTests covers `testRefusedLibraryWriteFailsAtOnce` and `testLibraryCheckCatchesALaterMismatchWithoutRewriting`.
+
 ## Building
 
 ### 2026-12-27: Say which `beep()` is meant
@@ -216,6 +305,53 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 - **Don't break:** Write `NotebookKit.beep()` in new calls. No test: only the compiler can meet this.
 
 ## Folder to-dos
+
+### 2026-12-27: Delete the completed repeat while its row still shows a check
+
+- **Before** Delete on a just-checked repeat could remove the next occurrence and end the series.
+- **Now** For the three seconds the row stays checked, Delete and Not Done use the same saved tick.
+  Delete takes only the completed occurrence and its indented lines. Undo restores them and Redo
+  removes them again. A queued action waits for the tick. If the tick failed, there is no new
+  completion to remove. If the note has changed, the completed line must appear exactly once
+  and the lines under it must still match. A missing or replaced tick, an ambiguous or missing
+  completion, or changed details mean a beep and no edit.
+- **Why** The next occurrence can reuse the row's line and words, even after a reread. If the
+  note still matches the digest saved after the tick, its recorded line identifies the completion
+  even beside a twin. Otherwise, check the line and its details inside the edit so that ticking
+  another to-do or typing elsewhere can move the first completion without blocking the action.
+- **Don't break** An unchecked row with those same words still acts on the open occurrence.
+  Keep the menu, accessibility and Mac Delete paths together. This covers neither other rows
+  shifted by the tick nor actions such as editing and rescheduling that use ordinary references.
+
+### 2026-12-27: Distinguish identical to-dos on separate lines and handle deletion at EOF
+
+- **Before** Renaming or ticking one checkbox could redirect a later action on an identical
+  checkbox. Deleting the final block without a line break could crash after writing the file.
+- **Now** Workspace+Todos looks up edits by normalized path, original line and raw checkbox text.
+  A successful file write still counts when the old line no longer exists.
+- **Why** Rows on different lines can have identical words. The line distinguishes them while
+  they stay put, both before and after the list is read again.
+- **Don't break** Keep quick changes through an old row, repeat receipts, the blank safeguards
+  and exact Undo and Redo of the final blocks covered in TodoListTests.
+- **Known limit, worse than before in one case:** The key doesn't follow a row when Notebook itself adds or removes
+  lines above it. Three actions show it: one that moves lines, then two on the same to-do, one through a row from
+  before the list was read again and one through a row from after. The last one can then do nothing, or change, tick or
+  delete the wrong one of identical to-dos. In 509 of 279,995 generated sequences the earlier code was right and this
+  isn't: 455 refuse and 54 change the wrong to-do, 39 of those a deleted or replaced text. Overall wrong changes went
+  from 20,203 to 2,574 and crashes from 21,938 to none. The sequences favour identical to-dos and say nothing about how
+  often it happens in use. Those 509 are the input for stage 2, which has to give each to-do an identity.
+  Those figures describe stage 1 alone. Ordinary references still don't check the text under a to-do or
+  handle outside changes. After a deletion or a repeating tick moves lines, deleting or renaming a
+  different row before the list catches up can still hit the wrong to-do. The checked repeat itself
+  now has the separate Delete and Not Done check above. A proposal that follows
+  each to-do and compares its whole block before writing exists (stage 2); it was put off on 2026-12-27, not built.
+- **Still wrong, as before this change:** A review on 2026-12-27 found these on the earlier code too. With an older
+  completion of the same repeat in the note: tick, Undo in the note's editor, then Delete removes the older one;
+  Remove Date on the row still showing its check can change the older one; tick, Undo, Redo can leave an extra open
+  to-do. Dragging a row while the list catches up can date its twin. A new blank to-do added right after ticking a
+  repeat above an older blank can give the older one its title. On the Mac, the selection can pass to a twin that
+  moves onto the row's line. A to-do ticked in To-dos and then reopened with Undo in the note's editor, or inside
+  its parent's lines, can refuse another tick until the app is opened again. fix/stage5-todo-twins-20261227 holds unfinished work on following rows as lines move.
 
 ### 2026-12-27: Keep a failed blank addition from deleting an older to-do
 
@@ -283,6 +419,24 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 - **Limits:** The gated KB2 BeforeLayout tests cover removed and changed blocks and both Keep
   answers with a fixture renderer. Linux replay uses stand-ins. Native layout, file coordination
   and alert presentation still need Xcode 27 on a Mac.
+
+### 2026-12-27: Rename or move a plain note while typing
+
+- **Before:** Typing during a save could cancel a rename or move and leave a new note named Untitled.
+- **Now:** For notes without mini apps, typing during the save no longer cancels a rename or move.
+  Later edits save normally. If an unsaved edit still has a failed write or conflicts with another
+  version when the move is about to start, Notebook refuses the move and keeps the draft at the old path.
+  An unwritten conflict answer also stops the move, even when Use Other restores the saved text.
+  After a move, a failed save follows the usual retry and recovery process at the new path.
+- **Why:** The save can succeed while the editor already has the next keystroke. Check for a later
+  failure or conflict after the last wait, before moving the file or its folder.
+- **Don't break:** Keep the snapshot or newer local write check for dirty notes. A clean external
+  update, Undo to saved text and a fully saved paste still work. Never retire pending mini app input.
+- **Limits:** Other actions can still refuse while typing. As before, opening and editing another
+  note during a move, then sending the app to the background, can leave that edit waiting for
+  autosave. If the app is terminated first, the edit can be lost even when the moving note was clean.
+  After a failed save that Undo took back, typing just as a folder with that note moves can refuse the move once.
+  The text is kept and trying again works.
 
 ### 2026-12-27: Keep the whole draft when a conflict is answered
 

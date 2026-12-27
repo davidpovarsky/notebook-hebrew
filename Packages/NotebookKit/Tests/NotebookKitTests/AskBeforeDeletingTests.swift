@@ -25,7 +25,7 @@ final class AskBeforeDeletingTests: XCTestCase {
         try "Five days in October.\n".write(to: trip, atomically: true, encoding: .utf8)
         try "".write(to: blank, atomically: true, encoding: .utf8)
         try "  \n\t\n\n".write(to: spaces, atomically: true, encoding: .utf8)
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         UserDefaults.standard.set("Notes", forKey: "NotebookLibraryName")
         NotebookSettings.shared.asksBeforeDeletingNotes = true
         // Left in place, so that what a test opens stays what it opened.

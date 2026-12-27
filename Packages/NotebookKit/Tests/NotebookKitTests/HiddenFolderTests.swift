@@ -46,7 +46,7 @@ final class HiddenFolderTests: XCTestCase {
     private func makeWorkspace() async throws -> (Workspace, SidebarController, Location) {
         let library = base.appendingPathComponent("Library")
         try make(library)
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         let workspace = Workspace()
         workspace.start()
         workspace.openFolder(drive)

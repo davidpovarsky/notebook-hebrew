@@ -141,6 +141,7 @@ public final class EditorController: NSObject, @preconcurrency NSTextStorageDele
     public private(set) var inspectionGeneration: UInt64 = 0
     private var inspectionSelection = NSRange(location: 0, length: 0)
     var embeddedContentBinding: NotebookEmbeddedContentBinding?
+    var plainBindingForMove: NotebookEmbeddedContentBinding?
     var embeddedContentScan = NotebookEmbeddedContentFormat.scan("")
     var embeddedContentByLine: [Int: NotebookEmbeddedContentBlock] = [:]
     var embeddedContentLayoutScheduled = false

@@ -19,7 +19,7 @@ final class FolderIconTests: XCTestCase {
         library = FileManager.default.temporaryDirectory.appendingPathComponent("notebook-icons-\(UUID().uuidString)").standardizedFileURL
         for folder in [recipes, travel] { try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true) }
         try "# Pancakes\n".write(to: recipes.appendingPathComponent("Pancakes.md"), atomically: true, encoding: .utf8)
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         UserDefaults.standard.set("Notes", forKey: "NotebookLibraryName")
         UserDefaults.standard.removeObject(forKey: "expandedFolders")
         UserDefaults.standard.removeObject(forKey: "collapsedSections")

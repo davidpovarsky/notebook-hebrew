@@ -237,7 +237,7 @@ final class SearchIndexTests: XCTestCase {
     /// Move To lists a folder made after the index was built, once it has been sorted in.
     func testMoveToFollowsNewFolders() async throws {
         let note = try write("Inbox/Note.md")
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         let workspace = Workspace()
         workspace.start()
         func folders() -> [String] { workspace.moveTargets(for: note).flatMap { $0.folders.dropFirst().map(\.name) } }

@@ -19,7 +19,7 @@ final class KeptFileSearchTests: XCTestCase {
         try FileManager.default.createDirectory(at: elsewhere, withIntermediateDirectories: true)
         try "Milk, eggs.\n".write(to: groceries, atomically: true, encoding: .utf8)
         try "# Agenda\n\nBudget for the Lisbon trip.\n\n- [ ] Call Ana\n".write(to: meeting, atomically: true, encoding: .utf8)
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
     }
 
     override func tearDown() async throws {

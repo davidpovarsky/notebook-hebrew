@@ -68,7 +68,7 @@ final class ReminderTests: XCTestCase {
     // MARK: - In the app
 
     private func makeWorkspace() async throws -> Workspace {
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         let workspace = Workspace()
         workspace.start()
         try await TestRun.wait(while: { workspace.index.isBuilding || workspace.index.entry(for: questions) == nil })

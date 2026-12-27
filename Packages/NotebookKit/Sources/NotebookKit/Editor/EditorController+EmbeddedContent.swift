@@ -725,6 +725,10 @@ extension EditorController {
     /// Waits for the original renderer's input frontier, then the native note's coordinated atomic
     /// write. A failed/held/conflicting save throws and keeps the view and staged source available.
     public func flushEmbeddedContent() async throws {
+        try await flushEmbeddedContent(moving: false)
+    }
+
+    private func flushEmbeddedContent(moving: Bool) async throws {
         guard let binding = embeddedContentBinding else { return }
         guard binding.generation == loadCount, let note = binding.document else {
             throw NotebookEmbeddedContentError.closed
@@ -732,9 +736,13 @@ extension EditorController {
         guard !binding.isFlushing else { throw NotebookEmbeddedContentError.notDurable }
         binding.isFlushing = true
         defer { binding.isFlushing = false }
+        // Layout may not have mounted a new block yet. Check again after the native save.
+        var plain: Bool { binding.mounts.isEmpty && binding.staged.isEmpty && embeddedContentScan.metadataLines.isEmpty }
+        let movingPlainNote = moving && plain
         try await drainEmbeddedContentInput(binding)
         let receipts = Array(binding.staged.values)
-        try await note.persistEmbeddedContent(receipts, from: self, generation: binding.generation)
+        try await note.persistEmbeddedContent(receipts, from: self, generation: binding.generation, movingPlainNote: movingPlainNote)
+        guard !movingPlainNote || !note.hasUnsavedChanges || plain else { throw NotebookEmbeddedContentError.notDurable }
         guard embeddedContentBinding === binding, loadCount == binding.generation else {
             throw NotebookEmbeddedContentError.closed
         }
@@ -838,13 +846,22 @@ extension EditorController {
     }
 
     public func closeEmbeddedContent() async throws {
-        try await flushEmbeddedContent()
+        try await closeEmbeddedContent(moving: false)
+    }
+
+    func closeEmbeddedContent(moving: Bool) async throws {
+        try await flushEmbeddedContent(moving: moving)
+        guard let binding = embeddedContentBinding else { return }
         retireEmbeddedContent()
+        if moving, binding.mounts.isEmpty, binding.staged.isEmpty, embeddedContentScan.metadataLines.isEmpty {
+            plainBindingForMove = binding
+        }
     }
 
     /// Synchronous loading revokes old callbacks immediately. The host must await the public close
     /// boundary first; revocation is never represented as a successful flush.
     func retireEmbeddedContent() {
+        plainBindingForMove = nil
         let binding = embeddedContentBinding
         embeddedContentBinding = nil
         if let binding {

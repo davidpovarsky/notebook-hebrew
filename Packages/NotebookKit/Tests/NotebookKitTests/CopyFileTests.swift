@@ -40,7 +40,7 @@ final class CopyFileTests: XCTestCase {
         try Data(repeating: 0, count: 64).write(to: clip)
         try "# Japan plan\n".write(to: plan, atomically: true, encoding: .utf8)
         try "Index\n".write(to: index, atomically: true, encoding: .utf8)
-        UserDefaults.standard.set(library.path, forKey: "NotebookLibrary")
+        try TestRun.setLibrary(library.path)
         UserDefaults.standard.set("Notes", forKey: "NotebookLibraryName")
         // A note that couldn't be written is kept here, never among another test's.
         UnsavedNotes.keep(in: outside.appendingPathComponent("Unsaved Notes"))
