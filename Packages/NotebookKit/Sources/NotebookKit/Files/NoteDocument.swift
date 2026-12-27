@@ -165,6 +165,7 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     }
 
     @MainActor final class ConflictGates {
+        var answeredRevision: Int?
         var read: ((Data, @escaping (Bool) -> Void) -> Void)?
         var retry: ((@escaping () -> Void) -> Void)?
         var protect: (((Conflict) -> Void) -> Void)?
@@ -710,6 +711,11 @@ public final class NoteDocument: NSObject, NSFilePresenter {
     private func next() {
         #if DEBUG
         traceState("next")
+        // Only testStressAnswered. Let the runner's replacement win before dispatching the answer's save.
+        if gates.answeredRevision != nil {
+            guard wantsDeletionCheck else { return }
+            gates.answeredRevision = nil
+        }
         #endif
         guard !isWorking else { return }
         if wantsDeletionCheck {
@@ -1439,6 +1445,24 @@ public final class NoteDocument: NSObject, NSFilePresenter {
             preservation.request(.save)
         }
         self.conflict = nil
+        #if DEBUG
+        let folder = url.deletingLastPathComponent().lastPathComponent
+        if decision != nil, folder.hasPrefix("ConflictScreen-"), url.lastPathComponent == "Test.md",
+           ProcessInfo.processInfo.arguments.contains("-NotebookStressAnswered") {
+            let revision = conflictRevision
+            gates.answeredRevision = revision
+            // Publish after the button handler has returned to the main queue. Never block a coordinator.
+            DispatchQueue.main.async { [self] in
+                traceQuestion("handled \(folder) \(resolution) rev=\(revision)")
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 15) { [weak self] in
+                guard let self, gates.answeredRevision == revision else { return }
+                traceQuestion("answered gate timeout \(folder) rev=\(revision)")
+                gates.answeredRevision = nil
+                next()
+            }
+        }
+        #endif
         next()
         return text
     }

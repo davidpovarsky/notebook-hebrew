@@ -4,6 +4,7 @@ import AppKit
 import UIKit
 #endif
 import NotebookCapture
+import Observation
 import SwiftUI
 
 /// The app's state: the locations, the file that is open, where you have been, and everything you can do with files.
@@ -3397,30 +3398,15 @@ extension Workspace: EditorControllerDelegate {
     }
 }
 
-/// Asks about each conflict. Two alerts can't follow each other in one update: SwiftUI then sees one that never went
-/// away and shows nothing, and the note stays unsaved without a word. So the next one waits until no alert is on the
-/// screen, however long that takes, and one that didn't come up is shown again.
+/// Keep watching while the old alert leaves, even if there is briefly no question.
 struct ConflictAlert: ViewModifier {
     let workspace: Workspace
     @State private var isShown = false
     @State private var asked = Asked()
 
-    private struct Asked: Equatable {
+    private struct Asked: Equatable, Sendable {
         var note: ObjectIdentifier?
         var revision = 0
-    }
-
-    private struct Turn: Equatable {
-        var current: Asked?
-        var isShown: Bool
-
-        #if DEBUG
-        static func == (lhs: Self, rhs: Self) -> Bool {
-            let same = lhs.current == rhs.current && lhs.isShown == rhs.isShown
-            NoteDocument.appendQuestionTrace("compare Turn \(lhs) with \(rhs) equal=\(same)")
-            return same
-        }
-        #endif
     }
 
     /// The question there is now, if any.
@@ -3447,35 +3433,61 @@ struct ConflictAlert: ViewModifier {
         defer { Self.trace("body end \(evaluation)") }
         #endif
         let request = asked
-        let alert = content.alert(conflictTitle, isPresented: $isShown, presenting: workspace.conflictQuestion(at: request.revision)) { question in
+        let value = current
+        let question = value == request ? workspace.conflictQuestion(at: request.revision) : nil
+        let alert = content.alert(conflictTitle, isPresented: $isShown, presenting: question) { question in
             Button(String(localized: "Keep Both", bundle: .module)) { workspace.resolveConflict(.keepBoth, for: question) }
             Button(String(localized: "Keep This Version", bundle: .module)) { workspace.resolveConflict(.keepThis, for: question) }
             Button(String(localized: "Use the Other Version", bundle: .module)) { workspace.resolveConflict(.takeOther, for: question) }
         } message: { question in
             Text(String(localized: "It changed on \(question.conflict.source) while you were editing it here. Keep both to have the other version as a copy next to it.", bundle: .module))
         }
-        let turn = Turn(current: current, isShown: isShown)
         #if DEBUG
-        Self.trace("body \(evaluation) current=\(String(describing: turn.current)) asked=\(request) isShown=\(turn.isShown)")
+        Self.trace("body \(evaluation) current=\(String(describing: value)) asked=\(request) isShown=\(isShown)")
         #endif
-        return alert.task(id: turn) { [drawn = current] in
-            Self.trace("start drawn \(drawn.map { String($0.revision) } ?? "none") now \(current.map { String($0.revision) } ?? "none") version \(workspace.conflictQuestion?.conflict.otherText.prefix(10) ?? "none") shown \(isShown) body=\(evaluation) cancelled=\(Task.isCancelled)")
-            defer { Self.trace("end now \(current.map { String($0.revision) } ?? "none") shown \(isShown) cancelled \(Task.isCancelled)") }
-            if isShown {
-                // Answered, or changed again meanwhile: this one goes first.
-                guard current == asked else { return isShown = false }
-                while true {
-                    do { try await Task.sleep(for: .seconds(1)) } catch { return }
-                    if !Self.isAnyOnScreen { return isShown = false }
-                }
+        return alert
+        .task(id: ObjectIdentifier(workspace)) {
+            // Keep receiving changes while the previous request waits for a clear screen.
+            Self.trace("watch begin body=\(evaluation)")
+            defer { Self.trace("watch end body=\(evaluation) cancelled=\(Task.isCancelled)") }
+            var presenter: Task<Void, Never>?
+            defer { presenter?.cancel() }
+            for await request in Observations({ current }) {
+                guard !Task.isCancelled else { return }
+                Self.trace("observed \(String(describing: request)) asked=\(asked) shown=\(isShown)")
+                presenter?.cancel()
+                if request != asked { isShown = false }
+                guard let request else { continue }
+                presenter = Task { @MainActor in await present(request) }
             }
-            guard let current else { return }
-            // At least once, or SwiftUI takes going and coming as one update.
-            repeat {
+        }
+    }
+
+    private func present(_ request: Asked) async {
+        Self.trace("start drawn \(request.revision) now \(current.map { String($0.revision) } ?? "none") version \(workspace.conflictQuestion?.conflict.otherText.prefix(10) ?? "none") shown \(isShown) cancelled=\(Task.isCancelled)")
+        defer { Self.trace("end now \(current.map { String($0.revision) } ?? "none") shown \(isShown) cancelled \(Task.isCancelled)") }
+        while !Task.isCancelled, current == request {
+            if !isShown {
+                // Give SwiftUI a separate update for dismissal, even when the screen is already clear.
                 do { try await Task.sleep(for: .milliseconds(100)) } catch { return }
-            } while Self.isAnyOnScreen
-            asked = current
-            isShown = true
+                guard !Task.isCancelled, current == request else { return }
+                if Self.isAnyOnScreen { continue }
+                asked = request
+                isShown = true
+                #if DEBUG
+                if ProcessInfo.processInfo.arguments.contains("-NotebookStressAnswered"),
+                   let item = workspace.conflictQuestion(at: asked.revision), asked.note == ObjectIdentifier(item.document) {
+                    item.document.traceQuestion("request \(NoteDocument.sample(item.conflict.bytes))")
+                }
+                #endif
+                Self.trace("requested \(request) shown=\(isShown)")
+            }
+            // A presentation can fail repeatedly or disappear later while the question is pending.
+            do { try await Task.sleep(for: .seconds(1)) } catch { return }
+            guard !Task.isCancelled, current == request else { return }
+            let visible = Self.isAnyOnScreen
+            Self.trace("check \(request) anyOnScreen=\(visible) shown=\(isShown)")
+            if !visible { isShown = false }
         }
     }
 

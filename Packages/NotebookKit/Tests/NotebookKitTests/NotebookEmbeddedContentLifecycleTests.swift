@@ -1701,6 +1701,27 @@ final class NotebookEmbeddedContentLifecycleTests: XCTestCase {
     func testKB2ScreenAsksAgainInAFileWindowAfterKeepThis() async throws { try await kbFileWindow("Keep This Version") }
     func testKB2ScreenAsksAgainInAFileWindowAfterUseOther() async throws { try await kbFileWindow("Use the Other Version") }
 
+    // Model a presenter replacing the pending version before any button callback, as on iPad.
+    func testKB2ScreenAsksAfterBrieflyClearingConflict() async throws {
+        let c = try await kbPlain(.overlap)
+        let window = kbQuestionWindow(c.workspace)
+        try await until { window.attachedSheet != nil }
+        let old = try XCTUnwrap(window.attachedSheet)
+        var next = try XCTUnwrap(c.note.conflict)
+        next.otherText = "Version 5\n\nOut"
+        next.bytes = Data(next.otherText.utf8)
+        try next.bytes.write(to: c.first)
+        c.note.conflict = nil
+        try await Task.sleep(for: .milliseconds(8))
+        c.note.conflict = next
+        try await until { window.attachedSheet.map { $0 !== old } ?? false }
+        try kbPress("Use the Other Version", in: XCTUnwrap(window.attachedSheet))
+        try await until { window.attachedSheet == nil && !c.note.hasChoice }
+        await c.note.saved()
+        c.state(next.otherText, saved: next.otherText)
+        try c.files(next.bytes)
+    }
+
     /// Embedded content takes its time before the answer is done: the same question doesn't come back meanwhile.
     func testKB2ScreenWaitsForAnAnswerUnderway() async throws {
         let c = try await kbEmbedded()

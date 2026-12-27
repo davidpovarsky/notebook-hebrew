@@ -110,6 +110,102 @@ final class ConflictScreenTests: XCTestCase {
     func testStress() throws { try stress(coordinated: false) }
     func testStressCoordinated() throws { try stress(coordinated: true) }
 
+    /// The runner starts coordination on the accepted button receipt, even if tap() hasn't returned.
+    func testStressAnswered() throws {
+        continueAfterFailure = true
+        let choices = [("Keep Both", "keepBoth"), ("Keep This Version", "keepThis"), ("Use the Other Version", "takeOther")]
+        var callbacks = [0, 0, 0], came = 0, absent = 0, pending = 0, unknown = 0
+        defer {
+            for i in choices.indices {
+                print("SCREEN ANSWERED \(choices[i].0) callbacks \(callbacks[i])")
+                XCTAssertGreaterThanOrEqual(callbacks[i], 20, choices[i].0)
+            }
+            print("SCREEN ANSWERED came \(came) no conflict pending \(absent) pending, no alert \(pending) unknown \(unknown)")
+            XCTAssertEqual(callbacks.reduce(0, +), 100)
+            XCTAssertEqual(came, 100)
+        }
+        launch(answered: true)
+        let folder = library.lastPathComponent
+        print("SCREEN answered run \(folder)")
+        typeWhileTheFileChanges(to: "SECOND VERSION from outside\n\nLast line\n")
+        guard question.waitForExistence(timeout: 15) else { return XCTFail("No initial question") }
+        let trace = try FileHandle(forReadingFrom: URL(fileURLWithPath: "/tmp/stage5-question-trace.txt"))
+        defer { try? trace.close() }
+        for number in 3..<103 {
+            let index = number % choices.count
+            let (title, answer) = choices[index]
+            let version = "VERSION \(number) from outside\n\nLast line\n"
+            let offset = try trace.seekToEnd()
+            let handled = " handled \(folder) \(answer) rev="
+            // Arm the file event before tapping. Read only this attempt, including any callback during tap().
+            let ready = DispatchSemaphore(value: 0), written = expectation(description: "write after \(answer) \(number)")
+            let source = DispatchSource.makeFileSystemObjectSource(fileDescriptor: trace.fileDescriptor, eventMask: .write,
+                                                                   queue: DispatchQueue(label: "ConflictScreenTests.answer"))
+            source.setRegistrationHandler { ready.signal() }
+            source.setEventHandler { [self] in
+                guard !source.isCancelled else { return }
+                do {
+                    try trace.seek(toOffset: offset)
+                    let lines = String(decoding: try trace.readToEnd() ?? Data(), as: UTF8.self)
+                    guard lines.contains(handled) else { return }
+                    source.cancel()
+                    let start = Date().timeIntervalSince1970
+                    let times = try coordinatedWrite(version)
+                    print("SCREEN answered VERSION \(number) \(answer) start=\(start) writeStart=\(times.0) written=\(times.1)")
+                } catch {
+                    source.cancel()
+                    XCTFail("Answer writer failed \(error)")
+                }
+                written.fulfill()
+            }
+            source.activate()
+            guard ready.wait(timeout: .now() + 5) == .success else {
+                source.cancel()
+                return XCTFail("Could not arm the answer writer")
+            }
+            let tap = Date().timeIntervalSince1970
+            question.buttons[title].tap()
+            print("SCREEN answered VERSION \(number) \(answer) tapStart=\(tap) tapReturned=\(Date().timeIntervalSince1970)")
+            guard XCTWaiter.wait(for: [written], timeout: 20) == .completed else {
+                source.cancel()
+                return XCTFail("No handled callback or write for \(title) at \(number)")
+            }
+
+            // A stale button can enter resolveConflict but fail its guard. Require the same document throughout.
+            func segment() throws -> String {
+                try trace.seek(toOffset: offset)
+                return String(decoding: try trace.readToEnd() ?? Data(), as: UTF8.self)
+            }
+            let lines = try segment().split(separator: "\n")
+            guard let receipt = lines.firstIndex(where: { $0.contains(handled) }),
+                  let doc = lines[receipt].split(separator: " ").dropFirst(2).first,
+                  let button = lines[..<receipt].firstIndex(where: { $0.contains("doc \(doc) button \(answer) ") && $0.contains("sameNote=true") }),
+                  lines[button..<receipt].contains(where: { $0.contains("doc \(doc) resolve \(answer) ") }),
+                  lines[receipt...].contains(where: { $0.contains("doc \(doc) accommodatePresentedItemDeletion") }),
+                  !lines.contains(where: { $0.contains("answered gate timeout \(folder)") })
+            else { return XCTFail("Missing button → resolve → handled → replacement for \(title) at \(number)") }
+            callbacks[index] += 1
+            // Only probe after a request for N. Its publication can precede dismissal of the old alert.
+            let requested = "doc \(doc) request [\(version.utf8.count)B VERSION \(number) from outside]"
+            let deadline = Date(timeIntervalSinceNow: 14)
+            while try !segment().contains(requested), Date() < deadline { pause(0.05) }
+            let visible = try segment().contains(requested) && question.waitForExistence(timeout: max(0, deadline.timeIntervalSinceNow))
+            XCTAssertEqual(try String(contentsOf: note, encoding: .utf8), version)
+            if visible { came += 1; continue }
+            let sampled = Date().timeIntervalSince1970
+            let state = pendingConflict(in: try segment(), at: sampled)
+            switch state {
+            case true?: pending += 1
+            case false?: absent += 1
+            case nil: unknown += 1
+            }
+            print("SCREEN answered MISSING \(number) \(title) sampled=\(sampled) pending=\(String(describing: state))")
+            shot("answered missing \(number)")
+            typeWhileTheFileChanges(to: "BETWEEN \(number) from outside\n\nLast line\n")
+            guard question.exists else { return XCTFail("Could not resume after \(number)") }
+        }
+    }
+
     private func stress(coordinated: Bool) throws {
         continueAfterFailure = true
         launch()
@@ -229,10 +325,11 @@ final class ConflictScreenTests: XCTestCase {
         app.alerts.containing(NSPredicate(format: "label CONTAINS 'was changed somewhere else'")).firstMatch
     }
 
-    private func launch() {
+    private func launch(answered: Bool = false) {
         app = XCUIApplication()
         app.launchArguments = ["-NotebookLibrary", library.path, "-NotebookLibraryName", "Library", "-NotebookTips", "hide",
                                "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        if answered { app.launchArguments.append("-NotebookStressAnswered") }
         app.launch()
         let row = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Test'")).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 20), app.debugDescription)

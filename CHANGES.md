@@ -270,9 +270,11 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
   bytes elsewhere before cleanup. Recheck plain close snapshots against disk.
 - Embedded navigation, close and quit wait for a successful flush. Recheck all renderers before
   Use Other. After three unsettled drains or a stale answer, show the pending question again.
-- `ConflictAlert` waits until no alert is on the screen before the next comes, and checks that it did come. Shown
-  again in the same update, SwiftUI showed none, and the note stayed unsaved without a word. It goes by the screen,
-  not by a set time, so a slow device only asks later. An answer still waiting for embedded content isn't asked again.
+- A coordinated replacement could leave a pending conflict without an alert after the old question
+  cleared. Keep observing through dismissal. One presenter waits for a clear screen and checks
+  visibility for as long as the question remains pending. Recheck the document, revision and answers
+  underway after each wait. Preserve the three choices and reject stale answers. See
+  testKB2ScreenAsksAfterBrieflyClearingConflict and testKB2ScreenWaitsForAnAnswerUnderway.
 - **Why:** A read or another edit can arrive between an answer and its write. A write failure alone
   supplies no new version to choose between.
 - **Don't break:** Preserve the three existing answers and alert text, automatic merges outside a choice,
@@ -351,3 +353,8 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 - Trial D restores d5bf93a3's revision per publication. Record the alert body, question reads,
   task ID comparisons and starts to separate a missing evaluation from a missing task. Keep B's
   test clocks, presenter trace, assistant-free host and both stress methods unchanged.
+- Trial testStressAnswered waits for a real button and an accepted decision. Only for this DEBUG
+  fixture, hold dispatch of the answer's save until the runner starts its coordinated replacement.
+  Count each choice separately. Keep both earlier stress tests and their normal scheduling.
+- Trial E keeps D's document and body trace. The workspace task now logs its lifetime, observed
+  questions, presentation attempts and visibility checks in place of the retired Turn comparison.
