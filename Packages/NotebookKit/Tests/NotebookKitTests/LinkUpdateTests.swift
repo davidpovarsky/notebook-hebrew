@@ -404,6 +404,51 @@ final class LinkUpdateTests: XCTestCase {
 
     // MARK: - What the index hasn't read yet
 
+    func testSettlingCannotReplaceAnIndexedSourceWithOlderLinkText() throws {
+        let a = url("A/Plan.md"), b = url("B/Plan.md"), c = url("C/Plan.md")
+        try write("A/Plan.md", "First")
+        try write("C/Plan.md", "[peer](Peer.md)")
+        try write("A/Peer.md")
+        try write("D/Peer.md")
+        let old = LinkTargets.reading(library, deep: true)
+        let recent = [
+            LinkUpdate.RecentMove(move: .init(from: a, to: b), note: try XCTUnwrap(old.entry(for: a))),
+            LinkUpdate.RecentMove(move: .init(from: c, to: a), note: try XCTUnwrap(old.entry(for: c)))
+        ]
+        // The index already saw the edit at A, but settling A → B removes A because B is also indexed.
+        try write("B/Plan.md", "First")
+        try write("A/Plan.md", "Edited without a link")
+        try FileManager.default.removeItem(at: c)
+        let snapshot = Workspace.LinkSnapshot(targets: .reading(library, deep: true), recent: recent)
+        let move = LinkUpdate.Move(from: a, to: url("D/Plan.md"))
+        XCTAssertEqual(snapshot.targets.entry(for: a)?.text, "Edited without a link")
+        let before = snapshot.before(move)
+        XCTAssertNil(before.entry(for: a))
+        let candidates = LinkUpdate(before: before, moves: [move]).notesToChange()
+        XCTAssertEqual(candidates.changing.map(relative), [])
+        XCTAssertEqual(candidates.unread.map(relative), [])
+    }
+
+    func testUnknownArrivalCannotInheritThePreviousOccupantsLinks() throws {
+        let a = url("A/Plan.md"), b = url("B/Plan.md"), c = url("C/Plan.md")
+        try write("A/Plan.md", "[peer](Peer.md)")
+        try write("B/Peer.md")
+        try write("D/Peer.md")
+        let first = try XCTUnwrap(LinkTargets.reading(library, deep: true).entry(for: a))
+        // A → B was removed. A different, unindexed note then arrived at B from C.
+        try FileManager.default.removeItem(at: a)
+        let snapshot = Workspace.LinkSnapshot(targets: .reading(library, deep: true), recent: [
+            .init(move: .init(from: a, to: b), note: first),
+            .init(move: .init(from: c, to: b), note: nil)
+        ])
+        let move = LinkUpdate.Move(from: b, to: url("D/Plan.md"))
+        let before = snapshot.before(move)
+        XCTAssertNil(before.entry(for: b))
+        let candidates = LinkUpdate(before: before, moves: [move]).notesToChange()
+        XCTAssertEqual(candidates.changing.map(relative), [])
+        XCTAssertEqual(candidates.unread.map(relative), [])
+    }
+
     /// Files Notebook moved a moment ago are where they went, whether the index has read their folders again or not,
     /// or only one of them.
     func testMovesTheIndexHasntReadYet() throws {

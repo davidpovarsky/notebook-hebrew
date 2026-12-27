@@ -791,7 +791,9 @@ final class NoteDocumentTests: XCTestCase {
         NoteDocument.mayBeEnded = true
         // What `Workspace.saveAll` does.
         note.saveNow()
-        try await until("kept") { told.count == 1 }
+        // The copy can be reported while the save queued behind it is still writing.
+        try await until("kept and writes drained") { told.count == 1 && !NoteDocument.isWriting }
+        XCTAssertEqual(told.count, 1)
         XCTAssertEqual(kept(), ["Note.md": "one\ntwo\n"])
         XCTAssertFalse(NoteDocument.isWriting, "Notebook can be suspended")
         unlock(folder)

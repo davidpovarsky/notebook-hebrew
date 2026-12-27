@@ -64,6 +64,7 @@ versions follow [semantic versioning](https://semver.org).
 
 ### Fixed
 
+- Fixed a case where links kept pointing to the old folder after you moved a single note and quickly undid and redid the move.
 - A to-do ticked in a widget is only shown as done once that is saved. If it can't be, the widget says so, and to-dos
   ticked before are kept.
 - On the Mac, in a table cell that mixes Hebrew and English, the caret before an English word is at its start rather

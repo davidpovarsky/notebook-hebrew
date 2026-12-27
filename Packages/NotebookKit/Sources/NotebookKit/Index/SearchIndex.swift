@@ -94,6 +94,10 @@ public final class SearchIndex {
     @ObservationIgnored var onBuilt: (() -> Void)?
     /// Called when folders have been read again: links to what changed in them resolve now.
     @ObservationIgnored var onRefreshed: (() -> Void)?
+    #if DEBUG
+    /// Tests can hold a scan before merging it, or return nil to exclude unrelated file watcher refreshes.
+    @ObservationIgnored var refreshGate: ((Set<String>) -> AsyncStream<Void>?)?
+    #endif
     /// Folders hidden from the sidebar: what is in them stays out of search, `[[` and Move To, but links still find it.
     @ObservationIgnored var hiddenPaths: [String] = [] {
         didSet { if hiddenPaths != oldValue { changed() } }
@@ -596,6 +600,10 @@ public final class SearchIndex {
             return nil
         }
         guard !jobs.isEmpty else { return }
+        #if DEBUG
+        let gate = refreshGate?(paths)
+        if refreshGate != nil && gate == nil { return }
+        #endif
         refreshes += 1
         let id = refreshes
         for job in jobs { newestRefresh[job.folder.path] = id }
@@ -614,6 +622,9 @@ public final class SearchIndex {
                 updates += listed.map { ($0, found[$0] ?? []) }
             }
             let scanned = updates
+            #if DEBUG
+            if let gate { for await _ in gate {} }
+            #endif
             await MainActor.run {
                 guard generation == self.generation else { return }
                 var pdfs: [PDFJob] = []

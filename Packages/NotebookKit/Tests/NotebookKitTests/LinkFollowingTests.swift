@@ -133,6 +133,90 @@ final class LinkFollowingTests: XCTestCase {
         XCTAssertEqual(mainThreadWrites, writes, "files changed on the main thread")
     }
 
+    #if DEBUG
+    func testRedoFollowsLinksWhileUndoIsStillIndexingTheRestoredNote() async throws {
+        let (workspace, manager) = try await makeWindow()
+        let moved = later.appendingPathComponent("Plan.md")
+        let movedDraft = draftText.replacingOccurrences(of: "[[Plan]]", with: "[[Later/Plan]]")
+        let movedIndex = "[[Later/Plan|the plan]] and [[Draft]]\n"
+        _ = await workspace.move(plan, into: later).value
+        try await settle(workspace, manager)
+        let search = workspace.index
+        try await until("the first move was indexed") {
+            search.entry(for: moved) != nil && search.entry(for: self.plan) == nil &&
+                search.entry(for: self.draft)?.text == movedDraft && search.entry(for: self.index)?.text == movedIndex
+        }
+
+        // Undo refreshes both folders (A), then its link edits refresh Papers and the root (B).
+        let a = AsyncStream<Void>.makeStream()
+        let b = AsyncStream<Void>.makeStream()
+        let moveFolders = Set([papers.path, later.path])
+        let linkFolders = Set([papers.path, library.path])
+        var sawA = false, sawB = false
+        search.refreshGate = { paths in
+            if paths == moveFolders && !sawA { sawA = true; return a.stream }
+            if paths == linkFolders && sawA && !sawB { sawB = true; return b.stream }
+            // Once Redo has moved the file its snapshot is fixed. Let its own refreshes run normally.
+            if sawB && self.exists(moved) { return AsyncStream { $0.finish() } }
+            return nil
+        }
+        defer {
+            search.refreshGate = nil
+            a.continuation.finish()
+            b.continuation.finish()
+        }
+        try await undo(workspace, manager)
+        guard sawA && sawB else { return XCTFail("Undo did not request both folder and link refreshes") }
+        XCTAssertTrue(exists(plan))
+        XCTAssertEqual(text(draft), draftText)
+        XCTAssertEqual(text(index), indexText)
+
+        // A removes Later/Plan, but B owns Papers now. Keep B held through Redo's snapshot.
+        a.continuation.finish()
+        try await until("Later/Plan was removed from the index") { search.entry(for: moved) == nil }
+        XCTAssertNil(search.entry(for: plan))
+        XCTAssertNotNil(search.entry(for: archive.appendingPathComponent("Plan.md")))
+        try await redo(workspace, manager)
+        search.refreshGate = nil
+        b.continuation.finish()
+        XCTAssertTrue(exists(moved))
+        XCTAssertEqual(text(draft), movedDraft)
+        XCTAssertEqual(text(index), movedIndex)
+        try await undo(workspace, manager)
+        XCTAssertEqual(text(draft), draftText)
+        XCTAssertEqual(text(index), indexText)
+    }
+    #endif
+
+    func testLinklessSourceDoesNotNominateAReplacementForLinkEdits() async throws {
+        let oldPeer = papers.appendingPathComponent("Peer.md")
+        let newPeer = later.appendingPathComponent("Peer.md")
+        try "Papers peer".write(to: oldPeer, atomically: true, encoding: .utf8)
+        try "Later peer".write(to: newPeer, atomically: true, encoding: .utf8)
+        let move = LinkUpdate.Move(from: plan, to: later.appendingPathComponent("Plan.md"))
+        let original = try XCTUnwrap(LinkTargets.reading(library, deep: true).entry(for: plan))
+        try FileManager.default.moveItem(at: plan, to: outside.appendingPathComponent("Plan.md"))
+        var snapshot = Workspace.LinkSnapshot(targets: .reading(library, deep: true),
+                                              recent: [.init(move: move.reversed, note: nil)])
+
+        // The original has moved on by the time Redo's link work runs. This link belongs to another Plan.
+        let replacement = Data("[peer](Peer.md)\n".utf8)
+        try replacement.write(to: move.to)
+        XCTAssertNil(snapshot.before(move).entry(for: plan), "No known source")
+        snapshot.recent.insert(.init(move: move, note: original), at: 0)
+        XCTAssertEqual(snapshot.before(move).entry(for: plan)?.text, "# Plan\n")
+        var updated = snapshot
+        updated.texts[original.path] = "# Plan after Undo\n"
+        XCTAssertEqual(updated.before(move).entry(for: plan)?.text, "# Plan after Undo\n")
+        let workspace = Workspace()
+        let following = workspace.followLinks(move, from: snapshot)
+        await workspace.linksFollowed()
+        XCTAssertEqual(try Data(contentsOf: move.to), replacement)
+        XCTAssertEqual(text(oldPeer), "Papers peer")
+        XCTAssertEqual(text(newPeer), "Later peer")
+        XCTAssertEqual(Set(following.edits.map(\.note.lastPathComponent)), ["Draft.md", "Index.md"])
+    }
+
     /// Dragged onto a folder, a note's links follow; Option-dragged, it is copied, and a copy changes no link, nor
     /// does a duplicate.
     func testDropsMoveWithTheirLinksAndCopiesChangeNone() async throws {
