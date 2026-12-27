@@ -74,9 +74,13 @@ final class NotebookHanlinNativeMiniAppsTests: XCTestCase {
         let original = try originalApplication()
         _ = try await NotebookHanlinApplication.shared.launchableMiniAppsLibrary(text: "שלום")
         let offered = try await NotebookHanlinApplication.shared.nativeMiniAppsServices().catalog()
-            .filter { HanlinMiniAppHost.shared.acceptsTextInput($0) }.map(\.id.rawValue)
-        XCTAssertTrue(Set(offered).isSuperset(of: ["nativeapp.sefaria", "nativeapp.textstudio", "nativeapp.wikipedia"]),
-                      "\(offered)")
+            .filter { HanlinMiniAppHost.shared.acceptsTextInput($0) }
+        for item in offered {
+            XCTAssertTrue(item.hosts?.contains("notebook") == true, item.id.rawValue)
+        }
+        let ids = Set(offered.map(\.id.rawValue))
+        XCTAssertTrue(ids.isSuperset(of: ["nativeapp.sefaria", "nativeapp.textstudio", "nativeapp.wikipedia"]),
+                      "\(ids)")
         XCTAssertFalse(original.modelContainer.mainContext.hasChanges)
     }
 

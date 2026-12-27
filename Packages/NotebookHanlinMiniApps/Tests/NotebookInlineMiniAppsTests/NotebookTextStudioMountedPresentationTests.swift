@@ -4,11 +4,15 @@ import HanlinMiniAppCore
 import HanlinPlatformContracts
 import HanlinTextStudioMiniApp
 import XCTest
+import NotebookInlineMiniApps
+@testable import NotebookKit
 @testable import NotebookMiniAppsHost
 
 @MainActor
 final class NotebookSavedMiniAppTests: XCTestCase {
-    func testSavedTextStudioResolvesWithoutAHostDeclaration() async throws {
+    private enum Probe: Error { case reachedOpenInstance }
+
+    private func unlistedTextStudio() throws -> (HanlinMiniAppCatalogItem, NotebookMiniAppsHost.NativeServicesFactory) {
         let data = try TextStudioCanonicalRegistration().descriptor.canonicalJSONData()
         var fields = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
         fields.removeValue(forKey: "hosts")
@@ -20,8 +24,16 @@ final class NotebookSavedMiniAppTests: XCTestCase {
                   launch: { _ in throw CancellationError() },
                   packageManagement: { throw CancellationError() },
                   unfilteredCatalog: { [saved] },
-                  openInstance: { _, _ in throw CancellationError() })
+                  openInstance: { item, _ in
+                      XCTAssertEqual(item, saved)
+                      throw Probe.reachedOpenInstance
+                  })
         }
+        return (saved, makeServices)
+    }
+
+    func testSavedTextStudioResolvesWithoutAHostDeclaration() async throws {
+        let (saved, makeServices) = try unlistedTextStudio()
         let services = try makeServices()
         let listed = try await services.catalog()
         XCTAssertTrue(listed.isEmpty)
@@ -30,6 +42,41 @@ final class NotebookSavedMiniAppTests: XCTestCase {
         let unknown = try HanlinAppID(validating: "nativeapp.unknown")
         let missing = try await NotebookMiniAppsHost.savedCatalogItem(appID: unknown, services: services)
         XCTAssertNil(missing)
+    }
+
+    func testEditorOpensSavedTextStudioOutsideTheListedCatalog() async throws {
+        let (saved, makeServices) = try unlistedTextStudio()
+        let content = try NotebookEmbeddedContent(documentID: UUID(), appID: saved.id.rawValue,
+            title: "Text Studio", fallbackSummary: "", payload: NotebookTextStudioInstanceAccess.initialPayload(),
+            payloadFormat: .textStudioState)
+        let source = try NotebookEmbeddedContentFormat.source(content, syntax: .markdown) + "\n\n"
+            + NotebookEmbeddedContentFormat.documentMetadata(content.reference.documentID, syntax: .markdown) + "\n"
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appendingPathComponent("Saved.md")
+        try source.write(to: url, atomically: true, encoding: .utf8)
+        let note = NoteDocument(url: url, history: nil)
+        let workspace = Workspace()
+        let host = NotebookMiniAppsHost(makeNativeServices: makeServices)
+        let scope = NotebookWorkspacePresentationScope(), mount = UUID()
+        host.attach(workspace, in: scope, mount: mount)
+        let editor = workspace.editor
+        defer {
+            editor.retireEmbeddedContent()
+            host.detach(workspace, in: scope, mount: mount)
+            note.close()
+        }
+        editor.load(text: note.text, folder: folder, title: "Saved", meta: "")
+        workspace.bindEmbeddedContent(note, editor: editor)
+        let session = try XCTUnwrap(editor.embeddedContentBinding?.mounts[content.reference.instanceID]?.session)
+        try editor.activateEmbeddedContent(session)
+        let presentation = try XCTUnwrap(session.presentation)
+        // Joining acquisition must reach the SDK's openInstance, even when the grid is empty.
+        do {
+            try await presentation.commitPendingChanges()
+            XCTFail("Expected the openInstance probe")
+        } catch Probe.reachedOpenInstance {}
     }
 }
 #elseif os(macOS)

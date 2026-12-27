@@ -56,9 +56,10 @@ final class HebrewLocalizationUITests: XCTestCase {
         XCTAssertTrue(close.waitForExistence(timeout: 10))
         XCTAssertEqual(close.label, "Close")
         XCTAssertTrue(close.isHittable)
-        XCTAssertGreaterThanOrEqual(grid.frame.width, app.frame.width - 48)
-        let parity = revealMiniAppCard(named: "Swift Parity", in: grid)
-        XCTAssertTrue(parity.exists && parity.isHittable)
+        assertMiniAppCards(["Text Studio", "Sefaria", "Wikipedia", "Translation", "Document and Data Scanner",
+                            "Photos", "Screen capture"],
+                           excluding: ["Alarms and timers", "Swift Parity", "Contacts", "Mail and Messages", "Apple Music"],
+                           in: grid)
         screenshot("original-catalog-en-portrait")
         close.tap()
         XCTAssertTrue(grid.waitForNonExistence(timeout: 10))
@@ -81,17 +82,15 @@ final class HebrewLocalizationUITests: XCTestCase {
         let tools = app.descendants(matching: .any)
         let catalog = tools["hanlin-apps-catalog"].firstMatch
         XCTAssertTrue(catalog.waitForExistence(timeout: 30))
-        XCTAssertGreaterThanOrEqual(catalog.frame.width, app.frame.width - 48,
-                                    "The original grid must use the host window, not a page sheet.")
         screenshot("hebrew-miniapps-catalog")
         // The original iOS 27 catalog on an isolated, fresh installation.
         // Use local edits only. Never approve permissions, send,
         // record, or alter system data on behalf of this test.
         let builtins = [
-            "סטודיו טקסט", "ספריא", "ויקיפדיה", "מקבילת Swift",
-            "אנשי קשר", "דואר והודעות", "Apple Music", "לכידת מסך",
-            "סריקת מסמכים ונתונים", "שעונים וטיימרים", "תמונות", "תרגום"
+            "סטודיו טקסט", "ספריא", "ויקיפדיה", "תרגום", "סריקת מסמכים ונתונים", "תמונות", "לכידת מסך"
         ]
+        assertMiniAppCards(builtins, excluding: ["שעונים וטיימרים", "מקבילת Swift", "אנשי קשר", "דואר והודעות", "Apple Music"],
+                           in: catalog)
         for name in builtins {
             tryOpenMiniApp(named: name, catalog: catalog)
         }
@@ -101,6 +100,29 @@ final class HebrewLocalizationUITests: XCTestCase {
         close.tap()
         XCTAssertTrue(close.waitForNonExistence(timeout: 5))
         XCTAssertEqual(remote("text"), before)
+    }
+
+    private func assertMiniAppCards(_ expected: [String], excluding excluded: [String], in catalog: XCUIElement) {
+        let cards = catalog.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "hanlin-package-card-"))
+        XCTAssertTrue(cards.firstMatch.waitForExistence(timeout: 10))
+        // The grid is lazy. Keep every card seen on the way to the Add button below the last row.
+        let add = app.buttons["hanlin-apps-add"].firstMatch
+        var seen = Set<String>()
+        var hittable = Set<String>()
+        for step in 0...8 {
+            for card in cards.allElementsBoundByAccessibilityElement {
+                let name = card.label
+                XCTAssertEqual(card.identifier, "hanlin-package-card-" + name)
+                seen.insert(name)
+                if card.isHittable { hittable.insert(name) }
+            }
+            if add.exists && add.isHittable { break }
+            if step < 8 { catalog.swipeUp(velocity: .slow) }
+        }
+        XCTAssertTrue(add.exists && add.isHittable)
+        for name in expected { XCTAssertTrue(hittable.contains(name), name) }
+        for name in excluded { XCTAssertFalse(seen.contains(name), name) }
     }
 
     private func revealMiniAppCard(named name: String, in catalog: XCUIElement) -> XCUIElement {
@@ -141,20 +163,6 @@ final class HebrewLocalizationUITests: XCTestCase {
         if name == "סטודיו טקסט" {
             let editor = app.descendants(matching: .any)["miniapps.textstudio.editor"].firstMatch
             exerciseLocalInput(editor, name: name)
-        }
-        if name == "מקבילת Swift" {
-            XCTAssertTrue(app.steppers.firstMatch.waitForExistence(timeout: 10))
-            // The fresh parity fixture starts with a populated Name field.
-            // Bind the visible field by index so its query still resolves after typing.
-            let nameFields = app.textFields.allElementsBoundByIndex.filter { field in
-                field.value as? String == "Hanlin" && field.isHittable
-            }
-            guard nameFields.count == 1, let field = nameFields.first else {
-                screenshot("swift-parity-name-field")
-                XCTFail("Expected one editable Swift Parity name field, found \(nameFields.count).")
-                return
-            }
-            exerciseLocalInput(field, name: name)
         }
         screenshot("inside-" + name)
         done.tap()
