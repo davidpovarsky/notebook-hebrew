@@ -632,6 +632,23 @@ Changes made before 2026-12-26 are in the Git history, the changelog and the for
 
 ## Files in iCloud
 
+### 2026-12-30: A file that has come down loses its cloud and its circle at once, and a file's menu has Download
+
+- **Before:** on iPhone and iPad the cloud stayed on a row after its file had come down, until the sidebar was closed
+  and opened again, and the circle sometimes went on turning. The row watched its file from the cloud at its end: when
+  the file was down that view went away, the watching stopped with it, `ICloudDownloads` forgot the file, and the row
+  fell back on the folder's listing, which still said "in iCloud". A file also only counted as down when iCloud's own
+  status said so.
+- **Now:** the whole row watches (`ICloudDownloadWatch` in `UI/iOS/FileRows.swift`). `ICloudDownloadStatus.kept` keeps
+  that a file came down after its row stops watching. `ICloudDownloadReading.isLocal` also takes a regular file that
+  isn't an empty placeholder (`SF_DATALESS`) as down. `FileActions.entries` starts with Download for a file still in
+  iCloud (`ICloudDownloads.canDownload`).
+- **Why:** David saw both on his iPad in build 2026123001 and asked for the menu item. The cause of the circle that
+  goes on turning is not proven: the two changes above are the two ways found for it to happen.
+- **Don't break:** don't hang the watching on a view that goes away when the file is down. A package or folder is down
+  only when iCloud says so. Tests: `testAFileThatCameDownStaysKnownAfterItsRowStopsWatching` and
+  `testAFileWithItsContentsOnDiskIsLocalWhateverICloudStillSays` in `ICloudDownloadTests`. Not tried on a device.
+
 ### 2026-12-27: A download shows how far it is around a square that stops it, as in Files
 
 - **Before:** on iPhone and iPad a row showed a plain spinner. The percentage came from `NSMetadataQuery` alone, which

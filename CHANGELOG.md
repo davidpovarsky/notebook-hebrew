@@ -70,11 +70,16 @@ versions follow [semantic versioning](https://semver.org).
   you chose in Settings › Text.
 - On iPhone and iPad, a file coming down from iCloud shows how far it is, as in the Files app: a circle that fills
   around a square. Tap it to stop the download.
+- On iPhone and iPad, touch and hold a file that is still in iCloud and choose Download to bring it down without
+  opening it.
 - On the Mac, the outline on the right reaches the top of the window, as the sidebar on the left does: the toolbar ends
   at its edge and its button sits above it. With the outline hidden, the button is at the end of the toolbar, where it
   was.
 
 ### Fixed
+
+- On iPhone and iPad, the cloud next to a file goes away as soon as the file has come down from iCloud, without closing
+  and opening the sidebar, and the circle stops turning.
 
 - Leaving an empty note or redoing its removal now protects edits made by another app or device.
 - Pictures added to a PDF go to the page where you opened the picker, even if you turn the page while they load.

@@ -63,6 +63,7 @@ struct FileRow: View {
             }
         }
         .badge(badge)
+        .modifier(ICloudDownloadWatch(workspace: workspace, url: url, isInCloud: isInCloud && kind != .folder))
         // Folders on screen are read ahead, so opening one shows its files straight away.
         .onAppear { if kind == .folder { workspace.prefetch(url) } }
     }
@@ -135,12 +136,43 @@ struct FileRow: View {
     }
 }
 
+/// Watches a row's file while the row shows, if it is or was in iCloud. On the row and not on the cloud at its end:
+/// that goes away when the file has come down, and with it went the watching, so the row forgot the file was down and
+/// showed the cloud again.
+private struct ICloudDownloadWatch: ViewModifier {
+    let workspace: Workspace
+    let url: URL
+    let isInCloud: Bool
+    @State private var watched: URL?
+
+    func body(content: Content) -> some View {
+        content
+            .onAppear { update() }
+            .onChange(of: cloudURL) { _, _ in update() }
+            .onDisappear {
+                if let watched { workspace.iCloudDownloads.stopObserving(watched) }
+                watched = nil
+            }
+    }
+
+    private var cloudURL: URL? {
+        isInCloud || workspace.iCloudDownloads.status(for: url) != nil ? url : nil
+    }
+
+    private func update() {
+        let next = cloudURL
+        guard next != watched else { return }
+        if let watched { workspace.iCloudDownloads.stopObserving(watched) }
+        watched = next
+        if let next { workspace.iCloudDownloads.observe(next) }
+    }
+}
+
 private struct ICloudDownloadAccessory: View {
     let workspace: Workspace
     let url: URL
     let initiallyInCloud: Bool
     var allowsDownloadButton = true
-    @State private var observedCloudURL: URL?
 
     var body: some View {
         Group {
@@ -149,29 +181,10 @@ private struct ICloudDownloadAccessory: View {
                 downloadIndicator
             }
         }
-        .onAppear { updateCloudObservation() }
-        .onChange(of: cloudURL) { _, _ in updateCloudObservation() }
-        .onDisappear {
-            if let observedCloudURL { workspace.iCloudDownloads.stopObserving(observedCloudURL) }
-            observedCloudURL = nil
-        }
-    }
-
-    private var cloudURL: URL? {
-        guard initiallyInCloud || workspace.iCloudDownloads.status(for: url) != nil else { return nil }
-        return url
     }
 
     private var downloadStatus: ICloudDownloadStatus {
         workspace.iCloudDownloads.status(for: url) ?? (initiallyInCloud ? .remote : .local)
-    }
-
-    private func updateCloudObservation() {
-        let next = cloudURL
-        guard next != observedCloudURL else { return }
-        if let observedCloudURL { workspace.iCloudDownloads.stopObserving(observedCloudURL) }
-        observedCloudURL = next
-        if let next { workspace.iCloudDownloads.observe(next) }
     }
 
     private func progressText(_ fraction: Double?) -> Text {
@@ -396,6 +409,10 @@ enum FileActions {
         // Kept on its own: Notebook has the file, not its folder, which renaming, moving, duplicating and deleting
         // need. A reminder of a note is kept by its place in a location.
         let isKept = workspace.isKept(url)
+        if !isFolder, workspace.iCloudDownloads.canDownload(url) {
+            MenuEntry(String(localized: "Download", bundle: .module), "icloud.and.arrow.down") { workspace.iCloudDownloads.download(url) }
+            MenuEntry.divider
+        }
         if isFolder {
             MenuEntry(String(localized: "New Note", bundle: .module), "square.and.pencil") { workspace.newNote(in: url) }
             MenuEntry.submenu(String(localized: "New Handwritten Note", bundle: .module), "pencil.and.scribble") {

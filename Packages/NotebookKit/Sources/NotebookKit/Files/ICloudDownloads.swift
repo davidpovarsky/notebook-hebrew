@@ -24,6 +24,23 @@ struct ICloudDownloadReading: Sendable {
         }
         return .remote
     }
+
+    /// Whether a file's contents are on the device. iCloud can go on calling a file not downloaded, or its download
+    /// requested, after it has come down; a regular file that isn't a placeholder without contents has them.
+    static func isLocal(reportedLocal: Bool, reportedStatus: Bool, ubiquitous: Bool, exists: Bool, regularFile: Bool, dataless: Bool) -> Bool {
+        if reportedLocal { return true }
+        if regularFile { return !dataless }
+        return !reportedStatus && !ubiquitous && exists
+    }
+}
+
+extension ICloudDownloadStatus {
+    /// What stays known once rows stop watching: the files that are watched, and that a file has come down. A row
+    /// that forgot it would fall back on its folder's listing, which goes on showing the cloud until it is read again.
+    static func kept(_ statuses: [URL: ICloudDownloadStatus], watched: Set<URL>, limit: Int = 2000) -> [URL: ICloudDownloadStatus] {
+        let kept = statuses.filter { watched.contains($0.key) || $0.value == .local }
+        return kept.count > limit ? kept.filter { watched.contains($0.key) } : kept
+    }
 }
 
 #if os(iOS)
@@ -83,6 +100,12 @@ final class ICloudDownloads {
         }
     }
 
+    /// Whether Download belongs in a file's menu: still in iCloud, and not on its way.
+    func canDownload(_ url: URL) -> Bool {
+        if case .downloading = status(for: url) { return false }
+        return !Self.read(url.standardizedFileURL).local
+    }
+
     /// Stops a download, as a tap on its square does in Files. What had come down is dropped, and the file stays in iCloud.
     func stop(_ url: URL) {
         let key = url.standardizedFileURL
@@ -122,7 +145,7 @@ final class ICloudDownloads {
 
     private func discardUnobserved() {
         let tracked = Set(visible.keys).union(starting.keys)
-        statuses = statuses.filter { tracked.contains($0.key) }
+        statuses = ICloudDownloadStatus.kept(statuses, watched: tracked)
         guard tracked.isEmpty else { return }
         poll?.cancel()
         poll = nil
@@ -161,7 +184,7 @@ final class ICloudDownloads {
             next[url] = status
         }
         let trackedNow = Set(visible.keys).union(starting.keys)
-        next = next.filter { trackedNow.contains($0.key) }
+        next = ICloudDownloadStatus.kept(next, watched: trackedNow)
         if next != statuses { statuses = next }
         if trackedNow.isEmpty { discardUnobserved() }
     }
@@ -203,8 +226,12 @@ final class ICloudDownloads {
         let values = try? fresh.resourceValues(forKeys: [.isUbiquitousItemKey, .ubiquitousItemDownloadingStatusKey,
             .ubiquitousItemIsDownloadingKey, .ubiquitousItemDownloadRequestedKey, .ubiquitousItemDownloadingErrorKey])
         let status = values?.ubiquitousItemDownloadingStatus
-        let local = status == .current || status == .downloaded ||
-            (status == nil && values?.isUbiquitousItem != true && FileManager.default.fileExists(atPath: fresh.path))
+        var info = stat()
+        let exists = lstat(fresh.path, &info) == 0
+        let local = ICloudDownloadReading.isLocal(
+            reportedLocal: status == .current || status == .downloaded, reportedStatus: status != nil,
+            ubiquitous: values?.isUbiquitousItem == true, exists: exists,
+            regularFile: exists && info.st_mode & S_IFMT == S_IFREG, dataless: info.st_flags & UInt32(SF_DATALESS) != 0)
         return ICloudDownloadReading(local: local, downloading: values?.ubiquitousItemIsDownloading == true,
                        downloadRequested: values?.ubiquitousItemDownloadRequested == true,
                        failed: values?.ubiquitousItemDownloadingError != nil)
